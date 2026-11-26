@@ -1,0 +1,68 @@
+{
+  "milestone": "DR-P2",
+  "revision": 1,
+  "status": "DRAFT",
+  "date": "2026-11-24",
+  "task": "DR-P2-AUDIO-LOCK-01",
+  "scope": "Delta tích hợp âm thanh chiến đấu cho entry dungeon-p2. Khóa riêng bổ sung này trên nền DR-P2 rev1.",
+  "baseline": {
+    "revision": 1,
+    "path": "docs/dungeon-redesign/planning/locks/DR-P2_LOCK.json",
+    "sha256": "85657da21cdc998e492096875883b33e209a77f9010a60470008d56ec7752f51",
+    "normalization": "lf"
+  },
+  "issues": [],
+  "artifacts": [
+    {
+      "type": "SPEC",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P2_COMBAT_AUDIO_DELTA.md",
+      "sha256": "ba5e04292bc9e7bc96f52fb5e28d187ae657aecad45df644308040c1d85994b2",
+      "normalization": "lf"
+    },
+    {
+      "type": "TARGET",
+      "id": "DR-P2-COMBAT-AUDIO",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-COMBAT-AUDIO/rev2/manifest.json",
+      "sha256": "6128405abefd328d7f9817c6a217a6856f9d72f807b5fa0931fa3a392c6a9334",
+      "normalization": "lf",
+      "approval": {
+        "quote": "ok, duyệt",
+        "date": "2026-11-24",
+        "source": "docs/dungeon-redesign/planning/references/DR-P2-COMBAT-AUDIO/rev2/APPROVAL_R2.json. Hội thoại hiện tại, phản hồi trực tiếp sau khi nhận trang nghe thử DR-P2 rev2.",
+        "scope": "Mẫu nghe thử DR-P2-COMBAT-AUDIO rev2 cho A1–A8 và âm Player mất HP."
+      }
+    },
+    {
+      "type": "EVIDENCE",
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-COMBAT-AUDIO/rev2/APPROVAL_R2.json",
+      "sha256": "87db416ef37828573763a9a17b8cba9599dcc2cf9d35476ebc0197bf7996560c",
+      "normalization": "lf"
+    },
+    {
+      "type": "EVIDENCE",
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-COMBAT-AUDIO/rev2/README.md",
+      "sha256": "69ce9f179d42b97ecfd378bf7656db2d537633b61de5bea609e670bfec4c0aa4",
+      "normalization": "lf"
+    },
+    {
+      "type": "EVIDENCE",
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-COMBAT-AUDIO/rev2/index.html",
+      "sha256": "c8ef73e9b8b544fe78a9adf387e193896ef4173056f8199c83b93cfe55a82139"
+    },
+    {
+      "type": "EVIDENCE",
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-COMBAT-AUDIO/rev2/render.mjs",
+      "sha256": "8baa8117549c181db0cbbda71cd6b54d957fecbdce335bba1d03d07b652c6d0a",
+      "normalization": "lf"
+    },
+    {
+      "type": "EVIDENCE",
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-COMBAT-AUDIO/rev2/browser.json",
+      "sha256": "84a2c45ab9d94bfb6ceabb45c08303e0c95eaa3b94914cfada40ea88542901f0",
+      "normalization": "lf"
+    }
+  ],
+  "approval": null
+}

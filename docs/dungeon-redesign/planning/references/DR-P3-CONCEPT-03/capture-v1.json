@@ -1,0 +1,5078 @@
+{
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/157.0.8103.80",
+    "revision": "@5cb0fce6746acfc926045c45b23d811d479c49b9",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "jsVersion": "15.7.112.43"
+  },
+  "mode": "file-only, 1 CSS px = 1 image px",
+  "layouts": [
+    {
+      "name": "M320-draft-en",
+      "view": "M320",
+      "state": "draft",
+      "lang": "en",
+      "gray": false,
+      "width": 320,
+      "height": 720,
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "baseline": "../DR-P3-CONCEPT-02/M320-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "en",
+      "inner": [
+        320,
+        720,
+        1
+      ],
+      "controls": [
+        {
+          "name": "Cleave",
+          "rect": [
+            168,
+            571,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Blast",
+          "rect": [
+            216,
+            571,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Empty sub slot 2",
+          "rect": [
+            264,
+            571,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Dash",
+          "rect": [
+            168,
+            619,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Healing flask, 1 use left",
+          "rect": [
+            216,
+            619,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Auto-main on",
+          "rect": [
+            264,
+            619,
+            44,
+            44
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            26,
+            125,
+            152,
+            44
+          ],
+          "scroll": false,
+          "client": 150,
+          "width": 150
+        },
+        {
+          "rect": [
+            168,
+            571,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            216,
+            571,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            264,
+            571,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            168,
+            619,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            216,
+            619,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            264,
+            619,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            239.46875,
+            174.6875,
+            55.53125,
+            44
+          ],
+          "scroll": false,
+          "client": 54,
+          "width": 54
+        },
+        {
+          "rect": [
+            25,
+            226.6875,
+            132,
+            44
+          ],
+          "scroll": false,
+          "client": 130,
+          "width": 130
+        },
+        {
+          "rect": [
+            163,
+            226.6875,
+            132,
+            44
+          ],
+          "scroll": false,
+          "client": 130,
+          "width": 130
+        },
+        {
+          "rect": [
+            25,
+            278.6875,
+            270,
+            53.078125
+          ],
+          "scroll": true,
+          "client": 268,
+          "width": 268
+        },
+        {
+          "rect": [
+            25,
+            337.765625,
+            270,
+            69.265625
+          ],
+          "scroll": true,
+          "client": 268,
+          "width": 268
+        },
+        {
+          "rect": [
+            25,
+            413.03125,
+            270,
+            69.265625
+          ],
+          "scroll": true,
+          "client": 268,
+          "width": 268
+        },
+        {
+          "rect": [
+            25,
+            501.296875,
+            270,
+            44
+          ],
+          "scroll": false,
+          "client": 268,
+          "width": 268
+        }
+      ],
+      "pending": [
+        26,
+        125,
+        152,
+        44
+      ],
+      "move": null,
+      "modal": [
+        8,
+        8,
+        304,
+        704
+      ],
+      "panel": [
+        8,
+        157.6875,
+        304,
+        404.609375
+      ],
+      "scroll": {
+        "current": 0,
+        "client": 204,
+        "height": 204,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          25,
+          174.6875,
+          270,
+          44
+        ],
+        [
+          25,
+          226.6875,
+          270,
+          44
+        ],
+        [
+          25,
+          492.296875,
+          270,
+          53
+        ]
+      ],
+      "offers": 3,
+      "sockets": [],
+      "backgroundInert": true
+    },
+    {
+      "name": "M390-draft-vi",
+      "view": "M390",
+      "state": "draft",
+      "lang": "vi",
+      "gray": false,
+      "width": 390,
+      "height": 844,
+      "play": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "baseline": "../DR-P3-CONCEPT-02/M390-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        390,
+        844,
+        1
+      ],
+      "controls": [
+        {
+          "name": "Liềm quét",
+          "rect": [
+            220.5,
+            695,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Chấn nổ",
+          "rect": [
+            268.5,
+            695,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Ô phụ 2 trống",
+          "rect": [
+            316.5,
+            695,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Lướt",
+          "rect": [
+            220.5,
+            743,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Bình hồi phục, còn 1 lượt dùng",
+          "rect": [
+            268.5,
+            743,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Tự đánh chính, đang bật",
+          "rect": [
+            316.5,
+            743,
+            44,
+            44
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            26,
+            125,
+            168,
+            44
+          ],
+          "scroll": false,
+          "client": 166,
+          "width": 166
+        },
+        {
+          "rect": [
+            220.5,
+            695,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            268.5,
+            695,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            316.5,
+            695,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            220.5,
+            743,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            268.5,
+            743,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            316.5,
+            743,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            300.8125,
+            236.6875,
+            56.1875,
+            44
+          ],
+          "scroll": false,
+          "client": 54,
+          "width": 54
+        },
+        {
+          "rect": [
+            33,
+            288.6875,
+            159,
+            44
+          ],
+          "scroll": false,
+          "client": 157,
+          "width": 157
+        },
+        {
+          "rect": [
+            198,
+            288.6875,
+            159,
+            44
+          ],
+          "scroll": false,
+          "client": 157,
+          "width": 157
+        },
+        {
+          "rect": [
+            33,
+            340.6875,
+            324,
+            53.078125
+          ],
+          "scroll": true,
+          "client": 322,
+          "width": 322
+        },
+        {
+          "rect": [
+            33,
+            399.765625,
+            324,
+            69.265625
+          ],
+          "scroll": true,
+          "client": 322,
+          "width": 322
+        },
+        {
+          "rect": [
+            33,
+            475.03125,
+            324,
+            69.265625
+          ],
+          "scroll": true,
+          "client": 322,
+          "width": 322
+        },
+        {
+          "rect": [
+            33,
+            563.296875,
+            324,
+            44
+          ],
+          "scroll": false,
+          "client": 322,
+          "width": 322
+        }
+      ],
+      "pending": [
+        26,
+        125,
+        168,
+        44
+      ],
+      "move": null,
+      "modal": [
+        8,
+        8,
+        374,
+        828
+      ],
+      "panel": [
+        8,
+        211.6875,
+        374,
+        420.609375
+      ],
+      "scroll": {
+        "current": 0,
+        "client": 204,
+        "height": 204,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          33,
+          236.6875,
+          324,
+          44
+        ],
+        [
+          33,
+          288.6875,
+          324,
+          44
+        ],
+        [
+          33,
+          554.296875,
+          324,
+          53
+        ]
+      ],
+      "offers": 3,
+      "sockets": [],
+      "backgroundInert": true
+    },
+    {
+      "name": "M390-draft-gray",
+      "view": "M390",
+      "state": "draft",
+      "lang": "vi",
+      "gray": true,
+      "width": 390,
+      "height": 844,
+      "play": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "baseline": "../DR-P3-CONCEPT-02/M390-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        390,
+        844,
+        1
+      ],
+      "controls": [
+        {
+          "name": "Liềm quét",
+          "rect": [
+            220.5,
+            695,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Chấn nổ",
+          "rect": [
+            268.5,
+            695,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Ô phụ 2 trống",
+          "rect": [
+            316.5,
+            695,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Lướt",
+          "rect": [
+            220.5,
+            743,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Bình hồi phục, còn 1 lượt dùng",
+          "rect": [
+            268.5,
+            743,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Tự đánh chính, đang bật",
+          "rect": [
+            316.5,
+            743,
+            44,
+            44
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            26,
+            125,
+            168,
+            44
+          ],
+          "scroll": false,
+          "client": 166,
+          "width": 166
+        },
+        {
+          "rect": [
+            220.5,
+            695,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            268.5,
+            695,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            316.5,
+            695,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            220.5,
+            743,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            268.5,
+            743,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            316.5,
+            743,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            300.8125,
+            236.6875,
+            56.1875,
+            44
+          ],
+          "scroll": false,
+          "client": 54,
+          "width": 54
+        },
+        {
+          "rect": [
+            33,
+            288.6875,
+            159,
+            44
+          ],
+          "scroll": false,
+          "client": 157,
+          "width": 157
+        },
+        {
+          "rect": [
+            198,
+            288.6875,
+            159,
+            44
+          ],
+          "scroll": false,
+          "client": 157,
+          "width": 157
+        },
+        {
+          "rect": [
+            33,
+            340.6875,
+            324,
+            53.078125
+          ],
+          "scroll": true,
+          "client": 322,
+          "width": 322
+        },
+        {
+          "rect": [
+            33,
+            399.765625,
+            324,
+            69.265625
+          ],
+          "scroll": true,
+          "client": 322,
+          "width": 322
+        },
+        {
+          "rect": [
+            33,
+            475.03125,
+            324,
+            69.265625
+          ],
+          "scroll": true,
+          "client": 322,
+          "width": 322
+        },
+        {
+          "rect": [
+            33,
+            563.296875,
+            324,
+            44
+          ],
+          "scroll": false,
+          "client": 322,
+          "width": 322
+        }
+      ],
+      "pending": [
+        26,
+        125,
+        168,
+        44
+      ],
+      "move": null,
+      "modal": [
+        8,
+        8,
+        374,
+        828
+      ],
+      "panel": [
+        8,
+        211.6875,
+        374,
+        420.609375
+      ],
+      "scroll": {
+        "current": 0,
+        "client": 204,
+        "height": 204,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          33,
+          236.6875,
+          324,
+          44
+        ],
+        [
+          33,
+          288.6875,
+          324,
+          44
+        ],
+        [
+          33,
+          554.296875,
+          324,
+          53
+        ]
+      ],
+      "offers": 3,
+      "sockets": [],
+      "backgroundInert": true
+    },
+    {
+      "name": "M390-pending-gray",
+      "view": "M390",
+      "state": "pending",
+      "lang": "vi",
+      "gray": true,
+      "width": 390,
+      "height": 844,
+      "play": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "baseline": "../DR-P3-CONCEPT-02/M390-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        390,
+        844,
+        1
+      ],
+      "controls": [
+        {
+          "name": "Liềm quét",
+          "rect": [
+            220.5,
+            695,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Chấn nổ",
+          "rect": [
+            268.5,
+            695,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Ô phụ 2 trống",
+          "rect": [
+            316.5,
+            695,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Lướt",
+          "rect": [
+            220.5,
+            743,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Bình hồi phục, còn 1 lượt dùng",
+          "rect": [
+            268.5,
+            743,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Tự đánh chính, đang bật",
+          "rect": [
+            316.5,
+            743,
+            44,
+            44
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            26,
+            125,
+            168,
+            44
+          ],
+          "scroll": false,
+          "client": 166,
+          "width": 166
+        },
+        {
+          "rect": [
+            220.5,
+            695,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            268.5,
+            695,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            316.5,
+            695,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            220.5,
+            743,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            268.5,
+            743,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            316.5,
+            743,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        }
+      ],
+      "pending": [
+        26,
+        125,
+        168,
+        44
+      ],
+      "move": null,
+      "modal": null,
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false
+    },
+    {
+      "name": "L844safe-draft-en",
+      "view": "L844safe",
+      "state": "draft",
+      "lang": "en",
+      "gray": false,
+      "width": 844,
+      "height": 390,
+      "play": [
+        168,
+        60,
+        508,
+        312
+      ],
+      "baseline": "../../../evidence/DR-P1-REV2-REVIEW/L844-safe-pending-en.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        24,
+        10,
+        24
+      ],
+      "locale": "en",
+      "inner": [
+        844,
+        390,
+        1
+      ],
+      "controls": [
+        {
+          "name": "Cleave",
+          "rect": [
+            702,
+            206,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Blast",
+          "rect": [
+            750,
+            206,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Empty sub slot 2",
+          "rect": [
+            702,
+            254,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Dash",
+          "rect": [
+            750,
+            254,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Healing flask, 1 use left",
+          "rect": [
+            702,
+            302,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Auto-main on",
+          "rect": [
+            750,
+            302,
+            44,
+            44
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            36,
+            154,
+            120,
+            44
+          ],
+          "scroll": false,
+          "client": 118,
+          "width": 118
+        },
+        {
+          "rect": [
+            702,
+            206,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            750,
+            206,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            702,
+            254,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            750,
+            254,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            702,
+            302,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            750,
+            302,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            681.46875,
+            71.859375,
+            55.53125,
+            44
+          ],
+          "scroll": false,
+          "client": 54,
+          "width": 54
+        },
+        {
+          "rect": [
+            107,
+            125.75,
+            312,
+            44
+          ],
+          "scroll": false,
+          "client": 310,
+          "width": 310
+        },
+        {
+          "rect": [
+            425,
+            125.75,
+            312,
+            44
+          ],
+          "scroll": false,
+          "client": 310,
+          "width": 310
+        },
+        {
+          "rect": [
+            107,
+            177.75,
+            206,
+            69.265625
+          ],
+          "scroll": true,
+          "client": 204,
+          "width": 204
+        },
+        {
+          "rect": [
+            319,
+            177.75,
+            206,
+            69.265625
+          ],
+          "scroll": true,
+          "client": 204,
+          "width": 204
+        },
+        {
+          "rect": [
+            531,
+            177.75,
+            206,
+            69.265625
+          ],
+          "scroll": true,
+          "client": 204,
+          "width": 204
+        },
+        {
+          "rect": [
+            107,
+            266.015625,
+            630,
+            44
+          ],
+          "scroll": false,
+          "client": 628,
+          "width": 628
+        }
+      ],
+      "pending": [
+        36,
+        154,
+        120,
+        44
+      ],
+      "move": [
+        38,
+        205,
+        116,
+        161
+      ],
+      "modal": [
+        32,
+        8,
+        780,
+        364
+      ],
+      "panel": [
+        82,
+        44.96875,
+        680,
+        290.046875
+      ],
+      "scroll": {
+        "current": 0,
+        "client": 69,
+        "height": 69,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          107,
+          69.96875,
+          630,
+          47.78125
+        ],
+        [
+          107,
+          125.75,
+          630,
+          44
+        ],
+        [
+          107,
+          257.015625,
+          630,
+          53
+        ]
+      ],
+      "offers": 3,
+      "sockets": [],
+      "backgroundInert": true
+    },
+    {
+      "name": "D1440-draft-vi",
+      "view": "D1440",
+      "state": "draft",
+      "lang": "vi",
+      "gray": false,
+      "width": 1440,
+      "height": 1000,
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "baseline": "../DR-P3-CONCEPT-02/D1440-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        1440,
+        1000,
+        1
+      ],
+      "controls": [
+        {
+          "name": "Liềm quét",
+          "rect": [
+            1129,
+            944,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Chấn nổ",
+          "rect": [
+            1177,
+            944,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Ô phụ 2 trống",
+          "rect": [
+            1225,
+            944,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Lướt",
+          "rect": [
+            1273,
+            944,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Bình hồi phục, còn 1 lượt dùng",
+          "rect": [
+            1321,
+            944,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Tự đánh chính, đang bật",
+          "rect": [
+            1369,
+            944,
+            44,
+            44
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            42,
+            125,
+            168,
+            44
+          ],
+          "scroll": false,
+          "client": 166,
+          "width": 166
+        },
+        {
+          "rect": [
+            1129,
+            944,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1177,
+            944,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1225,
+            944,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1273,
+            944,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1321,
+            944,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1369,
+            944,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            978.8125,
+            381.859375,
+            56.1875,
+            44
+          ],
+          "scroll": false,
+          "client": 54,
+          "width": 54
+        },
+        {
+          "rect": [
+            405,
+            435.75,
+            312,
+            44
+          ],
+          "scroll": false,
+          "client": 310,
+          "width": 310
+        },
+        {
+          "rect": [
+            723,
+            435.75,
+            312,
+            44
+          ],
+          "scroll": false,
+          "client": 310,
+          "width": 310
+        },
+        {
+          "rect": [
+            405,
+            487.75,
+            206,
+            69.265625
+          ],
+          "scroll": true,
+          "client": 204,
+          "width": 204
+        },
+        {
+          "rect": [
+            617,
+            487.75,
+            206,
+            69.265625
+          ],
+          "scroll": true,
+          "client": 204,
+          "width": 204
+        },
+        {
+          "rect": [
+            829,
+            487.75,
+            206,
+            69.265625
+          ],
+          "scroll": true,
+          "client": 204,
+          "width": 204
+        },
+        {
+          "rect": [
+            405,
+            576.015625,
+            630,
+            44
+          ],
+          "scroll": false,
+          "client": 628,
+          "width": 628
+        }
+      ],
+      "pending": [
+        42,
+        125,
+        168,
+        44
+      ],
+      "move": null,
+      "modal": [
+        24,
+        8,
+        1392,
+        984
+      ],
+      "panel": [
+        380,
+        354.96875,
+        680,
+        290.046875
+      ],
+      "scroll": {
+        "current": 0,
+        "client": 69,
+        "height": 69,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          405,
+          379.96875,
+          630,
+          47.78125
+        ],
+        [
+          405,
+          435.75,
+          630,
+          44
+        ],
+        [
+          405,
+          567.015625,
+          630,
+          53
+        ]
+      ],
+      "offers": 3,
+      "sockets": [],
+      "backgroundInert": true
+    },
+    {
+      "name": "D1440-draft-gray",
+      "view": "D1440",
+      "state": "draft",
+      "lang": "vi",
+      "gray": true,
+      "width": 1440,
+      "height": 1000,
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "baseline": "../DR-P3-CONCEPT-02/D1440-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        1440,
+        1000,
+        1
+      ],
+      "controls": [
+        {
+          "name": "Liềm quét",
+          "rect": [
+            1129,
+            944,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Chấn nổ",
+          "rect": [
+            1177,
+            944,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Ô phụ 2 trống",
+          "rect": [
+            1225,
+            944,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Lướt",
+          "rect": [
+            1273,
+            944,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Bình hồi phục, còn 1 lượt dùng",
+          "rect": [
+            1321,
+            944,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Tự đánh chính, đang bật",
+          "rect": [
+            1369,
+            944,
+            44,
+            44
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            42,
+            125,
+            168,
+            44
+          ],
+          "scroll": false,
+          "client": 166,
+          "width": 166
+        },
+        {
+          "rect": [
+            1129,
+            944,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1177,
+            944,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1225,
+            944,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1273,
+            944,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1321,
+            944,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1369,
+            944,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            978.8125,
+            381.859375,
+            56.1875,
+            44
+          ],
+          "scroll": false,
+          "client": 54,
+          "width": 54
+        },
+        {
+          "rect": [
+            405,
+            435.75,
+            312,
+            44
+          ],
+          "scroll": false,
+          "client": 310,
+          "width": 310
+        },
+        {
+          "rect": [
+            723,
+            435.75,
+            312,
+            44
+          ],
+          "scroll": false,
+          "client": 310,
+          "width": 310
+        },
+        {
+          "rect": [
+            405,
+            487.75,
+            206,
+            69.265625
+          ],
+          "scroll": true,
+          "client": 204,
+          "width": 204
+        },
+        {
+          "rect": [
+            617,
+            487.75,
+            206,
+            69.265625
+          ],
+          "scroll": true,
+          "client": 204,
+          "width": 204
+        },
+        {
+          "rect": [
+            829,
+            487.75,
+            206,
+            69.265625
+          ],
+          "scroll": true,
+          "client": 204,
+          "width": 204
+        },
+        {
+          "rect": [
+            405,
+            576.015625,
+            630,
+            44
+          ],
+          "scroll": false,
+          "client": 628,
+          "width": 628
+        }
+      ],
+      "pending": [
+        42,
+        125,
+        168,
+        44
+      ],
+      "move": null,
+      "modal": [
+        24,
+        8,
+        1392,
+        984
+      ],
+      "panel": [
+        380,
+        354.96875,
+        680,
+        290.046875
+      ],
+      "scroll": {
+        "current": 0,
+        "client": 69,
+        "height": 69,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          405,
+          379.96875,
+          630,
+          47.78125
+        ],
+        [
+          405,
+          435.75,
+          630,
+          44
+        ],
+        [
+          405,
+          567.015625,
+          630,
+          53
+        ]
+      ],
+      "offers": 3,
+      "sockets": [],
+      "backgroundInert": true
+    },
+    {
+      "name": "M320-build-en",
+      "view": "M320",
+      "state": "build",
+      "lang": "en",
+      "gray": false,
+      "width": 320,
+      "height": 720,
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "baseline": "../DR-P3-CONCEPT-02/M320-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "en",
+      "inner": [
+        320,
+        720,
+        1
+      ],
+      "controls": [
+        {
+          "name": "Cleave",
+          "rect": [
+            168,
+            571,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Blast",
+          "rect": [
+            216,
+            571,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Empty sub slot 2",
+          "rect": [
+            264,
+            571,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Dash",
+          "rect": [
+            168,
+            619,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Healing flask, 1 use left",
+          "rect": [
+            216,
+            619,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Auto-main on",
+          "rect": [
+            264,
+            619,
+            44,
+            44
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            26,
+            125,
+            152,
+            44
+          ],
+          "scroll": false,
+          "client": 150,
+          "width": 150
+        },
+        {
+          "rect": [
+            168,
+            571,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            216,
+            571,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            264,
+            571,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            168,
+            619,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            216,
+            619,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            264,
+            619,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            239.46875,
+            82,
+            55.53125,
+            44
+          ],
+          "scroll": false,
+          "client": 54,
+          "width": 54
+        },
+        {
+          "rect": [
+            25,
+            134,
+            132,
+            44
+          ],
+          "scroll": false,
+          "client": 130,
+          "width": 130
+        },
+        {
+          "rect": [
+            163,
+            134,
+            132,
+            44
+          ],
+          "scroll": false,
+          "client": 130,
+          "width": 130
+        },
+        {
+          "rect": [
+            30,
+            191,
+            106,
+            68.671875
+          ],
+          "scroll": true,
+          "client": 104,
+          "width": 104
+        },
+        {
+          "rect": [
+            140,
+            203.328125,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            188,
+            203.328125,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            236,
+            203.328125,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            30,
+            275.671875,
+            154,
+            49.78125
+          ],
+          "scroll": true,
+          "client": 152,
+          "width": 152
+        },
+        {
+          "rect": [
+            188,
+            278.5625,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            236,
+            278.5625,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            30,
+            341.453125,
+            154,
+            49.78125
+          ],
+          "scroll": true,
+          "client": 152,
+          "width": 152
+        },
+        {
+          "rect": [
+            188,
+            344.34375,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            236,
+            344.34375,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            25,
+            431.125,
+            127,
+            44.375
+          ],
+          "scroll": true,
+          "client": 125,
+          "width": 125
+        },
+        {
+          "rect": [
+            158,
+            431.125,
+            127,
+            44.375
+          ],
+          "scroll": true,
+          "client": 125,
+          "width": 125
+        },
+        {
+          "rect": [
+            25,
+            481.5,
+            127,
+            44.375
+          ],
+          "scroll": true,
+          "client": 125,
+          "width": 125
+        },
+        {
+          "rect": [
+            158,
+            481.5,
+            127,
+            44.375
+          ],
+          "scroll": true,
+          "client": 125,
+          "width": 125
+        },
+        {
+          "rect": [
+            34,
+            608.65625,
+            242,
+            44
+          ],
+          "scroll": true,
+          "client": 240,
+          "width": 240
+        },
+        {
+          "rect": [
+            34,
+            703.84375,
+            117,
+            53.78125
+          ],
+          "scroll": true,
+          "client": 115,
+          "width": 115
+        },
+        {
+          "rect": [
+            159,
+            708.734375,
+            117,
+            44
+          ],
+          "scroll": true,
+          "client": 115,
+          "width": 115
+        }
+      ],
+      "pending": [
+        26,
+        125,
+        152,
+        44
+      ],
+      "move": null,
+      "modal": [
+        8,
+        8,
+        304,
+        704
+      ],
+      "panel": [
+        8,
+        65,
+        304,
+        590
+      ],
+      "scroll": {
+        "current": 0,
+        "client": 452,
+        "height": 581,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          25,
+          82,
+          270,
+          44
+        ],
+        [
+          25,
+          134,
+          270,
+          44
+        ]
+      ],
+      "offers": 0,
+      "sockets": [
+        3,
+        2,
+        2
+      ],
+      "backgroundInert": true
+    },
+    {
+      "name": "M320-build-scrolled-en",
+      "view": "M320",
+      "state": "build",
+      "lang": "en",
+      "gray": false,
+      "width": 320,
+      "height": 720,
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "baseline": "../DR-P3-CONCEPT-02/M320-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "en",
+      "inner": [
+        320,
+        720,
+        1
+      ],
+      "controls": [
+        {
+          "name": "Cleave",
+          "rect": [
+            168,
+            571,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Blast",
+          "rect": [
+            216,
+            571,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Empty sub slot 2",
+          "rect": [
+            264,
+            571,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Dash",
+          "rect": [
+            168,
+            619,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Healing flask, 1 use left",
+          "rect": [
+            216,
+            619,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Auto-main on",
+          "rect": [
+            264,
+            619,
+            44,
+            44
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            26,
+            125,
+            152,
+            44
+          ],
+          "scroll": false,
+          "client": 150,
+          "width": 150
+        },
+        {
+          "rect": [
+            168,
+            571,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            216,
+            571,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            264,
+            571,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            168,
+            619,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            216,
+            619,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            264,
+            619,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            239.46875,
+            82,
+            55.53125,
+            44
+          ],
+          "scroll": false,
+          "client": 54,
+          "width": 54
+        },
+        {
+          "rect": [
+            25,
+            134,
+            132,
+            44
+          ],
+          "scroll": false,
+          "client": 130,
+          "width": 130
+        },
+        {
+          "rect": [
+            163,
+            134,
+            132,
+            44
+          ],
+          "scroll": false,
+          "client": 130,
+          "width": 130
+        },
+        {
+          "rect": [
+            30,
+            62,
+            106,
+            68.671875
+          ],
+          "scroll": true,
+          "client": 104,
+          "width": 104
+        },
+        {
+          "rect": [
+            140,
+            74.328125,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            188,
+            74.328125,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            236,
+            74.328125,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            30,
+            146.671875,
+            154,
+            49.78125
+          ],
+          "scroll": true,
+          "client": 152,
+          "width": 152
+        },
+        {
+          "rect": [
+            188,
+            149.5625,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            236,
+            149.5625,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            30,
+            212.453125,
+            154,
+            49.78125
+          ],
+          "scroll": true,
+          "client": 152,
+          "width": 152
+        },
+        {
+          "rect": [
+            188,
+            215.34375,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            236,
+            215.34375,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            25,
+            302.125,
+            127,
+            44.375
+          ],
+          "scroll": true,
+          "client": 125,
+          "width": 125
+        },
+        {
+          "rect": [
+            158,
+            302.125,
+            127,
+            44.375
+          ],
+          "scroll": true,
+          "client": 125,
+          "width": 125
+        },
+        {
+          "rect": [
+            25,
+            352.5,
+            127,
+            44.375
+          ],
+          "scroll": true,
+          "client": 125,
+          "width": 125
+        },
+        {
+          "rect": [
+            158,
+            352.5,
+            127,
+            44.375
+          ],
+          "scroll": true,
+          "client": 125,
+          "width": 125
+        },
+        {
+          "rect": [
+            34,
+            479.65625,
+            242,
+            44
+          ],
+          "scroll": true,
+          "client": 240,
+          "width": 240
+        },
+        {
+          "rect": [
+            34,
+            574.84375,
+            117,
+            53.78125
+          ],
+          "scroll": true,
+          "client": 115,
+          "width": 115
+        },
+        {
+          "rect": [
+            159,
+            579.734375,
+            117,
+            44
+          ],
+          "scroll": true,
+          "client": 115,
+          "width": 115
+        }
+      ],
+      "pending": [
+        26,
+        125,
+        152,
+        44
+      ],
+      "move": null,
+      "modal": [
+        8,
+        8,
+        304,
+        704
+      ],
+      "panel": [
+        8,
+        65,
+        304,
+        590
+      ],
+      "scroll": {
+        "current": 129,
+        "client": 452,
+        "height": 581,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          25,
+          82,
+          270,
+          44
+        ],
+        [
+          25,
+          134,
+          270,
+          44
+        ]
+      ],
+      "offers": 0,
+      "sockets": [
+        3,
+        2,
+        2
+      ],
+      "backgroundInert": true
+    },
+    {
+      "name": "L844safe-build-scrolled-en",
+      "view": "L844safe",
+      "state": "build",
+      "lang": "en",
+      "gray": false,
+      "width": 844,
+      "height": 390,
+      "play": [
+        168,
+        60,
+        508,
+        312
+      ],
+      "baseline": "../../../evidence/DR-P1-REV2-REVIEW/L844-safe-pending-en.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        24,
+        10,
+        24
+      ],
+      "locale": "en",
+      "inner": [
+        844,
+        390,
+        1
+      ],
+      "controls": [
+        {
+          "name": "Cleave",
+          "rect": [
+            702,
+            206,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Blast",
+          "rect": [
+            750,
+            206,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Empty sub slot 2",
+          "rect": [
+            702,
+            254,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Dash",
+          "rect": [
+            750,
+            254,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Healing flask, 1 use left",
+          "rect": [
+            702,
+            302,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Auto-main on",
+          "rect": [
+            750,
+            302,
+            44,
+            44
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            36,
+            154,
+            120,
+            44
+          ],
+          "scroll": false,
+          "client": 118,
+          "width": 118
+        },
+        {
+          "rect": [
+            702,
+            206,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            750,
+            206,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            702,
+            254,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            750,
+            254,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            702,
+            302,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            750,
+            302,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            681.46875,
+            34.890625,
+            55.53125,
+            44
+          ],
+          "scroll": false,
+          "client": 54,
+          "width": 54
+        },
+        {
+          "rect": [
+            107,
+            88.78125,
+            312,
+            44
+          ],
+          "scroll": false,
+          "client": 310,
+          "width": 310
+        },
+        {
+          "rect": [
+            425,
+            88.78125,
+            312,
+            44
+          ],
+          "scroll": false,
+          "client": 310,
+          "width": 310
+        },
+        {
+          "rect": [
+            116,
+            -210.21875,
+            449,
+            49.78125
+          ],
+          "scroll": true,
+          "client": 447,
+          "width": 447
+        },
+        {
+          "rect": [
+            572,
+            -207.328125,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            623,
+            -207.328125,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            674,
+            -207.328125,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            116,
+            -142.4375,
+            500,
+            49.78125
+          ],
+          "scroll": true,
+          "client": 498,
+          "width": 498
+        },
+        {
+          "rect": [
+            623,
+            -139.546875,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            674,
+            -139.546875,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            116,
+            -74.65625,
+            500,
+            49.78125
+          ],
+          "scroll": true,
+          "client": 498,
+          "width": 498
+        },
+        {
+          "rect": [
+            623,
+            -71.765625,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            674,
+            -71.765625,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            107,
+            16.015625,
+            307,
+            47.078125
+          ],
+          "scroll": true,
+          "client": 305,
+          "width": 305
+        },
+        {
+          "rect": [
+            420,
+            16.015625,
+            307,
+            47.078125
+          ],
+          "scroll": true,
+          "client": 305,
+          "width": 305
+        },
+        {
+          "rect": [
+            107,
+            69.09375,
+            307,
+            47.078125
+          ],
+          "scroll": true,
+          "client": 305,
+          "width": 305
+        },
+        {
+          "rect": [
+            420,
+            69.09375,
+            307,
+            47.078125
+          ],
+          "scroll": true,
+          "client": 305,
+          "width": 305
+        },
+        {
+          "rect": [
+            116,
+            198.953125,
+            602,
+            44
+          ],
+          "scroll": true,
+          "client": 600,
+          "width": 600
+        },
+        {
+          "rect": [
+            116,
+            294.140625,
+            297,
+            44
+          ],
+          "scroll": true,
+          "client": 295,
+          "width": 295
+        },
+        {
+          "rect": [
+            421,
+            294.140625,
+            297,
+            44
+          ],
+          "scroll": true,
+          "client": 295,
+          "width": 295
+        }
+      ],
+      "pending": [
+        36,
+        154,
+        120,
+        44
+      ],
+      "move": [
+        38,
+        205,
+        116,
+        161
+      ],
+      "modal": [
+        32,
+        8,
+        780,
+        364
+      ],
+      "panel": [
+        82,
+        8,
+        680,
+        364
+      ],
+      "scroll": {
+        "current": 357,
+        "client": 206,
+        "height": 563,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          107,
+          33,
+          630,
+          47.78125
+        ],
+        [
+          107,
+          88.78125,
+          630,
+          44
+        ]
+      ],
+      "offers": 0,
+      "sockets": [
+        3,
+        2,
+        2
+      ],
+      "backgroundInert": true
+    },
+    {
+      "name": "M390-salvage-vi",
+      "view": "M390",
+      "state": "salvage",
+      "lang": "vi",
+      "gray": false,
+      "width": 390,
+      "height": 844,
+      "play": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "baseline": "../DR-P3-CONCEPT-02/M390-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        390,
+        844,
+        1
+      ],
+      "controls": [
+        {
+          "name": "Liềm quét",
+          "rect": [
+            220.5,
+            695,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Chấn nổ",
+          "rect": [
+            268.5,
+            695,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Ô phụ 2 trống",
+          "rect": [
+            316.5,
+            695,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Lướt",
+          "rect": [
+            220.5,
+            743,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Bình hồi phục, còn 1 lượt dùng",
+          "rect": [
+            268.5,
+            743,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Tự đánh chính, đang bật",
+          "rect": [
+            316.5,
+            743,
+            44,
+            44
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            26,
+            125,
+            168,
+            44
+          ],
+          "scroll": false,
+          "client": 166,
+          "width": 166
+        },
+        {
+          "rect": [
+            220.5,
+            695,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            268.5,
+            695,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            316.5,
+            695,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            220.5,
+            743,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            268.5,
+            743,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            316.5,
+            743,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            300.8125,
+            132.40625,
+            56.1875,
+            44
+          ],
+          "scroll": false,
+          "client": 54,
+          "width": 54
+        },
+        {
+          "rect": [
+            33,
+            184.40625,
+            159,
+            44
+          ],
+          "scroll": false,
+          "client": 157,
+          "width": 157
+        },
+        {
+          "rect": [
+            198,
+            184.40625,
+            159,
+            44
+          ],
+          "scroll": false,
+          "client": 157,
+          "width": 157
+        },
+        {
+          "rect": [
+            41,
+            242.40625,
+            155,
+            49.78125
+          ],
+          "scroll": true,
+          "client": 153,
+          "width": 153
+        },
+        {
+          "rect": [
+            203,
+            245.296875,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            254,
+            245.296875,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            305,
+            245.296875,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            41,
+            310.1875,
+            206,
+            49.78125
+          ],
+          "scroll": true,
+          "client": 204,
+          "width": 204
+        },
+        {
+          "rect": [
+            254,
+            313.078125,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            305,
+            313.078125,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            41,
+            377.96875,
+            206,
+            49.78125
+          ],
+          "scroll": true,
+          "client": 204,
+          "width": 204
+        },
+        {
+          "rect": [
+            254,
+            380.859375,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            305,
+            380.859375,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            33,
+            468.640625,
+            159,
+            47.078125
+          ],
+          "scroll": true,
+          "client": 157,
+          "width": 157
+        },
+        {
+          "rect": [
+            198,
+            468.640625,
+            159,
+            47.078125
+          ],
+          "scroll": true,
+          "client": 157,
+          "width": 157
+        },
+        {
+          "rect": [
+            33,
+            521.71875,
+            159,
+            47.078125
+          ],
+          "scroll": true,
+          "client": 157,
+          "width": 157
+        },
+        {
+          "rect": [
+            198,
+            521.71875,
+            159,
+            47.078125
+          ],
+          "scroll": true,
+          "client": 157,
+          "width": 157
+        },
+        {
+          "rect": [
+            42,
+            658.578125,
+            149,
+            44
+          ],
+          "scroll": true,
+          "client": 147,
+          "width": 147
+        },
+        {
+          "rect": [
+            199,
+            658.578125,
+            149,
+            44
+          ],
+          "scroll": true,
+          "client": 147,
+          "width": 147
+        }
+      ],
+      "pending": [
+        26,
+        125,
+        168,
+        44
+      ],
+      "move": null,
+      "modal": [
+        8,
+        8,
+        374,
+        828
+      ],
+      "panel": [
+        8,
+        107.40625,
+        374,
+        629.171875
+      ],
+      "scroll": {
+        "current": 0,
+        "client": 475,
+        "height": 475,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          33,
+          132.40625,
+          324,
+          44
+        ],
+        [
+          33,
+          184.40625,
+          324,
+          44
+        ]
+      ],
+      "offers": 0,
+      "sockets": [
+        3,
+        2,
+        2
+      ],
+      "backgroundInert": true
+    },
+    {
+      "name": "D1440-reject-en",
+      "view": "D1440",
+      "state": "reject",
+      "lang": "en",
+      "gray": false,
+      "width": 1440,
+      "height": 1000,
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "baseline": "../DR-P3-CONCEPT-02/D1440-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "en",
+      "inner": [
+        1440,
+        1000,
+        1
+      ],
+      "controls": [
+        {
+          "name": "Cleave",
+          "rect": [
+            1129,
+            944,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Blast",
+          "rect": [
+            1177,
+            944,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Empty sub slot 2",
+          "rect": [
+            1225,
+            944,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Dash",
+          "rect": [
+            1273,
+            944,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Healing flask, 1 use left",
+          "rect": [
+            1321,
+            944,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Auto-main on",
+          "rect": [
+            1369,
+            944,
+            44,
+            44
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            42,
+            125,
+            168,
+            44
+          ],
+          "scroll": false,
+          "client": 166,
+          "width": 166
+        },
+        {
+          "rect": [
+            1129,
+            944,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1177,
+            944,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1225,
+            944,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1273,
+            944,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1321,
+            944,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1369,
+            944,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            979.46875,
+            213.90625,
+            55.53125,
+            44
+          ],
+          "scroll": false,
+          "client": 54,
+          "width": 54
+        },
+        {
+          "rect": [
+            405,
+            267.796875,
+            312,
+            44
+          ],
+          "scroll": false,
+          "client": 310,
+          "width": 310
+        },
+        {
+          "rect": [
+            723,
+            267.796875,
+            312,
+            44
+          ],
+          "scroll": false,
+          "client": 310,
+          "width": 310
+        },
+        {
+          "rect": [
+            414,
+            325.796875,
+            459,
+            49.78125
+          ],
+          "scroll": true,
+          "client": 457,
+          "width": 457
+        },
+        {
+          "rect": [
+            880,
+            328.6875,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            931,
+            328.6875,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            982,
+            328.6875,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            414,
+            393.578125,
+            510,
+            49.78125
+          ],
+          "scroll": true,
+          "client": 508,
+          "width": 508
+        },
+        {
+          "rect": [
+            931,
+            396.46875,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            982,
+            396.46875,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            414,
+            461.359375,
+            510,
+            49.78125
+          ],
+          "scroll": true,
+          "client": 508,
+          "width": 508
+        },
+        {
+          "rect": [
+            931,
+            464.25,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            982,
+            464.25,
+            44,
+            44
+          ],
+          "scroll": true,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            405,
+            552.03125,
+            312,
+            47.078125
+          ],
+          "scroll": true,
+          "client": 310,
+          "width": 310
+        },
+        {
+          "rect": [
+            723,
+            552.03125,
+            312,
+            47.078125
+          ],
+          "scroll": true,
+          "client": 310,
+          "width": 310
+        },
+        {
+          "rect": [
+            405,
+            605.109375,
+            312,
+            47.078125
+          ],
+          "scroll": true,
+          "client": 310,
+          "width": 310
+        },
+        {
+          "rect": [
+            723,
+            605.109375,
+            312,
+            47.078125
+          ],
+          "scroll": true,
+          "client": 310,
+          "width": 310
+        },
+        {
+          "rect": [
+            414,
+            734.96875,
+            612,
+            44
+          ],
+          "scroll": true,
+          "client": 610,
+          "width": 610
+        }
+      ],
+      "pending": [
+        42,
+        125,
+        168,
+        44
+      ],
+      "move": null,
+      "modal": [
+        24,
+        8,
+        1392,
+        984
+      ],
+      "panel": [
+        380,
+        187.015625,
+        680,
+        625.953125
+      ],
+      "scroll": {
+        "current": 0,
+        "client": 468,
+        "height": 468,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          405,
+          212.015625,
+          630,
+          47.78125
+        ],
+        [
+          405,
+          267.796875,
+          630,
+          44
+        ]
+      ],
+      "offers": 0,
+      "sockets": [
+        3,
+        2,
+        2
+      ],
+      "backgroundInert": true
+    },
+    {
+      "name": "M320-aim-vi",
+      "view": "M320",
+      "state": "aim",
+      "lang": "vi",
+      "gray": false,
+      "width": 320,
+      "height": 720,
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "baseline": "../DR-P3-CONCEPT-02/M320-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        320,
+        720,
+        1
+      ],
+      "controls": [
+        {
+          "name": "Liềm quét",
+          "rect": [
+            168,
+            571,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Chấn nổ",
+          "rect": [
+            216,
+            571,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Ô phụ 2 trống",
+          "rect": [
+            264,
+            571,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Lướt",
+          "rect": [
+            168,
+            619,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Bình hồi phục, còn 1 lượt dùng",
+          "rect": [
+            216,
+            619,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Tự đánh chính, đang bật",
+          "rect": [
+            264,
+            619,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Kéo vào đây để hủy",
+          "rect": [
+            168,
+            667,
+            140,
+            44
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            26,
+            125,
+            152,
+            44
+          ],
+          "scroll": false,
+          "client": 150,
+          "width": 150
+        },
+        {
+          "rect": [
+            168,
+            571,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            216,
+            571,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            264,
+            571,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            168,
+            619,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            216,
+            619,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            264,
+            619,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            168,
+            667,
+            140,
+            44
+          ],
+          "scroll": false,
+          "client": 138,
+          "width": 138
+        }
+      ],
+      "pending": [
+        26,
+        125,
+        152,
+        44
+      ],
+      "move": null,
+      "modal": null,
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false
+    },
+    {
+      "name": "L844safe-aim-en",
+      "view": "L844safe",
+      "state": "aim",
+      "lang": "en",
+      "gray": false,
+      "width": 844,
+      "height": 390,
+      "play": [
+        168,
+        60,
+        508,
+        312
+      ],
+      "baseline": "../../../evidence/DR-P1-REV2-REVIEW/L844-safe-pending-en.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        24,
+        10,
+        24
+      ],
+      "locale": "en",
+      "inner": [
+        844,
+        390,
+        1
+      ],
+      "controls": [
+        {
+          "name": "Cleave",
+          "rect": [
+            702,
+            182,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Blast",
+          "rect": [
+            750,
+            182,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Empty sub slot 2",
+          "rect": [
+            702,
+            230,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Dash",
+          "rect": [
+            750,
+            230,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Healing flask, 1 use left",
+          "rect": [
+            702,
+            278,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Auto-main on",
+          "rect": [
+            750,
+            278,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Drag here to cancel",
+          "rect": [
+            702,
+            326,
+            92,
+            44
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            36,
+            154,
+            120,
+            44
+          ],
+          "scroll": false,
+          "client": 118,
+          "width": 118
+        },
+        {
+          "rect": [
+            702,
+            182,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            750,
+            182,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            702,
+            230,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            750,
+            230,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            702,
+            278,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            750,
+            278,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            702,
+            326,
+            92,
+            44
+          ],
+          "scroll": false,
+          "client": 90,
+          "width": 90
+        }
+      ],
+      "pending": [
+        36,
+        154,
+        120,
+        44
+      ],
+      "move": [
+        38,
+        205,
+        116,
+        161
+      ],
+      "modal": null,
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false
+    },
+    {
+      "name": "D1440-aim-en",
+      "view": "D1440",
+      "state": "aim",
+      "lang": "en",
+      "gray": false,
+      "width": 1440,
+      "height": 1000,
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "baseline": "../DR-P3-CONCEPT-02/D1440-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "en",
+      "inner": [
+        1440,
+        1000,
+        1
+      ],
+      "controls": [
+        {
+          "name": "Cleave",
+          "rect": [
+            1129,
+            944,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Blast",
+          "rect": [
+            1177,
+            944,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Empty sub slot 2",
+          "rect": [
+            1225,
+            944,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Dash",
+          "rect": [
+            1273,
+            944,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Healing flask, 1 use left",
+          "rect": [
+            1321,
+            944,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Auto-main on",
+          "rect": [
+            1369,
+            944,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "Cancel · RMB / Esc",
+          "rect": [
+            997.8125,
+            942,
+            123.1875,
+            44
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            42,
+            125,
+            168,
+            44
+          ],
+          "scroll": false,
+          "client": 166,
+          "width": 166
+        },
+        {
+          "rect": [
+            1129,
+            944,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1177,
+            944,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1225,
+            944,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1273,
+            944,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1321,
+            944,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1369,
+            944,
+            44,
+            44
+          ],
+          "scroll": false,
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            997.8125,
+            942,
+            123.1875,
+            44
+          ],
+          "scroll": false,
+          "client": 121,
+          "width": 121
+        }
+      ],
+      "pending": [
+        42,
+        125,
+        168,
+        44
+      ],
+      "move": null,
+      "modal": null,
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false
+    }
+  ],
+  "corners": [
+    {
+      "view": "M320",
+      "position": "NW",
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "crop": [
+        8,
+        196,
+        170,
+        168
+      ],
+      "source": "baseline/M320-NW.png"
+    },
+    {
+      "view": "M320",
+      "position": "NE",
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "crop": [
+        142,
+        196,
+        170,
+        168
+      ],
+      "source": "baseline/M320-NE.png"
+    },
+    {
+      "view": "M320",
+      "position": "SW",
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "crop": [
+        8,
+        392,
+        170,
+        168
+      ],
+      "source": "baseline/M320-SW.png"
+    },
+    {
+      "view": "M320",
+      "position": "SE",
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "crop": [
+        142,
+        392,
+        170,
+        168
+      ],
+      "source": "baseline/M320-SE.png"
+    },
+    {
+      "view": "M390",
+      "position": "NW",
+      "play": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "crop": [
+        8,
+        196,
+        170,
+        168
+      ],
+      "source": "../../../evidence/DR-P1-REV2-REVIEW/M390-NW.png"
+    },
+    {
+      "view": "M390",
+      "position": "NE",
+      "play": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "crop": [
+        212,
+        196,
+        170,
+        168
+      ],
+      "source": "../../../evidence/DR-P1-REV2-REVIEW/M390-NE.png"
+    },
+    {
+      "view": "M390",
+      "position": "SW",
+      "play": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "crop": [
+        8,
+        516,
+        170,
+        168
+      ],
+      "source": "../../../evidence/DR-P1-REV2-REVIEW/M390-SW.png"
+    },
+    {
+      "view": "M390",
+      "position": "SE",
+      "play": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "crop": [
+        212,
+        516,
+        170,
+        168
+      ],
+      "source": "../../../evidence/DR-P1-REV2-REVIEW/M390-SE.png"
+    },
+    {
+      "view": "D1440",
+      "position": "NW",
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "crop": [
+        24,
+        196,
+        170,
+        168
+      ],
+      "source": "../../../evidence/DR-P1-REV2-REVIEW/D1440-NW.png"
+    },
+    {
+      "view": "D1440",
+      "position": "NE",
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "crop": [
+        1246,
+        196,
+        170,
+        168
+      ],
+      "source": "../../../evidence/DR-P1-REV2-REVIEW/D1440-NE.png"
+    },
+    {
+      "view": "D1440",
+      "position": "SW",
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "crop": [
+        24,
+        760,
+        170,
+        168
+      ],
+      "source": "../../../evidence/DR-P1-REV2-REVIEW/D1440-SW.png"
+    },
+    {
+      "view": "D1440",
+      "position": "SE",
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "crop": [
+        1246,
+        760,
+        170,
+        168
+      ],
+      "source": "../../../evidence/DR-P1-REV2-REVIEW/D1440-SE.png"
+    }
+  ],
+  "comparisons": [
+    {
+      "view": "M320",
+      "suffix": "pending-compare",
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M390",
+      "suffix": "pending-compare",
+      "play": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "L844",
+      "suffix": "pending-compare",
+      "play": [
+        144,
+        60,
+        556,
+        322
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "L844safe",
+      "suffix": "pending-compare",
+      "play": [
+        168,
+        60,
+        508,
+        312
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "D1440",
+      "suffix": "pending-compare",
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M320",
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M320",
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M320",
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M320",
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M390",
+      "play": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M390",
+      "play": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M390",
+      "play": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M390",
+      "play": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "D1440",
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "D1440",
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "D1440",
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "D1440",
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "changedPixels": 0
+    }
+  ]
+}

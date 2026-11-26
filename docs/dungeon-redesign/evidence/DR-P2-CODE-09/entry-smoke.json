@@ -1,0 +1,43 @@
+{
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/157.0.8103.80",
+    "revision": "@5cb0fce6746acfc926045c45b23d811d479c49b9",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "jsVersion": "15.7.112.43"
+  },
+  "entries": {
+    "dungeon-p1": {
+      "phase": "playing",
+      "seed": 808,
+      "canvas": true,
+      "stones": 0,
+      "p2": false,
+      "storageUse": [],
+      "chapter": null
+    },
+    "dungeon-p3": {
+      "phase": "playing",
+      "seed": 808,
+      "canvas": true,
+      "stones": 0,
+      "p2": false,
+      "storageUse": [],
+      "chapter": "Độ sâu 01 / 09Cửa Boss khóa · 0%"
+    },
+    "dungeon-p2": {
+      "phase": "playing",
+      "seed": 808,
+      "canvas": true,
+      "stones": 2,
+      "p2": true,
+      "storageUse": [],
+      "chapter": "Độ sâu 01 / 09Cửa Boss khóa · 0%"
+    },
+    "arena": {
+      "canvas": true,
+      "title": "Đánh thức vòng ấn.",
+      "dungeon": false
+    }
+  }
+}

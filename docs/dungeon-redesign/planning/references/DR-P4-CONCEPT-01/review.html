@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Void Archer · Concept rev1</title>
+<style>
+:root{color-scheme:dark;background:#0c101a;color:#eef0f5;font:16px system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;padding:24px}main{width:min(100%,1120px);margin:auto}
+header{margin-bottom:20px}h1{font:600 clamp(30px,5vw,52px) Georgia,serif;letter-spacing:-.035em;margin:4px 0 8px}
+p{margin:0;color:#b7b9cf;line-height:1.5}.tag{color:#c9b5fa;font-size:.85rem}
+form{display:flex;align-items:end;flex-wrap:wrap;gap:12px;padding:14px 0;border-block:1px solid #393244}
+label{display:grid;gap:6px;font-size:.875rem}.check{display:flex;align-items:center;min-height:42px}
+button,select{min-height:42px;background:#222033;color:#f7f0ff;border:1px solid #665a7a;border-radius:5px;padding:0 12px;font:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #c399ff;outline-offset:2px}
+.tick{display:flex;align-items:center;gap:10px;margin:14px 0}.tick input{width:min(100%,520px)}
+output{display:block;margin:0 0 12px;color:#decff6}.pair{display:flex;flex-wrap:wrap;align-items:flex-start;gap:20px}
+figure{margin:0;max-width:100%}figcaption{color:#b7b9cf;font-size:.875rem;margin-bottom:8px}
+canvas,img{display:block;max-width:100%;height:auto;border:1px solid #36304a}
+img{width:275px}a{color:#d8baff}.art{margin:20px 0}.art img{width:min(100%,860px);margin-top:12px}
+[hidden]{display:none}
+</style>
+</head>
+<body><main>
+<header><div class="tag">DR-P4-ARCHER-T01 · REV1 · CONCEPT</div><h1>Void Archer</h1>
+<p>Ảnh ghép trên capture phòng Boss, seed 808. Tua từng tick để xem lúc báo, phát và hồi đòn.</p></header>
+<form id="controls">
+<label>Cảnh <select id="scene"><option>M320</option><option selected>M390</option><option>L844</option><option>D1440</option><option value="gate">Cửa đóng · 390</option><optgroup label="Sát góc · 390"><option>M390-NW</option><option>M390-NE</option><option>M390-SW</option><option>M390-SE</option></optgroup><optgroup label="Sát góc · 1440"><option>D1440-NW</option><option>D1440-NE</option><option>D1440-SW</option><option>D1440-SE</option></optgroup></select></label>
+<label>Đòn <select id="pattern"><option value="fan">Quạt tên</option><option value="lanes" selected>Ngắm đường</option><option value="burst">Liên xạ</option></select></label>
+<label class="check"><input type="checkbox" id="crowd"> 5 tiếp viện</label>
+<label class="check"><input type="checkbox" id="gray"> Thang xám</label>
+<label class="check"><input type="checkbox" id="extra"> D04 +1 đạn</label>
+<button type="button" id="play">Chạy từ đầu</button>
+</form>
+<div class="tick"><button type="button" id="back" aria-label="Lùi một tick">−1</button><input type="range" min="0" max="140" value="26" id="tick" aria-label="Tick concept"><button type="button" id="forward" aria-label="Tiến một tick">+1</button></div>
+<output id="report" aria-live="polite">Đang mở capture.</output>
+<div class="pair">
+<figure><figcaption>Ảnh ghép concept Void Archer</figcaption><canvas id="view" width="390" height="844"></canvas></figure>
+<figure><figcaption>Chain Warden · ảnh P2 đã nghiệm thu · 390</figcaption><img src="layers/P2-baseline.webp" alt="Trận Chain Warden, Player và năm Grunt trong bản P2"></figure>
+</div>
+<details class="art"><summary>Tư thế nguồn · bốn hướng đứng và bốn tư thế chiến đấu</summary><img src="void-archer-v1.png" alt="Tám tư thế concept Void Archer"></details>
+</main>
+<script src="scenes.js"></script><script src="crops.js"></script><script src="review.js"></script>
+</body></html>

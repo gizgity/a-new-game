@@ -1,0 +1,648 @@
+
+import { t, type Locale, type TranslationKey } from '../i18n';
+import { DUNGEON_MAIN } from '../game/config/dungeonActions';
+import { DUNGEON_CLEAR } from '../game/config/dungeonEncounters';
+import { DUNGEON_BUILD, DUNGEON_REWARDS, type SkillId, type SupportId } from '../game/config/dungeonResolution';
+import { editDungeonBuild, type DungeonBuild, type DungeonBuildCommand, type DungeonBuildSlot, type DungeonSlotId,
+  type DungeonSocket, type DungeonSupportCopy } from '../game/dungeon/build';
+import type { DungeonFixtureRun } from '../game/dungeon/fixtureRun';
+import { D } from '../game/dungeon/geometry';
+import { resolveDungeonSkill, resolveDungeonSlotStats, type DungeonSkillStats } from '../game/dungeon/skillStats';
+import { format, itemInfo, itemName, p3Glyph, slotNames } from './DungeonP3Hud';
+
+type EditPayload<T = DungeonBuildCommand> = T extends DungeonBuildCommand
+  ? Pick<T, Exclude<keyof T, 'token' | 'runId' | 'nodeId' | 'window' | 'expectedBuildRev'>> : never;
+type PanelKind = 'map' | 'pause' | 'draft';
+type ItemId = SkillId | SupportId;
+type BagTab = 'skills' | 'supports' | 'upgrades';
+type BuildPreview = { command: DungeonBuildCommand; build: DungeonBuild };
+type BuildEditor = {
+  preview: (payload: EditPayload) => BuildPreview | null;
+  commit: (preview: BuildPreview) => void;
+  showDelta: (parent: HTMLElement, preview: BuildPreview, onlySlot?: DungeonSlotId) => void;
+};
+type Picker = { dialog: HTMLDialogElement; body: HTMLElement; position: () => void };
+type PanelRun = Pick<DungeonFixtureRun, 'state' | 'draftWindow' | 'lastError' | 'progressSnapshot' | 'claim' | 'edit' | 'nodeStats'> & {
+  readonly buildWindow?: DungeonBuildCommand['window'] | null;
+};
+
+const errors: Record<string, TranslationKey> = {
+  'wrong-session': 'p3ErrorSession', 'wrong-window': 'p3ErrorWindow', 'stale-revision': 'p3ErrorRevision',
+  'not-owned': 'p3ErrorNotOwned', 'already-owned': 'p3ErrorNotOwned', 'wrong-location': 'p3ErrorLocation',
+  'invalid-slot': 'p3ErrorSlot', 'wrong-role': 'p3ErrorRole', 'invalid-socket': 'p3ErrorSocket',
+  'empty-slot': 'p3ErrorEmpty', incompatible: 'p3ErrorCompatibility', 'duplicate-type': 'p3ErrorDuplicate',
+  occupied: 'p3ErrorOccupied', 'insufficient-shards': 'p3ErrorShards', 'max-level': 'p3ErrorLevel',
+  'copy-equipped': 'p3ErrorEquipped', 'already-claimed': 'p3ErrorClaimed', 'not-offered': 'p3ErrorOffer',
+  'wrong-claim': 'p3ErrorOffer', 'checkpoint-write': 'dungeonFixtureRetry',
+};
+
+const bagTabs: Record<BagTab, TranslationKey> = {
+  skills: 'p3Build', supports: 'p3BagSupports', upgrades: 'p3BagUpgrades',
+};
+
+function socketLabel({slotId, socketIndex}: DungeonSocket) {
+  return format('p3SocketTarget', t(slotNames[slotId]), format('p3Socket', socketIndex + 1));
+}
+
+function groupSupports(copies: readonly DungeonSupportCopy[]) {
+  const groups = new Map<SupportId, DungeonSupportCopy[]>();
+  for (const copy of copies) {
+    const group = groups.get(copy.supportId) ?? [];
+    group.push(copy);
+    groups.set(copy.supportId, group);
+  }
+  return groups;
+}
+
+function node<K extends keyof HTMLElementTagNameMap>(tag: K, parent: HTMLElement, css?: string) {
+  const element = document.createElement(tag);
+  if (css) element.className = css;
+  parent.append(element);
+  return element;
+}
+function caption(parent: HTMLElement, title: string, detail: string) {
+  const body = node('span', parent);
+  node('b', body).textContent = title;
+  node('small', body).textContent = detail;
+}
+function button(parent: HTMLElement, text: string, click: () => void, key: string, css?: string) {
+  const element = node('button', parent, css);
+  element.type = 'button';
+  element.textContent = text;
+  element.dataset.panelFocus = key;
+  element.addEventListener('click', click);
+  return element;
+}
+function meter(parent: HTMLElement, label: string, value: number, mark: number) {
+  const track = node('div', parent, 'p3-progress');
+  const reading = node('div', track);
+  node('span', reading).textContent = label;
+  node('b', reading).textContent = Math.round(value * 100) + '%';
+  const fill = node('div', track, 'p3-progress-track');
+  node('i', fill).style.width = Math.min(100, value * 100) + '%';
+  node('em', fill).style.left = mark * 100 + '%';
+}
+function describe(stats: DungeonSkillStats | null) {
+  if (!stats) return [];
+  const values: [TranslationKey, number][] = [
+    ['p3Damage', stats.damage],
+    ['p3Cadence', 'interval' in stats.timing ? stats.interval : 0],
+    ['p3Cooldown', 'cooldown' in stats.timing ? stats.timing.cooldown : 0],
+    ['p3Radius', stats.radius / D], ['p3Duration', stats.duration], ['p3Shield', stats.shield], ['p3Slow', stats.slow],
+    ['p3Projectiles', stats.volley?.count ?? 0], ['p3Pierce', stats.volley?.pierce ?? 0],
+    ['p3Hops', stats.volley?.hops ?? 0], ['p3Echo', Number(stats.echo)],
+  ];
+  return values;
+}
+
+function statValue(key: TranslationKey, value: number) {
+  if (key === 'p3Echo') return value ? '✓' : '–';
+  const percent = key === 'p3Slow' || key === 'p3BossSlow';
+  const number = new Intl.NumberFormat(document.documentElement.lang, {maximumFractionDigits: 2});
+  const formatted = number.format(percent ? value * 100 : value);
+  if (percent) return formatted + '%';
+  if (['p3Cadence', 'p3Cooldown', 'p3Duration', 'p3SkillWindup', 'p3SkillRecovery'].includes(key)) return format('p3Seconds', formatted);
+  if (['p3Radius', 'p3SkillRange', 'p3SkillBeam'].includes(key)) return formatted + ' D';
+  if (key === 'p3VolleySpeed') return formatted + ' D/s';
+  return formatted;
+}
+
+export class DungeonP3Panel {
+  private kind: PanelKind | null = null;
+  private showBuild = false;
+  private award: ItemId | null = null;
+  private showBag = false;
+  private bagTab: BagTab = 'skills';
+  private readonly sheet: HTMLElement;
+  private readonly glyph;
+  private readonly stash = document.createDocumentFragment();
+  private origin: HTMLElement | null = null;
+
+  constructor(private readonly backdrop: HTMLElement, asset: (path: string) => string,
+    private readonly onClose: () => void, private readonly onLocale: (locale: Locale) => void,
+    private readonly onEdit: () => void, private readonly showFixtureActions: (host: HTMLElement) => void) {
+    this.glyph = p3Glyph(asset);
+    this.sheet = node('article', backdrop, 'p3-sheet');
+    this.sheet.tabIndex = -1;
+    this.sheet.style.setProperty('--p3-header', 'url("' + asset('assets/dungeon/p3/panel-header-v1.webp') + '")');
+    backdrop.addEventListener('keydown', event => {
+      if (!this.kind) return;
+      if (this.sheet.querySelector('.p3-picker[open]')) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        this.sheet.querySelector<HTMLButtonElement>('[data-panel-focus="close"]:not(:disabled)')?.click();
+      }
+      if (event.key !== 'Tab') return;
+      const controls = [...this.sheet.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')];
+      const first = controls[0], last = controls.at(-1);
+      if (!first || !last) return;
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === this.sheet)) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault(); first.focus();
+      }
+    });
+  }
+
+  reset() {
+    this.showBuild = false;
+    this.showBag = false;
+    this.bagTab = 'skills';
+    this.award = null;
+    this.sheet.scrollTop = 0;
+  }
+
+  render(kind: PanelKind | null, run: PanelRun | null, token: string | undefined, mapHost: HTMLElement) {
+    this.sheet.querySelector<HTMLDialogElement>('.p3-picker[open]')?.close();
+    const previous = this.kind;
+    this.kind = kind;
+    this.sheet.hidden = !kind;
+    if (!kind) {
+      if (previous) {
+        this.stash.append(mapHost);
+        this.sheet.replaceChildren();
+        this.origin?.focus({ preventScroll: true });
+        this.origin = null;
+        this.reset();
+      }
+      this.backdrop.removeAttribute('role');
+      this.backdrop.removeAttribute('aria-modal');
+      return;
+    }
+    if (!previous) this.origin = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const oldFocus = document.activeElement instanceof HTMLElement ? document.activeElement.dataset.panelFocus : undefined;
+    const scroll = this.sheet.scrollTop;
+    this.stash.append(mapHost);
+    this.sheet.replaceChildren();
+    this.backdrop.setAttribute('role', 'dialog');
+    this.backdrop.setAttribute('aria-modal', 'true');
+    this.backdrop.setAttribute('aria-labelledby', 'p3-panel-title');
+    const pending = run?.state.pending;
+    const protectedBoss = kind === 'draft' && pending?.kind === 'boss';
+    const build = run?.state.build;
+    const header = node('header', this.sheet, 'p3-sheet-header');
+    const title = node('h2', header);
+    title.id = 'p3-panel-title';
+    title.textContent = t(this.showBuild && kind !== 'map' ? (this.showBag ? 'p3Bag' : 'p3Loadout') : kind === 'map' ? 'dungeonMap' :
+      kind === 'pause' ? 'pause' : pending?.kind === 'boss' ? 'p3DraftBoss' : 'p3DraftMid');
+    if (kind !== 'map') {
+      const pauseHint = run?.buildWindow === 'prepare' ? 'p2SkillReviewHint' : 'p3PauseHint';
+      node('small', header).textContent = this.showBuild && build ? format('p3BuildShards', build.shards) :
+        t(kind === 'pause' ? pauseHint : pending ? 'p3DraftHint' : 'dungeonFixtureReceived');
+    }
+    const close = button(header, '×', this.onClose, 'close');
+    close.disabled = protectedBoss;
+    close.setAttribute('aria-label', t('p3Close'));
+
+    function rerender(panel: DungeonP3Panel) { panel.render(kind, run, token, mapHost); }
+    const changeTab = (value: boolean) => {
+      this.showBuild = value;
+      this.sheet.scrollTop = 0;
+      rerender(this);
+    };
+    if (kind === 'map') {
+      const progress = run?.progressSnapshot(true);
+      const atlas = node('div', this.sheet, 'p3-atlas');
+      atlas.append(mapHost);
+      mapHost.hidden = false;
+      if (run && progress) {
+        const mapText = node('div', atlas);
+        node('b', mapText).textContent = format('p3Depth', run.state.depth, DUNGEON_REWARDS.finalDepth);
+        const status = mapHost.getAttribute('data-gate-label');
+        if (status) node('b', mapText).textContent = status;
+        meter(this.sheet, t('p3GateMeter'), progress.killed / progress.totalKill, DUNGEON_CLEAR.killPercent / 100);
+        meter(this.sheet, t('p3EliteMeter'), progress.earnedElite / progress.totalElite, DUNGEON_CLEAR.elitePercent / 100);
+      }
+    } else {
+      if (build) {
+        const tabs = node('nav', this.sheet, 'p3-tabs');
+        button(tabs, t(kind === 'pause' ? 'p3Settings' : 'p3Reward'), () => changeTab(false), 'tab-first')
+          .setAttribute('aria-current', String(!this.showBuild));
+        tabs.classList.add('p3-main-tabs');
+        for (const bag of [false, true]) {
+          button(tabs, t(bag ? 'p3Bag' : 'p3Loadout'), () => {
+            this.showBag = bag;
+            changeTab(true);
+          }, bag ? 'tab-bag' : 'tab-build').setAttribute('aria-current', String(this.showBuild && this.showBag === bag));
+        }
+      }
+      if (this.showBuild && run && token) this.renderBuild(run, token, () => rerender(this));
+      else if (kind === 'draft' && run && token) this.renderReward(run, token, () => rerender(this));
+      else {
+        node('strong', this.sheet).textContent = t('language');
+        const locales = node('div', this.sheet, 'p3-locales');
+        for (const locale of ['vi', 'en'] as const) {
+          const choice = button(locales, t(locale === 'vi' ? 'p3Vietnamese' : 'p3English'), () => this.onLocale(locale), locale);
+          choice.setAttribute('aria-pressed', String(document.documentElement.lang === locale));
+        }
+        button(this.sheet, t('resume'), this.onClose, 'resume', 'p3-primary');
+        this.showFixtureActions(this.sheet);
+      }
+    }
+    this.sheet.scrollTop = scroll;
+    if (!previous) this.sheet.focus({ preventScroll: true });
+    else if (oldFocus) {
+      const target = [...this.sheet.querySelectorAll<HTMLElement>('[data-panel-focus]')].find(element =>
+        element.dataset.panelFocus === oldFocus && !element.matches(':disabled'));
+      const tab = this.sheet.querySelector<HTMLElement>('[data-bag-tabs] [aria-current="true"]');
+      (target ?? tab ?? this.sheet).focus({ preventScroll: true });
+    }
+  }
+
+  private renderReward(run: PanelRun, token: string, redraw: () => void) {
+    const {pending, build, runId, nodeId} = run.state;
+    const window = run.draftWindow;
+    if (!pending || !window) {
+      button(this.sheet, t('resume'), this.onClose, 'resume', 'p3-primary');
+      return;
+    }
+    const offers = node('div', this.sheet, 'p3-offers');
+    for (const id of pending.offers) {
+      const offer = button(offers, '', () => { this.award = id; redraw(); }, id, 'p3-offer');
+      offer.dataset.fixtureOffer = id;
+      offer.setAttribute('aria-pressed', String(this.award === id));
+      const seal = node('span', offer, 'p3-offer-seal');
+      seal.append(this.glyph(id));
+      caption(offer, itemName(id), itemInfo(id));
+    }
+    if (run.lastError) this.showError(run.lastError);
+    const selectedId = this.award;
+    const claim = button(this.sheet, selectedId ? format('p3Take', itemName(selectedId)) : t('p3DraftHint'), () => {
+      if (!selectedId) return;
+      run.claim({token, runId, nodeId, window, expectedBuildRev: build.buildRev, claimId: pending.claimId, selectedId});
+      if (!run.lastError) { this.award = null; this.showBuild = true; this.onEdit(); }
+      redraw();
+    }, 'claim', 'p3-primary');
+    claim.dataset.claim = '';
+    claim.disabled = !selectedId;
+  }
+
+  private showError(error: string) {
+    const warning = node('p', this.sheet, 'p3-error');
+    warning.setAttribute('role', 'status');
+    warning.textContent = t(errors[error] ?? 'dungeonFixtureRejected');
+  }
+
+  private renderBuild(run: PanelRun, token: string, redraw: () => void) {
+    const {build, runId, nodeId} = run.state;
+    const window = run.buildWindow ?? run.draftWindow;
+    if (run.lastError) this.showError(run.lastError);
+    const editor: BuildEditor | null = window ? {
+      preview: payload => {
+        const context = {token, runId, nodeId, window};
+        const command = {...context, ...payload, expectedBuildRev: build.buildRev};
+        const result = editDungeonBuild(build, context, command);
+        return result.ok && result.changed ? {command, build: result.build} : null;
+      },
+      commit: preview => {
+        run.edit(preview.command);
+        if (!run.lastError) this.onEdit();
+        redraw();
+      },
+      showDelta: (parent, preview, onlySlot) => {
+        for (const slot of build.slots) {
+          if (!onlySlot || slot.slotId === onlySlot) this.renderDelta(parent, slot.slotId, build, preview.build, run, !onlySlot);
+        }
+      },
+    } : null;
+    if (this.showBag) this.renderBag(build, editor, redraw, run);
+    else this.renderSlots(build, editor, run);
+    if (!editor) node('p', this.sheet).textContent = t('p3ReadOnly');
+    if (!(this.kind === 'draft' && run.state.pending?.kind === 'boss')) {
+      button(this.sheet, t('resume'), this.onClose, 'resume', 'p3-primary');
+    }
+  }
+
+  private renderSlots(build: DungeonBuild, editor: BuildEditor | null, run: PanelRun) {
+    const slots = node('div', this.sheet, 'p3-slots');
+    for (const slot of build.slots) {
+      const row = node('div', slots, 'p3-slot');
+      const slotLabel = t(slotNames[slot.slotId]);
+      const header = node('div', row, 'p3-slot-title-row');
+      const pick = button(header, '', () => {
+        if (editor) this.pickActive(pick, build, slot, editor);
+      }, slot.slotId, 'p3-slot-choice');
+      pick.disabled = !editor;
+      pick.setAttribute('aria-haspopup', 'dialog');
+      if (slot.activeId) pick.append(this.glyph(slot.activeId));
+      caption(pick, slot.activeId ? itemName(slot.activeId) : t('p3Empty'), format('p3Level', slotLabel, slot.level));
+      if (slot.activeId) this.skillDetailsButton(header, build, slot.activeId, run, slot, 'details-' + slot.slotId);
+      const sockets = node('div', row, 'p3-slot-sockets');
+      sockets.setAttribute('aria-label', t('p3BagSupports'));
+      const count = slot.slotId === 'main' ? DUNGEON_BUILD.mainSockets : DUNGEON_BUILD.auxSockets;
+      for (let socketIndex = 0; socketIndex < count; socketIndex++) {
+        const to = {slotId: slot.slotId, socketIndex};
+        const current = build.copies.find(copy => copy.location !== 'bag' &&
+          copy.location.slotId === slot.slotId && copy.location.socketIndex === socketIndex);
+        const socket = button(sockets, current ? '' : slot.activeId ? '+' : '–', () => {
+          if (editor && slot.activeId) this.pickSupport(socket, build, to, slot.activeId, current, editor);
+          else if (current && slot.activeId) this.openPicker(socket, itemName(slot.activeId) + ' · ' + socketLabel(to),
+            picker => this.equippedSupportCard(picker.body, current));
+        }, slot.slotId + '.' + socketIndex, 'p3-socket');
+        socket.disabled = !slot.activeId || !editor && !current;
+        socket.setAttribute('aria-haspopup', 'dialog');
+        socket.setAttribute('aria-label', socketLabel(to) + ' · ' + (current ? itemName(current.supportId) : t('p3Empty')));
+        if (current) {
+          socket.append(this.glyph(current.supportId));
+          node('small', socket).textContent = itemName(current.supportId);
+        }
+      }
+      if (!slot.activeId && editor) node('small', row).textContent = t('p3BagEquipFirst');
+    }
+  }
+
+  private equippedSupportCard(parent: HTMLElement, current: DungeonSupportCopy) {
+    const equipped = node('div', parent, 'p3-equipped-card');
+    equipped.append(this.glyph(current.supportId));
+    caption(equipped, format('p3CurrentSupport', itemName(current.supportId)), itemInfo(current.supportId));
+  }
+
+  private skillDetailsButton(parent: HTMLElement, build: DungeonBuild, id: SkillId, run: PanelRun,
+    slot: DungeonBuildSlot | undefined, key: string) {
+    const trigger = button(parent, t('p3SkillDetails'), () => {
+      const stats = slot ? resolveDungeonSlotStats(build, slot.slotId, run.nodeStats) : resolveDungeonSkill(id, 1, [], run.nodeStats);
+      if (!stats) return;
+      this.openPicker(trigger, itemName(id), picker => {
+        const body = picker.body;
+        node('strong', body).textContent = slot ? format('p3Level', t(slotNames[slot.slotId]), slot.level) :
+          format('p3Level', t('p3Reserve'), 1);
+        node('p', body).textContent = itemInfo(id);
+        const values = new Map(describe(stats));
+        values.delete('p3Damage');
+        values.set(stats.volley ? 'p3DamagePerProjectile' : id === 'A4' || id === 'A6' ? 'p3DamagePerTick' : 'p3Damage', stats.damage);
+        values.set('p3Cadence', stats.interval);
+        values.set('p3SkillRange', stats.timing.range / D);
+        values.set('p3SkillWindup', stats.timing.windup);
+        values.set('p3SkillRecovery', stats.timing.recovery);
+        values.set('p3SkillBeam', stats.beamWidth / D);
+        values.set('p3BossSlow', stats.bossSlow);
+        if (stats.volley) values.set('p3VolleySpeed', stats.volley.speed / D);
+        const list = node('dl', body, 'p3-details-stats');
+        for (const [label, value] of values) {
+          if (!value && !(stats.volley && (label === 'p3Pierce' || label === 'p3Hops'))) continue;
+          node('dt', list).textContent = t(label);
+          node('dd', list).textContent = statValue(label, value);
+        }
+        if (id === 'A2' && stats.volley) {
+          const {hops, pierce} = stats.volley;
+          const rule = hops && pierce ? format('p3ChainOrder', hops, pierce) : hops ? format('p3ChainOnly', hops) :
+            pierce ? format('p3PierceOnly', pierce) : '';
+          if (rule) node('p', body, 'p3-details-rule').textContent = rule;
+        }
+        if (!slot) return;
+        const equipped = build.copies.filter(copy => copy.location !== 'bag' && copy.location.slotId === slot.slotId);
+        if (!equipped.length) return;
+        node('strong', body).textContent = t('p3BagSupports');
+        for (const copy of equipped) {
+          const row = node('div', body, 'p3-equipped-card');
+          row.append(this.glyph(copy.supportId));
+          caption(row, itemName(copy.supportId), itemInfo(copy.supportId));
+        }
+      });
+    }, key);
+    trigger.setAttribute('aria-label', t('p3SkillDetails') + ' · ' + itemName(id));
+    trigger.setAttribute('aria-haspopup', 'dialog');
+  }
+
+  private openPicker(trigger: HTMLElement, title: string, render: (picker: Picker) => void) {
+    const dialog = node('dialog', this.sheet, 'p3-picker');
+    const header = node('header', dialog, 'p3-picker-header');
+    const heading = node('h3', header);
+    heading.id = 'p3-picker-title';
+    heading.textContent = title;
+    dialog.setAttribute('aria-labelledby', heading.id);
+    button(header, '×', () => dialog.close(), 'picker-close').setAttribute('aria-label', t('p3Close'));
+    const body = node('div', dialog, 'p3-picker-body');
+    const position = () => {
+      const anchor = trigger.getBoundingClientRect();
+      const width = dialog.offsetWidth;
+      const right = anchor.right + 8;
+      const left = right + width <= window.innerWidth - 8 ? right : anchor.left - width - 8;
+      dialog.style.setProperty('--picker-left', Math.min(window.innerWidth - width - 8, Math.max(8, left)) + 'px');
+      dialog.style.setProperty('--picker-top', Math.max(8, Math.min(anchor.top, window.innerHeight - dialog.offsetHeight - 8)) + 'px');
+    };
+    dialog.addEventListener('close', () => {
+      window.removeEventListener('resize', position);
+      dialog.remove();
+    }, {once: true});
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const bounds = dialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+    });
+    render({dialog, body, position});
+    trigger.focus({preventScroll: true});
+    dialog.showModal();
+    position();
+    window.addEventListener('resize', position);
+    dialog.querySelector<HTMLElement>('[data-panel-focus="cancel-edit"]')?.focus({preventScroll: true});
+  }
+
+  private confirmEdit({dialog, body, position}: Picker, title: string, details: string[], preview: BuildPreview,
+    editor: BuildEditor, back: () => void) {
+    body.replaceChildren();
+    node('strong', body).textContent = title;
+    for (const detail of details) node('p', body, 'p3-picker-impact').textContent = detail;
+    editor.showDelta(body, preview);
+    const actions = node('div', body, 'p3-picker-actions');
+    const cancel = button(actions, t('p3CancelEdit'), back, 'cancel-edit');
+    button(actions, t('p3Apply'), () => {
+      dialog.close();
+      editor.commit(preview);
+    }, 'apply', 'p3-primary');
+    body.scrollTop = 0;
+    if (dialog.open) {
+      position();
+      cancel.focus({preventScroll: true});
+    }
+  }
+
+  private pickActive(trigger: HTMLElement, build: DungeonBuild, slot: DungeonBuildSlot, editor: BuildEditor) {
+    const slotLabel = t(slotNames[slot.slotId]);
+    this.openPicker(trigger, format('p3PickActive', slotLabel), picker => {
+      const showChoices = () => {
+        picker.body.replaceChildren();
+        for (const id of build.ownedActives) {
+          if (Object.hasOwn(DUNGEON_MAIN, id) !== (slot.slotId === 'main')) continue;
+          const source = build.slots.find(other => other.activeId === id);
+          const preview = editor.preview({kind: 'equip', slotId: slot.slotId, activeId: id});
+          const option = button(picker.body, '', () => {
+            if (!preview) return;
+            const details = this.activeImpact(build, slot, source, preview);
+            if (details.length) this.confirmEdit(picker, format('p3Equip', itemName(id), slotLabel), details, preview, editor, showChoices);
+            else {
+              picker.dialog.close();
+              editor.commit(preview);
+            }
+          }, id, 'p3-picker-choice');
+          option.disabled = !preview;
+          option.append(this.glyph(id));
+          caption(option, itemName(id), source === slot ? t('p3Equipped') :
+            source ? format('p3EquippedAt', t(slotNames[source.slotId])) + ' · ' + itemInfo(id) : itemInfo(id));
+        }
+        if (!picker.body.childElementCount) node('p', picker.body).textContent = t('p3BagEmpty');
+        if (picker.dialog.open) {
+          picker.position();
+          picker.body.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus();
+        }
+      };
+      showChoices();
+    });
+  }
+
+  private activeImpact(build: DungeonBuild, destination: DungeonBuildSlot, source: DungeonBuildSlot | undefined,
+    preview: BuildPreview) {
+    const details = [];
+    if (source && source !== destination) {
+      const sourceLabel = t(slotNames[source.slotId]), targetLabel = t(slotNames[destination.slotId]);
+      details.push(destination.activeId ?
+        format('p3SwapSlots', targetLabel, sourceLabel) : format('p3VacateSlot', sourceLabel));
+    }
+    build.copies.forEach((copy, index) => {
+      if (copy.location !== 'bag' && preview.build.copies[index].location === 'bag') {
+        details.push(format('p3ReturnFrom', itemName(copy.supportId), socketLabel(copy.location)));
+      }
+    });
+    return details;
+  }
+
+  private pickSupport(trigger: HTMLElement, build: DungeonBuild, to: DungeonSocket, activeId: SkillId,
+    current: DungeonSupportCopy | undefined, editor: BuildEditor) {
+    this.openPicker(trigger, itemName(activeId) + ' · ' + socketLabel(to), picker => {
+      const showChoices = () => {
+        picker.body.replaceChildren();
+        if (current) {
+          this.equippedSupportCard(picker.body, current);
+          const preview = editor.preview({kind: 'move', copyId: current.copyId, from: to, to: 'bag'});
+          if (preview) button(picker.body, format('p3Remove', itemName(current.supportId)), () => {
+            picker.dialog.close();
+            editor.commit(preview);
+          }, 'remove');
+        }
+        const groups = groupSupports(build.copies.filter(copy => copy !== current));
+        const candidates = [...groups.values()].flatMap(copies => {
+          const stored = copies.filter(copy => copy.location === 'bag');
+          return [...stored.slice(0, 1), ...copies.filter(copy => copy.location !== 'bag')];
+        }).sort((a, b) => Number(b.location === 'bag') - Number(a.location === 'bag'));
+        let hasOptions = false;
+        for (const copy of candidates) {
+          const from = copy.location;
+          const preview = editor.preview({kind: 'move', copyId: copy.copyId, from, to, replaceCopyId: current?.copyId});
+          if (!preview) continue;
+          hasOptions = true;
+          const name = itemName(copy.supportId);
+          const location = from === 'bag' ?
+            format('p3BagCopies', groups.get(copy.supportId)!.filter(candidate => candidate.location === 'bag').length) :
+            format('p3EquippedAt', socketLabel(from));
+          const option = button(picker.body, '', () => {
+            const details = [];
+            if (from !== 'bag') details.push(format('p3MoveFrom', name, socketLabel(from), socketLabel(to)));
+            if (current) details.push(format('p3ReturnFrom', itemName(current.supportId), socketLabel(to)));
+            if (details.length) this.confirmEdit(picker, format('p3Equip', name, socketLabel(to)), details, preview, editor, showChoices);
+            else {
+              picker.dialog.close();
+              editor.commit(preview);
+            }
+          }, copy.copyId, 'p3-picker-choice');
+          option.append(this.glyph(copy.supportId));
+          caption(option, name, location);
+          const delta = node('span', option.lastElementChild as HTMLElement, 'p3-choice-preview');
+          editor.showDelta(delta, preview, to.slotId);
+          if (delta.childElementCount) delta.setAttribute('aria-label', t('p3ChangePreview'));
+        }
+        if (!hasOptions) node('p', picker.body).textContent = t('p3NoMatchingSupports');
+        if (picker.dialog.open) {
+          picker.position();
+          picker.body.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus();
+        }
+      };
+      showChoices();
+    });
+  }
+
+  private renderBag(build: DungeonBuild, editor: BuildEditor | null, redraw: () => void, run: PanelRun) {
+    node('strong', this.sheet).textContent = format('p3OwnedSkills', build.ownedActives.length);
+    const tabs = node('nav', this.sheet, 'p3-tabs p3-bag-tabs');
+    tabs.dataset.bagTabs = '';
+    for (const tab of Object.keys(bagTabs) as BagTab[]) {
+      button(tabs, t(bagTabs[tab]), () => { this.bagTab = tab; redraw(); }, 'bag-' + tab)
+        .setAttribute('aria-current', String(this.bagTab === tab));
+    }
+    const list = node('div', this.sheet, 'p3-bag');
+    if (this.bagTab === 'skills') {
+      for (const id of build.ownedActives) {
+        const slot = build.slots.find(candidate => candidate.activeId === id);
+        const label = slot ? format('p3EquippedAt', t(slotNames[slot.slotId])) : t('p3Reserve');
+        const row = this.bagRow(list, id, label + ' · ' + itemInfo(id));
+        this.skillDetailsButton(row, build, id, run, slot, 'details-' + id);
+      }
+    } else if (this.bagTab === 'supports') {
+      const stored = build.copies.filter(copy => copy.location === 'bag').length;
+      node('strong', list).textContent = format('p3SupportTotals', stored, build.copies.length - stored);
+      for (const [id, copies] of groupSupports(build.copies)) {
+        const available = copies.filter(copy => copy.location === 'bag');
+        const sockets = copies.flatMap(copy => copy.location === 'bag' ? [] : [socketLabel(copy.location)]);
+        const detail = [format('p3BagCopies', available.length), ...sockets, itemInfo(id)].join(' · ');
+        const row = this.bagRow(list, id, detail);
+        if (!available.length || !editor) continue;
+        const preview = editor.preview({kind: 'salvage', copyId: available[0].copyId});
+        if (!preview) continue;
+        const action = format('p3Salvage', DUNGEON_BUILD.salvageShards);
+        const salvage = button(row, action, () => {
+          const title = format('p3SalvageCheck', itemName(id));
+          this.openPicker(salvage, t('p3BagSupports'), picker =>
+            this.confirmEdit(picker, title, [action], preview, editor, () => picker.dialog.close()));
+        }, 'salvage-' + id);
+        salvage.setAttribute('aria-label', format('p3SalvageCheck', itemName(id)) + ' · ' + action);
+        salvage.dataset.salvage = id;
+      }
+      if (!build.copies.length) node('p', list).textContent = t('p3BagEmpty');
+    } else {
+      for (const slot of build.slots) {
+        if (!slot.activeId) continue;
+        const slotLabel = t(slotNames[slot.slotId]);
+        const cost = DUNGEON_BUILD.upgradeCosts[slot.level - 1];
+        const detail = format('p3Level', slotLabel, slot.level);
+        const row = this.bagRow(list, slot.activeId, detail);
+        if (cost === undefined) {
+          node('small', row).textContent = t('p3ErrorLevel');
+          continue;
+        }
+        const preview = editor?.preview({kind: 'upgrade', slotId: slot.slotId});
+        const title = format('p3Upgrade', slot.level + 1, cost);
+        const upgrade = button(row, title, () => {
+          if (preview && editor) this.openPicker(upgrade, t('p3BagUpgrades'), picker =>
+            this.confirmEdit(picker, title, [detail], preview, editor, () => picker.dialog.close()));
+        }, 'upgrade-' + slot.slotId);
+        upgrade.disabled = !preview;
+        if (editor && build.shards < cost) node('small', upgrade).textContent = format('p3ShardsMissing', cost - build.shards);
+        upgrade.dataset.upgrade = slot.slotId;
+      }
+    }
+  }
+
+  private bagRow(parent: HTMLElement, id: ItemId, detail: string) {
+    const row = node('article', parent, 'p3-bag-item');
+    const label = node('div', row, 'p3-bag-label');
+    label.append(this.glyph(id));
+    caption(label, itemName(id), detail);
+    return row;
+  }
+
+  private renderDelta(parent: HTMLElement, slotId: DungeonSlotId, before: DungeonBuild, after: DungeonBuild, run: PanelRun,
+    showSlot = true) {
+    function stats(build: DungeonBuild) {
+      const slot = build.slots.find(slot => slot.slotId === slotId)!;
+      const supports = build.copies.filter(copy => copy.location !== 'bag' && copy.location.slotId === slotId);
+      return slot.activeId ? resolveDungeonSkill(slot.activeId, slot.level, supports.map(copy => copy.supportId), run.nodeStats) : null;
+    }
+    const oldStats = new Map(describe(stats(before))), newStats = new Map(describe(stats(after)));
+    for (const key of new Set([...oldStats.keys(), ...newStats.keys()])) {
+      const old = oldStats.get(key) ?? 0, next = newStats.get(key) ?? 0;
+      if (old === next) continue;
+      const slotLabel = showSlot ? t(slotNames[slotId]) + ' · ' : '';
+      node('small', parent, 'p3-stat').textContent = slotLabel + t(key) + ' ' + statValue(key, old) + ' → ' + statValue(key, next);
+    }
+  }
+}

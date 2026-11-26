@@ -1,0 +1,56 @@
+{
+  "ready": {
+    "flask": "ready",
+    "actions": {
+      "main": { "readyTick": 0 },
+      "aux1": { "readyTick": 0 },
+      "aux2": { "readyTick": 0 },
+      "dash": { "readyTick": 0, "charges": 2 }
+    }
+  },
+  "mixed": {
+    "flask": "low",
+    "actions": {
+      "main": { "readyTick": 0 },
+      "aux1": { "readyTick": 144, "cooldownTicks": 420 },
+      "aux2": { "equipped": false, "readyTick": 0 },
+      "dash": { "readyTick": 0, "charges": 1 }
+    }
+  },
+  "all": {
+    "flask": "reuse",
+    "actions": {
+      "main": { "readyTick": 16, "cooldownTicks": 33 },
+      "aux1": { "readyTick": 147, "cooldownTicks": 420 },
+      "aux2": { "readyTick": 189, "cooldownTicks": 720 },
+      "dash": { "readyTick": 69, "cooldownTicks": 132, "charges": 0 }
+    }
+  },
+  "hot": {
+    "flask": "hot",
+    "actions": {
+      "main": { "readyTick": 0 },
+      "aux1": { "readyTick": 0 },
+      "aux2": { "readyTick": 0 },
+      "dash": { "readyTick": 69, "cooldownTicks": 132, "charges": 1 }
+    }
+  },
+  "full": {
+    "flask": "full",
+    "actions": {
+      "main": { "readyTick": 0 },
+      "aux1": { "readyTick": 0 },
+      "aux2": { "equipped": false, "readyTick": 0 },
+      "dash": { "readyTick": 0, "charges": 2 }
+    }
+  },
+  "pending": {
+    "flask": "pending",
+    "actions": {
+      "main": { "readyTick": 0 },
+      "aux1": { "readyTick": 144, "cooldownTicks": 420 },
+      "aux2": { "equipped": false, "readyTick": 0 },
+      "dash": { "readyTick": 0, "charges": 1 }
+    }
+  }
+}

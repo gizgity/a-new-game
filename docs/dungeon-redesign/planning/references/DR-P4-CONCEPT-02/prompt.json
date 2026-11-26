@@ -1,0 +1,34 @@
+{
+  "id": "DR-P4-BINDER-T01",
+  "revision": 1,
+  "asset": "seal-binder-v1.png",
+  "purpose": "concept composite and review only",
+  "generator": "Built-in ImageGen (Codex image_gen.generation)",
+  "model": null,
+  "seed": null,
+  "date": "2026-11-25",
+  "transparentBackground": true,
+  "traceName": "exec-c37ae62e-ede9-4046-ba49-9b988316d484.png",
+  "generationId": "323af7d4-67d7-4616-8da3-af4d0d4167b3",
+  "traceSha256": "181ac38713d05ba5bac0730abfa06190a40bccf1f34c05963a4d7cb1581fbd1d",
+  "recoveredFrom": "Codex session log rollout-2026-11-25T17-26-17-01a2123d (lines 1389 call, 1391 result, 1402 copy), read 2026-11-26 with user permission; trace PNG byte-identical to seal-binder-v1.png",
+  "revisedPromptIdentical": true,
+  "exactPrompt": "CURSEBREAK original boss concept contact sheet, transparent cutouts, three widely separated figures in one equal three-column landscape row, each figure has generous breathing room. Use reference Warden for fractured faceted obsidian craft ONLY, actual CURSEBREAK player sheet for top-down 3/4 game camera and readable dark outlines, real dungeon screenshot for contrast. New boss SEAL BINDER is a unique non-animal nonhumanoid levitating architectural mechanism: three tall massive alabaster letterpress plates, chiseled edges, tarnished gunmetal thickness, one or two thin old vermilion lacquer markings. They surround a dark square aperture around a small diamond of warm burnt vermilion, as though a giant broken signet or inverted stone sarcophagus had three articulated petals. The lower edge is an arresting single pointed ink nib made of black obsidian with high-contrast ivory worn edges, almost touching the floor. The three slabs have large crisp light stone faces, dark coarse side facets, distinctive gaps and fine small etched seals. Strong geometric design, readable at 60 game pixels. Different from a knight, wings, an eye monster, or a robed caster. No face, eyes, limbs, weapons, skulls, cape, halos, chains, floor, text, or shadows. No shiny glows outside the form and minimal emissive details inside it. Featured at 3/4 high angle, see both the top planes and the lower nib. Original action roguelike style, dark occult angular shapes and painterly crisp clusters. All three cutouts same identity and rest scale, centered separately and full unclipped silhouette. LEFT: coiled upright closed execution stamp, narrow black triangular nib visible below clustered stone plates, square central hollow clear. MIDDLE: three stamp plates unfold like three heavy vertical fingers, one far forward lower than other plates, one rear, one beside, clear silhouette gaps and aperture, suggests stamping three seals in succession. RIGHT: heavy slabs splayed horizontally around central square dark aperture with bottom narrow nib, like the stone mechanism yawning open to transmit a ring or cross, no extra objects. Whole image one transparent alpha sheet showing pose alternatives for a game art concept, no background, no panel design, no props.",
+  "imagegenInputs": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/warden-v1.png",
+      "sha256": "f1e6cc45db6121960e9858c62a31e7962a65d5d0536d31f5629a264ca9acd989",
+      "scope": "DR-P2-WARDEN-T01 rev1 approved visual, 2026-11-22; faceted obsidian craft only"
+    },
+    {
+      "path": "docs/q7c/source/player-production-v1.png",
+      "sha256": "eb81ece6ee5704e6934bd6ec67ee6ebff1f0e89a65673b8bea679a9202662ca5",
+      "scope": "Q7C Player approved 2026-10-26; top-down 3/4 camera and outline weight"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P2-MILESTONE-REVIEW/M390-add.webp",
+      "sha256": "de78e420e37e4a54e695581c1842adb3031a0d228eee58cb2ead38fcd783e09e",
+      "scope": "P2 rev4 accepted renderer snapshot, 2026-11-25; floor contrast"
+    }
+  ]
+}

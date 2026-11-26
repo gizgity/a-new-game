@@ -1,0 +1,208 @@
+{
+  "browser": "Chrome/157.0.8103.80",
+  "seed": 808,
+  "cases": [
+    {
+      "name": "A2 keyboard/mouse and touch give the same hit and damage",
+      "desktop": {
+        "viewport": [
+          1440,
+          1000
+        ],
+        "touchMode": false,
+        "origin": {
+          "x": 1408,
+          "y": 271.0000000000002
+        },
+        "direction": {
+          "x": 0,
+          "y": 1
+        },
+        "windupTicks": 3,
+        "hit": [
+          {
+            "target": 7,
+            "damage": 75,
+            "offered": 75,
+            "tick": 60,
+            "cast": 1
+          },
+          {
+            "target": 40,
+            "damage": 75,
+            "offered": 75,
+            "tick": 64,
+            "cast": 1
+          }
+        ],
+        "lastPath": {
+          "family": "[\"p1-session-1\",1,0,false]",
+          "source": "A2",
+          "projectile": 0,
+          "from": {
+            "x": 1408,
+            "y": 411.7999999999997
+          },
+          "to": {
+            "x": 1408,
+            "y": 417.99
+          }
+        }
+      },
+      "portrait": {
+        "viewport": [
+          390,
+          844
+        ],
+        "touchMode": true,
+        "origin": {
+          "x": 1408,
+          "y": 275.33333333333354
+        },
+        "direction": {
+          "x": 6.123233995736766e-17,
+          "y": 1
+        },
+        "windupTicks": 3,
+        "hit": [
+          {
+            "target": 7,
+            "damage": 75,
+            "offered": 75,
+            "tick": 67,
+            "cast": 1
+          },
+          {
+            "target": 40,
+            "damage": 75,
+            "offered": 75,
+            "tick": 72,
+            "cast": 1
+          }
+        ],
+        "lastPath": {
+          "family": "[\"p1-session-1\",1,0,false]",
+          "source": "A2",
+          "projectile": 0,
+          "from": {
+            "x": 1408,
+            "y": 416.13333333333304
+          },
+          "to": {
+            "x": 1408,
+            "y": 417.99
+          }
+        }
+      },
+      "landscape": {
+        "viewport": [
+          844,
+          390
+        ],
+        "touchMode": true,
+        "origin": {
+          "x": 1408,
+          "y": 279.66666666666686
+        },
+        "direction": {
+          "x": 6.123233995736766e-17,
+          "y": 1
+        },
+        "windupTicks": 3,
+        "hit": [
+          {
+            "target": 7,
+            "damage": 75,
+            "offered": 75,
+            "tick": 65,
+            "cast": 1
+          },
+          {
+            "target": 40,
+            "damage": 75,
+            "offered": 75,
+            "tick": 70,
+            "cast": 1
+          }
+        ],
+        "lastPath": {
+          "family": "[\"p1-session-1\",1,0,false]",
+          "source": "A2",
+          "projectile": 0,
+          "from": {
+            "x": 1408,
+            "y": 414.0666666666664
+          },
+          "to": {
+            "x": 1408,
+            "y": 417.99
+          }
+        }
+      }
+    },
+    {
+      "name": "A1 shares fixture clock and cue output",
+      "startup": 6,
+      "cue": {
+        "kind": "sweep",
+        "center": {
+          "x": 1408,
+          "y": 128
+        },
+        "radius": 102.4,
+        "halfAngle": 1.3089969389957472,
+        "angle": 1.5707963267948966
+      },
+      "released": 14
+    },
+    {
+      "name": "A3 shares fixture clock and cue output",
+      "startup": 5,
+      "cue": {
+        "kind": "pulse",
+        "center": {
+          "x": 1408,
+          "y": 128
+        },
+        "radius": 102.4
+      },
+      "released": 11
+    },
+    {
+      "name": "A4 shares fixture clock and cue output",
+      "startup": 8,
+      "cue": {
+        "kind": "beam",
+        "from": {
+          "x": 1408,
+          "y": 128
+        },
+        "to": {
+          "x": 1408,
+          "y": 336
+        },
+        "width": 22.4,
+        "hit": false
+      },
+      "released": 19
+    },
+    {
+      "name": "Pause and reset",
+      "pauseTick": 20,
+      "frozenTick": 20,
+      "newToken": true,
+      "combatTraceLength": 0
+    },
+    {
+      "name": "P1 regression",
+      "playRect": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "combatResources": []
+    }
+  ],
+  "errors": []
+}

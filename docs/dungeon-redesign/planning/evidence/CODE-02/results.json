@@ -1,0 +1,135 @@
+{
+  "seed": 808,
+  "version": 2,
+  "lfHashes": {
+    "src/game/dungeon/queries.ts": "bd859c1d6b2b9a0a2d5f4de26c5a741edf24aea9242970c5cb76af16bd4c97a8",
+    "tests/dungeon-queries.test.mjs": "386ace26ec0e4f55e81395e9441d7228f24df1f77c2aeac72a670c9537fe3051",
+    "docs/dungeon-redesign/planning/specs/DR-P1_WORLD.md": "02e528e5e7be84640ba4be6e7eafb684aa3b7c21e376dd83bea874e6942e14d9"
+  },
+  "results": [
+    {
+      "state": "locked",
+      "version": 0,
+      "from": {
+        "x": 1408,
+        "y": 4480
+      },
+      "to": {
+        "x": 1408,
+        "y": 5248
+      },
+      "path": {
+        "ok": false,
+        "reason": "NO_PATH"
+      },
+      "projectile": {
+        "ok": true,
+        "hit": {
+          "fraction": 0.5364453124999997,
+          "normal": {
+            "x": 0,
+            "y": -1
+          },
+          "point": {
+            "x": 1408,
+            "y": 4891.99
+          }
+        }
+      },
+      "reverseLOS": false
+    },
+    {
+      "state": "open",
+      "version": 1,
+      "from": {
+        "x": 1408,
+        "y": 4480
+      },
+      "to": {
+        "x": 1408,
+        "y": 5248
+      },
+      "path": {
+        "ok": true,
+        "points": [
+          {
+            "x": 1408,
+            "y": 4480
+          },
+          {
+            "x": 1408,
+            "y": 5248
+          }
+        ],
+        "length": 768
+      },
+      "projectile": {
+        "ok": true,
+        "hit": null
+      },
+      "reverseLOS": true
+    },
+    {
+      "state": "engaged",
+      "version": 2,
+      "from": {
+        "x": 1408,
+        "y": 4480
+      },
+      "to": {
+        "x": 1408,
+        "y": 5248
+      },
+      "path": {
+        "ok": false,
+        "reason": "NO_PATH"
+      },
+      "projectile": {
+        "ok": true,
+        "hit": {
+          "fraction": 0.5364453124999997,
+          "normal": {
+            "x": 0,
+            "y": -1
+          },
+          "point": {
+            "x": 1408,
+            "y": 4891.99
+          }
+        }
+      },
+      "reverseLOS": false
+    },
+    {
+      "state": "cleared",
+      "version": 3,
+      "from": {
+        "x": 1408,
+        "y": 4480
+      },
+      "to": {
+        "x": 1408,
+        "y": 5248
+      },
+      "path": {
+        "ok": false,
+        "reason": "NO_PATH"
+      },
+      "projectile": {
+        "ok": true,
+        "hit": {
+          "fraction": 0.5364453124999997,
+          "normal": {
+            "x": 0,
+            "y": -1
+          },
+          "point": {
+            "x": 1408,
+            "y": 4891.99
+          }
+        }
+      },
+      "reverseLOS": false
+    }
+  ]
+}

@@ -1,0 +1,731 @@
+{
+  "cases": [
+    {
+      "name": "Prepare salvage",
+      "data": {
+        "before": {
+          "buildRev": 0,
+          "ownedActives": [
+            "A1",
+            "A5",
+            "A7"
+          ],
+          "copies": [
+            {
+              "copyId": "c1",
+              "supportId": "P4",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 0
+              }
+            },
+            {
+              "copyId": "c2",
+              "supportId": "P4",
+              "location": "bag"
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": null,
+              "level": 1
+            }
+          ],
+          "shards": 0
+        },
+        "request": {
+          "token": "session-1",
+          "runId": "run-1",
+          "nodeId": null,
+          "window": "prepare",
+          "expectedBuildRev": 0,
+          "kind": "salvage",
+          "copyId": "c2"
+        },
+        "after": {
+          "buildRev": 1,
+          "ownedActives": [
+            "A1",
+            "A5",
+            "A7"
+          ],
+          "copies": [
+            {
+              "copyId": "c1",
+              "supportId": "P4",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 0
+              }
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": null,
+              "level": 1
+            }
+          ],
+          "shards": 2
+        },
+        "refreshedRetry": "not-owned",
+        "staleRetry": "stale-revision",
+        "raised": {
+          "buildRev": 2,
+          "ownedActives": [
+            "A1",
+            "A5",
+            "A7"
+          ],
+          "copies": [
+            {
+              "copyId": "c1",
+              "supportId": "P4",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 0
+              }
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 2
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": null,
+              "level": 1
+            }
+          ],
+          "shards": 0
+        }
+      }
+    },
+    {
+      "name": "Upgrade gates and costs",
+      "data": {
+        "inCombat": "wrong-window",
+        "steps": [
+          {
+            "level": 2,
+            "shards": 18,
+            "buildRev": 1
+          },
+          {
+            "level": 3,
+            "shards": 14,
+            "buildRev": 2
+          },
+          {
+            "level": 4,
+            "shards": 8,
+            "buildRev": 3
+          },
+          {
+            "level": 5,
+            "shards": 0,
+            "buildRev": 4
+          }
+        ],
+        "rejectedAtMax": "max-level",
+        "short": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "Equip compatible sockets and active uniqueness",
+      "data": {
+        "before": {
+          "buildRev": 0,
+          "ownedActives": [
+            "A1",
+            "A2",
+            "A5",
+            "A7"
+          ],
+          "copies": [
+            {
+              "copyId": "keep",
+              "supportId": "P7",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 2
+              }
+            },
+            {
+              "copyId": "return",
+              "supportId": "P4",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 1
+              }
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": null,
+              "level": 1
+            }
+          ],
+          "shards": 0
+        },
+        "changed": {
+          "buildRev": 1,
+          "ownedActives": [
+            "A1",
+            "A2",
+            "A5",
+            "A7"
+          ],
+          "copies": [
+            {
+              "copyId": "keep",
+              "supportId": "P7",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 2
+              }
+            },
+            {
+              "copyId": "return",
+              "supportId": "P4",
+              "location": "bag"
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A2",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": null,
+              "level": 1
+            }
+          ],
+          "shards": 0
+        },
+        "movedToEmpty": {
+          "buildRev": 1,
+          "ownedActives": [
+            "A1",
+            "A2",
+            "A5",
+            "A7"
+          ],
+          "copies": [
+            {
+              "copyId": "keep",
+              "supportId": "P7",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 2
+              }
+            },
+            {
+              "copyId": "return",
+              "supportId": "P4",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 1
+              }
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": null,
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": "A5",
+              "level": 1
+            }
+          ],
+          "shards": 0
+        }
+      }
+    },
+    {
+      "name": "Post-Boss move validation",
+      "data": {
+        "before": {
+          "buildRev": 0,
+          "ownedActives": [
+            "A1",
+            "A5",
+            "A7"
+          ],
+          "copies": [
+            {
+              "copyId": "c5",
+              "supportId": "P9",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 0
+              }
+            },
+            {
+              "copyId": "c6",
+              "supportId": "P9",
+              "location": {
+                "slotId": "sub1",
+                "socketIndex": 0
+              }
+            },
+            {
+              "copyId": "c7",
+              "supportId": "P7",
+              "location": "bag"
+            },
+            {
+              "copyId": "c8",
+              "supportId": "P4",
+              "location": "bag"
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": null,
+              "level": 1
+            }
+          ],
+          "shards": 0
+        },
+        "failureReasons": [
+          "not-owned",
+          "wrong-location",
+          "occupied",
+          "duplicate-type",
+          "incompatible",
+          "invalid-socket",
+          "invalid-socket",
+          "invalid-socket",
+          "invalid-socket",
+          "empty-slot"
+        ],
+        "detached": {
+          "buildRev": 1,
+          "ownedActives": [
+            "A1",
+            "A5",
+            "A7"
+          ],
+          "copies": [
+            {
+              "copyId": "c5",
+              "supportId": "P9",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 0
+              }
+            },
+            {
+              "copyId": "c6",
+              "supportId": "P9",
+              "location": "bag"
+            },
+            {
+              "copyId": "c7",
+              "supportId": "P7",
+              "location": "bag"
+            },
+            {
+              "copyId": "c8",
+              "supportId": "P4",
+              "location": "bag"
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": null,
+              "level": 1
+            }
+          ],
+          "shards": 0
+        },
+        "moved": {
+          "buildRev": 2,
+          "ownedActives": [
+            "A1",
+            "A5",
+            "A7"
+          ],
+          "copies": [
+            {
+              "copyId": "c5",
+              "supportId": "P9",
+              "location": {
+                "slotId": "sub1",
+                "socketIndex": 1
+              }
+            },
+            {
+              "copyId": "c6",
+              "supportId": "P9",
+              "location": "bag"
+            },
+            {
+              "copyId": "c7",
+              "supportId": "P7",
+              "location": "bag"
+            },
+            {
+              "copyId": "c8",
+              "supportId": "P4",
+              "location": "bag"
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": null,
+              "level": 1
+            }
+          ],
+          "shards": 0
+        },
+        "relocated": {
+          "buildRev": 3,
+          "ownedActives": [
+            "A1",
+            "A5",
+            "A7"
+          ],
+          "copies": [
+            {
+              "copyId": "c5",
+              "supportId": "P9",
+              "location": {
+                "slotId": "sub1",
+                "socketIndex": 0
+              }
+            },
+            {
+              "copyId": "c6",
+              "supportId": "P9",
+              "location": "bag"
+            },
+            {
+              "copyId": "c7",
+              "supportId": "P7",
+              "location": "bag"
+            },
+            {
+              "copyId": "c8",
+              "supportId": "P4",
+              "location": "bag"
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": null,
+              "level": 1
+            }
+          ],
+          "shards": 0
+        }
+      }
+    },
+    {
+      "name": "Checkpoint owner adapter in memory",
+      "data": {
+        "initial": {
+          "buildRev": 0,
+          "ownedActives": [
+            "A1",
+            "A5",
+            "A7"
+          ],
+          "copies": [],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": null,
+              "level": 1
+            }
+          ],
+          "shards": 2
+        },
+        "after": {
+          "buildRev": 1,
+          "ownedActives": [
+            "A1",
+            "A5",
+            "A7"
+          ],
+          "copies": [],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 2
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": null,
+              "level": 1
+            }
+          ],
+          "shards": 0
+        },
+        "rejectedRetry": "stale-revision",
+        "retryWrites": 0
+      }
+    },
+    {
+      "name": "Draft swap with real clock and Ward",
+      "data": {
+        "before": {
+          "buildRev": 0,
+          "ownedActives": [
+            "A1",
+            "A5",
+            "A7"
+          ],
+          "copies": [
+            {
+              "copyId": "c3",
+              "supportId": "P4",
+              "location": {
+                "slotId": "sub1",
+                "socketIndex": 0
+              }
+            },
+            {
+              "copyId": "c4",
+              "supportId": "P9",
+              "location": {
+                "slotId": "sub2",
+                "socketIndex": 0
+              }
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 3
+            },
+            {
+              "slotId": "sub2",
+              "activeId": "A7",
+              "level": 1
+            }
+          ],
+          "shards": 0
+        },
+        "after": {
+          "buildRev": 1,
+          "ownedActives": [
+            "A1",
+            "A5",
+            "A7"
+          ],
+          "copies": [
+            {
+              "copyId": "c3",
+              "supportId": "P4",
+              "location": "bag"
+            },
+            {
+              "copyId": "c4",
+              "supportId": "P9",
+              "location": {
+                "slotId": "sub2",
+                "socketIndex": 0
+              }
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A7",
+              "level": 3
+            },
+            {
+              "slotId": "sub2",
+              "activeId": "A5",
+              "level": 1
+            }
+          ],
+          "shards": 0
+        },
+        "pausedTick": 27,
+        "auxReady": [
+          435,
+          890.9999999999999
+        ],
+        "ward": {
+          "owner": 0,
+          "capacity": 37.5,
+          "expiresAt": 207
+        },
+        "resumed": {
+          "tick": 28,
+          "sequence": 30,
+          "maskVersion": 0,
+          "target": null,
+          "events": [
+            {
+              "type": "reject",
+              "slot": 0,
+              "reason": "cooldown"
+            },
+            {
+              "type": "reject",
+              "slot": 1,
+              "reason": "cooldown"
+            }
+          ],
+          "channel": null
+        },
+        "hp": 41
+      }
+    },
+    {
+      "name": "Paused windup cancels on changed active",
+      "data": {
+        "resumed": {
+          "tick": 11,
+          "sequence": 13,
+          "maskVersion": 0,
+          "target": null,
+          "events": [
+            {
+              "type": "cancel",
+              "cast": 1,
+              "reason": "equip"
+            }
+          ],
+          "channel": null
+        },
+        "cooldowns": [
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

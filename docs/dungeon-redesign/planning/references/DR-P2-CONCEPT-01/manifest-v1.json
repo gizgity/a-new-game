@@ -1,0 +1,526 @@
+{
+  "id": "DR-P2-PACK-T01",
+  "task": "DR-P2-CONCEPT-01",
+  "revision": 1,
+  "date": "2026-11-22",
+  "kind": "CONCEPT",
+  "status": "AWAITING_USER_VISUAL_APPROVAL",
+  "approval": null,
+  "spec": {
+    "path": "docs/dungeon-redesign/planning/specs/DR-P2_ENCOUNTERS.md",
+    "sha256": "bdd29b9b0c4aadff27ff4a9f8eec789c359a9f7addc8f1b536b690066a2408cc",
+    "normalization": "lf",
+    "revision": 3,
+    "status": "DRAFT",
+    "sections": [
+      "1",
+      "2.1",
+      "2.2"
+    ]
+  },
+  "world": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P1_LOCK_R2.json",
+    "sha256": "764a734a24a6f268b9503a4aa8b8758f45c558a85e03c00c3945dca3884061a3",
+    "normalization": "lf",
+    "revision": 2,
+    "generatorVersion": 3,
+    "seed808Digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+    "seed1Digest": "34195c466edf176cae4786d0177046b42ec10b5bc58411896c082a12a1496324"
+  },
+  "source": {
+    "tool": "ImageGen built-in",
+    "model": null,
+    "seed": null,
+    "exactPrompt": {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/marker-prompt-v1.txt",
+      "sha256": "21f2a25656a99fd086341fc3cab70f1196cf65d4041f1b6d488b9bf383024f59",
+      "normalization": "lf"
+    },
+    "imageInputs": [
+      {
+        "path": "docs/q7c/source/grunt-production-v1.png",
+        "sha256": "5b4d4566e3c6a4729167299bc29d1324dd363a2f4409c67512248364a05fd1d4"
+      },
+      {
+        "path": "docs/q7c/source/archer-production-v1.png",
+        "sha256": "220c2080c11d8e986cce2f64fb16c6b01b03892ca5bca693321d1b56b2e495bb"
+      },
+      {
+        "path": "docs/q7c/source/volatile-production-v1.png",
+        "sha256": "dbc925003feb5b40a44a463566aaef74b9e491a937487eada9948c3dd0c52deb"
+      },
+      {
+        "path": "docs/q7c/source/bulwark-production-v1.png",
+        "sha256": "1e9de475b7c20afd62cb13a0f0032537543dd9cada4eeca9e23f6c3b18ea5f48"
+      },
+      {
+        "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/M390-hud.png",
+        "sha256": "19ed65ffad101ad5d853554c4200ee98ad6d888cb24b159cb59804d918bd4f56"
+      }
+    ],
+    "rights": "ImageGen output under applicable service terms; concept source only."
+  },
+  "atlas": [
+    {
+      "path": "public/assets/actors/occult-actors.png",
+      "sha256": "e5c40ac0851be3f1147719c79eed3e574a6664510406a5de7eb7cb83f4542a71"
+    },
+    {
+      "path": "public/assets/actors/occult-actors.json",
+      "sha256": "410e1b61243c012af806b5b3d5dddb47956823d496f7b995a0b4b70ebed0597d",
+      "normalization": "lf"
+    }
+  ],
+  "capture": {
+    "kind": "ACTUAL_P3_FIXTURE_CAPTURE_AND_OFFLINE_CONCEPT_COMPOSITE",
+    "sourceHead": "dc16744",
+    "worktree": "checked-out dungeon branch with existing local changes",
+    "renderer": "Phaser 3.90.0",
+    "browser": "Chrome 157.0.8103.80",
+    "deviceScaleFactor": 1,
+    "query": "playtest=dungeon-p3&actions=field&touchPause=1&rewardSeed=42",
+    "positions": "review-only room camera and actor placement hook; no game code modifications",
+    "recipe": "Select actual K-W actors in view, inject illustrated role/marker cases, pose with Q7C atlas frames, draw spec cue geometry from world coordinates, layer the captured HUD above concept.",
+    "note": "Static seed 808 M01 and seed 1 M02. Opaque fixture baseline uses full visible roster. Production animation, input, collision, FPS and devices are unverified.",
+    "viewportCaptures": {
+      "M320": {
+        "seed": 808,
+        "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+        "zoom": 0.625,
+        "center": {
+          "x": 1408,
+          "y": 640
+        },
+        "player": {
+          "x": 1408,
+          "y": 640
+        },
+        "playRect": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 720
+        },
+        "counts": {
+          "visibleSprites": 183,
+          "chunks": 21,
+          "regionalPieces": 0,
+          "chunkTextures": 29,
+          "gateCloseProgress": null
+        }
+      },
+      "M390": {
+        "seed": 808,
+        "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+        "zoom": 0.76171875,
+        "center": {
+          "x": 1408,
+          "y": 640
+        },
+        "player": {
+          "x": 1408,
+          "y": 640
+        },
+        "playRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "counts": {
+          "visibleSprites": 180,
+          "chunks": 21,
+          "regionalPieces": 0,
+          "chunkTextures": 29,
+          "gateCloseProgress": null
+        }
+      },
+      "M390-NW": {
+        "seed": 808,
+        "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+        "zoom": 0.76171875,
+        "center": {
+          "x": 1600.9846153846154,
+          "y": 1294.659829059829
+        },
+        "player": {
+          "x": 1408,
+          "y": 640
+        },
+        "playRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "counts": {
+          "visibleSprites": 168,
+          "chunks": 21,
+          "regionalPieces": 0,
+          "chunkTextures": 30,
+          "gateCloseProgress": null
+        }
+      },
+      "M390-NE": {
+        "seed": 808,
+        "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+        "zoom": 0.76171875,
+        "center": {
+          "x": 1215.0153846153846,
+          "y": 1294.659829059829
+        },
+        "player": {
+          "x": 1408,
+          "y": 640
+        },
+        "playRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "counts": {
+          "visibleSprites": 207,
+          "chunks": 21,
+          "regionalPieces": 0,
+          "chunkTextures": 29,
+          "gateCloseProgress": null
+        }
+      },
+      "M390-SW": {
+        "seed": 808,
+        "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+        "zoom": 0.76171875,
+        "center": {
+          "x": 1600.9846153846154,
+          "y": -14.659829059829008
+        },
+        "player": {
+          "x": 1408,
+          "y": 640
+        },
+        "playRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "counts": {
+          "visibleSprites": 62,
+          "chunks": 15,
+          "regionalPieces": 0,
+          "chunkTextures": 17,
+          "gateCloseProgress": null
+        }
+      },
+      "M390-SE": {
+        "seed": 808,
+        "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+        "zoom": 0.76171875,
+        "center": {
+          "x": 1215.0153846153846,
+          "y": -14.659829059829008
+        },
+        "player": {
+          "x": 1408,
+          "y": 640
+        },
+        "playRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "counts": {
+          "visibleSprites": 60,
+          "chunks": 15,
+          "regionalPieces": 0,
+          "chunkTextures": 13,
+          "gateCloseProgress": null
+        }
+      },
+      "L844": {
+        "seed": 808,
+        "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+        "zoom": 1.015625,
+        "center": {
+          "x": 1408,
+          "y": 640
+        },
+        "player": {
+          "x": 1408,
+          "y": 640
+        },
+        "playRect": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390
+        },
+        "counts": {
+          "visibleSprites": 98,
+          "chunks": 15,
+          "regionalPieces": 0,
+          "chunkTextures": 21,
+          "gateCloseProgress": null
+        }
+      },
+      "D1440": {
+        "seed": 808,
+        "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+        "zoom": 2.6041666666666665,
+        "center": {
+          "x": 1408,
+          "y": 640
+        },
+        "player": {
+          "x": 1408,
+          "y": 640
+        },
+        "playRect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1000
+        },
+        "counts": {
+          "visibleSprites": 98,
+          "chunks": 9,
+          "regionalPieces": 0,
+          "chunkTextures": 17,
+          "gateCloseProgress": null
+        }
+      },
+      "D1440-NW": {
+        "seed": 808,
+        "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+        "zoom": 2.6041666666666665,
+        "center": {
+          "x": 1651.4560000000001,
+          "y": 851.968
+        },
+        "player": {
+          "x": 1408,
+          "y": 640
+        },
+        "playRect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1000
+        },
+        "counts": {
+          "visibleSprites": 73,
+          "chunks": 9,
+          "regionalPieces": 0,
+          "chunkTextures": 14,
+          "gateCloseProgress": null
+        }
+      },
+      "D1440-NE": {
+        "seed": 808,
+        "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+        "zoom": 2.6041666666666665,
+        "center": {
+          "x": 1164.5439999999999,
+          "y": 851.968
+        },
+        "player": {
+          "x": 1408,
+          "y": 640
+        },
+        "playRect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1000
+        },
+        "counts": {
+          "visibleSprites": 74,
+          "chunks": 9,
+          "regionalPieces": 0,
+          "chunkTextures": 10,
+          "gateCloseProgress": null
+        }
+      },
+      "D1440-SW": {
+        "seed": 808,
+        "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+        "zoom": 2.6041666666666665,
+        "center": {
+          "x": 1651.4560000000001,
+          "y": 428.03200000000004
+        },
+        "player": {
+          "x": 1408,
+          "y": 640
+        },
+        "playRect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1000
+        },
+        "counts": {
+          "visibleSprites": 47,
+          "chunks": 12,
+          "regionalPieces": 0,
+          "chunkTextures": 17,
+          "gateCloseProgress": null
+        }
+      },
+      "D1440-SE": {
+        "seed": 808,
+        "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+        "zoom": 2.6041666666666665,
+        "center": {
+          "x": 1164.5439999999999,
+          "y": 428.03200000000004
+        },
+        "player": {
+          "x": 1408,
+          "y": 640
+        },
+        "playRect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1000
+        },
+        "counts": {
+          "visibleSprites": 42,
+          "chunks": 12,
+          "regionalPieces": 0,
+          "chunkTextures": 13,
+          "gateCloseProgress": null
+        }
+      },
+      "escort": {
+        "seed": 1,
+        "digest": "34195c466edf176cae4786d0177046b42ec10b5bc58411896c082a12a1496324",
+        "zoom": 0.76171875,
+        "center": {
+          "x": 1280,
+          "y": 1408
+        },
+        "player": {
+          "x": 1280,
+          "y": 1408
+        },
+        "playRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "counts": {
+          "visibleSprites": 88,
+          "chunks": 21,
+          "regionalPieces": 0,
+          "chunkTextures": 19,
+          "gateCloseProgress": null
+        }
+      }
+    }
+  },
+  "verification": {
+    "documentAndConcept": "PASS",
+    "runtime": "NOT_CHECKED",
+    "device": "NOT_CHECKED",
+    "playtest": "NOT_CHECKED",
+    "checks": [
+      "image sources and outputs",
+      "injected cue range, fixture occupancy and LOS",
+      "each Delayed Marks centre on the fixture mask",
+      "special cue count at most 2",
+      "30/45/50/60/80/120 actor composites",
+      "viewport projection and 8 corner crops",
+      "grayscale markers, priorities and pose board"
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/D1440-baseline.webp",
+      "sha256": "66312fd09402cb8a1921db967d5ad5e9e727a28cee7dfe86994fad27f3c7ce78"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/D1440-corners.webp",
+      "sha256": "005ff69f310fbe559da497fcbd0d9202bbbd0569f2a74e2e9bde7cac995a2b50"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/D1440-gray.webp",
+      "sha256": "8c26d35bd50e64f55142e21f50e0053bd4ed561d03cd3807db61f06cccfd0a3d"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/D1440-pack.webp",
+      "sha256": "89d75af36ad0796024384992ffd73165463d497841bd283974e9c0dda622ef8f"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/L844-pack.webp",
+      "sha256": "4dba4e936a2f82035f5f1dcbd1fcbf886cf104b4d4ebb7b7de0f073ae0b162c6"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/M320-markers.webp",
+      "sha256": "2ce3936eee422a08bc508113c82067cadd6e2a1f2fe1e2396ec43fb624cb7d78"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/M320-pack.webp",
+      "sha256": "6d8f9843bc470c80946a5379e279349161c19c440765ec0e0ec1bca98a841ec1"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/M390-baseline.webp",
+      "sha256": "0dbbd133a103af3d50f24b126a883d5e9041ac29fba457ad4f517ccc3c002d8a"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/M390-corners.webp",
+      "sha256": "a5b86de781e2f83e53e8398438e6ae162facd296c78f285c635d3466599636af"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/M390-crowd-120.webp",
+      "sha256": "c57f1843e802b02e87d4994a8081a1040790fedf507925ebba7a898d51d6208d"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/M390-crowd-80.webp",
+      "sha256": "16d5d19cb7fb2ba879ca7f5e6575dee6bc40999d5e6a3c28a7362a47332d65c8"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/M390-escort-marks.webp",
+      "sha256": "d07e4772b2f10f54010a39cfbe8ed0320886fbd0fabdd85a30e9dc0f9e8250fb"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/M390-gray.webp",
+      "sha256": "d64a4e05d7e7a9b375f37a80a7943385452f04316d39ac773b5a72089d755825"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/M390-pack.webp",
+      "sha256": "0055736e988aa9e048a4c809526ce16f316644e219149ccc35817b72d3530f58"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/M390-poses.webp",
+      "sha256": "b1afdba2fde7432804fb77c6f0d5bcde580a08818f81db3c2b9d25c188f1af34"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/M390-spines-snare.webp",
+      "sha256": "7d3bceeaecfa6caa6078f400eeffabb7540a33fe6940c6eaef2f7acacfc7c590"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/marker-prompt-v1.txt",
+      "sha256": "21f2a25656a99fd086341fc3cab70f1196cf65d4041f1b6d488b9bf383024f59",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/marker-source-v1.png",
+      "sha256": "41c2df06d8e2e7c681623c4963bc35168152acbd1683c01694bb04a70ca905d4"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/README.md",
+      "sha256": "8846e674101ffa6083883a2a5c3f9699f359b88937abe34e521333c6f25a82a5",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/scenes-v1.json",
+      "sha256": "33e5c7f50614f0742ade5a9f0fe4b8a318e65a0b1df19f93c97428bb6e963eff",
+      "normalization": "lf"
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "kind": "K-W runtime inputs and design-only event arithmetic",
+  "p1ReviewedDigest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+  "worlds": [
+    {
+      "identity": {
+        "worldSpecVersion": 1,
+        "generatorVersion": 3,
+        "mapSeed": 808,
+        "nodeId": "dr-world-808-g3",
+        "depth": 1,
+        "ascension": 0,
+        "modifierSnapshotId": "geometry-isolation-c00"
+      },
+      "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+      "rosterHash": "9a324cb9b4db5d47a79be0a50264426855aec5ca9141c666a9ea1e9f1a2c35a2",
+      "encounterDrawCount": 823,
+      "anchorDrawCount": 19,
+      "affixHash": "7c8943ba652fba4c571ba08a6af00a01c485a545e3eff37ece451f2da65f0a17",
+      "examples": [
+        {
+          "packId": "p000",
+          "seed": 3214491462,
+          "leader": [],
+          "escorts": null,
+          "draws": 0,
+          "rarity": "white",
+          "blueEscortPack": false,
+          "homeRegionId": "M01",
+          "leaderRole": "archer",
+          "leaderRadius": 20,
+          "volatileIds": []
+        },
+        {
+          "packId": "p001",
+          "seed": 1377660205,
+          "leader": [
+            "swift"
+          ],
+          "escorts": null,
+          "draws": 1,
+          "rarity": "blue",
+          "blueEscortPack": false,
+          "homeRegionId": "M01",
+          "leaderRole": "archer",
+          "leaderRadius": 22,
+          "volatileIds": []
+        },
+        {
+          "packId": "p036",
+          "seed": 376446499,
+          "leader": [
+            "spines",
+            "swift"
+          ],
+          "escorts": null,
+          "draws": 2,
+          "rarity": "amber",
+          "blueEscortPack": false,
+          "homeRegionId": "M06",
+          "leaderRole": "bulwark",
+          "leaderRadius": 26,
+          "volatileIds": []
+        }
+      ],
+      "budget": {
+        "totalKill": 661,
+        "totalElite": 80,
+        "mainKill": 598,
+        "mainElite": 80
+      },
+      "routeD": 159.18021144710323,
+      "mainPacks": 38,
+      "optionalPacks": 7,
+      "syntheticEvents": {
+        "mainVolatileSelfDetonations": 30,
+        "blueVolatileSelfDetonations": 0,
+        "killThreshold": 496,
+        "draftThreshold": 36,
+        "ifSelfDetonationExcluded": {
+          "killWeight": 568,
+          "eliteUnits": 80,
+          "grossCharge": 2240,
+          "creditedKills": 551
+        },
+        "ifSelfDetonationCountedAsClear": {
+          "killWeight": 598,
+          "eliteUnits": 80,
+          "grossCharge": 2240,
+          "creditedKills": 551
+        },
+        "optionalEvents": 0,
+        "replayAndInvalidEventsChangedTotals": false
+      }
+    },
+    {
+      "identity": {
+        "worldSpecVersion": 1,
+        "generatorVersion": 3,
+        "mapSeed": 1,
+        "nodeId": "dr-world-1-g3",
+        "depth": 9,
+        "ascension": 4,
+        "modifierSnapshotId": "p2-spec-01-empty"
+      },
+      "digest": "2492294150b89c7bbefa78ee7f00695c1795228a558b2eedc635e64d186ca196",
+      "rosterHash": "d978b89f61c55f23a398e51e9b11740c26ddf1b9c0bf9ae0e4e4ad5a1c0a28a5",
+      "encounterDrawCount": 1252,
+      "anchorDrawCount": 25,
+      "affixHash": "d421dbfe5c48a07c4fe6791d0349132e089f846a6b422c6b44f0ae335d1b9148",
+      "examples": [
+        {
+          "packId": "p001",
+          "seed": 3878574808,
+          "leader": [],
+          "escorts": null,
+          "draws": 0,
+          "rarity": "white",
+          "blueEscortPack": false,
+          "homeRegionId": "M01",
+          "leaderRole": "archer",
+          "leaderRadius": 20,
+          "volatileIds": []
+        },
+        {
+          "packId": "p000",
+          "seed": 3124573831,
+          "leader": [
+            "spines"
+          ],
+          "escorts": null,
+          "draws": 1,
+          "rarity": "blue",
+          "blueEscortPack": false,
+          "homeRegionId": "M01",
+          "leaderRole": "grunt",
+          "leaderRadius": 22,
+          "volatileIds": [
+            "p000/m012"
+          ]
+        },
+        {
+          "packId": "p007",
+          "seed": 1562226634,
+          "leader": [
+            "snareLine",
+            "swift"
+          ],
+          "escorts": null,
+          "draws": 2,
+          "rarity": "amber",
+          "blueEscortPack": false,
+          "homeRegionId": "M02",
+          "leaderRole": "bulwark",
+          "leaderRadius": 26,
+          "volatileIds": [
+            "p007/m003"
+          ]
+        },
+        {
+          "packId": "p014",
+          "seed": 2402187766,
+          "leader": [
+            "rally",
+            "snareLine"
+          ],
+          "escorts": "escortSpeed",
+          "draws": 3,
+          "rarity": "amber",
+          "blueEscortPack": true,
+          "homeRegionId": "M02",
+          "leaderRole": "grunt",
+          "leaderRadius": 26,
+          "volatileIds": [
+            "p014/m005"
+          ]
+        }
+      ],
+      "budget": {
+        "totalKill": 1082,
+        "totalElite": 334,
+        "mainKill": 981,
+        "mainElite": 334
+      },
+      "routeD": 218.34123494966232,
+      "mainPacks": 56,
+      "optionalPacks": 10,
+      "syntheticEvents": {
+        "mainVolatileSelfDetonations": 53,
+        "blueVolatileSelfDetonations": 1,
+        "killThreshold": 812,
+        "draftThreshold": 151,
+        "ifSelfDetonationExcluded": {
+          "killWeight": 926,
+          "eliteUnits": 333,
+          "grossCharge": 3524,
+          "creditedKills": 831
+        },
+        "ifSelfDetonationCountedAsClear": {
+          "killWeight": 981,
+          "eliteUnits": 334,
+          "grossCharge": 3524,
+          "creditedKills": 831
+        },
+        "optionalEvents": 0,
+        "replayAndInvalidEventsChangedTotals": false
+      }
+    }
+  ],
+  "syntheticCorner": {
+    "rows": [
+      "000000000000000000000000",
+      "000000000000000000000000",
+      "000000000000000000000000",
+      "000111111000111111111000",
+      "000111111000111111111000",
+      "000111111000111111111000",
+      "000111111111111111111000",
+      "000111111111111111111000",
+      "000111111111111111111000",
+      "000111111111111111111000",
+      "000111111111111111111000",
+      "000111111111111111111000",
+      "000000000000000000000000",
+      "000000000000000000000000",
+      "000000000000000000000000"
+    ],
+    "home": {
+      "x": 120,
+      "y": 72
+    },
+    "behindWall": {
+      "x": 216,
+      "y": 72
+    },
+    "rangedPosition": {
+      "x": 120,
+      "y": 120
+    },
+    "returnPath": {
+      "ok": true,
+      "points": [
+        {
+          "x": 216,
+          "y": 72
+        },
+        {
+          "x": 200,
+          "y": 120
+        },
+        {
+          "x": 120,
+          "y": 120
+        },
+        {
+          "x": 120,
+          "y": 72
+        }
+      ],
+      "length": 178.59644256269408
+    }
+  }
+}

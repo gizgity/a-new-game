@@ -1,0 +1,700 @@
+{
+  "browser": "Chrome/157.0.8103.80",
+  "cases": [
+    {
+      "name": "H02/H04/H06 desktop",
+      "desktopPreview": {
+        "id": "A6",
+        "radius": 112,
+        "point": {
+          "x": 1487.9999921875,
+          "y": 620.5233814482261
+        },
+        "valid": true
+      },
+      "paused": 131,
+      "claimed": "P3",
+      "gainedThenSpent": 2,
+      "locale": "en",
+      "blur": true
+    },
+    {
+      "name": "H01/H02/H06 touch",
+      "joystickOrigin": {
+        "x": 74,
+        "y": 450,
+        "id": 1
+      },
+      "multiTouch": true,
+      "pointerCancel": true,
+      "reducedMotion": true
+    },
+    {
+      "name": "H03 shared aim",
+      "desktopAim": {
+        "viewport": [
+          1440,
+          1000
+        ],
+        "delta": {
+          "x": 79.99999218750008,
+          "y": 0.0006916746432352738
+        },
+        "projection": 0.0013510802278066524,
+        "cd": 600,
+        "windup": 12
+      },
+      "portraitAim": {
+        "viewport": [
+          390,
+          844
+        ],
+        "delta": {
+          "x": 80,
+          "y": 0
+        },
+        "projection": 0,
+        "cd": 600,
+        "windup": 12
+      },
+      "landscapeAim": {
+        "viewport": [
+          844,
+          390
+        ],
+        "delta": {
+          "x": 80,
+          "y": 0
+        },
+        "projection": 0,
+        "cd": 600,
+        "windup": 12
+      }
+    },
+    {
+      "name": "H05 M320",
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "insets": {
+        "left": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "zoom": 0.625,
+      "playRect": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 720
+      },
+      "visible": 58,
+      "corners": [
+        {
+          "corner": "NW",
+          "x": 44,
+          "y": 44,
+          "matches": [
+            {
+              "key": "p3-vitals",
+              "x": 10,
+              "y": 8,
+              "width": 156,
+              "height": 50,
+              "overlap": true,
+              "opacity": "0.28"
+            },
+            {
+              "key": "p3-chapter",
+              "x": 10,
+              "y": 67,
+              "width": 135.5,
+              "height": 46.546875,
+              "overlap": true,
+              "opacity": "0.28"
+            }
+          ]
+        },
+        {
+          "corner": "NE",
+          "x": 276,
+          "y": 44,
+          "matches": [
+            {
+              "key": "",
+              "x": 219,
+              "y": 8,
+              "width": 44,
+              "height": 44,
+              "overlap": true,
+              "opacity": "0.28"
+            },
+            {
+              "key": "",
+              "x": 266,
+              "y": 8,
+              "width": 44,
+              "height": 44,
+              "overlap": true,
+              "opacity": "0.28"
+            }
+          ]
+        },
+        {
+          "corner": "SW",
+          "x": 44,
+          "y": 676,
+          "matches": []
+        },
+        {
+          "corner": "SE",
+          "x": 276,
+          "y": 676,
+          "matches": [
+            {
+              "key": "main",
+              "x": 246,
+              "y": 596,
+              "width": 64,
+              "height": 64,
+              "overlap": true,
+              "opacity": "0.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "H05 M390",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "insets": {
+        "left": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "zoom": 0.76171875,
+      "playRect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "visible": 51,
+      "corners": [
+        {
+          "corner": "NW",
+          "x": 44,
+          "y": 44,
+          "matches": [
+            {
+              "key": "p3-vitals",
+              "x": 10,
+              "y": 8,
+              "width": 220,
+              "height": 50,
+              "overlap": true,
+              "opacity": "0.28"
+            },
+            {
+              "key": "p3-chapter",
+              "x": 10,
+              "y": 67,
+              "width": 135.5,
+              "height": 46.546875,
+              "overlap": true,
+              "opacity": "0.28"
+            }
+          ]
+        },
+        {
+          "corner": "NE",
+          "x": 346,
+          "y": 44,
+          "matches": [
+            {
+              "key": "",
+              "x": 289,
+              "y": 8,
+              "width": 44,
+              "height": 44,
+              "overlap": true,
+              "opacity": "0.28"
+            },
+            {
+              "key": "",
+              "x": 336,
+              "y": 8,
+              "width": 44,
+              "height": 44,
+              "overlap": true,
+              "opacity": "0.28"
+            }
+          ]
+        },
+        {
+          "corner": "SW",
+          "x": 44,
+          "y": 800,
+          "matches": []
+        },
+        {
+          "corner": "SE",
+          "x": 346,
+          "y": 800,
+          "matches": [
+            {
+              "key": "main",
+              "x": 316,
+              "y": 720,
+              "width": 64,
+              "height": 64,
+              "overlap": true,
+              "opacity": "0.2"
+            },
+            {
+              "key": "dash",
+              "x": 274,
+              "y": 788,
+              "width": 46,
+              "height": 46,
+              "overlap": true,
+              "opacity": "0.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "H05 L844",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "insets": {
+        "left": 24,
+        "right": 24,
+        "bottom": 10
+      },
+      "zoom": 1.015625,
+      "playRect": {
+        "x": 0,
+        "y": 0,
+        "width": 844,
+        "height": 390
+      },
+      "visible": 43,
+      "corners": [
+        {
+          "corner": "NW",
+          "x": 44,
+          "y": 44,
+          "matches": [
+            {
+              "key": "p3-vitals",
+              "x": 34,
+              "y": 8,
+              "width": 220,
+              "height": 50,
+              "overlap": true,
+              "opacity": "0.28"
+            }
+          ]
+        },
+        {
+          "corner": "NE",
+          "x": 800,
+          "y": 44,
+          "matches": [
+            {
+              "key": "",
+              "x": 718,
+              "y": 8,
+              "width": 44,
+              "height": 44,
+              "overlap": true,
+              "opacity": "0.28"
+            },
+            {
+              "key": "",
+              "x": 766,
+              "y": 8,
+              "width": 44,
+              "height": 44,
+              "overlap": true,
+              "opacity": "0.28"
+            }
+          ]
+        },
+        {
+          "corner": "SW",
+          "x": 44,
+          "y": 346,
+          "matches": []
+        },
+        {
+          "corner": "SE",
+          "x": 800,
+          "y": 346,
+          "matches": [
+            {
+              "key": "main",
+              "x": 746,
+              "y": 256,
+              "width": 64,
+              "height": 64,
+              "overlap": true,
+              "opacity": "0.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "H05 T768",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "insets": {
+        "left": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "zoom": 1.5,
+      "playRect": {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1024
+      },
+      "visible": 36,
+      "corners": [
+        {
+          "corner": "NW",
+          "x": 44,
+          "y": 44,
+          "matches": [
+            {
+              "key": "p3-vitals",
+              "x": 10,
+              "y": 8,
+              "width": 220,
+              "height": 50,
+              "overlap": true,
+              "opacity": "0.28"
+            }
+          ]
+        },
+        {
+          "corner": "NE",
+          "x": 724,
+          "y": 44,
+          "matches": [
+            {
+              "key": "",
+              "x": 666,
+              "y": 8,
+              "width": 44,
+              "height": 44,
+              "overlap": true,
+              "opacity": "0.28"
+            },
+            {
+              "key": "",
+              "x": 714,
+              "y": 8,
+              "width": 44,
+              "height": 44,
+              "overlap": true,
+              "opacity": "0.28"
+            }
+          ]
+        },
+        {
+          "corner": "SW",
+          "x": 44,
+          "y": 980,
+          "matches": []
+        },
+        {
+          "corner": "SE",
+          "x": 724,
+          "y": 980,
+          "matches": [
+            {
+              "key": "main",
+              "x": 694,
+              "y": 900,
+              "width": 64,
+              "height": 64,
+              "overlap": true,
+              "opacity": "0.2"
+            },
+            {
+              "key": "dash",
+              "x": 652,
+              "y": 968,
+              "width": 46,
+              "height": 46,
+              "overlap": true,
+              "opacity": "0.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "H05 D1440",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "insets": {
+        "left": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "zoom": 2.6041666666666665,
+      "playRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1000
+      },
+      "visible": 36,
+      "corners": [
+        {
+          "corner": "NW",
+          "x": 86,
+          "y": 86,
+          "matches": [
+            {
+              "key": "p3-vitals",
+              "x": 24,
+              "y": 8,
+              "width": 280,
+              "height": 50,
+              "overlap": true,
+              "opacity": "0.28"
+            }
+          ]
+        },
+        {
+          "corner": "NE",
+          "x": 1354,
+          "y": 86,
+          "matches": [
+            {
+              "key": "",
+              "x": 1276,
+              "y": 8,
+              "width": 44,
+              "height": 44,
+              "overlap": true,
+              "opacity": "0.28"
+            },
+            {
+              "key": "",
+              "x": 1324,
+              "y": 8,
+              "width": 44,
+              "height": 44,
+              "overlap": true,
+              "opacity": "0.28"
+            },
+            {
+              "key": "",
+              "x": 1372,
+              "y": 8,
+              "width": 44,
+              "height": 44,
+              "overlap": true,
+              "opacity": "0.28"
+            }
+          ]
+        },
+        {
+          "corner": "SW",
+          "x": 86,
+          "y": 914,
+          "matches": []
+        },
+        {
+          "corner": "SE",
+          "x": 1354,
+          "y": 914,
+          "matches": [
+            {
+              "key": "aux1",
+              "x": 1242,
+              "y": 944,
+              "width": 46,
+              "height": 46,
+              "overlap": true,
+              "opacity": "0.2"
+            },
+            {
+              "key": "aux2",
+              "x": 1306,
+              "y": 944,
+              "width": 46,
+              "height": 46,
+              "overlap": true,
+              "opacity": "0.2"
+            },
+            {
+              "key": "flask",
+              "x": 1370,
+              "y": 944,
+              "width": 46,
+              "height": 46,
+              "overlap": true,
+              "opacity": "0.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "H05 D1920",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "insets": {
+        "left": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "zoom": 2.8125,
+      "playRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080
+      },
+      "visible": 36,
+      "corners": [
+        {
+          "corner": "NW",
+          "x": 86,
+          "y": 86,
+          "matches": [
+            {
+              "key": "p3-vitals",
+              "x": 24,
+              "y": 8,
+              "width": 280,
+              "height": 50,
+              "overlap": true,
+              "opacity": "0.28"
+            }
+          ]
+        },
+        {
+          "corner": "NE",
+          "x": 1834,
+          "y": 86,
+          "matches": [
+            {
+              "key": "",
+              "x": 1756,
+              "y": 8,
+              "width": 44,
+              "height": 44,
+              "overlap": true,
+              "opacity": "0.28"
+            },
+            {
+              "key": "",
+              "x": 1804,
+              "y": 8,
+              "width": 44,
+              "height": 44,
+              "overlap": true,
+              "opacity": "0.28"
+            },
+            {
+              "key": "",
+              "x": 1852,
+              "y": 8,
+              "width": 44,
+              "height": 44,
+              "overlap": true,
+              "opacity": "0.28"
+            }
+          ]
+        },
+        {
+          "corner": "SW",
+          "x": 86,
+          "y": 994,
+          "matches": []
+        },
+        {
+          "corner": "SE",
+          "x": 1834,
+          "y": 994,
+          "matches": [
+            {
+              "key": "aux1",
+              "x": 1722,
+              "y": 1024,
+              "width": 46,
+              "height": 46,
+              "overlap": true,
+              "opacity": "0.2"
+            },
+            {
+              "key": "aux2",
+              "x": 1786,
+              "y": 1024,
+              "width": 46,
+              "height": 46,
+              "overlap": true,
+              "opacity": "0.2"
+            },
+            {
+              "key": "flask",
+              "x": 1850,
+              "y": 1024,
+              "width": 46,
+              "height": 46,
+              "overlap": true,
+              "opacity": "0.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "H06 M320",
+      "locale": "vi",
+      "scroll": true,
+      "offers": [
+        "P3",
+        "A4",
+        "P5"
+      ]
+    },
+    {
+      "name": "H06 boss",
+      "bossOffer": "A7",
+      "errorRetry": true,
+      "equipped": true
+    },
+    {
+      "name": "Default entry",
+      "isolated": true
+    },
+    {
+      "name": "P1 entry",
+      "isolated": true
+    }
+  ],
+  "errors": []
+}

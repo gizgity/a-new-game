@@ -1,0 +1,142 @@
+{
+  "ref_id": "DR-P3-BUILD-T01",
+  "task_id": "DR-P3-CONCEPT-03",
+  "type": "TARGET",
+  "status": "APPROVED",
+  "revision": 4,
+  "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev4/images/M390-combat-v4.png",
+  "sha256": "cff98b3c322b496474d49193e35105725bbe53b0a2f6f8591fef498053b17915",
+  "approval": {
+    "quote": "duyetj",
+    "date": "2026-11-20",
+    "source": "Hội thoại hiện tại, phản hồi trực tiếp cho bản thử HUD mobile rev4.",
+    "scope": "Visual HUD rev4 và bố cục cụm phím mobile, viền Auto và joystick đổi tâm trong bản thử P1.",
+    "targetSha256": "cff98b3c322b496474d49193e35105725bbe53b0a2f6f8591fef498053b17915"
+  },
+  "binding": "Cụm phím combat touch, màu theo vai trò, viền Auto và bắt pointer di chuyển trên nửa trái. Layout HP/panel theo rev3.",
+  "sourceAttachment": {
+    "filename": "codex-clipboard-0a0bfe4c-1e4b-436f-a482-14cd5e883b89.png",
+    "use": "Thứ tự và tương quan vị trí",
+    "sha256": "919fba56f0184f0c440d0756695a6ccc745e844ae2bbb027d7d603d96b901965"
+  },
+  "supersedes": {
+    "revision": 3,
+    "historical": {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/manifest-v3.json",
+      "sha256": "5b141052fb276e48b84ed05730aabbd1949e469b7418739606dac65b130bc7c3",
+      "normalization": "lf"
+    },
+    "scope": "Nút combat touch và joystick"
+  },
+  "comparableGames": [
+    {
+      "title": "Hades iOS (2024)",
+      "source": "https://www.supergiantgames.com/blog/hades-netflix-games-ios-now-available/",
+      "screenshot": "https://images.ctfassets.net/5owu3y35gz1g/gsOe0XhNTUorXRLIU7YjB/c5a99b31e296185181e0553a5c80da19/Hades_iOS_01.jpg",
+      "observedSha256": "b94aff277c1f5fa740877d3a45c08cec543d0a9932552a57a4f0f9c39d9551ba"
+    },
+    {
+      "title": "Diablo Immortal (iPad, 2024)",
+      "source": "https://news.blizzard.com/en-us/article/23805083/making-a-game-for-everyonediablo-immortals-accessibility-features",
+      "screenshot": "https://www.notebookcheck.net/fileadmin/_processed_/a/3/csm_20240627_141525000_iOS_5179768e63.png",
+      "observedSha256": "8e884a253ea82b21e1850a2b1cfcfabdb1383a7a6d108e5bc2ab0d4087e6edd6"
+    },
+    {
+      "title": "Archero (mobile, 2019)",
+      "source": "https://play.google.com/store/apps/details?hl=en&id=com.habby.archero",
+      "screenshot": "https://app2top.com/wp-content/uploads/2019/06/Archero-2.jpg",
+      "observedSha256": "8ca1b053d974763ec6c84ae55a0f96dfa927f5f61d6bb0a66a4d284b44781afd"
+    }
+  ],
+  "design": [
+    {
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P3_BUILD.md",
+      "sha256": "889236bbe0c2032048f8c9f1cf71e84f983b5accffada61d0f961a6426e9311e",
+      "normalization": "lf"
+    },
+    {
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P3_ACTIONS.md",
+      "sha256": "92ce0f81638e483eff1a5baceb285c1d9ddc5c0cd09f8ec64a419e6625f4edc5",
+      "normalization": "lf"
+    },
+    {
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P3_RESOLUTION.md",
+      "sha256": "091fd3ebcbd13e2805830f194ca341f8cd127d4ef25c65fc46381e7ce47973ba",
+      "normalization": "lf"
+    },
+    {
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P3_REWARDS.md",
+      "sha256": "7472a7f10e9f9aa814623579419242f34db1eb3fa8084e063403f883ee603710",
+      "normalization": "lf"
+    }
+  ],
+  "review": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev4/browser-v4.json",
+      "sha256": "4483fdae3971568df7dbf9c80bbcd58b7b3b3222fff1fa2fcbbd3823eab9c07f",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev4/build-playtest.mjs",
+      "sha256": "114ac7013983cb16aa94bece7331ae87937990065ec27b60e1c406633c380e82",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev4/descent-preview.jpg",
+      "sha256": "da4bb3545c1c1e04de64d722fb719823ce42cd8d134191d340e97739190d7398"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev4/floating-stick.js",
+      "sha256": "9ef4dec013d032a194cae16784880aa2de02fa4d2879563c7edeffd354736a52",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev4/mockup.css",
+      "sha256": "c91986d71435c391b51c05eabdee6600b057cab4309e5a63bc99198d68f50c7f",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev4/mockup.html",
+      "sha256": "b32674c5900e3584407a3b9e57a5d476321fe13d2db4c82dfb33839a79e60ae3",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev4/mockup.js",
+      "sha256": "8eb1fcd994a977ad5e1fc6357be16d31dc8fb8698f7928d8d4fd93cb727d2272",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev4/README.md",
+      "sha256": "1484ea39169486d1d0eecfeefe00b9a862575f2c1801c41c67881bcd71570877",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev4/images/L844safe-combat-v4.png",
+      "sha256": "a2426f6165ae6a5d5ebbdeda8e30baf31decb70389c6be4979fd6a75f90b4dc8"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev4/images/M320-combat-v4.png",
+      "sha256": "74dd6bfcfc9fb5c18a2ad0a11ff9d62dae98de5a9815a3521e0815b480c4348b"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev4/images/M390-auto-off-v4.png",
+      "sha256": "9714c466be00bb242a41d7599513dae64b87e91cf22dc1cb264abf641e5ccb27"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev4/images/M390-combat-v4.png",
+      "sha256": "cff98b3c322b496474d49193e35105725bbe53b0a2f6f8591fef498053b17915"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev4/images/M390-floating-stick-v4.png",
+      "sha256": "8e8c906ae264bfccf50a033a6024f10ab7eb3c16e3776c561a0abe9f501638cd"
+    }
+  ],
+  "offline": {
+    "filename": "CURSEBREAK-HUD-rev4.html",
+    "sha256": "42802dafc409d17b3030344271f222ee45367f5508204d4aaaf470e572e22477"
+  }
+}

@@ -1,0 +1,10232 @@
+{
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/157.0.8103.80",
+    "revision": "@5cb0fce6746acfc926045c45b23d811d479c49b9",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "jsVersion": "15.7.112.43"
+  },
+  "mode": "file-only, 1 CSS px = 1 image px",
+  "layouts": [
+    {
+      "name": "M320-hud-v3",
+      "view": "M320",
+      "state": "ready",
+      "lang": "vi",
+      "gray": false,
+      "width": 320,
+      "height": 720,
+      "play": [
+        4,
+        124,
+        312,
+        436
+      ],
+      "baseline": "scene/M320-normal.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        320,
+        720,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            9,
+            160,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "chapter",
+          "rect": [
+            13,
+            65,
+            175,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            172,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            220,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            268,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            195,
+            63,
+            117,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main",
+          "rect": [
+            242,
+            628,
+            68,
+            68
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash",
+          "rect": [
+            182,
+            658,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat cooldown",
+          "rect": [
+            157,
+            609,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty",
+          "rect": [
+            197,
+            564,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask",
+          "rect": [
+            249,
+            566,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            20,
+            592,
+            78,
+            78
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            172,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            220,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            268,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            195,
+            63,
+            117,
+            44
+          ],
+          "client": 117,
+          "width": 117
+        },
+        {
+          "rect": [
+            242,
+            628,
+            68,
+            68
+          ],
+          "client": 68,
+          "width": 68
+        },
+        {
+          "rect": [
+            182,
+            658,
+            52,
+            52
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            157,
+            609,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            197,
+            564,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            249,
+            566,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            20,
+            592,
+            78,
+            78
+          ],
+          "client": 76,
+          "width": 76
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false,
+      "health": {
+        "value": 41,
+        "display": 41,
+        "font": 29,
+        "fill": 41,
+        "bounds": {
+          "x": 8,
+          "y": 9,
+          "width": 160,
+          "height": 51,
+          "top": 9,
+          "right": 168,
+          "bottom": 60,
+          "left": 8
+        },
+        "world": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 720,
+          "top": 0,
+          "right": 320,
+          "bottom": 720,
+          "left": 0
+        }
+      }
+    },
+    {
+      "name": "M390-hud-v3",
+      "view": "M390",
+      "state": "ready",
+      "lang": "vi",
+      "gray": false,
+      "width": 390,
+      "height": 844,
+      "play": [
+        4,
+        124,
+        382,
+        560
+      ],
+      "baseline": "scene/M390-normal.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        390,
+        844,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            9,
+            215,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "chapter",
+          "rect": [
+            13,
+            65,
+            245,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            242,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            290,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            338,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            265,
+            63,
+            117,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main",
+          "rect": [
+            312,
+            752,
+            68,
+            68
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash",
+          "rect": [
+            252,
+            782,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat cooldown",
+          "rect": [
+            227,
+            733,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty",
+          "rect": [
+            267,
+            688,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask",
+          "rect": [
+            319,
+            690,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            20,
+            716,
+            78,
+            78
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            242,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            290,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            338,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            265,
+            63,
+            117,
+            44
+          ],
+          "client": 117,
+          "width": 117
+        },
+        {
+          "rect": [
+            312,
+            752,
+            68,
+            68
+          ],
+          "client": 68,
+          "width": 68
+        },
+        {
+          "rect": [
+            252,
+            782,
+            52,
+            52
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            227,
+            733,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            267,
+            688,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            319,
+            690,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            20,
+            716,
+            78,
+            78
+          ],
+          "client": 76,
+          "width": 76
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false,
+      "health": {
+        "value": 41,
+        "display": 41,
+        "font": 29,
+        "fill": 41,
+        "bounds": {
+          "x": 8,
+          "y": 9,
+          "width": 215,
+          "height": 51,
+          "top": 9,
+          "right": 223,
+          "bottom": 60,
+          "left": 8
+        },
+        "world": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "top": 0,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        }
+      }
+    },
+    {
+      "name": "L844-hud-v3",
+      "view": "L844",
+      "state": "ready",
+      "lang": "vi",
+      "gray": false,
+      "width": 844,
+      "height": 390,
+      "play": [
+        164,
+        66,
+        516,
+        312
+      ],
+      "baseline": "scene/L844-normal.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        844,
+        390,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            9,
+            208,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "chapter",
+          "rect": [
+            233,
+            8,
+            210,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            696,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            744,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            792,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            560,
+            11,
+            126,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main",
+          "rect": [
+            771,
+            293,
+            64,
+            64
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash",
+          "rect": [
+            711,
+            327,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat cooldown",
+          "rect": [
+            709,
+            269,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty",
+          "rect": [
+            740,
+            218,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask",
+          "rect": [
+            788,
+            185,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            28,
+            255,
+            78,
+            78
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            696,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            744,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            792,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            560,
+            11,
+            126,
+            44
+          ],
+          "client": 126,
+          "width": 126
+        },
+        {
+          "rect": [
+            771,
+            293,
+            64,
+            64
+          ],
+          "client": 64,
+          "width": 64
+        },
+        {
+          "rect": [
+            711,
+            327,
+            52,
+            52
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            709,
+            269,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            740,
+            218,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            788,
+            185,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            28,
+            255,
+            78,
+            78
+          ],
+          "client": 76,
+          "width": 76
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false,
+      "health": {
+        "value": 41,
+        "display": 41,
+        "font": 29,
+        "fill": 41,
+        "bounds": {
+          "x": 8,
+          "y": 9,
+          "width": 208,
+          "height": 51,
+          "top": 9,
+          "right": 216,
+          "bottom": 60,
+          "left": 8
+        },
+        "world": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390,
+          "top": 0,
+          "right": 844,
+          "bottom": 390,
+          "left": 0
+        }
+      }
+    },
+    {
+      "name": "L844safe-hud-v3",
+      "view": "L844safe",
+      "state": "ready",
+      "lang": "en",
+      "gray": false,
+      "width": 844,
+      "height": 390,
+      "play": [
+        164,
+        66,
+        516,
+        312
+      ],
+      "baseline": "scene/L844-normal.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        24,
+        10,
+        24
+      ],
+      "locale": "en",
+      "inner": [
+        844,
+        390,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "plate vitals",
+          "rect": [
+            32,
+            9,
+            208,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "chapter",
+          "rect": [
+            257,
+            8,
+            210,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            672,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            720,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            768,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            536,
+            11,
+            126,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main",
+          "rect": [
+            747,
+            283,
+            64,
+            64
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash",
+          "rect": [
+            687,
+            317,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat cooldown",
+          "rect": [
+            685,
+            259,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty",
+          "rect": [
+            716,
+            208,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask",
+          "rect": [
+            764,
+            175,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            52,
+            245,
+            78,
+            78
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            672,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            720,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            768,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            536,
+            11,
+            126,
+            44
+          ],
+          "client": 126,
+          "width": 126
+        },
+        {
+          "rect": [
+            747,
+            283,
+            64,
+            64
+          ],
+          "client": 64,
+          "width": 64
+        },
+        {
+          "rect": [
+            687,
+            317,
+            52,
+            52
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            685,
+            259,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            716,
+            208,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            764,
+            175,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            52,
+            245,
+            78,
+            78
+          ],
+          "client": 76,
+          "width": 76
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false,
+      "health": {
+        "value": 41,
+        "display": 41,
+        "font": 29,
+        "fill": 41,
+        "bounds": {
+          "x": 32,
+          "y": 9,
+          "width": 208,
+          "height": 51,
+          "top": 9,
+          "right": 240,
+          "bottom": 60,
+          "left": 32
+        },
+        "world": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390,
+          "top": 0,
+          "right": 844,
+          "bottom": 390,
+          "left": 0
+        }
+      }
+    },
+    {
+      "name": "D1440-hud-v3",
+      "view": "D1440",
+      "state": "ready",
+      "lang": "vi",
+      "gray": false,
+      "width": 1440,
+      "height": 1000,
+      "play": [
+        14,
+        96,
+        1412,
+        835
+      ],
+      "baseline": "scene/D1440-normal.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        1440,
+        1000,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "plate vitals",
+          "rect": [
+            24,
+            9,
+            284,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "chapter",
+          "rect": [
+            338,
+            8,
+            282,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            1276,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            1324,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            1372,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            1140,
+            11,
+            126,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main",
+          "rect": [
+            1096,
+            939,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash",
+          "rect": [
+            1164,
+            940,
+            50,
+            50
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat cooldown",
+          "rect": [
+            1236,
+            942,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty",
+          "rect": [
+            1301,
+            942,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask",
+          "rect": [
+            1365,
+            942,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "desktop-keys",
+          "rect": [
+            284,
+            948,
+            320,
+            34
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            1276,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            1324,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            1372,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            1140,
+            11,
+            126,
+            44
+          ],
+          "client": 126,
+          "width": 126
+        },
+        {
+          "rect": [
+            1096,
+            939,
+            52,
+            52
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            1164,
+            940,
+            50,
+            50
+          ],
+          "client": 50,
+          "width": 50
+        },
+        {
+          "rect": [
+            1236,
+            942,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            1301,
+            942,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            1365,
+            942,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false,
+      "health": {
+        "value": 41,
+        "display": 41,
+        "font": 29,
+        "fill": 41,
+        "bounds": {
+          "x": 24,
+          "y": 9,
+          "width": 284,
+          "height": 51,
+          "top": 9,
+          "right": 308,
+          "bottom": 60,
+          "left": 24
+        },
+        "world": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1000,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1000,
+          "left": 0
+        }
+      }
+    },
+    {
+      "name": "M320-aim-v3",
+      "view": "M320",
+      "state": "aim",
+      "lang": "vi",
+      "gray": false,
+      "width": 320,
+      "height": 720,
+      "play": [
+        4,
+        124,
+        312,
+        436
+      ],
+      "baseline": "scene/M320-normal.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        320,
+        720,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            9,
+            160,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "chapter",
+          "rect": [
+            13,
+            65,
+            175,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            172,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            220,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            268,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            195,
+            63,
+            117,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main",
+          "rect": [
+            242,
+            628,
+            68,
+            68
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash",
+          "rect": [
+            182,
+            658,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat aimed",
+          "rect": [
+            157,
+            609,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty",
+          "rect": [
+            197,
+            564,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask",
+          "rect": [
+            249,
+            566,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "cancel-hint",
+          "rect": [
+            101,
+            616,
+            50,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            20,
+            592,
+            78,
+            78
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            172,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            220,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            268,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            195,
+            63,
+            117,
+            44
+          ],
+          "client": 117,
+          "width": 117
+        },
+        {
+          "rect": [
+            242,
+            628,
+            68,
+            68
+          ],
+          "client": 68,
+          "width": 68
+        },
+        {
+          "rect": [
+            182,
+            658,
+            52,
+            52
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            157,
+            609,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            197,
+            564,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            249,
+            566,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            101,
+            616,
+            50,
+            44
+          ],
+          "client": 50,
+          "width": 50
+        },
+        {
+          "rect": [
+            20,
+            592,
+            78,
+            78
+          ],
+          "client": 76,
+          "width": 76
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false,
+      "health": {
+        "value": 41,
+        "display": 41,
+        "font": 29,
+        "fill": 41,
+        "bounds": {
+          "x": 8,
+          "y": 9,
+          "width": 160,
+          "height": 51,
+          "top": 9,
+          "right": 168,
+          "bottom": 60,
+          "left": 8
+        },
+        "world": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 720,
+          "top": 0,
+          "right": 320,
+          "bottom": 720,
+          "left": 0
+        }
+      }
+    },
+    {
+      "name": "M390-gray-v3",
+      "view": "M390",
+      "state": "ready",
+      "lang": "vi",
+      "gray": true,
+      "width": 390,
+      "height": 844,
+      "play": [
+        4,
+        124,
+        382,
+        560
+      ],
+      "baseline": "scene/M390-crowd.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        390,
+        844,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            9,
+            215,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "chapter",
+          "rect": [
+            13,
+            65,
+            245,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            242,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            290,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            338,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            265,
+            63,
+            117,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main",
+          "rect": [
+            312,
+            752,
+            68,
+            68
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash",
+          "rect": [
+            252,
+            782,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat cooldown",
+          "rect": [
+            227,
+            733,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty",
+          "rect": [
+            267,
+            688,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask",
+          "rect": [
+            319,
+            690,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            20,
+            716,
+            78,
+            78
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            242,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            290,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            338,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            265,
+            63,
+            117,
+            44
+          ],
+          "client": 117,
+          "width": 117
+        },
+        {
+          "rect": [
+            312,
+            752,
+            68,
+            68
+          ],
+          "client": 68,
+          "width": 68
+        },
+        {
+          "rect": [
+            252,
+            782,
+            52,
+            52
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            227,
+            733,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            267,
+            688,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            319,
+            690,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            20,
+            716,
+            78,
+            78
+          ],
+          "client": 76,
+          "width": 76
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false,
+      "health": {
+        "value": 41,
+        "display": 41,
+        "font": 29,
+        "fill": 41,
+        "bounds": {
+          "x": 8,
+          "y": 9,
+          "width": 215,
+          "height": 51,
+          "top": 9,
+          "right": 223,
+          "bottom": 60,
+          "left": 8
+        },
+        "world": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "top": 0,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        }
+      }
+    },
+    {
+      "name": "M390-manual-en-v3",
+      "view": "M390",
+      "state": "manual",
+      "lang": "en",
+      "gray": false,
+      "width": 390,
+      "height": 844,
+      "play": [
+        4,
+        124,
+        382,
+        560
+      ],
+      "baseline": "scene/M390-normal.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "en",
+      "inner": [
+        390,
+        844,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            9,
+            215,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "chapter",
+          "rect": [
+            13,
+            65,
+            245,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            242,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            290,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            338,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main",
+          "rect": [
+            312,
+            752,
+            68,
+            68
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash",
+          "rect": [
+            252,
+            782,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat cooldown",
+          "rect": [
+            227,
+            733,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty",
+          "rect": [
+            267,
+            688,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask",
+          "rect": [
+            319,
+            690,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            20,
+            716,
+            78,
+            78
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            242,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            290,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            338,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            312,
+            752,
+            68,
+            68
+          ],
+          "client": 68,
+          "width": 68
+        },
+        {
+          "rect": [
+            252,
+            782,
+            52,
+            52
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            227,
+            733,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            267,
+            688,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            319,
+            690,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            20,
+            716,
+            78,
+            78
+          ],
+          "client": 76,
+          "width": 76
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false,
+      "health": {
+        "value": 41,
+        "display": 41,
+        "font": 29,
+        "fill": 41,
+        "bounds": {
+          "x": 8,
+          "y": 9,
+          "width": 215,
+          "height": 51,
+          "top": 9,
+          "right": 223,
+          "bottom": 60,
+          "left": 8
+        },
+        "world": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "top": 0,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        }
+      }
+    },
+    {
+      "name": "D1440-gate-v3",
+      "view": "D1440",
+      "state": "gate",
+      "lang": "vi",
+      "gray": false,
+      "width": 1440,
+      "height": 1000,
+      "play": [
+        14,
+        96,
+        1412,
+        835
+      ],
+      "baseline": "scene/D1440-normal.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        1440,
+        1000,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "plate vitals",
+          "rect": [
+            24,
+            9,
+            284,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "chapter",
+          "rect": [
+            338,
+            8,
+            282,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            1276,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            1324,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            1372,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main",
+          "rect": [
+            1096,
+            939,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash",
+          "rect": [
+            1164,
+            940,
+            50,
+            50
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat cooldown",
+          "rect": [
+            1236,
+            942,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty",
+          "rect": [
+            1301,
+            942,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask",
+          "rect": [
+            1365,
+            942,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "desktop-keys",
+          "rect": [
+            284,
+            948,
+            320,
+            34
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            1276,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            1324,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            1372,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            1096,
+            939,
+            52,
+            52
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            1164,
+            940,
+            50,
+            50
+          ],
+          "client": 50,
+          "width": 50
+        },
+        {
+          "rect": [
+            1236,
+            942,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            1301,
+            942,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            1365,
+            942,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false,
+      "health": {
+        "value": 41,
+        "display": 41,
+        "font": 29,
+        "fill": 41,
+        "bounds": {
+          "x": 24,
+          "y": 9,
+          "width": 284,
+          "height": 51,
+          "top": 9,
+          "right": 308,
+          "bottom": 60,
+          "left": 24
+        },
+        "world": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1000,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1000,
+          "left": 0
+        }
+      }
+    },
+    {
+      "name": "L844safe-aim-en-v3",
+      "view": "L844safe",
+      "state": "aim",
+      "lang": "en",
+      "gray": false,
+      "width": 844,
+      "height": 390,
+      "play": [
+        164,
+        66,
+        516,
+        312
+      ],
+      "baseline": "scene/L844-normal.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        24,
+        10,
+        24
+      ],
+      "locale": "en",
+      "inner": [
+        844,
+        390,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "plate vitals",
+          "rect": [
+            32,
+            9,
+            208,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "chapter",
+          "rect": [
+            257,
+            8,
+            210,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            672,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            720,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            768,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            536,
+            11,
+            126,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main",
+          "rect": [
+            747,
+            283,
+            64,
+            64
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash",
+          "rect": [
+            687,
+            317,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat aimed",
+          "rect": [
+            685,
+            259,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty",
+          "rect": [
+            716,
+            208,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask",
+          "rect": [
+            764,
+            175,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "cancel-hint",
+          "rect": [
+            690,
+            153,
+            68,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            52,
+            245,
+            78,
+            78
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            672,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            720,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            768,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            536,
+            11,
+            126,
+            44
+          ],
+          "client": 126,
+          "width": 126
+        },
+        {
+          "rect": [
+            747,
+            283,
+            64,
+            64
+          ],
+          "client": 64,
+          "width": 64
+        },
+        {
+          "rect": [
+            687,
+            317,
+            52,
+            52
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            685,
+            259,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            716,
+            208,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            764,
+            175,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            690,
+            153,
+            68,
+            44
+          ],
+          "client": 68,
+          "width": 68
+        },
+        {
+          "rect": [
+            52,
+            245,
+            78,
+            78
+          ],
+          "client": 76,
+          "width": 76
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false,
+      "health": {
+        "value": 41,
+        "display": 41,
+        "font": 29,
+        "fill": 41,
+        "bounds": {
+          "x": 32,
+          "y": 9,
+          "width": 208,
+          "height": 51,
+          "top": 9,
+          "right": 240,
+          "bottom": 60,
+          "left": 32
+        },
+        "world": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390,
+          "top": 0,
+          "right": 844,
+          "bottom": 390,
+          "left": 0
+        }
+      }
+    },
+    {
+      "name": "D1440-aim-en-v3",
+      "view": "D1440",
+      "state": "aim",
+      "lang": "en",
+      "gray": false,
+      "width": 1440,
+      "height": 1000,
+      "play": [
+        14,
+        96,
+        1412,
+        835
+      ],
+      "baseline": "scene/D1440-normal.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "en",
+      "inner": [
+        1440,
+        1000,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "plate vitals",
+          "rect": [
+            24,
+            9,
+            284,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "chapter",
+          "rect": [
+            338,
+            8,
+            282,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            1276,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            1324,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            1372,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            1140,
+            11,
+            126,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main",
+          "rect": [
+            1096,
+            939,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash",
+          "rect": [
+            1164,
+            940,
+            50,
+            50
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat aimed",
+          "rect": [
+            1236,
+            942,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty",
+          "rect": [
+            1301,
+            942,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask",
+          "rect": [
+            1365,
+            942,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "cancel-hint",
+          "rect": [
+            949,
+            942,
+            138,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "desktop-keys",
+          "rect": [
+            284,
+            948,
+            320,
+            34
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            1276,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            1324,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            1372,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            1140,
+            11,
+            126,
+            44
+          ],
+          "client": 126,
+          "width": 126
+        },
+        {
+          "rect": [
+            1096,
+            939,
+            52,
+            52
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            1164,
+            940,
+            50,
+            50
+          ],
+          "client": 50,
+          "width": 50
+        },
+        {
+          "rect": [
+            1236,
+            942,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            1301,
+            942,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            1365,
+            942,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            949,
+            942,
+            138,
+            44
+          ],
+          "client": 138,
+          "width": 138
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false,
+      "health": {
+        "value": 41,
+        "display": 41,
+        "font": 29,
+        "fill": 41,
+        "bounds": {
+          "x": 24,
+          "y": 9,
+          "width": 284,
+          "height": 51,
+          "top": 9,
+          "right": 308,
+          "bottom": 60,
+          "left": 24
+        },
+        "world": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1000,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1000,
+          "left": 0
+        }
+      }
+    },
+    {
+      "name": "D1440-gray-v3",
+      "view": "D1440",
+      "state": "ready",
+      "lang": "vi",
+      "gray": true,
+      "width": 1440,
+      "height": 1000,
+      "play": [
+        14,
+        96,
+        1412,
+        835
+      ],
+      "baseline": "scene/D1440-crowd.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        1440,
+        1000,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "plate vitals",
+          "rect": [
+            24,
+            9,
+            284,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "chapter",
+          "rect": [
+            338,
+            8,
+            282,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            1276,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            1324,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            1372,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            1140,
+            11,
+            126,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main",
+          "rect": [
+            1096,
+            939,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash",
+          "rect": [
+            1164,
+            940,
+            50,
+            50
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat cooldown",
+          "rect": [
+            1236,
+            942,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty",
+          "rect": [
+            1301,
+            942,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask",
+          "rect": [
+            1365,
+            942,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "desktop-keys",
+          "rect": [
+            284,
+            948,
+            320,
+            34
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            1276,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            1324,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            1372,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            1140,
+            11,
+            126,
+            44
+          ],
+          "client": 126,
+          "width": 126
+        },
+        {
+          "rect": [
+            1096,
+            939,
+            52,
+            52
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            1164,
+            940,
+            50,
+            50
+          ],
+          "client": 50,
+          "width": 50
+        },
+        {
+          "rect": [
+            1236,
+            942,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            1301,
+            942,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            1365,
+            942,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false,
+      "health": {
+        "value": 41,
+        "display": 41,
+        "font": 29,
+        "fill": 41,
+        "bounds": {
+          "x": 24,
+          "y": 9,
+          "width": 284,
+          "height": 51,
+          "top": 9,
+          "right": 308,
+          "bottom": 60,
+          "left": 24
+        },
+        "world": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1000,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1000,
+          "left": 0
+        }
+      }
+    },
+    {
+      "name": "M320-draft-v3",
+      "view": "M320",
+      "state": "draft",
+      "lang": "vi",
+      "gray": false,
+      "width": 320,
+      "height": 720,
+      "play": [
+        4,
+        124,
+        312,
+        436
+      ],
+      "baseline": "scene/M320-normal.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        320,
+        720,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            9,
+            160,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "chapter",
+          "rect": [
+            13,
+            65,
+            175,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            172,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            220,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            268,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            195,
+            63,
+            117,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main",
+          "rect": [
+            242,
+            628,
+            68,
+            68
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash",
+          "rect": [
+            182,
+            658,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat cooldown",
+          "rect": [
+            157,
+            609,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty",
+          "rect": [
+            197,
+            564,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask",
+          "rect": [
+            249,
+            566,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            20,
+            592,
+            78,
+            78
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            172,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            220,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            268,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            195,
+            63,
+            117,
+            44
+          ],
+          "client": 117,
+          "width": 117
+        },
+        {
+          "rect": [
+            242,
+            628,
+            68,
+            68
+          ],
+          "client": 68,
+          "width": 68
+        },
+        {
+          "rect": [
+            182,
+            658,
+            52,
+            52
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            157,
+            609,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            197,
+            564,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            249,
+            566,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            20,
+            592,
+            78,
+            78
+          ],
+          "client": 76,
+          "width": 76
+        },
+        {
+          "rect": [
+            249,
+            163,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            18,
+            248,
+            141,
+            44
+          ],
+          "client": 141,
+          "width": 141
+        },
+        {
+          "rect": [
+            161,
+            248,
+            141,
+            44
+          ],
+          "client": 141,
+          "width": 141
+        },
+        {
+          "rect": [
+            18,
+            300,
+            284,
+            59
+          ],
+          "client": 280,
+          "width": 280
+        },
+        {
+          "rect": [
+            18,
+            366,
+            284,
+            71
+          ],
+          "client": 280,
+          "width": 280
+        },
+        {
+          "rect": [
+            18,
+            444,
+            284,
+            71
+          ],
+          "client": 280,
+          "width": 280
+        },
+        {
+          "rect": [
+            18,
+            522,
+            284,
+            46
+          ],
+          "client": 284,
+          "width": 284
+        }
+      ],
+      "panel": [
+        8,
+        142,
+        304,
+        436
+      ],
+      "scroll": {
+        "current": 0,
+        "client": 215,
+        "height": 215,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          17,
+          153,
+          286,
+          88
+        ],
+        [
+          18,
+          248,
+          284,
+          45
+        ],
+        [
+          18,
+          522,
+          284,
+          46
+        ]
+      ],
+      "offers": 3,
+      "sockets": [],
+      "backgroundInert": true,
+      "health": {
+        "value": 41,
+        "display": 41,
+        "font": 29,
+        "fill": 41,
+        "bounds": {
+          "x": 8,
+          "y": 9,
+          "width": 160,
+          "height": 51,
+          "top": 9,
+          "right": 168,
+          "bottom": 60,
+          "left": 8
+        },
+        "world": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 720,
+          "top": 0,
+          "right": 320,
+          "bottom": 720,
+          "left": 0
+        }
+      }
+    },
+    {
+      "name": "L844safe-draft-en-v3",
+      "view": "L844safe",
+      "state": "draft",
+      "lang": "en",
+      "gray": false,
+      "width": 844,
+      "height": 390,
+      "play": [
+        164,
+        66,
+        516,
+        312
+      ],
+      "baseline": "scene/L844-normal.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        24,
+        10,
+        24
+      ],
+      "locale": "en",
+      "inner": [
+        844,
+        390,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "plate vitals",
+          "rect": [
+            32,
+            9,
+            208,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "chapter",
+          "rect": [
+            257,
+            8,
+            210,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            672,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            720,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            768,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            536,
+            11,
+            126,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main",
+          "rect": [
+            747,
+            283,
+            64,
+            64
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash",
+          "rect": [
+            687,
+            317,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat cooldown",
+          "rect": [
+            685,
+            259,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty",
+          "rect": [
+            716,
+            208,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask",
+          "rect": [
+            764,
+            175,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            52,
+            245,
+            78,
+            78
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            672,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            720,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            768,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            536,
+            11,
+            126,
+            44
+          ],
+          "client": 126,
+          "width": 126
+        },
+        {
+          "rect": [
+            747,
+            283,
+            64,
+            64
+          ],
+          "client": 64,
+          "width": 64
+        },
+        {
+          "rect": [
+            687,
+            317,
+            52,
+            52
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            685,
+            259,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            716,
+            208,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            764,
+            175,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            52,
+            245,
+            78,
+            78
+          ],
+          "client": 76,
+          "width": 76
+        },
+        {
+          "rect": [
+            698,
+            71.5,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            95,
+            127.5,
+            326,
+            44
+          ],
+          "client": 326,
+          "width": 326
+        },
+        {
+          "rect": [
+            423,
+            127.5,
+            326,
+            44
+          ],
+          "client": 326,
+          "width": 326
+        },
+        {
+          "rect": [
+            95,
+            177.5,
+            213.328125,
+            85
+          ],
+          "client": 209,
+          "width": 209
+        },
+        {
+          "rect": [
+            315.328125,
+            177.5,
+            213.328125,
+            85
+          ],
+          "client": 209,
+          "width": 209
+        },
+        {
+          "rect": [
+            535.65625,
+            177.5,
+            213.328125,
+            85
+          ],
+          "client": 209,
+          "width": 209
+        },
+        {
+          "rect": [
+            95,
+            267.5,
+            654,
+            46
+          ],
+          "client": 654,
+          "width": 654
+        }
+      ],
+      "panel": [
+        86,
+        57.5,
+        672,
+        265
+      ],
+      "scroll": {
+        "current": 0,
+        "client": 85,
+        "height": 85,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          94,
+          67.5,
+          656,
+          55
+        ],
+        [
+          95,
+          127.5,
+          654,
+          45
+        ],
+        [
+          95,
+          267.5,
+          654,
+          46
+        ]
+      ],
+      "offers": 3,
+      "sockets": [],
+      "backgroundInert": true,
+      "health": {
+        "value": 41,
+        "display": 41,
+        "font": 29,
+        "fill": 41,
+        "bounds": {
+          "x": 32,
+          "y": 9,
+          "width": 208,
+          "height": 51,
+          "top": 9,
+          "right": 240,
+          "bottom": 60,
+          "left": 32
+        },
+        "world": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390,
+          "top": 0,
+          "right": 844,
+          "bottom": 390,
+          "left": 0
+        }
+      }
+    },
+    {
+      "name": "M320-build-en-v3",
+      "view": "M320",
+      "state": "build",
+      "lang": "en",
+      "gray": false,
+      "width": 320,
+      "height": 720,
+      "play": [
+        4,
+        124,
+        312,
+        436
+      ],
+      "baseline": "scene/M320-normal.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "en",
+      "inner": [
+        320,
+        720,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            9,
+            160,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "chapter",
+          "rect": [
+            13,
+            65,
+            175,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            172,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            220,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            268,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            195,
+            63,
+            117,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main",
+          "rect": [
+            242,
+            628,
+            68,
+            68
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash",
+          "rect": [
+            182,
+            658,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat cooldown",
+          "rect": [
+            157,
+            609,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty",
+          "rect": [
+            197,
+            564,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask",
+          "rect": [
+            249,
+            566,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            20,
+            592,
+            78,
+            78
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            172,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            220,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            268,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            195,
+            63,
+            117,
+            44
+          ],
+          "client": 117,
+          "width": 117
+        },
+        {
+          "rect": [
+            242,
+            628,
+            68,
+            68
+          ],
+          "client": 68,
+          "width": 68
+        },
+        {
+          "rect": [
+            182,
+            658,
+            52,
+            52
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            157,
+            609,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            197,
+            564,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            249,
+            566,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            20,
+            592,
+            78,
+            78
+          ],
+          "client": 76,
+          "width": 76
+        },
+        {
+          "rect": [
+            249,
+            91,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            18,
+            176,
+            141,
+            44
+          ],
+          "client": 141,
+          "width": 141
+        },
+        {
+          "rect": [
+            161,
+            176,
+            141,
+            44
+          ],
+          "client": 141,
+          "width": 141
+        },
+        {
+          "rect": [
+            23,
+            233,
+            120,
+            44
+          ],
+          "client": 118,
+          "width": 118
+        },
+        {
+          "rect": [
+            147,
+            233,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            195,
+            233,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            243,
+            233,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            23,
+            295,
+            168,
+            44
+          ],
+          "client": 166,
+          "width": 166
+        },
+        {
+          "rect": [
+            195,
+            295,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            243,
+            295,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            23,
+            357,
+            168,
+            44
+          ],
+          "client": 166,
+          "width": 166
+        },
+        {
+          "rect": [
+            195,
+            357,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            243,
+            357,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            18,
+            438.796875,
+            134,
+            49
+          ],
+          "client": 132,
+          "width": 132
+        },
+        {
+          "rect": [
+            158,
+            438.796875,
+            134,
+            49
+          ],
+          "client": 132,
+          "width": 132
+        },
+        {
+          "rect": [
+            18,
+            493.796875,
+            134,
+            49
+          ],
+          "client": 132,
+          "width": 132
+        },
+        {
+          "rect": [
+            158,
+            493.796875,
+            134,
+            49
+          ],
+          "client": 132,
+          "width": 132
+        },
+        {
+          "rect": [
+            27,
+            619.796875,
+            256,
+            44
+          ],
+          "client": 254,
+          "width": 254
+        },
+        {
+          "rect": [
+            27,
+            669.796875,
+            124,
+            46
+          ],
+          "client": 124,
+          "width": 124
+        },
+        {
+          "rect": [
+            157,
+            669.796875,
+            126,
+            46
+          ],
+          "client": 124,
+          "width": 124
+        }
+      ],
+      "panel": [
+        8,
+        70,
+        304,
+        580
+      ],
+      "scroll": {
+        "current": 0,
+        "client": 412,
+        "height": 497,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          17,
+          81,
+          286,
+          88
+        ],
+        [
+          18,
+          176,
+          284,
+          45
+        ]
+      ],
+      "offers": 0,
+      "sockets": [
+        3,
+        2,
+        2
+      ],
+      "backgroundInert": true,
+      "health": {
+        "value": 41,
+        "display": 41,
+        "font": 29,
+        "fill": 41,
+        "bounds": {
+          "x": 8,
+          "y": 9,
+          "width": 160,
+          "height": 51,
+          "top": 9,
+          "right": 168,
+          "bottom": 60,
+          "left": 8
+        },
+        "world": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 720,
+          "top": 0,
+          "right": 320,
+          "bottom": 720,
+          "left": 0
+        }
+      }
+    },
+    {
+      "name": "M320-build-scroll-en-v3",
+      "view": "M320",
+      "state": "build",
+      "lang": "en",
+      "gray": false,
+      "width": 320,
+      "height": 720,
+      "play": [
+        4,
+        124,
+        312,
+        436
+      ],
+      "baseline": "scene/M320-normal.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "en",
+      "inner": [
+        320,
+        720,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            9,
+            160,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "chapter",
+          "rect": [
+            13,
+            65,
+            175,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            172,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            220,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            268,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            195,
+            63,
+            117,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main",
+          "rect": [
+            242,
+            628,
+            68,
+            68
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash",
+          "rect": [
+            182,
+            658,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat cooldown",
+          "rect": [
+            157,
+            609,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty",
+          "rect": [
+            197,
+            564,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask",
+          "rect": [
+            249,
+            566,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            20,
+            592,
+            78,
+            78
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            172,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            220,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            268,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            195,
+            63,
+            117,
+            44
+          ],
+          "client": 117,
+          "width": 117
+        },
+        {
+          "rect": [
+            242,
+            628,
+            68,
+            68
+          ],
+          "client": 68,
+          "width": 68
+        },
+        {
+          "rect": [
+            182,
+            658,
+            52,
+            52
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            157,
+            609,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            197,
+            564,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            249,
+            566,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            20,
+            592,
+            78,
+            78
+          ],
+          "client": 76,
+          "width": 76
+        },
+        {
+          "rect": [
+            249,
+            91,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            18,
+            176,
+            141,
+            44
+          ],
+          "client": 141,
+          "width": 141
+        },
+        {
+          "rect": [
+            161,
+            176,
+            141,
+            44
+          ],
+          "client": 141,
+          "width": 141
+        },
+        {
+          "rect": [
+            23,
+            148,
+            120,
+            44
+          ],
+          "client": 118,
+          "width": 118
+        },
+        {
+          "rect": [
+            147,
+            148,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            195,
+            148,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            243,
+            148,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            23,
+            210,
+            168,
+            44
+          ],
+          "client": 166,
+          "width": 166
+        },
+        {
+          "rect": [
+            195,
+            210,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            243,
+            210,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            23,
+            272,
+            168,
+            44
+          ],
+          "client": 166,
+          "width": 166
+        },
+        {
+          "rect": [
+            195,
+            272,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            243,
+            272,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            18,
+            353.796875,
+            134,
+            49
+          ],
+          "client": 132,
+          "width": 132
+        },
+        {
+          "rect": [
+            158,
+            353.796875,
+            134,
+            49
+          ],
+          "client": 132,
+          "width": 132
+        },
+        {
+          "rect": [
+            18,
+            408.796875,
+            134,
+            49
+          ],
+          "client": 132,
+          "width": 132
+        },
+        {
+          "rect": [
+            158,
+            408.796875,
+            134,
+            49
+          ],
+          "client": 132,
+          "width": 132
+        },
+        {
+          "rect": [
+            27,
+            534.796875,
+            256,
+            44
+          ],
+          "client": 254,
+          "width": 254
+        },
+        {
+          "rect": [
+            27,
+            584.796875,
+            124,
+            46
+          ],
+          "client": 124,
+          "width": 124
+        },
+        {
+          "rect": [
+            157,
+            584.796875,
+            126,
+            46
+          ],
+          "client": 124,
+          "width": 124
+        }
+      ],
+      "panel": [
+        8,
+        70,
+        304,
+        580
+      ],
+      "scroll": {
+        "current": 85,
+        "client": 412,
+        "height": 497,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          17,
+          81,
+          286,
+          88
+        ],
+        [
+          18,
+          176,
+          284,
+          45
+        ]
+      ],
+      "offers": 0,
+      "sockets": [
+        3,
+        2,
+        2
+      ],
+      "backgroundInert": true,
+      "health": {
+        "value": 41,
+        "display": 41,
+        "font": 29,
+        "fill": 41,
+        "bounds": {
+          "x": 8,
+          "y": 9,
+          "width": 160,
+          "height": 51,
+          "top": 9,
+          "right": 168,
+          "bottom": 60,
+          "left": 8
+        },
+        "world": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 720,
+          "top": 0,
+          "right": 320,
+          "bottom": 720,
+          "left": 0
+        }
+      }
+    },
+    {
+      "name": "L844safe-build-scroll-en-v3",
+      "view": "L844safe",
+      "state": "build",
+      "lang": "en",
+      "gray": false,
+      "width": 844,
+      "height": 390,
+      "play": [
+        164,
+        66,
+        516,
+        312
+      ],
+      "baseline": "scene/L844-normal.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        24,
+        10,
+        24
+      ],
+      "locale": "en",
+      "inner": [
+        844,
+        390,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "plate vitals",
+          "rect": [
+            32,
+            9,
+            208,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "chapter",
+          "rect": [
+            257,
+            8,
+            210,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            672,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            720,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            768,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            536,
+            11,
+            126,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main",
+          "rect": [
+            747,
+            283,
+            64,
+            64
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash",
+          "rect": [
+            687,
+            317,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat cooldown",
+          "rect": [
+            685,
+            259,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty",
+          "rect": [
+            716,
+            208,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask",
+          "rect": [
+            764,
+            175,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            52,
+            245,
+            78,
+            78
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            672,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            720,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            768,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            536,
+            11,
+            126,
+            44
+          ],
+          "client": 126,
+          "width": 126
+        },
+        {
+          "rect": [
+            747,
+            283,
+            64,
+            64
+          ],
+          "client": 64,
+          "width": 64
+        },
+        {
+          "rect": [
+            687,
+            317,
+            52,
+            52
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            685,
+            259,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            716,
+            208,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            764,
+            175,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            52,
+            245,
+            78,
+            78
+          ],
+          "client": 76,
+          "width": 76
+        },
+        {
+          "rect": [
+            698,
+            20,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            95,
+            76,
+            326,
+            44
+          ],
+          "client": 326,
+          "width": 326
+        },
+        {
+          "rect": [
+            423,
+            76,
+            326,
+            44
+          ],
+          "client": 326,
+          "width": 326
+        },
+        {
+          "rect": [
+            100,
+            -127,
+            490,
+            44
+          ],
+          "client": 488,
+          "width": 488
+        },
+        {
+          "rect": [
+            594,
+            -127,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            642,
+            -127,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            690,
+            -127,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            100,
+            -65,
+            538,
+            44
+          ],
+          "client": 536,
+          "width": 536
+        },
+        {
+          "rect": [
+            642,
+            -65,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            690,
+            -65,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            100,
+            -3,
+            538,
+            44
+          ],
+          "client": 536,
+          "width": 536
+        },
+        {
+          "rect": [
+            642,
+            -3,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            690,
+            -3,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            95,
+            78.796875,
+            319,
+            49
+          ],
+          "client": 317,
+          "width": 317
+        },
+        {
+          "rect": [
+            420,
+            78.796875,
+            319,
+            49
+          ],
+          "client": 317,
+          "width": 317
+        },
+        {
+          "rect": [
+            95,
+            133.796875,
+            319,
+            49
+          ],
+          "client": 317,
+          "width": 317
+        },
+        {
+          "rect": [
+            420,
+            133.796875,
+            319,
+            49
+          ],
+          "client": 317,
+          "width": 317
+        },
+        {
+          "rect": [
+            104,
+            259.796875,
+            626,
+            44
+          ],
+          "client": 624,
+          "width": 624
+        },
+        {
+          "rect": [
+            104,
+            309.796875,
+            309,
+            46
+          ],
+          "client": 309,
+          "width": 309
+        },
+        {
+          "rect": [
+            419,
+            309.796875,
+            311,
+            46
+          ],
+          "client": 309,
+          "width": 309
+        }
+      ],
+      "panel": [
+        86,
+        6,
+        672,
+        368
+      ],
+      "scroll": {
+        "current": 258,
+        "client": 239,
+        "height": 497,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          94,
+          16,
+          656,
+          55
+        ],
+        [
+          95,
+          76,
+          654,
+          45
+        ]
+      ],
+      "offers": 0,
+      "sockets": [
+        3,
+        2,
+        2
+      ],
+      "backgroundInert": true,
+      "health": {
+        "value": 41,
+        "display": 41,
+        "font": 29,
+        "fill": 41,
+        "bounds": {
+          "x": 32,
+          "y": 9,
+          "width": 208,
+          "height": 51,
+          "top": 9,
+          "right": 240,
+          "bottom": 60,
+          "left": 32
+        },
+        "world": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390,
+          "top": 0,
+          "right": 844,
+          "bottom": 390,
+          "left": 0
+        }
+      }
+    },
+    {
+      "name": "M390-salvage-v3",
+      "view": "M390",
+      "state": "salvage",
+      "lang": "vi",
+      "gray": false,
+      "width": 390,
+      "height": 844,
+      "play": [
+        4,
+        124,
+        382,
+        560
+      ],
+      "baseline": "scene/M390-normal.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        390,
+        844,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            9,
+            215,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "chapter",
+          "rect": [
+            13,
+            65,
+            245,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            242,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            290,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            338,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            265,
+            63,
+            117,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main",
+          "rect": [
+            312,
+            752,
+            68,
+            68
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash",
+          "rect": [
+            252,
+            782,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat cooldown",
+          "rect": [
+            227,
+            733,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty",
+          "rect": [
+            267,
+            688,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask",
+          "rect": [
+            319,
+            690,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            20,
+            716,
+            78,
+            78
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            242,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            290,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            338,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            265,
+            63,
+            117,
+            44
+          ],
+          "client": 117,
+          "width": 117
+        },
+        {
+          "rect": [
+            312,
+            752,
+            68,
+            68
+          ],
+          "client": 68,
+          "width": 68
+        },
+        {
+          "rect": [
+            252,
+            782,
+            52,
+            52
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            227,
+            733,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            267,
+            688,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            319,
+            690,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            20,
+            716,
+            78,
+            78
+          ],
+          "client": 76,
+          "width": 76
+        },
+        {
+          "rect": [
+            313,
+            138.59375,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            24,
+            226.59375,
+            170,
+            44
+          ],
+          "client": 170,
+          "width": 170
+        },
+        {
+          "rect": [
+            196,
+            226.59375,
+            170,
+            44
+          ],
+          "client": 170,
+          "width": 170
+        },
+        {
+          "rect": [
+            29,
+            286.59375,
+            188,
+            44
+          ],
+          "client": 186,
+          "width": 186
+        },
+        {
+          "rect": [
+            221,
+            286.59375,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            269,
+            286.59375,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            317,
+            286.59375,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            29,
+            348.59375,
+            236,
+            44
+          ],
+          "client": 234,
+          "width": 234
+        },
+        {
+          "rect": [
+            269,
+            348.59375,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            317,
+            348.59375,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            29,
+            410.59375,
+            236,
+            44
+          ],
+          "client": 234,
+          "width": 234
+        },
+        {
+          "rect": [
+            269,
+            410.59375,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            317,
+            410.59375,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            24,
+            492.390625,
+            168,
+            49
+          ],
+          "client": 166,
+          "width": 166
+        },
+        {
+          "rect": [
+            198,
+            492.390625,
+            168,
+            49
+          ],
+          "client": 166,
+          "width": 166
+        },
+        {
+          "rect": [
+            24,
+            547.390625,
+            168,
+            49
+          ],
+          "client": 166,
+          "width": 166
+        },
+        {
+          "rect": [
+            198,
+            547.390625,
+            168,
+            49
+          ],
+          "client": 166,
+          "width": 166
+        },
+        {
+          "rect": [
+            33,
+            661.390625,
+            160,
+            46
+          ],
+          "client": 158,
+          "width": 158
+        },
+        {
+          "rect": [
+            199,
+            661.390625,
+            158,
+            46
+          ],
+          "client": 158,
+          "width": 158
+        }
+      ],
+      "panel": [
+        8,
+        111.59375,
+        374,
+        620.796875
+      ],
+      "scroll": {
+        "current": 0,
+        "client": 435,
+        "height": 435,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          23,
+          128.59375,
+          344,
+          88
+        ],
+        [
+          24,
+          226.59375,
+          342,
+          45
+        ]
+      ],
+      "offers": 0,
+      "sockets": [
+        3,
+        2,
+        2
+      ],
+      "backgroundInert": true,
+      "health": {
+        "value": 41,
+        "display": 41,
+        "font": 29,
+        "fill": 41,
+        "bounds": {
+          "x": 8,
+          "y": 9,
+          "width": 215,
+          "height": 51,
+          "top": 9,
+          "right": 223,
+          "bottom": 60,
+          "left": 8
+        },
+        "world": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "top": 0,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        }
+      }
+    },
+    {
+      "name": "D1440-reject-en-v3",
+      "view": "D1440",
+      "state": "reject",
+      "lang": "en",
+      "gray": false,
+      "width": 1440,
+      "height": 1000,
+      "play": [
+        14,
+        96,
+        1412,
+        835
+      ],
+      "baseline": "scene/D1440-normal.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "en",
+      "inner": [
+        1440,
+        1000,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "plate vitals",
+          "rect": [
+            24,
+            9,
+            284,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "chapter",
+          "rect": [
+            338,
+            8,
+            282,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            1276,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            1324,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            1372,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            1140,
+            11,
+            126,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main",
+          "rect": [
+            1096,
+            939,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash",
+          "rect": [
+            1164,
+            940,
+            50,
+            50
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat cooldown",
+          "rect": [
+            1236,
+            942,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty",
+          "rect": [
+            1301,
+            942,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask",
+          "rect": [
+            1365,
+            942,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "desktop-keys",
+          "rect": [
+            284,
+            948,
+            320,
+            34
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            1276,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            1324,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            1372,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            1140,
+            11,
+            126,
+            44
+          ],
+          "client": 126,
+          "width": 126
+        },
+        {
+          "rect": [
+            1096,
+            939,
+            52,
+            52
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            1164,
+            940,
+            50,
+            50
+          ],
+          "client": 50,
+          "width": 50
+        },
+        {
+          "rect": [
+            1236,
+            942,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            1301,
+            942,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            1365,
+            942,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            987,
+            223.59375,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            400,
+            311.59375,
+            319,
+            44
+          ],
+          "client": 319,
+          "width": 319
+        },
+        {
+          "rect": [
+            721,
+            311.59375,
+            319,
+            44
+          ],
+          "client": 319,
+          "width": 319
+        },
+        {
+          "rect": [
+            405,
+            371.59375,
+            486,
+            44
+          ],
+          "client": 484,
+          "width": 484
+        },
+        {
+          "rect": [
+            895,
+            371.59375,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            943,
+            371.59375,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            991,
+            371.59375,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            405,
+            433.59375,
+            534,
+            44
+          ],
+          "client": 532,
+          "width": 532
+        },
+        {
+          "rect": [
+            943,
+            433.59375,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            991,
+            433.59375,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            405,
+            495.59375,
+            534,
+            44
+          ],
+          "client": 532,
+          "width": 532
+        },
+        {
+          "rect": [
+            943,
+            495.59375,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            991,
+            495.59375,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            400,
+            577.390625,
+            317,
+            49
+          ],
+          "client": 315,
+          "width": 315
+        },
+        {
+          "rect": [
+            723,
+            577.390625,
+            317,
+            49
+          ],
+          "client": 315,
+          "width": 315
+        },
+        {
+          "rect": [
+            400,
+            632.390625,
+            317,
+            49
+          ],
+          "client": 315,
+          "width": 315
+        },
+        {
+          "rect": [
+            723,
+            632.390625,
+            317,
+            49
+          ],
+          "client": 315,
+          "width": 315
+        },
+        {
+          "rect": [
+            409,
+            734.390625,
+            622,
+            44
+          ],
+          "client": 620,
+          "width": 620
+        }
+      ],
+      "panel": [
+        384,
+        196.59375,
+        672,
+        606.796875
+      ],
+      "scroll": {
+        "current": 0,
+        "client": 421,
+        "height": 421,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          399,
+          213.59375,
+          642,
+          88
+        ],
+        [
+          400,
+          311.59375,
+          640,
+          45
+        ]
+      ],
+      "offers": 0,
+      "sockets": [
+        3,
+        2,
+        2
+      ],
+      "backgroundInert": true,
+      "health": {
+        "value": 41,
+        "display": 41,
+        "font": 29,
+        "fill": 41,
+        "bounds": {
+          "x": 24,
+          "y": 9,
+          "width": 284,
+          "height": 51,
+          "top": 9,
+          "right": 308,
+          "bottom": 60,
+          "left": 24
+        },
+        "world": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1000,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1000,
+          "left": 0
+        }
+      }
+    },
+    {
+      "name": "M320-pause-v3",
+      "view": "M320",
+      "state": "pause",
+      "lang": "vi",
+      "gray": false,
+      "width": 320,
+      "height": 720,
+      "play": [
+        4,
+        124,
+        312,
+        436
+      ],
+      "baseline": "scene/M320-normal.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        320,
+        720,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            9,
+            160,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "chapter",
+          "rect": [
+            13,
+            65,
+            175,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            172,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            220,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            268,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            195,
+            63,
+            117,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main",
+          "rect": [
+            242,
+            628,
+            68,
+            68
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash",
+          "rect": [
+            182,
+            658,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat cooldown",
+          "rect": [
+            157,
+            609,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty",
+          "rect": [
+            197,
+            564,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask",
+          "rect": [
+            249,
+            566,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            20,
+            592,
+            78,
+            78
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            172,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            220,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            268,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            195,
+            63,
+            117,
+            44
+          ],
+          "client": 117,
+          "width": 117
+        },
+        {
+          "rect": [
+            242,
+            628,
+            68,
+            68
+          ],
+          "client": 68,
+          "width": 68
+        },
+        {
+          "rect": [
+            182,
+            658,
+            52,
+            52
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            157,
+            609,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            197,
+            564,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            249,
+            566,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            20,
+            592,
+            78,
+            78
+          ],
+          "client": 76,
+          "width": 76
+        },
+        {
+          "rect": [
+            10,
+            371.890625,
+            147,
+            44
+          ],
+          "client": 145,
+          "width": 145
+        },
+        {
+          "rect": [
+            163,
+            371.890625,
+            147,
+            44
+          ],
+          "client": 145,
+          "width": 145
+        },
+        {
+          "rect": [
+            10,
+            422.890625,
+            300,
+            46
+          ],
+          "client": 300,
+          "width": 300
+        }
+      ],
+      "panel": [
+        0,
+        241.09375,
+        320,
+        237.796875
+      ],
+      "scroll": {
+        "current": 0,
+        "client": 69,
+        "height": 69,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          9,
+          252.09375,
+          302,
+          88
+        ],
+        [
+          10,
+          422.890625,
+          300,
+          46
+        ]
+      ],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": true,
+      "health": {
+        "value": 41,
+        "display": 41,
+        "font": 29,
+        "fill": 41,
+        "bounds": {
+          "x": 8,
+          "y": 9,
+          "width": 160,
+          "height": 51,
+          "top": 9,
+          "right": 168,
+          "bottom": 60,
+          "left": 8
+        },
+        "world": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 720,
+          "top": 0,
+          "right": 320,
+          "bottom": 720,
+          "left": 0
+        }
+      }
+    },
+    {
+      "name": "M390-map-v3",
+      "view": "M390",
+      "state": "map",
+      "lang": "vi",
+      "gray": false,
+      "width": 390,
+      "height": 844,
+      "play": [
+        4,
+        124,
+        382,
+        560
+      ],
+      "baseline": "scene/M390-normal.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        390,
+        844,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            9,
+            215,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "chapter",
+          "rect": [
+            13,
+            65,
+            245,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            242,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            290,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            338,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            265,
+            63,
+            117,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main",
+          "rect": [
+            312,
+            752,
+            68,
+            68
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash",
+          "rect": [
+            252,
+            782,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat cooldown",
+          "rect": [
+            227,
+            733,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty",
+          "rect": [
+            267,
+            688,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask",
+          "rect": [
+            319,
+            690,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            20,
+            716,
+            78,
+            78
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            242,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            290,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            338,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            265,
+            63,
+            117,
+            44
+          ],
+          "client": 117,
+          "width": 117
+        },
+        {
+          "rect": [
+            312,
+            752,
+            68,
+            68
+          ],
+          "client": 68,
+          "width": 68
+        },
+        {
+          "rect": [
+            252,
+            782,
+            52,
+            52
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            227,
+            733,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            267,
+            688,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            319,
+            690,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            20,
+            716,
+            78,
+            78
+          ],
+          "client": 76,
+          "width": 76
+        },
+        {
+          "rect": [
+            313,
+            279.5,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        }
+      ],
+      "panel": [
+        8,
+        252.5,
+        374,
+        339
+      ],
+      "scroll": {
+        "current": 0,
+        "client": 208,
+        "height": 208,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          23,
+          269.5,
+          344,
+          88
+        ]
+      ],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": true,
+      "health": {
+        "value": 41,
+        "display": 41,
+        "font": 29,
+        "fill": 41,
+        "bounds": {
+          "x": 8,
+          "y": 9,
+          "width": 215,
+          "height": 51,
+          "top": 9,
+          "right": 223,
+          "bottom": 60,
+          "left": 8
+        },
+        "world": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "top": 0,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        }
+      }
+    },
+    {
+      "name": "M390-draft-v3",
+      "view": "M390",
+      "state": "draft",
+      "lang": "vi",
+      "gray": false,
+      "width": 390,
+      "height": 844,
+      "play": [
+        4,
+        124,
+        382,
+        560
+      ],
+      "baseline": "scene/M390-normal.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        390,
+        844,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            9,
+            215,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "chapter",
+          "rect": [
+            13,
+            65,
+            245,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            242,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            290,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            338,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            265,
+            63,
+            117,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main",
+          "rect": [
+            312,
+            752,
+            68,
+            68
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash",
+          "rect": [
+            252,
+            782,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat cooldown",
+          "rect": [
+            227,
+            733,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty",
+          "rect": [
+            267,
+            688,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask",
+          "rect": [
+            319,
+            690,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            20,
+            716,
+            78,
+            78
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            242,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            290,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            338,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            265,
+            63,
+            117,
+            44
+          ],
+          "client": 117,
+          "width": 117
+        },
+        {
+          "rect": [
+            312,
+            752,
+            68,
+            68
+          ],
+          "client": 68,
+          "width": 68
+        },
+        {
+          "rect": [
+            252,
+            782,
+            52,
+            52
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            227,
+            733,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            267,
+            688,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            319,
+            690,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            20,
+            716,
+            78,
+            78
+          ],
+          "client": 76,
+          "width": 76
+        },
+        {
+          "rect": [
+            313,
+            220.5,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            24,
+            308.5,
+            170,
+            44
+          ],
+          "client": 170,
+          "width": 170
+        },
+        {
+          "rect": [
+            196,
+            308.5,
+            170,
+            44
+          ],
+          "client": 170,
+          "width": 170
+        },
+        {
+          "rect": [
+            24,
+            363.5,
+            342,
+            59
+          ],
+          "client": 338,
+          "width": 338
+        },
+        {
+          "rect": [
+            24,
+            429.5,
+            342,
+            71
+          ],
+          "client": 338,
+          "width": 338
+        },
+        {
+          "rect": [
+            24,
+            507.5,
+            342,
+            71
+          ],
+          "client": 338,
+          "width": 338
+        },
+        {
+          "rect": [
+            24,
+            588.5,
+            342,
+            46
+          ],
+          "client": 342,
+          "width": 342
+        }
+      ],
+      "panel": [
+        8,
+        193.5,
+        374,
+        457
+      ],
+      "scroll": {
+        "current": 0,
+        "client": 215,
+        "height": 215,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          23,
+          210.5,
+          344,
+          88
+        ],
+        [
+          24,
+          308.5,
+          342,
+          45
+        ],
+        [
+          24,
+          588.5,
+          342,
+          46
+        ]
+      ],
+      "offers": 3,
+      "sockets": [],
+      "backgroundInert": true,
+      "health": {
+        "value": 41,
+        "display": 41,
+        "font": 29,
+        "fill": 41,
+        "bounds": {
+          "x": 8,
+          "y": 9,
+          "width": 215,
+          "height": 51,
+          "top": 9,
+          "right": 223,
+          "bottom": 60,
+          "left": 8
+        },
+        "world": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "top": 0,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        }
+      }
+    },
+    {
+      "name": "M390-crowd-v3",
+      "view": "M390",
+      "state": "ready",
+      "lang": "vi",
+      "gray": false,
+      "width": 390,
+      "height": 844,
+      "play": [
+        4,
+        124,
+        382,
+        560
+      ],
+      "baseline": "scene/M390-crowd.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        390,
+        844,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            9,
+            215,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "chapter",
+          "rect": [
+            13,
+            65,
+            245,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            242,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            290,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            338,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            265,
+            63,
+            117,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main",
+          "rect": [
+            312,
+            752,
+            68,
+            68
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash",
+          "rect": [
+            252,
+            782,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat cooldown",
+          "rect": [
+            227,
+            733,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty",
+          "rect": [
+            267,
+            688,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask",
+          "rect": [
+            319,
+            690,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            20,
+            716,
+            78,
+            78
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            242,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            290,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            338,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            265,
+            63,
+            117,
+            44
+          ],
+          "client": 117,
+          "width": 117
+        },
+        {
+          "rect": [
+            312,
+            752,
+            68,
+            68
+          ],
+          "client": 68,
+          "width": 68
+        },
+        {
+          "rect": [
+            252,
+            782,
+            52,
+            52
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            227,
+            733,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            267,
+            688,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            319,
+            690,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            20,
+            716,
+            78,
+            78
+          ],
+          "client": 76,
+          "width": 76
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false,
+      "health": {
+        "value": 41,
+        "display": 41,
+        "font": 29,
+        "fill": 41,
+        "bounds": {
+          "x": 8,
+          "y": 9,
+          "width": 215,
+          "height": 51,
+          "top": 9,
+          "right": 223,
+          "bottom": 60,
+          "left": 8
+        },
+        "world": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "top": 0,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        }
+      }
+    },
+    {
+      "name": "L844-crowd-v3",
+      "view": "L844",
+      "state": "ready",
+      "lang": "vi",
+      "gray": false,
+      "width": 844,
+      "height": 390,
+      "play": [
+        164,
+        66,
+        516,
+        312
+      ],
+      "baseline": "scene/L844-crowd.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        844,
+        390,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            9,
+            208,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "chapter",
+          "rect": [
+            233,
+            8,
+            210,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            696,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            744,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            792,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            560,
+            11,
+            126,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main",
+          "rect": [
+            771,
+            293,
+            64,
+            64
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash",
+          "rect": [
+            711,
+            327,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat cooldown",
+          "rect": [
+            709,
+            269,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty",
+          "rect": [
+            740,
+            218,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask",
+          "rect": [
+            788,
+            185,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            28,
+            255,
+            78,
+            78
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            696,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            744,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            792,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            560,
+            11,
+            126,
+            44
+          ],
+          "client": 126,
+          "width": 126
+        },
+        {
+          "rect": [
+            771,
+            293,
+            64,
+            64
+          ],
+          "client": 64,
+          "width": 64
+        },
+        {
+          "rect": [
+            711,
+            327,
+            52,
+            52
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            709,
+            269,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            740,
+            218,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            788,
+            185,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            28,
+            255,
+            78,
+            78
+          ],
+          "client": 76,
+          "width": 76
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false,
+      "health": {
+        "value": 41,
+        "display": 41,
+        "font": 29,
+        "fill": 41,
+        "bounds": {
+          "x": 8,
+          "y": 9,
+          "width": 208,
+          "height": 51,
+          "top": 9,
+          "right": 216,
+          "bottom": 60,
+          "left": 8
+        },
+        "world": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390,
+          "top": 0,
+          "right": 844,
+          "bottom": 390,
+          "left": 0
+        }
+      }
+    },
+    {
+      "name": "M390-low-v3",
+      "view": "M390",
+      "state": "low",
+      "lang": "vi",
+      "gray": false,
+      "width": 390,
+      "height": 844,
+      "play": [
+        4,
+        124,
+        382,
+        560
+      ],
+      "baseline": "scene/M390-crowd.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        390,
+        844,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "plate vitals low",
+          "rect": [
+            8,
+            9,
+            215,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "chapter",
+          "rect": [
+            13,
+            65,
+            245,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            242,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            290,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            338,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main",
+          "rect": [
+            312,
+            752,
+            68,
+            68
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash",
+          "rect": [
+            252,
+            782,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat cooldown",
+          "rect": [
+            227,
+            733,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty",
+          "rect": [
+            267,
+            688,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask",
+          "rect": [
+            319,
+            690,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            20,
+            716,
+            78,
+            78
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            242,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            290,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            338,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            312,
+            752,
+            68,
+            68
+          ],
+          "client": 68,
+          "width": 68
+        },
+        {
+          "rect": [
+            252,
+            782,
+            52,
+            52
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            227,
+            733,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            267,
+            688,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            319,
+            690,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            20,
+            716,
+            78,
+            78
+          ],
+          "client": 76,
+          "width": 76
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false,
+      "health": {
+        "value": 18,
+        "display": 18,
+        "font": 29,
+        "fill": 18,
+        "bounds": {
+          "x": 8,
+          "y": 9,
+          "width": 215,
+          "height": 51,
+          "top": 9,
+          "right": 223,
+          "bottom": 60,
+          "left": 8
+        },
+        "world": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "top": 0,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        }
+      }
+    },
+    {
+      "name": "M390-combat-v3",
+      "view": "M390",
+      "state": "combat",
+      "lang": "vi",
+      "gray": false,
+      "width": 390,
+      "height": 844,
+      "play": [
+        4,
+        124,
+        382,
+        560
+      ],
+      "baseline": "scene/M390-normal.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        390,
+        844,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            9,
+            215,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "chapter",
+          "rect": [
+            13,
+            65,
+            245,
+            51
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            242,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            290,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "",
+          "rect": [
+            338,
+            11,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main",
+          "rect": [
+            312,
+            752,
+            68,
+            68
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash",
+          "rect": [
+            252,
+            782,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat cooldown",
+          "rect": [
+            227,
+            733,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty",
+          "rect": [
+            267,
+            688,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask",
+          "rect": [
+            319,
+            690,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            20,
+            716,
+            78,
+            78
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            242,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            290,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            338,
+            11,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            312,
+            752,
+            68,
+            68
+          ],
+          "client": 68,
+          "width": 68
+        },
+        {
+          "rect": [
+            252,
+            782,
+            52,
+            52
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            227,
+            733,
+            48,
+            48
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            267,
+            688,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            319,
+            690,
+            44,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            20,
+            716,
+            78,
+            78
+          ],
+          "client": 76,
+          "width": 76
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false,
+      "health": {
+        "value": 41,
+        "display": 41,
+        "font": 29,
+        "fill": 41,
+        "bounds": {
+          "x": 8,
+          "y": 9,
+          "width": 215,
+          "height": 51,
+          "top": 9,
+          "right": 223,
+          "bottom": 60,
+          "left": 8
+        },
+        "world": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "top": 0,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        }
+      }
+    }
+  ],
+  "corners": [
+    {
+      "view": "M320",
+      "position": "NW",
+      "play": [
+        4,
+        124,
+        312,
+        436
+      ],
+      "crop": [
+        4,
+        124,
+        170,
+        168
+      ],
+      "source": "scene/M320-NW.png"
+    },
+    {
+      "view": "M320",
+      "position": "NE",
+      "play": [
+        4,
+        124,
+        312,
+        436
+      ],
+      "crop": [
+        146,
+        124,
+        170,
+        168
+      ],
+      "source": "scene/M320-NE.png"
+    },
+    {
+      "view": "M320",
+      "position": "SW",
+      "play": [
+        4,
+        124,
+        312,
+        436
+      ],
+      "crop": [
+        4,
+        392,
+        170,
+        168
+      ],
+      "source": "scene/M320-SW.png"
+    },
+    {
+      "view": "M320",
+      "position": "SE",
+      "play": [
+        4,
+        124,
+        312,
+        436
+      ],
+      "crop": [
+        146,
+        392,
+        170,
+        168
+      ],
+      "source": "scene/M320-SE.png"
+    },
+    {
+      "view": "M390",
+      "position": "NW",
+      "play": [
+        4,
+        124,
+        382,
+        560
+      ],
+      "crop": [
+        4,
+        124,
+        170,
+        168
+      ],
+      "source": "scene/M390-NW.png"
+    },
+    {
+      "view": "M390",
+      "position": "NE",
+      "play": [
+        4,
+        124,
+        382,
+        560
+      ],
+      "crop": [
+        216,
+        124,
+        170,
+        168
+      ],
+      "source": "scene/M390-NE.png"
+    },
+    {
+      "view": "M390",
+      "position": "SW",
+      "play": [
+        4,
+        124,
+        382,
+        560
+      ],
+      "crop": [
+        4,
+        516,
+        170,
+        168
+      ],
+      "source": "scene/M390-SW.png"
+    },
+    {
+      "view": "M390",
+      "position": "SE",
+      "play": [
+        4,
+        124,
+        382,
+        560
+      ],
+      "crop": [
+        216,
+        516,
+        170,
+        168
+      ],
+      "source": "scene/M390-SE.png"
+    },
+    {
+      "view": "D1440",
+      "position": "NW",
+      "play": [
+        14,
+        96,
+        1412,
+        835
+      ],
+      "crop": [
+        14,
+        96,
+        170,
+        168
+      ],
+      "source": "scene/D1440-NW.png"
+    },
+    {
+      "view": "D1440",
+      "position": "NE",
+      "play": [
+        14,
+        96,
+        1412,
+        835
+      ],
+      "crop": [
+        1256,
+        96,
+        170,
+        168
+      ],
+      "source": "scene/D1440-NE.png"
+    },
+    {
+      "view": "D1440",
+      "position": "SW",
+      "play": [
+        14,
+        96,
+        1412,
+        835
+      ],
+      "crop": [
+        14,
+        763,
+        170,
+        168
+      ],
+      "source": "scene/D1440-SW.png"
+    },
+    {
+      "view": "D1440",
+      "position": "SE",
+      "play": [
+        14,
+        96,
+        1412,
+        835
+      ],
+      "crop": [
+        1256,
+        763,
+        170,
+        168
+      ],
+      "source": "scene/D1440-SE.png"
+    }
+  ],
+  "comparisons": [
+    {
+      "view": "M320",
+      "suffix": "compare-v3",
+      "play": [
+        4,
+        124,
+        312,
+        436
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M390",
+      "suffix": "compare-v3",
+      "play": [
+        4,
+        124,
+        382,
+        560
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "L844",
+      "suffix": "compare-v3",
+      "play": [
+        164,
+        66,
+        516,
+        312
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "L844safe",
+      "suffix": "compare-v3",
+      "play": [
+        164,
+        66,
+        516,
+        312
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "D1440",
+      "suffix": "compare-v3",
+      "play": [
+        14,
+        96,
+        1412,
+        835
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M320",
+      "play": [
+        4,
+        124,
+        312,
+        436
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M320",
+      "play": [
+        4,
+        124,
+        312,
+        436
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M320",
+      "play": [
+        4,
+        124,
+        312,
+        436
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M320",
+      "play": [
+        4,
+        124,
+        312,
+        436
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M390",
+      "play": [
+        4,
+        124,
+        382,
+        560
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M390",
+      "play": [
+        4,
+        124,
+        382,
+        560
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M390",
+      "play": [
+        4,
+        124,
+        382,
+        560
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M390",
+      "play": [
+        4,
+        124,
+        382,
+        560
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "D1440",
+      "play": [
+        14,
+        96,
+        1412,
+        835
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "D1440",
+      "play": [
+        14,
+        96,
+        1412,
+        835
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "D1440",
+      "play": [
+        14,
+        96,
+        1412,
+        835
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "D1440",
+      "play": [
+        14,
+        96,
+        1412,
+        835
+      ],
+      "changedPixels": 0
+    }
+  ],
+  "navigation": [
+    "Bản đồ mở từ combat với đúng tiến độ Elite, đóng trở lại combat",
+    "Mở pause và chuyển sang English"
+  ]
+}

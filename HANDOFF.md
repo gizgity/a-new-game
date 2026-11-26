@@ -9,19 +9,279 @@ Thiết lập nền tảng agent/handoff, chuẩn hóa game specification và tr
 ## IMPROVEMENT GOAL
 Đưa prototype từ functional demo thành một action roguelike vertical slice có combat feel thỏa mãn, Fractured Geometry art và các cơ chế tương tác thực sự có chiều sâu.
 
-## CURRENT — DUNGEON-PLAN-FLOW-02 / C10 (2026-11-15)
+## CURRENT — DR-P4 · SPEC SẾU KHÂM LIỆM REV5 · 2026-11-25
 
-**Goal hiện tại:** dungeon/skill rework theo **planning→khóa specs→implement→nghiệm thu từng milestone**, không planning toàn release rồi mới implement. Global gate trước đây là agent hiểu sai ý user; C10 sửa quy trình, không đổi baseline gameplay. Session này chỉ sửa flow/skill/script, chưa thực hiện milestone/task được selector đề xuất.
+[K-B rev5](docs/dungeon-redesign/planning/specs/DR-P4_BOSSES.md#25-void-archer--sếu-khâm-liệm) đưa [concept Sếu Khâm Liệm rev2 đã duyệt](docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/APPROVAL_R2.json) vào luật chọn đòn, đinh và dây, sweep clip, cửa phản công 120 tick, wave và cleanup. SPEC-04 hoàn tất design-only. [Hồ sơ kiểm](docs/dungeon-redesign/planning/evidence/DR-P4-SPEC-04/README.md) có 24 datum, bảy vị trí và ba cấu hình. Khi sát mép, có thể cần đi tối đa 2D trước khi sếu khóa vị trí đinh. Đã kiểm hai lối thoát và thứ tự tường → đinh → Player khi hòa. Timing/damage, add động, actual và playtest là điều kiện kiểm sau triển khai.
 
-- **Đọc:** [WORKFLOW rev2](docs/dungeon-redesign/planning/WORKFLOW.md), [SPEC_LOCK milestone index](docs/dungeon-redesign/planning/SPEC_LOCK.md), [PROGRESS.json](docs/dungeon-redesign/planning/PROGRESS.json), [format](docs/dungeon-redesign/planning/PROGRESS_FORMAT.md), [skill](.agents/skills/dungeon-planning/SKILL.md), [card](docs/combat-v2/tasks/DUNGEON-PLAN-FLOW-02.md).
-- **Lệnh mới:** user $dungeon-planning next giao agent chạy node docs/dungeon-redesign/planning/next.mjs next --json, đọc content thật và làm một bước hợp lệ; status chỉ kiểm. Không xin lại ID/assignment routine. Một lần gọi dừng sau một bước; lần next sau mới mở bước/mốc tiếp. User spec/visual/playtest approval vẫn bắt buộc đúng scope, không tự duyệt từ next.
-- **Known gap:** initial next = DR-P1 / repair_planning, prompt C10-P1-FLOW nêu file/tasks legacy global prerequisites, việc sửa và điều kiện đạt. Không trình review bản biết thiếu; repair trong scope hoặc nêu đúng input/tool/decision còn thiếu kèm prompt tiếp tục.
-- **Tiến độ giữ lại:** P0 plan rev1/P1 plan+S1 rev2 đã Approved Planning Only;17tickets(P0×2/P1×15), Atlas/feasibility/3targets/contracts còn chưa hoàn tất. P0 global closure/audit không còn implementation gate; không tự đóng gap gameplay/art. P0/P1/spec/ticket/report/inventory bytes giữ nguyên; flow/lock global cũ archive nguyên ở *_R1_HISTORY.md. P1 chưa lock/implement/accepted; P2–P6 chưa planning.
-- **Baseline:** R01–R12 Approved Design/C09;Q01–Q61/C01–C10 đầy đủ, Q61 thu hồi. Không DDR/Bible/Harness/runtime/assets/approval mới. Đổi spec sau lock chỉ affected STALE+delta/impact/re-approval; user baseline và lịch sử giữ nguyên.
-- **Validation:** PASS27Node focused tests; real next/status dry-run trả DR-P1/repair_planning + prompt cụ thể, không auto-execute. PASS35Markdown/351links/static skill format/diff thay đổi mới;15EOF warnings của ticket P1 có trước giữ nguyên để bảo toàn hash;61question blocks/goals/history/protected files và P0/P1/S1/17tickets giữ nguyên; archives khớp bytes. LF/CRLF proof có test, binary vẫn byte-hash. Không build/typecheck/game tests vì không code game. Validator Python cũ không khả dụng, NOT RUN; script không thay semantic/visual review của agent.
-- **Git/session:** user cho push branch codex/dungeon-skill-rework rồi shutdown một lần. Main63f4f3b88826eb556664bf240e8be538e8f654e6 giữ nguyên, không Pages/main/force. Existing package-lock hash42f4579f... không stage/reset/commit. Bao gồm hồ sơ planning có trước cần cho remote next, giữ nguyên bytes. Push8b271b5 đã thành công và verified remote; note bàn giao cuối chỉ docs sẽ push tiếp, SHA cuối ở git/bàn giao trước shutdown. Chỉ package-lock cũ còn unstaged. Lệnh này không cấp shutdown cho mọi next.
+Bản concept trên [Wi-Fi](http://192.168.1.12:4278/) là bản đã duyệt ngày 25-11, có 29 phân cảnh. P4 chờ hai target Binder và Regent trước audit/lock.
 
-**ONE NEXT ACTION SAU BÀN GIAO: User gọi $dungeon-planning next trong session mới; agent làm đúng một bước repair/planning được selector chọn.**
+**DR-P4-CONCEPT-02 · ACCEPTED · USER CONCEPT APPROVAL · 2026-11-26.** User: “ok, concept đã duyệt” cho concept sheet rev2 và hướng trận Ấn Truy. [Biên bản](docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/rev2/APPROVAL_R2.json). PROGRESS đã ghi completion với hash. K-B rev5 vẫn giữ ba hàng Binder rev1, và DAG P4 chưa có ticket SPEC delta cho Binder. Đã ghi gap `P4-BINDER-SPEC-DELTA` vào planningAudit, nên status trả `repair_planning`.
+
+**Trước đó, cùng ngày:** tạm ngưng theo user “chốt kết quả đang có, handoff r tạm ngưng đi”. Phạm vi đã đổi thành concept-only, không mockup. User: “chỉ cần concept đủ để m có thể vẽ lại, tạo sprite bằng code là đủ, t chỉ cần duyệt concept art là đủ, k cần mockup”. Codex headless (`gpt-6-luna`, phiên `01a217e8`) sinh [concept sheet rev2](docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/rev2/concept-sheet.png): Khép/Bay lên, Giáng, Mở, Kẹt và Ấn tích, nền trong suốt. [prompt.json](docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/rev2/prompt.json) có prompt nguyên văn, trace và ba lần bị loại. Claude đã kiểm hash output và input khớp file, sau khi sửa một lỗi gõ. Codex dùng Void Archer rev1 làm reference thay Warden. PROGRESS ghi review ready, status trả `request_task_review`. Chưa commit. Sprite vẽ bằng code là chỉ dẫn mới cho ART-02. Muốn đổi quy tắc art thì gọi `$design-decision` trước ticket đó. K-B §2.6 chưa viết.
+
+**Bối cảnh rev2:** Người dùng nhận xét đòn quá dễ né, 3–5 move là được, và uỷ quyền agent tự quyết hướng sau khi tham khảo game tương tự. Agent đã chốt [Ấn Truy rev2](docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/rev2/DIRECTION.md) sau khi đối chiếu Hecate, Bone Hydra, Witch of Urns và Siege Engine. Rev1 dư thời gian né gấp 2–4 lần. Rev2 có năm đòn: Ấn truy, Vành kép, Thập tự ấn, Giáng ấn và Kích ấn. Mỗi đòn còn dư 2–7 tick khi né đúng. Ấn tích ở lại trên sàn, Giáng ấn đè lên ấn tích thì Binder kẹt 120 tick ×1,5, pha 2 ghép combo. Đây chưa phải visual approval, K-B chưa sửa. Lượt next 26-11 chạy [probe dư tick](docs/dungeon-redesign/planning/evidence/DR-P4-CONCEPT-02-R2/README.md) trên phòng Warden thật với khoảng cách 0,25D và sửa nhịp. Giáng ấn đổi 26 → 28, lõi Vành kép đổi C+24 → C+28, Thập tự ấn 42 → 27, Kích ấn 48 → 44. Pha 2 chỉ rút Ấn truy xuống 28. Dư nhỏ nhất giờ là 2–5 tick. Phiên Claude Code không có ImageGen.
+
+**Lịch sử trong ngày:** Gói Seal Binder rev1 đã đủ provenance: [manifest](docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/manifest.json) và [prompt](docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/prompt.json) chép từ log Codex 25-11, hash khớp. Người dùng xem [bản rev1](http://192.168.1.9:4279/) và không duyệt: “vẫn chỉ có 3 đòn thui hả, update thêm đi, thử thách xíu, đòn đánh vẫn còn đơn giản quá”. Đã soạn [hướng trận rev2](docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/rev2/DIRECTION.md). Hướng này có ấn tích lưu trên sàn và năm đòn: Tam ấn, Vành kép, Thập tự ấn, Kích ấn và Giáng ấn. Giáng ấn đè lên ấn tích thì Binder kẹt 120 tick. Pha 2 ghép combo. Hướng rev2 thay ba hàng Binder của R08 theo tiền lệ Archer rev2.
+
+**Planning sửa 2026-11-26:** đã thêm [DR-P4-SPEC-05](docs/dungeon-redesign/planning/tickets/DR-P4-SPEC-05.md) và [card A-H2](docs/combat-v2/tasks/DR-P4-SPEC-05.md). Ticket dependsOn CONCEPT-02 và SPEC-03. CODE-01 và ART-02 giờ phụ thuộc SPEC-05. Plan P4 và PROGRESS đã đồng bộ, gap `P4-BINDER-SPEC-DELTA` đã đóng, status trả `execute_task DR-P4-SPEC-05`.
+
+**DR-P4-SPEC-05 · DONE · DESIGN PROBE PASS · 2026-11-26.** [K-B rev6 §2.6](docs/dungeon-redesign/planning/specs/DR-P4_BOSSES.md#26-seal-binder--ấn-truy) thay ba hàng Binder. [Probe](docs/dungeon-redesign/planning/evidence/DR-P4-SPEC-05/README.md) chạy trên 24 datum × 7 vị trí × 3 cấu hình. Vị trí bắt buộc có witness mọi đòn, dư nhỏ nhất 1 tick ở Vành kép và Giáng ấn. Chỉnh so với DIRECTION:
+- Lõi Vành kép nổ C+30.
+- Thập tự ấn dùng ≤3 ấn tích mới nhất, kèm luật bỏ dần và thay lượt.
+- D05 không áp Giáng ấn.
+- Ấn tích gộp khi cách nhau <1,5D.
+
+User chấp nhận các chỉnh này: “Accept tweaks” (2026-11-26), ghi tại `designAcceptance` trong PROGRESS. Đây là chấp nhận design, chưa phải lock hay playtest. Có 17 vector B-01–B-17 bàn giao CODE. CODE-01/02/05/06, VERIFY-01 và ART-02 đã đồng bộ. ART-02 chờ `$design-decision` cho sprite vẽ bằng code. Hash K-B trong SPEC-04 re-pin sang rev6, giữ `previousSha256` và ghi chú. Status trả `execute_task DR-P4-CONCEPT-03`. Chưa commit.
+
+**ONE NEXT ACTION** Khi nhận next, làm [DR-P4-CONCEPT-03](docs/dungeon-redesign/planning/tickets/DR-P4-CONCEPT-03.md) cho Abyss Regent. Giao Codex chỉ việc sinh ảnh concept: brief gọn, `-m gpt-6-luna`. Claude tự ghi provenance, ticket, PROGRESS và handoff.
+
+## CONTEXT — DR-P2 · ĐÃ NGHIỆM THU TỔNG THỂ · 2026-11-25
+
+Người dùng xác nhận “duyệt tổng thể DR-P2” cho Hầm Ấn Vỡ trên bản tích hợp rev4 cổng 4189, seed 808/42. Phạm vi từ bầy đầu, dùng bình, thưởng giữa hầm và cửa Boss đến Warden, tiếp viện, thưởng và Chiến thắng. Bản rev4 đã có build/typecheck, 437 test, replay xuyên hầm 6.043 tick trên Chrome desktop và touch mô phỏng. Thiết bị và trình duyệt của lượt duyệt chưa được nêu. [Biên bản nghiệm thu](docs/dungeon-redesign/evidence/DR-P2-MILESTONE-REVIEW/ACCEPTANCE.json) · [Hồ sơ kỹ thuật](docs/dungeon-redesign/evidence/DR-P2-MILESTONE-REVIEW/README.md).
+
+## CONTEXT — DR-P2-CODE-11 REV3 · CHỜ SỬA PHẢN HỒI CHAIN · 2026-11-25
+
+Lượt `next` cập nhật checklist theo Trang bị/Túi đồ và Đạn xuyên đã tích hợp. Chrome qua Wi-Fi đã chọn, thi triển đủ tám chiêu ở 390 touch và 1440 chuột/phím, kiểm thêm A1/A2 ở 320 Canvas/844 WebGL. [Checklist và bằng chứng bản hiện hành](docs/dungeon-redesign/evidence/DR-P2-CODE-11-R3/README.md).
+
+## CONTEXT — DR-P2-A2-READABILITY · ĐÃ DUYỆT CHUYỂN ĐỘNG VÀ TÍCH HỢP · 2026-11-25
+
+Người dùng phản hồi “chưa đủ đẹp, xem các game khác làm thế nào đi” sau mẫu A2 rev1. Đã đối chiếu khung chính thức của Torchlight: Infinite, Last Epoch và Diablo IV. Hướng rev2 đề xuất mũi nêm ngà với khe jade, lóe nòng gọn và chạm theo hướng bắn. [Nguồn, mốc cảnh và tiêu chí](docs/combat-v2/tasks/DR-P2-A2-READABILITY.md#revision-2--đối-chiếu-và-hướng-vẽ). Rev1 ở cổng 4190 là đối chứng cũ.
+
+Người dùng “oki duyệt” [hình tĩnh rev2](docs/dungeon-redesign/evidence/DR-P2-A2-READABILITY/concept-r2.png), rồi “oki duyệt” lần hai sau bản chuyển động Wi-Fi `a2-motion-r2`. Đã tích hợp ba frame đúng pixel và các pha phát, bay, chạm vào P2. Typecheck/build, 436 test, parity 6.043 tick đến Victory và Chrome qua Wi-Fi 320 Canvas, 390/844 touch, 1440 chuột PASS. Thử A2 → A1 trên 390 đạt. Thiết bị thật và Safari chưa ghi nhận. [Nguồn và bằng chứng tích hợp](docs/dungeon-redesign/evidence/DR-P2-A2-READABILITY/motion-r2.md#tích-hợp-vào-bản-p2).
+
+## CONTEXT — DR-P2-LOADOUT-UX · ĐÃ NGHIỆM THU TRONG GAME · 2026-11-25
+
+**ACCEPTED — USER PLAYTEST APPROVAL.** Người dùng “ok duyệt” ngày 2026-11-25 trên bản Wi-Fi `loadout-game-r2` cho Trang bị chọn trực tiếp từ ô và Túi đồ có Kỹ năng, Hỗ trợ, Nâng cấp. Typecheck/build, 435 test, Chrome qua Wi-Fi ở 320/390/844 touch và 1440 chuột phím PASS. Đã kiểm pause P2 thường chỉ xem và draft P3 nhận thưởng rồi mở chỉnh build. Thiết bị và browser của người dùng chưa được nêu. [Thẻ công việc](docs/combat-v2/tasks/DR-P2-LOADOUT-UX.md) · [Cách thử và ảnh game](docs/dungeon-redesign/evidence/DR-P2-LOADOUT-UX/README.md#bản-trong-game).
+
+## CONTEXT — DR-P2-CODE-11 REV2 · CHỜ DUYỆT BẢN WI-FI ĐỦ TÁM CHIÊU · 2026-11-24
+
+Theo phản hồi người dùng, `review=vfx` sở hữu A1–A8 trong lượt thử, đổi chiêu qua Tạm dừng → Kỹ năng. P2 bỏ khung nón và nét kẻ đường đạn, giữ ngắm ngắn và thêm vệt đuôi thuôn sau lưỡi A1 theo arena production. Typecheck/build, 434 test và parity 6.043 tick PASS. Chrome xác nhận gắn và đánh đủ tám chiêu ở 390 touch/1440 chuột phím, thấy đuôi A1 và viên A2 ở 320 Canvas/844 WebGL. Wi-Fi `192.168.1.12:4189` trả HTTP 200, SHA-256 index/bundle/atlas khớp `dist`. Điện thoại thật và Safari còn chờ. [Bản và trace rev2](docs/dungeon-redesign/evidence/DR-P2-CODE-11-R2/README.md) · [Hồ sơ tích hợp rev1](docs/dungeon-redesign/evidence/DR-P2-CODE-11/README.md).
+
+Cách thử VFX trên bản hiện hành. Trong Tạm dừng → Kỹ năng → Trang bị, bấm ô rồi chọn chiêu. Thử đuôi Liềm quét và Đạn xuyên ở lối trống rồi vào bầy. Đặt trụ gần quái để thấy lúc bắn. [Checklist đủ tám chiêu](docs/dungeon-redesign/evidence/DR-P2-CODE-11-R2/README.md#thử-kỹ-năng).
+
+## CONTEXT — DR-P2-CODE-10 · ĐÃ NGHIỆM THU ÂM THANH · 2026-11-24
+
+**ACCEPTED — USER PLAYTEST APPROVAL.** Người dùng xác nhận “ok, duyệt” ngày 2026-11-24 sau khi nhận bản nghe `audio-r2`. Phạm vi nghiệm thu là âm thanh rev2 cho tám kỹ năng và Player mất HP trong entry P2. Typecheck/build, 431 test, parity 6.043 tick seed 808/42 và Chrome 320/390/844/1440 đã đạt ở lượt tích hợp. Loa điện thoại và Safari/iOS chưa được xác minh riêng. [Biên bản nghiệm thu](docs/dungeon-redesign/evidence/DR-P2-CODE-10/ACCEPTANCE.json) · [Đặc tả đã khóa](docs/dungeon-redesign/planning/locks/DR-P2_COMBAT_AUDIO_DELTA_R1.json) · [Bằng chứng kỹ thuật](docs/dungeon-redesign/evidence/DR-P2-CODE-10/README.md).
+
+## CONTEXT — DR-P2 · PHẢN HỒI KHI ĐÁNH TRÚNG QUÁI ĐÃ NGHIỆM THU · 2026-11-23
+
+Người dùng “ok duyệt” cho phản hồi quái trúng đòn trên bản `hit-brighter` ngày 2026-11-23. Build và 431 test đạt trên bản đã giao. Chrome kiểm bốn kích thước và Canvas. Ca Chấn nổ giữ sáng cả 16 thân sau 50 ms và hiện đủ 16 số. [Bản Wi-Fi](http://192.168.1.4:4173/a-new-game/?playtest=dungeon-p2&lang=vi&v=hit-brighter) · [Bằng chứng](docs/dungeon-redesign/evidence/DR-P2-HIT-VISIBILITY/README.md).
+
+## CONTEXT — DR-P2 · PHẢN HỒI TRÚNG ĐÒN REV1 ĐÃ TÍCH HỢP
+
+Người dùng “duyệt làm như mẫu đi” cho [mẫu rev1](docs/dungeon-redesign/planning/references/DR-P2-HIT-RESPONSE/rev1/README.md). [Bản P2 trên Wi-Fi](http://192.168.1.4:4173/a-new-game/?playtest=dungeon-p2&lang=vi&v=hit-r1) dùng thân quái sáng ngà và giáp Player viền san hô thay dấu X, số trên đầu quái theo HP thực mất. [Kết quả và cách thử](docs/dungeon-redesign/evidence/DR-P2-HIT-RESPONSE/README.md) có ảnh 320/390/844/1440, trace 16 số cho một cú nổ, nhánh Canvas, pause/reset và tuyến Warden. Build, typecheck và 431 test đạt. Chờ nghiệm thu trong trận trên máy người dùng. Âm thanh và chất liệu VFX rev2 vẫn mở.
+
+## CONTEXT — DR-P2 · PHẢN HỒI LƯỢT TRƯỚC · 2026-11-23
+
+Người dùng thấy sprite đã ổn; yêu cầu hiệu ứng chém/bắn/skill, phản hồi Player/quái trúng đòn, âm thanh và số sát thương. Đã sửa cue rev1 hiện đúng lớp, giữ vệt/dấu trúng qua gap render và kiểm A1/A2/A5, Player nhận hit. VFX rev2 đã duyệt còn ở mẫu, P2 chưa có SFX và số sát thương. [Hồ sơ phản hồi](docs/dungeon-redesign/evidence/DR-P2-COMBAT-FEEDBACK/README.md).
+
+Người dùng báo giật khi đông quái ngoài camera. Đã tối ưu pathfinding/cache cạnh, rà đạn/mục tiêu và sort sprite. Cùng route 808/42 hash combat khớp; p95 simulation Node 3,70 → 1,29 ms. Typecheck/build, 429 test và Chrome PASS. Bản sửa chạy trên [preview Wi-Fi cổng 4173](http://192.168.1.4:4173/a-new-game/?playtest=dungeon-p2&lang=vi). Thiết bị người dùng chưa đo lại. [Benchmark](docs/dungeon-redesign/evidence/DR-P2-PERFORMANCE/README.md).
+
+Người dùng yêu cầu thân quái chặn Player. P2 hiện sweep tường/cửa, còn arena production chặn khi đi bộ và cho Lướt xuyên thân. Scope movement cần khóa delta trước tích hợp và chạy lại route, ca sát tường/cửa, bầy đông và add lúc né Boss. [Delta va chạm rev1](docs/dungeon-redesign/planning/specs/DR-P2_BODY_COLLISION_DELTA.md).
+
+## CONTEXT — DR-P2-VERIFY-01 · KẾT QUẢ KIỂM KỸ THUẬT TRƯỚC PHẢN HỒI · 2026-11-23
+
+**DR-P2-VERIFY-01 DONE · Technical PASS.** Seed 808/42 phát lại qua entry Chrome desktop/touch mô phỏng, một mid draft, tự qua cửa, ba đợt 5 Grunt, hạ Warden tick 5048 và claim/gắn Ward một lần. Typecheck/build và 428 test PASS. Đối chiếu bốn target, sáu viewport, frame-time 60 giây ở headless, F/tap, đối chứng A2/A7 và D05. Thiết bị thật/Safari/FPS hiển thị và user visual/playtest đang chờ. Giáp tay Grunt lam khó đọc ở 320, cấp quái khó tách ở 120 thang xám, cụm touch còn che một phần cue góc dưới. [Hồ sơ và checklist](docs/dungeon-redesign/evidence/DR-P2-VERIFY-01/README.md) · [Card A-H2](docs/combat-v2/tasks/DR-P2-VERIFY-01.md).
+
+Bản build `dist/index.html` SHA bắt đầu `d8bb993c3cf7`, preview cổng 4173. [Desktop](http://localhost:4173/a-new-game/?playtest=dungeon-p2&lang=vi) · [Điện thoại cùng Wi-Fi](http://192.168.1.4:4173/a-new-game/?playtest=dungeon-p2&lang=vi). Lượt thử tập trung kéo bầy, bình, draft/cửa, né Warden, năm dấu tiếp viện và claim một lần.
+
+## CONTEXT — DR-P2-CODE-09 · ĐÃ BÀN GIAO HUD COMBAT P2 · 2026-11-23
+
+**DR-P2-CODE-09 DONE · Technical PASS.** HUD P2 nối năm mặt nút, HP, charge, hồi dần, hai thanh, draft/retry và thưởng Warden với state thật. Chrome đối chiếu 320/390 dọc, 844 ngang, 1440 desktop, bốn góc và thang xám. F/touch, cooldown, giữ A1/A4, Auto, blur/cancel/fresh press, claim và gắn Ward đã kiểm. Typecheck/build, 428 test và smoke P1/P3/P2/arena PASS. HUD touch còn chồng một phần cue góc dưới. User visual/playtest và thiết bị thật chờ VERIFY-01. [Báo cáo và trace](docs/dungeon-redesign/evidence/DR-P2-CODE-09/README.md) · [Card A-H2](docs/combat-v2/tasks/DR-P2-CODE-09.md).
+
+## CONTEXT — DR-P2-CODE-08 · ĐÃ BÀN GIAO RENDERER COMBAT · 2026-11-23
+
+**DR-P2-CODE-08 DONE · Technical PASS.** Entry P2 nạp 17 mẫu bầy bốn hướng và Warden, dùng tick chơi cho pose/dấu báo, đường bay đầu móc và năm slot tiếp viện. Chrome đối chiếu 320/390 dọc, 844 ngang, 1440 desktop, 30–60/80/120 quái, grayscale, bốn góc, pause, contact và tường. Typecheck/build và 428 test PASS. Hai atlas nạp riêng P2. HUD touch che một phần cue ở góc dưới, độ phân biệt cấp giảm trong bầy 120 thang xám. Ca chẩn đoán, ảnh, clip, số đo và giới hạn thiết bị thật tại [báo cáo](docs/dungeon-redesign/evidence/DR-P2-CODE-08/README.md) · [Card A-H2](docs/combat-v2/tasks/DR-P2-CODE-08.md). User visual/playtest bản tích hợp chờ VERIFY-01 sau HUD.
+
+## CONTEXT — DR-P2-CODE-07 · ĐÃ BÀN GIAO ENTRY VÀ THƯỞNG BOSS · 2026-11-23
+
+**DR-P2-CODE-07 DONE · Technical PASS.** Entry `?playtest=dungeon-p2` chạy seed 808/42 với starter, bầy, draft, bình và Warden thật. Chrome phát lại lệnh gameplay xuyên map, clear tại tick 8491, claim A7 và gắn ô phụ 2. Checkpoint lỗi giữ gate engaged/HP/charge, retry cùng offer và ID, claim/edit nguyên tử. Typecheck/build và 428 test PASS. Chuột/phím, touch mô phỏng, entry P1/P3/default và tách save đã kiểm. [Báo cáo và trace](docs/dungeon-redesign/evidence/DR-P2-CODE-07/README.md) · [Card A-H2](docs/combat-v2/tasks/DR-P2-CODE-07.md).
+
+## CONTEXT — DR-P2-CODE-06 · ĐÃ BÀN GIAO CHAIN WARDEN · 2026-11-23
+
+**DR-P2-CODE-06 DONE · Technical PASS.** Chain Warden và white Grunt tiếp viện chạy cùng batch K-A với Player sau khi nhận cửa K-W. Đã kiểm Quét/Nện/Móc, lối né trên tám room mask, FIFO 75/50/25, full cap, cue hụt, pause/reset, cleanup và defeat khi chết đồng tick. Khi Player sống, verdict giữ `clearId` để CODE-07 xử lý. Typecheck/build và 425 test PASS. Entry/thưởng, renderer và playtest thiết bị thuộc tích hợp. [Báo cáo và trace](docs/dungeon-redesign/evidence/DR-P2-CODE-06/README.md) · [Card A-H2](docs/combat-v2/tasks/DR-P2-CODE-06.md).
+
+## CONTEXT — DR-P2-CODE-05 · ĐÃ BÀN GIAO BÌNH HỒI MÁU · 2026-11-23
+
+**DR-P2-CODE-05 DONE · Technical PASS.** Bình dùng press edge K-A, trừ 40 charge, hồi tức thời/HoT trên actor Player trước damage, reuse 30 tick và HoT tối đa 240 tick. Snapshot cuối batch có HP, charge, deadline và HoT. Đã kiểm refresh, pause, defeat, Ward/Dash, charge từ add dùng ở tick sau và giữ tài nguyên khi qua cửa thật seed 808. Typecheck/build và 416 test PASS. Chrome headless kiểm F giữ/thả/nhấn lại và touch giả lập `pointercancel`/giữ/tap với adapter thật. HUD production, entry P2 và playtest thiết bị thuộc tích hợp. [Báo cáo và trace](docs/dungeon-redesign/evidence/DR-P2-CODE-05/README.md) · [Card A-H2](docs/combat-v2/tasks/DR-P2-CODE-05.md).
+
+## CONTEXT — DR-P2-CODE-04 · ĐÃ BÀN GIAO TIẾN ĐỘ, DRAFT VÀ CỬA · 2026-11-23
+
+**DR-P2-CODE-04 DONE · Technical PASS.** K-E nhận kill/terminal từ batch, tính hai thanh và charge theo registry. Đạt 75% kill/45% elite cùng tick phát một draft và giữ cửa khóa. Claim giữ receipt, cửa sync khi resume. Cửa seed 808 hoãn đến cuối batch, hủy request khi có draft, defeat, pause hoặc lỗi. Tuyến chính có 551 Player kill qua K-A từ contact tiêm và 30 terminal Volatile tiêm, đạt 598/661 kill-weight và 80/80 elite rồi mở cửa sau claim. Typecheck/build và 410 test PASS. Entry P2, HUD và playtest thiết bị thuộc tích hợp. [Báo cáo và trace](docs/dungeon-redesign/evidence/DR-P2-CODE-04/README.md) · [Card A-H2](docs/combat-v2/tasks/DR-P2-CODE-04.md).
+
+## CONTEXT — DR-P2-CODE-03 · ĐÃ BÀN GIAO ĐÒN BẦY · 2026-11-23
+
+**DR-P2-CODE-03 DONE · Technical PASS.** Đòn bầy/affix vào cùng batch K-A với đòn Player, dùng một bộ cấp cast ID. Contact `<1` xử lý trước commit, contact `=1` xử lý sau. Volatile tự nổ có terminal riêng. Đã kiểm Dash/i-frame/Ward, đạn chạm tường, guard khi leader chết, slow dây và cô lập khi qua cửa thật với seed 808. Typecheck/build và 403 test PASS. Entry chơi P2, renderer, FPS và playtest thiết bị thuộc các ticket tích hợp. [Báo cáo và trace](docs/dungeon-redesign/evidence/DR-P2-CODE-03/README.md) · [Card A-H2](docs/combat-v2/tasks/DR-P2-CODE-03.md).
+
+## CONTEXT — DR-P2-CODE-02 · ĐÃ BÀN GIAO AI BẦY · 2026-11-23
+
+**DR-P2-CODE-02 DONE · Technical PASS.** AI nối roster sống với LOS/hit, relay một bước, đường K-W theo collider, tách thân và leash giữ HP. Kiểm hàng chờ windup 6/4/2, mất tuổi yêu cầu khi rời tầm, aura mất khi leader chết và hủy cue khi đổi zone. Seed 808 có 93 actor đổi vị trí, gồm actor ngoài khung ở cả bốn viewport. Cảnh tổng hợp 30–120 actor và giao dịch cửa K-W PASS. Typecheck/build và 393 test PASS. Đã bàn giao cue/deadline cho batch. Renderer, FPS và playtest thiết bị thuộc tích hợp. [Báo cáo và trace](docs/dungeon-redesign/evidence/DR-P2-CODE-02/README.md) · [Card A-H2](docs/combat-v2/tasks/DR-P2-CODE-02.md).
+
+## CONTEXT — DR-P2-CODE-01 · ĐÃ BÀN GIAO ROSTER SỐNG · 2026-11-23
+
+**DR-P2-CODE-01 DONE · Technical PASS.** Tạo roster theo token/identity từ `packAnchors` K-W rev2. Seed 808 có 45 bầy/644 quái, seed 1 có 66 bầy/985 quái. Cả hai khớp digest, weight, placement, affix và draw đã pin. Đã kiểm reset, bốn viewport qua camera K-W, lỗi phiên/datum/occupancy và stat cap D01–D03. Đã sửa ba hệ số cấu hình quái thường theo R09 đã khóa. Typecheck/build và 385 test PASS. Entry P2, AI trong trận và playtest thiết bị thuộc các ticket sau. [Báo cáo và trace](docs/dungeon-redesign/evidence/DR-P2-CODE-01/README.md) · [Card A-H2](docs/combat-v2/tasks/DR-P2-CODE-01.md).
+
+## CONTEXT — DR-P2-ART-03 · ĐÃ BÀN GIAO MẶT ĐÁ CHO NÚT COMBAT · 2026-11-23
+
+**DR-P2-ART-03 DONE.** Mặt đá dùng chung cho năm nút khi chưa dùng được, theo FLASK-T01 rev2 đã duyệt. Nguồn ImageGen riêng và WebP lossless 192×192 có alpha, 22.278 byte. [Nguồn, prompt và manifest](docs/dungeon-redesign/art/DR-P2-ART-03/manifest-v1.json) · [Ảnh và bàn giao CODE-09](docs/dungeon-redesign/evidence/DR-P2-ART-03/README.md).
+
+Tái xuất, typecheck/build và hash asset trong dist PASS. Đối chiếu 16 cặp ảnh fixture P3 ở 320/390 dọc, 844 ngang và 1440 desktop, có thang xám, cảnh đông và bốn góc. Glyph/số/phím đọc được ở 46/64 px. HUD có thể che một phần Player sát góc. CODE-09 và VERIFY-01 còn kiểm state, nhịp đổi mặt, độ che trong trận, input và thiết bị thật.
+
+## CONTEXT — DR-P2-ART-02 · ĐÃ BÀN GIAO SPRITE CHAIN WARDEN · 2026-11-23
+
+**DR-P2-ART-02 DONE.** Atlas 52 khung thân bốn hướng và đầu móc riêng, kèm điểm neo xích ở ổ phóng. Tỷ lệ đứng tại zoom 1 là Warden 80 px, Player 40 px, Grunt tiếp viện 40 px. [Atlas, mapping, nguồn và ảnh đối chiếu](docs/dungeon-redesign/evidence/DR-P2-ART-02/README.md) · [Card A-H2](docs/combat-v2/tasks/DR-P2-ART-02.md).
+
+Tái xuất khớp byte, kiểm alpha, mapping, hash, asset dist và typecheck/build PASS. Đã so WARDEN-T01 rev1 trên capture P1/P3 tại 320/390 dọc, 844 ngang, 1440 desktop, thang xám, năm tiếp viện, bốn góc và ca đầu móc sát cửa. HUD touch còn che một phần vòng nện ở góc trái. Nhịp đòn, contact, render thực và nghiệm thu thiết bị thuộc CODE-08 và VERIFY-01.
+
+## CONTEXT — DR-P2-ART-01 · ĐÃ BÀN GIAO SPRITE BẦY QUÁI · 2026-11-23
+
+**DR-P2-ART-01 DONE.** Bàn giao 17 tạo hình, bốn hướng, 492 khung và mapping các trạng thái S2, gồm pose affix và hai cách kết thúc của Volatile. Grunt trắng tiếp viện cao 40 world px ở zoom 1. [Atlas, nguồn và bằng chứng](docs/dungeon-redesign/evidence/DR-P2-ART-01/README.md) · [Card A-H2](docs/combat-v2/tasks/DR-P2-ART-01.md).
+
+Kiểm atlas/mapping, tái xuất khớp byte, typecheck/build và asset trong dist PASS. Đối chiếu tĩnh trên capture P1/P3 ở 320/390 dọc, 844 ngang và 1440 desktop, bầy đông, thang xám và bốn góc. Giáp tay Grunt lam khó thấy từ phía Bắc ở 320 px, HUD touch che một phần cue ở góc dưới trái. CODE-08 và VERIFY-01 kiểm tiếp trong bản tích hợp. Visual target PACK-T01 rev2 đã duyệt. Kiểm gameplay P2 và nghiệm thu thiết bị thật còn chờ.
+
+## CONTEXT — DR-P2-LOCK-01 · ĐÃ KHÓA DR-P2 REV1 · 2026-11-23
+
+[Hồ sơ trình khóa](docs/dungeon-redesign/planning/locks/DR-P2_LOCK_REVIEW.md) và [manifest LOCKED](docs/dungeon-redesign/planning/locks/DR-P2_LOCK.json) pin Encounters/Slice rev3, bốn target đã duyệt, K-W rev2/K-A rev1, plan và snapshot 13 ticket thực thi. Đã kiểm hash nguồn và dependencies của 21 ticket. P2 gameplay, timing/visual tích hợp và thiết bị thật chờ VERIFY-01 sau lock.
+
+User xác nhận “Duyệt khóa DR-P2 rev1” ngày 2026-11-23. [Bản ghi duyệt](docs/dungeon-redesign/planning/locks/DR-P2_LOCK_APPROVAL_R1.json).
+
+## CONTEXT — DR-P2-CONCEPT-04 · ĐÃ DUYỆT DẤU BÁO VÀ HUD BỔ SUNG · 2026-11-23
+
+[Audit rev2](docs/dungeon-redesign/planning/DR-P2_READINESS_AUDIT_R2.md) đã đồng bộ 21 ticket. ART-01 giao 17 mẫu bốn hướng, ART-03 giao nguồn mặt đá, CODE-08/09 và VERIFY-01 dùng mapping, scale, state và ca kiểm mới. Ba approval cũ giữ đúng scope. [CUES-T01 rev1](docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-04/README.md) đã được duyệt cho dấu báo đòn thường/affix, năm dấu tiếp viện và phản hồi cửa/bình. User xác nhận “ok duyệt” ngày 2026-11-23 sau khi xem các ảnh bổ sung của CUES-T01 rev1. Đã kiểm ba cảnh affix theo K-W. P2 chưa khóa, runtime chưa triển khai.
+
+## CONTEXT — DR-P2-CONCEPT-03 · ĐÃ DUYỆT NÚT HÓA ĐÁ REV2 · 2026-11-23
+
+[FLASK-T01 rev2](docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/README.md) làm lại theo phản hồi dấu gạch khó thấy. Bình, Chính, hai Phụ và Lướt dùng mặt đá xám sứt cạnh khi chưa dùng được. Thời gian, điểm nạp, phím và lượt vẫn đọc được. Lướt còn một lượt giữ mặt sáng. Đã kiểm bốn viewport, thang xám, bầy đông và DOM 46 px/64 px. Ra trận cần kiểm nhịp đổi mặt nút Chính và độ che tại góc trên. HUD gameplay và production asset chờ lock P2.
+
+User xác nhận “ok duyệt” ngày 2026-11-23 cho hai trạng thái mặt nút của FLASK-T01 rev2.
+
+## CONTEXT — DR-P2-CONCEPT-02 · ĐÃ DUYỆT CHAIN WARDEN REV1 · 2026-11-22
+
+[Bộ ảnh rev1 đã duyệt](docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/README.md) thiết kế lại Chain Warden với cùm đối trọng và tay phóng móc. Boss đứng cao 80 px so với 40 px cho nhân vật/Grunt tiếp viện tại zoom 1. Đã kiểm 320/390/844/1440, ba đòn, năm dấu tiếp viện và điểm cắt móc ở cửa. Touch stress góc trái còn bị HUD che một phần vòng nện. P2 chưa khóa, chưa tích hợp hoặc playtest. ART-02 đã lên kế hoạch cho source bốn hướng. PACK-T01 rev2 đã được user duyệt qua “ok đúng r”.
+
+User xác nhận “duyệt” ngày 2026-11-22 ngay sau khi xem DR-P2-WARDEN-T01 rev1.
+
+## CONTEXT — DR-P2-SPEC-03 · HOÀN TẤT ĐẶC TẢ NHÁP CHAIN WARDEN · 2026-11-22
+
+[S2 Slice rev3](docs/dungeon-redesign/planning/specs/DR-P2_SLICE.md) đặc tả ba đòn R08, cách áp sát, chỗ né, queue 75/50/25% và bàn giao cuối batch. [Probe](docs/dungeon-redesign/planning/evidence/DR-P2-SPEC-03/README.md) PASS trên tám hướng phòng K-W, với seed 808/42 dùng starter A1/A5/P9 và ca D05 +3,5% riêng. 336 tuyến né trong probe cơ sở/stress, 21 tuyến trong ca D05. Trace scheduler và terminal là expected. P2 còn DRAFT. Runtime, visual và playtest P2 chưa kiểm.
+
+## CONTEXT — DR-P2-SPEC-02 · TIẾN ĐỘ, BÌNH VÀ CHECKPOINT · 2026-11-22
+
+[S2 Encounters rev3](docs/dungeon-redesign/planning/specs/DR-P2_ENCOUNTERS.md) và Slice §3 giữ ledger, bình/HoT, draft, xác nhận cửa sau damage batch và checkpoint bộ nhớ trước khi công bố refill/receipt. Cùng batch Player/Boss chết thì defeat. [Probe 808/42 và vector E03–E06](docs/dungeon-redesign/planning/evidence/DR-P2-SPEC-02.md) kiểm API K-W/K-A và số học bình, runtime P2 còn chờ.
+
+## CONTEXT — DR-P2-SPEC-01 · BẦY QUÁI · 2026-11-22
+
+G1 đóng ở mức đặc tả. Volatile tự nổ cộng điểm dọn tuyến và elite units theo roster, với 0 charge/kill credit. [Vector seed 808 và 1](docs/dungeon-redesign/planning/evidence/DR-P2-SPEC-01/README.md) dùng K-W thật và terminal mô phỏng. Hai seed đạt hai ngưỡng, digest 808 khớp P1 review. Đề xuất AI/leash, affix và cue còn chờ lock P2.
+
+## CONTEXT — DR-P3-SKILL-VFX-R2 · ĐÃ DUYỆT VISUAL REV1 VÀ REV2 · 2026-11-22
+
+Người dùng chốt cả phiên rev1 đã review và bước làm lại rev2 cho tám chiêu A1–A8, với nhận xét “tạm, t chưa thật sự hài lòng nhưng vẫn xem như đã có”. [Card và nguyên văn approval](docs/combat-v2/tasks/DR-P3-SKILL-VFX-R2.md). [Rev1](docs/dungeon-redesign/planning/references/DR-P3-SKILL-VFX-R2/manifest.json) là mốc đối chiếu. [Rev2](docs/dungeon-redesign/planning/references/DR-P3-SKILL-VFX-R2/rev2/manifest.json) là mẫu hiện hành cho chuyển động và màu VFX. SKILL-T01 và K-A tiếp tục điều khiển các phần còn lại.
+
+[Clip tám chiêu và cảnh phối hợp](docs/dungeon-redesign/planning/references/DR-P3-SKILL-VFX-R2/rev2/README.md) đã được kiểm trong Chrome ở 320/390 dọc, 844 ngang và 1440 desktop. Tại góc dưới phải, VFX mẫu có thể chồng lên mặt nút trong ảnh HUD. Tích hợp vào combat, thiết bị thật và nghiệm thu playtest bản tích hợp còn ở bước sau.
+
+Phạm vi tích hợp VFX A1–A8 theo target rev2 với sự kiện thật của K-A chờ giao riêng.
+
+## CONTEXT — DR-P3-SKILL-VFX-01 · BẢN SỬA MẤT CUE · 2026-11-22
+
+User báo bản chơi thử chỉ thấy vòng nhấp nháy. Chrome tái hiện A1/A3/A5 có hit và mất cue nếu dồn sáu tick vào khung 100 ms. Bản sửa giữ cue đã commit đến lần vẽ đầu, sau đó dọn theo clock. Typecheck/build, 380 test, đối chiếu trước/sau Chrome (desktop A1/A3, touch giả lập A5) và smoke bundle `dungeonActionFixture-OLYTrOYu.js` PASS. SKILL-T01 rev1 tiếp tục là target, A5 vẫn có vòng theo hình duyệt. Chưa kiểm máy/điện thoại thật của người dùng. Lượt này chưa commit/push/deploy. [Card](docs/combat-v2/tasks/DR-P3-SKILL-VFX-01.md) · [Ảnh, trace và cách thử](docs/dungeon-redesign/evidence/DR-P3-SKILL-VFX-01/README.md).
+
+Theo yêu cầu người dùng, đã dừng preview cũ PID 3388 trên cổng 5173 và mở build mới qua Wi‑Fi `192.168.1.4:5173` (PID 1524). HTTP trả 200 cho trang và bundle. Chrome giả lập 390×844 qua IP Wi‑Fi vào đúng P3 với atlas skill và Phụ 2 Chấn nổ.
+
+[Bản P3 qua Wi‑Fi](http://192.168.1.4:5173/a-new-game/?playtest=dungeon-p3&seed=808&rewardSeed=42&actions=field&touchPause=1) giữ bản sửa mất cue. Người dùng yêu cầu xem lại hướng VFX ở mẫu mới.
+
+## CONTEXT — DR-P2 · PLANNING MỘT MAP COMBAT · 2026-11-22
+
+**DR-P2-PLAN-01 DONE · PLANNING ONLY.** Lượt `$dungeon-planning next` mở đúng DR-P2 sau khi DR-P1 rev2 và DR-P3 rev1 được nghiệm thu. [Plan](docs/dungeon-redesign/planning/DR-P2_PLAN.md) có audit source, ma trận kiểm và 18 ticket. [S2 Encounters](docs/dungeon-redesign/planning/specs/DR-P2_ENCOUNTERS.md) và [S2 Slice](docs/dungeon-redesign/planning/specs/DR-P2_SLICE.md) ở trạng thái DRAFT. Đề xuất một map nấc 1/A0 với starter và draft thật của K-A, Chain Warden theo R08 và checkpoint thưởng bộ nhớ. Các bộ A1+A5/A2+A7 là ca đối chứng.
+
+Ba target bầy, Boss và HUD/bình còn phải làm và duyệt trước khóa P2.
+
+## CONTEXT — DR-P3 · ĐÃ NGHIỆM THU REV1 · 2026-11-21
+
+**DR-P3 ACCEPTED · USER MILESTONE PLAYTEST APPROVAL.** Người dùng xác nhận “duyệt tổng thể” ngày 2026-11-21 cho lát cắt K-A trên bản LAN `touchPause=1`, bundle `dungeonActionFixture-BJsTB3eF.js`. Scope gồm tám active, chín support, build/thưởng, HUD/panel và bản sửa Tạm dừng. Spec lock rev1 có hiệu lực. Evidence giữ 379 test, typecheck/build, Chrome giả lập và giới hạn fixture, thiết bị/browser theo báo cáo. [Biên bản nghiệm thu](docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/ACCEPTANCE.json) · [Báo cáo và bằng chứng](docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/README.md).
+
+**DR-P3-TOUCH-PAUSE-01 ACCEPTED · USER PLAYTEST APPROVAL.** Người dùng xác nhận “oki duyệt” ngày 2026-11-21 cho bản sửa Tạm dừng tự mở khi chạm joystick hoặc ngắm Phụ 1, trên bản LAN `touchPause=1` (`dungeonActionFixture-BJsTB3eF.js`). Chrome kiểm blur lúc pointerdown ở 390 dọc và 844 ngang, chuyển tab thật và Escape. Build/typecheck và 379 test PASS. Mẫu điện thoại và trình duyệt chưa được nêu. [Card và approval](docs/combat-v2/tasks/DR-P3-TOUCH-PAUSE-01.md) · [Trace](docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/touch-pause.json).
+
+**DR-P3-VERIFY-01 DONE · Technical PASS.** Người dùng giao “fix đi” và đã sửa hai sai lệch GLYPH-T01 rev1. Panel hiện dấu cấm cạnh glyph khi K-A trả `incompatible`. Vòng hồi thật theo tick từng ô, ẩn ở ready và giữ tỷ lệ trong pause. Chrome đối chiếu 320/390 touch và 1440 desktop. Typecheck/build và 378 test PASS trước lượt sửa Tạm dừng. Evidence gồm H01–H06, hai map mô phỏng, hồi quy P1 và đo loopback/rAF. Checklist seed 808 có Chính→Phụ→Dash, draft→đổi support→nâng ô và Boss1 retry. [Báo cáo, ảnh và cách thử](docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/README.md) · [Card A-H2](docs/combat-v2/tasks/DR-P3-VERIFY-01.md).
+
+**DR-P3-CODE-09 DONE · Technical PASS.** HUD touch rev4 và HUD desktop gắn HP, hồi chiêu, Dash, độ sâu và tiến độ thật. Panel bản đồ, pause, draft và build dùng cùng state vi/en. Chrome kiểm H01–H06, điểm A6 tương đương chuột/touch, gắn/tháo hỗ trợ, nâng/phân giải, và retry Boss rồi gắn A7. Ca SE mobile/desktop giảm opacity phần HUD giao Player/Ward, giữ hitbox. Sáu viewport đã đo, gồm bốn góc và grayscale đại diện. Typecheck/build và 378 test PASS. Charge/hồi máu bình thuộc P2. Thiết bị thật, cold start/FPS, visual integrated và playtest acceptance còn chờ. [Ảnh và trace](docs/dungeon-redesign/evidence/DR-P3-CODE-09/README.md) · [Card A-H2](docs/combat-v2/tasks/DR-P3-CODE-09.md).
+
+**DR-P3-CODE-08 DONE · Technical PASS.** Bản thử P3 nối pose và VFX A1–A8 vào tick thật. Chrome kiểm clip tường A4, hit/miss, Dash ngắt A1, pause trong A5, hết hạn A6/A7/A8, reset và atlas lỗi rồi retry. Typecheck/build và 378 test PASS (3 ca mới). Đã đối chiếu với SKILL-T01 rev1 tại 320/390 dọc, 844 ngang và 1440 desktop. Nhóm nút chẩn đoán che Player/viền A7 ở SE khi ép camera trên 390 và 1440, đưa vào H05 của CODE-09. Chưa user visual/playtest, chưa đo cold start và FPS thiết bị. Người dùng yêu cầu xem chuyển động trước khi đánh giá. [Mockup phát lại A1–A8, có ¼×](docs/dungeon-redesign/evidence/DR-P3-CODE-08/motion/index.html) dùng clip renderer thật, loadout và quái tĩnh seed 808. [Báo cáo và so sánh](docs/dungeon-redesign/evidence/DR-P3-CODE-08/README.md) · [Card A-H2](docs/combat-v2/tasks/DR-P3-CODE-08.md).
+
+**DR-P3-CODE-07 DONE · Technical PASS.** Bản thử P3 nối combat/build/thưởng chung session. Chrome kiểm đi đánh/hạ mục tiêu, mở lại mid giữ offer, pause giữ tick, claim mở cửa khi tiếp tục, Boss checkpoint lỗi rồi retry và gắn A7 vào ô phụ 2. Kiểm touch giả lập dọc/ngang, reset cùng seed và entry P1/default độc lập. Typecheck/build và 375 test PASS (3 ca mới). Mốc/target/mod và checkpoint bộ nhớ có nhãn fixture. Renderer/HUD và thiết bị thật còn chờ. [Báo cáo, trace và cách thử](docs/dungeon-redesign/evidence/DR-P3-CODE-07/README.md) · [Card A-H2](docs/combat-v2/tasks/DR-P3-CODE-07.md).
+
+**DR-P3-CODE-06 DONE · Technical PASS.** Starter và offer cố định khớp cả hai vector seed 42. Claim trả build/receipt cùng một snapshot. Đã kiểm pool nhỏ, phụ Boss đầu, replay entry với token mới, checkpoint Boss lỗi rồi retry và 17 lượt chọn qua chín nấc. Typecheck/build và 372 test PASS (8 ca tập trung). Nguồn sự kiện và checkpoint dùng fixture bộ nhớ. CODE-07 nối session/clock, ghi đĩa và settlement thuộc P5. [Báo cáo và trace](docs/dungeon-redesign/evidence/DR-P3-CODE-06/README.md) · [Card A-H2](docs/combat-v2/tasks/DR-P3-CODE-06.md).
+
+**DR-P3-CODE-05 DONE · Technical PASS.** `editDungeonBuild` kiểm session/cửa sổ/revision, equip/swap, chuyển support, nâng Lv1→5 và phân giải một lần. Đã kiểm swap giữ hai CD và Ward qua clock thật, checkpoint lỗi/retry trong bộ nhớ. Typecheck/build và 364 test PASS (7 ca tập trung). CODE-06 dùng payload build. Nối session/clock và panel ở CODE-07/09, lưu đĩa thuộc P5. [Báo cáo và trace](docs/dungeon-redesign/evidence/DR-P3-CODE-05/README.md) · [Card A-H2](docs/combat-v2/tasks/DR-P3-CODE-05.md).
+
+**DR-P3-CODE-04 DONE · Technical PASS.** A5–A8 nối clock 60 Hz với batch resolver. Đã kiểm Dash trước/đúng/sau commit, điểm tường và gate đổi mask, hai CD độc lập, field/slow/expiry, Ward refresh/cạn và trụ giữ owner qua thay nguồn. Typecheck/build, 8 ca tập trung trong 357 test PASS. Chrome kiểm chuột và touch giả lập dọc/ngang, pause/reset và entry P1. Fixture dùng mục tiêu tĩnh. Visual tích hợp thuộc CODE-08, thiết bị thật và nghiệm thu P3 thuộc VERIFY-01. [Báo cáo và trace](docs/dungeon-redesign/evidence/DR-P3-CODE-04/README.md) · [Card A-H2](docs/combat-v2/tasks/DR-P3-CODE-04.md).
+
+**DR-P3-CODE-03 DONE · Technical PASS.** A1–A4 nối clock 60 Hz với resolver, xuất vùng quét/vòng xung, đoạn đường đạn thực đi và dải tia cắt tại tường. Hit/miss ở biên, góc bất đối xứng và gate engaged trên seed 808 PASS. Chrome 157 cho A2 cùng hai hit 75 damage bằng chuột desktop và touch giả lập dọc/ngang. Pause/tiếp tục/reset và hồi quy entry P1 PASS. Typecheck/build, 7 focused và 349 test toàn suite PASS. Fixture dùng mục tiêu tĩnh HP chẩn đoán. Renderer thuộc CODE-08, thiết bị thật và nghiệm thu P3 thuộc VERIFY-01. [Báo cáo và trace](docs/dungeon-redesign/evidence/DR-P3-CODE-03/README.md) · [Card A-H2](docs/combat-v2/tasks/DR-P3-CODE-03.md).
+
+**DR-P3-CODE-02 DONE · Technical PASS.** Resolver K-A tính timing/stat/cap cho 8 kỹ năng và 9 support, chạy batch hit/kill với world queries, giữ family qua pierce/chain/echo và Ward theo session. Oracle 72 cặp, S01–S07, W01–W05, wall/tie, echo và batch song tử PASS. Typecheck/build, 18 focused và 342 test toàn suite PASS. CODE-05 dùng API compatibility. [Báo cáo và trace](docs/dungeon-redesign/evidence/DR-P3-CODE-02/README.md) · [Card A-H2](docs/combat-v2/tasks/DR-P3-CODE-02.md).
+
+**DR-P3-CODE-01 DONE · Technical PASS.** Fixture riêng `?playtest=dungeon-p3&seed=808` chạy clock 60 Hz, nhận input desktop/touch, xuất start/commit/pulse, Dash và lệnh bình. Chrome kiểm H01–04 trên 390 dọc, 844 ngang và 1440 desktop. Chuột và touch đặt cùng điểm A6 với sai số chiếu dưới 0,5 CSS px và cùng CD. Typecheck/build và 324 test PASS. Entry P1 vẫn dùng layout riêng, Chrome xác nhận P1 di chuyển và không tải module thao tác P3. HUD chẩn đoán và target tĩnh dùng cho kiểm input. [Báo cáo và trace](docs/dungeon-redesign/evidence/DR-P3-CODE-01/README.md) · [Card A-H2](docs/combat-v2/tasks/DR-P3-CODE-01.md).
+
+**Ưu tiên sản xuất hình ảnh:** Người dùng xác nhận “goal là gen image ít nhất có thể” ngày 2026-11-20 sau thử nghiệm A1. Ưu tiên tái dùng asset đã duyệt và tạo bằng code khi đạt target. Vẽ cue theo gameplay, dùng SVG cho glyph/khung phù hợp, xuất sẵn hoặc cache texture cho hình tĩnh. Chỉ cân nhắc ImageGen khi cần concept mới hoặc còn thiếu hình mà reuse và code chưa đạt chuẩn. Đây là mục tiêu giảm số ảnh sinh mới. Đánh giá tốc độ tải theo lượng byte trên đường tải ban đầu và thời gian đo được.
+
+**DR-P3-ART-03 ACCEPTED · USER VISUAL APPROVAL cho source/export.** Người dùng xác nhận “duyệt” ngày 2026-11-20 trong hội thoại hiện tại cho header, chân dung HP và mặt ấn production rev1. Một frame ImageGen production cho hai WebP, một mặt ấn SVG tĩnh. Ba export tổng 46.311 B. Chrome kiểm 13 ảnh ghép trên capture P1 seed 808 ở 320/390 dọc, 844 ngang có inset và 1440 desktop. Typecheck/build và byte dist PASS ở lượt bàn giao. Ca 390 SE có bounds Player giao nút Bình trong ảnh ghép, CODE-09 H05 kiểm lại với camera/hitbox tích hợp. Entry/cold start, HUD tích hợp và playtest thiết bị còn chờ. [Bàn giao và ảnh](docs/dungeon-redesign/evidence/DR-P3-ART-03/README.md) · [Card A-H2](docs/combat-v2/tasks/DR-P3-ART-03.md).
+
+**DR-P3-ART-02 DONE · Technical PASS cho source/export.** Bàn giao 20 glyph cho CODE-09. A1/A2/Dash dùng Q7B, 17 glyph mới gộp trong một SVG 3.352 B, dùng 0 ImageGen. Chrome kiểm 18/24 CSS px ở DPR 1/2 và đối chiếu target trên capture P1 seed 808 ở 320/390 dọc, 844 ngang, 1440 desktop, grayscale, crowd và bốn góc. Typecheck/build PASS. HUD tích hợp, tải lúc entry và thiết bị thật còn chờ. [Bàn giao và ảnh](docs/dungeon-redesign/evidence/DR-P3-ART-02/README.md) · [Card A-H2](docs/combat-v2/tasks/DR-P3-ART-02.md).
+
+**DR-P3-ART-01 DONE · Technical PASS trong phạm vi source/export.** Tái dùng atlas Q7C cho A1/A2/A7, một sheet ImageGen cho pose cast/ghì súng còn thiếu, trụ và cue vẽ bằng code. Atlas mới gồm 16 pose và 16 hướng nòng, tổng 74.019 B PNG + JSON. Đã đối chiếu bốn hướng, 320/390 dọc, 844 ngang và 1440 desktop, crowd/grayscale và tám ca góc trên capture P1 seed 808. Typecheck/build và kiểm export/hình học PASS. Gói này giao cho CODE-08; preload, runtime P3, cold start và playtest thiết bị còn chờ tích hợp. [Bàn giao và ảnh so sánh](docs/dungeon-redesign/evidence/DR-P3-ART-01/README.md) · [Card A-H2](docs/combat-v2/tasks/DR-P3-ART-01.md).
+
+**DR-DUNGEON-WALK-01 ACCEPTED · USER PLAYTEST APPROVAL.** Người dùng xác nhận “duyệt” ngày 2026-11-20 cho nhịp bước Player trên bản thử dungeon P1 rev2 local seed 808. Đã khôi phục vòng hai pose Q7C theo quãng đường thực, độ nhún và trở về idle khi dừng. Chrome kiểm WASD bốn hướng, joystick 390 dọc/844 ngang, thả/cancel, tường, pause/resume và reset. Typecheck/build và 313 test PASS ở lượt sửa. Thiết bị/browser người dùng thử chưa được nêu. [Card và trace](docs/combat-v2/tasks/DR-DUNGEON-WALK-01.md).
+
+Thử nghiệm `DR-P3-CODE-ART-STUDY` theo yêu cầu user đã hoàn tất. Pose A1 hướng đông và cung chém được vẽ bằng code, so với Q7C/target đã duyệt trên cảnh Phaser P1 seed 808. Cue đọc được trong crowd/grayscale. Pose chưa khớp chi tiết và động tác quét Q7C. PNG thử 1.423 B, so với 3.325 B của pose Q7C tách riêng. Chrome headless ghi trung vị 1,9 ms cho 120 lượt vẽ dùng lại texture và 36,7 ms nếu dựng lại từng pose rồi đọc khung. Atlas chung vẫn thuộc đường tải ban đầu. Lượt này chưa đo cold start/thiết bị thật. Approval, lock và ticket production chưa đổi. [Hồ sơ thử nghiệm](docs/dungeon-redesign/evidence/DR-P3-CODE-ART-STUDY/README.md).
+
+Người dùng xác nhận **“Duyệt khóa DR-P3 rev1”** ngày 2026-11-20 ngay sau khi xem hồ sơ. Manifest chuyển **LOCKED** với đúng 20 artifact đã trình, gồm 5 spec, 4 target visual cùng manifests, Plan rev2 và K-W rev2. Actions/Resolution/Rewards cụ thể hóa S3. Delta HUD/input áp dụng ở entry P3 với touch rev4. Desktop/foreground panel dùng target rev1 riêng. [Manifest đã khóa](docs/dungeon-redesign/planning/locks/DR-P3_LOCK.json) · [Approval](docs/dungeon-redesign/planning/locks/DR-P3_LOCK_APPROVAL_R1.json) · [Bản DRAFT đã trình](docs/dungeon-redesign/planning/locks/DR-P3_LOCK_R1_DRAFT.json).
+
+Khi chuẩn bị hồ sơ đã kiểm thứ tự P0, dependency của 21 ticket và hai vector RNG thưởng seed 42. Lượt khóa tái kiểm SHA-256 của 20 artifact và các binding trong bốn manifest visual. Selector chọn DR-P3-ART-01. Lượt này ghi nhận spec lock. Runtime K-A, đối chiếu hình tích hợp và nghiệm thu thiết bị thật thuộc các ticket sau khóa.
+
+Người dùng xác nhận **“Duyệt visual DR-P3-SKILL-T01 rev1”** ngày 2026-11-19 trong hội thoại hiện tại, cho pose hướng đông, dấu hiệu A1–A8, thứ tự thị giác với threat và tỷ lệ trụ. DR-P3-CONCEPT-01 ACCEPTED ở phạm vi visual. ART-01 cần spec lock P3. Hướng bắc trong bộ ảnh dùng pose Q7C, hướng nam/tây và chuyển động thật còn chờ production. [Manifest pose và approval](docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/manifest-v1.json).
+
+Người dùng xác nhận **“Duyệt visual DR-P3-GLYPH-T01 rev1”** ngày 2026-11-19 trong hội thoại hiện tại. DR-P3-CONCEPT-02 ACCEPTED ở phạm vi hình, nghĩa và độ dễ đọc của 20 glyph tại 24/18 px, cùng dấu hiệu ready/CD/incompatible và bản trùng. Đã đối chiếu bốn viewport, grayscale, crowd và bốn góc. Ảnh khớp SHA-256 bản đã trình. ART-02 cần spec lock P3. Tương tác runtime, build và thiết bị thật chưa kiểm. [Bảng glyph và ảnh ghép](docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-02/README.md) · [Manifest và approval](docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-02/manifest-v1.json).
+
+User giao thay cụm phím mobile theo ảnh, viền Auto vàng xoay trên Chính và joystick dời đến bất kỳ điểm chạm trống trong nửa trái. Rev4 giữ HUD phủ trên sân và HP góc trên trái. [Vị trí và contract touch](docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev4/README.md) · [HTML offline](C:/Users/trida/.codex/visualizations/2026/11/19/01a1f40f-49fb-75d1-8b4a-f2413f328c91/CURSEBREAK-HUD-rev4.html).
+
+Chrome đã thử nhân vật P1 di chuyển thật với joystick và kiểm 320/390 dọc, 844 ngang, hai ngón, kéo qua vạch giữa, up/cancel, pause và Auto. Combat/HP/tiến độ P3 là minh họa trong fixture. Thiết bị vật lý chưa thử. [Trace](docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev4/browser-v4.json).
+
+Người dùng xác nhận **“duyetj”** ngày 2026-11-20 cho visual HUD mobile rev4 và bố cục/joystick đã trình. Kết quả duyệt áp dụng cho bản thử. Playtest P3 trên thiết bị thật còn chờ. [Target và approval](docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev4/manifest-v4.json).
+
+Đã xử lý findings P3-AUDIT-01/02 về hồ sơ. Plan rev2 và delta có precedence riêng cho Actions §2–3: camera phủ sân, HUD định tuyến input riêng, joystick giữ pointer qua trung tuyến và flush khi hủy/đổi panel. CODE-01/CODE-09/VERIFY-01 rev2 có ca H01–06. Nội dung và hash spec rev1/target mobile rev4 giữ làm bằng chứng. [Plan rev2](docs/dungeon-redesign/planning/DR-P3_PLAN_R2.md) · [Delta HUD/input](docs/dungeon-redesign/planning/specs/DR-P3_HUD_INPUT_DELTA.md) · [Audit lịch sử](docs/dungeon-redesign/planning/DR-P3_READINESS_AUDIT.md).
+
+Bộ `DR-P3-DESKTOP-PANEL-T01 rev1` đã được người dùng xác nhận **“duyệt”** ngày 2026-11-20 trong hội thoại hiện tại. CONCEPT-04 ACCEPTED cho bố cục desktop và foreground panel draft/build/pause/bản đồ, gồm hình thức header, chân dung HP và mặt ấn. SHA-256 của 11 ảnh khớp manifest lúc trình. ART-03 sở hữu nguồn production sau lock. Planning audit PASS. Runtime P3 và thiết bị thật chưa kiểm. [Approval](docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-04/manifest-v1.json) · [Manifest lúc trình](docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-04/manifest-v1-review.json).
+
+Bản build đã kiểm được bàn giao qua Wi-Fi cổng `5173`, đường vào `playtest=dungeon-p3&seed=808&rewardSeed=42&actions=field&touchPause=1`.
+
+## CONTEXT — DR-P1 · WORLD REV2 ĐÃ NGHIỆM THU · 2026-11-19
+
+User giao “next tới khi ra bản chơi thử đc, k cần dừng lại hỏi, feedback trên bản thử của spec only”. Đã bàn giao candidate fixture local trên nhánh `codex/dungeon-skill-rework`, nền `dc16744`. [Phạm vi và quyền thử](docs/combat-v2/tasks/DR-P1-REV2-PLAYTEST.md) · [Checklist và ảnh renderer](docs/dungeon-redesign/evidence/DR-P1-REV2-PLAYTEST/README.md).
+
+- Concept bất đối xứng và seed đã được user chốt. Generator v3 đưa sảnh/cánh lệch, cửa nối, đoạn ngoặt và Boss vào renderer thật. **Mới** tạo seed mới, **Đặt lại** giữ seed và cùng mask, **Cửa** mở ca thử với cùng seed. `rev=1&seed=808` mở baseline. [Delta](docs/dungeon-redesign/planning/specs/DR-P1_ASYMMETRIC_RUN_DELTA.md) · [Audit 72 mask](docs/dungeon-redesign/evidence/DR-P1-ROOM-SHAPES-R2/README.md).
+- Ca Boss chặn ngay khi engaged, hai tấm trượt 300 ms khi đang chơi, pause giữ frame và clear/reset hủy pose. Tiến độ là mô phỏng trong fixture. P5 còn sở hữu identity/persistence của expedition thật và các mốc combat vẫn theo P0. Thứ tự P1→P3→P2→P4→P5→P6.
+- 313/313 tests, typecheck/build và sweep 104 seed đạt. Chrome đã chơi file offline, đi vào sảnh qua touch 390, đi qua gate touch 320 và WASD đủ bốn hướng, kiểm đổi seed/reset, pause, đường quay lại, pending và clear. [Trace](docs/dungeon-redesign/evidence/DR-P1-REV2-PLAYTEST/browser-check.json).
+- Bản HTML offline đã chạy bằng Chrome và SHA-256 khớp lock rev2. Wi-Fi là đường thử đã dùng trước đó. Lệnh mở lại server nền LAN bị auto-review từ chối vì sẽ chia sẻ HTML/code/asset với các thiết bị trên mạng nội bộ. [Bản offline](C:/Users/trida/.codex/visualizations/2026/11/18/01a1ef48-9c0a-7b52-8d3f-9db433c17afc/DR-P1-rev2-playtest.html).
+- Người dùng xác nhận “duyệt r” ngày 2026-11-19 cho bản thử spec rev2 gồm phòng bất đối xứng, seed/reset và animation cửa Boss. [Approval bản thử](docs/combat-v2/tasks/DR-P1-REV2-PLAYTEST.md#nghiệm-thu-bản-thử) · [Lock rev1](docs/dungeon-redesign/planning/locks/DR-P1_LOCK.json) · [Baseline verify](docs/dungeon-redesign/evidence/DR-P1-VERIFY-02/REPORT.md). Chưa commit/push/deploy.
+
+- **LOCKED — USER SPEC-LOCK APPROVAL.** Người dùng xác nhận “Duyệt khóa DR-P1 rev2” ngày 2026-11-19. Lock áp dụng đúng 37 artifact đã trình, gồm precedence với S1/G2, catalog v3, lifecycle seed, motion 300 ms, binding ENV/fog/minimap và coverage W01–09. [Manifest rev2](docs/dungeon-redesign/planning/locks/DR-P1_LOCK_R2.json) · [Approval](docs/dungeon-redesign/planning/locks/DR-P1_LOCK_APPROVAL_R2.json) · [Review rev2](docs/dungeon-redesign/planning/locks/DR-P1_LOCK_R2_REVIEW.md).
+- **Technical PASS cho world rev2.** Đã tái kiểm 16 bố cục vi/en, 8 pose góc phòng có cutaway, 3 smoke browser, 6 reject v3 và 24 test tập trung. Hướng dẫn thử qua sảnh, Mới/Đặt lại và cửa Boss ghi trong report. Thiết bị thật/iOS/Safari và combat động chưa có coverage. [Báo cáo và checklist](docs/dungeon-redesign/evidence/DR-P1-REV2-REVIEW/REPORT.md) · [Trace](docs/dungeon-redesign/evidence/DR-P1-REV2-REVIEW/browser.json).
+- **ACCEPTED — USER MILESTONE APPROVAL.** Người dùng xác nhận “Nghiệm thu DR-P1 rev2” ngày 2026-11-19 cho world fixture đã bàn giao. K-W rev2 là input của DR-P3 theo P0 §5. [Bản ghi nghiệm thu](docs/dungeon-redesign/evidence/DR-P1-REV2-REVIEW/ACCEPTANCE.json) · [Thứ tự và hợp đồng P0](docs/dungeon-redesign/planning/DR-P0_PLAN.md).
+
+Đã bàn giao K-W rev2 cho planning DR-P3.
+
+## CONTEXT — DUNGEON-PLAN-FLOW-03 / C11 (2026-11-16, task đồng thời)
+
+**Goal hiện tại:** giữ dungeon rework plan→lock→implement→nghiệm thu từng milestone; sửa selector để follow planning order/dependencies P0 đã duyệt. Goal rework tổng thể chưa hoàn tất. Task correction chỉ tooling/docs, không thực hiện action milestone được dry-run đề xuất.
+
+- **Nguồn order:** [DR-P0_PLAN rev1](docs/dungeon-redesign/planning/DR-P0_PLAN.md) §6: P1→P3→P2→P4→P5→P6; contracts §5 kiểm producer trước consumer. P0 approval user y2026-11-15 giữ nguyên file/bytes; C11 user làm đi giao correction sau khi agent nhận sai lệch array numeric.
+- **Tool:** [next.mjs](docs/dungeon-redesign/planning/next.mjs) đọc PROGRESS.orderSource path/revision/LFhash/approval và bảng P0, resolve records theo ID; array order không là authority. Missing/stale nguồn/IDs hoặc dependency mâu thuẫn trả repair_progress kèm prompt, không fallback hoặc tự đổi approved order. Report có planningOrder/orderSource.
+- **Nguồn đọc tiếp:** [WORKFLOW rev3](docs/dungeon-redesign/planning/WORKFLOW.md), [PROGRESS](docs/dungeon-redesign/planning/PROGRESS.json), [format](docs/dungeon-redesign/planning/PROGRESS_FORMAT.md), [skill](.agents/skills/dungeon-planning/SKILL.md), [card](docs/combat-v2/tasks/DUNGEON-PLAN-FLOW-03.md), [log C11](docs/dungeon-redesign/DESIGN_CHECKLIST.md).
+- **Quyền/gates:** next giao một bước tự chọn, status chỉ kiểm; spec/target/lock/acceptance thật vẫn cần đúng scope. Không phục hồi global lock từ P0 prose cũ. Thiếu/sai thì sửa cụ thể + prompt/điều kiện đạt, không trình review bản biết thiếu. Không tự push/main/deploy/shutdown từ lệnh một lần đã kết thúc ở session trước.
+- **Progress/sửa đồng thời:** task này chỉ reorder/bind nguồn order, không reset record/approval. Session C10-P1-FLOW đồng thời đang cập nhật plan/S1 rev3, snapshots rev2 và design tickets/ledger cho migration P1; [readiness](docs/dungeon-redesign/planning/DR-P1_READINESS_C10.md)/[card C10](docs/combat-v2/tasks/C10-P1-FLOW.md) là nguồn scope đó. Không gộp hoặc hoàn tác những edits đó trong correction selector. P0 rev1 không đổi; user y cho P1 rev2 không tự approve rev3/lock/targets. Action milestone cụ thể đọc actual PROGRESS/status sau khi dữ liệu session đó cập nhật.
+- **Validation:**35focused Node tests PASS (27regression+8P0source/order/deps/CRLF), actual next/status đúng order/source; protected hash/links/diff kiểm cuối. Không game build/typecheck/tests, runtime/assets/DDR/Bible/dependency mới. Log giữ đủQ01–Q61/C01–C11; Q61 thu hồi.
+- **Git:** branch codex/dungeon-skill-rework; baseline dc16744; main63f4f3b88826eb556664bf240e8be538e8f654e6. Package-lock diff có trước/hash42f4579f... giữ nguyên, không stage/reset. Task này không giao push/shutdown; chỉ correction local và handoff, commit xem gitlog.
+
+**ONE NEXT ACTION: User gọi $dungeon-planning next ở session mới; agent thực hiện một bước repair/planning theo order P0 đã duyệt.**
 
 ## LỊCH SỬ TRƯỚC C10 — DR-P0-VERIFY-01 / AUDIT TOÀN REWORK (2026-11-15)
 

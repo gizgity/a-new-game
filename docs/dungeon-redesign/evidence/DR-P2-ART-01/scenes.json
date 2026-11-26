@@ -1,0 +1,816 @@
+{
+  "M320": {
+    "seed": 808,
+    "zoom": 0.625,
+    "q": 0.75,
+    "viewport": [
+      320,
+      720
+    ],
+    "player": [
+      1408,
+      640
+    ],
+    "camera": {
+      "x": 1408,
+      "y": 640
+    },
+    "total": 30,
+    "atlasRosterCount": 26,
+    "phase": "imminent",
+    "cueActors": [
+      {
+        "role": "grunt",
+        "rarity": "white",
+        "leader": true,
+        "x": 1360,
+        "y": 656,
+        "cue": "grunt"
+      },
+      {
+        "role": "archer",
+        "rarity": "blue",
+        "leader": true,
+        "x": 1300,
+        "y": 544,
+        "cue": "archer"
+      },
+      {
+        "role": "volatile",
+        "rarity": "white",
+        "leader": false,
+        "x": 1448,
+        "y": 600,
+        "cue": "volatile"
+      },
+      {
+        "role": "bulwark",
+        "rarity": "amber",
+        "leader": true,
+        "x": 1448,
+        "y": 704,
+        "cue": "bulwark"
+      }
+    ],
+    "roles": {
+      "archer": 4,
+      "grunt": 23,
+      "bulwark": 2,
+      "volatile": 1
+    },
+    "captures": {
+      "clean": {
+        "path": ".tmp/dr-p2-pack-concept/M320-clean.png",
+        "sha256": "11d9229ef1a9b69e1a9a2e1f5caaf135cb647cf71329794ca73931bffc39649a"
+      },
+      "hud": {
+        "path": ".tmp/dr-p2-pack-concept/M320-hud.png",
+        "sha256": "93bb3c5e0a7e37a032f8116c4f32455cfacce9ddf5ad7aa64c94cb7f3239452a"
+      }
+    },
+    "target": {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/M320.webp",
+      "sha256": "297aed9c43cf7185cbb14e21d7dc1e0fc3e29a16bcaf608fc4e1c58a13c18b38"
+    }
+  },
+  "M390": {
+    "seed": 808,
+    "zoom": 0.76171875,
+    "q": 0.75,
+    "viewport": [
+      390,
+      844
+    ],
+    "player": [
+      1408,
+      640
+    ],
+    "camera": {
+      "x": 1408,
+      "y": 640
+    },
+    "total": 45,
+    "atlasRosterCount": 41,
+    "phase": "imminent",
+    "cueActors": [
+      {
+        "role": "grunt",
+        "rarity": "white",
+        "leader": true,
+        "x": 1360,
+        "y": 656,
+        "cue": "grunt"
+      },
+      {
+        "role": "archer",
+        "rarity": "blue",
+        "leader": true,
+        "x": 1300,
+        "y": 544,
+        "cue": "archer"
+      },
+      {
+        "role": "volatile",
+        "rarity": "white",
+        "leader": false,
+        "x": 1448,
+        "y": 600,
+        "cue": "volatile"
+      },
+      {
+        "role": "bulwark",
+        "rarity": "amber",
+        "leader": true,
+        "x": 1448,
+        "y": 704,
+        "cue": "bulwark"
+      }
+    ],
+    "roles": {
+      "archer": 6,
+      "grunt": 34,
+      "bulwark": 2,
+      "volatile": 3
+    },
+    "captures": {
+      "clean": {
+        "path": ".tmp/dr-p2-pack-concept/M390-clean.png",
+        "sha256": "da781976799977afa35a4de8e81826fe4eedf55859394f129d07df41a8e57733"
+      },
+      "hud": {
+        "path": ".tmp/dr-p2-pack-concept/M390-hud.png",
+        "sha256": "c4f4869d68f2ce9d3e612887cb62c47ee9280805cf7629157cd746eb1a9303e7"
+      }
+    },
+    "target": {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/M390.webp",
+      "sha256": "d635c1f6297265e4f3490d182b5430be92c42961d8690066c9edc4cd8fd40da4"
+    }
+  },
+  "L844": {
+    "seed": 808,
+    "zoom": 1.015625,
+    "q": 0.75,
+    "viewport": [
+      844,
+      390
+    ],
+    "player": [
+      1408,
+      640
+    ],
+    "camera": {
+      "x": 1408,
+      "y": 640
+    },
+    "total": 50,
+    "atlasRosterCount": 46,
+    "phase": "imminent",
+    "cueActors": [
+      {
+        "role": "grunt",
+        "rarity": "white",
+        "leader": true,
+        "x": 1360,
+        "y": 656,
+        "cue": "grunt"
+      },
+      {
+        "role": "archer",
+        "rarity": "blue",
+        "leader": true,
+        "x": 1300,
+        "y": 544,
+        "cue": "archer"
+      },
+      {
+        "role": "volatile",
+        "rarity": "white",
+        "leader": false,
+        "x": 1448,
+        "y": 600,
+        "cue": "volatile"
+      },
+      {
+        "role": "bulwark",
+        "rarity": "amber",
+        "leader": true,
+        "x": 1448,
+        "y": 704,
+        "cue": "bulwark"
+      }
+    ],
+    "roles": {
+      "archer": 6,
+      "grunt": 39,
+      "bulwark": 2,
+      "volatile": 3
+    },
+    "captures": {
+      "clean": {
+        "path": ".tmp/dr-p2-pack-concept/L844-clean.png",
+        "sha256": "3e19aaa1d841f5f8351acf2a179db7ed223d2bd7d3a1314409bff64286b670a6"
+      },
+      "hud": {
+        "path": ".tmp/dr-p2-pack-concept/L844-hud.png",
+        "sha256": "189b0fa59b730c3021f8ecb87ff223696ad04bc6ab584f88ea66e8ea050fd3d3"
+      }
+    },
+    "target": {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/L844.webp",
+      "sha256": "7548b8b3d135178735c3a40affc1882d628304d36959fb017335961a83df28d3"
+    }
+  },
+  "D1440": {
+    "seed": 808,
+    "zoom": 2.6041666666666665,
+    "q": 0.75,
+    "viewport": [
+      1440,
+      1000
+    ],
+    "player": [
+      1408,
+      640
+    ],
+    "camera": {
+      "x": 1408,
+      "y": 640
+    },
+    "total": 60,
+    "atlasRosterCount": 56,
+    "phase": "imminent",
+    "cueActors": [
+      {
+        "role": "grunt",
+        "rarity": "white",
+        "leader": true,
+        "x": 1360,
+        "y": 656,
+        "cue": "grunt"
+      },
+      {
+        "role": "archer",
+        "rarity": "blue",
+        "leader": true,
+        "x": 1300,
+        "y": 544,
+        "cue": "archer"
+      },
+      {
+        "role": "volatile",
+        "rarity": "white",
+        "leader": false,
+        "x": 1448,
+        "y": 600,
+        "cue": "volatile"
+      },
+      {
+        "role": "bulwark",
+        "rarity": "amber",
+        "leader": true,
+        "x": 1448,
+        "y": 704,
+        "cue": "bulwark"
+      }
+    ],
+    "roles": {
+      "archer": 8,
+      "grunt": 46,
+      "bulwark": 2,
+      "volatile": 4
+    },
+    "captures": {
+      "clean": {
+        "path": ".tmp/dr-p2-pack-concept/D1440-clean.png",
+        "sha256": "e58b6bb53fc6f448118034d1d23e85b7b1a4daf0bc3e3c0fc872e68609a11618"
+      },
+      "hud": {
+        "path": ".tmp/dr-p2-pack-concept/D1440-hud.png",
+        "sha256": "21bccb42cb02c86cfcd0814a3e93afef0628cf3b87deb3ad5dfd57d3d630928a"
+      }
+    },
+    "target": {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/D1440.webp",
+      "sha256": "e7a4a81d3ffbc3ec3d2e7313adb7511d6909df309ceceed7bf0828771329f6c7"
+    }
+  },
+  "crowd-80": {
+    "seed": 808,
+    "zoom": 0.76171875,
+    "q": 0.75,
+    "viewport": [
+      390,
+      844
+    ],
+    "player": [
+      1408,
+      640
+    ],
+    "camera": {
+      "x": 1408,
+      "y": 640
+    },
+    "total": 80,
+    "atlasRosterCount": 78,
+    "phase": "imminent",
+    "cueActors": [
+      {
+        "role": "archer",
+        "rarity": "blue",
+        "leader": true,
+        "x": 1276,
+        "y": 556,
+        "cue": "spines"
+      },
+      {
+        "role": "grunt",
+        "rarity": "amber",
+        "leader": true,
+        "x": 1496,
+        "y": 688,
+        "cue": "snareLine"
+      }
+    ],
+    "roles": {
+      "archer": 12,
+      "grunt": 62,
+      "volatile": 4,
+      "bulwark": 2
+    },
+    "captures": {
+      "clean": {
+        "path": ".tmp/dr-p2-pack-concept/M390-clean.png",
+        "sha256": "da781976799977afa35a4de8e81826fe4eedf55859394f129d07df41a8e57733"
+      },
+      "hud": {
+        "path": ".tmp/dr-p2-pack-concept/M390-hud.png",
+        "sha256": "c4f4869d68f2ce9d3e612887cb62c47ee9280805cf7629157cd746eb1a9303e7"
+      }
+    },
+    "target": {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/crowd-80.webp",
+      "sha256": "fccfd0466dd89d2d77aae3c90b7d10efacec13dd888a3fac24fe80b312c535fd"
+    }
+  },
+  "crowd-120": {
+    "seed": 808,
+    "zoom": 0.76171875,
+    "q": 0.75,
+    "viewport": [
+      390,
+      844
+    ],
+    "player": [
+      1408,
+      640
+    ],
+    "camera": {
+      "x": 1408,
+      "y": 640
+    },
+    "total": 120,
+    "atlasRosterCount": 118,
+    "phase": "imminent",
+    "cueActors": [
+      {
+        "role": "archer",
+        "rarity": "blue",
+        "leader": true,
+        "x": 1276,
+        "y": 556,
+        "cue": "spines"
+      },
+      {
+        "role": "grunt",
+        "rarity": "amber",
+        "leader": true,
+        "x": 1496,
+        "y": 688,
+        "cue": "snareLine"
+      }
+    ],
+    "roles": {
+      "archer": 14,
+      "grunt": 96,
+      "volatile": 8,
+      "bulwark": 2
+    },
+    "captures": {
+      "clean": {
+        "path": ".tmp/dr-p2-pack-concept/M390-clean.png",
+        "sha256": "da781976799977afa35a4de8e81826fe4eedf55859394f129d07df41a8e57733"
+      },
+      "hud": {
+        "path": ".tmp/dr-p2-pack-concept/M390-hud.png",
+        "sha256": "c4f4869d68f2ce9d3e612887cb62c47ee9280805cf7629157cd746eb1a9303e7"
+      }
+    },
+    "target": {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/crowd-120.webp",
+      "sha256": "0685fa171f429f043cfc9e38319165fada89890ff560b3f6063f5e1824689568"
+    }
+  },
+  "escort": {
+    "seed": 1,
+    "zoom": 0.76171875,
+    "q": 0.75,
+    "viewport": [
+      390,
+      844
+    ],
+    "player": [
+      1280,
+      1408
+    ],
+    "camera": {
+      "x": 1280,
+      "y": 1408
+    },
+    "total": 30,
+    "atlasRosterCount": 28,
+    "phase": "imminent",
+    "cueActors": [
+      {
+        "role": "archer",
+        "rarity": "blue",
+        "leader": true,
+        "x": 1188,
+        "y": 1312,
+        "cue": "delayedMarks"
+      },
+      {
+        "role": "grunt",
+        "rarity": "blue",
+        "leader": false,
+        "x": 1232,
+        "y": 1424,
+        "cue": "grunt"
+      }
+    ],
+    "roles": {
+      "bulwark": 4,
+      "volatile": 1,
+      "grunt": 21,
+      "archer": 4
+    },
+    "captures": {
+      "clean": {
+        "path": ".tmp/dr-p2-pack-concept/escort-clean.png",
+        "sha256": "cde550f0411e791bbca02b05e7741a7f894e3e17a3365a4b6bdf91b5b014d209"
+      },
+      "hud": {
+        "path": ".tmp/dr-p2-pack-concept/escort-hud.png",
+        "sha256": "01d2abbf948d62d8a6c8b4830fdf67a50765c7f12d18e35ada3fd583dfac7990"
+      }
+    },
+    "target": {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/escort.webp",
+      "sha256": "f89a655167bd882bd3c31c619b92099cd6612c984d6e39b909016f1fe6539fa8"
+    }
+  },
+  "M390-NW": {
+    "seed": 808,
+    "zoom": 0.76171875,
+    "q": 0.75,
+    "viewport": [
+      390,
+      844
+    ],
+    "player": [
+      1408,
+      640
+    ],
+    "camera": {
+      "x": 1600.9846153846154,
+      "y": 1294.659829059829
+    },
+    "total": 1,
+    "atlasRosterCount": 0,
+    "phase": "imminent",
+    "cueActors": [
+      {
+        "role": "bulwark",
+        "rarity": "amber",
+        "leader": true,
+        "x": 1472,
+        "y": 668,
+        "cue": "bulwark"
+      }
+    ],
+    "roles": {
+      "bulwark": 1
+    },
+    "captures": {
+      "clean": {
+        "path": ".tmp/dr-p2-pack-concept/M390-NW-clean.png",
+        "sha256": "d4397f8495891059736844d14992c715f04240d1fe059f726ca88cbad994944c"
+      },
+      "hud": {
+        "path": ".tmp/dr-p2-pack-concept/M390-NW-hud.png",
+        "sha256": "211ae5fa36b12186bd6d18491c061f5afdbda8db6f9438364d32199076cd6dd2"
+      }
+    }
+  },
+  "M390-NE": {
+    "seed": 808,
+    "zoom": 0.76171875,
+    "q": 0.75,
+    "viewport": [
+      390,
+      844
+    ],
+    "player": [
+      1408,
+      640
+    ],
+    "camera": {
+      "x": 1215.0153846153846,
+      "y": 1294.659829059829
+    },
+    "total": 1,
+    "atlasRosterCount": 0,
+    "phase": "imminent",
+    "cueActors": [
+      {
+        "role": "bulwark",
+        "rarity": "amber",
+        "leader": true,
+        "x": 1344,
+        "y": 668,
+        "cue": "bulwark"
+      }
+    ],
+    "roles": {
+      "bulwark": 1
+    },
+    "captures": {
+      "clean": {
+        "path": ".tmp/dr-p2-pack-concept/M390-NE-clean.png",
+        "sha256": "d29e292a47add8a20d53c71a1d6a65d047de3d8cec892ec82ca275eef4c5db2b"
+      },
+      "hud": {
+        "path": ".tmp/dr-p2-pack-concept/M390-NE-hud.png",
+        "sha256": "912bfc6bd063e62e3c8ad0ada9ea57fde68078e5269e5f19ccfc081d81f8b5b3"
+      }
+    }
+  },
+  "M390-SW": {
+    "seed": 808,
+    "zoom": 0.76171875,
+    "q": 0.75,
+    "viewport": [
+      390,
+      844
+    ],
+    "player": [
+      1408,
+      640
+    ],
+    "camera": {
+      "x": 1600.9846153846154,
+      "y": -14.659829059829008
+    },
+    "total": 1,
+    "atlasRosterCount": 0,
+    "phase": "imminent",
+    "cueActors": [
+      {
+        "role": "bulwark",
+        "rarity": "amber",
+        "leader": true,
+        "x": 1472,
+        "y": 608,
+        "cue": "bulwark"
+      }
+    ],
+    "roles": {
+      "bulwark": 1
+    },
+    "captures": {
+      "clean": {
+        "path": ".tmp/dr-p2-pack-concept/M390-SW-clean.png",
+        "sha256": "0121ff43911431ae80b485052e9434d5d7a65a844966b894ab490ba0f3902af9"
+      },
+      "hud": {
+        "path": ".tmp/dr-p2-pack-concept/M390-SW-hud.png",
+        "sha256": "889426a916a0b41ea601564a5ce507d38ecf3dad65017349fba18ba04976d8a3"
+      }
+    }
+  },
+  "M390-SE": {
+    "seed": 808,
+    "zoom": 0.76171875,
+    "q": 0.75,
+    "viewport": [
+      390,
+      844
+    ],
+    "player": [
+      1408,
+      640
+    ],
+    "camera": {
+      "x": 1215.0153846153846,
+      "y": -14.659829059829008
+    },
+    "total": 1,
+    "atlasRosterCount": 0,
+    "phase": "imminent",
+    "cueActors": [
+      {
+        "role": "bulwark",
+        "rarity": "amber",
+        "leader": true,
+        "x": 1344,
+        "y": 608,
+        "cue": "bulwark"
+      }
+    ],
+    "roles": {
+      "bulwark": 1
+    },
+    "captures": {
+      "clean": {
+        "path": ".tmp/dr-p2-pack-concept/M390-SE-clean.png",
+        "sha256": "d3d5c5f602a119555dab4b2b40dd7acb09f3e05c817caadfe81c8a37eec9962a"
+      },
+      "hud": {
+        "path": ".tmp/dr-p2-pack-concept/M390-SE-hud.png",
+        "sha256": "12d51bafaa7ff18d121e18ed1eff2ac801df8efabd8ccff4fa7f2ef5f96e8d02"
+      }
+    }
+  },
+  "D1440-NW": {
+    "seed": 808,
+    "zoom": 2.6041666666666665,
+    "q": 0.75,
+    "viewport": [
+      1440,
+      1000
+    ],
+    "player": [
+      1408,
+      640
+    ],
+    "camera": {
+      "x": 1651.4560000000001,
+      "y": 851.968
+    },
+    "total": 1,
+    "atlasRosterCount": 0,
+    "phase": "imminent",
+    "cueActors": [
+      {
+        "role": "bulwark",
+        "rarity": "amber",
+        "leader": true,
+        "x": 1472,
+        "y": 668,
+        "cue": "bulwark"
+      }
+    ],
+    "roles": {
+      "bulwark": 1
+    },
+    "captures": {
+      "clean": {
+        "path": ".tmp/dr-p2-pack-concept/D1440-NW-clean.png",
+        "sha256": "70b1e228150b1467dd2259d1d18134f5ca06edb256ee4a9ca689e7b4085f75a7"
+      },
+      "hud": {
+        "path": ".tmp/dr-p2-pack-concept/D1440-NW-hud.png",
+        "sha256": "779a5ec5eba87d43ff1a79f84d5c479763204e7dee13403fa4b9f0e3c493299a"
+      }
+    }
+  },
+  "D1440-NE": {
+    "seed": 808,
+    "zoom": 2.6041666666666665,
+    "q": 0.75,
+    "viewport": [
+      1440,
+      1000
+    ],
+    "player": [
+      1408,
+      640
+    ],
+    "camera": {
+      "x": 1164.5439999999999,
+      "y": 851.968
+    },
+    "total": 1,
+    "atlasRosterCount": 0,
+    "phase": "imminent",
+    "cueActors": [
+      {
+        "role": "bulwark",
+        "rarity": "amber",
+        "leader": true,
+        "x": 1344,
+        "y": 668,
+        "cue": "bulwark"
+      }
+    ],
+    "roles": {
+      "bulwark": 1
+    },
+    "captures": {
+      "clean": {
+        "path": ".tmp/dr-p2-pack-concept/D1440-NE-clean.png",
+        "sha256": "cb6ec5e62ec439621dbe9aaf9e96dec7f6495d1d114df3674c04ef8fe965df4f"
+      },
+      "hud": {
+        "path": ".tmp/dr-p2-pack-concept/D1440-NE-hud.png",
+        "sha256": "0f31fe7c0b318b27860cdd11dfb406d2a6859ce419efe2622406472a57a9ac51"
+      }
+    }
+  },
+  "D1440-SW": {
+    "seed": 808,
+    "zoom": 2.6041666666666665,
+    "q": 0.75,
+    "viewport": [
+      1440,
+      1000
+    ],
+    "player": [
+      1408,
+      640
+    ],
+    "camera": {
+      "x": 1651.4560000000001,
+      "y": 428.03200000000004
+    },
+    "total": 1,
+    "atlasRosterCount": 0,
+    "phase": "imminent",
+    "cueActors": [
+      {
+        "role": "bulwark",
+        "rarity": "amber",
+        "leader": true,
+        "x": 1472,
+        "y": 608,
+        "cue": "bulwark"
+      }
+    ],
+    "roles": {
+      "bulwark": 1
+    },
+    "captures": {
+      "clean": {
+        "path": ".tmp/dr-p2-pack-concept/D1440-SW-clean.png",
+        "sha256": "2cee9a7350e32e43f638b78ed03ef763c284a33a6423ebf2aaa14de4ff6e11a6"
+      },
+      "hud": {
+        "path": ".tmp/dr-p2-pack-concept/D1440-SW-hud.png",
+        "sha256": "e219af99f9fb287bc3f3e2db57bf2f5c6ba7786d5a98860bbc3aaf176019df86"
+      }
+    }
+  },
+  "D1440-SE": {
+    "seed": 808,
+    "zoom": 2.6041666666666665,
+    "q": 0.75,
+    "viewport": [
+      1440,
+      1000
+    ],
+    "player": [
+      1408,
+      640
+    ],
+    "camera": {
+      "x": 1164.5439999999999,
+      "y": 428.03200000000004
+    },
+    "total": 1,
+    "atlasRosterCount": 0,
+    "phase": "imminent",
+    "cueActors": [
+      {
+        "role": "bulwark",
+        "rarity": "amber",
+        "leader": true,
+        "x": 1344,
+        "y": 608,
+        "cue": "bulwark"
+      }
+    ],
+    "roles": {
+      "bulwark": 1
+    },
+    "captures": {
+      "clean": {
+        "path": ".tmp/dr-p2-pack-concept/D1440-SE-clean.png",
+        "sha256": "b0018f4f3cd4b1c3613c72cf73d69dc6c798081ec6eb0d33536f458cb71a9eac"
+      },
+      "hud": {
+        "path": ".tmp/dr-p2-pack-concept/D1440-SE-hud.png",
+        "sha256": "dc7b9993dc024d11261dd67921aef4c823cad7697e7398e30c9cca16858e7d4d"
+      }
+    }
+  }
+}

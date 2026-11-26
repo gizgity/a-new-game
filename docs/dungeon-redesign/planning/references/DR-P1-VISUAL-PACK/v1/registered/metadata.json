@@ -1,0 +1,1543 @@
+{
+  "kind": "GUIDE_CLIPPED_CONCEPT_FRAGMENTS_ONLY_NOT_PRODUCTION_CROPS",
+  "registration": "../registration.json",
+  "planeValidation": "Separate guide overlay/native inspection is required. Alpha exactness after clipping is not proof the raw painted planes match.",
+  "outputs": [
+    {
+      "file": "ENV-02-N.png",
+      "sheet": "wall",
+      "id": "ENV-02-N",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 20120,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-03-N.png",
+      "sheet": "wall",
+      "id": "ENV-03-N",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 11647,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-04-N.png",
+      "sheet": "wall",
+      "id": "ENV-04-N",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 11647,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-06-N.png",
+      "sheet": "wall",
+      "id": "ENV-06-N",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 11639,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-02-E.png",
+      "sheet": "wall",
+      "id": "ENV-02-E",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 4624,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-03-E.png",
+      "sheet": "wall",
+      "id": "ENV-03-E",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 11647,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-04-E.png",
+      "sheet": "wall",
+      "id": "ENV-04-E",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 11647,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-06-E.png",
+      "sheet": "wall",
+      "id": "ENV-06-E",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 11639,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-02-S.png",
+      "sheet": "wall",
+      "id": "ENV-02-S",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 20120,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-03-S.png",
+      "sheet": "wall",
+      "id": "ENV-03-S",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 11647,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-04-S.png",
+      "sheet": "wall",
+      "id": "ENV-04-S",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 11647,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-06-S.png",
+      "sheet": "wall",
+      "id": "ENV-06-S",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 11639,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-02-W.png",
+      "sheet": "wall",
+      "id": "ENV-02-W",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 4624,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-03-W.png",
+      "sheet": "wall",
+      "id": "ENV-03-W",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 11647,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-04-W.png",
+      "sheet": "wall",
+      "id": "ENV-04-W",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 11647,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-06-W.png",
+      "sheet": "wall",
+      "id": "ENV-06-W",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 11639,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-08-locked-N.png",
+      "sheet": "gate",
+      "id": "ENV-08-locked-N",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 17624,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-08-open-N.png",
+      "sheet": "gate",
+      "id": "ENV-08-open-N",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 2800,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-08-engaged-N.png",
+      "sheet": "gate",
+      "id": "ENV-08-engaged-N",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 17624,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-08-cleared-N.png",
+      "sheet": "gate",
+      "id": "ENV-08-cleared-N",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 3428,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-08-locked-E.png",
+      "sheet": "gate",
+      "id": "ENV-08-locked-E",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 4208,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-08-open-E.png",
+      "sheet": "gate",
+      "id": "ENV-08-open-E",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 2800,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-08-engaged-E.png",
+      "sheet": "gate",
+      "id": "ENV-08-engaged-E",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 4208,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-08-cleared-E.png",
+      "sheet": "gate",
+      "id": "ENV-08-cleared-E",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 3134,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-08-locked-S.png",
+      "sheet": "gate",
+      "id": "ENV-08-locked-S",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 17624,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-08-open-S.png",
+      "sheet": "gate",
+      "id": "ENV-08-open-S",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 2800,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-08-engaged-S.png",
+      "sheet": "gate",
+      "id": "ENV-08-engaged-S",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 17624,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-08-cleared-S.png",
+      "sheet": "gate",
+      "id": "ENV-08-cleared-S",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 3428,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-08-locked-W.png",
+      "sheet": "gate",
+      "id": "ENV-08-locked-W",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 4208,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-08-open-W.png",
+      "sheet": "gate",
+      "id": "ENV-08-open-W",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 2800,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-08-engaged-W.png",
+      "sheet": "gate",
+      "id": "ENV-08-engaged-W",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 4208,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-08-cleared-W.png",
+      "sheet": "gate",
+      "id": "ENV-08-cleared-W",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 3134,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-05-T.png",
+      "sheet": "ground",
+      "id": "ENV-05-T",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 28398,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-05-L.png",
+      "sheet": "ground",
+      "id": "ENV-05-L",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 22479,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-05-X.png",
+      "sheet": "ground",
+      "id": "ENV-05-X",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 30748,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-05-I.png",
+      "sheet": "ground",
+      "id": "ENV-05-I",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 37440,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-07-N.png",
+      "sheet": "ground",
+      "id": "ENV-07-N",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 9696,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-07-E.png",
+      "sheet": "ground",
+      "id": "ENV-07-E",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 9632,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-07-S.png",
+      "sheet": "ground",
+      "id": "ENV-07-S",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 9696,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-07-W.png",
+      "sheet": "ground",
+      "id": "ENV-07-W",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 9632,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-09-V1.png",
+      "sheet": "ground",
+      "id": "ENV-09-V1",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 768,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-09-V2.png",
+      "sheet": "ground",
+      "id": "ENV-09-V2",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 2185,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-09-V3.png",
+      "sheet": "ground",
+      "id": "ENV-09-V3",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 1509,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-09-V4.png",
+      "sheet": "ground",
+      "id": "ENV-09-V4",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 2911,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-10-N.png",
+      "sheet": "ground",
+      "id": "ENV-10-N",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 12992,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-10-E.png",
+      "sheet": "ground",
+      "id": "ENV-10-E",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 12800,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-10-S.png",
+      "sheet": "ground",
+      "id": "ENV-10-S",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 12992,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "ENV-10-W.png",
+      "sheet": "ground",
+      "id": "ENV-10-W",
+      "root": [
+        160,
+        190
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "pixelScale": 1,
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "uniformFit": 1.0207336523125996,
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "opaque": 12800,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "architecture-1-floor.png",
+      "id": "ARCHITECTURE-1-floor",
+      "root": [
+        576,
+        672
+      ],
+      "size": [
+        1152,
+        1248
+      ],
+      "pixelScale": 1.5,
+      "worldRoot": [
+        1408,
+        640
+      ],
+      "normalization": {
+        "sourceSize": [
+          1205,
+          1305
+        ],
+        "uniformFit": 0.9563218390804598,
+        "offset": [
+          -0.18390804597697752,
+          0
+        ]
+      },
+      "opaque": 571392,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "architecture-1-wall.png",
+      "id": "ARCHITECTURE-1-wall",
+      "root": [
+        576,
+        672
+      ],
+      "size": [
+        1152,
+        1248
+      ],
+      "pixelScale": 1.5,
+      "worldRoot": [
+        1408,
+        640
+      ],
+      "normalization": {
+        "sourceSize": [
+          1205,
+          1305
+        ],
+        "uniformFit": 0.9563218390804598,
+        "offset": [
+          -0.18390804597697752,
+          0
+        ]
+      },
+      "opaque": 216000,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "architecture-2-floor.png",
+      "id": "ARCHITECTURE-2-floor",
+      "root": [
+        576,
+        672
+      ],
+      "size": [
+        1152,
+        1248
+      ],
+      "pixelScale": 1.5,
+      "worldRoot": [
+        1408,
+        640
+      ],
+      "normalization": {
+        "sourceSize": [
+          1205,
+          1305
+        ],
+        "uniformFit": 0.9563218390804598,
+        "offset": [
+          -0.18390804597697752,
+          0
+        ]
+      },
+      "opaque": 571392,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "architecture-2-wall.png",
+      "id": "ARCHITECTURE-2-wall",
+      "root": [
+        576,
+        672
+      ],
+      "size": [
+        1152,
+        1248
+      ],
+      "pixelScale": 1.5,
+      "worldRoot": [
+        1408,
+        640
+      ],
+      "normalization": {
+        "sourceSize": [
+          1205,
+          1305
+        ],
+        "uniformFit": 0.9563218390804598,
+        "offset": [
+          -0.18390804597697752,
+          0
+        ]
+      },
+      "opaque": 216000,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "architecture-3-floor.png",
+      "id": "ARCHITECTURE-3-floor",
+      "root": [
+        576,
+        672
+      ],
+      "size": [
+        1152,
+        1248
+      ],
+      "pixelScale": 1.5,
+      "worldRoot": [
+        1408,
+        640
+      ],
+      "normalization": {
+        "sourceSize": [
+          1205,
+          1305
+        ],
+        "uniformFit": 0.9563218390804598,
+        "offset": [
+          -0.18390804597697752,
+          0
+        ]
+      },
+      "opaque": 571392,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "architecture-3-wall.png",
+      "id": "ARCHITECTURE-3-wall",
+      "root": [
+        576,
+        672
+      ],
+      "size": [
+        1152,
+        1248
+      ],
+      "pixelScale": 1.5,
+      "worldRoot": [
+        1408,
+        640
+      ],
+      "normalization": {
+        "sourceSize": [
+          1205,
+          1305
+        ],
+        "uniformFit": 0.9563218390804598,
+        "offset": [
+          -0.18390804597697752,
+          0
+        ]
+      },
+      "opaque": 216000,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "architecture-1-c01-floor.png",
+      "id": "ARCHITECTURE-1-C01-floor",
+      "root": [
+        576,
+        672
+      ],
+      "size": [
+        1152,
+        1248
+      ],
+      "pixelScale": 1.5,
+      "worldRoot": [
+        640,
+        5088
+      ],
+      "normalization": {
+        "sourceSize": [
+          1205,
+          1305
+        ],
+        "uniformFit": 0.9563218390804598,
+        "offset": [
+          -0.18390804597697752,
+          0
+        ]
+      },
+      "opaque": 571392,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    },
+    {
+      "file": "architecture-1-c01-wall.png",
+      "id": "ARCHITECTURE-1-C01-wall",
+      "root": [
+        576,
+        672
+      ],
+      "size": [
+        1152,
+        1248
+      ],
+      "pixelScale": 1.5,
+      "worldRoot": [
+        640,
+        5088
+      ],
+      "normalization": {
+        "sourceSize": [
+          1205,
+          1305
+        ],
+        "uniformFit": 0.9563218390804598,
+        "offset": [
+          -0.18390804597697752,
+          0
+        ]
+      },
+      "opaque": 206784,
+      "kind": "ISOLATED_DOC_CONCEPT_NOT_RUNTIME_PRODUCTION"
+    }
+  ]
+}

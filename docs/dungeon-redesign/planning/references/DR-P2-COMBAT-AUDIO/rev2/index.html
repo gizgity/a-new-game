@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Âm thanh giao tranh · DR-P2 rev2</title>
+<style>
+:root{color-scheme:dark;background:#10171b;color:#edf2ed;font:16px/1.5 system-ui,sans-serif}
+main{max-width:680px;margin:32px auto;padding:0 16px}h1{font-size:clamp(1.65rem,5vw,2.45rem);margin:0}
+section{padding:18px 0;border-top:1px solid #3c4b50}h2{font-size:1.17rem;margin:0}
+p{margin:.35em 0 .8em;color:#beccc7}audio{width:100%;display:block;min-height:44px}
+select{font:inherit;padding:8px;background:#1c2a2d;color:inherit;border:1px solid #7e9895;border-radius:5px;max-width:100%}
+summary{color:#9bdcc6;cursor:pointer;padding:8px 0}label{display:block;margin:.5em 0}
+</style>
+<main>
+<h1>Âm thanh giao tranh · rev2</h1>
+<p>DR-P2 · Nghe ở mức âm lượng vừa trên loa bạn thường dùng để chơi.</p>
+<section><h2>Một pha giao tranh</h2><p>Hai nhát liềm, một phát đạn, gió cuộn rồi Chấn nổ. Nghe xem tiếng nhân vật bị thương có nổi lên giữa vụ nổ.</p><audio controls preload="none" src="encounter.wav" aria-label="Một pha giao tranh"></audio></section>
+<section><h2>Đoán bằng tai</h2><p>Đoạn này có năm hành động. Nghe hết một lượt trước khi mở đáp án.</p><audio controls preload="none" src="blind.wav" aria-label="Đoán năm âm"></audio>
+<details><summary>Xem đáp án</summary>Đạn xuyên → Giáp hộ thân → Vùng trì hãm → Nhân vật mất HP → Đặt trụ và trụ bắn.</details></section>
+<section><h2>So bản cũ với bản mới</h2><p>Rev1 phát trước, rev2 phát sau khoảng nghỉ. Mỗi lượt đều chém hụt, chém trúng, bắn hụt rồi bắn trúng. Hai lượt đã cân mức RMS.</p><audio controls preload="none" src="compare.wav" aria-label="So rev1 và rev2"></audio></section>
+<section><h2>Nghe riêng từng âm</h2><label for="skill">Chiêu hoặc tình huống</label>
+<select id="skill">
+<option value="blade">A1 · Liềm quét</option><option value="bolt">A2 · Đạn xuyên</option>
+<option value="pulse">A3 · Sóng xung</option><option value="ray">A4 · Tia hội tụ</option>
+<option value="blast">A5 · Chấn nổ</option><option value="field">A6 · Vùng trì hãm</option>
+<option value="ward">A7 · Giáp hộ thân</option><option value="turret">A8 · Trụ xuyên kích</option>
+<option value="hurt">Mất HP, riêng và chồng vụ nổ</option>
+</select><audio id="solo" controls preload="none" src="blade.wav" aria-label="Mẫu đã chọn"></audio></section>
+</main>
+<script>
+const tracks = document.querySelectorAll('audio');
+for(const track of tracks) track.addEventListener('play',()=>{
+  for(const other of tracks) if(other!==track) other.pause();
+});
+const solo=document.querySelector('#solo');
+document.querySelector('#skill').addEventListener('change',event=>{
+  solo.src=event.target.value+'.wav';
+  solo.play().catch(()=>{ /* Native play control stays available. */ });
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden) for(const track of tracks) track.pause();});
+</script>
+</html>

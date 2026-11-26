@@ -1,0 +1,247 @@
+{
+  "task_id": "DR-P1-CONCEPT-02",
+  "revision": 1,
+  "date": "2026-11-16",
+  "type": "CONCEPT",
+  "status": "PROPOSED",
+  "approval": null,
+  "target_ref": null,
+  "source": "ImageGen built-in, project-owned/accepted references supplied as actual file inputs; native canvas layout compositing onto real baseline screenshots",
+  "model": "NOT_PROVIDED",
+  "seed": "NOT_PROVIDED",
+  "rights": "Generated output subject to service terms. Original project SVG/PNG/runtime refs reused for this design-only review. No third-party art or asserted CC0/exclusivity. Not runtime assets.",
+  "request": {
+    "quote": "Đề xuất góc nghiêng kiểu Diablo/ARPG, có cảm giác chiều sâu",
+    "date": "2026-11-16",
+    "scope": "proposal only, not approval",
+    "source": "User reply to direction question during current next, no permalink"
+  },
+  "refs": [
+    {
+      "ref_id": "DR-CAMERA-C-PORTRAIT-V1",
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/source/arpg-portrait-v1.png",
+      "revision": 1,
+      "type": "CONCEPT",
+      "status": "PROPOSED",
+      "view_context": "portrait direction illustration, projected angle/scale not measured",
+      "binding": "oblique direction and visual depth for discussion only; not geometry/scale/mechanics",
+      "approval": null
+    },
+    {
+      "ref_id": "DR-CAMERA-C-DESKTOP-V1",
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/source/arpg-desktop-v1.png",
+      "revision": 1,
+      "type": "CONCEPT",
+      "status": "PROPOSED",
+      "view_context": "wide sibling direction illustration, not same camera/world tick as portrait",
+      "binding": "same qualitative direction; not a verified wider world span",
+      "approval": null
+    }
+  ],
+  "prompts": {
+    "portrait": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/source/PROMPT_V1.txt",
+    "desktop": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/source/PROMPT_DESKTOP_V1.txt"
+  },
+  "imageInputs": {
+    "portrait": [
+      "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/baseline/M390.png",
+      "docs/q7c/source/player-production-v1.png",
+      "docs/q7c/source/grunt-production-v1.png",
+      "public/assets/arena/broken-seal-v2.webp",
+      "docs/q7c/runtime/after-crowd-390.png"
+    ],
+    "desktop": [
+      "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/source/arpg-portrait-v1.png",
+      "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/baseline/D1440.png",
+      "docs/q7c/source/player-production-v1.png",
+      "public/assets/arena/broken-seal-v2.webp",
+      "docs/q7c/runtime/after-crowd-1440.png"
+    ]
+  },
+  "baselineRefs": [
+    {
+      "path": "docs/q7c/source/player-production-v1.png",
+      "sha256": "eb81ece6ee5704e6934bd6ec67ee6ebff1f0e89a65673b8bea679a9202662ca5",
+      "type": "BASELINE",
+      "approvalScope": "Q7C accepted actor/hierarchy only, not approval of ARPG reuse"
+    },
+    {
+      "path": "docs/q7c/source/grunt-production-v1.png",
+      "sha256": "5b4d4566e3c6a4729167299bc29d1324dd363a2f4409c67512248364a05fd1d4",
+      "type": "BASELINE",
+      "approvalScope": "Q7C accepted actor/hierarchy only, not approval of ARPG reuse"
+    },
+    {
+      "path": "public/assets/arena/broken-seal-v2.webp",
+      "sha256": "71b8d5b2b0850d40cd7c39a795a8caee129e4b14dc7f08f20093d17c18fea70a",
+      "type": "BASELINE",
+      "approvalScope": "Q7A floor accepted"
+    },
+    {
+      "path": "docs/q7c/runtime/after-crowd-390.png",
+      "sha256": "1b6b1a91c04363be680ab087b9a08c0788823d9ffabda169dbea1cbe6713de92",
+      "type": "BASELINE",
+      "approvalScope": "Q7C accepted actor/hierarchy only, not approval of ARPG reuse"
+    },
+    {
+      "path": "docs/q7c/runtime/after-crowd-1440.png",
+      "sha256": "d53e1e3c749c2fc05c4e44e390d63bbbca57c60a2432b8a4fbb8642bcb50923e",
+      "type": "BASELINE",
+      "approvalScope": "Q7C accepted actor/hierarchy only, not approval of ARPG reuse"
+    },
+    {
+      "path": "docs/q7c/runtime/after-grayscale-390.png",
+      "sha256": "61608a41b87ab91688035de9bca1995a212e3b95ba1761db61309a564190cd7a",
+      "type": "BASELINE",
+      "approvalScope": "Q7C accepted actor/hierarchy only, not approval of ARPG reuse"
+    }
+  ],
+  "sourceSnapshots": [
+    {
+      "path": "src/style.css",
+      "sha256": "bd87546b2826010b7742e6d7f547267939d951038710ae254d5e9288124f15f2"
+    },
+    {
+      "path": "src/game/ArenaScene.ts",
+      "sha256": "36631ec8c09f9d2ddbbd6abf3e08281c0368069da3fb9def9ed3fe5a92de9c58"
+    },
+    {
+      "path": "src/game/ActorArt.ts",
+      "sha256": "d80b29f874d525d3fa1ec7b66a0848765b6ee3dcaae4a195d4c024accecd653a"
+    },
+    {
+      "path": "src/game/PlayerVisual.ts",
+      "sha256": "2123bae61e9e4a555b8a072a76a4baff4403b554f2662f1528b83db52fe34a8f"
+    },
+    {
+      "path": "src/ui/TouchControls.ts",
+      "sha256": "6e9af8ec705548e71b659e783dd5627ce82f68a4c2b9376d45a1795a64648f66"
+    },
+    {
+      "path": "src/main.ts",
+      "sha256": "6048d593a20fbbe3eccdab806a01a2459df0433a66866288be094c48454b08dd"
+    },
+    {
+      "path": "src/i18n.ts",
+      "sha256": "3c8b3590b3fb4ec9a6da330cf5072e71dad04c0f62fe4cb2a3b7b671604337c7"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "42f4579fd99a0d649c9918e0eae48821aa23a2cec57aedd71c105841aad1359d"
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/README.md",
+      "sha256": "139612d6f1bedced1fa2c6355d0bebea10ed3a3d382bbc99b21db31022d5e3fa"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/baseline/D1440.png",
+      "sha256": "52346e0d5abe278864ce11f66c312da8964325c47dd697f01fdd8d3dd2c8bd6b"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/baseline/D1920.png",
+      "sha256": "b4737a3de630102bcc05ad96788b518aee6e0c54d01dc3e926f69db856498dce"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/baseline/L844.png",
+      "sha256": "9973796387405534a9058f1f25d983270ae064d376d98979b296b31f7487c71a"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/baseline/M320.png",
+      "sha256": "d3ca5991b315a3316f42e55435f8f812cd9e4bd7eae740666a3e6d936dc2dfce"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/baseline/M390.png",
+      "sha256": "a8e78e1fda20343a439650dc847d7001eb498a51d72e09fe7a774bb2a7dedb17"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/baseline/T768.png",
+      "sha256": "c6382f577a16351f092c1a9e5024332ef1536c7c19da40863248a5d8bca49ef2"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/baseline/measurements.json",
+      "sha256": "190cb7e94a1098369cd527720f261a8869daefbe595e6d5f5355bf16a21b0bdf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/composite-measurements.json",
+      "sha256": "92cc7f06bcae09ba9cb1c3da60ae32dda55fb55cce0812bd2d28109f700e8762"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/mockups/D1440-gray-v1.png",
+      "sha256": "ba30c0d938a219eeaecc2b32bb73ffb50298d6a59972bb3b2217b92297170fe3"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/mockups/D1440-v1.png",
+      "sha256": "c87e4f415e3ee509a0d60980e9225c8d79a8d155034a077fe819c364795eb80f"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/mockups/D1920-gray-v1.png",
+      "sha256": "9ff372a2ead87f4051888b075dfc69a70a652f9b9c05388111432ac978644bed"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/mockups/D1920-v1.png",
+      "sha256": "1c1b4c588631a7292ab30bf2f2b72a78aa2b9b179c2f8cd638ccaf7d659726bc"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/mockups/L844-gray-v1.png",
+      "sha256": "471471627a76109909a20a576f23a366d219d632777783ed5cf4aadfbf225a3b"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/mockups/L844-v1.png",
+      "sha256": "cd8f829e3e0658c2c9698ac0496af4d49704b2463d2ae9da30d3df9880158ad0"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/mockups/M320-gray-v1.png",
+      "sha256": "9e73ef756e168a2b271fc85f4f4b4eda5c73f8f9ffc58aead8af432b59e69dd1"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/mockups/M320-v1.png",
+      "sha256": "42d192d985a461e2b49f249752cbb2155af2e4fc75c2da252ef956e27cade58a"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/mockups/M390-gray-v1.png",
+      "sha256": "5514296a72f277e504e3638a17ee4a8deb1efd7dbabc68b664e3ec0631f886af"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/mockups/M390-v1.png",
+      "sha256": "9ebeb8a37423b606d9e408a217daf68d797e6bb074123eb7cb81141ed890bf6e"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/mockups/T768-gray-v1.png",
+      "sha256": "152d152c0f8b85d72447b823eb37c2b4799c8f233246c66bb183375ce1a5a996"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/mockups/T768-v1.png",
+      "sha256": "3c3186f6a9ab1590e1c49459b27817dad6aedf5a9dfa22c380d70393c7824d95"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/pixel-audit.json",
+      "sha256": "1f8d447e49e62f67dcf96b30f7b99bc65fb10ea4fbeb2615d37e925a4449ecc3"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/review.html",
+      "sha256": "57c6bb501c0802258a1ed6478e39f65efc7823c5cbf58477999cbae52f4b7756"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/scene.html",
+      "sha256": "64bef29b0df75a2b2d3d91b4e36b6d56dcb8a1bf7402128ed8b0004d25e366c2"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/source/PROMPT_DESKTOP_V1.txt",
+      "sha256": "1f7cbb45206598deb869b2013a7e09ee1fe45b91db9447d9a6feb75ba14d8bfb"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/source/PROMPT_V1.txt",
+      "sha256": "8484d562c390001594fc610282fc120e1329a75e462e519b1641dc71008f1eef"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/source/arpg-desktop-v1.png",
+      "sha256": "b932cea18d66511dd2f4c94cf62e9f95f80649a5af76726350a4c008737788bd"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/source/arpg-portrait-v1.png",
+      "sha256": "ad0b50ca9636cd87380f7408ce154c67b25a26c7a61aee874f45d6157dd52c9a"
+    }
+  ]
+}

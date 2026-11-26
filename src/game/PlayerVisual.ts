@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { type Attack, type CombatWorld } from './combat';
 import { ACTOR_TEXTURE, actorFrame, preloadActorArt } from './ActorArt';
-import { attackArtPose } from './ActorPose';
+import { attackArtPose, PLAYER_WALK_PHASE_PER_PIXEL, playerWalkArt } from './ActorPose';
 
 const MINT = 0x8affe0;
 const AMBER = 0xffcc80;
@@ -62,7 +62,7 @@ export class PlayerVisual {
     this.wasDashing = world.dashTime > 0;
     const distance = Math.hypot(world.player.x - this.lastX, world.player.y - this.lastY);
     this.moving = distance > 0.1 && world.dashTime <= 0;
-    if (this.moving) this.stride += distance * 0.085;
+    if (this.moving) this.stride += distance * PLAYER_WALK_PHASE_PER_PIXEL;
     this.lastX = world.player.x; this.lastY = world.player.y;
     this.recoil = Math.max(0, this.recoil - dt);
     if (world.stats.shots > this.shots) {
@@ -134,9 +134,10 @@ export class PlayerVisual {
 
   private pose(world: CombatWorld): void {
     const { player, attack } = world;
-    let pose = this.moving && Math.sin(this.stride) >= 0 ? 'move' : 'idle';
+    const walk = this.moving ? playerWalkArt(this.stride) : null;
+    let pose: string = walk?.pose ?? 'idle';
     let angle = player.angle;
-    let bob = this.moving ? -Math.abs(Math.sin(this.stride)) * 1.2 : Math.sin(this.clock * 3.5) * 0.45;
+    let bob = walk?.bob ?? Math.sin(this.clock * 3.5) * 0.45;
     let drive = 0;
     if (attack) {
       angle = attack.angle;

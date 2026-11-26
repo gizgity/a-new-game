@@ -2,12 +2,10 @@
 
 Parent milestone: DR-P1
 Kind: CODE
-Status: PLANNED
-Revision: 3 · 2026-11-15 — chỉ sửa metadata approval theo DR-P0-VERIFY-01, giữ yêu cầu/deps/AC rev2.
-Session assignment: NONE — chỉ tạo ticket trong planning DR-P1, chưa được giao execution.
-Source: R06/R11/R12 V1 tại cc6f54c, approval C09; chi tiết mới [S1 rev2](../specs/DR-P1_WORLD.md) **APPROVED — PLANNING ONLY**; S1 §7.
-Lock binding: DR-LOCK-01 rev0 **NOT_LOCKED**
-Execution card: NONE — dùng [A-H2](../../../combat-v2/TASK_CARD_TEMPLATE.md) khi được giao execution; ticket không cấp APPROVED FOR IMPLEMENTATION.
+Status: DONE
+Revision: 7 · 2026-11-18
+Execution card: [A-H2 rev1](../../../combat-v2/tasks/DR-P1-CODE-03.md).
+Lock: DR-P1 rev1, user “Duyệt khóa DR-P1 rev1” ngày 2026-11-17. [Ticket planning rev6](./DR-P1-CODE-03_R6_HISTORY.md).
 
 ## Intent và scope
 
@@ -19,15 +17,15 @@ Giữ nguyên: baseline approved ngoài đúng scope S1; không sửa Bible/DDR/
 
 ## Dependencies và thứ tự
 
-Spec dependencies: S1§7 locked; CAMERA-T01 approved; K-U playRect/safe-area+K-A aim query interface finalized.
-Artifact/task dependencies: CODE-01, CONCEPT-02 approved, global lock+assignment; environment source không cần để math tests, actual compare chờ CODE-06/07.
+Spec dependencies: S1§7 locked; CAMERA-T01 approved; S1§10 W-I01/05/06 và CONCEPT-02 playRect/safe-area P1 đã chốt.
+Artifact/task dependencies: CODE-01, CONCEPT-02 approved, lock P1+assignment; environment source không cần để math tests, actual compare chờ CODE-06/07.
 Input binding: ArenaScene.resize/getWorldPoint/preRender/restoreMatrix; TouchControls.reset; style.css measured lanes.
 Output: Camera adapter thực theo source organisation, worldToScreen/screenToWorld và readable visibleRect contract.
 Downstream: [plan§5–6](../DR-P1_PLAN.md#5-task-inventory-và-dependencies); chỉ consumer đúng hợp đồng/target được review, không tự kích hoạt.
 
 ## Việc cần làm cụ thể
 
-1. Nhận actual playRect từ shell, zoom theo S1 không fit toàn dungeon/DPR gameplay scaling.
+1. Nhận actual playRect từ shell, projection q=.75/z/lanes/inverse vector và uniform billboard theo C2rev1/Addendumrev1 đã duyệt, không S1uniform fallback/fit toàn dungeon/DPR gameplay scaling.
 2. Implement exponential follow/aim guard/snap entry/no-bounds-clamp backdrop theo approved spec; phase freeze không replay hidden delta.
 3. Dùng transform không shake chung cho pointer/visibleRect, reticle draw matrix tách render như baseline principle.
 4. Resize/orientation/blur/phase/node reset captures/held/preview qua owner hooks, fresh press; không đổi spell target quyết định.
@@ -43,32 +41,22 @@ Playable boundary: chỉ entry rework/fixture được giao sau lock; production
 
 DR-CAMERA-T01 NONE hiện tại; must match approved formula/scale/lanes/4góc, flexible adapter internals; no latency/FPS claim từ screenshots.
 Audio: N/A — P1 không đổi audio; event consumers future thuộc P6.
-Baseline source/provenance/approved scope và hashes: [plan§2](../DR-P1_PLAN.md#2-audit-sourceassets). Ref version mới/target approval: **NONE** hiện tại.
+Baseline source/provenance/approved scope và hashes: [plan§2](../DR-P1_PLAN.md#2-audit-sourceassets). Ref versions/approval: DR-ENV-T01 PACK-V1, DR-CAMERA-T01 V7, DR-MINIMAP-T01 PACK-V1 đã duyệt design/visual; exact bindings theo lockrev1. Runtime/production acceptance NONE.
 Concept/task có visual dùng game-art; concept không runtime asset. UI text qua t(key) cả vi/en; action hold-release/cancel/fresh-press theo K-A/K-U, không suy từ hình.
 
 ## Acceptance và evidence
 
-- [ ] AC1: Six viewport matrix có world spans/ring+margin trong playRect, backdrop có thể lộ ngoài bounds nhưng collision không đổi.
-- [ ] AC2: Roundtrip≤0.5CSSpx at DPR/resize/camera follow, shake on/off mouse ground point không lệch.
-- [ ] AC3: Pause/blur/resize/rotate/resume không stale aim/action; desktop mouse và touch angle có riêng evidence.
-- [ ] AC4: Legacy default camera/input accepted không đổi ngoài entry rework.
+- [x] AC1: Six viewport matrix có world spans/ring+margin trong playRect, backdrop có thể lộ ngoài bounds nhưng collision không đổi.
+- [x] AC2: Roundtrip≤0.5CSSpx at DPR/resize/camera follow, shake on/off mouse ground point không lệch.
+- [x] AC3: Pause/blur/resize/rotate/resume không stale aim/action; desktop mouse và touch angle có riêng evidence.
+- [x] AC4: Legacy default camera/input accepted không đổi ngoài entry rework.
 
 Verify plan: Typecheck/build, focused math/invalidation khi meaningful + browser/input captures 2platform; scene actual sau CODE-07.
 Evidence cần có: Rect/zoom/matrix JSON và captures version/viewport/phase tại evidence/CODE-03.
 Coverage chưa kiểm: runtime dungeon/real-device/iOS/Safari/latency/FPS/human feel NOT CHECKED cho tới evidence thật; báo cáo docs không tự đóng các coverage này.
 
-## Readiness và approval
+## Kết quả execution
 
-Blocking TBD / closure: Target/global lock NONE; S1 final và K-U/K-A chưa đủ, CODE-01 chưa có.
-Spec ready audit: **NOT SPEC_READY**; xem plan§7 và SPEC_LOCK, không tự trình lock P1 tách khỏi release.
-Approved spec/ref revisions: R06/R11/R12 baseline Design V1/C09; P0 plan rev1 approved planning. P1 plan/S1 rev2 APPROVED — PLANNING ONLY qua user “y”,2026-11-15 (binding tại đầu plan);3targets vẫn NONE, S1 chưa SPEC_READY/global lock. Ticket rev3 chỉ sửa metadata, chưa user approval mới; không nâng quyền execution.
-Global lock: DR-LOCK-01 rev0 NOT_LOCKED.
-Execution authorized: NO — cần session assignment riêng; CODE/ART còn cần global lock valid và approved spec/target.
-STOP nếu: thiếu quyền/task/dependency/target revision, ref không mở được, lock STALE/NOT_LOCKED khi CODE/ART, hoặc phải thay scope để PASS. Vẫn có thể bàn giao planning độc lập đã được giao.
+Camera C2 và DOM input adapter chạy qua focused test tám layout, inverse/guard/freeze, Chrome headless 390×844 với touch/DPR2 và 1440×1000 keyboard–mouse. Hai ảnh bên cạnh browser.json là adapter riêng. Full-scene actual do CODE-07/VERIFY-02 cung cấp. 308/308 tests, typecheck và build PASS.
 
-## Kết quả hiện tại
-
-Changed files / commit / evidence execution: NONE — file này chỉ planning.
-Technical runtime / visual / user playtest: **NOT CHECKED / NONE / NONE**.
-NEXT ACTION: DỪNG; chờ đủ lock/deps và user giao CODE-03.
-
+[Bằng chứng](../evidence/CODE-03/browser.json). NEXT ACTION: DR-P1-CODE-04 — fog và gate session.

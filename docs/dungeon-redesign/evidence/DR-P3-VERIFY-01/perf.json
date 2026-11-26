@@ -1,0 +1,1497 @@
+{
+  "browser": "Chrome/157.0.8103.80",
+  "host": {
+    "os": "Windows 11 Home Single Language",
+    "cpu": "AMD Ryzen 5 3600 6-Core Processor              ",
+    "arch": "x64"
+  },
+  "results": {
+    "P1 390 portrait": {
+      "viewport": [
+        390,
+        844
+      ],
+      "touch": true,
+      "atPlayingMs": 1129.0999999996275,
+      "dpr": 1,
+      "entries": [
+        {
+          "name": "/a-new-game/assets/main-C6xwESuI.js",
+          "encodedBodySize": 580,
+          "transferSize": 880,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/a-new-game/assets/modulepreload-polyfill-B5Qt9EMX.js",
+          "encodedBodySize": 711,
+          "transferSize": 1011,
+          "initiatorType": "other"
+        },
+        {
+          "name": "/a-new-game/assets/preload-helper-DV9YSyL8.js",
+          "encodedBodySize": 656,
+          "transferSize": 956,
+          "initiatorType": "other"
+        },
+        {
+          "name": "/a-new-game/assets/dungeonFixture-BLBUzVIA.js",
+          "encodedBodySize": 22488,
+          "transferSize": 22788,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/a-new-game/assets/i18n-Cze3faQT.js",
+          "encodedBodySize": 18660,
+          "transferSize": 18960,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/a-new-game/assets/phaser-Jt__PiWe.js",
+          "encodedBodySize": 332184,
+          "transferSize": 332484,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/a-new-game/assets/ActorArt-BIu9OWav.js",
+          "encodedBodySize": 815,
+          "transferSize": 1115,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/a-new-game/assets/movement-xpEn7mC9.js",
+          "encodedBodySize": 278,
+          "transferSize": 578,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/a-new-game/assets/camera-D59p3nTt.js",
+          "encodedBodySize": 4387,
+          "transferSize": 4687,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/a-new-game/assets/dungeonFixture-DND9rrTC.css",
+          "encodedBodySize": 954,
+          "transferSize": 1254,
+          "initiatorType": "link"
+        },
+        {
+          "name": "/a-new-game/favicon.svg",
+          "encodedBodySize": 247,
+          "transferSize": 547,
+          "initiatorType": "other"
+        },
+        {
+          "name": "/a-new-game/assets/ui/hud-frame.svg",
+          "encodedBodySize": 614,
+          "transferSize": 914,
+          "initiatorType": "css"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/metadata.json",
+          "encodedBodySize": 12803,
+          "transferSize": 13103,
+          "initiatorType": "fetch"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-02-N.png",
+          "encodedBodySize": 36156,
+          "transferSize": 36456,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-03-N.png",
+          "encodedBodySize": 25096,
+          "transferSize": 25396,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-04-N.png",
+          "encodedBodySize": 23910,
+          "transferSize": 24210,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-06-N.png",
+          "encodedBodySize": 26562,
+          "transferSize": 26862,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-02-E.png",
+          "encodedBodySize": 12758,
+          "transferSize": 13058,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-03-E.png",
+          "encodedBodySize": 24194,
+          "transferSize": 24494,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-04-E.png",
+          "encodedBodySize": 25092,
+          "transferSize": 25392,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-06-E.png",
+          "encodedBodySize": 26649,
+          "transferSize": 26949,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-02-S.png",
+          "encodedBodySize": 35730,
+          "transferSize": 36030,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-03-S.png",
+          "encodedBodySize": 24308,
+          "transferSize": 24608,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-04-S.png",
+          "encodedBodySize": 23968,
+          "transferSize": 24268,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-06-S.png",
+          "encodedBodySize": 26480,
+          "transferSize": 26780,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-02-W.png",
+          "encodedBodySize": 12693,
+          "transferSize": 12993,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-03-W.png",
+          "encodedBodySize": 24890,
+          "transferSize": 25190,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-04-W.png",
+          "encodedBodySize": 24023,
+          "transferSize": 24323,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-06-W.png",
+          "encodedBodySize": 26461,
+          "transferSize": 26761,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-locked-N.png",
+          "encodedBodySize": 42913,
+          "transferSize": 43213,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-open-N.png",
+          "encodedBodySize": 11124,
+          "transferSize": 11424,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-engaged-N.png",
+          "encodedBodySize": 43047,
+          "transferSize": 43347,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-cleared-N.png",
+          "encodedBodySize": 13334,
+          "transferSize": 13634,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-locked-E.png",
+          "encodedBodySize": 13897,
+          "transferSize": 14197,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-open-E.png",
+          "encodedBodySize": 11076,
+          "transferSize": 11376,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-engaged-E.png",
+          "encodedBodySize": 13931,
+          "transferSize": 14231,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-cleared-E.png",
+          "encodedBodySize": 12061,
+          "transferSize": 12361,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-locked-S.png",
+          "encodedBodySize": 42363,
+          "transferSize": 42663,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-open-S.png",
+          "encodedBodySize": 11070,
+          "transferSize": 11370,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-engaged-S.png",
+          "encodedBodySize": 43421,
+          "transferSize": 43721,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-cleared-S.png",
+          "encodedBodySize": 13438,
+          "transferSize": 13738,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-locked-W.png",
+          "encodedBodySize": 13795,
+          "transferSize": 14095,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-open-W.png",
+          "encodedBodySize": 11039,
+          "transferSize": 11339,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-engaged-W.png",
+          "encodedBodySize": 13870,
+          "transferSize": 14170,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-cleared-W.png",
+          "encodedBodySize": 12084,
+          "transferSize": 12384,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-05-T.png",
+          "encodedBodySize": 47650,
+          "transferSize": 47950,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-05-L.png",
+          "encodedBodySize": 38599,
+          "transferSize": 38899,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-05-X.png",
+          "encodedBodySize": 52218,
+          "transferSize": 52518,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-05-I.png",
+          "encodedBodySize": 59268,
+          "transferSize": 59568,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-07-N.png",
+          "encodedBodySize": 22523,
+          "transferSize": 22823,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-07-E.png",
+          "encodedBodySize": 21254,
+          "transferSize": 21554,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-07-S.png",
+          "encodedBodySize": 22721,
+          "transferSize": 23021,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-07-W.png",
+          "encodedBodySize": 21236,
+          "transferSize": 21536,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-09-V1.png",
+          "encodedBodySize": 6556,
+          "transferSize": 6856,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-09-V2.png",
+          "encodedBodySize": 14462,
+          "transferSize": 14762,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-09-V3.png",
+          "encodedBodySize": 11369,
+          "transferSize": 11669,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-09-V4.png",
+          "encodedBodySize": 17396,
+          "transferSize": 17696,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-10-N.png",
+          "encodedBodySize": 24275,
+          "transferSize": 24575,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-10-E.png",
+          "encodedBodySize": 24927,
+          "transferSize": 25227,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-10-S.png",
+          "encodedBodySize": 24778,
+          "transferSize": 25078,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-10-W.png",
+          "encodedBodySize": 24338,
+          "transferSize": 24638,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/architecture-1-floor.png",
+          "encodedBodySize": 808120,
+          "transferSize": 808420,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/architecture-1-wall.png",
+          "encodedBodySize": 372568,
+          "transferSize": 372868,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/floor-1.png",
+          "encodedBodySize": 288142,
+          "transferSize": 288442,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/architecture-2-floor.png",
+          "encodedBodySize": 965019,
+          "transferSize": 965319,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/architecture-2-wall.png",
+          "encodedBodySize": 469368,
+          "transferSize": 469668,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/floor-2.png",
+          "encodedBodySize": 291935,
+          "transferSize": 292235,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/architecture-3-floor.png",
+          "encodedBodySize": 920616,
+          "transferSize": 920916,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/architecture-3-wall.png",
+          "encodedBodySize": 436353,
+          "transferSize": 436653,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/floor-3.png",
+          "encodedBodySize": 297241,
+          "transferSize": 297541,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/actors/enraged-transform.png",
+          "encodedBodySize": 6711,
+          "transferSize": 7011,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/actors/occult-actors.png",
+          "encodedBodySize": 990873,
+          "transferSize": 991173,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/actors/occult-actors.json",
+          "encodedBodySize": 4074,
+          "transferSize": 4374,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/minimap/player.svg",
+          "encodedBodySize": 234,
+          "transferSize": 534,
+          "initiatorType": "image"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/minimap/entry.svg",
+          "encodedBodySize": 241,
+          "transferSize": 541,
+          "initiatorType": "image"
+        }
+      ]
+    },
+    "P3 390 portrait": {
+      "viewport": [
+        390,
+        844
+      ],
+      "touch": true,
+      "atPlayingMs": 782.7999999998137,
+      "dpr": 1,
+      "entries": [
+        {
+          "name": "/a-new-game/assets/main-C6xwESuI.js",
+          "encodedBodySize": 580,
+          "transferSize": 880,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/a-new-game/assets/modulepreload-polyfill-B5Qt9EMX.js",
+          "encodedBodySize": 711,
+          "transferSize": 1011,
+          "initiatorType": "other"
+        },
+        {
+          "name": "/a-new-game/assets/preload-helper-DV9YSyL8.js",
+          "encodedBodySize": 656,
+          "transferSize": 956,
+          "initiatorType": "other"
+        },
+        {
+          "name": "/a-new-game/assets/dungeonFixture-BLBUzVIA.js",
+          "encodedBodySize": 22488,
+          "transferSize": 22788,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/a-new-game/assets/phaser-Jt__PiWe.js",
+          "encodedBodySize": 332184,
+          "transferSize": 332484,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/a-new-game/assets/i18n-Cze3faQT.js",
+          "encodedBodySize": 18660,
+          "transferSize": 18960,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/a-new-game/assets/ActorArt-BIu9OWav.js",
+          "encodedBodySize": 815,
+          "transferSize": 1115,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/a-new-game/assets/movement-xpEn7mC9.js",
+          "encodedBodySize": 278,
+          "transferSize": 578,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/a-new-game/assets/camera-D59p3nTt.js",
+          "encodedBodySize": 4387,
+          "transferSize": 4687,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/a-new-game/assets/dungeonFixture-DND9rrTC.css",
+          "encodedBodySize": 954,
+          "transferSize": 1254,
+          "initiatorType": "link"
+        },
+        {
+          "name": "/a-new-game/assets/dungeonActionFixture-B3yCng43.js",
+          "encodedBodySize": 21553,
+          "transferSize": 21853,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/a-new-game/assets/dungeonActionFixture-BKyHuypT.css",
+          "encodedBodySize": 3590,
+          "transferSize": 3890,
+          "initiatorType": "link"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/p3/glyphs-v1.svg",
+          "encodedBodySize": 1074,
+          "transferSize": 1374,
+          "initiatorType": "other"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/p3/fractured-seal-v1.svg",
+          "encodedBodySize": 529,
+          "transferSize": 829,
+          "initiatorType": "css"
+        },
+        {
+          "name": "/a-new-game/assets/ui/hud-icons.svg",
+          "encodedBodySize": 1384,
+          "transferSize": 1684,
+          "initiatorType": "other"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/p3/hp-portrait-v1.webp",
+          "encodedBodySize": 3928,
+          "transferSize": 4228,
+          "initiatorType": "img"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/metadata.json",
+          "encodedBodySize": 12803,
+          "transferSize": 13103,
+          "initiatorType": "fetch"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-02-N.png",
+          "encodedBodySize": 36156,
+          "transferSize": 36456,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-03-N.png",
+          "encodedBodySize": 25096,
+          "transferSize": 25396,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-04-N.png",
+          "encodedBodySize": 23910,
+          "transferSize": 24210,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-06-N.png",
+          "encodedBodySize": 26562,
+          "transferSize": 26862,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-02-E.png",
+          "encodedBodySize": 12758,
+          "transferSize": 13058,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-03-E.png",
+          "encodedBodySize": 24194,
+          "transferSize": 24494,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-04-E.png",
+          "encodedBodySize": 25092,
+          "transferSize": 25392,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-06-E.png",
+          "encodedBodySize": 26649,
+          "transferSize": 26949,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-02-S.png",
+          "encodedBodySize": 35730,
+          "transferSize": 36030,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-03-S.png",
+          "encodedBodySize": 24308,
+          "transferSize": 24608,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-04-S.png",
+          "encodedBodySize": 23968,
+          "transferSize": 24268,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-06-S.png",
+          "encodedBodySize": 26480,
+          "transferSize": 26780,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-02-W.png",
+          "encodedBodySize": 12693,
+          "transferSize": 12993,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-03-W.png",
+          "encodedBodySize": 24890,
+          "transferSize": 25190,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-04-W.png",
+          "encodedBodySize": 24023,
+          "transferSize": 24323,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-06-W.png",
+          "encodedBodySize": 26461,
+          "transferSize": 26761,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-locked-N.png",
+          "encodedBodySize": 42913,
+          "transferSize": 43213,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-open-N.png",
+          "encodedBodySize": 11124,
+          "transferSize": 11424,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-engaged-N.png",
+          "encodedBodySize": 43047,
+          "transferSize": 43347,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-cleared-N.png",
+          "encodedBodySize": 13334,
+          "transferSize": 13634,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-locked-E.png",
+          "encodedBodySize": 13897,
+          "transferSize": 14197,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-open-E.png",
+          "encodedBodySize": 11076,
+          "transferSize": 11376,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-engaged-E.png",
+          "encodedBodySize": 13931,
+          "transferSize": 14231,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-cleared-E.png",
+          "encodedBodySize": 12061,
+          "transferSize": 12361,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-locked-S.png",
+          "encodedBodySize": 42363,
+          "transferSize": 42663,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-open-S.png",
+          "encodedBodySize": 11070,
+          "transferSize": 11370,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-engaged-S.png",
+          "encodedBodySize": 43421,
+          "transferSize": 43721,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-cleared-S.png",
+          "encodedBodySize": 13438,
+          "transferSize": 13738,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-locked-W.png",
+          "encodedBodySize": 13795,
+          "transferSize": 14095,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-open-W.png",
+          "encodedBodySize": 11039,
+          "transferSize": 11339,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-engaged-W.png",
+          "encodedBodySize": 13870,
+          "transferSize": 14170,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-cleared-W.png",
+          "encodedBodySize": 12084,
+          "transferSize": 12384,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-05-T.png",
+          "encodedBodySize": 47650,
+          "transferSize": 47950,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-05-L.png",
+          "encodedBodySize": 38599,
+          "transferSize": 38899,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-05-X.png",
+          "encodedBodySize": 52218,
+          "transferSize": 52518,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-05-I.png",
+          "encodedBodySize": 59268,
+          "transferSize": 59568,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-07-N.png",
+          "encodedBodySize": 22523,
+          "transferSize": 22823,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-07-E.png",
+          "encodedBodySize": 21254,
+          "transferSize": 21554,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-07-S.png",
+          "encodedBodySize": 22721,
+          "transferSize": 23021,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-07-W.png",
+          "encodedBodySize": 21236,
+          "transferSize": 21536,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-09-V1.png",
+          "encodedBodySize": 6556,
+          "transferSize": 6856,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-09-V2.png",
+          "encodedBodySize": 14462,
+          "transferSize": 14762,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-09-V3.png",
+          "encodedBodySize": 11369,
+          "transferSize": 11669,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-09-V4.png",
+          "encodedBodySize": 17396,
+          "transferSize": 17696,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-10-N.png",
+          "encodedBodySize": 24275,
+          "transferSize": 24575,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-10-E.png",
+          "encodedBodySize": 24927,
+          "transferSize": 25227,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-10-S.png",
+          "encodedBodySize": 24778,
+          "transferSize": 25078,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-10-W.png",
+          "encodedBodySize": 24338,
+          "transferSize": 24638,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/architecture-1-floor.png",
+          "encodedBodySize": 808120,
+          "transferSize": 808420,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/architecture-1-wall.png",
+          "encodedBodySize": 372568,
+          "transferSize": 372868,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/floor-1.png",
+          "encodedBodySize": 288142,
+          "transferSize": 288442,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/architecture-2-floor.png",
+          "encodedBodySize": 965019,
+          "transferSize": 965319,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/architecture-2-wall.png",
+          "encodedBodySize": 469368,
+          "transferSize": 469668,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/floor-2.png",
+          "encodedBodySize": 291935,
+          "transferSize": 292235,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/architecture-3-floor.png",
+          "encodedBodySize": 920616,
+          "transferSize": 920916,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/architecture-3-wall.png",
+          "encodedBodySize": 436353,
+          "transferSize": 436653,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/floor-3.png",
+          "encodedBodySize": 297241,
+          "transferSize": 297541,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/actors/enraged-transform.png",
+          "encodedBodySize": 6711,
+          "transferSize": 7011,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/actors/occult-actors.png",
+          "encodedBodySize": 990873,
+          "transferSize": 991173,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/actors/occult-actors.json",
+          "encodedBodySize": 4074,
+          "transferSize": 4374,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/p3/skills-v1.png",
+          "encodedBodySize": 69385,
+          "transferSize": 69685,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/p3/skills-v1.json",
+          "encodedBodySize": 592,
+          "transferSize": 892,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/p3/glyphs-v1.svg",
+          "encodedBodySize": 0,
+          "transferSize": 300,
+          "initiatorType": "other"
+        },
+        {
+          "name": "/a-new-game/assets/ui/hud-icons.svg",
+          "encodedBodySize": 0,
+          "transferSize": 300,
+          "initiatorType": "other"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/minimap/player.svg",
+          "encodedBodySize": 234,
+          "transferSize": 534,
+          "initiatorType": "image"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/minimap/entry.svg",
+          "encodedBodySize": 241,
+          "transferSize": 541,
+          "initiatorType": "image"
+        }
+      ]
+    },
+    "P3 1440 desktop": {
+      "viewport": [
+        1440,
+        1000
+      ],
+      "touch": false,
+      "atPlayingMs": 634.2000000001863,
+      "dpr": 1,
+      "entries": [
+        {
+          "name": "/a-new-game/assets/main-C6xwESuI.js",
+          "encodedBodySize": 580,
+          "transferSize": 880,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/a-new-game/assets/modulepreload-polyfill-B5Qt9EMX.js",
+          "encodedBodySize": 711,
+          "transferSize": 1011,
+          "initiatorType": "other"
+        },
+        {
+          "name": "/a-new-game/assets/preload-helper-DV9YSyL8.js",
+          "encodedBodySize": 656,
+          "transferSize": 956,
+          "initiatorType": "other"
+        },
+        {
+          "name": "/a-new-game/assets/dungeonFixture-BLBUzVIA.js",
+          "encodedBodySize": 22488,
+          "transferSize": 22788,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/a-new-game/assets/phaser-Jt__PiWe.js",
+          "encodedBodySize": 332184,
+          "transferSize": 332484,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/a-new-game/assets/i18n-Cze3faQT.js",
+          "encodedBodySize": 18660,
+          "transferSize": 18960,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/a-new-game/assets/ActorArt-BIu9OWav.js",
+          "encodedBodySize": 815,
+          "transferSize": 1115,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/a-new-game/assets/movement-xpEn7mC9.js",
+          "encodedBodySize": 278,
+          "transferSize": 578,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/a-new-game/assets/camera-D59p3nTt.js",
+          "encodedBodySize": 4387,
+          "transferSize": 4687,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/a-new-game/assets/dungeonFixture-DND9rrTC.css",
+          "encodedBodySize": 954,
+          "transferSize": 1254,
+          "initiatorType": "link"
+        },
+        {
+          "name": "/a-new-game/assets/dungeonActionFixture-B3yCng43.js",
+          "encodedBodySize": 21553,
+          "transferSize": 21853,
+          "initiatorType": "script"
+        },
+        {
+          "name": "/a-new-game/assets/dungeonActionFixture-BKyHuypT.css",
+          "encodedBodySize": 3590,
+          "transferSize": 3890,
+          "initiatorType": "link"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/p3/glyphs-v1.svg",
+          "encodedBodySize": 1074,
+          "transferSize": 1374,
+          "initiatorType": "other"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/p3/fractured-seal-v1.svg",
+          "encodedBodySize": 529,
+          "transferSize": 829,
+          "initiatorType": "css"
+        },
+        {
+          "name": "/a-new-game/assets/ui/hud-icons.svg",
+          "encodedBodySize": 1384,
+          "transferSize": 1684,
+          "initiatorType": "other"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/p3/hp-portrait-v1.webp",
+          "encodedBodySize": 3928,
+          "transferSize": 4228,
+          "initiatorType": "img"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/metadata.json",
+          "encodedBodySize": 12803,
+          "transferSize": 13103,
+          "initiatorType": "fetch"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-02-N.png",
+          "encodedBodySize": 36156,
+          "transferSize": 36456,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-03-N.png",
+          "encodedBodySize": 25096,
+          "transferSize": 25396,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-04-N.png",
+          "encodedBodySize": 23910,
+          "transferSize": 24210,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-06-N.png",
+          "encodedBodySize": 26562,
+          "transferSize": 26862,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-02-E.png",
+          "encodedBodySize": 12758,
+          "transferSize": 13058,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-03-E.png",
+          "encodedBodySize": 24194,
+          "transferSize": 24494,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-04-E.png",
+          "encodedBodySize": 25092,
+          "transferSize": 25392,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-06-E.png",
+          "encodedBodySize": 26649,
+          "transferSize": 26949,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-02-S.png",
+          "encodedBodySize": 35730,
+          "transferSize": 36030,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-03-S.png",
+          "encodedBodySize": 24308,
+          "transferSize": 24608,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-04-S.png",
+          "encodedBodySize": 23968,
+          "transferSize": 24268,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-06-S.png",
+          "encodedBodySize": 26480,
+          "transferSize": 26780,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-02-W.png",
+          "encodedBodySize": 12693,
+          "transferSize": 12993,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-03-W.png",
+          "encodedBodySize": 24890,
+          "transferSize": 25190,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-04-W.png",
+          "encodedBodySize": 24023,
+          "transferSize": 24323,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-06-W.png",
+          "encodedBodySize": 26461,
+          "transferSize": 26761,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-locked-N.png",
+          "encodedBodySize": 42913,
+          "transferSize": 43213,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-open-N.png",
+          "encodedBodySize": 11124,
+          "transferSize": 11424,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-engaged-N.png",
+          "encodedBodySize": 43047,
+          "transferSize": 43347,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-cleared-N.png",
+          "encodedBodySize": 13334,
+          "transferSize": 13634,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-locked-E.png",
+          "encodedBodySize": 13897,
+          "transferSize": 14197,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-open-E.png",
+          "encodedBodySize": 11076,
+          "transferSize": 11376,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-engaged-E.png",
+          "encodedBodySize": 13931,
+          "transferSize": 14231,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-cleared-E.png",
+          "encodedBodySize": 12061,
+          "transferSize": 12361,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-locked-S.png",
+          "encodedBodySize": 42363,
+          "transferSize": 42663,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-open-S.png",
+          "encodedBodySize": 11070,
+          "transferSize": 11370,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-engaged-S.png",
+          "encodedBodySize": 43421,
+          "transferSize": 43721,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-cleared-S.png",
+          "encodedBodySize": 13438,
+          "transferSize": 13738,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-locked-W.png",
+          "encodedBodySize": 13795,
+          "transferSize": 14095,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-open-W.png",
+          "encodedBodySize": 11039,
+          "transferSize": 11339,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-engaged-W.png",
+          "encodedBodySize": 13870,
+          "transferSize": 14170,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-08-cleared-W.png",
+          "encodedBodySize": 12084,
+          "transferSize": 12384,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-05-T.png",
+          "encodedBodySize": 47650,
+          "transferSize": 47950,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-05-L.png",
+          "encodedBodySize": 38599,
+          "transferSize": 38899,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-05-X.png",
+          "encodedBodySize": 52218,
+          "transferSize": 52518,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-05-I.png",
+          "encodedBodySize": 59268,
+          "transferSize": 59568,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-07-N.png",
+          "encodedBodySize": 22523,
+          "transferSize": 22823,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-07-E.png",
+          "encodedBodySize": 21254,
+          "transferSize": 21554,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-07-S.png",
+          "encodedBodySize": 22721,
+          "transferSize": 23021,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-07-W.png",
+          "encodedBodySize": 21236,
+          "transferSize": 21536,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-09-V1.png",
+          "encodedBodySize": 6556,
+          "transferSize": 6856,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-09-V2.png",
+          "encodedBodySize": 14462,
+          "transferSize": 14762,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-09-V3.png",
+          "encodedBodySize": 11369,
+          "transferSize": 11669,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-09-V4.png",
+          "encodedBodySize": 17396,
+          "transferSize": 17696,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-10-N.png",
+          "encodedBodySize": 24275,
+          "transferSize": 24575,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-10-E.png",
+          "encodedBodySize": 24927,
+          "transferSize": 25227,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-10-S.png",
+          "encodedBodySize": 24778,
+          "transferSize": 25078,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/ENV-10-W.png",
+          "encodedBodySize": 24338,
+          "transferSize": 24638,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/architecture-1-floor.png",
+          "encodedBodySize": 808120,
+          "transferSize": 808420,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/architecture-1-wall.png",
+          "encodedBodySize": 372568,
+          "transferSize": 372868,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/floor-1.png",
+          "encodedBodySize": 288142,
+          "transferSize": 288442,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/architecture-2-floor.png",
+          "encodedBodySize": 965019,
+          "transferSize": 965319,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/architecture-2-wall.png",
+          "encodedBodySize": 469368,
+          "transferSize": 469668,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/floor-2.png",
+          "encodedBodySize": 291935,
+          "transferSize": 292235,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/architecture-3-floor.png",
+          "encodedBodySize": 920616,
+          "transferSize": 920916,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/architecture-3-wall.png",
+          "encodedBodySize": 436353,
+          "transferSize": 436653,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/floor-3.png",
+          "encodedBodySize": 297241,
+          "transferSize": 297541,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/actors/enraged-transform.png",
+          "encodedBodySize": 6711,
+          "transferSize": 7011,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/actors/occult-actors.png",
+          "encodedBodySize": 990873,
+          "transferSize": 991173,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/actors/occult-actors.json",
+          "encodedBodySize": 4074,
+          "transferSize": 4374,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/p3/skills-v1.png",
+          "encodedBodySize": 69385,
+          "transferSize": 69685,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/p3/skills-v1.json",
+          "encodedBodySize": 592,
+          "transferSize": 892,
+          "initiatorType": "xmlhttprequest"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/p3/glyphs-v1.svg",
+          "encodedBodySize": 0,
+          "transferSize": 300,
+          "initiatorType": "other"
+        },
+        {
+          "name": "/a-new-game/assets/ui/hud-icons.svg",
+          "encodedBodySize": 0,
+          "transferSize": 300,
+          "initiatorType": "other"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/minimap/player.svg",
+          "encodedBodySize": 234,
+          "transferSize": 534,
+          "initiatorType": "image"
+        },
+        {
+          "name": "/a-new-game/assets/dungeon/minimap/entry.svg",
+          "encodedBodySize": 241,
+          "transferSize": 541,
+          "initiatorType": "image"
+        }
+      ],
+      "raf": {
+        "elapsedMs": 60007.3,
+        "frames": 7506,
+        "avgFps": 125.08478135160222,
+        "p95Ms": 8.100000000000364,
+        "maxMs": 10.100000000000364
+      }
+    }
+  },
+  "errors": []
+}

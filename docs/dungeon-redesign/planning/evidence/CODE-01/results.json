@@ -1,0 +1,340 @@
+{
+  "ticket": "DR-P1-CODE-01",
+  "revision": 1,
+  "date": "2026-11-18",
+  "sourceLFHashes": {
+    "src/game/dungeon/geometry.ts": "ca0fc281d48796fd399f72b65a4bd6f4c700cf2ec91aa5d4e14a5f747be76e89",
+    "src/game/dungeon/placement.ts": "edd4da626755fa11f04bfc2554bb5771bd76512046784094af78bd1806ade775",
+    "src/game/dungeon/random.ts": "b111e5b6fdc3d7a3777acd08e72162cc31d2a7a17b1f21b4553ad22b8e56a6fe",
+    "src/game/dungeon/roster.ts": "08cdf2a566b2768f3a7a15adcb840b5b2249a64f348ef080097900ee7dbc67dd",
+    "src/game/dungeon/world.ts": "e9b440a8d1d4865da44d93343f9c19aff25a656fccfd362bcade784798883372",
+    "src/game/config/dungeonSlots.ts": "a821045f4853a5a7c607139b58ba623b7a4968f70dca524d16c584c55329c597",
+    "tests/dungeon-world.test.mjs": "eecf1e87ba1e5b4bb67871f3ff8ec07a4e49a9a25f243ac837cf66905e2c655a",
+    "docs/dungeon-redesign/planning/locks/DR-P1_LOCK.json": "55b59dc14ed89f82eacca3d7331acac42adaea78a928f99e92a78135e01d4053"
+  },
+  "results": [
+    {
+      "caseId": "C00",
+      "seed": 808,
+      "input": "SPEC02_EXACT_ENCOUNTERS",
+      "N": 45,
+      "members": 644,
+      "routeD": 149.7921561087423,
+      "variant": 3,
+      "transform": 1,
+      "graphDigest": "591ce01baf5f810e10005857613ac3c4d69b2ed15b937ba9d485d2614a53fcba",
+      "budget": {
+        "totalKill": 661,
+        "totalElite": 80,
+        "mainKill": 598,
+        "mainElite": 80
+      },
+      "definitionDigest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+      "trace": {
+        "layoutHash": "7aafecc583e89289f58662711e114e45e78b0d5d22722837e96a3b433b37e60a",
+        "countHash": "811786ad1ae74adfdd20dd0372abaaebc6246e343aebd01da0bfc4c02bf0106c",
+        "rosterHash": "9a324cb9b4db5d47a79be0a50264426855aec5ca9141c666a9ea1e9f1a2c35a2",
+        "budgetHash": "0d4cc439f46f45eb42e878f523ea2db038cf00aac95ec609d65cdb9fa0dd2b07",
+        "attempts": [
+          {
+            "attempt": 0,
+            "anchorSeed": 3675215166,
+            "reason": null
+          }
+        ],
+        "encounterDrawCount": 823,
+        "anchorDrawCount": 19
+      }
+    },
+    {
+      "caseId": "C01",
+      "seed": 200,
+      "input": "SYNTHETIC_LEGAL_EXTREMA",
+      "N": 45,
+      "members": 405,
+      "routeD": 149,
+      "variant": 1,
+      "transform": 3,
+      "graphDigest": "44217504c7ea774dffe04602d37391a6dcafc38027c03c6cbffb998c14e306c7",
+      "budget": {
+        "totalKill": 422,
+        "totalElite": 80,
+        "mainKill": 359,
+        "mainElite": 80
+      },
+      "definitionDigest": "3f0883a41f48b68233214c878539fe069fd9c991ae039a3555aaaa4bbfd74afd",
+      "trace": {
+        "layoutHash": "0cf66a7024ae6f00873e0b6469afd9ac039e6a0b3b0c6346deacd6407e42eb7f",
+        "countHash": "811786ad1ae74adfdd20dd0372abaaebc6246e343aebd01da0bfc4c02bf0106c",
+        "rosterHash": "d2e2148543808743d7e3c16f7f9dbbcff11bfcca723b43f997cd611c43318915",
+        "budgetHash": "e475b11a9b3e5a35e952e38cecd43da9b7b177853f34a82d5b231fee4d31c56c",
+        "attempts": [
+          {
+            "attempt": 0,
+            "anchorSeed": 3054366824,
+            "reason": null
+          }
+        ],
+        "encounterDrawCount": 0,
+        "anchorDrawCount": 19
+      }
+    },
+    {
+      "caseId": "C02",
+      "seed": 304,
+      "input": "SYNTHETIC_LEGAL_EXTREMA",
+      "N": 55,
+      "members": 1045,
+      "routeD": 169,
+      "variant": 3,
+      "transform": 6,
+      "graphDigest": "eca38a21c73da3682a637c21858bb6f56c8702030c368f55c03b0521aa9ed90a",
+      "budget": {
+        "totalKill": 1075,
+        "totalElite": 140,
+        "mainKill": 923,
+        "mainElite": 140
+      },
+      "definitionDigest": "b85f1ec7fccbe6dd556bfadd2f69c6b250ea1e2d2fc1f53da70060799e76216c",
+      "trace": {
+        "layoutHash": "ad1110d6a44f1ed6bbd2035f812da5ec2867e42536fc8f168deb011ce84e8a20",
+        "countHash": "02d20bbd7e394ad5999a4cebabac9619732c343a4cac99470c03e23ba2bdc2bc",
+        "rosterHash": "28fcabb8e987b2b0d0a56582d36aa8bfce7dff9a8d3407ba279e0bf4ac402038",
+        "budgetHash": "ca965ed50d5deb7b8fba66733cea9c19b4a238b67c12371a089133629d87c0ca",
+        "attempts": [
+          {
+            "attempt": 0,
+            "anchorSeed": 3617235695,
+            "reason": null
+          }
+        ],
+        "encounterDrawCount": 0,
+        "anchorDrawCount": 21
+      }
+    },
+    {
+      "caseId": "C03",
+      "seed": 412,
+      "input": "SYNTHETIC_LEGAL_EXTREMA",
+      "N": 50,
+      "members": 950,
+      "routeD": 169,
+      "variant": 3,
+      "transform": 1,
+      "graphDigest": "1d984b5ae98e59d805a0d6239844bd36c79856a4064a9b8e923d6c0e48b22db1",
+      "budget": {
+        "totalKill": 991,
+        "totalElite": 190,
+        "mainKill": 858,
+        "mainElite": 190
+      },
+      "definitionDigest": "d39c86a90c49d8c6a24a6e266437d128707b181014225b2c89c877cf14faa62d",
+      "trace": {
+        "layoutHash": "fa634f75257ff264a02caba59a3931f044d05b30f8701991be85cae5e26c60aa",
+        "countHash": "1a6562590ef19d1045d06c4055742d38288e9e6dcd71ccde5cee80f1d5a774eb",
+        "rosterHash": "561d2f529edb2ac4b427894d087239bfb13297283e7d470be7ab84f0f5dc4ab0",
+        "budgetHash": "95520518f9494ac5949bf3d7144421884b9a1f21f047aa0d4ac1c9da03512469",
+        "attempts": [
+          {
+            "attempt": 0,
+            "anchorSeed": 1684934437,
+            "reason": null
+          }
+        ],
+        "encounterDrawCount": 0,
+        "anchorDrawCount": 21
+      }
+    },
+    {
+      "caseId": "C04",
+      "seed": 501,
+      "input": "SYNTHETIC_LEGAL_EXTREMA",
+      "N": 60,
+      "members": 1140,
+      "routeD": 189.7921561087423,
+      "variant": 3,
+      "transform": 5,
+      "graphDigest": "be26e64660c109be7a6468cc903e9979ea302513e2eee0d5251b709bcfcabea9",
+      "budget": {
+        "totalKill": 1177,
+        "totalElite": 170,
+        "mainKill": 1006,
+        "mainElite": 170
+      },
+      "definitionDigest": "cb5ef0ca1e7883f358b862dba20bd8363923b2f09c5dd3edb2f52a73f6d51a65",
+      "trace": {
+        "layoutHash": "7bb25904ed1b64708f9e218b48192dea32c429d1af6a2cc592f5fd818963c841",
+        "countHash": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9",
+        "rosterHash": "48807e87f121bf38ea0b7185282a2628e7ee3b807c0f7b20b27b5dbfbffb3b2f",
+        "budgetHash": "e16ae8fd22933faa5503fa382bda855248085b9984191af61558b3a4656de637",
+        "attempts": [
+          {
+            "attempt": 0,
+            "anchorSeed": 3976345634,
+            "reason": null
+          }
+        ],
+        "encounterDrawCount": 0,
+        "anchorDrawCount": 23
+      }
+    },
+    {
+      "caseId": "C05",
+      "seed": 605,
+      "input": "SYNTHETIC_LEGAL_EXTREMA",
+      "N": 55,
+      "members": 495,
+      "routeD": 169.7921561087423,
+      "variant": 3,
+      "transform": 2,
+      "graphDigest": "1c3e893f4783ae7ff44dbbe4a1e0a1de77d2bdf341e1933ff9a9e83a1f4d13e4",
+      "budget": {
+        "totalKill": 540,
+        "totalElite": 210,
+        "mainKill": 468,
+        "mainElite": 210
+      },
+      "definitionDigest": "d3fb2b7c2d3a619e2314d09711c4d003bd309a05ff4f19de419be350bdc68294",
+      "trace": {
+        "layoutHash": "dd1b65e2409d80c5dff9f3fc58a418b53c6d327b5344e74217a634e8d7b1c442",
+        "countHash": "02d20bbd7e394ad5999a4cebabac9619732c343a4cac99470c03e23ba2bdc2bc",
+        "rosterHash": "01614636146cc0fbe6b770452d0156d0fcf4d5cb7496944ecc50d5b5020c5643",
+        "budgetHash": "b69c8d2383a45395cd271510107cf62eb011a1355a7915f383731cf44ba19308",
+        "attempts": [
+          {
+            "attempt": 0,
+            "anchorSeed": 1413748699,
+            "reason": null
+          }
+        ],
+        "encounterDrawCount": 0,
+        "anchorDrawCount": 21
+      }
+    },
+    {
+      "caseId": "C06",
+      "seed": 740,
+      "input": "SYNTHETIC_LEGAL_EXTREMA",
+      "N": 70,
+      "members": 1330,
+      "routeD": 209.7921561087423,
+      "variant": 3,
+      "transform": 6,
+      "graphDigest": "280dd0006635b12c924b33177ebb86663b3e8414957117905ea2c9db98ce7d92",
+      "budget": {
+        "totalKill": 1437,
+        "totalElite": 348,
+        "mainKill": 1247,
+        "mainElite": 348
+      },
+      "definitionDigest": "ee0a00b7dbe0ffa5314cd078fcf56feb343ce4d683344aa989c8c3d06f534840",
+      "trace": {
+        "layoutHash": "e33e33fb0ca944790b54bf7c08650d89e42932149ff99b3b5a736d38bd896967",
+        "countHash": "ff5a1ae012afa5d4c889c50ad427aaf545d31a4fac04ffc1c4d03d403ba4250a",
+        "rosterHash": "32be4426d2bb6dece3316864010f85d77e400633daf6c29b45876844b1afaedd",
+        "budgetHash": "4c181d4bf90340ac519d90adf0191b88f0f84aae0f5526f7f21097785da22022",
+        "attempts": [
+          {
+            "attempt": 0,
+            "anchorSeed": 2511528859,
+            "reason": null
+          }
+        ],
+        "encounterDrawCount": 0,
+        "anchorDrawCount": 25
+      }
+    },
+    {
+      "caseId": "C07",
+      "seed": 800,
+      "input": "SYNTHETIC_LEGAL_EXTREMA",
+      "N": 70,
+      "members": 1750,
+      "routeD": 209.7921561087423,
+      "variant": 2,
+      "transform": 3,
+      "graphDigest": "1aa1970fbf26612c9c96d9ef5777817cb7969112dcd1ec76ae1032e717fb1a96",
+      "budget": {
+        "totalKill": 1919,
+        "totalElite": 584,
+        "mainKill": 1669,
+        "mainElite": 584
+      },
+      "definitionDigest": "a290abf2975e5d75dc91048841b8b16588d57b7cb28b67605c486f14aebde6d0",
+      "trace": {
+        "layoutHash": "99726ceea072b9921349a3b7287f849cbc6ede97887011b255955674b5642be3",
+        "countHash": "ff5a1ae012afa5d4c889c50ad427aaf545d31a4fac04ffc1c4d03d403ba4250a",
+        "rosterHash": "a1467c64737c61b9eb5d4fd97c858c6f76358c71d99be65a926d9fc56b0c0c63",
+        "budgetHash": "708e7f70c7f6c963d13a96d6de95a380d8fe78a3b9e0f067a6dfd897f9a66cee",
+        "attempts": [
+          {
+            "attempt": 0,
+            "anchorSeed": 3387103430,
+            "reason": null
+          }
+        ],
+        "encounterDrawCount": 0,
+        "anchorDrawCount": 25
+      }
+    },
+    {
+      "caseId": "C08",
+      "seed": 904,
+      "input": "SYNTHETIC_LEGAL_EXTREMA",
+      "N": 55,
+      "members": 955,
+      "routeD": 169,
+      "variant": 2,
+      "transform": 5,
+      "graphDigest": "1d984b5ae98e59d805a0d6239844bd36c79856a4064a9b8e923d6c0e48b22db1",
+      "budget": {
+        "totalKill": 1070,
+        "totalElite": 450,
+        "mainKill": 870,
+        "mainElite": 450
+      },
+      "definitionDigest": "877c5e0a04d909b064f32c356dce0791e77254edb1310caa14a6aa8ddfa2b97f",
+      "trace": {
+        "layoutHash": "b1fab1412facf11d3789e1ca220a5fe5266e1e3c87d7f5d46fee1615f642d965",
+        "countHash": "02d20bbd7e394ad5999a4cebabac9619732c343a4cac99470c03e23ba2bdc2bc",
+        "rosterHash": "980d19d50365bbade95e2e73cfaaa760fa037e58a239a81eb07f47f089c588e5",
+        "budgetHash": "4617dca7a3e6369be8ad9bc92051fe9b1474b3e7eac05f121f528bdfcbab01a8",
+        "attempts": [
+          {
+            "attempt": 0,
+            "anchorSeed": 1900549605,
+            "reason": null
+          }
+        ],
+        "encounterDrawCount": 0,
+        "anchorDrawCount": 21
+      }
+    }
+  ],
+  "browser": {
+    "engine": "Chrome headless, CDP emulation",
+    "cases": [
+      {
+        "width": 390,
+        "height": 844,
+        "language": "vi",
+        "coarse": true
+      },
+      {
+        "width": 1440,
+        "height": 1000,
+        "language": "en",
+        "coarse": false
+      }
+    ],
+    "bothDigests": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3"
+  },
+  "rejectionChecks": [
+    "INVALID_IDENTITY",
+    "INVALID_MODIFIER_SNAPSHOT",
+    "NO_PATH",
+    "INVALID_DENOMINATOR",
+    "ATTEMPTS_EXHAUSTED (16 × MEMBER_CLEARANCE)"
+  ],
+  "verification": "303/303 tests, typecheck, build PASS. 9/9 graphs, 8714 member records match. C01–08 inject roster only. No device playtest."
+}

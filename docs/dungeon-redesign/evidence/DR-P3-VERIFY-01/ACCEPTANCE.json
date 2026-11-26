@@ -1,0 +1,49 @@
+{
+  "milestone": "DR-P3",
+  "revision": 1,
+  "status": "ACCEPTED",
+  "approval": {
+    "quote": "duyệt tổng thể",
+    "date": "2026-11-21",
+    "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi ghi nhận duyệt bản sửa Tạm dừng và nêu DR-P3 đang chờ nghiệm thu tổng thể.",
+    "scope": "DR-P3_MILESTONE_REVISION_1"
+  },
+  "scope": "Lát cắt K-A trong fixture P3 trên world P1 rev2. Phạm vi gồm tám active, chín support, input/phân giải, build và thưởng mô phỏng, pose/VFX tích hợp, HUD/panel vi/en, dấu không tương thích, vòng hồi chiêu và bản sửa Tạm dừng tự mở.",
+  "lock": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P3_LOCK.json",
+    "sha256": "2cfb181524f23b5c62e5190ece8101a82aff6b9bea193564e2d4545d87e9f9b5",
+    "normalization": "lf"
+  },
+  "build": {
+    "branch": "codex/dungeon-skill-rework",
+    "worktreeBase": "dc16744c959d41e146fb1c4b4d1306c8d002520f",
+    "entry": "/a-new-game/?playtest=dungeon-p3&seed=808&rewardSeed=42&actions=field&touchPause=1",
+    "bundle": {
+      "path": "dist/assets/dungeonActionFixture-BJsTB3eF.js",
+      "sha256": "b1aa4f8f7d90d6ef068f0979812b010959ac170ac414f76c9b1d2b97b71e36cb"
+    }
+  },
+  "evidence": [
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/README.md",
+      "sha256": "71395855ce0421d57ae95aa1059e589d3c89c85324c4eb480c795bf818a93fcc",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/touch-pause.json",
+      "sha256": "ade418ee927367cb3ad12f64bae7ea628660ecd3469e465d75b9b17a30fc6039",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/repair.json",
+      "sha256": "c19c98ac5e1b900b67697494cb9015b82ea0f39cc1c1d110393e5f89e1673f1d",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/checks-repair.json",
+      "sha256": "0a63450d1738a8bbcea1b01548f87ce64063afdd3764323e18a63e5b24533bf8",
+      "normalization": "lf"
+    }
+  ],
+  "coverage": "Nguồn và giới hạn thiết bị theo báo cáo. Mẫu điện thoại và trình duyệt người dùng không được nêu. AI/charge bình, Boss production, lưu đĩa và expedition thuộc DR-P2/P4/P5/P6 theo contract."
+}

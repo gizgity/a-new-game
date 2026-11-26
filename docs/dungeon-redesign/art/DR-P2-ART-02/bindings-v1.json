@@ -1,0 +1,896 @@
+{
+  "revision": 1,
+  "atlas": "chain-warden-v1",
+  "bodyPivotPx": [
+    96,
+    132
+  ],
+  "bodyPivotNormalized": [
+    0.5,
+    0.6875
+  ],
+  "idleHeightWorldPx": 80,
+  "soleOffsetScreenPxAtZoom1": 8.8,
+  "projectile": {
+    "frame": "warden/projectile/hook-head",
+    "pivotNormalized": [
+      0.5,
+      0.5
+    ],
+    "defaultAngle": "east",
+    "worldDiameter": 25.6,
+    "position": "snapshot.head",
+    "tetherBodyOffsetsPx": {
+      "south": [
+        19,
+        -17
+      ],
+      "east": [
+        64,
+        -51
+      ],
+      "north": [
+        -14,
+        -96
+      ],
+      "west": [
+        -55,
+        -51
+      ]
+    }
+  },
+  "facings": {
+    "south": {
+      "idle": "warden/south/idle",
+      "move": "warden/south/move",
+      "hit": "warden/south/hit",
+      "death": "warden/south/death",
+      "actions": {
+        "sweep": {
+          "windup": "warden/south/sweep/windup",
+          "active": "warden/south/sweep/active",
+          "recovery": "warden/south/sweep/recovery"
+        },
+        "slam": {
+          "windup": "warden/south/slam/windup",
+          "active": "warden/south/slam/active",
+          "recovery": "warden/south/slam/recovery"
+        },
+        "hook": {
+          "windup": "warden/south/hook/windup",
+          "active": "warden/south/hook/active",
+          "recovery": "warden/south/hook/recovery"
+        }
+      }
+    },
+    "east": {
+      "idle": "warden/east/idle",
+      "move": "warden/east/move",
+      "hit": "warden/east/hit",
+      "death": "warden/east/death",
+      "actions": {
+        "sweep": {
+          "windup": "warden/east/sweep/windup",
+          "active": "warden/east/sweep/active",
+          "recovery": "warden/east/sweep/recovery"
+        },
+        "slam": {
+          "windup": "warden/east/slam/windup",
+          "active": "warden/east/slam/active",
+          "recovery": "warden/east/slam/recovery"
+        },
+        "hook": {
+          "windup": "warden/east/hook/windup",
+          "active": "warden/east/hook/active",
+          "recovery": "warden/east/hook/recovery"
+        }
+      }
+    },
+    "north": {
+      "idle": "warden/north/idle",
+      "move": "warden/north/move",
+      "hit": "warden/north/hit",
+      "death": "warden/north/death",
+      "actions": {
+        "sweep": {
+          "windup": "warden/north/sweep/windup",
+          "active": "warden/north/sweep/active",
+          "recovery": "warden/north/sweep/recovery"
+        },
+        "slam": {
+          "windup": "warden/north/slam/windup",
+          "active": "warden/north/slam/active",
+          "recovery": "warden/north/slam/recovery"
+        },
+        "hook": {
+          "windup": "warden/north/hook/windup",
+          "active": "warden/north/hook/active",
+          "recovery": "warden/north/hook/recovery"
+        }
+      }
+    },
+    "west": {
+      "idle": "warden/west/idle",
+      "move": "warden/west/move",
+      "hit": "warden/west/hit",
+      "death": "warden/west/death",
+      "actions": {
+        "sweep": {
+          "windup": "warden/west/sweep/windup",
+          "active": "warden/west/sweep/active",
+          "recovery": "warden/west/sweep/recovery"
+        },
+        "slam": {
+          "windup": "warden/west/slam/windup",
+          "active": "warden/west/slam/active",
+          "recovery": "warden/west/slam/recovery"
+        },
+        "hook": {
+          "windup": "warden/west/hook/windup",
+          "active": "warden/west/hook/active",
+          "recovery": "warden/west/hook/recovery"
+        }
+      }
+    }
+  },
+  "registrations": {
+    "warden/south/idle": {
+      "source": "body.png",
+      "crop": [
+        31,
+        18,
+        309,
+        261
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "scale": 0.32921811
+    },
+    "warden/south/move": {
+      "source": "body.png",
+      "crop": [
+        362,
+        18,
+        625,
+        263
+      ],
+      "pivot": [
+        0.52,
+        0.99
+      ],
+      "scale": 0.32921811
+    },
+    "warden/south/hit": {
+      "source": "body.png",
+      "crop": [
+        676,
+        8,
+        935,
+        259
+      ],
+      "pivot": [
+        0.51,
+        1
+      ],
+      "scale": 0.32921811
+    },
+    "warden/south/death": {
+      "source": "body.png",
+      "crop": [
+        989,
+        96,
+        1289,
+        270
+      ],
+      "pivot": [
+        0.47,
+        0.92
+      ],
+      "scale": 0.32921811
+    },
+    "warden/east/idle": {
+      "source": "body.png",
+      "crop": [
+        97,
+        306,
+        254,
+        556
+      ],
+      "pivot": [
+        0.49,
+        1
+      ],
+      "scale": 0.32
+    },
+    "warden/east/move": {
+      "source": "body.png",
+      "crop": [
+        369,
+        309,
+        591,
+        549
+      ],
+      "pivot": [
+        0.47,
+        1
+      ],
+      "scale": 0.32
+    },
+    "warden/east/hit": {
+      "source": "body.png",
+      "crop": [
+        703,
+        301,
+        936,
+        550
+      ],
+      "pivot": [
+        0.51,
+        1
+      ],
+      "scale": 0.32
+    },
+    "warden/east/death": {
+      "source": "body.png",
+      "crop": [
+        980,
+        390,
+        1300,
+        562
+      ],
+      "pivot": [
+        0.47,
+        0.91
+      ],
+      "scale": 0.32
+    },
+    "warden/north/idle": {
+      "source": "body.png",
+      "crop": [
+        41,
+        594,
+        295,
+        840
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "scale": 0.32520325
+    },
+    "warden/north/move": {
+      "source": "body.png",
+      "crop": [
+        366,
+        592,
+        618,
+        843
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "scale": 0.32520325
+    },
+    "warden/north/hit": {
+      "source": "body.png",
+      "crop": [
+        690,
+        585,
+        943,
+        841
+      ],
+      "pivot": [
+        0.5,
+        0.995
+      ],
+      "scale": 0.32520325
+    },
+    "warden/north/death": {
+      "source": "body.png",
+      "crop": [
+        976,
+        657,
+        1297,
+        828
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "scale": 0.32520325
+    },
+    "warden/west/idle": {
+      "source": "body.png",
+      "crop": [
+        63,
+        886,
+        256,
+        1146
+      ],
+      "pivot": [
+        0.55,
+        1
+      ],
+      "scale": 0.30769231
+    },
+    "warden/west/move": {
+      "source": "body.png",
+      "crop": [
+        374,
+        887,
+        598,
+        1145
+      ],
+      "pivot": [
+        0.53,
+        1
+      ],
+      "scale": 0.30769231
+    },
+    "warden/west/hit": {
+      "source": "body.png",
+      "crop": [
+        673,
+        877,
+        910,
+        1148
+      ],
+      "pivot": [
+        0.51,
+        1
+      ],
+      "scale": 0.30769231
+    },
+    "warden/west/death": {
+      "source": "body.png",
+      "crop": [
+        985,
+        974,
+        1297,
+        1148
+      ],
+      "pivot": [
+        0.48,
+        0.91
+      ],
+      "scale": 0.30769231
+    },
+    "warden/south/sweep/windup": {
+      "source": "sweep.png",
+      "crop": [
+        48,
+        23,
+        316,
+        303
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "scale": 0.31923384
+    },
+    "warden/south/sweep/active": {
+      "source": "sweep.png",
+      "crop": [
+        410,
+        44,
+        712,
+        303
+      ],
+      "pivot": [
+        0.39,
+        1
+      ],
+      "scale": 0.31923384
+    },
+    "warden/south/sweep/recovery": {
+      "source": "sweep.png",
+      "crop": [
+        764,
+        44,
+        1016,
+        321
+      ],
+      "pivot": [
+        0.5,
+        0.93
+      ],
+      "scale": 0.31923384
+    },
+    "warden/east/sweep/windup": {
+      "source": "sweep.png",
+      "crop": [
+        50,
+        364,
+        267,
+        656
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "scale": 0.29146022
+    },
+    "warden/east/sweep/active": {
+      "source": "sweep.png",
+      "crop": [
+        389,
+        380,
+        721,
+        656
+      ],
+      "pivot": [
+        0.33,
+        1
+      ],
+      "scale": 0.29146022
+    },
+    "warden/east/sweep/recovery": {
+      "source": "sweep.png",
+      "crop": [
+        780,
+        380,
+        1028,
+        655
+      ],
+      "pivot": [
+        0.47,
+        1
+      ],
+      "scale": 0.29146022
+    },
+    "warden/north/sweep/windup": {
+      "source": "sweep.png",
+      "crop": [
+        31,
+        705,
+        297,
+        985
+      ],
+      "pivot": [
+        0.51,
+        1
+      ],
+      "scale": 0.30557678
+    },
+    "warden/north/sweep/active": {
+      "source": "sweep.png",
+      "crop": [
+        367,
+        723,
+        732,
+        988
+      ],
+      "pivot": [
+        0.36,
+        1
+      ],
+      "scale": 0.30557678
+    },
+    "warden/north/sweep/recovery": {
+      "source": "sweep.png",
+      "crop": [
+        757,
+        723,
+        1048,
+        989
+      ],
+      "pivot": [
+        0.47,
+        1
+      ],
+      "scale": 0.30557678
+    },
+    "warden/west/sweep/windup": {
+      "source": "sweep.png",
+      "crop": [
+        79,
+        1042,
+        281,
+        1358
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "scale": 0.26509378
+    },
+    "warden/west/sweep/active": {
+      "source": "sweep.png",
+      "crop": [
+        347,
+        1065,
+        634,
+        1357
+      ],
+      "pivot": [
+        0.66,
+        1
+      ],
+      "scale": 0.26509378
+    },
+    "warden/west/sweep/recovery": {
+      "source": "sweep.png",
+      "crop": [
+        751,
+        1064,
+        1002,
+        1358
+      ],
+      "pivot": [
+        0.58,
+        1
+      ],
+      "scale": 0.26509378
+    },
+    "warden/south/slam/windup": {
+      "source": "slam.png",
+      "crop": [
+        58,
+        13,
+        318,
+        306
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "scale": 0.31383626
+    },
+    "warden/south/slam/active": {
+      "source": "slam.png",
+      "crop": [
+        393,
+        68,
+        672,
+        334
+      ],
+      "pivot": [
+        0.5,
+        0.9
+      ],
+      "scale": 0.31383626
+    },
+    "warden/south/slam/recovery": {
+      "source": "slam.png",
+      "crop": [
+        754,
+        71,
+        1028,
+        328
+      ],
+      "pivot": [
+        0.52,
+        0.95
+      ],
+      "scale": 0.31383626
+    },
+    "warden/east/slam/windup": {
+      "source": "slam.png",
+      "crop": [
+        91,
+        346,
+        280,
+        673
+      ],
+      "pivot": [
+        0.51,
+        1
+      ],
+      "scale": 0.291248
+    },
+    "warden/east/slam/active": {
+      "source": "slam.png",
+      "crop": [
+        397,
+        413,
+        648,
+        687
+      ],
+      "pivot": [
+        0.38,
+        0.93
+      ],
+      "scale": 0.291248
+    },
+    "warden/east/slam/recovery": {
+      "source": "slam.png",
+      "crop": [
+        762,
+        413,
+        1003,
+        680
+      ],
+      "pivot": [
+        0.4,
+        0.94
+      ],
+      "scale": 0.291248
+    },
+    "warden/north/slam/windup": {
+      "source": "slam.png",
+      "crop": [
+        54,
+        699,
+        298,
+        1011
+      ],
+      "pivot": [
+        0.52,
+        1
+      ],
+      "scale": 0.26434047
+    },
+    "warden/north/slam/active": {
+      "source": "slam.png",
+      "crop": [
+        387,
+        765,
+        679,
+        1013
+      ],
+      "pivot": [
+        0.43,
+        1
+      ],
+      "scale": 0.26434047
+    },
+    "warden/north/slam/recovery": {
+      "source": "slam.png",
+      "crop": [
+        753,
+        762,
+        1052,
+        1014
+      ],
+      "pivot": [
+        0.42,
+        1
+      ],
+      "scale": 0.26434047
+    },
+    "warden/west/slam/windup": {
+      "source": "slam.png",
+      "crop": [
+        99,
+        1049,
+        262,
+        1400
+      ],
+      "pivot": [
+        0.55,
+        1
+      ],
+      "scale": 0.26972808
+    },
+    "warden/west/slam/active": {
+      "source": "slam.png",
+      "crop": [
+        357,
+        1127,
+        649,
+        1395
+      ],
+      "pivot": [
+        0.65,
+        1
+      ],
+      "scale": 0.26972808
+    },
+    "warden/west/slam/recovery": {
+      "source": "slam.png",
+      "crop": [
+        736,
+        1128,
+        1028,
+        1394
+      ],
+      "pivot": [
+        0.63,
+        1
+      ],
+      "scale": 0.26972808
+    },
+    "warden/south/hook/windup": {
+      "source": "hook-windup-r2.png",
+      "crop": [
+        45,
+        31,
+        461,
+        425
+      ],
+      "pivot": [
+        0.55,
+        0.98
+      ],
+      "scale": 0.22560632
+    },
+    "warden/south/hook/active": {
+      "source": "hook-active-r2.png",
+      "crop": [
+        44,
+        28,
+        464,
+        421
+      ],
+      "pivot": [
+        0.55,
+        1
+      ],
+      "scale": 0.22078345,
+      "muzzleOffsetPx": [
+        19,
+        -17
+      ]
+    },
+    "warden/south/hook/recovery": {
+      "source": "hook.png",
+      "crop": [
+        752,
+        27,
+        1058,
+        305
+      ],
+      "pivot": [
+        0.49,
+        1
+      ],
+      "scale": 0.28776978
+    },
+    "warden/east/hook/windup": {
+      "source": "hook-windup-r2.png",
+      "crop": [
+        634,
+        51,
+        1263,
+        443
+      ],
+      "pivot": [
+        0.4,
+        1
+      ],
+      "scale": 0.21258503
+    },
+    "warden/east/hook/active": {
+      "source": "hook-active-r2.png",
+      "crop": [
+        630,
+        49,
+        1183,
+        445
+      ],
+      "pivot": [
+        0.43,
+        1
+      ],
+      "scale": 0.20934736,
+      "muzzleOffsetPx": [
+        64,
+        -51
+      ]
+    },
+    "warden/east/hook/recovery": {
+      "source": "hook.png",
+      "crop": [
+        785,
+        362,
+        1007,
+        667
+      ],
+      "pivot": [
+        0.48,
+        1
+      ],
+      "scale": 0.26315789
+    },
+    "warden/north/hook/windup": {
+      "source": "hook-windup-r2.png",
+      "crop": [
+        116,
+        533,
+        539,
+        1104
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "scale": 0.18680677
+    },
+    "warden/north/hook/active": {
+      "source": "hook-active-r2.png",
+      "crop": [
+        111,
+        587,
+        544,
+        1104
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "scale": 0.18870595,
+      "muzzleOffsetPx": [
+        -14,
+        -96
+      ]
+    },
+    "warden/north/hook/recovery": {
+      "source": "hook.png",
+      "crop": [
+        757,
+        709,
+        1046,
+        1002
+      ],
+      "pivot": [
+        0.51,
+        1
+      ],
+      "scale": 0.27210884
+    },
+    "warden/west/hook/windup": {
+      "source": "hook-windup-r2.png",
+      "crop": [
+        642,
+        664,
+        1231,
+        1082
+      ],
+      "pivot": [
+        0.65,
+        1
+      ],
+      "scale": 0.19215618
+    },
+    "warden/west/hook/active": {
+      "source": "hook-active-r2.png",
+      "crop": [
+        715,
+        660,
+        1232,
+        1083
+      ],
+      "pivot": [
+        0.58,
+        1
+      ],
+      "scale": 0.19103565,
+      "muzzleOffsetPx": [
+        -55,
+        -51
+      ]
+    },
+    "warden/west/hook/recovery": {
+      "source": "hook.png",
+      "crop": [
+        798,
+        1063,
+        1034,
+        1378
+      ],
+      "pivot": [
+        0.56,
+        1
+      ],
+      "scale": 0.25316456
+    },
+    "warden/projectile/hook-head": {
+      "source": "head.png",
+      "crop": [
+        473,
+        268,
+        1068,
+        749
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "scale": 0.03911612
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "browser": "Chrome/157.0.8103.80",
+  "seed": 808,
+  "frameGapMs": 100,
+  "results": [
+    {
+      "id": "A1",
+      "start": 116,
+      "before": 121,
+      "commit": 122,
+      "renderedAt": 127,
+      "hits": 1,
+      "hasCue": false,
+      "nextHasCue": false
+    },
+    {
+      "id": "A3",
+      "start": 116,
+      "before": 120,
+      "commit": 121,
+      "renderedAt": 126,
+      "hits": 5,
+      "hasCue": false,
+      "nextHasCue": false
+    },
+    {
+      "id": "A5",
+      "start": 116,
+      "before": 130,
+      "commit": 131,
+      "renderedAt": 136,
+      "hits": 5,
+      "hasCue": false,
+      "nextHasCue": false
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,122 @@
+{
+  "tool": "BUILT_IN_IMAGEGEN",
+  "task": "DR-P1-ART-01",
+  "date": "2026-11-17",
+  "model": "NOT_PROVIDED",
+  "seed": "NOT_PROVIDED",
+  "rights": "Project Q7A/Q7C and approved ENV inputs per existing provenance; generated outputs subject to service terms, no CC0/exclusivity/third-party claim.",
+  "calls": [
+    {
+      "id": "wall-sheet",
+      "prompt": "source/PROMPT_WALL.txt",
+      "inputs": [
+        "E:/XYZ/a-new-game/docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/guides/wall-guide.png",
+        "E:/XYZ/a-new-game/docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/source/wall-sheet.png",
+        "E:/XYZ/a-new-game/docs/q7c/runtime/after-crowd-390.png"
+      ],
+      "original": "C:\\Users\\trida\\.codex\\generated_images\\01a1e8ea-2386-7572-b793-6e3215848c2c\\exec-38f29081-56cc-47e7-84ab-7f3267e5dff4.png"
+    },
+    {
+      "id": "gate-sheet",
+      "prompt": "source/PROMPT_GATE.txt",
+      "inputs": [
+        "E:/XYZ/a-new-game/docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/guides/gate-guide.png",
+        "E:/XYZ/a-new-game/docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/source/gate-sheet.png",
+        "E:/XYZ/a-new-game/docs/q7c/runtime/after-crowd-390.png"
+      ],
+      "original": "C:\\Users\\trida\\.codex\\generated_images\\01a1e8ea-2386-7572-b793-6e3215848c2c\\exec-39c691f9-e36a-49f7-bd31-0638ac5ba164.png"
+    },
+    {
+      "id": "ground-sheet",
+      "prompt": "source/PROMPT_GROUND.txt",
+      "inputs": [
+        "E:/XYZ/a-new-game/docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/guides/ground-guide.png",
+        "E:/XYZ/a-new-game/docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/source/ground-sheet.png",
+        "E:/XYZ/a-new-game/docs/q7c/runtime/after-crowd-390.png"
+      ],
+      "original": "C:\\Users\\trida\\.codex\\generated_images\\01a1e8ea-2386-7572-b793-6e3215848c2c\\exec-76e07a11-c7b8-4ecc-ba22-db9f7c496451.png"
+    },
+    {
+      "id": "floor-1",
+      "prompt": "source/PROMPT_FLOOR-1.txt",
+      "inputs": [
+        "E:/XYZ/a-new-game/docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/source/floor-1.png",
+        "E:/XYZ/a-new-game/public/assets/arena/broken-seal-v2.webp",
+        "E:/XYZ/a-new-game/docs/q7c/runtime/after-crowd-390.png"
+      ],
+      "original": "C:\\Users\\trida\\.codex\\generated_images\\01a1e8ea-2386-7572-b793-6e3215848c2c\\exec-ec92aba5-9ad3-4c54-b141-277aa9995ba7.png"
+    },
+    {
+      "id": "floor-2",
+      "prompt": "source/PROMPT_FLOOR-2.txt",
+      "inputs": [
+        "E:/XYZ/a-new-game/docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/source/floor-2.png",
+        "E:/XYZ/a-new-game/public/assets/arena/broken-seal-v2.webp",
+        "E:/XYZ/a-new-game/docs/q7c/runtime/after-crowd-390.png"
+      ],
+      "original": "C:\\Users\\trida\\.codex\\generated_images\\01a1e8ea-2386-7572-b793-6e3215848c2c\\exec-2dc95886-27b8-4ab4-8c95-1b8cf957533e.png"
+    },
+    {
+      "id": "floor-3",
+      "prompt": "source/PROMPT_FLOOR-3.txt",
+      "inputs": [
+        "E:/XYZ/a-new-game/docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/source/floor-3.png",
+        "E:/XYZ/a-new-game/public/assets/arena/broken-seal-v2.webp",
+        "E:/XYZ/a-new-game/docs/q7c/runtime/after-crowd-390.png"
+      ],
+      "original": "C:\\Users\\trida\\.codex\\generated_images\\01a1e8ea-2386-7572-b793-6e3215848c2c\\exec-070b7ab8-1409-4b7a-aeb8-c36c185bfd84.png"
+    },
+    {
+      "id": "architecture-1-rejected-r1",
+      "prompt": "source/PROMPT_ARCHITECTURE-1.txt",
+      "inputs": [
+        "E:/XYZ/a-new-game/docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/guides/architecture-c01-guide.png",
+        "E:/XYZ/a-new-game/docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/source/architecture-1-c01.png",
+        "E:/XYZ/a-new-game/docs/q7c/runtime/after-crowd-390.png"
+      ],
+      "original": "C:\\Users\\trida\\.codex\\generated_images\\01a1e8ea-2386-7572-b793-6e3215848c2c\\exec-9665af4d-a46c-4dc2-a883-776972f03a8d.png",
+      "rejection": "Canvas1136x1385 differs1152:1248 guide; no export. Replaced by r2, no stretching."
+    },
+    {
+      "id": "architecture-1",
+      "prompt": "source/PROMPT_ARCHITECTURE-1-R2.txt",
+      "inputs": [
+        "E:/XYZ/a-new-game/docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/guides/architecture-c01-guide.png",
+        "E:/XYZ/a-new-game/docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/source/architecture-1-c01.png",
+        "E:/XYZ/a-new-game/docs/q7c/runtime/after-crowd-390.png"
+      ],
+      "original": "C:\\Users\\trida\\.codex\\generated_images\\01a1e8ea-2386-7572-b793-6e3215848c2c\\exec-f1f45e3a-e6a1-4b1f-97da-660d05a09ba7.png"
+    },
+    {
+      "id": "architecture-2-rejected-r1",
+      "prompt": "source/PROMPT_ARCHITECTURE-2.txt",
+      "inputs": [
+        "E:/XYZ/a-new-game/docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/guides/architecture-guide.png",
+        "E:/XYZ/a-new-game/docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/source/architecture-2.png",
+        "E:/XYZ/a-new-game/docs/q7c/runtime/after-crowd-390.png"
+      ],
+      "original": "C:\\Users\\trida\\.codex\\generated_images\\01a1e8ea-2386-7572-b793-6e3215848c2c\\exec-6dadbee0-ace9-4a2d-aa46-f10c165160cf.png",
+      "rejection": "Canvas1136x1385 differs1152:1248 guide; no export."
+    },
+    {
+      "id": "architecture-2",
+      "prompt": "source/PROMPT_ARCHITECTURE-2-R2.txt",
+      "inputs": [
+        "E:/XYZ/a-new-game/docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/guides/architecture-guide.png",
+        "E:/XYZ/a-new-game/docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/source/architecture-2.png",
+        "E:/XYZ/a-new-game/docs/q7c/runtime/after-crowd-390.png"
+      ],
+      "original": "C:\\Users\\trida\\.codex\\generated_images\\01a1e8ea-2386-7572-b793-6e3215848c2c\\exec-0d2c1132-c822-4d5b-9587-c5b11c781ade.png"
+    },
+    {
+      "id": "architecture-3",
+      "prompt": "source/PROMPT_ARCHITECTURE-3.txt",
+      "inputs": [
+        "E:/XYZ/a-new-game/docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/guides/architecture-guide.png",
+        "E:/XYZ/a-new-game/docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/source/architecture-3.png",
+        "E:/XYZ/a-new-game/docs/q7c/runtime/after-crowd-390.png"
+      ],
+      "original": "C:\\Users\\trida\\.codex\\generated_images\\01a1e8ea-2386-7572-b793-6e3215848c2c\\exec-44e8f7a6-618e-4275-9342-f0e321b722df.png"
+    }
+  ]
+}

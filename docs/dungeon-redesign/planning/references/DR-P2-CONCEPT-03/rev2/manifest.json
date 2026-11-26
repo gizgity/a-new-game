@@ -1,0 +1,182 @@
+{
+  "id": "DR-P2-FLASK-T01",
+  "revision": 2,
+  "task": "DR-P2-CONCEPT-03",
+  "date": "2026-11-22",
+  "status": "USER_VISUAL_APPROVED",
+  "approval": {
+    "quote": "ok duyệt",
+    "date": "2026-11-23",
+    "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi trình FLASK-T01 rev2.",
+    "scope": "Hai trạng thái mặt nút sẵn sàng và hóa đá xám của Bình, Chính, Phụ 1, Phụ 2 và Lướt trong FLASK-T01 rev2.",
+    "reviewedManifestSha256": "2722e6d706cc00b8be1f5983ab7033477b89f535f296d707df699d1d2c5e6183"
+  },
+  "supersedes": "Rev1 dùng dấu gạch trên icon bình, theo phản hồi user ngày 2026-11-22.",
+  "scope": "Mặt đá xám và chuyển trạng thái dùng được/chưa dùng được của cụm năm nút combat trên HUD P3. Trạng thái bình và cửa của rev1 được ghép cùng.",
+  "source": {
+    "tool": "ImageGen",
+    "model": null,
+    "seed": null,
+    "rights": "Service terms; concept only"
+  },
+  "capture": {
+    "head": "dc16744",
+    "dungeonSeed": 808,
+    "rewardSeed": 42,
+    "region": "M01",
+    "browser": "Chrome 157.0.8103.80 headless",
+    "dpr": 1
+  },
+  "inputs": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/manifest.json",
+      "sha256": "9c8cb455ffcea4733068a87dff66a175f63d9c7dc6a58c46b0bdaa0814601def",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/states.json",
+      "sha256": "1bd50943a6cddb8ce100a58c1be7f4739d11111eee1e9539e06d37f1ac0d276b",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/overlay.js",
+      "sha256": "a80a4aa3c793568151d1c2bb4e70264bc08c102350088aa7e997e85ccfc0838e",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/overlay.css",
+      "sha256": "c4ef8c660a9011f13e103f7e70234b3501eeee04b1f0bcfe4b8f1c7067c41874",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/specs/DR-P2_ENCOUNTERS.md",
+      "sha256": "bdd29b9b0c4aadff27ff4a9f8eec789c359a9f7addc8f1b536b690066a2408cc",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/specs/DR-P3_HUD_INPUT_DELTA.md",
+      "sha256": "df435785f68a9c558ae352c55b65b48dad522dcd0b8df15792e27533f0f7199e",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev4/images/M390-combat-v4.png",
+      "sha256": "cff98b3c322b496474d49193e35105725bbe53b0a2f6f8591fef498053b17915"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/flask-details.webp",
+      "sha256": "50274425da685a7ac5d4e5aae8f116f87a9d4ba0b34bbc2f763050d736539049"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/button-comparison.webp",
+      "sha256": "5987fa92cc197709eb1d6b817c628b0fc508e2b38d9302999a0683e75f11bdb1"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/capture.json",
+      "sha256": "22958e3f59f294605546758f2c48af4986765e82de0a5a1ed2411b54d03c3593",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/D1440-all.webp",
+      "sha256": "c292cc94295975ff4ff3487bddea639c5570d3aef0400156453c795450a7fb95"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/D1440-corners.webp",
+      "sha256": "170d56a37e99cceb5131129884d5d1e8b1fc578ef9403fb05627f8cd1586e6d3"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/D1440-mixed.webp",
+      "sha256": "644dd9796b3d4383a688e11cd44717e1505e3e9b0c2aa09ff3494a6ee31a86d0"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/D1440-ready.webp",
+      "sha256": "215a27f3e547913485268bf0b6611a44cbafb2870b7d53cb0ab4d0ef0e9229cc"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/desktop-comparison.webp",
+      "sha256": "82f466ce80432522a0915d111977af1438a751ff1c85f3a3360be4ecd3ba7a7a"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/L844-all.webp",
+      "sha256": "fda37c8706e2f05278cd348777a9a505a4ddcd35bf8362c163b56691b2ea7dc3"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/L844-mixed.webp",
+      "sha256": "a6c8a708a919ffa182a2d3505d640b108b94f30144d23c3ed67f265e6fa675c2"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/M320-all.webp",
+      "sha256": "3a1bc648bd2101b5a3fccd9809fdf80622619a47a9feae9ee9d1096baf5dc6ab"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/M320-mixed.webp",
+      "sha256": "515eb893a95c26fcfac8cb202d141d7c4b29fdf4cd4cf2cef0097299643f865d"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/M390-all.webp",
+      "sha256": "caa0d146dccd2571bea136c413b4352dd53c42fe489e56dca4d32bbeb62a6455"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/M390-corners.webp",
+      "sha256": "1a4736a1d086f25f7cfc7efd4b30230aea49f97543a8d8bd746cca13dc1ab3b9"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/M390-full.webp",
+      "sha256": "5ad2da9b2f4897e22f500bc700ef97fecbdd271b15ee0349c8a7b7cbcd06dc7c"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/M390-gray.webp",
+      "sha256": "bdf2d9806aa58bd56cfe9867c39a8e5a9c905a02324264200bf719fdb5bdac5f"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/M390-hot.webp",
+      "sha256": "b84cef9468b0ef671a87b481b8a3204bdbf9ed6228287393ff89b8aea8f88254"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/M390-mixed.webp",
+      "sha256": "54d106d7be665d32032b0a7e40fc05af2e3b30b5111c227ea986412dedde7168"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/M390-pending.webp",
+      "sha256": "75f24b2a7a6de103d9e294cdd8f2fe02e262d15ad242e0eb97aed92ce9742fb2"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/M390-ready.webp",
+      "sha256": "1114e1abca4faa145d6bf8f8842fba2d2c1b2f1019d45e0ea677d01557223a22"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/petrified.css",
+      "sha256": "da82273c99057bb2480188b9d1b328d1828af0e80b905d8cc8fc9813a37a5e40",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/petrified.js",
+      "sha256": "b58efa24cd218512278b8696de1414ebdf283956adf2bd4fec9cea280fdfd0a9",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/README.md",
+      "sha256": "23b7e33a64bf5591c343f88b983fdc541eb2911b3d28cdbd7b0e402da5883435",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/states.json",
+      "sha256": "f652a23abb2b7eba5aca587a3a227a0a48d4d94a4b9d2f556a3af67507af668f",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/stone-face.webp",
+      "sha256": "c6c117f0dd1166ceec6ca1b25ea876afd56b51e2df61a2af3c58579951dcad82"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/stone-prompt.json",
+      "sha256": "5b57f3a77376af426895c2bd0a949ab658af3dd574da267b9ca2b4da10f3a306",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/stone-source.png",
+      "sha256": "438fb92b4d27ddf874f107b86db35613007975e1c27b6f8a371d8b83f849e3a2"
+    }
+  ]
+}

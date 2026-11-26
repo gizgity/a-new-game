@@ -1,0 +1,679 @@
+{
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/157.0.8103.81",
+    "revision": "@889506582cb857405853ea070cac2e36fcf16534",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "jsVersion": "15.7.112.43"
+  },
+  "viewports": [
+    {
+      "width": 320,
+      "height": 720,
+      "touch": true,
+      "trace": {
+        "starts": [
+          {
+            "id": 1,
+            "cue": "blade",
+            "variant": 0,
+            "time": 0.14133333333333334,
+            "duration": 0.21773242630385486
+          },
+          {
+            "id": 2,
+            "cue": "blade",
+            "variant": 1,
+            "time": 0.952,
+            "duration": 0.21757369614512473
+          },
+          {
+            "id": 3,
+            "cue": "blade",
+            "variant": 2,
+            "time": 1.6613333333333333,
+            "duration": 0.21746031746031746
+          },
+          {
+            "id": 4,
+            "cue": "blade",
+            "variant": 0,
+            "time": 2.461333333333333,
+            "duration": 0.21773242630385486
+          }
+        ],
+        "stops": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "contexts": [
+          "suspended",
+          "running"
+        ],
+        "decode": [
+          {
+            "length": 1086532,
+            "rate": 48000,
+            "channels": 1
+          }
+        ],
+        "gain": [
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              0.22133333333333333
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              0.22133333333333333
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              1.0106666666666666
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              1.0106666666666666
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              1.68
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              1.68
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              1.68
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              1.68
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              1.7413333333333334
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              1.7413333333333334
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              1.7413333333333334
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              1.7413333333333334
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              2.152
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              2.152
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              2.501333333333333
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              2.501333333333333
+            ]
+          }
+        ],
+        "requests": [
+          "/a-new-game/assets/dungeon/p2/audio/combat-rev2.wav",
+          "/a-new-game/assets/dungeon/p2/audio/combat-rev2.json"
+        ]
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "trace": {
+        "starts": [
+          {
+            "id": 1,
+            "cue": "blade",
+            "variant": 0,
+            "time": 0.17066666666666666,
+            "duration": 0.21773242630385486
+          },
+          {
+            "id": 2,
+            "cue": "blade",
+            "variant": 1,
+            "time": 0.992,
+            "duration": 0.21757369614512473
+          },
+          {
+            "id": 3,
+            "cue": "blade",
+            "variant": 2,
+            "time": 1.6906666666666668,
+            "duration": 0.21746031746031746
+          },
+          {
+            "id": 4,
+            "cue": "blade",
+            "variant": 0,
+            "time": 2.44,
+            "duration": 0.21773242630385486
+          }
+        ],
+        "stops": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "contexts": [
+          "suspended",
+          "running"
+        ],
+        "decode": [
+          {
+            "length": 1086532,
+            "rate": 48000,
+            "channels": 1
+          }
+        ],
+        "gain": [
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              0.24
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              0.24
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              1.04
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              1.04
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              1.7013333333333334
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              1.7013333333333334
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              1.7013333333333334
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              1.7013333333333334
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              1.76
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              1.76
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              1.76
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              1.76
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              2.1413333333333333
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              2.1413333333333333
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              2.48
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              2.48
+            ]
+          }
+        ],
+        "requests": [
+          "/a-new-game/assets/dungeon/p2/audio/combat-rev2.wav",
+          "/a-new-game/assets/dungeon/p2/audio/combat-rev2.json"
+        ]
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "touch": true,
+      "trace": {
+        "starts": [
+          {
+            "id": 1,
+            "cue": "blade",
+            "variant": 0,
+            "time": 0.18133333333333335,
+            "duration": 0.21773242630385486
+          },
+          {
+            "id": 2,
+            "cue": "blade",
+            "variant": 1,
+            "time": 1.0106666666666666,
+            "duration": 0.21757369614512473
+          },
+          {
+            "id": 3,
+            "cue": "blade",
+            "variant": 2,
+            "time": 1.7013333333333334,
+            "duration": 0.21746031746031746
+          },
+          {
+            "id": 4,
+            "cue": "blade",
+            "variant": 0,
+            "time": 2.4506666666666668,
+            "duration": 0.21773242630385486
+          }
+        ],
+        "stops": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "contexts": [
+          "suspended",
+          "running"
+        ],
+        "decode": [
+          {
+            "length": 1086532,
+            "rate": 48000,
+            "channels": 1
+          }
+        ],
+        "gain": [
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              0.25066666666666665
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              0.25066666666666665
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              1.0613333333333332
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              1.0613333333333332
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              1.72
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              1.72
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              1.72
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              1.72
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              1.7813333333333334
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              1.7813333333333334
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              1.7813333333333334
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              1.7813333333333334
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              2.1706666666666665
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              2.1706666666666665
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              2.48
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              2.48
+            ]
+          }
+        ],
+        "requests": [
+          "/a-new-game/assets/dungeon/p2/audio/combat-rev2.wav",
+          "/a-new-game/assets/dungeon/p2/audio/combat-rev2.json"
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "touch": false,
+      "trace": {
+        "starts": [
+          {
+            "id": 1,
+            "cue": "blade",
+            "variant": 0,
+            "time": 0.17066666666666666,
+            "duration": 0.21773242630385486
+          },
+          {
+            "id": 2,
+            "cue": "blade",
+            "variant": 1,
+            "time": 0.9706666666666667,
+            "duration": 0.21757369614512473
+          },
+          {
+            "id": 3,
+            "cue": "blade",
+            "variant": 2,
+            "time": 1.64,
+            "duration": 0.21746031746031746
+          },
+          {
+            "id": 4,
+            "cue": "blade",
+            "variant": 0,
+            "time": 2.3706666666666667,
+            "duration": 0.21773242630385486
+          }
+        ],
+        "stops": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "contexts": [
+          "running",
+          "running"
+        ],
+        "decode": [
+          {
+            "length": 1086532,
+            "rate": 48000,
+            "channels": 1
+          }
+        ],
+        "gain": [
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              0.2
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              0.2
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              0.9706666666666667
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              0.9706666666666667
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              1.68
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              1.68
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              1.68
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              1.68
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              1.6906666666666668
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              1.6906666666666668
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              1.6906666666666668
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              1.6906666666666668
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              2.1013333333333333
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              2.1013333333333333
+            ]
+          },
+          {
+            "method": "cancelScheduledValues",
+            "args": [
+              2.4
+            ]
+          },
+          {
+            "method": "setValueAtTime",
+            "args": [
+              1,
+              2.4
+            ]
+          }
+        ],
+        "requests": [
+          "/a-new-game/assets/dungeon/p2/audio/combat-rev2.wav",
+          "/a-new-game/assets/dungeon/p2/audio/combat-rev2.json"
+        ]
+      }
+    }
+  ],
+  "isolation": {
+    "dungeon-p3": {
+      "packRequests": 0,
+      "p2CueStarts": 0,
+      "boot": true
+    },
+    "arena": {
+      "packRequests": 0,
+      "p2CueStarts": 0,
+      "boot": true
+    }
+  }
+}

@@ -1,0 +1,325 @@
+{
+  "browser": "Chrome/157.0.8103.80",
+  "width": 680,
+  "height": 390,
+  "fps": 30,
+  "cases": [
+    {
+      "name": "A1",
+      "frames": 43,
+      "seconds": 1.4333333333333333,
+      "bytes": 225426,
+      "viewport": {
+        "w": 844,
+        "h": 390
+      },
+      "player": {
+        "x": 1408,
+        "y": 617.6666666666667
+      },
+      "seed": 808,
+      "zoom": 1.015625,
+      "commit": {
+        "tick": 142,
+        "type": "commit",
+        "id": "A1",
+        "cast": 1,
+        "origin": {
+          "x": 1408,
+          "y": 617.6666666666667
+        },
+        "zone": "dungeon",
+        "direction": {
+          "x": 0.9999999999999953,
+          "y": -9.767955139688427e-8
+        }
+      },
+      "castPose": {
+        "texture": "occult-actors",
+        "frame": "player/east/idle",
+        "x": 1408,
+        "y": 460.25000000000006
+      },
+      "path": "motion/A1.webm",
+      "sha256": "d416f5d5138c7713a12091ddce017c5d8b82eadd2c1f25154212e8bbe83c9c0d"
+    },
+    {
+      "name": "A2",
+      "frames": 47,
+      "seconds": 1.5666666666666667,
+      "bytes": 250878,
+      "viewport": {
+        "w": 844,
+        "h": 390
+      },
+      "player": {
+        "x": 1408,
+        "y": 617.6666666666667
+      },
+      "seed": 808,
+      "zoom": 1.015625,
+      "commit": {
+        "tick": 137,
+        "type": "commit",
+        "id": "A2",
+        "cast": 1,
+        "origin": {
+          "x": 1408,
+          "y": 617.6666666666667
+        },
+        "zone": "dungeon",
+        "direction": {
+          "x": 0,
+          "y": -1
+        }
+      },
+      "castPose": {
+        "texture": "occult-actors",
+        "frame": "player/north/idle",
+        "x": 1408,
+        "y": 460.25000000000006
+      },
+      "path": "motion/A2.webm",
+      "sha256": "a3bc505b5362da43dc4f7227485706510dbea2c6c9f0e68a2a457f4bb13787c9"
+    },
+    {
+      "name": "A3",
+      "frames": 42,
+      "seconds": 1.4,
+      "bytes": 228145,
+      "viewport": {
+        "w": 844,
+        "h": 390
+      },
+      "player": {
+        "x": 1408,
+        "y": 617.6666666666667
+      },
+      "seed": 808,
+      "zoom": 1.015625,
+      "commit": {
+        "tick": 140,
+        "type": "commit",
+        "id": "A3",
+        "cast": 1,
+        "origin": {
+          "x": 1408,
+          "y": 617.6666666666667
+        },
+        "zone": "dungeon",
+        "direction": {
+          "x": 0.9999999999999964,
+          "y": -8.595804843025659e-8
+        }
+      },
+      "castPose": {
+        "texture": "occult-actors",
+        "frame": "player/east/idle",
+        "x": 1408,
+        "y": 460.25000000000006
+      },
+      "path": "motion/A3.webm",
+      "sha256": "11cc7777c67d98b37acc0d80957ff943dae70b3fd68d6b57757ae19c774b7c78"
+    },
+    {
+      "name": "A4",
+      "frames": 64,
+      "seconds": 2.1333333333333333,
+      "bytes": 404607,
+      "viewport": {
+        "w": 844,
+        "h": 390
+      },
+      "player": {
+        "x": 1408,
+        "y": 617.6666666666667
+      },
+      "seed": 808,
+      "zoom": 1.015625,
+      "commit": {
+        "tick": 142,
+        "type": "commit",
+        "id": "A4",
+        "cast": 1,
+        "origin": {
+          "x": 1408,
+          "y": 617.6666666666667
+        },
+        "zone": "dungeon",
+        "direction": {
+          "x": 0.9999980960684226,
+          "y": 0.0019513737545523455
+        }
+      },
+      "castPose": {
+        "texture": "occult-actors",
+        "frame": "player/east/idle",
+        "x": 1408,
+        "y": 460.25000000000006
+      },
+      "path": "motion/A4.webm",
+      "sha256": "82937fcc38950889e78911d72b0b7987bda9a955c2f9e886442c2976236553bb"
+    },
+    {
+      "name": "A5",
+      "frames": 53,
+      "seconds": 1.7666666666666666,
+      "bytes": 268191,
+      "viewport": {
+        "w": 844,
+        "h": 390
+      },
+      "player": {
+        "x": 1408,
+        "y": 617.6666666666667
+      },
+      "seed": 808,
+      "zoom": 1.015625,
+      "commit": {
+        "tick": 192,
+        "type": "commit",
+        "id": "A5",
+        "cast": 1,
+        "origin": {
+          "x": 1408,
+          "y": 617.6666666666667
+        },
+        "zone": "dungeon",
+        "point": {
+          "x": 1496,
+          "y": 617.9021261430423
+        },
+        "slot": 1,
+        "cooldownUntil": 612
+      },
+      "castPose": {
+        "texture": "occult-actors",
+        "frame": "player/south/idle",
+        "x": 1408,
+        "y": 460.25000000000006
+      },
+      "path": "motion/A5.webm",
+      "sha256": "35c968d0a265af55edfc136e6a4f41e9ce686b87ee944051747b032ab024b5aa"
+    },
+    {
+      "name": "A6",
+      "frames": 165,
+      "seconds": 5.5,
+      "bytes": 817308,
+      "viewport": {
+        "w": 844,
+        "h": 390
+      },
+      "player": {
+        "x": 1408,
+        "y": 617.6666666666667
+      },
+      "seed": 808,
+      "zoom": 1.015625,
+      "commit": {
+        "tick": 182,
+        "type": "commit",
+        "id": "A6",
+        "cast": 1,
+        "origin": {
+          "x": 1408,
+          "y": 617.6666666666667
+        },
+        "zone": "dungeon",
+        "point": {
+          "x": 1484,
+          "y": 617.9020332071877
+        },
+        "slot": 0,
+        "cooldownUntil": 782
+      },
+      "castPose": {
+        "texture": "occult-actors",
+        "frame": "player/south/idle",
+        "x": 1408,
+        "y": 460.25000000000006
+      },
+      "path": "motion/A6.webm",
+      "sha256": "8fb18e3b7f4394c984bebde8d20d89122c3a69f17b60d02b669c42e048c9b57d"
+    },
+    {
+      "name": "A7",
+      "frames": 123,
+      "seconds": 4.1,
+      "bytes": 607377,
+      "viewport": {
+        "w": 844,
+        "h": 390
+      },
+      "player": {
+        "x": 1408,
+        "y": 617.6666666666667
+      },
+      "seed": 808,
+      "zoom": 1.015625,
+      "commit": {
+        "tick": 135,
+        "type": "commit",
+        "id": "A7",
+        "cast": 1,
+        "origin": {
+          "x": 1408,
+          "y": 617.6666666666667
+        },
+        "zone": "dungeon",
+        "slot": 0,
+        "cooldownUntil": 855
+      },
+      "castPose": {
+        "texture": "occult-actors",
+        "frame": "player/south/idle",
+        "x": 1408,
+        "y": 460.25000000000006
+      },
+      "path": "motion/A7.webm",
+      "sha256": "742df34f1a445cc3a4a5f345aea744c769b2ae39edf7d6cdab6088d28e3c3407"
+    },
+    {
+      "name": "A8",
+      "frames": 203,
+      "seconds": 6.766666666666667,
+      "bytes": 898849,
+      "viewport": {
+        "w": 844,
+        "h": 390
+      },
+      "player": {
+        "x": 1408,
+        "y": 617.6666666666667
+      },
+      "seed": 808,
+      "zoom": 1.015625,
+      "commit": {
+        "tick": 186,
+        "type": "commit",
+        "id": "A8",
+        "cast": 1,
+        "origin": {
+          "x": 1408,
+          "y": 617.6666666666667
+        },
+        "zone": "dungeon",
+        "point": {
+          "x": 1481,
+          "y": 617.9020332071877
+        },
+        "slot": 0,
+        "cooldownUntil": 906
+      },
+      "castPose": {
+        "texture": "occult-actors",
+        "frame": "player/south/idle",
+        "x": 1408,
+        "y": 460.25000000000006
+      },
+      "path": "motion/A8.webm",
+      "sha256": "fffe30dd015a304c5495ccf6b2eedd6d7658880a2b4587f4de5707d7b986add7"
+    }
+  ],
+  "errors": []
+}

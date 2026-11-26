@@ -1,0 +1,110 @@
+{
+  "browser": "Chrome/157.0.8103.80",
+  "fixture": "P1 rev2, seed 808. Vite + read-only sprite probe. Starting position is centered in the entry room before each input trial.",
+  "before": [
+    {
+      "label": "desktop-east",
+      "direction": "east",
+      "poses": [
+        "move"
+      ],
+      "transitions": 0,
+      "distance": 125.67,
+      "bobMin": 0,
+      "stopped": true
+    },
+    {
+      "label": "touch-portrait",
+      "direction": "south",
+      "poses": [
+        "move"
+      ],
+      "transitions": 0,
+      "distance": 125.67,
+      "bobMin": 0,
+      "stopped": true
+    }
+  ],
+  "after": [
+    {
+      "label": "desktop-east",
+      "direction": "east",
+      "poses": [
+        "idle",
+        "move"
+      ],
+      "transitions": 3,
+      "distance": 130,
+      "bobMin": -1.1982231437712585,
+      "stopped": true
+    },
+    {
+      "label": "desktop-west",
+      "direction": "west",
+      "poses": [
+        "idle",
+        "move"
+      ],
+      "transitions": 3,
+      "distance": 125.67,
+      "bobMin": -1.1943050890984068,
+      "stopped": true
+    },
+    {
+      "label": "desktop-north",
+      "direction": "north",
+      "poses": [
+        "idle",
+        "move"
+      ],
+      "transitions": 3,
+      "distance": 125.67,
+      "bobMin": -1.1943050890984068,
+      "stopped": true
+    },
+    {
+      "label": "desktop-south",
+      "direction": "south",
+      "poses": [
+        "idle",
+        "move"
+      ],
+      "transitions": 3,
+      "distance": 125.67,
+      "bobMin": -1.1943050890984068,
+      "stopped": true
+    },
+    {
+      "label": "touch-portrait",
+      "direction": "south",
+      "poses": [
+        "idle",
+        "move"
+      ],
+      "transitions": 3,
+      "distance": 125.67,
+      "bobMin": -1.1965411360620237,
+      "stopped": true
+    },
+    {
+      "label": "touch-landscape",
+      "direction": "south",
+      "poses": [
+        "idle",
+        "move"
+      ],
+      "transitions": 3,
+      "distance": 125.67,
+      "bobMin": -1.1943050890984068,
+      "stopped": true
+    },
+    {
+      "label": "pause / resume / wall / reset",
+      "pause": true,
+      "freshInput": true,
+      "blocked": true,
+      "reset": true
+    }
+  ],
+  "pageErrors": []
+}

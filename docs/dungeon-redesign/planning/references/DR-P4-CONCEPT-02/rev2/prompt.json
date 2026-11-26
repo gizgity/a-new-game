@@ -1,0 +1,130 @@
+{
+  "taskId": "DR-P4-CONCEPT-02",
+  "revision": 2,
+  "concept": "Ấn Truy",
+  "status": "AWAITING USER VISUAL APPROVAL",
+  "tool": "built-in ImageGen",
+  "model": "not provided by tool",
+  "seed": "not provided by tool",
+  "rights": "Generated output is subject to the applicable service terms; no CC0 or exclusivity claim.",
+  "referenceInputs": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/seal-binder-v1.png",
+      "sha256": "181ac38713d05ba5bac0730abfa06190a40bccf1f34c05963a4d7cb1581fbd1d",
+      "use": "Keep the three-slab Seal Binder identity from rev1."
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/void-archer-v1.png",
+      "sha256": "4ecc66c305dfbac8d549c901c08c28512e411fec5c6e507ac9fafd88216aa5f5",
+      "use": "Approved enemy material/detail reference."
+    },
+    {
+      "path": "docs/q7c/source/player-production-v1.png",
+      "sha256": "eb81ece6ee5704e6934bd6ec67ee6ebff1f0e89a65673b8bea679a9202662ca5",
+      "use": "Approved Q7C actor style and scale reference."
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P2-MILESTONE-REVIEW/M390-add.webp",
+      "sha256": "de78e420e37e4a54e695581c1842adb3031a0d228eee58cb2ead38fcd783e09e",
+      "use": "Actual P2 Warden room and add scene reference."
+    }
+  ],
+  "generations": [
+    {
+      "asset": "binder-closed-rise.png",
+      "pose": "Khép / Bay lên",
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/rev2/binder-closed-rise.png",
+      "sha256": "9b08d2acf4c4920562b53529a94c04acae4d93341758debbfff19d8b2a42ff99",
+      "generationId": "01a217e8-4c1c-7731-8004-58948627f18d",
+      "traceName": "exec-e9cdbe11-c359-4fa4-8fdd-7c244a176af5.png",
+      "imagegenInputs": [
+        { "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/seal-binder-v1.png", "sha256": "181ac38713d05ba5bac0730abfa06190a40bccf1f34c05963a4d7cb1581fbd1d" },
+        { "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/void-archer-v1.png", "sha256": "4ecc66c305dfbac8d549c901c08c28512e411fec5c6e507ac9fafd88216aa5f5" },
+        { "path": "docs/q7c/source/player-production-v1.png", "sha256": "eb81ece6ee5704e6934bd6ec67ee6ebff1f0e89a65673b8bea679a9202662ca5" },
+        { "path": "docs/dungeon-redesign/evidence/DR-P2-MILESTONE-REVIEW/M390-add.webp", "sha256": "de78e420e37e4a54e695581c1842adb3031a0d228eee58cb2ead38fcd783e09e" }
+      ],
+      "exactPrompt": "Create one standalone game-art source asset: Seal Binder ascending pose. Preserve the exact identity and three-slab pale stone seal with dark obsidian bevels and small vermilion inlay from the supplied Seal Binder reference. Show the whole floating seal lifted clearly upward, lower point visible, slight top-down three-quarter read, crisp deliberate pixel-art rendering consistent with the supplied Chain Warden and player references. Separate character silhouette, no floor, no shadow, no aura, no telegraph, no UI, no text, no extra pieces, no frame border, no contact with other actors. Transparent background, centered, generous clear padding, single isolated pose, production-source quality. Do not create a sprite sheet or composite board. Keep material palette restrained and lighting stable; no bloom or fog."
+    },
+    {
+      "asset": "binder-slam.png",
+      "pose": "Giáng",
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/rev2/binder-slam.png",
+      "sha256": "88cf20f767fe021d0b3202575b881de83b7006322e55f1d03c86ae911c9028b7",
+      "generationId": "01a217e8-4c1c-7731-8004-58948627f18d",
+      "traceName": "exec-a57323be-d9c7-421a-a2bd-cd42b128a6bf.png",
+      "imagegenInputs": [
+        { "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/seal-binder-v1.png", "sha256": "181ac38713d05ba5bac0730abfa06190a40bccf1f34c05963a4d7cb1581fbd1d" },
+        { "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/void-archer-v1.png", "sha256": "4ecc66c305dfbac8d549c901c08c28512e411fec5c6e507ac9fafd88216aa5f5" },
+        { "path": "docs/q7c/source/player-production-v1.png", "sha256": "eb81ece6ee5704e6934bd6ec67ee6ebff1f0e89a65673b8bea679a9202662ca5" },
+        { "path": "docs/dungeon-redesign/evidence/DR-P2-MILESTONE-REVIEW/M390-add.webp", "sha256": "de78e420e37e4a54e695581c1842adb3031a0d228eee58cb2ead38fcd783e09e" }
+      ],
+      "exactPrompt": "Create one standalone game-art source asset: Seal Binder descending slam pose. Preserve the exact three-slab pale stone seal, obsidian bevels, small vermilion inlay and overall proportions from the supplied Seal Binder reference. Show the whole seal accelerating downward point-first, all three slabs aligned and readable, top-down three-quarter game view, crisp deliberate pixel-art consistent with supplied Chain Warden and Player art. Keep the entire silhouette inside frame with clear padding. Transparent background. No floor, no baked shadow, no impact burst, no aura, no telegraph ring, no debris, no text, no border, no collage or sprite sheet. Stable restrained light, no bloom/fog."
+    },
+    {
+      "asset": "binder-open.png",
+      "pose": "Mở ngang · vành kép / thập tự ấn",
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/rev2/binder-open.png",
+      "sha256": "6fe1aef6572a55ddddd7b57bc01dcf365b275dc46aa582e003b1bc38583db0ce",
+      "generationId": "01a217e8-4c1c-7731-8004-58948627f18d",
+      "traceName": "exec-225040d6-a435-4d3a-bc3b-ce409ad223ee.png",
+      "imagegenInputs": [
+        { "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/seal-binder-v1.png", "sha256": "181ac38713d05ba5bac0730abfa06190a40bccf1f34c05963a4d7cb1581fbd1d" },
+        { "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/void-archer-v1.png", "sha256": "4ecc66c305dfbac8d549c901c08c28512e411fec5c6e507ac9fafd88216aa5f5" },
+        { "path": "docs/q7c/source/player-production-v1.png", "sha256": "eb81ece6ee5704e6934bd6ec67ee6ebff1f0e89a65673b8bea679a9202662ca5" },
+        { "path": "docs/dungeon-redesign/evidence/DR-P2-MILESTONE-REVIEW/M390-add.webp", "sha256": "de78e420e37e4a54e695581c1842adb3031a0d228eee58cb2ead38fcd783e09e" }
+      ],
+      "exactPrompt": "Create one standalone game-art source asset: the same three-stone-slab Seal Binder from the reference, in a visibly stuck/pressed-down pose. The Binder remains ONLY a floating stone mechanism made of exactly three ivory stone plates, dark bevels, central dark diamond core, and thin vermilion inlays. Keep all three slabs hovering together very low and slightly tilted as if jammed; do not add any creature, body, face, limbs, clothing, fabric, chain, hand, leg, debris, or extra object. No red seal underneath (that is a separate decal asset). Preserve identity, silhouette and material detail from the supplied Binder reference. Keep the entire object inside frame with generous transparent padding. No ground, no shadow, no glow, no fog, no motion streaks, no text, no border, no sheet or collage. Match its original painterly 3D-rendered source treatment; don't pixelate or redesign.",
+      "note": "The tool returned the Binder opened horizontally; user explicitly assigned this retained output as binder-open.png. The exact submitted prompt is preserved above."
+    },
+    {
+      "asset": "binder-stuck.png",
+      "pose": "Kẹt",
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/rev2/binder-stuck.png",
+      "sha256": "96935204e574ced9fbb92a9b09ac2508f2337195a3efa58606258d6247d33d87",
+      "generationId": "01a217e8-4c1c-7731-8004-58948627f18d",
+      "traceName": "exec-7462b44d-00db-46ee-b9fa-218cefe89254.png",
+      "imagegenInputs": [
+        { "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/rev2/binder-closed-rise.png", "sha256": "9b08d2acf4c4920562b53529a94c04acae4d93341758debbfff19d8b2a42ff99" },
+        { "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/seal-binder-v1.png", "sha256": "181ac38713d05ba5bac0730abfa06190a40bccf1f34c05963a4d7cb1581fbd1d" },
+        { "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/void-archer-v1.png", "sha256": "4ecc66c305dfbac8d549c901c08c28512e411fec5c6e507ac9fafd88216aa5f5" },
+        { "path": "docs/q7c/source/player-production-v1.png", "sha256": "eb81ece6ee5704e6934bd6ec67ee6ebff1f0e89a65673b8bea679a9202662ca5" },
+        { "path": "docs/dungeon-redesign/evidence/DR-P2-MILESTONE-REVIEW/M390-add.webp", "sha256": "de78e420e37e4a54e695581c1842adb3031a0d228eee58cb2ead38fcd783e09e" }
+      ],
+      "exactPrompt": "Create one isolated transparent PNG concept sprite of the CURSEBREAK Seal Binder in a stuck pose. The Binder is only a floating stone seal mechanism made of exactly three pale stone slabs and its pointed lower obsidian nib, based on the attached closed Binder source. It has driven its pointed nib down into a small vermilion seal mark and is jammed: three stone plates slightly misaligned with one or two visible hairline fractures; the central dark diamond core gives a small crisp vermilion flash. Top-down three-quarter game view, same identity and palette as the attached Binder and consistent visual language with the approved Chain Warden and Player references. Absolutely no person, humanoid, armor, hands, arms, legs, head, face, torso, clothing, cape, chain, organic creature, or added actor. No ground plane; only the Binder mechanism. No glow haze, bloom, shadow, fog, debris, motion streaks, text, border, sprite sheet, or collage. True transparent background with clean alpha, centered object and enough padding."
+    },
+    {
+      "asset": "seal-mark.png",
+      "pose": "Ấn tích",
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/rev2/seal-mark.png",
+      "sha256": "99b4d1d942953e38d235ae07b0c568ffe1d53bcb0632c247493f5bf5fa541dda",
+      "generationId": "01a217e8-4c1c-7731-8004-58948627f18d",
+      "traceName": "exec-56112d04-0c72-4d4b-ba7d-c41197b07cfe.png",
+      "imagegenInputs": [
+        { "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/rev2/binder-closed-rise.png", "sha256": "9b08d2acf4c4920562b53529a94c04acae4d93341758debbfff19d8b2a42ff99" },
+        { "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/seal-binder-v1.png", "sha256": "181ac38713d05ba5bac0730abfa06190a40bccf1f34c05963a4d7cb1581fbd1d" },
+        { "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/void-archer-v1.png", "sha256": "4ecc66c305dfbac8d549c901c08c28512e411fec5c6e507ac9fafd88216aa5f5" },
+        { "path": "docs/q7c/source/player-production-v1.png", "sha256": "eb81ece6ee5704e6934bd6ec67ee6ebff1f0e89a65673b8bea679a9202662ca5" },
+        { "path": "docs/dungeon-redesign/evidence/DR-P2-MILESTONE-REVIEW/M390-add.webp", "sha256": "de78e420e37e4a54e695581c1842adb3031a0d228eee58cb2ead38fcd783e09e" }
+      ],
+      "exactPrompt": "Create a single isolated Seal Binder floor-imprint decal as a transparent PNG, designed to remain legible when rendered 48 px wide. Show a crisp top-down three-quarter, near-flat vermilion stamp mark: a clearly defined compact geometric seal with a sharp square outer frame partly broken at corners, a smaller circle or diamond ring inside, and a few bold short strokes inspired by the Binder's three-slab symbols. Flat pigment only, saturated dark vermilion with one lighter red edge pixel band; hard clean edges and clear negative spaces. No blur, no soft edges, no glow, no halo, no bloom, no shadow, no haze, no lighting. No floor tile or background; only the stamp decal, with true transparent alpha outside the design. No Binder, actors, text, UI, border, contact sheet, or additional objects. Match the supplied Binder red mark and restrained occult geometry."
+    }
+  ],
+  "rejected": [
+    {
+      "generationId": "01a217e8-4c1c-7731-8004-58948627f18d",
+      "traceName": "exec-66a93c8e-3ac6-44a8-a6ee-c7b37777e104.png",
+      "reason": "Rejected: generated a humanoid body beneath the stone mechanism; outside the requested three-slab-only identity.",
+      "exactPrompt": "Create one standalone game-art source asset: Seal Binder trapped and pinned down after a failed slam, using the exact three-slab pale stone seal with dark obsidian bevels and small vermilion inlay from the supplied Seal Binder reference. The three stone slabs are visibly compressed into a low, stuck pose, with the central slab resting on a small existing vermilion floor-seal mark represented only as a subtle red line beneath the pointed base. Keep the Binder recognizable and its proportions close to reference, top-down three-quarter view, crisp pixel-art consistent with supplied Chain Warden and Player. Transparent background; no floor plane, no broad aura, no glow, no sparks, no chains, no motion streaks, no debris, no text, no border, no collage or sprite sheet. The source should read as the pose only with clean silhouette and generous padding."
+    },
+    {
+      "generationId": "01a217e8-4c1c-7731-8004-58948627f18d",
+      "traceName": "exec-a6e6f102-e79e-4069-8bfd-e9698b8bbcf3.png",
+      "reason": "Rejected: soft red halo and blur; failed transparent-albedo requirement for the decal."
+    },
+    {
+      "generationId": "01a217e8-4c1c-7731-8004-58948627f18d",
+      "traceName": "exec-8fe1cef3-eda8-44e4-8151-10eb4dd71632.png",
+      "reason": "Rejected: the result remained soft/blurred and did not provide clean alpha transparency."
+    }
+  ]
+}

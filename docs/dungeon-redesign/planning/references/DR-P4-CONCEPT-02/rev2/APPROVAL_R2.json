@@ -1,0 +1,54 @@
+{
+  "task": "DR-P4-CONCEPT-02",
+  "target": "DR-P4-BINDER-T01",
+  "revision": 2,
+  "status": "APPROVED",
+  "approval": {
+    "quote": "ok, concept đã duyệt",
+    "date": "2026-11-26",
+    "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi chốt concept sheet rev2 Seal Binder.",
+    "scope": "Tạo hình Seal Binder rev2 Ấn Truy: năm pose Khép/Bay lên, Giáng, Mở, Kẹt và decal Ấn tích trong concept-sheet.png; hướng trận theo DIRECTION.md. Concept-only, không mockup theo chỉ dẫn user."
+  },
+  "reviewedArtifacts": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/rev2/concept-sheet.png",
+      "sha256": "bf0bc3c230a800e40c6000d282a79aef127b8c7131e82987da8ccaece8600f33"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/rev2/README.md",
+      "sha256": "c855b220e13febfe3bfb0818fe2a577368fc8543b5d4b6e6417f4dfb624b7f74",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/rev2/prompt.json",
+      "sha256": "b596d60877140556f23dd3eb996036efa5992e83c64b9110a9ce728abce71f77",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/rev2/DIRECTION.md",
+      "sha256": "985706fc4afb94ffad88e8d53ba8dd4306851d0f2ec67039d820e47720f46dd7",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/rev2/binder-closed-rise.png",
+      "sha256": "9b08d2acf4c4920562b53529a94c04acae4d93341758debbfff19d8b2a42ff99"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/rev2/binder-slam.png",
+      "sha256": "88cf20f767fe021d0b3202575b881de83b7006322e55f1d03c86ae911c9028b7"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/rev2/binder-open.png",
+      "sha256": "6fe1aef6572a55ddddd7b57bc01dcf365b275dc46aa582e003b1bc38583db0ce"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/rev2/binder-stuck.png",
+      "sha256": "96935204e574ced9fbb92a9b09ac2508f2337195a3efa58606258d6247d33d87"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/rev2/seal-mark.png",
+      "sha256": "99b4d1d942953e38d235ae07b0c568ffe1d53bcb0632c247493f5bf5fa541dda"
+    }
+  ],
+  "limits": "Thông số chiến đấu thuộc SPEC delta K-B §2.6 và lock DR-P4. Sprite vẽ bằng code theo chỉ dẫn user cho ART-02, cần $design-decision nếu thay quy tắc art. Nghiệm thu gameplay thuộc playtest runtime."
+}

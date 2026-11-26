@@ -1,0 +1,106 @@
+{
+  "tool": "BUILT_IN_IMAGEGEN",
+  "selected": [
+    {
+      "id": "wall-sheet",
+      "prompt": "PROMPT_WALL.txt",
+      "inputs": [
+        "guides/wall-guide.png",
+        "../../DR-P1-CONCEPT-01/v1/source/inventory-v1.png",
+        "../../../../../q7c/runtime/after-crowd-390.png"
+      ]
+    },
+    {
+      "id": "gate-sheet",
+      "prompt": "PROMPT_GATE.txt",
+      "inputs": [
+        "guides/gate-guide.png",
+        "../../DR-P1-CONCEPT-01/v1/source/inventory-v1.png",
+        "../../../../../q7c/runtime/after-crowd-390.png"
+      ]
+    },
+    {
+      "id": "ground-sheet",
+      "prompt": "PROMPT_GROUND.txt",
+      "inputs": [
+        "guides/ground-guide.png",
+        "../../DR-P1-CONCEPT-01/v1/source/inventory-v1.png",
+        "../../../../../q7c/runtime/after-crowd-390.png"
+      ]
+    },
+    {
+      "id": "architecture-1",
+      "prompt": "PROMPT_ARCHITECTURE-1.txt",
+      "inputs": [
+        "guides/architecture-guide.png",
+        "../../DR-P1-CONCEPT-01/v1/source/inventory-v1.png",
+        "../../DR-P1-CONCEPT-01/v1/source/variant-materials-v1.png",
+        "../../../../../q7c/runtime/after-crowd-390.png"
+      ]
+    },
+    {
+      "id": "architecture-2",
+      "prompt": "PROMPT_ARCHITECTURE-2.txt",
+      "inputs": [
+        "guides/architecture-guide.png",
+        "../../DR-P1-CONCEPT-01/v1/source/inventory-v1.png",
+        "../../DR-P1-CONCEPT-01/v1/source/variant-materials-v1.png",
+        "../../../../../q7c/runtime/after-crowd-390.png"
+      ]
+    },
+    {
+      "id": "architecture-3",
+      "prompt": "PROMPT_ARCHITECTURE-3.txt",
+      "inputs": [
+        "guides/architecture-guide.png",
+        "../../DR-P1-CONCEPT-01/v1/source/inventory-v1.png",
+        "../../DR-P1-CONCEPT-01/v1/source/variant-materials-v1.png",
+        "../../../../../q7c/runtime/after-crowd-390.png"
+      ]
+    },
+    {
+      "id": "floor-1",
+      "prompt": "PROMPT_FLOOR-1.txt",
+      "inputs": [
+        "../../DR-P1-CONCEPT-01/v1/source/variant-materials-v1.png",
+        "../../../../../../public/assets/arena/broken-seal-v2.webp",
+        "../../../../../q7c/runtime/after-crowd-390.png"
+      ]
+    },
+    {
+      "id": "floor-2",
+      "prompt": "PROMPT_FLOOR-2.txt",
+      "inputs": [
+        "../../DR-P1-CONCEPT-01/v1/source/variant-materials-v1.png",
+        "../../../../../../public/assets/arena/broken-seal-v2.webp",
+        "../../../../../q7c/runtime/after-crowd-390.png"
+      ]
+    },
+    {
+      "id": "floor-3",
+      "prompt": "PROMPT_FLOOR-3.txt",
+      "inputs": [
+        "../../DR-P1-CONCEPT-01/v1/source/variant-materials-v1.png",
+        "../../../../../../public/assets/arena/broken-seal-v2.webp",
+        "../../../../../q7c/runtime/after-crowd-390.png"
+      ]
+    },
+    {
+      "id": "architecture-1-c01",
+      "prompt": "PROMPT_ARCHITECTURE-1-C01-B.txt",
+      "inputs": [
+        "guides/architecture-c01-guide.png",
+        "../../../../../q7c/runtime/after-crowd-390.png"
+      ],
+      "rejected": "source/architecture-1-c01-rejected-a.png",
+      "rejection": "AttemptA copied Image2 geometry; replaced by B using guide+Q7C only. No spec/geometry changed to justify failed output."
+    }
+  ],
+  "model": "NOT_PROVIDED",
+  "seed": "NOT_PROVIDED",
+  "generationDates": [
+    "2026-11-16",
+    "2026-11-17"
+  ],
+  "rights": "Project approved Q7A/Q7C image inputs per provenance; generated outputs subject to service terms; no third-party/CC0/exclusivity claim. ENV V1 supporting concept direction approved for further generation only."
+}

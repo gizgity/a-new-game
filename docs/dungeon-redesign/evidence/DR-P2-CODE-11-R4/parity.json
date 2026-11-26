@@ -1,0 +1,36 @@
+{
+  "baseline": {
+    "frames": 6043,
+    "sha256": "b8c008d7c4e5fc41d168a632cbd1d8d62e1bd467aea76d457a41f1cb78093376",
+    "status": "victory",
+    "gate": "cleared",
+    "cueCounts": {},
+    "boundaries": []
+  },
+  "candidate": {
+    "frames": 6043,
+    "sha256": "b8c008d7c4e5fc41d168a632cbd1d8d62e1bd467aea76d457a41f1cb78093376",
+    "status": "victory",
+    "gate": "cleared",
+    "cueCounts": {
+      "blast": 14,
+      "blade": 143,
+      "cut": 140,
+      "hurt": 67
+    },
+    "boundaries": [
+      {
+        "tick": 4625,
+        "entry": true,
+        "verdict": false,
+        "cues": []
+      },
+      {
+        "tick": 6042,
+        "entry": false,
+        "verdict": true,
+        "cues": []
+      }
+    ]
+  }
+}

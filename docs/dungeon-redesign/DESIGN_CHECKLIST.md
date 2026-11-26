@@ -1,8 +1,8 @@
 # Dungeon redesign — checklist trước implementation
 
-Task: DUNGEON-BRAINSTORM-01 · Revision 73 · 2026-11-14.
+Task: DUNGEON-BRAINSTORM-01 · Revision 74 · 2026-11-16.
 
-Đọc nhanh: [RESUME.md](RESUME.md). Giữ đầy đủ Q01–Q61/C01–C10;Q61 thu hồi. User yêu cầu phần còn thiếu ở dạng câu hỏi để kiểm tra: [REVIEW_QUEUE.md](REVIEW_QUEUE.md) có12mụcR01–R12. [Bản V1](REVIEW_V1.md) đã được duyệt12/12qua “all y”, R12 amended tại C09; không còn câu review baseline chờ duyệt. C07 đính chính câu trả lời “0” của agent; không hỏi lại contract đã chốt hoặc tự sinh thêm quiz. Cosmetic ngoài scope, chưa implementation.
+Đọc nhanh: [RESUME.md](RESUME.md). Giữ đầy đủ Q01–Q61/C01–C11;Q61 thu hồi. User yêu cầu phần còn thiếu ở dạng câu hỏi để kiểm tra: [REVIEW_QUEUE.md](REVIEW_QUEUE.md) có12mụcR01–R12. [Bản V1](REVIEW_V1.md) đã được duyệt12/12qua “all y”, R12 amended tại C09; không còn câu review baseline chờ duyệt. C07 đính chính câu trả lời “0” của agent; không hỏi lại contract đã chốt hoặc tự sinh thêm quiz. Cosmetic ngoài scope, chưa implementation.
 Trạng thái: APPROVED DESIGN BASELINE; setup planning workflow, detailed specs NOT_LOCKED, chưa quyền implementation.
 Nguồn: hội thoại hiện tại, không permalink. User yêu cầu “đồng ý, list các vấn đề còn tồn đọng để clear hết trước khi bắt đầu”.
 
@@ -928,3 +928,13 @@ Nguồn: user, hội thoại hiện tại không permalink. Nguyên văn:
 - Task DUNGEON-PLAN-FLOW-02: tools/process+tests+docs, user cho push branch rồi shutdown một lần. Giữ diff package-lock trước task, không runtime/assets/main/Pages/DDR/Bible.
 
 NEXT ACTION SAU BÀN GIAO: user gọi $dungeon-planning next trong session mới; agent chạy selector và thực hiện đúng một bước sửa/planning được chọn, không quay lại global-lock packet làm gate.
+
+
+### C11 — Next phải bám planning order/dependencies P0 (2026-11-16)
+
+- User hỏi: **“p0 đã có thứ tự planning đề xuất, chỉ gọi next thì có follow thứ tự đó k”**. Agent kiểm actual và nhận lỗi: P0 đã duyệt P1→P3→P2→P4→P5→P6, nhưng FLOW-02 lặp JSON theo P1→P2→P3. User giao **“làm đi”** sau proposal sửa selector/metadata để dùng nguồn P0 đã duyệt. Nguồn hội thoại hiện tại không permalink.
+- Task DUNGEON-PLAN-FLOW-03 chỉ correction tooling: orderSource bind path/revision/normalized-LF hash/approval của P0 rev1; đọc §6 và kiểm producer/consumer §5. Registry reorder cho dễ đọc nhưng không là authority; array đảo vẫn không đổi tuyến. Nguồn missing/stale/duplicate/thiếu ID hoặc order trái dependency trả repair_progress + prompt sửa, không silent fallback hoặc tự đổi approved order.
+- Giữ C10: plan→lock→implement→user acceptance từng milestone, một bước/next; không phục hồi global gate từ prose P0 lịch sử. Giữ task deps/lock/visual/playtest/repair gates; không sửa P0/P1/S1 hoặc tiến độ/approval từng milestone. Đây không là lock hoặc approval mới cho game.
+- Dry-run vẫn DR-P1/repair_planning với gap C10-P1-FLOW; chỉ kiểm tool trong session này, chưa thực hiện task migration P1 hoặc mở P3. Lệnh push/shutdown của session trước là một lần, không thực hiện từ request correction này. Không DDR/Bible/runtime/art/dependency mới; package-lock có trước giữ nguyên.
+
+NEXT ACTION: user gọi $dungeon-planning next ở session mới; selector theo P0 và agent làm một bước hợp lệ, không hỏi lại thứ tự đã duyệt.

@@ -1,0 +1,115 @@
+{
+  "delayedDecodeAndDefeat": {
+    "boundary": {
+      "tick": 54,
+      "entry": false,
+      "mode": "defeat",
+      "before": 0,
+      "after": 0,
+      "queued": [
+        "hurt"
+      ],
+      "hurt": true
+    },
+    "starts": [
+      {
+        "when": 0.72,
+        "offset": 0,
+        "duration": 0.21773242630385486
+      },
+      {
+        "when": 0.7413333333333333,
+        "offset": 11.30281179138322,
+        "duration": 0.3385487528344671
+      }
+    ],
+    "silence": {
+      "phase": "defeat",
+      "tick": 54,
+      "before": 1,
+      "after": 0
+    }
+  },
+  "replay": {
+    "mid": {
+      "tick": 1565,
+      "phase": "draft",
+      "silence": {
+        "phase": "draft",
+        "tick": 1565,
+        "before": 2,
+        "after": 0
+      },
+      "started": 97
+    },
+    "terminal": {
+      "boundary": [
+        {
+          "tick": 4625,
+          "entry": true,
+          "mode": "playing",
+          "before": 0,
+          "after": 0,
+          "queued": [],
+          "hurt": false
+        },
+        {
+          "tick": 6042,
+          "entry": false,
+          "mode": "silent",
+          "before": 0,
+          "after": 0,
+          "queued": [],
+          "hurt": false
+        }
+      ],
+      "states": [
+        {
+          "phase": "paused",
+          "tick": 7,
+          "before": 0,
+          "after": 0
+        },
+        {
+          "phase": "paused",
+          "tick": -1,
+          "before": 0,
+          "after": 0
+        },
+        {
+          "phase": "loading",
+          "tick": -1,
+          "before": 0,
+          "after": 0
+        },
+        {
+          "phase": "loading",
+          "tick": -1,
+          "before": 0,
+          "after": 0
+        },
+        {
+          "phase": "draft",
+          "tick": 1565,
+          "before": 2,
+          "after": 0
+        },
+        {
+          "phase": "playing",
+          "tick": 4625,
+          "before": 0,
+          "after": 0
+        },
+        {
+          "phase": "draft",
+          "tick": 6042,
+          "before": 0,
+          "after": 0
+        }
+      ],
+      "phase": "draft",
+      "starts": 364
+    },
+    "final": "victory"
+  }
+}

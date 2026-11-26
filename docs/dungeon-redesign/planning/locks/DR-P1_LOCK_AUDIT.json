@@ -1,0 +1,40 @@
+{
+  "task": "DR-P1-LOCK-01",
+  "revision": 1,
+  "date": "2026-11-17",
+  "status": "PASS_SPEC_LOCK_PACKAGE",
+  "technicalOnly": true,
+  "hashProofsChecked": 1430,
+  "referencedJSONsInspected": 66,
+  "localLinksChecked": 349,
+  "markdownFilesChecked": 30,
+  "tasks": 17,
+  "dependencyEdges": 34,
+  "requiredSpecs": 8,
+  "approvedTargets": 3,
+  "unresolvedFailures": [],
+  "historicalPathResolutions": [
+    {
+      "manifest": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/manifest-v2.json",
+      "field": "card",
+      "originalPath": "docs/combat-v2/tasks/DR-P1-CONCEPT-02.md",
+      "expectedSha256": "28a8a4e41f4c41151f9bff744b36f8195f5f5a14b3723d534a733d8d7d59af5f",
+      "resolvedSnapshot": "docs/combat-v2/tasks/DR-P1-CONCEPT-02_R2_HISTORY.md",
+      "status": "EXACT_ARCHIVED_HASH_MATCH"
+    }
+  ],
+  "semanticAudit": "DR-P1_LOCK_REVIEW.md§2–6; exact content read and compared, not inferred solely from file/hash status.",
+  "snapshotPlanEqualsCurrentAtReview": true,
+  "approvedArtifactsChanged": false,
+  "specGeometryChanged": false,
+  "runtime": "NOT_CHECKED",
+  "gameBuildTypecheckTests": "NOT_RUN_DOCS_ONLY",
+  "userSpecLockApproval": null,
+  "productionAuthorization": false,
+  "limitations": [
+    "Hash equality proves identity, not visual/runtime correctness.",
+    "One exact legacy V2 card path resolved to existing rev2 snapshot; original manifests unchanged.",
+    "No active/visible density, dodge space, combat, save/device/FPS acceptance.",
+    "This pre-seal audit does not self-hash or include mutable workflow statuses as locked design."
+  ]
+}

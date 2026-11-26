@@ -1,0 +1,421 @@
+{
+  "browser": "Chrome/157.0.8103.80",
+  "seed": 808,
+  "rewardSeed": 42,
+  "loadout": "field",
+  "cases": [
+    {
+      "name": "01A incompatible then valid vi",
+      "viewport": [
+        320,
+        720
+      ],
+      "touch": true,
+      "glyph": {
+        "x": 36,
+        "y": 551.5,
+        "width": 18,
+        "height": 18
+      },
+      "mark": {
+        "x": 59,
+        "y": 553.5,
+        "width": 14,
+        "height": 14
+      },
+      "markBorder": "1px",
+      "slash": "matrix(0.707107, -0.707107, 0.707107, 0.707107, 0, 0)",
+      "warning": "Hỗ trợ không tương thích với kỹ năng.",
+      "bind": "/a-new-game/assets/dungeon/p3/glyphs-v1.svg#p3",
+      "confirming": false,
+      "buildRevBefore": 1,
+      "afterValid": 2
+    },
+    {
+      "name": "01A incompatible then valid en",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "touch": false,
+      "glyph": {
+        "x": 418,
+        "y": 696.5,
+        "width": 18,
+        "height": 18
+      },
+      "mark": {
+        "x": 441,
+        "y": 698.5,
+        "width": 14,
+        "height": 14
+      },
+      "markBorder": "1px",
+      "slash": "matrix(0.707107, -0.707107, 0.707107, 0.707107, 0, 0)",
+      "warning": "This support is incompatible with the skill.",
+      "bind": "/a-new-game/assets/dungeon/p3/glyphs-v1.svg#p3",
+      "confirming": false,
+      "buildRevBefore": 1,
+      "afterValid": 2
+    },
+    {
+      "name": "01B cooldown lifecycle M390",
+      "viewport": [
+        390,
+        844
+      ],
+      "touch": true,
+      "clock": "manual frame stepping, DOM activation for pause/resume and Auto",
+      "before": {
+        "key": "aux1",
+        "box": {
+          "x": 274,
+          "y": 670,
+          "width": 46,
+          "height": 46
+        },
+        "seconds": "Phụ 1",
+        "hidden": true,
+        "remaining": null,
+        "glyph": "a6",
+        "background": "none",
+        "pointerEvents": "none",
+        "arcInset": "4px",
+        "autoHidden": true,
+        "autoInset": null,
+        "autoAnimation": null
+      },
+      "startCooldown": {
+        "tick": 133,
+        "remaining": 1,
+        "hud": {
+          "key": "aux1",
+          "box": {
+            "x": 274,
+            "y": 670,
+            "width": 46,
+            "height": 46
+          },
+          "seconds": "10 giây",
+          "hidden": false,
+          "remaining": 1,
+          "glyph": "a6",
+          "background": "conic-gradient(rgb(228, 251, 255) 100%, rgba(193, 209, 218, 0.22) 0deg)",
+          "pointerEvents": "none",
+          "arcInset": "4px",
+          "autoHidden": true,
+          "autoInset": null,
+          "autoAnimation": null
+        }
+      },
+      "halfway": {
+        "tick": 433,
+        "remaining": 0.5,
+        "hud": {
+          "key": "aux1",
+          "box": {
+            "x": 274,
+            "y": 670,
+            "width": 46,
+            "height": 46
+          },
+          "seconds": "5 giây",
+          "hidden": false,
+          "remaining": 0.5,
+          "glyph": "a6",
+          "background": "conic-gradient(rgb(228, 251, 255) 50%, rgba(193, 209, 218, 0.22) 0deg)",
+          "pointerEvents": "none",
+          "arcInset": "4px",
+          "autoHidden": true,
+          "autoInset": null,
+          "autoAnimation": null
+        }
+      },
+      "frozen": {
+        "tick": 433,
+        "remaining": 0.5,
+        "hud": {
+          "key": "aux1",
+          "box": {
+            "x": 274,
+            "y": 670,
+            "width": 46,
+            "height": 46
+          },
+          "seconds": "5 giây",
+          "hidden": false,
+          "remaining": 0.5,
+          "glyph": "a6",
+          "background": "conic-gradient(rgb(228, 251, 255) 50%, rgba(193, 209, 218, 0.22) 0deg)",
+          "pointerEvents": "none",
+          "arcInset": "4px",
+          "autoHidden": true,
+          "autoInset": null,
+          "autoAnimation": null
+        }
+      },
+      "end": {
+        "tick": 733,
+        "remaining": 0,
+        "hud": {
+          "key": "aux1",
+          "box": {
+            "x": 274,
+            "y": 670,
+            "width": 46,
+            "height": 46
+          },
+          "seconds": "Phụ 1",
+          "hidden": true,
+          "remaining": 0.0016666666666666668,
+          "glyph": "a6",
+          "background": "conic-gradient(rgb(228, 251, 255) 0.166667%, rgba(193, 209, 218, 0.22) 0deg)",
+          "pointerEvents": "none",
+          "arcInset": "4px",
+          "autoHidden": true,
+          "autoInset": null,
+          "autoAnimation": null
+        }
+      },
+      "main": {
+        "key": "main",
+        "box": {
+          "x": 316,
+          "y": 720,
+          "width": 64,
+          "height": 64
+        },
+        "seconds": "0,4 giây",
+        "hidden": false,
+        "remaining": 0.8333333333333335,
+        "glyph": "shoot",
+        "background": "conic-gradient(rgb(228, 251, 255) 83.3333%, rgba(193, 209, 218, 0.22) 0deg)",
+        "pointerEvents": "none",
+        "arcInset": "4px",
+        "autoHidden": false,
+        "autoInset": "0px",
+        "autoAnimation": "p3-auto-orbit"
+      }
+    },
+    {
+      "name": "01B cooldown lifecycle D1440",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "touch": false,
+      "clock": "manual frame stepping, DOM activation for pause/resume and Auto",
+      "before": {
+        "key": "aux1",
+        "box": {
+          "x": 1242,
+          "y": 944,
+          "width": 46,
+          "height": 46
+        },
+        "seconds": "Q",
+        "hidden": true,
+        "remaining": null,
+        "glyph": "a6",
+        "background": "none",
+        "pointerEvents": "none",
+        "arcInset": "4px",
+        "autoHidden": true,
+        "autoInset": null,
+        "autoAnimation": null
+      },
+      "startCooldown": {
+        "tick": 132,
+        "remaining": 1,
+        "hud": {
+          "key": "aux1",
+          "box": {
+            "x": 1242,
+            "y": 944,
+            "width": 46,
+            "height": 46
+          },
+          "seconds": "Q · 10 giây",
+          "hidden": false,
+          "remaining": 1,
+          "glyph": "a6",
+          "background": "conic-gradient(rgb(228, 251, 255) 100%, rgba(193, 209, 218, 0.22) 0deg)",
+          "pointerEvents": "none",
+          "arcInset": "4px",
+          "autoHidden": true,
+          "autoInset": null,
+          "autoAnimation": null
+        }
+      },
+      "halfway": {
+        "tick": 432,
+        "remaining": 0.5,
+        "hud": {
+          "key": "aux1",
+          "box": {
+            "x": 1242,
+            "y": 944,
+            "width": 46,
+            "height": 46
+          },
+          "seconds": "Q · 5 giây",
+          "hidden": false,
+          "remaining": 0.5,
+          "glyph": "a6",
+          "background": "conic-gradient(rgb(228, 251, 255) 50%, rgba(193, 209, 218, 0.22) 0deg)",
+          "pointerEvents": "none",
+          "arcInset": "4px",
+          "autoHidden": true,
+          "autoInset": null,
+          "autoAnimation": null
+        }
+      },
+      "frozen": {
+        "tick": 432,
+        "remaining": 0.5,
+        "hud": {
+          "key": "aux1",
+          "box": {
+            "x": 1242,
+            "y": 944,
+            "width": 46,
+            "height": 46
+          },
+          "seconds": "Q · 5 giây",
+          "hidden": false,
+          "remaining": 0.5,
+          "glyph": "a6",
+          "background": "conic-gradient(rgb(228, 251, 255) 50%, rgba(193, 209, 218, 0.22) 0deg)",
+          "pointerEvents": "none",
+          "arcInset": "4px",
+          "autoHidden": true,
+          "autoInset": null,
+          "autoAnimation": null
+        }
+      },
+      "end": {
+        "tick": 732,
+        "remaining": 0,
+        "hud": {
+          "key": "aux1",
+          "box": {
+            "x": 1242,
+            "y": 944,
+            "width": 46,
+            "height": 46
+          },
+          "seconds": "Q",
+          "hidden": true,
+          "remaining": 0.0016666666666666668,
+          "glyph": "a6",
+          "background": "conic-gradient(rgb(228, 251, 255) 0.166667%, rgba(193, 209, 218, 0.22) 0deg)",
+          "pointerEvents": "none",
+          "arcInset": "4px",
+          "autoHidden": true,
+          "autoInset": null,
+          "autoAnimation": null
+        }
+      },
+      "main": {
+        "key": "main",
+        "box": {
+          "x": 1114,
+          "y": 944,
+          "width": 46,
+          "height": 46
+        },
+        "seconds": "Chuột trái · 0,4 giây",
+        "hidden": false,
+        "remaining": 0.8333333333333335,
+        "glyph": "shoot",
+        "background": "conic-gradient(rgb(228, 251, 255) 83.3333%, rgba(193, 209, 218, 0.22) 0deg)",
+        "pointerEvents": "none",
+        "arcInset": "4px",
+        "autoHidden": false,
+        "autoInset": "0px",
+        "autoAnimation": "p3-auto-orbit"
+      }
+    },
+    {
+      "name": "01B unstepped clock touch routing",
+      "viewport": [
+        390,
+        844
+      ],
+      "removeRing": false,
+      "activatedByTouch": false,
+      "pausedTick": 164,
+      "resumedTick": 165,
+      "pausedForMs": 500,
+      "hitEvents": [
+        {
+          "type": "pointerdown",
+          "hitPause": true,
+          "pointerType": "touch",
+          "x": 358,
+          "y": 30,
+          "prevented": false
+        },
+        {
+          "type": "touchstart",
+          "hitPause": true,
+          "prevented": false
+        },
+        {
+          "type": "pointerup",
+          "hitPause": true,
+          "pointerType": "touch",
+          "x": 358,
+          "y": 30,
+          "prevented": false
+        },
+        {
+          "type": "touchend",
+          "hitPause": true,
+          "prevented": false
+        }
+      ]
+    },
+    {
+      "name": "01B unstepped clock touch routing",
+      "viewport": [
+        390,
+        844
+      ],
+      "removeRing": true,
+      "activatedByTouch": false,
+      "pausedTick": 165,
+      "resumedTick": 167,
+      "pausedForMs": 500,
+      "hitEvents": [
+        {
+          "type": "pointerdown",
+          "hitPause": true,
+          "pointerType": "touch",
+          "x": 358,
+          "y": 30,
+          "prevented": false
+        },
+        {
+          "type": "touchstart",
+          "hitPause": true,
+          "prevented": false
+        },
+        {
+          "type": "pointerup",
+          "hitPause": true,
+          "pointerType": "touch",
+          "x": 358,
+          "y": 30,
+          "prevented": false
+        },
+        {
+          "type": "touchend",
+          "hitPause": true,
+          "prevented": false
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

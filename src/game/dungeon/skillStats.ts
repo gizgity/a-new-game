@@ -1,0 +1,148 @@
+import { DUNGEON_AUX, DUNGEON_MAIN } from '../config/dungeonActions.js';
+import {
+  DUNGEON_BUILD, DUNGEON_CAPS, DUNGEON_EFFECTS, DUNGEON_HIT, DUNGEON_LEVEL, DUNGEON_NODE_CAPS, DUNGEON_SCALING,
+  DUNGEON_SUPPORT, DUNGEON_SUPPORT_CHANGES, type DungeonSkillBuckets, type SkillId, type SupportId,
+} from '../config/dungeonResolution.js';
+import type { AuxTiming, MainId, MainTiming } from './actions.js';
+import type { Modifier } from './roster.js';
+import type { DungeonBuild, DungeonSlotId } from './build.js';
+
+const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
+const isMain = (skill: SkillId): skill is MainId => Object.hasOwn(DUNGEON_MAIN, skill);
+
+export function supportsDungeonSkill(skill: SkillId, support: SupportId) {
+  const compatible: readonly SkillId[] | undefined = DUNGEON_SUPPORT[support];
+  return Object.hasOwn(DUNGEON_SUPPORT, support) && compatible?.includes(skill) === true;
+}
+
+// R05 modifier rolls use percentage points (or a count for B09).
+type RelevantMod = keyof typeof DUNGEON_NODE_CAPS;
+
+function scalar(totals: Partial<Record<RelevantMod, number>>, id: RelevantMod) {
+  return clamp(totals[id] ?? 0, 0, DUNGEON_NODE_CAPS[id]) / 100;
+}
+
+export function resolveDungeonNodeStats(modifiers: readonly Modifier[]) {
+  const totals: Partial<Record<RelevantMod, number>> = {};
+  for (const mod of modifiers) {
+    if (!Object.hasOwn(DUNGEON_NODE_CAPS, mod.id)) continue;
+    const id = mod.id as RelevantMod;
+    if (id === 'B09' && mod.depth < 5) continue;
+    if (id === 'D04' && mod.depth < 3) continue;
+    totals[id] = (totals[id] ?? 0) + mod.numerator / mod.denominator;
+  }
+  return {
+    damage: scalar(totals, 'B01'), rate: scalar(totals, 'B02'), size: scalar(totals, 'B03'),
+    cooldown: scalar(totals, 'D11') - scalar(totals, 'B04'), duration: scalar(totals, 'B10'),
+    projectiles: Math.floor(clamp(totals.B09 ?? 0, 0, DUNGEON_NODE_CAPS.B09)),
+    maxHP: 100 * (1 + scalar(totals, 'B05')), moveScale: 1 + scalar(totals, 'B06'),
+    monsterHP: 1 + scalar(totals, 'D01'), monsterDamage: 1 + scalar(totals, 'D02'),
+    monsterMoveScale: 1 + scalar(totals, 'D03'),
+    monsterProjectiles: Math.floor(clamp(totals.D04 ?? 0, 0, DUNGEON_NODE_CAPS.D04)),
+    monsterAreaScale: 1 + scalar(totals, 'D05'),
+    monsterProjectileSpeedScale: 1 + scalar(totals, 'D12'),
+    flaskHeal: clamp(1 + scalar(totals, 'B07') - scalar(totals, 'D09'), DUNGEON_CAPS.flaskHealMin, DUNGEON_CAPS.flaskHealMax),
+    flaskCharge: clamp(1 + scalar(totals, 'B08') - scalar(totals, 'D10'), DUNGEON_CAPS.flaskChargeMin, DUNGEON_CAPS.flaskChargeMax),
+  };
+}
+
+export type DungeonNodeStats = ReturnType<typeof resolveDungeonNodeStats>;
+const unmodified = resolveDungeonNodeStats([]);
+
+export function capDungeonSkillBuckets(buckets: DungeonSkillBuckets) {
+  const caps = DUNGEON_CAPS;
+  return {
+    damage: clamp(1 + buckets.damage, caps.damageMin, caps.damageMax),
+    rate: 1 + clamp(buckets.rate, caps.rateMin, caps.rateMax),
+    size: 1 + Math.min(caps.size, buckets.size),
+    cooldown: Math.max(caps.cooldownMin, 1 + buckets.cooldown),
+    duration: 1 + Math.min(caps.duration, buckets.duration),
+    projectiles: Math.min(caps.projectiles, buckets.projectiles),
+    pierce: Math.min(caps.pierce, buckets.pierce), hops: Math.min(caps.hops, buckets.hops),
+    shield: 1 + buckets.shield, slow: buckets.slow,
+  };
+}
+
+export type DungeonVolleyStats = Readonly<{
+  speed: number; range: number; count: number; pierce: number; hops: number;
+}>;
+export type DungeonSkillStats = Readonly<{
+  timing: Readonly<MainTiming | AuxTiming>;
+  damage: number;
+  radius: number;
+  beamWidth: number;
+  interval: number;
+  duration: number;
+  shield: number;
+  slow: number;
+  bossSlow: number;
+  volley: DungeonVolleyStats | null;
+  echo: boolean;
+}>;
+
+export function resolveDungeonSkill(skill: SkillId, level: number, supports: readonly SupportId[] = [],
+  node: DungeonNodeStats = unmodified, maxHP = node.maxHP): DungeonSkillStats {
+  const tier = level - 1;
+  if (!Number.isInteger(tier) || tier < 0 || tier >= DUNGEON_LEVEL.damage.length) throw new RangeError('Invalid dungeon slot level');
+  const main = isMain(skill);
+  if (supports.length > (main ? DUNGEON_BUILD.mainSockets : DUNGEON_BUILD.auxSockets) || new Set(supports).size !== supports.length ||
+      supports.some(support => !supportsDungeonSkill(skill, support))) throw new RangeError('Invalid dungeon supports');
+  const projectile = skill === 'A2' || skill === 'A8';
+  const buckets: DungeonSkillBuckets = {
+    damage: node.damage, rate: node.rate, size: node.size, cooldown: node.cooldown, duration: node.duration,
+    projectiles: projectile ? 1 + node.projectiles : 0, pierce: 0, hops: 0,
+    shield: 0, slow: 0,
+  };
+  // Apply in catalog order so equip order cannot change floating-point sums.
+  for (const support of [...supports].sort()) {
+    const { all, main: mainChanges, aux, skills } = DUNGEON_SUPPORT_CHANGES[support];
+    for (const changes of [all, main ? mainChanges : aux, skills?.[skill]]) {
+      if (!changes) continue;
+      for (const stat of Object.keys(changes) as (keyof DungeonSkillBuckets)[]) buckets[stat] += changes[stat]!;
+    }
+  }
+  const capped = capDungeonSkillBuckets(buckets);
+  const effect = DUNGEON_EFFECTS[skill];
+  const radius = (effect.radius ?? 0) * capped.size;
+  const interval = (main ? DUNGEON_MAIN[skill].interval : effect.interval ?? 0) / (skill === 'A6' ? 1 : capped.rate);
+  const timing: MainTiming | AuxTiming = main
+    ? { id: skill, ...DUNGEON_MAIN[skill], interval, range: radius || DUNGEON_MAIN[skill].range }
+    : { id: skill, ...DUNGEON_AUX[skill], cooldown: DUNGEON_AUX[skill].cooldown * capped.cooldown };
+  const slow = skill === 'A6' ? Math.min(DUNGEON_CAPS.slow, DUNGEON_LEVEL.slow[tier] + capped.slow) : 0;
+  return {
+    timing, interval, radius, beamWidth: (effect.beamWidth ?? 0) * capped.size,
+    damage: effect.damage * (skill === 'A6' ? 1 : DUNGEON_LEVEL.damage[tier]) * capped.damage,
+    duration: Math.min((effect.duration ?? 0) * capped.duration, effect.durationLimit ?? 0),
+    shield: skill === 'A7' ? maxHP * Math.min(DUNGEON_CAPS.shield, DUNGEON_LEVEL.shield[tier] * capped.shield) : 0,
+    slow, bossSlow: Math.min(DUNGEON_CAPS.bossSlow, slow * DUNGEON_CAPS.bossSlowFactor), echo: supports.includes('P5'),
+    volley: projectile ? {
+      speed: DUNGEON_HIT.projectileSpeed, range: DUNGEON_HIT.projectileRange,
+      count: capped.projectiles, pierce: capped.pierce, hops: capped.hops,
+    } : null,
+  };
+}
+
+export function scaleDungeonEnemy(profile: Readonly<{ hp: number; damage: number; kind: 'monster' | 'boss' | 'final' }>,
+  depth: number, ascension: number, node: DungeonNodeStats = unmodified,
+  rarity: Readonly<{ hp: number; damage: number }> = { hp: 1, damage: 1 }) {
+  const { monsterHP, monsterDamage, bossHP, bossDamage, ascensionHP, ascensionDamage } = DUNGEON_SCALING;
+  const index = depth - 1;
+  const hpDepth = profile.kind === 'final' ? 1 : (profile.kind === 'boss' ? bossHP : monsterHP)[index];
+  const damageDepth = profile.kind === 'final' ? 1 : (profile.kind === 'boss' ? bossDamage : monsterDamage)[index];
+  if (!hpDepth || !damageDepth || !ascensionHP[ascension]) throw new RangeError('Invalid dungeon difficulty');
+  return {
+    hp: profile.hp * rarity.hp * hpDepth * ascensionHP[ascension] * node.monsterHP,
+    damage: profile.damage * rarity.damage * damageDepth * ascensionDamage[ascension] * node.monsterDamage,
+  };
+}
+
+export function rescaleDungeonHP(hp: number, previousMaxHP: number, maxHP: number) {
+  return previousMaxHP > 0 ? clamp(hp / previousMaxHP, 0, 1) * maxHP : 0;
+}
+
+export function resolveDungeonSlotStats(build: DungeonBuild, slotId: DungeonSlotId, node: DungeonNodeStats) {
+  const slot = build.slots.find(slot => slot.slotId === slotId);
+  if (!slot?.activeId) return null;
+  const supports = build.copies.filter(copy => copy.location !== 'bag' && copy.location.slotId === slotId).map(copy => copy.supportId);
+  return resolveDungeonSkill(slot.activeId, slot.level, supports, node);
+}

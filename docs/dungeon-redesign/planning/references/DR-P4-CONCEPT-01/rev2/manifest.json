@@ -1,0 +1,303 @@
+{
+  "id": "DR-P4-ARCHER-T01",
+  "revision": 2,
+  "date": "2026-11-25",
+  "status": "AWAITING_USER_DESIGN_AND_VISUAL_APPROVAL",
+  "kind": "CONCEPT",
+  "approval": null,
+  "previous": {
+    "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/manifest.json",
+    "sha256": "92b7678090b02ebfafffdc4deb3ecd518f07fcae176debc6262abf599ed18f98",
+    "normalization": "lf"
+  },
+  "userFeedback": "thiết kế boss chưa tốt. tạo hình quá bình thường, không ấn tượng. số lượng đón đánh của boss cũng trùng lặp, dễ đoán. cơ chế đánh boss cũng quá bình thường, chỉ như quái mà trâu hơn xíu. tham khảo cách các game tương tự thiết kế 1 con boss, làm lại",
+  "source": "Hội thoại hiện tại, sau khi bàn giao rev1; không có permalink.",
+  "scope": "Tạo hình, tỷ lệ, dấu báo và hướng trận dụ đinh, cận/xa và bước chéo; số cuối cùng chờ SPEC-04 và lock.",
+  "specBaseline": {
+    "path": "docs/dungeon-redesign/planning/specs/DR-P4_BOSSES.md",
+    "sha256": "f66940aa72517930093bfb6472e28a01141472087a6682b6d7ae4c83a0a5fc07",
+    "normalization": "lf"
+  },
+  "generator": "Built-in ImageGen",
+  "model": null,
+  "seed": null,
+  "exactPrompt": "Create an original CURSEBREAK game boss concept, transparent image, a THREE PANE horizontal sheet, 3 equal size zones, clean broad empty vertical gutters, visual development painting with game sprite readability. One identical character in THREE sharply different poses, all face left and slightly toward the viewer. Use the attached project's common archer as reference for high camera / violet family ONLY, Chain Warden for carefully chiselled obsidian shapes only, and the genuine mobile screenshot to set lighting and bold silhouette at its small scale. This new boss is NOT humanoid: a mechanical funeral heron which is itself a living arbalest. Iconic visual anatomy: a very long bone-ivory harpoon beak with a single large barbed notch like a cathedral finial; two enormous bowed, backswept wings of overlapping dark amethyst SLABS with one visible warm metal bowstring connecting wing tips behind shoulders; a hollow open rib cage containing one small round muted amber funeral bell as heart; TWO tall backwards-bending black stilt legs with readable, broad bronze toes. No feathers, person, cape, handheld weapon, halo, chain, floor or background, no projectiles or debris. Give it personality: stalking, watchful, an ancient machine built to nail shadows to a chapel floor. Strong gestural angles, negative spaces between neck and wing and legs; striking and beautiful as a tiny game icon, restrained metal highlights; no excessive greebles, no luminous haze. Elevation is high top-down three-quarter, head and back surfaces visible. Three poses left to right: 1 stalking upright on two stilts, raised head and folded wings, long S neck; 2 striking like a piledriver, neck and beak brutally level left, deep lunge, wings spread into the arms of one great crossbow, shoulders low and braced; 3 crashed, huge barbed beak lodged nose-first into the implied floor between its splayed talons, head DOWN and sideways folded, rib doors visibly unfurled to expose the amber bell in empty chest like an open reliquary. Third pose much lower with bell newly visible, different from pose 2. All three isolated full bodies, shared proportions/world scale, no clipping, no sheet layout elements, true transparent alpha, no labels no text no symbols. Landscape, wide gutters, clear character silhouettes. This is a concept target, not production animation.",
+  "inputReferences": [
+    {
+      "path": "docs/q7c/source/archer-production-v1.png",
+      "sha256": "220c2080c11d8e986cce2f64fb16c6b01b03892ca5bca693321d1b56b2e495bb"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/warden-v1.png",
+      "sha256": "f1e6cc45db6121960e9858c62a31e7962a65d5d0536d31f5629a264ca9acd989"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P2-MILESTONE-REVIEW/M390-add.webp",
+      "sha256": "de78e420e37e4a54e695581c1842adb3031a0d228eee58cb2ead38fcd783e09e"
+    }
+  ],
+  "rights": "Nguồn nội bộ CURSEBREAK, điều khoản ImageGen áp dụng. Nguồn nghiên cứu bên ngoài không được dùng làm asset.",
+  "size": [
+    2172,
+    724
+  ],
+  "method": "Sheet concept nguyên gốc, cắt vùng hiển thị trong layer concept, không xuất production sprite. Stills là ảnh ghép trên capture room/HUD. Hai cảnh góc desktop trên đặt đội hình thấp thêm 64 world px để đủ chiều cao con sếu.",
+  "assets": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/heron.png",
+      "sha256": "41fe2b26763686e40aabf262a9df98bf98349ba4b07257602e4a35a055b6b2d7"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/README.md",
+      "sha256": "05285a92cb88dc841a9e3e355ecf32fd75bebb0f3feca1357e5da5b28374df47",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/review.html",
+      "sha256": "843f0657f89a7fec96f4b7d15a975fd3be8bb06c11215d7249baafd832a11aa0"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/review.js",
+      "sha256": "6fcb65d5a6cca2a6851033b9b63bae44f1459f974e854dc67797107efae84519",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/sequence.webp",
+      "sha256": "f6447b0aa1f989896697cf1344744d214898a32e47c9a099c7f07fc5ca1153d2"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/corners.webp",
+      "sha256": "149f43fa717929bdc00b30dce0b6e6aeb838f465868fc3ac764f35fbd82d52da"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/checks.json",
+      "sha256": "80391e63e53c39d05c48462bae61f9b249ad6a883e2813dc7ccb288435f7c896",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/D1440-NE-trap-1.webp",
+      "sha256": "a20880fce977c482400fa036e69648ff0a229f13159a2cd5ad3f7da8e001e20b"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/D1440-NW-trap-1.webp",
+      "sha256": "99fed3ea8301b47fe567a2e196ef253d356da3dce3cf2cf5afc89f07d51b09f7"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/D1440-SE-trap-1.webp",
+      "sha256": "01497c50797ad8ee8de5a51e7d9fc9cbccb035b3aef02ec87ee45888a1e26221"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/D1440-SW-trap-1.webp",
+      "sha256": "987392d635a89097d90a9c23ffefe7d42a800e00d57c6c99b2c1d30c64833fd9"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/D1440-trap-2.webp",
+      "sha256": "e79f80c8e5f2f3881da82bc37795127e60e4af7066cb06a15a22d51a3aa96787"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/L844-trap-2.webp",
+      "sha256": "625948ba4de17cf1029e3bb6acadb827fae20110194aa6b9a7e152e7e016e00a"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/M320-trap-2.webp",
+      "sha256": "db4d928ac6137f914b71d6d97e872570114f91a82d17dd5cabf425b1d6a22586"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/M390-close-0.webp",
+      "sha256": "76372cce0a12720764a7b7403d18fda756f406f61f44245a10b49c28345dc27b"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/M390-close-1.webp",
+      "sha256": "1d85a6c47a02293ed697a0f9d78a1f5a88b6edbd147ddad9ccec75674e30d2ab"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/M390-close-2.webp",
+      "sha256": "b3c69eb038ad509a7b43c5a75b292c4eb8078e1632479220068562d2024d3da8"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/M390-far-0.webp",
+      "sha256": "76372cce0a12720764a7b7403d18fda756f406f61f44245a10b49c28345dc27b"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/M390-far-1.webp",
+      "sha256": "03e02f73ea2f776b7d62024de12de1927a5bd9045620f65201363aa8063f044a"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/M390-far-2.webp",
+      "sha256": "ddc8dd6513c1f313c01085f24b83cf4e65c49eb48dcb91e6d140cc24f6e5cb21"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/M390-flank-0.webp",
+      "sha256": "76372cce0a12720764a7b7403d18fda756f406f61f44245a10b49c28345dc27b"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/M390-flank-1.webp",
+      "sha256": "f7d8999435f6aead26a5421b6f7f837067f89745317c04642d4fbc33e90b7eec"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/M390-flank-2.webp",
+      "sha256": "dd6d9709708a4dabeaf2a95b131c9fb7a11e9da3958c6ae643439270d9bf50e7"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/M390-flank-3.webp",
+      "sha256": "08ef0b4b8a88d36ba161fbc70e81c688ca510ba1b9e2080df2b2b75c2fd73a06"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/M390-miss-0.webp",
+      "sha256": "892dc3cd70944f96c09b1a6983a9732c899bc4233288828784997caccc1c98b5"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/M390-miss-1.webp",
+      "sha256": "17dd60921ddc59cb72d2d7c674f1b3177736d249ff97e562b8f6306fc136c4da"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/M390-miss-2.webp",
+      "sha256": "4f99fd881c5864d3a96be9862c2eb98010f40d26229fbb92bbeca632614577c4"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/M390-NE-trap-1.webp",
+      "sha256": "0dab8821ba81a8265c3cc14492654a86a78e617cfbae353efb36bc7b9e20a2e8"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/M390-NW-trap-1.webp",
+      "sha256": "a72b92150bf03ffcdb28f1eea89c1af507c2e80b4f683b35a5a713dfe1fb064a"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/M390-SE-trap-1.webp",
+      "sha256": "0ae70dd3681db3be578cd39b5ba651f972b1d5edcaaaf75e512456f1dc75ccb4"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/M390-SW-trap-1.webp",
+      "sha256": "8bef00bff7ef230a4e753e7eff60d31a8fc690a9d2bc6f9099be08e04f7eb530"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/M390-trap-0.webp",
+      "sha256": "892dc3cd70944f96c09b1a6983a9732c899bc4233288828784997caccc1c98b5"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/M390-trap-1.webp",
+      "sha256": "76372cce0a12720764a7b7403d18fda756f406f61f44245a10b49c28345dc27b"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/M390-trap-2-gray.webp",
+      "sha256": "90a238ef0fbad12a288a39789e2de8bb02a1b2ddc16b7cd12e92cf4b2c92f43d"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/M390-trap-2.webp",
+      "sha256": "9a429a406719dc6713c4222d404b834887dadb33271c4afab161ad608d2753ad"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/stills/M390-trap-3.webp",
+      "sha256": "08ef0b4b8a88d36ba161fbc70e81c688ca510ba1b9e2080df2b2b75c2fd73a06"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/scenes.js",
+      "sha256": "10b105d2c7975a8a6a6c08b7df6c94499d99e82b3d040c498e4798b6ae819dcc",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/approved-actors.png",
+      "sha256": "e5c40ac0851be3f1147719c79eed3e574a6664510406a5de7eb7cb83f4542a71"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/D1440-floor.png",
+      "sha256": "a22745a63363a5c8bd029fd30353f01c9d2527aa3637a489098eacb0d081e0db"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/D1440-hud.png",
+      "sha256": "ba5ac7a81514234aed1522588ce8ac6bca5e57cace8391caa216a666b6062a52"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/D1440-NE-floor.png",
+      "sha256": "69e56ef7f09b48ea5d8fc43e1c5d86d103f7fa39b852bfb050d91ff1204d8da6"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/D1440-NE-hud.png",
+      "sha256": "e19956d3de69e6f822d593dfb8ece30910a67dbdeea2c800d3d94be94265c6ca"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/D1440-NW-floor.png",
+      "sha256": "c6f870f5add7f3811e72e13f9c8e9edb000e7719fbfdf513cb4af49be4431114"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/D1440-NW-hud.png",
+      "sha256": "7215b5d462e1c7f1ef6ba13c7f003b18b3881be64ec6155e0eeee4d16de515b4"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/D1440-SE-floor.png",
+      "sha256": "13445efa30505afa842267ee5e02704f512ae244bff412e11a04819b93370cec"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/D1440-SE-hud.png",
+      "sha256": "33eb2e1aeefe5ca1a815996e4417eaa2d0d2ab49977e31e21e2bbbd4f342e5c3"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/D1440-SW-floor.png",
+      "sha256": "da690f10487c7efc611453fdc5dadec0ff8dcc2ce3f5ec8e48caffb25eaa1eb6"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/D1440-SW-hud.png",
+      "sha256": "db5bb7bc36e9da5eb9d3ee02ba6e944bf6c6c972d59077bffa2a7e020136363d"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/L844-floor.png",
+      "sha256": "5fb4e5921e9051c7806a9cb2af41bb408083d71536ea2afeb6ebd6b54d456283"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/L844-hud.png",
+      "sha256": "fc2056b7eeea0590b7e49625c78ac037e80abf3e72c873e82b8ebe32cede9477"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/M320-floor.png",
+      "sha256": "a218d37cd4fbb154aff1873d1e69700a86598d74587ba970b29c11285fafc9d4"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/M320-hud.png",
+      "sha256": "cb150695e1858925b706a64efb59cc9843a6f88a78654fd1094d39613a8f5d1f"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/M390-floor.png",
+      "sha256": "6719907ead858f9dfe761ca619c991acecd4a48f286c9f4e75cbe0ae8e350895"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/M390-hud.png",
+      "sha256": "c0a59b8c6c053780082fb6ef437ec86c8f8fa8995486b3381589b45271396579"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/M390-NE-floor.png",
+      "sha256": "21b3f6e20582abd5f268c2d9ca3b5d818e6fd91653ca8eb19b17a37414563b5e"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/M390-NE-hud.png",
+      "sha256": "d99eebc38b1af13f2fc04c064663f5d0bdb6a4cb377ab9f0d3a1a9513ee2c4fc"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/M390-NW-floor.png",
+      "sha256": "8d6fceb553410b69d8b5714a5100e2b57cbe0a235af734eb729d7a3ed44336d2"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/M390-NW-hud.png",
+      "sha256": "1e44dd19b52d24a8e1708ade74134424cdea02be4e7dfe83d214520be5dfa746"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/M390-SE-floor.png",
+      "sha256": "39dfbb26a08459cb6f69513c24cd3f5fb0f576a19d2b57beeebf98cbbb0de056"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/M390-SE-hud.png",
+      "sha256": "4d855c431266399b4a4964e41ac721ccf5bd427454d28188994a65a4cded3ca6"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/M390-SW-floor.png",
+      "sha256": "e5cfad7b4fc19eab01819cc7b418661f4ae4a310ee4182c407e4b95dc89fe6b2"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/M390-SW-hud.png",
+      "sha256": "e44a9bd14a2ce6f3e30026c2db3cd5868927349b845d93826b5d6fc964ebd0a6"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/P2-baseline.webp",
+      "sha256": "de78e420e37e4a54e695581c1842adb3031a0d228eee58cb2ead38fcd783e09e"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "scope": "ENV_V1_CONCEPT_DIRECTION_FOR_FURTHER_GENERATION_ONLY",
+  "quote": "oki, duyệt cứ theo concept này để gen tiếp.",
+  "date": "2026-11-16",
+  "source": "Hội thoại task hiện tại, không permalink; phần link skill là UI invocation trong message.",
+  "artifacts": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-01/v1/source/inventory-v1.png",
+      "sha256": "f7f08581a893e8d2e586de854ad1621254a55d151346c45f7b379930e687920a"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-01/v1/source/variant-materials-v1.png",
+      "sha256": "cb11cbbea14ab33001602d5a8045ce216bd715a7b9e79f5b6238b88749dea13c"
+    }
+  ],
+  "newImagesApproval": null,
+  "productionAuthorization": false,
+  "milestoneLock": "NOT_LOCKED",
+  "batchAuthorizationQuote": "kiểm tra tất cả phần hình còn thiếu và cần gen, làm hết trong 1 lượt này",
+  "shutdownQuote": "làm xong thì tắt máy, mai t sẽ review. LƯU Ý, gen hết trong lượt này"
+}

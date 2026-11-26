@@ -1,0 +1,77 @@
+{
+  "revision": 1,
+  "lockArtifactsVerified": 24,
+  "outputs": 57,
+  "empty": [],
+  "partialAlpha": 0,
+  "transparentRGB": 0,
+  "floors": [
+    {
+      "variant": 1,
+      "before": {
+        "maxChannelDelta": 3,
+        "meanChannelDelta": 0.8590494791666666
+      },
+      "after": {
+        "maxChannelDelta": 0,
+        "meanChannelDelta": 0
+      },
+      "method": "Periodic opposing-sample collar average; smooth16px per edge; center480x480 unchanged; no art synthesis"
+    },
+    {
+      "variant": 2,
+      "before": {
+        "maxChannelDelta": 4,
+        "meanChannelDelta": 1
+      },
+      "after": {
+        "maxChannelDelta": 0,
+        "meanChannelDelta": 0
+      },
+      "method": "Periodic opposing-sample collar average; smooth16px per edge; center480x480 unchanged; no art synthesis"
+    },
+    {
+      "variant": 3,
+      "before": {
+        "maxChannelDelta": 5,
+        "meanChannelDelta": 1.056640625
+      },
+      "after": {
+        "maxChannelDelta": 0,
+        "meanChannelDelta": 0
+      },
+      "method": "Periodic opposing-sample collar average; smooth16px per edge; center480x480 unchanged; no art synthesis"
+    }
+  ],
+  "inspections": [
+    {
+      "file": "wall-guide-overlay.png"
+    },
+    {
+      "file": "gate-guide-overlay.png"
+    },
+    {
+      "file": "ground-guide-overlay.png"
+    },
+    {
+      "file": "architecture-1-guide-overlay.png"
+    },
+    {
+      "file": "floor-1-seam-2x2.png"
+    },
+    {
+      "file": "architecture-2-guide-overlay.png"
+    },
+    {
+      "file": "floor-2-seam-2x2.png"
+    },
+    {
+      "file": "architecture-3-guide-overlay.png"
+    },
+    {
+      "file": "floor-3-seam-2x2.png"
+    }
+  ],
+  "rawPlaneReview": "REQUIRED; alpha clipping does not prove plane fidelity",
+  "runtime": "NOT CHECKED"
+}

@@ -1,0 +1,2002 @@
+{
+  "ticket": "DR-P2-CODE-08",
+  "date": "2026-11-23",
+  "workingTreeBase": "dc16744",
+  "lockRevision": 1,
+  "browser": "Chrome/157.0.8103.80",
+  "mode": "Chrome headless · WebGL · DPR 1 via CDP",
+  "seed": 808,
+  "rewardSeed": 42,
+  "tests": {
+    "total": 428,
+    "pass": 428,
+    "overrides": "Chỉ trong fixture chẩn đoán Chrome"
+  },
+  "targets": [
+    {
+      "id": "DR-P2-PACK-T01",
+      "revision": 2,
+      "approval": {
+        "quote": "ok đúng r",
+        "date": "2026-11-22",
+        "source": "Hội thoại hiện tại, ngay sau khi trình bộ tạo hình rev2.",
+        "scope": "Thân, trang bị và ba tư thế chờ, lấy đà, ra đòn của 17 tạo hình Grunt, Archer, Bulwark và Volatile trong DR-P2-PACK-T01 rev2.",
+        "targetSha256": "43b13ea276f902a741a85050aa24ebb3d965c24d4962b6dfc8d2efc821ece979"
+      },
+      "manifest": {
+        "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/manifest.json",
+        "sha256": "43b13ea276f902a741a85050aa24ebb3d965c24d4962b6dfc8d2efc821ece979",
+        "normalization": "lf"
+      },
+      "outputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/actions.webp",
+          "sha256": "8cb7f9a2e8e67639c37b5b9225e23b3824d0806cdb030296949e004509100a98"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/archer.png",
+          "sha256": "e53f8f09b1ee91de914d78fc2b4fad80a828cf444007824295b1cf8b12f41a7e"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/bulwark.png",
+          "sha256": "7f88ed5a1a5d56a2cbc1a17435a4c56dd1c5e22d9401afdb742e090e98a06ca4"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/crowd-120.webp",
+          "sha256": "0685fa171f429f043cfc9e38319165fada89890ff560b3f6063f5e1824689568"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/crowd-80.webp",
+          "sha256": "fccfd0466dd89d2d77aae3c90b7d10efacec13dd888a3fac24fe80b312c535fd"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/D1440-corners.webp",
+          "sha256": "00f77af1fbad795ba9e50a8cbd13104eefe28a6a73b444c2b5a89125ef1b76ff"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/D1440.webp",
+          "sha256": "e7a4a81d3ffbc3ec3d2e7313adb7511d6909df309ceceed7bf0828771329f6c7"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/escort.webp",
+          "sha256": "f89a655167bd882bd3c31c619b92099cd6612c984d6e39b909016f1fe6539fa8"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/grunt.png",
+          "sha256": "347d7fb9a7c1e4cc09f16fcf614cf4d8dc0b8b2b9fad0d1878bd6c59869a1afa"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/impact-prompt.json",
+          "sha256": "7f3f2433179de88550d554c6788542ea667d854b6878435636f71e31a3489af2",
+          "normalization": "lf"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/impact.png",
+          "sha256": "188e4152e405e6db3798444454ccc9c2f6fa3cc69b506a080ca03dae9873ce31"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/L844.webp",
+          "sha256": "7548b8b3d135178735c3a40affc1882d628304d36959fb017335961a83df28d3"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/M320.webp",
+          "sha256": "297aed9c43cf7185cbb14e21d7dc1e0fc3e29a16bcaf608fc4e1c58a13c18b38"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/M390-corners.webp",
+          "sha256": "5f631b30b7b3cb40f1b2933e9395d4e8b7497fbe32d954e65ff390873ccb6482"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/M390-gray.webp",
+          "sha256": "34e06fdb6dc47298b53d80e909b3c8befdb57ad8ea9bc0313406d318c7138926"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/M390.webp",
+          "sha256": "d635c1f6297265e4f3490d182b5430be92c42961d8690066c9edc4cd8fd40da4"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/prompts.json",
+          "sha256": "c8daeeffc9ab56ec114f818d888f4747fbedc9a24e70f70f46500730603723b5",
+          "normalization": "lf"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/README.md",
+          "sha256": "e12237d57609e1f44ac7f98aada32480f571dedeb91e968afd3e1ede1c011506",
+          "normalization": "lf"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/roster.webp",
+          "sha256": "f3762edb387b4dbb33731529dece12cd81724638d5f74174050af5f130e5e874"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/scenes.json",
+          "sha256": "16d69c6f8d8decb9d81e50bfdd90e9d80b46662e28a90e432aeb382edd2e8e90",
+          "normalization": "lf"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/volatile.png",
+          "sha256": "cbad42e370b2b67d15034d4b47f0c2af492088467282805f3f0f5b21e84fde26"
+        }
+      ]
+    },
+    {
+      "id": "DR-P2-WARDEN-T01",
+      "revision": 1,
+      "approval": {
+        "quote": "duyệt",
+        "date": "2026-11-22",
+        "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi trình WARDEN-T01 rev1.",
+        "scope": "Tạo hình Chain Warden, chiều cao đứng 2:1 so với nhân vật và Grunt tiếp viện, tư thế và dấu báo của Càn quét, Nện xích và Phóng móc.",
+        "reviewedManifestSha256": "e287c10244877e5bc0bd18417bb5714f061b444c1dfe4215c2e38aafcc98564b",
+        "targetSha256": "6d994d12f4978229d510ad445320878a73cc46790fa2fd233ee85057e00366f1"
+      },
+      "manifest": {
+        "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/manifest.json",
+        "sha256": "6d994d12f4978229d510ad445320878a73cc46790fa2fd233ee85057e00366f1",
+        "normalization": "lf"
+      },
+      "outputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/D1440-baseline.png",
+          "sha256": "70f86637bd8a806eb1d4914c511f421a9c70fafbd60dd2d7695dae5bf3ce3a7e"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/D1440-corners.webp",
+          "sha256": "8226c30417a5922aa7ed7575d1c551e3a0f019a82b4d4e13d625677147e24891"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/D1440.webp",
+          "sha256": "fb55803f710baf61abe4dc6298e7ab434c4015b95d8b054832365f18be4b9937"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/gate-baseline.png",
+          "sha256": "95f2635a71bda94201e61bc1b9b0923d84504fbab52a7476ce11d77809d0d870"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/gate.webp",
+          "sha256": "3768285580699091e239faf852478ea5a94069d1be58a38d90e02157aa1e08f8"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/hook.webp",
+          "sha256": "ea8dd1664e023e96adcedf653724b387ec2864bd36de33a7e851165c72ec8760"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/idle.webp",
+          "sha256": "8fb49688385cda15688d0f31c8d34a9e52fbccf0755b5d7637a03f662ad1c2c1"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/L844-baseline.png",
+          "sha256": "a0a34042cc7ec0f69ce81e5b72ad4825117d44a5497d6fa91d01faa301b82836"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/L844.webp",
+          "sha256": "6ae5c332b8951088e5ffdcb779146a3fb7c92d9ba6e7a55a5a1896555d9efe18"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/M320-baseline.png",
+          "sha256": "e8013053314b5097b17b730efc06d3d494a891811b5dbc19288c2e0b590105a1"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/M320.webp",
+          "sha256": "e0ada798e4ea073f5a8c48dac0066b6b2fc723ce2ffb166d71d68696aec7b328"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/M390-baseline.png",
+          "sha256": "b155bf8cbb6759f2a2bded2a308ce0f023aa277906c4fd373d500b7bff9a4010"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/M390-corners.webp",
+          "sha256": "8b62d1c4dc659e6302a2d29316a07fce22c55b59bd4f4b95a8499bb9f3ac2ed9"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/M390-gray.webp",
+          "sha256": "3762514b6e634edf79fb64d650554e1f46752269de903b1a4111ebc506563425"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/M390.webp",
+          "sha256": "6be0bb747593b73e3e26bd220fc65d2da78cf683588e9ca22662c4bdc863e7f8"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/moves.webp",
+          "sha256": "1bc7e8336e6421de1abd5810db71e6f17972747c5cba27253693f486347ed4f5"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/poses-v1.png",
+          "sha256": "6c72bd42e60b69658705aa5845692335481b31ebf313713864e7c729dc5f6250"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/prompts.json",
+          "sha256": "60d7a0efab76b954cc6a426e0f4519c3462d8e6e21bbcd7092ab928b0b04f5c4",
+          "normalization": "lf"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/Q7C-comparison.webp",
+          "sha256": "19563e7e99bd0f4f0d2847978c48c003c50fe8bca662c2a2427783c4d8354db2"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/README.md",
+          "sha256": "bfb5062a40e98a96a78ea30553cb8a2e7b0cf5b3c726df18ccdef61cdc561f17",
+          "normalization": "lf"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/reinforcement-cue.webp",
+          "sha256": "dce70e8ee6880c7cc6ef15077fad27c869a37823f92c813631a369086cb8d308"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/reinforcements.webp",
+          "sha256": "399445550cf548d268574857acb0721135ae319c5ab0bd200c329e5b608769bd"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/scales.json",
+          "sha256": "88172ebb5bd760a8f12380bc4005fb247cbf3c40a13a580ed7973c7695e25ff7",
+          "normalization": "lf"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/size.webp",
+          "sha256": "e00cc1a4a50b9b2132237adab58db0d8dd0e9ef3adb8150363928e6016f64d34"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/slam.webp",
+          "sha256": "178887c1bc712bf56142b0ac028defa8370ec68245aabcd91a34d3b201dafffa"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/sweep.webp",
+          "sha256": "a286d8c016867be4855e906b2b5fc1dcd01b2adfe897fa978d97bfec19b41016"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/views-prompt.json",
+          "sha256": "eb051b5e16661db8281d1dc23d580a27208a8f9721332369420bbe772ffefdf9",
+          "normalization": "lf"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/views-v1.png",
+          "sha256": "2ed3ad9cb0d0ccca8e7adb4b2c09c5200fe43c13defc2371d216a85029b01933"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/warden-v1.png",
+          "sha256": "f1e6cc45db6121960e9858c62a31e7962a65d5d0536d31f5629a264ca9acd989"
+        }
+      ]
+    },
+    {
+      "id": "DR-P2-CUES-T01",
+      "revision": 1,
+      "approval": {
+        "quote": "ok duyệt",
+        "date": "2026-11-23",
+        "source": "Hội thoại hiện tại, ngay sau khi trình ảnh CUES-T01 rev1.",
+        "scope": "Dấu báo đòn thường và ba affix chủ động của quái, năm dấu tiếp viện Boss, phản hồi HUD khi chờ thưởng, lỗi/Thử lại, bấm bình và hồi máu dần.",
+        "reviewedManifestSha256": "1a5d6910002add787bd707df7cb9583ef8fef7d76c5e6055fb0db8a635815dab",
+        "targetSha256": "738600e7ecc20c6f6b8a03783411cb4fddc9e543b0319e708a43af7471b3614c"
+      },
+      "manifest": {
+        "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-04/manifest.json",
+        "sha256": "738600e7ecc20c6f6b8a03783411cb4fddc9e543b0319e708a43af7471b3614c",
+        "normalization": "lf"
+      },
+      "outputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-04/README.md",
+          "sha256": "9a7e1b745be0fae0aed9c9cf8590c22b4139337ffdf18fa16268afb346fb4b0c",
+          "normalization": "lf"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-04/cue-scenes.json",
+          "sha256": "566ca036e330c543d9260a30488546eb9809e1180ea7a4ace58ab94dded485f5",
+          "normalization": "lf"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-04/spines.webp",
+          "sha256": "0e89aba8d8f5016153609cb6251616d270780e9112ef1b49ca570aa5170cd971"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-04/snareLine.webp",
+          "sha256": "b907db42707b9cac1387c29f6093312e653ee4582adfafe1e948034fe9a21f36"
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-04/delayedMarks.webp",
+          "sha256": "73c437f24ac95f7582962be2ff9ed2e7684405bc0fee42228770d0188843e98e"
+        }
+      ]
+    }
+  ],
+  "production": [
+    {
+      "path": "public/assets/dungeon/p2/pack-actors-v1.png",
+      "sha256": "a93623a0608fc3ea14083a1694bcc296edb9340f7f3b8c0a07ae1ae505014f09"
+    },
+    {
+      "path": "public/assets/dungeon/p2/pack-actors-v1.json",
+      "sha256": "5f757751e495de35a8b643ddffe8ad96628242f080fcb0460b878fa0348cf8b6",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-01/bindings-v1.json",
+      "sha256": "d6f436706cefe7e4496b4aac59d775b25f4f41003bb2812aaf22169126ab7ac6",
+      "normalization": "lf"
+    },
+    {
+      "path": "public/assets/dungeon/p2/chain-warden-v1.json",
+      "sha256": "5a170c86220dd5a4b5e4f643a1a99188cf12e3f37ae54b0fa30c9138423041ae",
+      "normalization": "lf"
+    },
+    {
+      "path": "public/assets/dungeon/p2/chain-warden-v1.png",
+      "sha256": "ed268a849e32e50889248713cccfdf253e904a93bf4a5cf653fee51ca23a0987"
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-02/bindings-v1.json",
+      "sha256": "65d36b0abef9aada360246db5ba1ccd1b9a7c2df2e9399ae7ebab70b29e682cb",
+      "normalization": "lf"
+    }
+  ],
+  "checks": {
+    "firstAtlasLoad": [
+      {
+        "name": "pack-actors-v1.png",
+        "ms": 70.20000000298023,
+        "body": 2676899,
+        "bytes": 2677199
+      },
+      {
+        "name": "pack-actors-v1.json",
+        "ms": 25.69999998807907,
+        "body": 91919,
+        "bytes": 92219
+      },
+      {
+        "name": "chain-warden-v1.json",
+        "ms": 27.599999994039536,
+        "body": 9503,
+        "bytes": 9803
+      },
+      {
+        "name": "chain-warden-v1.png",
+        "ms": 31.700000002980232,
+        "body": 724687,
+        "bytes": 724987
+      }
+    ],
+    "pause": {
+      "tick": 11,
+      "ms": 210,
+      "poseUnchanged": true,
+      "atlas": [
+        {
+          "key": "pack-actors-v1",
+          "frames": 492
+        },
+        {
+          "key": "chain-warden-v1",
+          "frames": 53
+        }
+      ],
+      "loading": [
+        {
+          "name": "pack-actors-v1.json",
+          "ms": 30.80000001192093,
+          "body": 91919,
+          "bytes": 92219
+        },
+        {
+          "name": "pack-actors-v1.png",
+          "ms": 68.30000001192093,
+          "body": 2676899,
+          "bytes": 2677199
+        },
+        {
+          "name": "chain-warden-v1.png",
+          "ms": 36.099999994039536,
+          "body": 724687,
+          "bytes": 724987
+        },
+        {
+          "name": "chain-warden-v1.json",
+          "ms": 31.200000002980232,
+          "body": 9503,
+          "bytes": 9803
+        }
+      ]
+    },
+    "desktopInput": {
+      "first": {
+        "x": 1408,
+        "y": 128
+      },
+      "last": {
+        "x": 1487.98,
+        "y": 128
+      }
+    },
+    "live": {
+      "tick": 31,
+      "sprites": 29
+    },
+    "dungeon-p1": {
+      "gate": "locked",
+      "phase": "playing",
+      "p2Files": 0
+    },
+    "dungeon-p3": {
+      "gate": "locked",
+      "phase": "playing",
+      "p2Files": 0
+    },
+    "default": {
+      "p2Files": 0
+    }
+  },
+  "viewports": {
+    "M320": {
+      "tick": 5,
+      "zoom": 0.625,
+      "spriteCount": 30,
+      "player": {
+        "point": {
+          "x": 1408,
+          "y": 640
+        },
+        "height": 40
+      },
+      "cueKeys": [
+        "pack:5",
+        "pack:1",
+        "pack:7",
+        "pack:2",
+        "pack:6",
+        "pack:3",
+        "pack:4"
+      ],
+      "fixture": {
+        "center": {
+          "x": 1408,
+          "y": 640
+        },
+        "selected": 30,
+        "foundVariants": 11,
+        "cues": [
+          "grunt",
+          "archer",
+          "bulwark",
+          "volatile",
+          "spines",
+          "delayedMarks",
+          "snareLine"
+        ]
+      }
+    },
+    "M390": {
+      "tick": 12,
+      "zoom": 0.76171875,
+      "spriteCount": 45,
+      "player": {
+        "point": {
+          "x": 1408,
+          "y": 640
+        },
+        "height": 40
+      },
+      "cueKeys": [
+        "pack:5",
+        "pack:1",
+        "pack:7",
+        "pack:2",
+        "pack:6",
+        "pack:3",
+        "pack:4"
+      ],
+      "fixture": {
+        "center": {
+          "x": 1408,
+          "y": 640
+        },
+        "selected": 45,
+        "foundVariants": 11,
+        "cues": [
+          "grunt",
+          "archer",
+          "bulwark",
+          "volatile",
+          "spines",
+          "delayedMarks",
+          "snareLine"
+        ]
+      }
+    },
+    "L844": {
+      "tick": 5,
+      "zoom": 1.015625,
+      "spriteCount": 50,
+      "player": {
+        "point": {
+          "x": 1408,
+          "y": 640
+        },
+        "height": 40
+      },
+      "cueKeys": [
+        "pack:5",
+        "pack:1",
+        "pack:7",
+        "pack:2",
+        "pack:6",
+        "pack:3",
+        "pack:4"
+      ],
+      "fixture": {
+        "center": {
+          "x": 1408,
+          "y": 640
+        },
+        "selected": 50,
+        "foundVariants": 11,
+        "cues": [
+          "grunt",
+          "archer",
+          "bulwark",
+          "volatile",
+          "spines",
+          "delayedMarks",
+          "snareLine"
+        ]
+      }
+    },
+    "D1440": {
+      "tick": 31,
+      "zoom": 2.6041666666666665,
+      "spriteCount": 60,
+      "player": {
+        "point": {
+          "x": 1408,
+          "y": 640
+        },
+        "height": 40
+      },
+      "cueKeys": [
+        "pack:5",
+        "pack:1",
+        "pack:7",
+        "pack:2",
+        "pack:6",
+        "pack:3",
+        "pack:4"
+      ],
+      "fixture": {
+        "center": {
+          "x": 1408,
+          "y": 640
+        },
+        "selected": 60,
+        "foundVariants": 11,
+        "cues": [
+          "grunt",
+          "archer",
+          "bulwark",
+          "volatile",
+          "spines",
+          "delayedMarks",
+          "snareLine"
+        ]
+      }
+    }
+  },
+  "crowd": {
+    "80": {
+      "tick": 31,
+      "zoom": 2.6041666666666665,
+      "spriteCount": 80,
+      "player": {
+        "point": {
+          "x": 1408,
+          "y": 640
+        },
+        "height": 40
+      },
+      "cueKeys": [
+        "pack:9",
+        "pack:8"
+      ],
+      "fixture": {
+        "center": {
+          "x": 1408,
+          "y": 640
+        },
+        "selected": 80,
+        "foundVariants": 11,
+        "cues": [
+          "bulwark",
+          "volatile"
+        ]
+      },
+      "variantDirections": [
+        "archer/escort-blue/east",
+        "archer/escort-blue/north",
+        "archer/escort-blue/south",
+        "archer/escort-blue/west",
+        "archer/escort-white/east",
+        "archer/escort-white/north",
+        "archer/escort-white/south",
+        "archer/escort-white/west",
+        "archer/leader-amber/east",
+        "archer/leader-amber/north",
+        "archer/leader-amber/south",
+        "archer/leader-amber/west",
+        "archer/leader-blue/east",
+        "archer/leader-blue/north",
+        "archer/leader-blue/south",
+        "archer/leader-blue/west",
+        "archer/leader-white/east",
+        "archer/leader-white/north",
+        "archer/leader-white/south",
+        "archer/leader-white/west",
+        "bulwark/escort-blue/east",
+        "bulwark/escort-blue/north",
+        "bulwark/escort-blue/south",
+        "bulwark/escort-blue/west",
+        "bulwark/escort-white/east",
+        "bulwark/escort-white/north",
+        "bulwark/escort-white/south",
+        "bulwark/escort-white/west",
+        "bulwark/leader-amber/east",
+        "bulwark/leader-amber/north",
+        "bulwark/leader-amber/south",
+        "bulwark/leader-amber/west",
+        "bulwark/leader-blue/east",
+        "bulwark/leader-blue/north",
+        "bulwark/leader-blue/south",
+        "bulwark/leader-blue/west",
+        "bulwark/leader-white/east",
+        "bulwark/leader-white/north",
+        "bulwark/leader-white/south",
+        "bulwark/leader-white/west",
+        "grunt/escort-blue/east",
+        "grunt/escort-blue/north",
+        "grunt/escort-blue/south",
+        "grunt/escort-blue/west",
+        "grunt/escort-white/east",
+        "grunt/escort-white/north",
+        "grunt/escort-white/south",
+        "grunt/escort-white/west",
+        "grunt/leader-amber/east",
+        "grunt/leader-amber/north",
+        "grunt/leader-amber/south",
+        "grunt/leader-amber/west",
+        "grunt/leader-blue/east",
+        "grunt/leader-blue/north",
+        "grunt/leader-blue/south",
+        "grunt/leader-blue/west",
+        "grunt/leader-white/east",
+        "grunt/leader-white/north",
+        "grunt/leader-white/south",
+        "grunt/leader-white/west",
+        "volatile/escort-blue/east",
+        "volatile/escort-blue/north",
+        "volatile/escort-blue/south",
+        "volatile/escort-blue/west",
+        "volatile/escort-white/east",
+        "volatile/escort-white/north",
+        "volatile/escort-white/south",
+        "volatile/escort-white/west"
+      ],
+      "rafMs": [
+        0.6,
+        6.9,
+        7,
+        6.9,
+        6.9,
+        7,
+        6.9,
+        7,
+        6.9,
+        7,
+        6.9,
+        6.9,
+        7,
+        6.9,
+        7,
+        6.9,
+        6.9,
+        7,
+        7,
+        6.9,
+        7,
+        6.8,
+        7.1,
+        6.8,
+        7,
+        6.9,
+        7,
+        7,
+        6.9,
+        6.9,
+        7,
+        7,
+        6.9,
+        6.9,
+        7,
+        6.9,
+        7.1,
+        6.8,
+        6.9,
+        7,
+        6.9,
+        7,
+        7,
+        6.9,
+        6.9,
+        7,
+        7,
+        6.8,
+        7,
+        7,
+        6.9,
+        7,
+        6.8,
+        7.1,
+        6.9,
+        7,
+        7,
+        6.8,
+        7,
+        6.9,
+        7,
+        7,
+        6.9,
+        6.9,
+        6.9,
+        7,
+        6.9,
+        7,
+        6.9,
+        7,
+        7,
+        6.9,
+        6.9,
+        6.9,
+        7,
+        7.1,
+        6.8,
+        6.9,
+        7,
+        6.9,
+        6.9,
+        7,
+        7,
+        6.9,
+        6.9,
+        7,
+        6.9,
+        7,
+        6.9,
+        7
+      ],
+      "viewMs": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.1,
+        0.3,
+        0.2,
+        0.2,
+        0.1,
+        0.2,
+        0.2,
+        0.3,
+        0.2,
+        0.2,
+        0.2,
+        0.3,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.3,
+        0.1,
+        0.2,
+        0.2,
+        0.3,
+        0.2,
+        0.2,
+        0.2,
+        0.3,
+        0.3,
+        0.3,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.3,
+        0.1,
+        0.3,
+        0.2,
+        0.2,
+        0.3,
+        0.2,
+        0.3,
+        0.3,
+        0.4,
+        0.3,
+        0.3,
+        0.2,
+        0.3,
+        0.3,
+        0.2,
+        0.3,
+        0.2,
+        0.1,
+        0.3,
+        0.2,
+        0.5,
+        0.2,
+        0.2,
+        0.3,
+        0.1,
+        0.4,
+        0.2,
+        0.2,
+        0.4,
+        0.3,
+        0.3,
+        0.3,
+        0.2,
+        0.1,
+        0.2,
+        0.2,
+        0.2,
+        0.4,
+        0.2,
+        0.2,
+        0.3,
+        0.2,
+        0.3,
+        0.3,
+        0.3,
+        0.2,
+        0.1,
+        0.2,
+        0.1,
+        0.2,
+        0.2,
+        0.4,
+        0.2
+      ]
+    },
+    "120": {
+      "tick": 31,
+      "zoom": 2.6041666666666665,
+      "spriteCount": 120,
+      "player": {
+        "point": {
+          "x": 1408,
+          "y": 640
+        },
+        "height": 40
+      },
+      "cueKeys": [
+        "pack:12",
+        "pack:13",
+        "pack:10",
+        "pack:11"
+      ],
+      "fixture": {
+        "center": {
+          "x": 1408,
+          "y": 640
+        },
+        "selected": 120,
+        "foundVariants": 17,
+        "cues": [
+          "grunt",
+          "archer",
+          "bulwark",
+          "volatile"
+        ]
+      },
+      "variantDirections": [
+        "archer/escort-blue/east",
+        "archer/escort-blue/north",
+        "archer/escort-blue/south",
+        "archer/escort-blue/west",
+        "archer/escort-white/east",
+        "archer/escort-white/north",
+        "archer/escort-white/south",
+        "archer/escort-white/west",
+        "archer/leader-amber/east",
+        "archer/leader-amber/north",
+        "archer/leader-amber/south",
+        "archer/leader-amber/west",
+        "archer/leader-blue/east",
+        "archer/leader-blue/north",
+        "archer/leader-blue/south",
+        "archer/leader-blue/west",
+        "archer/leader-white/east",
+        "archer/leader-white/north",
+        "archer/leader-white/south",
+        "archer/leader-white/west",
+        "bulwark/escort-blue/east",
+        "bulwark/escort-blue/north",
+        "bulwark/escort-blue/south",
+        "bulwark/escort-blue/west",
+        "bulwark/escort-white/east",
+        "bulwark/escort-white/north",
+        "bulwark/escort-white/south",
+        "bulwark/escort-white/west",
+        "bulwark/leader-amber/east",
+        "bulwark/leader-amber/north",
+        "bulwark/leader-amber/south",
+        "bulwark/leader-amber/west",
+        "bulwark/leader-blue/east",
+        "bulwark/leader-blue/north",
+        "bulwark/leader-blue/south",
+        "bulwark/leader-blue/west",
+        "bulwark/leader-white/east",
+        "bulwark/leader-white/north",
+        "bulwark/leader-white/south",
+        "bulwark/leader-white/west",
+        "grunt/escort-blue/east",
+        "grunt/escort-blue/north",
+        "grunt/escort-blue/south",
+        "grunt/escort-blue/west",
+        "grunt/escort-white/east",
+        "grunt/escort-white/north",
+        "grunt/escort-white/south",
+        "grunt/escort-white/west",
+        "grunt/leader-amber/east",
+        "grunt/leader-amber/north",
+        "grunt/leader-amber/south",
+        "grunt/leader-amber/west",
+        "grunt/leader-blue/east",
+        "grunt/leader-blue/north",
+        "grunt/leader-blue/south",
+        "grunt/leader-blue/west",
+        "grunt/leader-white/east",
+        "grunt/leader-white/north",
+        "grunt/leader-white/south",
+        "grunt/leader-white/west",
+        "volatile/escort-blue/east",
+        "volatile/escort-blue/north",
+        "volatile/escort-blue/south",
+        "volatile/escort-blue/west",
+        "volatile/escort-white/east",
+        "volatile/escort-white/north",
+        "volatile/escort-white/south",
+        "volatile/escort-white/west"
+      ],
+      "rafMs": [
+        0.4,
+        7,
+        6.9,
+        7,
+        6.8,
+        7,
+        7,
+        6.9,
+        7,
+        6.9,
+        6.9,
+        7,
+        6.9,
+        7,
+        6.9,
+        6.9,
+        7,
+        7,
+        6.9,
+        7,
+        6.9,
+        6.9,
+        6.9,
+        7,
+        7,
+        6.9,
+        7,
+        6.9,
+        7,
+        6.9,
+        6.9,
+        6.9,
+        7,
+        6.9,
+        7,
+        6.9,
+        7,
+        6.9,
+        6.9,
+        7.1,
+        6.9,
+        6.9,
+        7.1,
+        6.9,
+        6.9,
+        6.9,
+        7,
+        6.9,
+        6.9,
+        7,
+        6.9,
+        7,
+        6.9,
+        6.9,
+        7,
+        6.9,
+        7,
+        7,
+        7,
+        6.9,
+        6.9,
+        6.9,
+        6.9,
+        7,
+        7,
+        6.9,
+        6.9,
+        7,
+        6.9,
+        7,
+        7,
+        6.8,
+        7,
+        6.9,
+        7,
+        6.9,
+        7,
+        7,
+        6.9,
+        7,
+        6.8,
+        7,
+        7,
+        6.9,
+        7,
+        6.9,
+        7,
+        6.8,
+        7,
+        7
+      ],
+      "viewMs": [
+        0.3,
+        0.2,
+        0.4,
+        0.2,
+        0.3,
+        0.2,
+        0.3,
+        0.3,
+        0.3,
+        0.2,
+        0.2,
+        0.2,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.4,
+        0.3,
+        0.4,
+        0.3,
+        0.2,
+        0.3,
+        0.4,
+        0.3,
+        0.4,
+        0.2,
+        0.1,
+        0.4,
+        0.2,
+        0.3,
+        0.3,
+        0.3,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.4,
+        0.3,
+        0.2,
+        0.2,
+        0.3,
+        0.2,
+        0.2,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.2,
+        0.4,
+        0.2,
+        0.2,
+        0.3,
+        0.3,
+        0.2,
+        0.3,
+        0.3,
+        0.4,
+        0.3,
+        0.2,
+        0.3,
+        0.3,
+        0.3,
+        0.2,
+        0.3,
+        0.3,
+        0.3,
+        0.2,
+        0.3,
+        0.3,
+        0.2,
+        0.3,
+        0.4,
+        0.2,
+        0.2,
+        0.4,
+        0.3,
+        0.3,
+        0.2,
+        0.3
+      ]
+    }
+  },
+  "pack": {
+    "windupTick": 4,
+    "commitTick": 10,
+    "committed": [
+      {
+        "key": "grunt",
+        "slot": "melee",
+        "origin": {
+          "x": 1386,
+          "y": 620
+        },
+        "direction": {
+          "x": 0.7399400733959438,
+          "y": 0.6726727939963125
+        },
+        "shape": {
+          "kind": "cone",
+          "radius": 57.6,
+          "halfAngle": 0.7853981633974483
+        },
+        "actorId": 16,
+        "attackId": 1,
+        "zone": "dungeon",
+        "startTick": -16,
+        "commitTick": 10,
+        "phase": "commit"
+      },
+      {
+        "key": "archer",
+        "slot": "ranged",
+        "origin": {
+          "x": 1386,
+          "y": 680
+        },
+        "direction": {
+          "x": 0.4819187497721559,
+          "y": -0.8762159086766471
+        },
+        "shape": {
+          "kind": "volley",
+          "range": 224
+        },
+        "actorId": 222,
+        "attackId": 2,
+        "zone": "dungeon",
+        "startTick": -29,
+        "commitTick": 10,
+        "phase": "commit",
+        "projectile": {
+          "range": 224,
+          "radius": 3.2,
+          "speed": 224,
+          "count": 1,
+          "halfAngle": 0.20943951023931953
+        }
+      },
+      {
+        "key": "bulwark",
+        "slot": "melee",
+        "origin": {
+          "x": 1320,
+          "y": 640
+        },
+        "direction": {
+          "x": 1,
+          "y": 0
+        },
+        "shape": {
+          "kind": "cone",
+          "radius": 89.6,
+          "halfAngle": 0.8726646259971648
+        },
+        "actorId": 625,
+        "attackId": 3,
+        "zone": "dungeon",
+        "startTick": -35,
+        "commitTick": 10,
+        "phase": "commit"
+      },
+      {
+        "key": "volatile",
+        "slot": "special",
+        "origin": {
+          "x": 1452,
+          "y": 660
+        },
+        "direction": {
+          "x": -0.9103664774626049,
+          "y": -0.41380294430118403
+        },
+        "shape": {
+          "kind": "disk",
+          "radius": 64
+        },
+        "actorId": 640,
+        "attackId": 4,
+        "zone": "dungeon",
+        "startTick": -41,
+        "commitTick": 10,
+        "phase": "commit"
+      },
+      {
+        "key": "spines",
+        "slot": "special",
+        "origin": {
+          "x": 1408,
+          "y": 560
+        },
+        "direction": {
+          "x": 0,
+          "y": 1
+        },
+        "shape": {
+          "kind": "volley",
+          "range": 224
+        },
+        "actorId": 11,
+        "attackId": 5,
+        "zone": "dungeon",
+        "startTick": -38,
+        "commitTick": 10,
+        "phase": "commit",
+        "projectile": {
+          "range": 224,
+          "radius": 3.2,
+          "speed": 224,
+          "count": 4,
+          "halfAngle": 0.41887902047863906
+        }
+      },
+      {
+        "key": "delayedMarks",
+        "slot": "special",
+        "origin": {
+          "x": 1386,
+          "y": 540
+        },
+        "direction": {
+          "x": 0.2148617826751198,
+          "y": 0.97664446670509
+        },
+        "shape": {
+          "kind": "marks",
+          "centers": [
+            {
+              "x": 1408,
+              "y": 640
+            },
+            {
+              "x": 1368.9342213317964,
+              "y": 648.5944713070048
+            },
+            {
+              "x": 1447.0657786682036,
+              "y": 631.4055286929952
+            }
+          ],
+          "radius": 32
+        },
+        "actorId": 502,
+        "attackId": 6,
+        "zone": "dungeon",
+        "startTick": -50,
+        "commitTick": 10,
+        "phase": "commit"
+      },
+      {
+        "key": "snareLine",
+        "slot": "special",
+        "origin": {
+          "x": 1364,
+          "y": 740
+        },
+        "direction": {
+          "x": 0.40273861426601687,
+          "y": -0.9153150324227656
+        },
+        "shape": {
+          "kind": "lane",
+          "length": 128,
+          "width": 19.2
+        },
+        "actorId": 70,
+        "attackId": 7,
+        "zone": "dungeon",
+        "startTick": -38,
+        "commitTick": 10,
+        "phase": "commit",
+        "clippedLength": 128
+      }
+    ],
+    "areas": [
+      {
+        "family": "[\"p1-session-1\",1,0,false]",
+        "source": "grunt",
+        "origin": {
+          "x": 1386,
+          "y": 620
+        },
+        "shape": {
+          "kind": "cone",
+          "radius": 57.6,
+          "halfAngle": 0.7853981633974483,
+          "direction": {
+            "x": 0.7399400733959438,
+            "y": 0.6726727939963125
+          }
+        }
+      },
+      {
+        "family": "[\"p1-session-1\",3,0,false]",
+        "source": "bulwark",
+        "origin": {
+          "x": 1320,
+          "y": 640
+        },
+        "shape": {
+          "kind": "cone",
+          "radius": 89.6,
+          "halfAngle": 0.8726646259971648,
+          "direction": {
+            "x": 1,
+            "y": 0
+          }
+        }
+      },
+      {
+        "family": "[\"p1-session-1\",4,0,false]",
+        "source": "volatile",
+        "origin": {
+          "x": 1452,
+          "y": 660
+        },
+        "shape": {
+          "kind": "disk",
+          "radius": 64
+        }
+      },
+      {
+        "family": "[\"p1-session-1\",6,0,false]",
+        "source": "delayedMarks",
+        "origin": {
+          "x": 1408,
+          "y": 640
+        },
+        "shape": {
+          "kind": "disk",
+          "radius": 32
+        }
+      },
+      {
+        "family": "[\"p1-session-1\",6,1,false]",
+        "source": "delayedMarks",
+        "origin": {
+          "x": 1368.9342213317964,
+          "y": 648.5944713070048
+        },
+        "shape": {
+          "kind": "disk",
+          "radius": 32
+        }
+      },
+      {
+        "family": "[\"p1-session-1\",6,2,false]",
+        "source": "delayedMarks",
+        "origin": {
+          "x": 1447.0657786682036,
+          "y": 631.4055286929952
+        },
+        "shape": {
+          "kind": "disk",
+          "radius": 32
+        }
+      }
+    ],
+    "activeLane": [
+      {
+        "family": "[\"p1-session-1\",7,0,false]",
+        "source": "snareLine",
+        "owner": 70,
+        "origin": {
+          "x": 1364,
+          "y": 740
+        },
+        "shape": {
+          "kind": "beam",
+          "length": 128,
+          "width": 19.2,
+          "direction": {
+            "x": 0.40273861426601687,
+            "y": -0.9153150324227656
+          }
+        },
+        "until": 70
+      }
+    ],
+    "selfDetonations": [
+      {
+        "token": "p1-session-1",
+        "tick": 10,
+        "zone": "dungeon",
+        "target": 640,
+        "attackId": 4,
+        "kind": "selfDetonated",
+        "owner": null
+      }
+    ],
+    "releaseFrames": [
+      "archer/leader-blue/south/affixWindup",
+      "grunt/escort-white/east/attack",
+      "grunt/leader-blue/north/affixWindup",
+      "archer/leader-blue/north/attack",
+      "bulwark/leader-amber/south/affixWindup",
+      "bulwark/escort-white/east/attack",
+      "volatile/escort-white/west/attack"
+    ]
+  },
+  "boss": {
+    "idleTick": 3,
+    "visibleHeightAtZoom1": {
+      "boss": 80,
+      "player": 40,
+      "adds": [
+        40,
+        40,
+        40,
+        40,
+        40
+      ]
+    },
+    "phases": {
+      "sweep": {
+        "windup": {
+          "tick": 104,
+          "phase": "windup",
+          "frame": "warden/north/sweep/windup",
+          "attack": {
+            "origin": {
+              "x": 1344,
+              "y": 5312
+            },
+            "aim": {
+              "x": 0,
+              "y": -1
+            },
+            "shape": {
+              "kind": "cone",
+              "radius": 128,
+              "direction": {
+                "x": 0,
+                "y": -1
+              },
+              "halfAngle": 1.3089969389957472
+            },
+            "escape": {
+              "x": 1332.6862915010151,
+              "y": 5172.686291501015
+            },
+            "attackId": 2,
+            "pattern": "sweep",
+            "startTick": 67,
+            "commitTick": 109,
+            "endTick": 118
+          },
+          "hook": null,
+          "head": null,
+          "playerHits": []
+        },
+        "active": {
+          "tick": 109,
+          "phase": "active",
+          "frame": "warden/north/sweep/active",
+          "attack": {
+            "origin": {
+              "x": 1344,
+              "y": 5312
+            },
+            "aim": {
+              "x": 0,
+              "y": -1
+            },
+            "shape": {
+              "kind": "cone",
+              "radius": 128,
+              "direction": {
+                "x": 0,
+                "y": -1
+              },
+              "halfAngle": 1.3089969389957472
+            },
+            "escape": {
+              "x": 1332.6862915010151,
+              "y": 5172.686291501015
+            },
+            "attackId": 2,
+            "pattern": "sweep",
+            "startTick": 67,
+            "commitTick": 109,
+            "endTick": 118
+          },
+          "hook": null,
+          "head": null,
+          "playerHits": [
+            {
+              "source": "sweep",
+              "damage": 18,
+              "fraction": 1
+            }
+          ]
+        },
+        "recovery": {
+          "tick": 118,
+          "phase": "recovery",
+          "frame": "warden/north/sweep/recovery",
+          "attack": {
+            "origin": {
+              "x": 1344,
+              "y": 5312
+            },
+            "aim": {
+              "x": 0,
+              "y": -1
+            },
+            "shape": {
+              "kind": "cone",
+              "radius": 128,
+              "direction": {
+                "x": 0,
+                "y": -1
+              },
+              "halfAngle": 1.3089969389957472
+            },
+            "escape": {
+              "x": 1332.6862915010151,
+              "y": 5172.686291501015
+            },
+            "attackId": 2,
+            "pattern": "sweep",
+            "startTick": 67,
+            "commitTick": 109,
+            "endTick": 118
+          },
+          "hook": null,
+          "head": null,
+          "playerHits": []
+        }
+      },
+      "slam": {
+        "windup": {
+          "tick": 234,
+          "phase": "windup",
+          "frame": "warden/north/slam/windup",
+          "attack": {
+            "origin": {
+              "x": 1344,
+              "y": 5184
+            },
+            "aim": {
+              "x": 0,
+              "y": -1
+            },
+            "shape": {
+              "kind": "disk",
+              "radius": 80
+            },
+            "escape": {
+              "x": 1411.8822509939087,
+              "y": 5251.882250993908
+            },
+            "attackId": 3,
+            "pattern": "slam",
+            "startTick": 185,
+            "commitTick": 239,
+            "endTick": 247
+          },
+          "hook": null,
+          "head": null,
+          "playerHits": []
+        },
+        "active": {
+          "tick": 239,
+          "phase": "active",
+          "frame": "warden/north/slam/active",
+          "attack": {
+            "origin": {
+              "x": 1344,
+              "y": 5184
+            },
+            "aim": {
+              "x": 0,
+              "y": -1
+            },
+            "shape": {
+              "kind": "disk",
+              "radius": 80
+            },
+            "escape": {
+              "x": 1411.8822509939087,
+              "y": 5251.882250993908
+            },
+            "attackId": 3,
+            "pattern": "slam",
+            "startTick": 185,
+            "commitTick": 239,
+            "endTick": 247
+          },
+          "hook": null,
+          "head": null,
+          "playerHits": [
+            {
+              "source": "slam",
+              "damage": 24,
+              "fraction": 1
+            }
+          ]
+        },
+        "recovery": {
+          "tick": 247,
+          "phase": "recovery",
+          "frame": "warden/north/slam/recovery",
+          "attack": {
+            "origin": {
+              "x": 1344,
+              "y": 5184
+            },
+            "aim": {
+              "x": 0,
+              "y": -1
+            },
+            "shape": {
+              "kind": "disk",
+              "radius": 80
+            },
+            "escape": {
+              "x": 1411.8822509939087,
+              "y": 5251.882250993908
+            },
+            "attackId": 3,
+            "pattern": "slam",
+            "startTick": 185,
+            "commitTick": 239,
+            "endTick": 247
+          },
+          "hook": null,
+          "head": null,
+          "playerHits": []
+        }
+      },
+      "hook": {
+        "windup": {
+          "tick": 359,
+          "phase": "windup",
+          "frame": "warden/north/hook/windup",
+          "attack": {
+            "origin": {
+              "x": 1344,
+              "y": 5296
+            },
+            "aim": {
+              "x": 0,
+              "y": -1
+            },
+            "shape": {
+              "kind": "hook",
+              "radius": 12.8,
+              "range": 224,
+              "speed": 192,
+              "clippedLength": 131.1899999999996
+            },
+            "escape": {
+              "x": 1392,
+              "y": 5184
+            },
+            "attackId": 4,
+            "pattern": "hook",
+            "startTick": 313,
+            "commitTick": 364,
+            "endTick": 405
+          },
+          "hook": null,
+          "head": null,
+          "playerHits": []
+        },
+        "active": {
+          "tick": 364,
+          "phase": "active",
+          "frame": "warden/north/hook/active",
+          "attack": {
+            "origin": {
+              "x": 1344,
+              "y": 5296
+            },
+            "aim": {
+              "x": 0,
+              "y": -1
+            },
+            "shape": {
+              "kind": "hook",
+              "radius": 12.8,
+              "range": 224,
+              "speed": 192,
+              "clippedLength": 131.1899999999996
+            },
+            "escape": {
+              "x": 1392,
+              "y": 5184
+            },
+            "attackId": 4,
+            "pattern": "hook",
+            "startTick": 313,
+            "commitTick": 364,
+            "endTick": 405
+          },
+          "hook": {
+            "x": 1344,
+            "y": 3972,
+            "angle": -1.5707963267948966
+          },
+          "head": {
+            "x": 1344,
+            "y": 5296
+          },
+          "playerHits": []
+        },
+        "recovery": {
+          "tick": 390,
+          "phase": "recovery",
+          "frame": "warden/north/hook/recovery",
+          "attack": {
+            "origin": {
+              "x": 1344,
+              "y": 5296
+            },
+            "aim": {
+              "x": 0,
+              "y": -1
+            },
+            "shape": {
+              "kind": "hook",
+              "radius": 12.8,
+              "range": 224,
+              "speed": 192,
+              "clippedLength": 131.1899999999996
+            },
+            "escape": {
+              "x": 1392,
+              "y": 5184
+            },
+            "attackId": 4,
+            "pattern": "hook",
+            "startTick": 313,
+            "commitTick": 364,
+            "endTick": 390
+          },
+          "hook": {
+            "x": 1344,
+            "y": 3909.6000000000035,
+            "angle": -1.5707963267948966
+          },
+          "head": null,
+          "playerHits": [
+            {
+              "source": "hook",
+              "damage": 14,
+              "fraction": 1
+            }
+          ]
+        }
+      }
+    },
+    "wall": {
+      "geom": {
+        "expected": {
+          "x": 1195.5516744012102,
+          "y": 5196.81
+        },
+        "fraction": 0.7970414426151877,
+        "range": 224,
+        "clippedLength": 178.53728314580206
+      },
+      "endpoint": {
+        "x": 1195.551674401203,
+        "y": 5196.81
+      },
+      "ending": {
+        "family": "[\"p1-session-1\",7,0,false]",
+        "projectile": 0,
+        "fraction": 0.7929009830651806,
+        "reason": "wall"
+      },
+      "tick": 808,
+      "hook": {
+        "x": 1195.551674401203,
+        "y": 3897.6075,
+        "angle": -2.677038273389643
+      }
+    },
+    "wave": {
+      "cue": {
+        "waveId": "[\"p1-session-1\",645,75]",
+        "threshold": 75,
+        "pad": {
+          "id": "7/0",
+          "slots": [
+            {
+              "x": 1344,
+              "y": 5376
+            },
+            {
+              "x": 1344,
+              "y": 5408
+            },
+            {
+              "x": 1312,
+              "y": 5376
+            },
+            {
+              "x": 1344,
+              "y": 5344
+            },
+            {
+              "x": 1376,
+              "y": 5376
+            }
+          ]
+        },
+        "startTick": 874,
+        "endTick": 910,
+        "maskVersion": 2
+      },
+      "spawn": {
+        "waveId": "[\"p1-session-1\",645,75]",
+        "padId": "7/0",
+        "tick": 910,
+        "outcome": "spawned",
+        "ids": [
+          646,
+          647,
+          648,
+          649,
+          650
+        ]
+      },
+      "actors": [
+        {
+          "id": 646,
+          "point": {
+            "x": 1344,
+            "y": 5376
+          }
+        },
+        {
+          "id": 647,
+          "point": {
+            "x": 1344,
+            "y": 5408
+          }
+        },
+        {
+          "id": 648,
+          "point": {
+            "x": 1312,
+            "y": 5376
+          }
+        },
+        {
+          "id": 649,
+          "point": {
+            "x": 1344,
+            "y": 5344
+          }
+        },
+        {
+          "id": 650,
+          "point": {
+            "x": 1376,
+            "y": 5376
+          }
+        }
+      ],
+      "clear": {
+        "outcome": "bossDefeated",
+        "tick": 1061,
+        "removedAdds": [
+          646,
+          647,
+          648,
+          649,
+          650
+        ]
+      }
+    },
+    "hookContact": {
+      "tick": 390,
+      "pathTo": {
+        "x": 1344,
+        "y": 5212.800000000005
+      },
+      "ending": {
+        "family": "[\"p1-session-1\",4,0,false]",
+        "projectile": 0,
+        "fraction": 1,
+        "reason": "hit"
+      },
+      "rendered": {
+        "x": 1344,
+        "y": 3909.6000000000035,
+        "angle": -1.5707963267948966
+      }
+    }
+  },
+  "portraitCrowd": {
+    "80": {
+      "fixture": {
+        "center": {
+          "x": 1408,
+          "y": 640
+        },
+        "selected": 80,
+        "foundVariants": 11,
+        "cues": [
+          "bulwark",
+          "volatile"
+        ]
+      },
+      "zoom": 0.76171875,
+      "spriteCount": 80,
+      "variantDirections": 68
+    },
+    "120": {
+      "fixture": {
+        "center": {
+          "x": 1408,
+          "y": 640
+        },
+        "selected": 120,
+        "foundVariants": 17,
+        "cues": [
+          "grunt",
+          "archer",
+          "bulwark",
+          "volatile"
+        ]
+      },
+      "zoom": 0.76171875,
+      "spriteCount": 120,
+      "variantDirections": 68
+    }
+  }
+}

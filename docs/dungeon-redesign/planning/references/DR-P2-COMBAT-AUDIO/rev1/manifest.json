@@ -1,0 +1,193 @@
+{
+  "revision": 1,
+  "kind": "offline cue montage, timing illustrative",
+  "baseline": "c30248a",
+  "sampleRate": 44100,
+  "channels": 1,
+  "method": "ProceduralAudio cache rendered at 44100 Hz with seed 12; Phaser shim only captures generated Float32 buffers. All used buffers match c30248a sample for sample. WAV mix applies AUDIO.combatGain and the per-event gain.",
+  "source": [
+    {
+      "path": "src/game/audio.ts",
+      "sha256": "8fadf34a841a1f88910f2e0616b948ea4e092cbdd7180cedb4c3ec25acf6c3a2"
+    },
+    {
+      "path": "src/game/config/audio.ts",
+      "sha256": "09a8f7e7bf6d6c18c2a1d11d4c246ad26fee34affc9343baa16a05b60ec6e747"
+    }
+  ],
+  "equalCues": [
+    "swing",
+    "light",
+    "gun",
+    "shotHit",
+    "detonate",
+    "hurt",
+    "heavySwing",
+    "heavy",
+    "chargedGun",
+    "chargedHit",
+    "stack1",
+    "light2",
+    "stack3",
+    "stack2"
+  ],
+  "combatGain": 0.4,
+  "tracks": [
+    {
+      "file": "melee-and-shot.wav",
+      "seconds": 3.05,
+      "maxVoices": 2,
+      "peak": 0.10192,
+      "sha256": "4d43187ed86ad224f6ad05c62b206ccebf0254f8efa8a9d3d7a3363c7c1fd88c",
+      "events": [
+        {
+          "ms": 180,
+          "cue": "swing",
+          "gain": 1
+        },
+        {
+          "ms": 970,
+          "cue": "swing",
+          "gain": 1
+        },
+        {
+          "ms": 970,
+          "cue": "light",
+          "gain": 1
+        },
+        {
+          "ms": 1770,
+          "cue": "gun",
+          "gain": 1
+        },
+        {
+          "ms": 2490,
+          "cue": "gun",
+          "gain": 1
+        },
+        {
+          "ms": 2610,
+          "cue": "shotHit",
+          "gain": 1
+        }
+      ]
+    },
+    {
+      "file": "blast-and-hurt.wav",
+      "seconds": 3.35,
+      "maxVoices": 2,
+      "peak": 0.10809,
+      "sha256": "3c09eba74be2ed3a5144f07525dacd51e44ef2a30e74b2f5bd25b3843b094835",
+      "events": [
+        {
+          "ms": 180,
+          "cue": "detonate",
+          "gain": 1
+        },
+        {
+          "ms": 1040,
+          "cue": "detonate",
+          "gain": 1
+        },
+        {
+          "ms": 1900,
+          "cue": "hurt",
+          "gain": 1
+        },
+        {
+          "ms": 2720,
+          "cue": "hurt",
+          "gain": 1
+        },
+        {
+          "ms": 2720,
+          "cue": "detonate",
+          "gain": 1
+        }
+      ]
+    },
+    {
+      "file": "pulse-and-ray.wav",
+      "seconds": 3.35,
+      "maxVoices": 2,
+      "peak": 0.10444,
+      "sha256": "97bf95f837f80f2d3d89f3538d3643842d3e5c498897de37fc7a8016ce878e77",
+      "events": [
+        {
+          "ms": 180,
+          "cue": "heavySwing",
+          "gain": 1
+        },
+        {
+          "ms": 1010,
+          "cue": "heavySwing",
+          "gain": 1
+        },
+        {
+          "ms": 1010,
+          "cue": "heavy",
+          "gain": 1
+        },
+        {
+          "ms": 1960,
+          "cue": "chargedGun",
+          "gain": 1
+        },
+        {
+          "ms": 2093,
+          "cue": "chargedHit",
+          "gain": 1
+        }
+      ]
+    },
+    {
+      "file": "field-ward-and-turret.wav",
+      "seconds": 4.1,
+      "maxVoices": 1,
+      "peak": 0.05883,
+      "sha256": "54ccaa0660de840672d438b3f9eaee859ffb62a2ee9ac2b83f244a07340d2df5",
+      "events": [
+        {
+          "ms": 180,
+          "cue": "stack1",
+          "gain": 1
+        },
+        {
+          "ms": 680,
+          "cue": "light2",
+          "gain": 0.65
+        },
+        {
+          "ms": 1550,
+          "cue": "stack3",
+          "gain": 1
+        },
+        {
+          "ms": 2360,
+          "cue": "stack2",
+          "gain": 1
+        },
+        {
+          "ms": 2860,
+          "cue": "gun",
+          "gain": 0.6
+        },
+        {
+          "ms": 2970,
+          "cue": "shotHit",
+          "gain": 0.6
+        },
+        {
+          "ms": 3360,
+          "cue": "gun",
+          "gain": 0.6
+        },
+        {
+          "ms": 3470,
+          "cue": "shotHit",
+          "gain": 0.6
+        }
+      ]
+    }
+  ]
+}

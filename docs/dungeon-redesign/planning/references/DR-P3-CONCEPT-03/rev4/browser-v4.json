@@ -1,0 +1,195 @@
+{
+  "mode": "Offline HTML, native CDP touch emulation, P1 fixed-step movement",
+  "trace": [
+    {
+      "view": "M320",
+      "areas": {
+        "main": [
+          246,
+          596,
+          64,
+          64
+        ],
+        "dash": [
+          202,
+          662,
+          48,
+          48
+        ],
+        "sub1": [
+          201,
+          544,
+          48,
+          48
+        ],
+        "sub2": [
+          161,
+          603,
+          46,
+          46
+        ],
+        "flask": [
+          263,
+          491,
+          46,
+          46
+        ]
+      },
+      "initialPlayer": {
+        "x": 1408,
+        "y": 640
+      },
+      "player": {
+        "x": 1426.9177787528338,
+        "y": 715.6711150113351
+      },
+      "captured": {
+        "active": true,
+        "x": 89,
+        "y": 345,
+        "dx": ""
+      },
+      "released": {
+        "x": 1432.6610396454537,
+        "y": 726.428233115157
+      },
+      "cancelled": {
+        "x": 1440.017953604889,
+        "y": 755.8558889528985
+      },
+      "rotationChanged": true,
+      "manualRingHidden": true,
+      "reducedMotion": true,
+      "multiTouch": true,
+      "crossedMidline": true,
+      "pause": true
+    },
+    {
+      "view": "M390",
+      "areas": {
+        "main": [
+          316,
+          720,
+          64,
+          64
+        ],
+        "dash": [
+          272,
+          786,
+          48,
+          48
+        ],
+        "sub1": [
+          271,
+          668,
+          48,
+          48
+        ],
+        "sub2": [
+          231,
+          727,
+          46,
+          46
+        ],
+        "flask": [
+          333,
+          615,
+          46,
+          46
+        ]
+      },
+      "initialPlayer": {
+        "x": 1408,
+        "y": 640
+      },
+      "player": {
+        "x": 1427.9687664613245,
+        "y": 719.8750658452982
+      },
+      "captured": {
+        "active": true,
+        "x": 109,
+        "y": 405,
+        "dx": ""
+      },
+      "released": {
+        "x": 1441.2549290588993,
+        "y": 759.742803822377
+      },
+      "cancelled": {
+        "x": 1447.5608553098439,
+        "y": 784.9665088261554
+      },
+      "rotationChanged": true,
+      "manualRingHidden": true,
+      "reducedMotion": true,
+      "multiTouch": true,
+      "crossedMidline": true,
+      "pause": true
+    },
+    {
+      "view": "L844safe",
+      "areas": {
+        "main": [
+          746,
+          256,
+          64,
+          64
+        ],
+        "dash": [
+          702,
+          322,
+          48,
+          48
+        ],
+        "sub1": [
+          701,
+          204,
+          48,
+          48
+        ],
+        "sub2": [
+          661,
+          263,
+          46,
+          46
+        ],
+        "flask": [
+          763,
+          151,
+          46,
+          46
+        ]
+      },
+      "initialPlayer": {
+        "x": 1408,
+        "y": 640
+      },
+      "player": {
+        "x": 1426.9177787528338,
+        "y": 715.6711150113351
+      },
+      "captured": {
+        "active": true,
+        "x": 236,
+        "y": 187,
+        "dx": ""
+      },
+      "released": {
+        "x": 1433.2287091868873,
+        "y": 725.109781173238
+      },
+      "cancelled": {
+        "x": 1439.5346354378319,
+        "y": 750.3334861770164
+      },
+      "rotationChanged": true,
+      "manualRingHidden": true,
+      "reducedMotion": true,
+      "multiTouch": true,
+      "crossedMidline": true,
+      "pause": true
+    }
+  ],
+  "errors": []
+}

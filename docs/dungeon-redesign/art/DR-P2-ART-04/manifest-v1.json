@@ -1,0 +1,62 @@
+{
+  "task": "DR-P2-ART-04",
+  "revision": 1,
+  "artifactType": "production-source-and-export",
+  "date": "2026-11-24",
+  "binding": {
+    "lock": "docs/dungeon-redesign/planning/locks/DR-P2_COMBAT_VFX_DELTA_R1.json",
+    "target": "DR-P3-SKILL-VFX-R2 rev2",
+    "targetApproval": "2026-11-22",
+    "specLockApproval": "2026-11-24"
+  },
+  "generation": "docs/dungeon-redesign/art/DR-P2-ART-04/generation-v1.json",
+  "sources": [
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-04/phases-source-v1.png",
+      "bytes": 1188905,
+      "sha256": "459c840e154b5d5cf02697974251f408070f5421b01a4b1216472a8636fedc93"
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-04/accents-source-v1.png",
+      "bytes": 668411,
+      "sha256": "30814b8f6e979cdc18f267321f43e723d689b830ea58e099925d25190d9be703"
+    }
+  ],
+  "export": {
+    "image": {
+      "path": "public/assets/dungeon/p2/skill-vfx-r2-v1.webp",
+      "bytes": 334938,
+      "sha256": "5e4f89b59093d6953d91f55089ac4cc34469e0287f453482c23fb0e2cb83116f"
+    },
+    "metadata": {
+      "path": "public/assets/dungeon/p2/skill-vfx-r2-v1.json",
+      "bytes": 8146,
+      "sha256": "1016ce359be611854958c9a7cff7637ba015e10394cbff4de722d475550ce960"
+    },
+    "width": 1024,
+    "height": 498,
+    "frames": 16,
+    "format": "WebP lossless RGBA + Phaser JSON hash",
+    "pixelsPerWorldUnit": 2,
+    "gutterPixels": 2,
+    "scaleNotes": "worldSize cho kích thước tham chiếu trước chiếu camera. pivot trong [0,1] chỉ vị trí neo trong frame đã crop. Renderer lấy hình học và phạm vi từ K-A."
+  },
+  "tools": [
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-04/export_atlas.py",
+      "bytes": 4044,
+      "sha256": "e8ac63da5891705556daa059db36507094a86b4a2895e850959c6e60212df487"
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-04/compare_atlas.py",
+      "bytes": 9080,
+      "sha256": "67d5df8ff89faacc8cc823cb820b6a7bbc7a7ecfbec1c6b129e30ba7fe291b6d"
+    }
+  ],
+  "comparison": {
+    "path": "docs/dungeon-redesign/evidence/DR-P2-ART-04/composites-v1.json",
+    "bytes": 7958,
+    "sha256": "6867453b1b078bd7a317c65386df04654f160ddff94a075094c27173bddce98d"
+  },
+  "runtimeBinding": "PENDING_CODE_11"
+}

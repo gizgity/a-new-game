@@ -1,0 +1,21 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {capture} from '../v3/chrome-file.mjs';
+const dir='docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v7',data=JSON.parse(await fs.readFile(dir+'/../v2/worksheet-v2.json','utf8'));
+const jobs=[];
+for(const row of data.rows)for(const wall of ['uncut','cut'])jobs.push({id:row.id,case:'C00',pose:'foreground',count:0,wall,cues:'under'});
+for(const row of data.rows)for(const cues of ['under','top'])for(const gray of [false,true])jobs.push({id:row.id,case:'C07',pose:'center',count:150,wall:'cut',cues,...(gray?{gray:true}:{})});
+for(const row of data.rows)for(const pose of ['entry','center','turn','wall','gate','NW','NE','SW','SE'])jobs.push({id:row.id,case:'C00',pose,count:0,wall:'cut',cues:'under'});
+for(const id of ['M390','D1440'])for(const sweep of [-1,1])jobs.push({id,case:'C00',pose:'center',count:0,wall:'cut',cues:'under',sweep});
+for(const id of ['M390','D1440'])jobs.push({id,case:'C00',pose:'foreground',count:0,wall:'cut',cues:'under',gray:true});
+if(process.argv.includes('--one'))jobs.splice(1);
+const matrixRest=process.argv.includes('--matrix-rest');
+const extraGray=process.argv.includes('--extra-gray');
+const selectedJobs=extraGray?jobs.filter(job=>job.case==='C00'&&job.gray):matrixRest?jobs.filter(job=>job.case==='C00'&&job.pose!=='foreground'&&job.sweep===undefined&&!['M390','D1440'].includes(job.id)):jobs;
+const outputs=(matrixRest||extraGray)?JSON.parse(await fs.readFile(dir+'/exports-v7.json','utf8')):[];
+for(const job of selectedJobs){const row=data.rows.find(r=>r.id===job.id),name=Object.entries(job).map(([k,v])=>k+'-'+v).join('_')+'.png',file=dir+'/mockups/'+name;
+ const result=await capture('file:///'+path.resolve(dir+'/scene.html').replaceAll('\\','/')+'?'+new URLSearchParams(job),row.W,row.H);
+ if(result.error||!result.canvasPng)throw Error(result.error||'Missing canvas');const png=Buffer.from(result.canvasPng.split(',')[1],'base64');delete result.canvasPng;
+ if(png.readUInt32BE(16)!==row.W||png.readUInt32BE(20)!==row.H)throw Error('Wrong full-size export');await fs.writeFile(file,png);outputs.push({file,job,exportKind:'STATIC_DESIGN_COMPOSITE_NOT_RUNTIME',...result});
+}
+await fs.writeFile(dir+'/exports-v7.json',JSON.stringify(outputs,null,2)+'\n');console.log(JSON.stringify({newExports:selectedJobs.length,totalExports:outputs.length}));

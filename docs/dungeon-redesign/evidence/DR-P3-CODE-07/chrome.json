@@ -1,0 +1,769 @@
+{
+  "browser": "Chrome/157.0.8103.80",
+  "seed": 808,
+  "rewardSeed": 42,
+  "cases": [
+    {
+      "name": "Desktop movement, hit/kill, pending, pause, reopen, claim and resume",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "hit": {
+        "tick": 47,
+        "fraction": 1,
+        "cast": 1,
+        "emission": 0,
+        "family": "[\"p1-session-1\",1,0,false]",
+        "projectile": null,
+        "owner": -1,
+        "source": "A1",
+        "target": 7,
+        "echo": false,
+        "hop": 0,
+        "offered": 110.8,
+        "damage": 100,
+        "absorbed": 0,
+        "hpBefore": 100,
+        "hpAfter": 0
+      },
+      "kill": {
+        "killId": "[\"p1-session-1\",7]",
+        "tick": 47,
+        "target": 7,
+        "cast": 1,
+        "family": "[\"p1-session-1\",1,0,false]",
+        "source": "A1",
+        "owner": -1,
+        "role": "grunt",
+        "rarity": "white",
+        "add": false
+      },
+      "before": {
+        "phase": "playing",
+        "tick": -1,
+        "gate": "locked",
+        "seed": 808,
+        "token": "p1-session-1",
+        "build": {
+          "buildRev": 0,
+          "ownedActives": [
+            "A1",
+            "A5"
+          ],
+          "copies": [
+            {
+              "copyId": "[\"[\\\"[\\\\\\\"p3\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"p3-injected-b01-b05\\\\\\\",42,null]\\\",\\\"starter\\\"]\",\"P9\"]",
+              "supportId": "P9",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 0
+              }
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": null,
+              "level": 1
+            }
+          ],
+          "shards": 0
+        },
+        "pending": null,
+        "receipts": {}
+      },
+      "pending": {
+        "phase": "playing",
+        "tick": 50,
+        "gate": "locked",
+        "seed": 808,
+        "token": "p1-session-1",
+        "build": {
+          "buildRev": 0,
+          "ownedActives": [
+            "A1",
+            "A5"
+          ],
+          "copies": [
+            {
+              "copyId": "[\"[\\\"[\\\\\\\"p3\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"p3-injected-b01-b05\\\\\\\",42,null]\\\",\\\"starter\\\"]\",\"P9\"]",
+              "supportId": "P9",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 0
+              }
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": null,
+              "level": 1
+            }
+          ],
+          "shards": 0
+        },
+        "pending": {
+          "runId": "[\"p3\",\"dr-world-808-g3\",1,0,\"p3-injected-b01-b05\",42,null]",
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "kind": "mid",
+          "claimId": "[\"[\\\"p3\\\",\\\"dr-world-808-g3\\\",1,0,\\\"p3-injected-b01-b05\\\",42,null]\",\"dr-world-808-g3\",\"mid\"]",
+          "offers": [
+            "P8",
+            "A2",
+            "P7"
+          ]
+        },
+        "receipts": {}
+      },
+      "frozenTick": 54,
+      "claimed": {
+        "phase": "draft",
+        "tick": 56,
+        "gate": "locked",
+        "seed": 808,
+        "token": "p1-session-1",
+        "build": {
+          "buildRev": 1,
+          "ownedActives": [
+            "A1",
+            "A5"
+          ],
+          "copies": [
+            {
+              "copyId": "[\"[\\\"[\\\\\\\"p3\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"p3-injected-b01-b05\\\\\\\",42,null]\\\",\\\"starter\\\"]\",\"P9\"]",
+              "supportId": "P9",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 0
+              }
+            },
+            {
+              "copyId": "[\"[\\\"[\\\\\\\"p3\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"p3-injected-b01-b05\\\\\\\",42,null]\\\",\\\"dr-world-808-g3\\\",\\\"mid\\\"]\",\"P8\"]",
+              "supportId": "P8",
+              "location": "bag"
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": null,
+              "level": 1
+            }
+          ],
+          "shards": 0
+        },
+        "pending": null,
+        "receipts": {
+          "mid": {
+            "claimId": "[\"[\\\"p3\\\",\\\"dr-world-808-g3\\\",1,0,\\\"p3-injected-b01-b05\\\",42,null]\",\"dr-world-808-g3\",\"mid\"]",
+            "selectedId": "P8",
+            "resultBuildRev": 1
+          }
+        }
+      },
+      "resumed": {
+        "phase": "playing",
+        "tick": 58,
+        "gate": "open",
+        "seed": 808,
+        "token": "p1-session-1",
+        "build": {
+          "buildRev": 1,
+          "ownedActives": [
+            "A1",
+            "A5"
+          ],
+          "copies": [
+            {
+              "copyId": "[\"[\\\"[\\\\\\\"p3\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"p3-injected-b01-b05\\\\\\\",42,null]\\\",\\\"starter\\\"]\",\"P9\"]",
+              "supportId": "P9",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 0
+              }
+            },
+            {
+              "copyId": "[\"[\\\"[\\\\\\\"p3\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"p3-injected-b01-b05\\\\\\\",42,null]\\\",\\\"dr-world-808-g3\\\",\\\"mid\\\"]\",\"P8\"]",
+              "supportId": "P8",
+              "location": "bag"
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": null,
+              "level": 1
+            }
+          ],
+          "shards": 0
+        },
+        "pending": null,
+        "receipts": {
+          "mid": {
+            "claimId": "[\"[\\\"p3\\\",\\\"dr-world-808-g3\\\",1,0,\\\"p3-injected-b01-b05\\\",42,null]\",\"dr-world-808-g3\",\"mid\"]",
+            "selectedId": "P8",
+            "resultBuildRev": 1
+          }
+        }
+      },
+      "storageUse": []
+    },
+    {
+      "name": "Boss admission, memory checkpoint failure then retry, equip and replay",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "initial": {
+        "phase": "playing",
+        "tick": 0,
+        "gate": "locked",
+        "seed": 808,
+        "token": "p1-session-1",
+        "build": {
+          "buildRev": 0,
+          "ownedActives": [
+            "A1",
+            "A5"
+          ],
+          "copies": [
+            {
+              "copyId": "[\"[\\\"[\\\\\\\"p3\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"p3-injected-b01-b05\\\\\\\",42,null]\\\",\\\"starter\\\"]\",\"P9\"]",
+              "supportId": "P9",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 0
+              }
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": null,
+              "level": 1
+            }
+          ],
+          "shards": 0
+        },
+        "pending": {
+          "runId": "[\"p3\",\"dr-world-808-g3\",1,0,\"p3-injected-b01-b05\",42,null]",
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "kind": "mid",
+          "claimId": "[\"[\\\"p3\\\",\\\"dr-world-808-g3\\\",1,0,\\\"p3-injected-b01-b05\\\",42,null]\",\"dr-world-808-g3\",\"mid\"]",
+          "offers": [
+            "P8",
+            "A2",
+            "P7"
+          ]
+        },
+        "receipts": {}
+      },
+      "checkpoint": {
+        "runId": "[\"p3\",\"dr-world-808-g3\",1,0,\"p3-injected-b01-b05\",42,null]",
+        "nodeId": "dr-world-808-g3",
+        "depth": 1,
+        "build": {
+          "buildRev": 1,
+          "ownedActives": [
+            "A1",
+            "A5"
+          ],
+          "copies": [
+            {
+              "copyId": "[\"[\\\"[\\\\\\\"p3\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"p3-injected-b01-b05\\\\\\\",42,null]\\\",\\\"starter\\\"]\",\"P9\"]",
+              "supportId": "P9",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 0
+              }
+            },
+            {
+              "copyId": "[\"[\\\"[\\\\\\\"p3\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"p3-injected-b01-b05\\\\\\\",42,null]\\\",\\\"dr-world-808-g3\\\",\\\"mid\\\"]\",\"P8\"]",
+              "supportId": "P8",
+              "location": "bag"
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": null,
+              "level": 1
+            }
+          ],
+          "shards": 0
+        },
+        "pending": {
+          "runId": "[\"p3\",\"dr-world-808-g3\",1,0,\"p3-injected-b01-b05\",42,null]",
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "kind": "boss",
+          "claimId": "[\"[\\\"p3\\\",\\\"dr-world-808-g3\\\",1,0,\\\"p3-injected-b01-b05\\\",42,null]\",\"dr-world-808-g3\",\"boss\"]",
+          "offers": [
+            "P9",
+            "P4",
+            "A7"
+          ]
+        },
+        "receipts": {}
+      },
+      "failed": {
+        "phase": "draft",
+        "tick": 19,
+        "gate": "cleared",
+        "seed": 808,
+        "token": "p1-session-1",
+        "build": {
+          "buildRev": 1,
+          "ownedActives": [
+            "A1",
+            "A5"
+          ],
+          "copies": [
+            {
+              "copyId": "[\"[\\\"[\\\\\\\"p3\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"p3-injected-b01-b05\\\\\\\",42,null]\\\",\\\"starter\\\"]\",\"P9\"]",
+              "supportId": "P9",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 0
+              }
+            },
+            {
+              "copyId": "[\"[\\\"[\\\\\\\"p3\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"p3-injected-b01-b05\\\\\\\",42,null]\\\",\\\"dr-world-808-g3\\\",\\\"mid\\\"]\",\"P8\"]",
+              "supportId": "P8",
+              "location": "bag"
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": null,
+              "level": 1
+            }
+          ],
+          "shards": 0
+        },
+        "pending": {
+          "runId": "[\"p3\",\"dr-world-808-g3\",1,0,\"p3-injected-b01-b05\",42,null]",
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "kind": "boss",
+          "claimId": "[\"[\\\"p3\\\",\\\"dr-world-808-g3\\\",1,0,\\\"p3-injected-b01-b05\\\",42,null]\",\"dr-world-808-g3\",\"boss\"]",
+          "offers": [
+            "P9",
+            "P4",
+            "A7"
+          ]
+        },
+        "receipts": {}
+      },
+      "claimed": {
+        "phase": "draft",
+        "tick": 19,
+        "gate": "cleared",
+        "seed": 808,
+        "token": "p1-session-1",
+        "build": {
+          "buildRev": 2,
+          "ownedActives": [
+            "A1",
+            "A5",
+            "A7"
+          ],
+          "copies": [
+            {
+              "copyId": "[\"[\\\"[\\\\\\\"p3\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"p3-injected-b01-b05\\\\\\\",42,null]\\\",\\\"starter\\\"]\",\"P9\"]",
+              "supportId": "P9",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 0
+              }
+            },
+            {
+              "copyId": "[\"[\\\"[\\\\\\\"p3\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"p3-injected-b01-b05\\\\\\\",42,null]\\\",\\\"dr-world-808-g3\\\",\\\"mid\\\"]\",\"P8\"]",
+              "supportId": "P8",
+              "location": "bag"
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": null,
+              "level": 1
+            }
+          ],
+          "shards": 0
+        },
+        "pending": null,
+        "receipts": {
+          "boss": {
+            "claimId": "[\"[\\\"p3\\\",\\\"dr-world-808-g3\\\",1,0,\\\"p3-injected-b01-b05\\\",42,null]\",\"dr-world-808-g3\",\"boss\"]",
+            "selectedId": "A7",
+            "resultBuildRev": 2
+          }
+        }
+      },
+      "equipped": {
+        "phase": "draft",
+        "tick": 19,
+        "gate": "cleared",
+        "seed": 808,
+        "token": "p1-session-1",
+        "build": {
+          "buildRev": 3,
+          "ownedActives": [
+            "A1",
+            "A5",
+            "A7"
+          ],
+          "copies": [
+            {
+              "copyId": "[\"[\\\"[\\\\\\\"p3\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"p3-injected-b01-b05\\\\\\\",42,null]\\\",\\\"starter\\\"]\",\"P9\"]",
+              "supportId": "P9",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 0
+              }
+            },
+            {
+              "copyId": "[\"[\\\"[\\\\\\\"p3\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"p3-injected-b01-b05\\\\\\\",42,null]\\\",\\\"dr-world-808-g3\\\",\\\"mid\\\"]\",\"P8\"]",
+              "supportId": "P8",
+              "location": "bag"
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": "A7",
+              "level": 1
+            }
+          ],
+          "shards": 0
+        },
+        "pending": null,
+        "receipts": {
+          "boss": {
+            "claimId": "[\"[\\\"p3\\\",\\\"dr-world-808-g3\\\",1,0,\\\"p3-injected-b01-b05\\\",42,null]\",\"dr-world-808-g3\",\"boss\"]",
+            "selectedId": "A7",
+            "resultBuildRev": 2
+          }
+        }
+      },
+      "ward": {
+        "tick": 28,
+        "maskVersion": 3,
+        "type": "commit",
+        "id": "A7",
+        "cast": 1,
+        "origin": {
+          "x": 1344,
+          "y": 5192.666666666666
+        },
+        "zone": "boss",
+        "slot": 1,
+        "cooldownUntil": 748
+      },
+      "reset": {
+        "phase": "playing",
+        "tick": -1,
+        "gate": "locked",
+        "seed": 808,
+        "token": "p1-session-2",
+        "build": {
+          "buildRev": 0,
+          "ownedActives": [
+            "A1",
+            "A5"
+          ],
+          "copies": [
+            {
+              "copyId": "[\"[\\\"[\\\\\\\"p3\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"p3-injected-b01-b05\\\\\\\",42,null]\\\",\\\"starter\\\"]\",\"P9\"]",
+              "supportId": "P9",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 0
+              }
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": null,
+              "level": 1
+            }
+          ],
+          "shards": 0
+        },
+        "pending": {
+          "runId": "[\"p3\",\"dr-world-808-g3\",1,0,\"p3-injected-b01-b05\",42,null]",
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "kind": "mid",
+          "claimId": "[\"[\\\"p3\\\",\\\"dr-world-808-g3\\\",1,0,\\\"p3-injected-b01-b05\\\",42,null]\",\"dr-world-808-g3\",\"mid\"]",
+          "offers": [
+            "P8",
+            "A2",
+            "P7"
+          ]
+        },
+        "receipts": {}
+      },
+      "storageUse": []
+    },
+    {
+      "name": "Touch draft and resume",
+      "viewport": [
+        390,
+        844
+      ],
+      "lang": "vi",
+      "frozenTick": 3,
+      "receipt": {
+        "claimId": "[\"[\\\"p3\\\",\\\"dr-world-808-g3\\\",1,0,\\\"p3-injected-b01-b05\\\",42,null]\",\"dr-world-808-g3\",\"mid\"]",
+        "selectedId": "P8",
+        "resultBuildRev": 1
+      },
+      "after": {
+        "phase": "playing",
+        "tick": 5,
+        "gate": "open",
+        "seed": 808,
+        "token": "p1-session-1",
+        "build": {
+          "buildRev": 1,
+          "ownedActives": [
+            "A1",
+            "A5"
+          ],
+          "copies": [
+            {
+              "copyId": "[\"[\\\"[\\\\\\\"p3\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"p3-injected-b01-b05\\\\\\\",42,null]\\\",\\\"starter\\\"]\",\"P9\"]",
+              "supportId": "P9",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 0
+              }
+            },
+            {
+              "copyId": "[\"[\\\"[\\\\\\\"p3\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"p3-injected-b01-b05\\\\\\\",42,null]\\\",\\\"dr-world-808-g3\\\",\\\"mid\\\"]\",\"P8\"]",
+              "supportId": "P8",
+              "location": "bag"
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": null,
+              "level": 1
+            }
+          ],
+          "shards": 0
+        },
+        "pending": null,
+        "receipts": {
+          "mid": {
+            "claimId": "[\"[\\\"p3\\\",\\\"dr-world-808-g3\\\",1,0,\\\"p3-injected-b01-b05\\\",42,null]\",\"dr-world-808-g3\",\"mid\"]",
+            "selectedId": "P8",
+            "resultBuildRev": 1
+          }
+        }
+      },
+      "storageUse": []
+    },
+    {
+      "name": "Touch draft and resume",
+      "viewport": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "frozenTick": 3,
+      "receipt": {
+        "claimId": "[\"[\\\"p3\\\",\\\"dr-world-808-g3\\\",1,0,\\\"p3-injected-b01-b05\\\",42,null]\",\"dr-world-808-g3\",\"mid\"]",
+        "selectedId": "P8",
+        "resultBuildRev": 1
+      },
+      "after": {
+        "phase": "playing",
+        "tick": 5,
+        "gate": "open",
+        "seed": 808,
+        "token": "p1-session-1",
+        "build": {
+          "buildRev": 1,
+          "ownedActives": [
+            "A1",
+            "A5"
+          ],
+          "copies": [
+            {
+              "copyId": "[\"[\\\"[\\\\\\\"p3\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"p3-injected-b01-b05\\\\\\\",42,null]\\\",\\\"starter\\\"]\",\"P9\"]",
+              "supportId": "P9",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 0
+              }
+            },
+            {
+              "copyId": "[\"[\\\"[\\\\\\\"p3\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"p3-injected-b01-b05\\\\\\\",42,null]\\\",\\\"dr-world-808-g3\\\",\\\"mid\\\"]\",\"P8\"]",
+              "supportId": "P8",
+              "location": "bag"
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": null,
+              "level": 1
+            }
+          ],
+          "shards": 0
+        },
+        "pending": null,
+        "receipts": {
+          "mid": {
+            "claimId": "[\"[\\\"p3\\\",\\\"dr-world-808-g3\\\",1,0,\\\"p3-injected-b01-b05\\\",42,null]\",\"dr-world-808-g3\",\"mid\"]",
+            "selectedId": "P8",
+            "resultBuildRev": 1
+          }
+        }
+      },
+      "storageUse": []
+    },
+    {
+      "name": "P1 route isolation",
+      "seed": 808,
+      "gate": "locked",
+      "p3Modules": false,
+      "storageUse": []
+    },
+    {
+      "name": "Default route boots production menu and canvas",
+      "p3Modules": false
+    }
+  ],
+  "errors": []
+}

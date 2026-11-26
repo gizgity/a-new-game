@@ -1,0 +1,165 @@
+{
+  "milestone": "DR-P2",
+  "revision": 1,
+  "date": "2026-11-23",
+  "scope": "Snapshot yêu cầu và metadata các ticket thực thi trong bản trình khóa. Trạng thái thực thi đọc từ ticket hiện hành.",
+  "tickets": [
+    {
+      "id": "DR-P2-ART-01",
+      "revision": 2,
+      "dependsOn": [
+        "DR-P2-CONCEPT-01"
+      ],
+      "path": "docs/dungeon-redesign/planning/tickets/DR-P2-ART-01.md",
+      "sha256": "4378d40571f2df931e8574d14e63828f4fa5cc5c26d06eefb4f3c81c92fd4ffd",
+      "normalization": "lf",
+      "text": "# DR-P2-ART-01 — Bàn giao nguồn định danh bầy đã duyệt\n\nParent milestone: DR-P2\nKind: ART\nStatus: PLANNED\nRevision: 2\nSession assignment: NONE\nSource: [Plan DR-P2](../DR-P2_PLAN.md), [S2 Encounters](../specs/DR-P2_ENCOUNTERS.md), [PACK-T01 rev2](../references/DR-P2-CONCEPT-01/rev2/README.md). Q7C cung cấp tham chiếu góc, nhịp và palette.\nLock binding: NOT_LOCKED\nExecution card: NONE\n\n## Intent và scope\n\nHiện trạng: 17 mẫu đã duyệt có thân, trang bị và ba tư thế riêng.\nOutcome: Source production riêng và atlas/mapping đủ bốn hướng cho 17 mẫu trong renderer P2.\nIN: Bàn giao tạo hình Grunt, Archer, Bulwark và Volatile theo đúng cấp. Nhận diện cấp qua hình dáng và trang bị.\nOUT: task anh em, chỉnh baseline đã khóa, tree/save lâu bền và production arena mặc định.\n\n## Dependencies và việc thực hiện\n\nTask inputs: [DR-P2-CONCEPT-01](DR-P2-CONCEPT-01.md). Các hợp đồng chung dùng K-W rev2 và K-A rev1 ở đúng phạm vi ghi trong Plan.\nTạo nguồn production bằng ImageGen với concept đã duyệt làm reference. Giao 15 role/cấp của Grunt, Archer, Bulwark và hai Volatile hộ tống. Pin frame/pivot/scale/atlas ID, alpha, quyền và bytes. Mapping có đứng, đi, lấy đà, ra đòn, hồi đòn, trúng đòn và chết theo state mô phỏng. Ghi riêng pose affix chủ động theo trạng thái S2. Volatile kết thúc ở tự nổ hoặc chết khi bị hạ, hồi sống là N/A. Gắn Grunt trắng làm nguồn tiếp viện trong phòng Boss.\nOutput dự kiến: Source/atlas và manifest, bảng vai trò/cấp/hướng/phase, báo cáo evidence/DR-P2-ART-01 cho CODE-08.\n\n## Visual, UI và môi trường\n\nTarget PACK-T01 đúng rev/hash và lock P2 trước production. Cue động theo CODE-08.\n\n## Acceptance và evidence\n\n- [ ] Export/mapping so đủ 17 mẫu với target trên runtime P1/P3, 320/390 touch, 844 ngang, 1440 desktop, crowd/grayscale, 4 góc. Kiểm nhận diện giáp Grunt lam ở 320 px, chiều vũ khí, chân và điểm đặt vẽ ở bốn hướng. Ghi kích thước nguồn/export và giới hạn load.\n- [ ] Ghi seed, revision, input và kết quả vào output dự kiến; đối chiếu phạm vi theo Plan §4. Kiểm export và so với target đã duyệt.\n\n## Readiness và bàn giao\n\nGated. Cần lock P2 còn hiệu lực, dependencies và spec/target liên quan đúng revision trước execution. Lập card A-H2 khi được giao.\nTechnical / visual / user playtest: NOT CHECKED\nNEXT ACTION: Thực hiện ticket này khi được selector chọn theo đúng gate.\n"
+    },
+    {
+      "id": "DR-P2-ART-02",
+      "revision": 1,
+      "dependsOn": [
+        "DR-P2-CONCEPT-02",
+        "DR-P2-SPEC-03"
+      ],
+      "path": "docs/dungeon-redesign/planning/tickets/DR-P2-ART-02.md",
+      "sha256": "a78a3404a0224aff27538bf87dca918772ee4c5b222bf302c9d0013fc0fb3372",
+      "normalization": "lf",
+      "text": "# DR-P2-ART-02 — Vẽ và xuất sprite Chain Warden\n\nParent milestone: DR-P2\nKind: ART\nStatus: PLANNED\nRevision: 1\nSession assignment: NONE\nLock binding: NOT_LOCKED\nExecution card: NONE\n\n## Phạm vi và đầu vào\n\nSau khi khóa P2 và user duyệt đúng revision của [WARDEN-T01](../references/DR-P2-CONCEPT-02/README.md), tạo nguồn sprite riêng cho tạo hình mới. Atlas Q7C thiếu mặt nạ song sắt, tời vai, đối trọng, móc bất đối xứng và các góc của Phóng móc. Target chỉ phục vụ boss dungeon.\n\nTask inputs: [DR-P2-CONCEPT-02](DR-P2-CONCEPT-02.md), [DR-P2-SPEC-03](DR-P2-SPEC-03.md). Trước khi thực hiện, mở card A-H2 gắn với lock, revision và hash đã duyệt.\n\n## Output và acceptance\n\nSource ImageGen độc lập, prompt/reference/provenance, atlas và bảng frame/pivot/scale cho bốn hướng. Giữ đúng tay, tư thế đứng/di chuyển, lấy đà/active/hồi của ba đòn, trúng đòn/chết. Tách đầu móc để CODE-08 đặt đúng tọa độ thật. Đo chân–đỉnh tại cùng zoom với Player và Grunt tiếp viện, đối chiếu alpha, tay và kích thước với target trên ảnh phòng Boss. Ghi manifest, so actual với target và danh sách khác biệt trước bàn giao CODE-08. Timing/collider theo S2.\n"
+    },
+    {
+      "id": "DR-P2-ART-03",
+      "revision": 1,
+      "dependsOn": [
+        "DR-P2-CONCEPT-03"
+      ],
+      "path": "docs/dungeon-redesign/planning/tickets/DR-P2-ART-03.md",
+      "sha256": "d047ca20814734cf10dd296658086c9903c2ef4d9d31bf97b6ab6efce4dc31f7",
+      "normalization": "lf",
+      "text": "# DR-P2-ART-03 — Bàn giao mặt đá dùng trong game\n\nParent milestone: DR-P2\nKind: ART\nStatus: PLANNED\nRevision: 1\nSession assignment: NONE\nLock binding: NOT_LOCKED\nExecution card: NONE\n\n## Phạm vi và đầu vào\n\nTask inputs: [DR-P2-CONCEPT-03](DR-P2-CONCEPT-03.md).\n\nSau lock P2, tạo riêng source production từ [FLASK-T01 rev2 đã duyệt](../references/DR-P2-CONCEPT-03/rev2/README.md). Một mặt đá xám sứt cạnh có alpha, tái dùng ở 46 px và nút Chính touch 64 px. Glyph, số, vòng hồi và viền sẵn sàng lấy từ HUD/renderer trong CODE-09.\n\n## Đầu ra và tiêu chí\n\nGiao manifest, prompt và nguồn/quyền, file export và kích thước byte, cùng ảnh so nguồn với target ở 320 px và desktop, cả màu và xám. Cạnh đá đọc rõ giữa bầy, vùng giữa đủ tương phản cho icon và số. Asset dùng chung, chừa rõ số lượt, thời gian và phím. CODE-09 nhận đúng asset và dùng trong dungeon P2.\n"
+    },
+    {
+      "id": "DR-P2-CODE-01",
+      "revision": 1,
+      "dependsOn": [
+        "DR-P2-SPEC-01"
+      ],
+      "path": "docs/dungeon-redesign/planning/tickets/DR-P2-CODE-01.md",
+      "sha256": "1b6081f6610112a2943a96ae763d62a9b8d0908d3d33310266d906519bb61544",
+      "normalization": "lf",
+      "text": "# DR-P2-CODE-01 — Dựng roster sống từ world đóng băng\n\nParent milestone: DR-P2\nKind: CODE\nStatus: PLANNED\nRevision: 1\nSession assignment: NONE\nSource: [Plan DR-P2](../DR-P2_PLAN.md), [S2 Encounters](../specs/DR-P2_ENCOUNTERS.md), [S2 Slice](../specs/DR-P2_SLICE.md). Phần áp dụng: S2 §1, E01 và K-W rev2.\nLock binding: NOT_LOCKED\nExecution card: NONE\n\n## Intent và scope\n\nHiện trạng: WorldDefinition đóng băng packAnchors. P3 tạo targets tĩnh riêng.\nOutcome: Actor state ban đầu có danh tính, zone, stat, vai trò/rarity/affix và home theo world thật.\nIN: Dựng roster sống từ world đóng băng.\nOUT: task anh em, chỉnh baseline đã khóa, tree/save lâu bền và production arena mặc định.\n\n## Dependencies và việc thực hiện\n\nTask inputs: [DR-P2-SPEC-01](DR-P2-SPEC-01.md). Các hợp đồng chung dùng K-W rev2 và K-A rev1 ở đúng phạm vi ghi trong Plan.\nDùng packAnchors và stat caps K-A; tạo stable IDs, affix stream tách và actor placement giữ mask, thêm lỗi dữ liệu rõ khi không thể materialize. Chỉ allocate state sống cần thiết và tách RNG. Kiểm pick/mod effective theo R05/R07/R09, không ghi ngược WorldDefinition.\nOutput dự kiến: Runtime dungeon dưới src/game/dungeon; trace evidence/DR-P2-CODE-01 cho CODE-02.\n\n## Visual, UI và môi trường\n\nN/A ảnh riêng; kiểm collider và world coords trên scale K-W.\n\n## Acceptance và evidence\n\n- [ ] Seed/identity giữ roster, pack sizes, offsets, weight/digest/affix vector trên nhiều viewport. Cùng seed/reset tái lập và reject danh tính sai/session cũ. So P1 world snapshot không drift.\n- [ ] Ghi seed, revision, input và kết quả vào output dự kiến; đối chiếu phạm vi theo Plan §4. Chạy typecheck/build và focused tests phù hợp với AC khi thực hiện.\n\n## Readiness và bàn giao\n\nGated. Cần lock P2 còn hiệu lực, dependencies và spec/target liên quan đúng revision trước execution. Lập card A-H2 khi được giao.\nTechnical / visual / user playtest: NOT CHECKED\nNEXT ACTION: Thực hiện ticket này khi được selector chọn theo đúng gate.\n"
+    },
+    {
+      "id": "DR-P2-CODE-02",
+      "revision": 1,
+      "dependsOn": [
+        "DR-P2-CODE-01"
+      ],
+      "path": "docs/dungeon-redesign/planning/tickets/DR-P2-CODE-02.md",
+      "sha256": "0f68ead7906dfad1f1a8ff2c950b2787976713a34e56fedd6862a915e6ccfe5f",
+      "normalization": "lf",
+      "text": "# DR-P2-CODE-02 — Cho bầy nhận aggro và truy đuổi hợp lệ\n\nParent milestone: DR-P2\nKind: CODE\nStatus: PLANNED\nRevision: 1\nSession assignment: NONE\nSource: [Plan DR-P2](../DR-P2_PLAN.md), [S2 Encounters](../specs/DR-P2_ENCOUNTERS.md), [S2 Slice](../specs/DR-P2_SLICE.md). Phần áp dụng: S2 §2 và E01–E02.\nLock binding: NOT_LOCKED\nExecution card: NONE\n\n## Intent và scope\n\nHiện trạng: Chưa có actor động theo navigation K-W trong dungeon.\nOutcome: Bầy tỉnh, truy đuổi/bao vây, xin chỗ windup và quay về theo đúng mask/tick.\nIN: Cho bầy nhận aggro và truy đuổi hợp lệ.\nOUT: task anh em, chỉnh baseline đã khóa, tree/save lâu bền và production arena mặc định.\n\n## Dependencies và việc thực hiện\n\nTask inputs: [DR-P2-CODE-01](DR-P2-CODE-01.md). Các hợp đồng chung dùng K-W rev2 và K-A rev1 ở đúng phạm vi ghi trong Plan.\nDùng path, sweep/LOS/occupancy của WorldQueries với bán kính riêng. Nối aggro LOS/damage, chia nội bầy/xuyên bầy, tie/budget theo SPEC-01, chính sách path/separation và cache theo mask. Leash giữ identity/HP. Rated load gồm AI ngoài camera và lúc đổi zone.\nOutput dự kiến: Runtime AI/path và trace evidence/DR-P2-CODE-02; input CODE-03.\n\n## Visual, UI và môi trường\n\nTrace technical trước; marker/cue của renderer thuộc CODE-08.\n\n## Acceptance và evidence\n\n- [ ] Trace thấy đúng bầy tỉnh, bầy sau tường không bị gọi, slot không vượt 6/4/2, không teleport/đứng kẹt loop. Leash ≥18D/3s đúng biên đã khóa và re-aggro giữ HP. Cùng đầu vào world giữa thiết bị cho cùng state.\n- [ ] Ghi seed, revision, input và kết quả vào output dự kiến; đối chiếu phạm vi theo Plan §4. Chạy typecheck/build và focused tests phù hợp với AC khi thực hiện.\n\n## Readiness và bàn giao\n\nGated. Cần lock P2 còn hiệu lực, dependencies và spec/target liên quan đúng revision trước execution. Lập card A-H2 khi được giao.\nTechnical / visual / user playtest: NOT CHECKED\nNEXT ACTION: Thực hiện ticket này khi được selector chọn theo đúng gate.\n"
+    },
+    {
+      "id": "DR-P2-CODE-03",
+      "revision": 1,
+      "dependsOn": [
+        "DR-P2-CODE-02"
+      ],
+      "path": "docs/dungeon-redesign/planning/tickets/DR-P2-CODE-03.md",
+      "sha256": "3320fdea7fdd1dee290b74a6628ebccab847bcc9877813babdae995fe598c1db",
+      "normalization": "lf",
+      "text": "# DR-P2-CODE-03 — Phát đòn bầy và affix qua batch thật\n\nParent milestone: DR-P2\nKind: CODE\nStatus: PLANNED\nRevision: 1\nSession assignment: NONE\nSource: [Plan DR-P2](../DR-P2_PLAN.md), [S2 Encounters](../specs/DR-P2_ENCOUNTERS.md), [S2 Slice](../specs/DR-P2_SLICE.md). Phần áp dụng: S2 §2, S3 Resolution và R07.\nLock binding: NOT_LOCKED\nExecution card: NONE\n\n## Intent và scope\n\nHiện trạng: K-A có resolver hostile emissions; fixture chưa áp attack stages và Player protection đầy đủ.\nOutcome: Windup/commit/hit/cancel và bốn nhóm/sáu affix phát theo clock, damage có cùng nguồn/tick cho hai nền tảng.\nIN: Phát đòn bầy và affix qua batch thật.\nOUT: task anh em, chỉnh baseline đã khóa, tree/save lâu bền và production arena mặc định.\n\n## Dependencies và việc thực hiện\n\nTask inputs: [DR-P2-CODE-02](DR-P2-CODE-02.md). Các hợp đồng chung dùng K-W rev2 và K-A rev1 ở đúng phạm vi ghi trong Plan.\nCấp emission ID tập trung, xử lý guard/aura/slow và tường theo SPEC-01. Tái dùng K-A resolver và kiểm Dash/i-frame/ward ở đúng contact, giữ family và những hit đã commit khi actor chết. Xuất geometry/cue frame từ state và đánh dấu tự hủy không Player owner.\nOutput dự kiến: Runtime hostile emission, trace evidence/DR-P2-CODE-03; input CODE-04/06.\n\n## Visual, UI và môi trường\n\nGeometry/tick là hợp đồng với renderer, không dựng cue mới trong ticket này.\n\n## Acceptance và evidence\n\n- [ ] Vector Grunt/Bulwark trúng/miss, Archer bị tường, Volatile bị kết liễu trước commit và tự nổ, affix đúng budget, giữ cue đã cấp. Test shared batch, ward/Dash, simultaneous, iframe deadline và owner.\n- [ ] Ghi seed, revision, input và kết quả vào output dự kiến; đối chiếu phạm vi theo Plan §4. Chạy typecheck/build và focused tests phù hợp với AC khi thực hiện.\n\n## Readiness và bàn giao\n\nGated. Cần lock P2 còn hiệu lực, dependencies và spec/target liên quan đúng revision trước execution. Lập card A-H2 khi được giao.\nTechnical / visual / user playtest: NOT CHECKED\nNEXT ACTION: Thực hiện ticket này khi được selector chọn theo đúng gate.\n"
+    },
+    {
+      "id": "DR-P2-CODE-04",
+      "revision": 1,
+      "dependsOn": [
+        "DR-P2-CODE-03",
+        "DR-P2-SPEC-02"
+      ],
+      "path": "docs/dungeon-redesign/planning/tickets/DR-P2-CODE-04.md",
+      "sha256": "00c8af342cebc6bf40fc328228931b8b926378b105cb1e17d0d71fdc631b2a34",
+      "normalization": "lf",
+      "text": "# DR-P2-CODE-04 — Nối hạ quái với tiến độ, draft và cửa\n\nParent milestone: DR-P2\nKind: CODE\nStatus: PLANNED\nRevision: 1\nSession assignment: NONE\nSource: [Plan DR-P2](../DR-P2_PLAN.md), [S2 Encounters](../specs/DR-P2_ENCOUNTERS.md), [S2 Slice](../specs/DR-P2_SLICE.md). Phần áp dụng: S2 §3–5 và E03/E05.\nLock binding: NOT_LOCKED\nExecution card: NONE\n\n## Intent và scope\n\nHiện trạng: P3 inject progress; WorldSession chỉ nhận snapshot kiểm type/token/counter.\nOutcome: Tiến độ và pending thật đến từ batch; đủ hai ngưỡng cùng tick không lách draft.\nIN: Nối hạ quái với tiến độ, draft và cửa.\nOUT: task anh em, chỉnh baseline đã khóa, tree/save lâu bền và production arena mặc định.\n\n## Dependencies và việc thực hiện\n\nTask inputs: [DR-P2-CODE-03](DR-P2-CODE-03.md), [DR-P2-SPEC-02](DR-P2-SPEC-02.md). Các hợp đồng chung dùng K-W rev2 và K-A rev1 ở đúng phạm vi ghi trong Plan.\nTạo ledger theo session/spawn/kill, tách clear, charge eligibility và add. Dùng K-A trigger/claim, publish pending trước gate progress và giữ snapshot nhất quán khi reject. Dọn old token/retry, ưu tiên terminal. Không giữ đích kiến trúc cũ của fixture trong entry P2.\nOutput dự kiến: Runtime progress/reward bridge + trace evidence/DR-P2-CODE-04; input CODE-05/07.\n\n## Visual, UI và môi trường\n\nN/A ảnh riêng. Kiểm state pending/gate để CODE-09 hiển thị.\n\n## Acceptance và evidence\n\n- [ ] Ngưỡng đúng trên, dưới và tại biên; cùng tick đạt cả hai; dismiss/reopen/claim không reroll; cùng kill replay, Volatile, add và cleanup đúng phân loại. Main route đủ mở theo ca đã khóa.\n- [ ] Ghi seed, revision, input và kết quả vào output dự kiến; đối chiếu phạm vi theo Plan §4. Chạy typecheck/build và focused tests phù hợp với AC khi thực hiện.\n\n## Readiness và bàn giao\n\nGated. Cần lock P2 còn hiệu lực, dependencies và spec/target liên quan đúng revision trước execution. Lập card A-H2 khi được giao.\nTechnical / visual / user playtest: NOT CHECKED\nNEXT ACTION: Thực hiện ticket này khi được selector chọn theo đúng gate.\n"
+    },
+    {
+      "id": "DR-P2-CODE-05",
+      "revision": 1,
+      "dependsOn": [
+        "DR-P2-CODE-04"
+      ],
+      "path": "docs/dungeon-redesign/planning/tickets/DR-P2-CODE-05.md",
+      "sha256": "a663e14862a6d51a088d2db231ebfc1a2aaeb14657bcc4289447dde7afd8cba6",
+      "normalization": "lf",
+      "text": "# DR-P2-CODE-05 — Biến lệnh bình thành heal và charge thật\n\nParent milestone: DR-P2\nKind: CODE\nStatus: PLANNED\nRevision: 1\nSession assignment: NONE\nSource: [Plan DR-P2](../DR-P2_PLAN.md), [S2 Encounters](../specs/DR-P2_ENCOUNTERS.md), [S2 Slice](../specs/DR-P2_SLICE.md). Phần áp dụng: S2 §3, E04/E05 và K-A Actions.\nLock binding: NOT_LOCKED\nExecution card: NONE\n\n## Intent và scope\n\nHiện trạng: Controls đã gửi một lệnh bình. Tài nguyên/reuse/HoT chưa gắn dungeon combat.\nOutcome: Flask theo K-A press-edge, tiêu/nạp/hồi đúng cùng tick và không farm.\nIN: Biến lệnh bình thành heal và charge thật.\nOUT: task anh em, chỉnh baseline đã khóa, tree/save lâu bền và production arena mặc định.\n\n## Dependencies và việc thực hiện\n\nTask inputs: [DR-P2-CODE-04](DR-P2-CODE-04.md). Các hợp đồng chung dùng K-W rev2 và K-A rev1 ở đúng phạm vi ghi trong Plan.\nNối charge eligibility, potion request, HP ownership và node scalars. Clock deadline, HoT refresh, full/overflow/pause/defeat, reject trạng thái lỗi. Tách read-only snapshot dùng chung HUD và settlement; giữ Dash/cast không ngắt.\nOutput dự kiến: Runtime flask model/trace evidence/DR-P2-CODE-05, cho CODE-06/07/09.\n\n## Visual, UI và môi trường\n\nN/A ảnh mới; bind state vào control thật, target HUD thuộc CODE-09.\n\n## Acceptance và evidence\n\n- [ ] Timeline 100→60→20, 11,52 charge qua modifier, 3 HoT/full/reset, 29/30 tick, pause giữa reuse/HoT, cùng tick Dash+F/cast và add nạp đúng. Browser touch pointercancel và keyboard release/fresh press.\n- [ ] Ghi seed, revision, input và kết quả vào output dự kiến; đối chiếu phạm vi theo Plan §4. Chạy typecheck/build và focused tests phù hợp với AC khi thực hiện.\n\n## Readiness và bàn giao\n\nGated. Cần lock P2 còn hiệu lực, dependencies và spec/target liên quan đúng revision trước execution. Lập card A-H2 khi được giao.\nTechnical / visual / user playtest: NOT CHECKED\nNEXT ACTION: Thực hiện ticket này khi được selector chọn theo đúng gate.\n"
+    },
+    {
+      "id": "DR-P2-CODE-06",
+      "revision": 1,
+      "dependsOn": [
+        "DR-P2-CODE-03",
+        "DR-P2-CODE-05",
+        "DR-P2-SPEC-03"
+      ],
+      "path": "docs/dungeon-redesign/planning/tickets/DR-P2-CODE-06.md",
+      "sha256": "903653cf17f469aaa8ee2912dc02f2fc363eeb238ba4b571dd6ff42ccc60bf9f",
+      "normalization": "lf",
+      "text": "# DR-P2-CODE-06 — Chạy trận Chain Warden từ hit thật\n\nParent milestone: DR-P2\nKind: CODE\nStatus: PLANNED\nRevision: 1\nSession assignment: NONE\nSource: [Plan DR-P2](../DR-P2_PLAN.md), [S2 Encounters](../specs/DR-P2_ENCOUNTERS.md), [S2 Slice](../specs/DR-P2_SLICE.md). Phần áp dụng: S2 §4, Slice §2 và R08.\nLock binding: NOT_LOCKED\nExecution card: NONE\n\n## Intent và scope\n\nHiện trạng: K-W có gate/admission. P3 chưa chạy trận Boss thật.\nOutcome: Boss thật nhận/phát batch, adds có lịch và kết thúc đúng terminal với room isolation.\nIN: Chạy trận Chain Warden từ hit thật.\nOUT: task anh em, chỉnh baseline đã khóa, tree/save lâu bền và production arena mặc định.\n\n## Dependencies và việc thực hiện\n\nTask inputs: [DR-P2-CODE-03](DR-P2-CODE-03.md), [DR-P2-CODE-05](DR-P2-CODE-05.md), [DR-P2-SPEC-03](DR-P2-SPEC-03.md). Các hợp đồng chung dùng K-W rev2 và K-A rev1 ở đúng phạm vi ghi trong Plan.\nBind entry, pose state, three attacks/room queries, threshold queue/spacing/cue và alive cap. Thay đổi mask ngay engaged, dùng emission batch chung. Tạo stable outcome khi batch khép, dọn adds/projectile/hazard không reward. Ghi proof khi admission reject, pause hoặc reset.\nOutput dự kiến: Runtime encounter và trace evidence/DR-P2-CODE-06; input CODE-07/08 và K-B P4.\n\n## Visual, UI và môi trường\n\nCue state xuất thô để CODE-08 gắn đúng target; không thay pose trong ticket logic.\n\n## Acceptance và evidence\n\n- [ ] Ba đòn có timeline/geometry khớp spec, hit/miss sát biên, đồng tick death, 75/50/25 burst xếp đúng thứ tự, đầy adds chờ, fatigue không còn queue sau clear. Ngoài cửa không bắn qua hai chiều.\n- [ ] Ghi seed, revision, input và kết quả vào output dự kiến; đối chiếu phạm vi theo Plan §4. Chạy typecheck/build và focused tests phù hợp với AC khi thực hiện.\n\n## Readiness và bàn giao\n\nGated. Cần lock P2 còn hiệu lực, dependencies và spec/target liên quan đúng revision trước execution. Lập card A-H2 khi được giao.\nTechnical / visual / user playtest: NOT CHECKED\nNEXT ACTION: Thực hiện ticket này khi được selector chọn theo đúng gate.\n"
+    },
+    {
+      "id": "DR-P2-CODE-07",
+      "revision": 1,
+      "dependsOn": [
+        "DR-P2-CODE-04",
+        "DR-P2-CODE-05",
+        "DR-P2-CODE-06"
+      ],
+      "path": "docs/dungeon-redesign/planning/tickets/DR-P2-CODE-07.md",
+      "sha256": "69c5336a81d56bd16817b27aae66af99292c07e3fa076957be3e010af0f50c89",
+      "normalization": "lf",
+      "text": "# DR-P2-CODE-07 — Giao một map có thưởng an toàn\n\nParent milestone: DR-P2\nKind: CODE\nStatus: PLANNED\nRevision: 1\nSession assignment: NONE\nSource: [Plan DR-P2](../DR-P2_PLAN.md), [S2 Encounters](../specs/DR-P2_ENCOUNTERS.md), [S2 Slice](../specs/DR-P2_SLICE.md). Phần áp dụng: Slice §1/3/4, S2 §4 và K-A Rewards.\nLock binding: NOT_LOCKED\nExecution card: NONE\n\n## Intent và scope\n\nHiện trạng: Fixture P3 có route P1 nhưng nhận draft/Boss mô phỏng.\nOutcome: Entry riêng cho lượt chơi tự nhiên từ starter, kill/draft tới một safe reward.\nIN: Giao một map có thưởng an toàn.\nOUT: task anh em, chỉnh baseline đã khóa, tree/save lâu bền và production arena mặc định.\n\n## Dependencies và việc thực hiện\n\nTask inputs: [DR-P2-CODE-04](DR-P2-CODE-04.md), [DR-P2-CODE-05](DR-P2-CODE-05.md), [DR-P2-CODE-06](DR-P2-CODE-06.md). Các hợp đồng chung dùng K-W rev2 và K-A rev1 ở đúng phạm vi ghi trong Plan.\nNối clock, actor, input/action/panel, gate, settle clear một node và checkpoint bộ nhớ. Khóa session đúng terminal. Retry giữ cùng payload, publish refill/ready và receipt đúng một lần. Replay token mới về entry, giữ seed khi reset. Tách diagnostics, không hiện debug grant trên luồng mặc định của P2.\nOutput dự kiến: Entry/playtest riêng và báo cáo evidence/DR-P2-CODE-07; source cho CODE-08/09.\n\n## Visual, UI và môi trường\n\nBản tích hợp kỹ thuật; không trình visual/playtest cho milestone trước renderer/HUD.\n\n## Acceptance và evidence\n\n- [ ] Chạy thủ công với input thường và trace thời điểm từ entry đến reward; injected chỉ cho negative cases. Fail→retry, duplicate claim, pause/resume, verdict same tick, P1/P3/default entry regression và profile isolation.\n- [ ] Ghi seed, revision, input và kết quả vào output dự kiến; đối chiếu phạm vi theo Plan §4. Chạy typecheck/build và focused tests phù hợp với AC khi thực hiện.\n\n## Readiness và bàn giao\n\nGated. Cần lock P2 còn hiệu lực, dependencies và spec/target liên quan đúng revision trước execution. Lập card A-H2 khi được giao.\nTechnical / visual / user playtest: NOT CHECKED\nNEXT ACTION: Thực hiện ticket này khi được selector chọn theo đúng gate.\n"
+    },
+    {
+      "id": "DR-P2-CODE-08",
+      "revision": 3,
+      "dependsOn": [
+        "DR-P2-ART-01",
+        "DR-P2-CONCEPT-02",
+        "DR-P2-CODE-07",
+        "DR-P2-ART-02",
+        "DR-P2-CONCEPT-04"
+      ],
+      "path": "docs/dungeon-redesign/planning/tickets/DR-P2-CODE-08.md",
+      "sha256": "edd972bc44986926532e93a1e465f17fe2b473eb405512b9c79cc31162f84327",
+      "normalization": "lf",
+      "text": "# DR-P2-CODE-08 — Render tạo hình bầy, Boss và dấu báo combat\n\nParent milestone: DR-P2\nKind: CODE\nStatus: PLANNED\nRevision: 3\nSession assignment: NONE\nSource: [Plan DR-P2](../DR-P2_PLAN.md), [S2 Encounters](../specs/DR-P2_ENCOUNTERS.md), [S2 Slice](../specs/DR-P2_SLICE.md). Phần áp dụng: PACK-T01 rev2, WARDEN-T01 rev1 và [CUES-T01](../references/DR-P2-CONCEPT-04/README.md).\nLock binding: NOT_LOCKED\nExecution card: NONE\n\n## Intent và scope\n\nHiện trạng: P2 logic xuất state/geometry. Q7C và target P2 có vai trò tách bạch.\nOutcome: Thấy cue đúng phase/shape và actor đúng identity khi chơi động, kể cả Boss+adds.\nIN: Render sprite đúng loại/cấp, dấu báo đòn và tiếp viện từ state encounter.\nOUT: task anh em, chỉnh baseline đã khóa, tree/save lâu bền và production arena mặc định.\n\n## Dependencies và việc thực hiện\n\nTask inputs: [DR-P2-ART-02](DR-P2-ART-02.md), [DR-P2-ART-01](DR-P2-ART-01.md), [DR-P2-CONCEPT-02](DR-P2-CONCEPT-02.md), [DR-P2-CONCEPT-04](DR-P2-CONCEPT-04.md), [DR-P2-CODE-07](DR-P2-CODE-07.md). Các hợp đồng chung dùng K-W rev2 và K-A rev1 ở đúng phạm vi ghi trong Plan.\nDùng mapping 17 mẫu ART-01 và Boss ART-02 theo phase/hướng/pivot. Đo ở zoom 1 khi đứng cùng mặt sàn, Boss 80 px, Player và Grunt tiếp viện 40 px. Grunt ngoài phòng dùng scale của PACK-T01. Scale là phần hiển thị, collider đọc S2. Cấp quái đọc qua sprite. Dấu dưới đất dành cho cue combat và tiếp viện đã có shape/tick thật. Animation dùng gameplay clock để pause đúng. Đo asset tải, giữ threat và tối ưu phần decoration/cull hợp lệ.\nOutput dự kiến: Renderer/evidence/DR-P2-CODE-08 gồm capture, clip ngắn và contact tick; VERIFY-01 dùng.\n\n## Visual, UI và môi trường\n\nLock P2 và đủ nguồn production từ ART-01/02. Đối chiếu exact revision/hash và scope của ba target trong manifest P2.\n\n## Acceptance và evidence\n\n- [ ] Đối chiếu actual với các target ở 320/390 dọc, 844 ngang, 1440 desktop, crowd 30–60/80/120 và grayscale, 4 góc, pause. Kiểm 17 mẫu, tỷ lệ đứng 80/40/40, affix và cue năm slot. Đạn/cue/hit cùng shape, bốn hướng và lane ở mép phòng. Ghi chênh lệch và dữ liệu perf.\n- [ ] Ghi seed, revision, input và kết quả vào output dự kiến; đối chiếu phạm vi theo Plan §4. Chạy typecheck/build và focused tests phù hợp với AC khi thực hiện.\n\n## Readiness và bàn giao\n\nGated. Cần lock P2 còn hiệu lực, dependencies và spec/target liên quan đúng revision trước execution. Lập card A-H2 khi được giao.\nTechnical / visual / user playtest: NOT CHECKED\nNEXT ACTION: Thực hiện ticket này khi được selector chọn theo đúng gate.\n"
+    },
+    {
+      "id": "DR-P2-CODE-09",
+      "revision": 2,
+      "dependsOn": [
+        "DR-P2-CONCEPT-03",
+        "DR-P2-CODE-07",
+        "DR-P2-CONCEPT-04",
+        "DR-P2-ART-03"
+      ],
+      "path": "docs/dungeon-redesign/planning/tickets/DR-P2-CODE-09.md",
+      "sha256": "31d05a5d4a3463c19e6bf3f38bcca5e5360c7036f33902427b333127f61162d3",
+      "normalization": "lf",
+      "text": "# DR-P2-CODE-09 — Hiển thị tài nguyên, tiến độ và reward trong HUD\n\nParent milestone: DR-P2\nKind: CODE\nStatus: PLANNED\nRevision: 2\nSession assignment: NONE\nSource: [Plan DR-P2](../DR-P2_PLAN.md), [S2 Encounters](../specs/DR-P2_ENCOUNTERS.md), [S2 Slice](../specs/DR-P2_SLICE.md). Phần áp dụng: Target FLASK-T01, S2 §3–4 và HUD K-A.\nLock binding: NOT_LOCKED\nExecution card: NONE\n\n## Intent và scope\n\nHiện trạng: HUD P3 có bố cục thật nhưng chưa phản ánh charge/HoT và tiến độ từ map sống.\nOutcome: Năm nút, bình, HP, hai thanh tiến độ và reward giao tiếp đúng trạng thái thật trong layout P3.\nIN: Mặt nút sẵn sàng/hóa đá, hiển thị tài nguyên, tiến độ và reward.\nOUT: task anh em, chỉnh baseline đã khóa, tree/save lâu bền và production arena mặc định.\n\n## Dependencies và việc thực hiện\n\nTask inputs: [DR-P2-CONCEPT-03](DR-P2-CONCEPT-03.md), [DR-P2-CONCEPT-04](DR-P2-CONCEPT-04.md), [DR-P2-ART-03](DR-P2-ART-03.md), [DR-P2-CODE-07](DR-P2-CODE-07.md). Các hợp đồng chung dùng K-W rev2 và K-A rev1 ở đúng phạm vi ghi trong Plan.\nMap state thật qua vi/en t(key), không tự tính thời gian riêng. Giữ phối hợp joystick+nút, F và fresh press khi pause/blur/orientation; phản hồi reject đúng trạng thái và giữ cục diện camera/playRect. Kế thừa build/panel K-A và UI reward sau Boss.\n\nÁp mặt đá ART-03 theo [FLASK-T01 rev2](../references/DR-P2-CONCEPT-03/rev2/README.md) và phản hồi [CUES-T01](../references/DR-P2-CONCEPT-04/README.md). Bình hóa đá khi HP đầy, chưa tới reuse hoặc charge <40. Dấu hồi dần cạnh HP đọc từ HoT độc lập. Chính/Phụ hóa đá theo cooldown hoặc slot chưa gắn. Lướt chỉ hóa đá khi hết lượt, một lượt vẫn viền sáng. Giữ số/phím, vòng hồi đọc tick, vòng Auto của Chính trở lại khi sẵn sàng và Auto bật. Lớp visual không đổi tiếp nhận input, lý do từ chối hay đệm lệnh đã khóa trong K-A.\nOutput dự kiến: HUD/evidence/DR-P2-CODE-09, ảnh/trace vi-en và parity cho VERIFY-01.\n\n## Visual, UI và môi trường\n\nLock P2 và exact FLASK-T01/CUES-T01. Dùng vị trí, hitbox và routing P3.\n\n## Acceptance và evidence\n\n- [ ] Đo hitbox touch, inset/resize, input giữ/hủy thả, F và touch có đúng một lệnh. So ready/undercharge/full/HoT/reuse/draft pending/defeat/safe reward ở 320/390/844/1440, grayscale và bốn góc. Chuột giữ ngắm không bị HUD ghi đè.\n- [ ] Đối chiếu cả năm mặt nút, trạng thái Lướt 0/1/2, ô Phụ trống, hồi chiêu và phím. Ghi clip/trace A1/A4 giữ đánh, Auto bật/tắt và reduced motion cùng tick đổi mặt. Kiểm actor/cue dưới HUD ở mép.\n- [ ] Ghi seed, revision, input và kết quả vào output dự kiến; đối chiếu phạm vi theo Plan §4. Chạy typecheck/build và focused tests phù hợp với AC khi thực hiện.\n\n## Readiness và bàn giao\n\nGated. Cần lock P2 còn hiệu lực, dependencies và spec/target liên quan đúng revision trước execution. Lập card A-H2 khi được giao.\nTechnical / visual / user playtest: NOT CHECKED\nNEXT ACTION: Thực hiện ticket này khi được selector chọn theo đúng gate.\n"
+    },
+    {
+      "id": "DR-P2-VERIFY-01",
+      "revision": 2,
+      "dependsOn": [
+        "DR-P2-CODE-08",
+        "DR-P2-CODE-09"
+      ],
+      "path": "docs/dungeon-redesign/planning/tickets/DR-P2-VERIFY-01.md",
+      "sha256": "d4ea797d0d78e09a9ede3f07b9440768f72c6c6ebcbf828b691a7a987d29ce1b",
+      "normalization": "lf",
+      "text": "# DR-P2-VERIFY-01 — Đối chiếu và bàn giao một map combat để nghiệm thu\n\nParent milestone: DR-P2\nKind: VERIFY\nStatus: PLANNED\nRevision: 2\nSession assignment: NONE\nSource: [Plan DR-P2](../DR-P2_PLAN.md), [S2 Encounters](../specs/DR-P2_ENCOUNTERS.md), [S2 Slice](../specs/DR-P2_SLICE.md). Phần áp dụng: Plan §4 và Slice §4, R12.\nLock binding: NOT_LOCKED\nExecution card: NONE\n\n## Intent và scope\n\nHiện trạng: Cần chứng minh combat thật xuyên map và đối chiếu độc lập với target đã duyệt.\nOutcome: Evidence kỹ thuật, actual-vs-target và checklist user playtest ở đúng bản chơi.\nIN: Đối chiếu và bàn giao một map combat để nghiệm thu.\nOUT: task anh em, chỉnh baseline đã khóa, tree/save lâu bền và production arena mặc định.\n\n## Dependencies và việc thực hiện\n\nTask inputs: [DR-P2-CODE-08](DR-P2-CODE-08.md), [DR-P2-CODE-09](DR-P2-CODE-09.md). Các hợp đồng chung dùng K-W rev2 và K-A rev1 ở đúng phạm vi ghi trong Plan.\nChạy typecheck/build và focused regression đã định trong các ticket. Chơi tuyến chính từ entry với build tự roll, giữ event trace, mobile/desktop, Boss+adds và handoff reward. Chạy stress/edge cases có nhãn chẩn đoán, camera/resize/4 góc, browser/device có sẵn, compare vi/en và báo cáo frame/input theo R12. Kiểm lại tham chiếu Atlas ở mức coverage thật.\nOutput dự kiến: Báo cáo evidence/DR-P2-VERIFY-01 gồm build/seed/route, số đo/phạm vi, screenshots, checklist hai nền tảng, trạng thái visual/playtest độc lập.\n\n## Visual, UI và môi trường\n\nTarget P2 + K-W/K-A exact đã pin. User quyết định nghiệm thu sau khi có link chơi và hướng dẫn.\n\n## Acceptance và evidence\n\n- [ ] Kéo nhiều bầy, giết leader/né affix, nạp bình, nhận một mid draft, tự qua cửa, né Boss/hạ add và nhận safe reward đúng một lần. Độ lệch target phải sửa hoặc ghi rõ gap trước trình nghiệm thu. Device/FPS nào chưa đo để NOT CHECKED.\n- [ ] So bộ 17 sprite và đọc Grunt lam ở 320 px, đo 80/40/40 trong phòng Boss. Đối chiếu cue quái, affix và năm dấu tiếp viện. Kiểm HUD sẵn sàng/hóa đá ở 320/390/844/1440, đặc biệt A1/A4 khi giữ đánh và Auto, reduced motion, Lướt còn một lượt, nút/actor/cue tại bốn góc. Tách số shot/trace khỏi nghiệm thu user.\n- [ ] Ghi seed, revision, input và kết quả vào output dự kiến; đối chiếu phạm vi theo Plan §4. Tập trung vào case trong ma trận và giới hạn môi trường đã ghi.\n\n## Readiness và bàn giao\n\nGated. Cần lock P2 còn hiệu lực, dependencies và spec/target liên quan đúng revision trước execution. Lập card A-H2 khi được giao.\nTechnical / visual / user playtest: NOT CHECKED\nNEXT ACTION: Thực hiện ticket này khi được selector chọn theo đúng gate.\n"
+    }
+  ]
+}

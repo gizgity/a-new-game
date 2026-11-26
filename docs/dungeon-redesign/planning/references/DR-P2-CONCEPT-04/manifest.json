@@ -1,0 +1,125 @@
+{
+  "id": "DR-P2-CUES-T01",
+  "task": "DR-P2-CONCEPT-04",
+  "revision": 1,
+  "date": "2026-11-23",
+  "status": "USER_VISUAL_APPROVED",
+  "approval": {
+    "quote": "ok duyệt",
+    "date": "2026-11-23",
+    "source": "Hội thoại hiện tại, ngay sau khi trình ảnh CUES-T01 rev1.",
+    "scope": "Dấu báo đòn thường và ba affix chủ động của quái, năm dấu tiếp viện Boss, phản hồi HUD khi chờ thưởng, lỗi/Thử lại, bấm bình và hồi máu dần.",
+    "reviewedManifestSha256": "1a5d6910002add787bd707df7cb9583ef8fef7d76c5e6055fb0db8a635815dab"
+  },
+  "scope": "Dấu báo đòn thường và ba affix, năm vị trí tiếp viện Boss, phản hồi HUD về cửa, thưởng và hồi máu.",
+  "mode": "Ảnh ghép concept trên renderer P3, gồm mẫu riêng 30 quái M390 cho mỗi affix.",
+  "inputs": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/manifest.json",
+      "sha256": "43b13ea276f902a741a85050aa24ebb3d965c24d4962b6dfc8d2efc821ece979",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/M390.webp",
+      "sha256": "d635c1f6297265e4f3490d182b5430be92c42961d8690066c9edc4cd8fd40da4"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/crowd-80.webp",
+      "sha256": "fccfd0466dd89d2d77aae3c90b7d10efacec13dd888a3fac24fe80b312c535fd"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/manifest.json",
+      "sha256": "6d994d12f4978229d510ad445320878a73cc46790fa2fd233ee85057e00366f1",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/reinforcement-cue.webp",
+      "sha256": "dce70e8ee6880c7cc6ef15077fad27c869a37823f92c813631a369086cb8d308"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/reinforcements.webp",
+      "sha256": "399445550cf548d268574857acb0721135ae319c5ab0bd200c329e5b608769bd"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/manifest.json",
+      "sha256": "8164c9e73a261d3de0db9dfd8543b1e0d371d0b5d7a9972b08d44e72957bd899",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/M390-pending.webp",
+      "sha256": "75f24b2a7a6de103d9e294cdd8f2fe02e262d15ad242e0eb97aed92ce9742fb2"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/M390-open.webp",
+      "sha256": "52197dbb56631c62edf677909edac0d07ede0b044cfcbe9c02186ccf99a7a1af"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/M390-error.webp",
+      "sha256": "cff5a8fbf1e5d9746d7d94d0db47765cf53430c83527e1e1ee1492eda49fbc9d"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/M320-map.webp",
+      "sha256": "0ed39a5cd6fadc090bb09c78f446fcdae4d8840fee250da8723c1d21039159b5"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/M390-mixed.webp",
+      "sha256": "54d106d7be665d32032b0a7e40fc05af2e3b30b5111c227ea986412dedde7168"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/M390-all.webp",
+      "sha256": "caa0d146dccd2571bea136c413b4352dd53c42fe489e56dca4d32bbeb62a6455"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/M390-full.webp",
+      "sha256": "5ad2da9b2f4897e22f500bc700ef97fecbdd271b15ee0349c8a7b7cbcd06dc7c"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/M390-hot.webp",
+      "sha256": "b84cef9468b0ef671a87b481b8a3204bdbf9ed6228287393ff89b8aea8f88254"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev4/manifest-v4.json",
+      "sha256": "b5ab96fa8379b309912e540d51f89fe18b7826d779056a8aebbec2fb32634f87",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-04/manifest-v1.json",
+      "sha256": "40510f330db995cc8b6ff60815b964a96c8559d0c955e37bd6d5eb81b4b706ab",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/specs/DR-P2_ENCOUNTERS.md",
+      "sha256": "bdd29b9b0c4aadff27ff4a9f8eec789c359a9f7addc8f1b536b690066a2408cc",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/specs/DR-P2_SLICE.md",
+      "sha256": "f17033afa3dc98a27f997dbc2b3daa26f26e77d83e8860297c085b6f78a03417",
+      "normalization": "lf"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-04/README.md",
+      "sha256": "9a7e1b745be0fae0aed9c9cf8590c22b4139337ffdf18fa16268afb346fb4b0c",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-04/cue-scenes.json",
+      "sha256": "566ca036e330c543d9260a30488546eb9809e1180ea7a4ace58ab94dded485f5",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-04/spines.webp",
+      "sha256": "0e89aba8d8f5016153609cb6251616d270780e9112ef1b49ca570aa5170cd971"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-04/snareLine.webp",
+      "sha256": "b907db42707b9cac1387c29f6093312e653ee4582adfafe1e948034fe9a21f36"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-04/delayedMarks.webp",
+      "sha256": "73c437f24ac95f7582962be2ff9ed2e7684405bc0fee42228770d0188843e98e"
+    }
+  ]
+}

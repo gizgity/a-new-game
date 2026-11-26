@@ -1,0 +1,106 @@
+{
+  "kind": "TECHNICAL_REGISTRATION_GUIDE_NOT_ENV_ART",
+  "worldGroundPolyline": [
+    [
+      1504,
+      896
+    ],
+    [
+      1520,
+      896
+    ],
+    [
+      1536,
+      896
+    ],
+    [
+      1536,
+      880
+    ],
+    [
+      1552,
+      880
+    ],
+    [
+      1552,
+      864
+    ],
+    [
+      1568,
+      864
+    ],
+    [
+      1584,
+      864
+    ],
+    [
+      1584,
+      848
+    ],
+    [
+      1600,
+      848
+    ],
+    [
+      1600,
+      832
+    ],
+    [
+      1616,
+      832
+    ],
+    [
+      1616,
+      816
+    ],
+    [
+      1632,
+      816
+    ],
+    [
+      1632,
+      784
+    ],
+    [
+      1648,
+      784
+    ],
+    [
+      1648,
+      768
+    ],
+    [
+      1664,
+      768
+    ],
+    [
+      1664,
+      720
+    ],
+    [
+      1680,
+      720
+    ]
+  ],
+  "worldFaceHeight": 64,
+  "worldBevelHeight": 12,
+  "q": 0.75,
+  "pixelScale": 4,
+  "imageSize": [
+    768,
+    896
+  ],
+  "worldOrigin": [
+    1504,
+    896
+  ],
+  "imageOrigin": [
+    32,
+    864
+  ],
+  "pose": [
+    1560,
+    816
+  ],
+  "source": "Unmodified V2 C00 whole-cell G2 mask. Face64/bevel12 are local occlusion stress choices, not wall kit specs."
+}

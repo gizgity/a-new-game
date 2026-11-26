@@ -1,0 +1,48 @@
+{
+  "task": "DR-P2-ART-04",
+  "revision": 1,
+  "date": "2026-11-24",
+  "tool": "ImageGen tích hợp",
+  "model": null,
+  "seed": null,
+  "transparentBackground": true,
+  "inputs": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-SKILL-VFX-R2/rev2/elements-study.png",
+      "bytes": 1254147,
+      "sha256": "d9a216a5b692aa636c221b66c57082bcf2dd85e5eed65375e0a9dc0ba000cc3a",
+      "role": "Study của target DR-P3-SKILL-VFX-R2 rev2, tham chiếu chất liệu và chuyển động"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/keyframes-v1.png",
+      "bytes": 1586858,
+      "sha256": "e6630ff6db1181c87a4e0e54b44279906bef043ce12fbfc47e101ffc7ee9711e",
+      "role": "Keyframe SKILL-T01 rev1, tham chiếu tầm và tỷ lệ trình bày"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P2-VERIFY-01/M390-crowd.webp",
+      "bytes": 57286,
+      "sha256": "a49bd8fbb1db44c23665893f1f74c77e079d6bdf253a70e46a8c12431388b229",
+      "role": "Ảnh renderer P2 seed 808/42 tick 239, tương phản và ưu tiên hình trong bầy"
+    }
+  ],
+  "runs": [
+    {
+      "output": {
+        "path": "docs/dungeon-redesign/art/DR-P2-ART-04/phases-source-v1.png",
+        "bytes": 1188905,
+        "sha256": "459c840e154b5d5cf02697974251f408070f5421b01a4b1216472a8636fedc93"
+      },
+      "prompt": "Use case: game-assets. Independent production texture source for the original CURSEBREAK Fractured Geometry / Neon Occult game, DR-P2-ART-04. Reference 1 is the approved rev2 texture study: match the visual identity, coloration, mass and order of its top TWO rows, rendering original art for production. Reference 2 shows approved action geometry and scale, reference 3 is the live P2 crowd screenshot for contrast only. Deliver ONE landscape transparent animation sheet: precisely FOUR equally spaced columns and TWO equally spaced rows, exactly one isolated effect per cell. Generous totally transparent gutters and margins, wholly separate silhouettes. The sheet contains ONLY eight effects, no grid, background, captions, letters, scenery, HUD, actors, floor or cast shadow. Intentionally graphic hand-painted 2D key animation with fractured sharp silhouettes, angled facets, few large readable masses and local edge highlights. No broad bloom. View high top-down three-quarter with shallow elliptical plan if visible. Top row left to right is four different phases of ONE asymmetrical eruption, all grounded at the same central foot position low in their cells: (1) small compressed black-red ember rock and thin bright angled ivory fissure (2) single strong narrow vermilion flame tongue leaning left with carbon flakes (3) wide red-orange eruption, two clearly split fiery masses separated by a dark hooked soot crevice, with localized warm ivory edges (4) dim torn dark charcoal smoke curls and sparse rust cinders. No ring or impact disc, which the game draws separately. Bottom row left to right four turning phases of ONE tapered cyan/teal wind vortex, stable identical size, height and bottom-center pivot, open elliptical mouth with visible negative space, a prominent narrow silver-blue ribbon wrapping a dark petrol-teal tapered side, minor torn wisps. Turn the dominant ribbon around the core between adjacent cells while preserving the same profile and center. No base discs, dust floor or opaque background. Read cleanly at small game sizes. Transparent alpha throughout empty areas, including inside the open vortex. Strong alignment of all four corresponding feet."
+    },
+    {
+      "output": {
+        "path": "docs/dungeon-redesign/art/DR-P2-ART-04/accents-source-v1.png",
+        "bytes": 668411,
+        "sha256": "30814b8f6e979cdc18f267321f43e723d689b830ea58e099925d25190d9be703"
+      },
+      "prompt": "Use case: game-assets. Independent production texture source for the original CURSEBREAK Fractured Geometry / Neon Occult game, DR-P2-ART-04. Reference 1 is the approved rev2 texture study: match the identity of its four lower effects and the restrained facets. Reference 2 is the approved A1-A8 keyframe board for cue semantics only, and reference 3 is the actual P2 crowd screenshot for contrast only. Create ONE landscape sheet of exactly eight disjoint individual transparent game textures, precisely four equally spaced columns by two equally spaced rows, clean gutters and 15% transparent safety margins per cell. High top-down three-quarter where relevant, crisp graphic painted 2D facets, angular fractured metals, quiet dark masses with restrained accents. Row 1 cells left to right: (1) A1 large isolated forward-right crescent blade swipe, jade with narrow ivory cutting edge, graphite inner side and torn curved trailing tips pointing back left, no sword object (2) A2 compact horizontal dart pointing right with ivory tip, narrow mint edges and a dark graphite spine, fore tip well-defined (3) A3 angular broken mint crystal shockwave crest containing two or three interconnected jagged obsidian and cyan facets with sharp points and a flat-footed origin, no circle (4) A4 thin rightward cold blue jagged electric filament, narrow white zigzag in the middle with short asymmetric branching and clean hollow negative space, no filled laser tube. Row 2 cells left to right: (1) A7 just ONE small squat lozenge-shaped dark obsidian and cyan-metal armor plate, three-quarter bevel, dark lower side, limited pale blue rim and one small centered diamond rivet. This individual piece will be repeated around the player in code (2) A8 tight fan of a few angular dull slate shards with desaturated pale green bevels broken up by clear negative space, contained at foot-level, no dirt floor (3) A8 small sharply edged amber star-wedge muzzle flash pointing right with tiny pale core, arrow-flame-like horizontal taper, absolutely no cannon or turret object (4) a tiny slanted ivory-mint blade-cut contact streak, one diagonal flash with one small secondary fleck, readable at 12 px. No title, markup, cell boundaries, props, terrain, actor, rings, shadows, HUD or matte. Transparent background and sparse crisp alpha boundaries. Each texture must be detachable using its own cell without neighboring pixels."
+    }
+  ],
+  "rights": "Nguồn mới sinh cho CURSEBREAK theo điều khoản dịch vụ áp dụng. Ảnh tham chiếu thuộc repository. Model và seed không được cung cấp."
+}

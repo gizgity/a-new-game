@@ -1,0 +1,84 @@
+/* Chỉ được nạp từ script chụp concept. */
+.p2-review-note {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 5px);
+  padding: 3px 6px;
+  color: #fff0dc;
+  background: #131119e8;
+  font: 600 11px/1.2 system-ui, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+[data-p2-flask-preview] .p3-combat-face small {
+  font-size: 0;
+}
+
+[data-p2-flask-preview] .p3-combat-face small::after {
+  content: attr(data-p2-charge);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.p2-flask-key {
+  position: absolute;
+  left: -4px;
+  top: 1px;
+  display: grid;
+  place-items: center;
+  width: 13px;
+  height: 13px;
+  background: #18131d;
+  color: #f8dcc4;
+  border: 1px solid #8d725a;
+  font: 700 10px/1 system-ui, sans-serif;
+  pointer-events: none;
+}
+
+.p3-touch .p2-flask-key {
+  display: none;
+}
+
+[data-p2-flask-preview="low"] .p3-ability-icon {
+  opacity: .68;
+}
+
+[data-p2-flask-preview="low"] .p3-ability-icon::after {
+  position: absolute;
+  width: 20px;
+  top: 17px;
+  border-top: 2px solid #f8dcc4;
+  transform: rotate(-43deg);
+  content: "";
+}
+
+[data-p2-flask-preview] .p2-reuse-arc {
+  position: absolute;
+  inset: 1px;
+  border-radius: 50%;
+  background: conic-gradient(#f8e6cc var(--p2-reuse-left), transparent 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 0);
+  pointer-events: none;
+}
+
+.p3-hp .p2-hot-marker {
+  margin-left: 2px;
+  color: #d1f3ba;
+  font: 700 11px/1 system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.p3-chapter[data-p2-draft] small {
+  color: #fbe2b0;
+}
+
+.p3-atlas .dungeon-map {
+  position: static;
+  flex: none;
+  transform: none;
+}
+
+.p3-atlas > div:last-child {
+  min-width: 0;
+}

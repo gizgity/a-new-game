@@ -1,0 +1,382 @@
+{
+  "entry": "http://192.168.1.12:4189/a-new-game/?playtest=dungeon-p2&review=vfx&lang=vi&v=loadout-game-r2",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/157.0.8103.81",
+    "revision": "@889506582cb857405853ea070cac2e36fcf16534",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "jsVersion": "15.7.112.43"
+  },
+  "runs": {
+    "320": {
+      "touch": true,
+      "bounds": [
+        0,
+        320,
+        433,
+        720,
+        320,
+        720
+      ],
+      "beforeReplace": 2,
+      "afterReplace": 3,
+      "final": {
+        "buildRev": 6,
+        "ownedActives": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8"
+        ],
+        "copies": [
+          {
+            "copyId": "[\"[\\\"[\\\\\\\"p2\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"geometry-isolation-c00\\\\\\\",42,\\\\\\\"vfx-review\\\\\\\"]\\\",\\\"starter\\\"]\",\"P9\"]",
+            "supportId": "P9",
+            "location": {
+              "slotId": "main",
+              "socketIndex": 0
+            }
+          },
+          {
+            "copyId": "review:P2",
+            "supportId": "P2",
+            "location": {
+              "slotId": "main",
+              "socketIndex": 1
+            }
+          },
+          {
+            "copyId": "review:P3",
+            "supportId": "P3",
+            "location": "bag"
+          },
+          {
+            "copyId": "review:P4",
+            "supportId": "P4",
+            "location": "bag"
+          },
+          {
+            "copyId": "review:P5",
+            "supportId": "P5",
+            "location": "bag"
+          },
+          {
+            "copyId": "review:P6",
+            "supportId": "P6",
+            "location": "bag"
+          },
+          {
+            "copyId": "review:P7",
+            "supportId": "P7",
+            "location": "bag"
+          },
+          {
+            "copyId": "review:P8",
+            "supportId": "P8",
+            "location": "bag"
+          }
+        ],
+        "slots": [
+          {
+            "slotId": "main",
+            "activeId": "A2",
+            "level": 2
+          },
+          {
+            "slotId": "sub1",
+            "activeId": "A7",
+            "level": 1
+          },
+          {
+            "slotId": "sub2",
+            "activeId": "A5",
+            "level": 1
+          }
+        ],
+        "shards": 0
+      }
+    },
+    "390": {
+      "touch": true,
+      "bounds": [
+        0,
+        390,
+        557,
+        844,
+        390,
+        844
+      ],
+      "beforeReplace": 2,
+      "afterReplace": 3,
+      "final": {
+        "buildRev": 6,
+        "ownedActives": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8"
+        ],
+        "copies": [
+          {
+            "copyId": "[\"[\\\"[\\\\\\\"p2\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"geometry-isolation-c00\\\\\\\",42,\\\\\\\"vfx-review\\\\\\\"]\\\",\\\"starter\\\"]\",\"P9\"]",
+            "supportId": "P9",
+            "location": {
+              "slotId": "main",
+              "socketIndex": 0
+            }
+          },
+          {
+            "copyId": "review:P2",
+            "supportId": "P2",
+            "location": {
+              "slotId": "main",
+              "socketIndex": 1
+            }
+          },
+          {
+            "copyId": "review:P3",
+            "supportId": "P3",
+            "location": "bag"
+          },
+          {
+            "copyId": "review:P4",
+            "supportId": "P4",
+            "location": "bag"
+          },
+          {
+            "copyId": "review:P5",
+            "supportId": "P5",
+            "location": "bag"
+          },
+          {
+            "copyId": "review:P6",
+            "supportId": "P6",
+            "location": "bag"
+          },
+          {
+            "copyId": "review:P7",
+            "supportId": "P7",
+            "location": "bag"
+          },
+          {
+            "copyId": "review:P8",
+            "supportId": "P8",
+            "location": "bag"
+          }
+        ],
+        "slots": [
+          {
+            "slotId": "main",
+            "activeId": "A2",
+            "level": 2
+          },
+          {
+            "slotId": "sub1",
+            "activeId": "A7",
+            "level": 1
+          },
+          {
+            "slotId": "sub2",
+            "activeId": "A5",
+            "level": 1
+          }
+        ],
+        "shards": 0
+      }
+    },
+    "844": {
+      "touch": true,
+      "bounds": [
+        0,
+        844,
+        103,
+        390,
+        844,
+        390
+      ],
+      "beforeReplace": 2,
+      "afterReplace": 3,
+      "final": {
+        "buildRev": 6,
+        "ownedActives": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8"
+        ],
+        "copies": [
+          {
+            "copyId": "[\"[\\\"[\\\\\\\"p2\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"geometry-isolation-c00\\\\\\\",42,\\\\\\\"vfx-review\\\\\\\"]\\\",\\\"starter\\\"]\",\"P9\"]",
+            "supportId": "P9",
+            "location": {
+              "slotId": "main",
+              "socketIndex": 0
+            }
+          },
+          {
+            "copyId": "review:P2",
+            "supportId": "P2",
+            "location": {
+              "slotId": "main",
+              "socketIndex": 1
+            }
+          },
+          {
+            "copyId": "review:P3",
+            "supportId": "P3",
+            "location": "bag"
+          },
+          {
+            "copyId": "review:P4",
+            "supportId": "P4",
+            "location": "bag"
+          },
+          {
+            "copyId": "review:P5",
+            "supportId": "P5",
+            "location": "bag"
+          },
+          {
+            "copyId": "review:P6",
+            "supportId": "P6",
+            "location": "bag"
+          },
+          {
+            "copyId": "review:P7",
+            "supportId": "P7",
+            "location": "bag"
+          },
+          {
+            "copyId": "review:P8",
+            "supportId": "P8",
+            "location": "bag"
+          }
+        ],
+        "slots": [
+          {
+            "slotId": "main",
+            "activeId": "A2",
+            "level": 2
+          },
+          {
+            "slotId": "sub1",
+            "activeId": "A7",
+            "level": 1
+          },
+          {
+            "slotId": "sub2",
+            "activeId": "A5",
+            "level": 1
+          }
+        ],
+        "shards": 0
+      }
+    },
+    "1440": {
+      "touch": false,
+      "bounds": [
+        1044,
+        1400,
+        370,
+        657,
+        1440,
+        900
+      ],
+      "beforeReplace": 2,
+      "afterReplace": 3,
+      "final": {
+        "buildRev": 6,
+        "ownedActives": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8"
+        ],
+        "copies": [
+          {
+            "copyId": "[\"[\\\"[\\\\\\\"p2\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"geometry-isolation-c00\\\\\\\",42,\\\\\\\"vfx-review\\\\\\\"]\\\",\\\"starter\\\"]\",\"P9\"]",
+            "supportId": "P9",
+            "location": {
+              "slotId": "main",
+              "socketIndex": 0
+            }
+          },
+          {
+            "copyId": "review:P2",
+            "supportId": "P2",
+            "location": {
+              "slotId": "main",
+              "socketIndex": 1
+            }
+          },
+          {
+            "copyId": "review:P3",
+            "supportId": "P3",
+            "location": "bag"
+          },
+          {
+            "copyId": "review:P4",
+            "supportId": "P4",
+            "location": "bag"
+          },
+          {
+            "copyId": "review:P5",
+            "supportId": "P5",
+            "location": "bag"
+          },
+          {
+            "copyId": "review:P6",
+            "supportId": "P6",
+            "location": "bag"
+          },
+          {
+            "copyId": "review:P7",
+            "supportId": "P7",
+            "location": "bag"
+          },
+          {
+            "copyId": "review:P8",
+            "supportId": "P8",
+            "location": "bag"
+          }
+        ],
+        "slots": [
+          {
+            "slotId": "main",
+            "activeId": "A2",
+            "level": 2
+          },
+          {
+            "slotId": "sub1",
+            "activeId": "A7",
+            "level": 1
+          },
+          {
+            "slotId": "sub2",
+            "activeId": "A5",
+            "level": 1
+          }
+        ],
+        "shards": 0
+      }
+    }
+  },
+  "regularReadOnly": true,
+  "claim": "A2"
+}

@@ -1,0 +1,325 @@
+{
+  "browser": "Chrome/157.0.8103.81",
+  "method": "Phân cảnh concept, canvas native từ Chrome, không mô phỏng hit.",
+  "checks": [
+    {
+      "shot": "mark",
+      "scene": "M390",
+      "index": 0,
+      "adds": 5,
+      "size": [
+        390,
+        844
+      ],
+      "file": "stills/M390-trap-0.webp"
+    },
+    {
+      "shot": "set",
+      "scene": "M390",
+      "index": 1,
+      "adds": 5,
+      "size": [
+        390,
+        844
+      ],
+      "file": "stills/M390-trap-1.webp"
+    },
+    {
+      "shot": "lock",
+      "scene": "M390",
+      "index": 2,
+      "adds": 5,
+      "size": [
+        390,
+        844
+      ],
+      "file": "stills/M390-trap-2.webp"
+    },
+    {
+      "shot": "jam",
+      "scene": "M390",
+      "index": 3,
+      "adds": 5,
+      "size": [
+        390,
+        844
+      ],
+      "file": "stills/M390-trap-3.webp"
+    },
+    {
+      "shot": "mark",
+      "scene": "M390",
+      "index": 0,
+      "adds": 5,
+      "size": [
+        390,
+        844
+      ],
+      "file": "stills/M390-miss-0.webp"
+    },
+    {
+      "shot": "off",
+      "scene": "M390",
+      "index": 1,
+      "adds": 5,
+      "size": [
+        390,
+        844
+      ],
+      "file": "stills/M390-miss-1.webp"
+    },
+    {
+      "shot": "whiff",
+      "scene": "M390",
+      "index": 2,
+      "adds": 5,
+      "size": [
+        390,
+        844
+      ],
+      "file": "stills/M390-miss-2.webp"
+    },
+    {
+      "shot": "set",
+      "scene": "M390",
+      "index": 0,
+      "adds": 5,
+      "size": [
+        390,
+        844
+      ],
+      "file": "stills/M390-close-0.webp"
+    },
+    {
+      "shot": "wing",
+      "scene": "M390",
+      "index": 1,
+      "adds": 5,
+      "size": [
+        390,
+        844
+      ],
+      "file": "stills/M390-close-1.webp"
+    },
+    {
+      "shot": "tail",
+      "scene": "M390",
+      "index": 2,
+      "adds": 5,
+      "size": [
+        390,
+        844
+      ],
+      "file": "stills/M390-close-2.webp"
+    },
+    {
+      "shot": "set",
+      "scene": "M390",
+      "index": 0,
+      "adds": 5,
+      "size": [
+        390,
+        844
+      ],
+      "file": "stills/M390-far-0.webp"
+    },
+    {
+      "shot": "cord",
+      "scene": "M390",
+      "index": 1,
+      "adds": 5,
+      "size": [
+        390,
+        844
+      ],
+      "file": "stills/M390-far-1.webp"
+    },
+    {
+      "shot": "clear",
+      "scene": "M390",
+      "index": 2,
+      "adds": 5,
+      "size": [
+        390,
+        844
+      ],
+      "file": "stills/M390-far-2.webp"
+    },
+    {
+      "shot": "set",
+      "scene": "M390",
+      "index": 0,
+      "adds": 5,
+      "size": [
+        390,
+        844
+      ],
+      "file": "stills/M390-flank-0.webp"
+    },
+    {
+      "shot": "step",
+      "scene": "M390",
+      "index": 1,
+      "adds": 5,
+      "size": [
+        390,
+        844
+      ],
+      "file": "stills/M390-flank-1.webp"
+    },
+    {
+      "shot": "relock",
+      "scene": "M390",
+      "index": 2,
+      "adds": 5,
+      "size": [
+        390,
+        844
+      ],
+      "file": "stills/M390-flank-2.webp"
+    },
+    {
+      "shot": "jam",
+      "scene": "M390",
+      "index": 3,
+      "adds": 5,
+      "size": [
+        390,
+        844
+      ],
+      "file": "stills/M390-flank-3.webp"
+    },
+    {
+      "shot": "lock",
+      "scene": "M320",
+      "index": 2,
+      "adds": 5,
+      "size": [
+        320,
+        720
+      ],
+      "file": "stills/M320-trap-2.webp"
+    },
+    {
+      "shot": "lock",
+      "scene": "L844",
+      "index": 2,
+      "adds": 5,
+      "size": [
+        844,
+        390
+      ],
+      "file": "stills/L844-trap-2.webp"
+    },
+    {
+      "shot": "lock",
+      "scene": "D1440",
+      "index": 2,
+      "adds": 5,
+      "size": [
+        1440,
+        1000
+      ],
+      "file": "stills/D1440-trap-2.webp"
+    },
+    {
+      "shot": "lock",
+      "scene": "M390",
+      "index": 2,
+      "adds": 5,
+      "size": [
+        390,
+        844
+      ],
+      "file": "stills/M390-trap-2-gray.webp"
+    },
+    {
+      "shot": "set",
+      "scene": "M390-NW",
+      "index": 1,
+      "adds": 5,
+      "size": [
+        390,
+        844
+      ],
+      "file": "stills/M390-NW-trap-1.webp"
+    },
+    {
+      "shot": "set",
+      "scene": "M390-NE",
+      "index": 1,
+      "adds": 5,
+      "size": [
+        390,
+        844
+      ],
+      "file": "stills/M390-NE-trap-1.webp"
+    },
+    {
+      "shot": "set",
+      "scene": "M390-SW",
+      "index": 1,
+      "adds": 0,
+      "size": [
+        390,
+        844
+      ],
+      "file": "stills/M390-SW-trap-1.webp"
+    },
+    {
+      "shot": "set",
+      "scene": "M390-SE",
+      "index": 1,
+      "adds": 5,
+      "size": [
+        390,
+        844
+      ],
+      "file": "stills/M390-SE-trap-1.webp"
+    },
+    {
+      "shot": "set",
+      "scene": "D1440-NW",
+      "index": 1,
+      "adds": 5,
+      "size": [
+        1440,
+        1000
+      ],
+      "file": "stills/D1440-NW-trap-1.webp"
+    },
+    {
+      "shot": "set",
+      "scene": "D1440-NE",
+      "index": 1,
+      "adds": 5,
+      "size": [
+        1440,
+        1000
+      ],
+      "file": "stills/D1440-NE-trap-1.webp"
+    },
+    {
+      "shot": "set",
+      "scene": "D1440-SW",
+      "index": 1,
+      "adds": 0,
+      "size": [
+        1440,
+        1000
+      ],
+      "file": "stills/D1440-SW-trap-1.webp"
+    },
+    {
+      "shot": "set",
+      "scene": "D1440-SE",
+      "index": 1,
+      "adds": 0,
+      "size": [
+        1440,
+        1000
+      ],
+      "file": "stills/D1440-SE-trap-1.webp"
+    }
+  ]
+}

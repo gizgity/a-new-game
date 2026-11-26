@@ -1,0 +1,594 @@
+{
+  "entry": "http://192.168.1.12:4189/a-new-game/?playtest=dungeon-p2&review=vfx&lang=vi&v=a2-integrated-r2",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/157.0.8103.81",
+    "revision": "@889506582cb857405853ea070cac2e36fcf16534",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "jsVersion": "15.7.112.43"
+  },
+  "runs": {
+    "integrated": {
+      "M390": {
+        "viewport": [
+          390,
+          844
+        ],
+        "fixture": "dungeonFixture-Cv_oK8GX.js",
+        "commit": {
+          "type": "commit",
+          "id": "A2",
+          "cast": 1,
+          "origin": {
+            "x": 1408,
+            "y": 128
+          },
+          "zone": "dungeon",
+          "direction": {
+            "x": 6.123233995736766e-17,
+            "y": 1
+          }
+        },
+        "traces": {
+          "A2aim": {
+            "tick": 7,
+            "sprites": [],
+            "vfxCommands": [
+              0,
+              0
+            ],
+            "aimCommands": [
+              12
+            ],
+            "zoom": 0.76171875,
+            "flights": [],
+            "phase": "prepare",
+            "renderer": 2
+          },
+          "A2muzzle": {
+            "tick": 10,
+            "sprites": [
+              "a2-muzzle"
+            ],
+            "vfxCommands": [
+              0,
+              0
+            ],
+            "aimCommands": [
+              0
+            ],
+            "zoom": 0.76171875,
+            "flights": [],
+            "phase": "commit",
+            "renderer": 2
+          },
+          "A2dart": {
+            "tick": 22,
+            "sprites": [
+              "a2-bolt"
+            ],
+            "vfxCommands": [
+              0,
+              0
+            ],
+            "aimCommands": [
+              12
+            ],
+            "bolt": [
+              33,
+              17,
+              1,
+              1408,
+              153.60000000000005
+            ],
+            "zoom": 0.76171875,
+            "flights": [
+              {
+                "family": "[\"p1-session-1\",1,0,false]",
+                "source": "A2",
+                "projectile": 0,
+                "from": {
+                  "x": 1408,
+                  "y": 198.40000000000006
+                },
+                "to": {
+                  "x": 1408,
+                  "y": 204.80000000000007
+                },
+                "trail": {
+                  "x": 1408,
+                  "y": 160.80000000000007
+                },
+                "ended": false
+              }
+            ],
+            "renderer": 2
+          },
+          "A2contact": {
+            "tick": 63,
+            "sprites": [
+              "a2-hit",
+              "a2-bolt"
+            ],
+            "vfxCommands": [
+              0,
+              0
+            ],
+            "aimCommands": [
+              12
+            ],
+            "bolt": [
+              33,
+              17,
+              1,
+              1408,
+              258.3999999999999
+            ],
+            "contact": [
+              31.32,
+              23.22,
+              1
+            ],
+            "zoom": 0.76171875,
+            "flights": [
+              {
+                "family": "[\"p1-session-1\",2,0,false]",
+                "source": "A2",
+                "projectile": 0,
+                "from": {
+                  "x": 1408,
+                  "y": 338.13333333333327
+                },
+                "to": {
+                  "x": 1408,
+                  "y": 344.53333333333325
+                },
+                "trail": {
+                  "x": 1408,
+                  "y": 300.53333333333325
+                },
+                "ended": false
+              }
+            ],
+            "renderer": 2
+          }
+        }
+      },
+      "D1440": {
+        "viewport": [
+          1440,
+          1000
+        ],
+        "fixture": "dungeonFixture-Cv_oK8GX.js",
+        "commit": {
+          "type": "commit",
+          "id": "A2",
+          "cast": 1,
+          "origin": {
+            "x": 1408,
+            "y": 128
+          },
+          "zone": "dungeon",
+          "direction": {
+            "x": 0,
+            "y": 1
+          }
+        },
+        "traces": {
+          "A2aim": {
+            "tick": 2,
+            "sprites": [],
+            "vfxCommands": [
+              0,
+              0
+            ],
+            "aimCommands": [
+              12
+            ],
+            "zoom": 2.6041666666666665,
+            "flights": [],
+            "phase": "prepare",
+            "renderer": 2
+          },
+          "A2muzzle": {
+            "tick": 5,
+            "sprites": [
+              "a2-muzzle"
+            ],
+            "vfxCommands": [
+              0,
+              0
+            ],
+            "aimCommands": [
+              0
+            ],
+            "zoom": 2.6041666666666665,
+            "flights": [],
+            "phase": "commit",
+            "renderer": 2
+          },
+          "A2dart": {
+            "tick": 17,
+            "sprites": [
+              "a2-bolt"
+            ],
+            "vfxCommands": [
+              0,
+              0
+            ],
+            "aimCommands": [
+              12
+            ],
+            "bolt": [
+              33,
+              17,
+              1,
+              1408,
+              153.60000000000005
+            ],
+            "zoom": 2.6041666666666665,
+            "flights": [
+              {
+                "family": "[\"p1-session-1\",1,0,false]",
+                "source": "A2",
+                "projectile": 0,
+                "from": {
+                  "x": 1408,
+                  "y": 198.40000000000006
+                },
+                "to": {
+                  "x": 1408,
+                  "y": 204.80000000000007
+                },
+                "trail": {
+                  "x": 1408,
+                  "y": 160.80000000000007
+                },
+                "ended": false
+              }
+            ],
+            "renderer": 2
+          },
+          "A2contact": {
+            "tick": 56,
+            "sprites": [
+              "a2-hit",
+              "a2-bolt"
+            ],
+            "vfxCommands": [
+              0,
+              0
+            ],
+            "aimCommands": [
+              12
+            ],
+            "bolt": [
+              32.99999999999997,
+              17,
+              1,
+              1408,
+              256.8499999999999
+            ],
+            "contact": [
+              31.32,
+              23.22,
+              1
+            ],
+            "zoom": 2.6041666666666665,
+            "flights": [
+              {
+                "family": "[\"p1-session-1\",2,0,false]",
+                "source": "A2",
+                "projectile": 0,
+                "from": {
+                  "x": 1408,
+                  "y": 336.0666666666666
+                },
+                "to": {
+                  "x": 1408,
+                  "y": 342.4666666666666
+                },
+                "trail": {
+                  "x": 1408,
+                  "y": 298.4666666666666
+                },
+                "ended": false
+              }
+            ],
+            "renderer": 2
+          }
+        }
+      },
+      "M320": {
+        "viewport": [
+          320,
+          720
+        ],
+        "fixture": "dungeonFixture-Cv_oK8GX.js",
+        "commit": {
+          "type": "commit",
+          "id": "A2",
+          "cast": 1,
+          "origin": {
+            "x": 1408,
+            "y": 128
+          },
+          "zone": "dungeon",
+          "direction": {
+            "x": 6.123233995736766e-17,
+            "y": 1
+          }
+        },
+        "traces": {
+          "A2aim": {
+            "tick": 5,
+            "sprites": [],
+            "vfxCommands": [
+              0,
+              0
+            ],
+            "aimCommands": [
+              12
+            ],
+            "zoom": 0.625,
+            "flights": [],
+            "phase": "prepare",
+            "renderer": 1
+          },
+          "A2muzzle": {
+            "tick": 8,
+            "sprites": [
+              "a2-muzzle"
+            ],
+            "vfxCommands": [
+              0,
+              0
+            ],
+            "aimCommands": [
+              0
+            ],
+            "zoom": 0.625,
+            "flights": [],
+            "phase": "commit",
+            "renderer": 1
+          },
+          "A2dart": {
+            "tick": 20,
+            "sprites": [
+              "a2-bolt"
+            ],
+            "vfxCommands": [
+              0,
+              0
+            ],
+            "aimCommands": [
+              12
+            ],
+            "bolt": [
+              33,
+              17,
+              1,
+              1408,
+              153.60000000000005
+            ],
+            "zoom": 0.625,
+            "flights": [
+              {
+                "family": "[\"p1-session-1\",1,0,false]",
+                "source": "A2",
+                "projectile": 0,
+                "from": {
+                  "x": 1408,
+                  "y": 198.40000000000006
+                },
+                "to": {
+                  "x": 1408,
+                  "y": 204.80000000000007
+                },
+                "trail": {
+                  "x": 1408,
+                  "y": 160.80000000000007
+                },
+                "ended": false
+              }
+            ],
+            "renderer": 1
+          },
+          "A2contact": {
+            "tick": 61,
+            "sprites": [
+              "a2-hit",
+              "a2-bolt"
+            ],
+            "vfxCommands": [
+              0,
+              0
+            ],
+            "aimCommands": [
+              12
+            ],
+            "bolt": [
+              33,
+              17,
+              1,
+              1408,
+              258.3999999999999
+            ],
+            "contact": [
+              31.32,
+              23.22,
+              1
+            ],
+            "zoom": 0.625,
+            "flights": [
+              {
+                "family": "[\"p1-session-1\",2,0,false]",
+                "source": "A2",
+                "projectile": 0,
+                "from": {
+                  "x": 1408,
+                  "y": 338.13333333333327
+                },
+                "to": {
+                  "x": 1408,
+                  "y": 344.53333333333325
+                },
+                "trail": {
+                  "x": 1408,
+                  "y": 300.53333333333325
+                },
+                "ended": false
+              }
+            ],
+            "renderer": 1
+          }
+        }
+      },
+      "L844": {
+        "viewport": [
+          844,
+          390
+        ],
+        "fixture": "dungeonFixture-Cv_oK8GX.js",
+        "commit": {
+          "type": "commit",
+          "id": "A2",
+          "cast": 1,
+          "origin": {
+            "x": 1408,
+            "y": 128
+          },
+          "zone": "dungeon",
+          "direction": {
+            "x": 6.123233995736766e-17,
+            "y": 1
+          }
+        },
+        "traces": {
+          "A2aim": {
+            "tick": 5,
+            "sprites": [],
+            "vfxCommands": [
+              0,
+              0
+            ],
+            "aimCommands": [
+              12
+            ],
+            "zoom": 1.015625,
+            "flights": [],
+            "phase": "prepare",
+            "renderer": 2
+          },
+          "A2muzzle": {
+            "tick": 8,
+            "sprites": [
+              "a2-muzzle"
+            ],
+            "vfxCommands": [
+              0,
+              0
+            ],
+            "aimCommands": [
+              0
+            ],
+            "zoom": 1.015625,
+            "flights": [],
+            "phase": "commit",
+            "renderer": 2
+          },
+          "A2dart": {
+            "tick": 20,
+            "sprites": [
+              "a2-bolt"
+            ],
+            "vfxCommands": [
+              0,
+              0
+            ],
+            "aimCommands": [
+              12
+            ],
+            "bolt": [
+              33,
+              17,
+              1,
+              1408,
+              153.60000000000005
+            ],
+            "zoom": 1.015625,
+            "flights": [
+              {
+                "family": "[\"p1-session-1\",1,0,false]",
+                "source": "A2",
+                "projectile": 0,
+                "from": {
+                  "x": 1408,
+                  "y": 198.40000000000006
+                },
+                "to": {
+                  "x": 1408,
+                  "y": 204.80000000000007
+                },
+                "trail": {
+                  "x": 1408,
+                  "y": 160.80000000000007
+                },
+                "ended": false
+              }
+            ],
+            "renderer": 2
+          },
+          "A2contact": {
+            "tick": 61,
+            "sprites": [
+              "a2-hit",
+              "a2-bolt"
+            ],
+            "vfxCommands": [
+              0,
+              0
+            ],
+            "aimCommands": [
+              12
+            ],
+            "bolt": [
+              33,
+              17,
+              1,
+              1408,
+              258.3999999999999
+            ],
+            "contact": [
+              31.32,
+              23.22,
+              1
+            ],
+            "zoom": 1.015625,
+            "flights": [
+              {
+                "family": "[\"p1-session-1\",2,0,false]",
+                "source": "A2",
+                "projectile": 0,
+                "from": {
+                  "x": 1408,
+                  "y": 338.13333333333327
+                },
+                "to": {
+                  "x": 1408,
+                  "y": 344.53333333333325
+                },
+                "trail": {
+                  "x": 1408,
+                  "y": 300.53333333333325
+                },
+                "ended": false
+              }
+            ],
+            "renderer": 2
+          }
+        }
+      }
+    }
+  }
+}

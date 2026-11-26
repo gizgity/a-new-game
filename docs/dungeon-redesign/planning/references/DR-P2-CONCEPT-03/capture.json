@@ -1,0 +1,2975 @@
+{
+  "M320-pending": {
+    "flask": {
+      "x": 264,
+      "y": 491,
+      "width": 46,
+      "height": 46,
+      "top": 491,
+      "right": 310,
+      "bottom": 537,
+      "left": 264
+    },
+    "caption": {
+      "x": 270.171875,
+      "y": 519.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 519.953125,
+      "right": 303.828125,
+      "bottom": 532.046875,
+      "left": 270.171875
+    },
+    "siblings": [
+      {
+        "x": 206.8125,
+        "y": 57,
+        "width": 103.1875,
+        "height": 44,
+        "top": 57,
+        "right": 310,
+        "bottom": 101,
+        "left": 206.8125
+      },
+      {
+        "x": 172,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 216,
+        "bottom": 52,
+        "left": 172
+      },
+      {
+        "x": 219,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 263,
+        "bottom": 52,
+        "left": 219
+      },
+      {
+        "x": 266,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 310,
+        "bottom": 52,
+        "left": 266
+      },
+      {
+        "x": 246,
+        "y": 596,
+        "width": 64,
+        "height": 64,
+        "top": 596,
+        "right": 310,
+        "bottom": 660,
+        "left": 246
+      },
+      {
+        "x": 204,
+        "y": 546,
+        "width": 46,
+        "height": 46,
+        "top": 546,
+        "right": 250,
+        "bottom": 592,
+        "left": 204
+      },
+      {
+        "x": 161,
+        "y": 604,
+        "width": 46,
+        "height": 46,
+        "top": 604,
+        "right": 207,
+        "bottom": 650,
+        "left": 161
+      },
+      {
+        "x": 204,
+        "y": 664,
+        "width": 46,
+        "height": 46,
+        "top": 664,
+        "right": 250,
+        "bottom": 710,
+        "left": 204
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "75% · Chờ chọn thưởng",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "visible": 183
+  },
+  "M320-low": {
+    "flask": {
+      "x": 264,
+      "y": 491,
+      "width": 46,
+      "height": 46,
+      "top": 491,
+      "right": 310,
+      "bottom": 537,
+      "left": 264
+    },
+    "caption": {
+      "x": 270.171875,
+      "y": 519.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 519.953125,
+      "right": 303.828125,
+      "bottom": 532.046875,
+      "left": 270.171875
+    },
+    "note": {
+      "x": 212.375,
+      "y": 466.8125,
+      "width": 97.625,
+      "height": 19.1875,
+      "top": 466.8125,
+      "right": 310,
+      "bottom": 486,
+      "left": 212.375
+    },
+    "siblings": [
+      {
+        "x": 172,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 216,
+        "bottom": 52,
+        "left": 172
+      },
+      {
+        "x": 219,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 263,
+        "bottom": 52,
+        "left": 219
+      },
+      {
+        "x": 266,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 310,
+        "bottom": 52,
+        "left": 266
+      },
+      {
+        "x": 246,
+        "y": 596,
+        "width": 64,
+        "height": 64,
+        "top": 596,
+        "right": 310,
+        "bottom": 660,
+        "left": 246
+      },
+      {
+        "x": 204,
+        "y": 546,
+        "width": 46,
+        "height": 46,
+        "top": 546,
+        "right": 250,
+        "bottom": 592,
+        "left": 204
+      },
+      {
+        "x": 161,
+        "y": 604,
+        "width": 46,
+        "height": 46,
+        "top": 604,
+        "right": 207,
+        "bottom": 650,
+        "left": 161
+      },
+      {
+        "x": 204,
+        "y": 664,
+        "width": 46,
+        "height": 46,
+        "top": 664,
+        "right": 250,
+        "bottom": 710,
+        "left": 204
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "Cửa Boss khóa · 62%",
+    "charge": "39/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "visible": 183
+  },
+  "M320-hot": {
+    "flask": {
+      "x": 264,
+      "y": 491,
+      "width": 46,
+      "height": 46,
+      "top": 491,
+      "right": 310,
+      "bottom": 537,
+      "left": 264
+    },
+    "caption": {
+      "x": 270.171875,
+      "y": 519.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 519.953125,
+      "right": 303.828125,
+      "bottom": 532.046875,
+      "left": 270.171875
+    },
+    "siblings": [
+      {
+        "x": 172,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 216,
+        "bottom": 52,
+        "left": 172
+      },
+      {
+        "x": 219,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 263,
+        "bottom": 52,
+        "left": 219
+      },
+      {
+        "x": 266,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 310,
+        "bottom": 52,
+        "left": 266
+      },
+      {
+        "x": 246,
+        "y": 596,
+        "width": 64,
+        "height": 64,
+        "top": 596,
+        "right": 310,
+        "bottom": 660,
+        "left": 246
+      },
+      {
+        "x": 204,
+        "y": 546,
+        "width": 46,
+        "height": 46,
+        "top": 546,
+        "right": 250,
+        "bottom": 592,
+        "left": 204
+      },
+      {
+        "x": 161,
+        "y": 604,
+        "width": 46,
+        "height": 46,
+        "top": 604,
+        "right": 207,
+        "bottom": 650,
+        "left": 161
+      },
+      {
+        "x": 204,
+        "y": 664,
+        "width": 46,
+        "height": 46,
+        "top": 664,
+        "right": 250,
+        "bottom": 710,
+        "left": 204
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "Cửa Boss khóa · 62%",
+    "charge": "60/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "visible": 183
+  },
+  "M320-map": [
+    "Cửa Boss\n75%",
+    "Thưởng Elite\n45%"
+  ],
+  "M390-ready": {
+    "flask": {
+      "x": 334,
+      "y": 615,
+      "width": 46,
+      "height": 46,
+      "top": 615,
+      "right": 380,
+      "bottom": 661,
+      "left": 334
+    },
+    "caption": {
+      "x": 340.171875,
+      "y": 643.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 643.953125,
+      "right": 373.828125,
+      "bottom": 656.046875,
+      "left": 340.171875
+    },
+    "siblings": [
+      {
+        "x": 242,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 286,
+        "bottom": 52,
+        "left": 242
+      },
+      {
+        "x": 289,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 333,
+        "bottom": 52,
+        "left": 289
+      },
+      {
+        "x": 336,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 380,
+        "bottom": 52,
+        "left": 336
+      },
+      {
+        "x": 316,
+        "y": 720,
+        "width": 64,
+        "height": 64,
+        "top": 720,
+        "right": 380,
+        "bottom": 784,
+        "left": 316
+      },
+      {
+        "x": 274,
+        "y": 670,
+        "width": 46,
+        "height": 46,
+        "top": 670,
+        "right": 320,
+        "bottom": 716,
+        "left": 274
+      },
+      {
+        "x": 231,
+        "y": 728,
+        "width": 46,
+        "height": 46,
+        "top": 728,
+        "right": 277,
+        "bottom": 774,
+        "left": 231
+      },
+      {
+        "x": 274,
+        "y": 788,
+        "width": 46,
+        "height": 46,
+        "top": 788,
+        "right": 320,
+        "bottom": 834,
+        "left": 274
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "Cửa Boss khóa · 62%",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "visible": 180
+  },
+  "M390-low": {
+    "flask": {
+      "x": 334,
+      "y": 615,
+      "width": 46,
+      "height": 46,
+      "top": 615,
+      "right": 380,
+      "bottom": 661,
+      "left": 334
+    },
+    "caption": {
+      "x": 340.171875,
+      "y": 643.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 643.953125,
+      "right": 373.828125,
+      "bottom": 656.046875,
+      "left": 340.171875
+    },
+    "note": {
+      "x": 282.375,
+      "y": 590.8125,
+      "width": 97.625,
+      "height": 19.1875,
+      "top": 590.8125,
+      "right": 380,
+      "bottom": 610,
+      "left": 282.375
+    },
+    "siblings": [
+      {
+        "x": 242,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 286,
+        "bottom": 52,
+        "left": 242
+      },
+      {
+        "x": 289,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 333,
+        "bottom": 52,
+        "left": 289
+      },
+      {
+        "x": 336,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 380,
+        "bottom": 52,
+        "left": 336
+      },
+      {
+        "x": 316,
+        "y": 720,
+        "width": 64,
+        "height": 64,
+        "top": 720,
+        "right": 380,
+        "bottom": 784,
+        "left": 316
+      },
+      {
+        "x": 274,
+        "y": 670,
+        "width": 46,
+        "height": 46,
+        "top": 670,
+        "right": 320,
+        "bottom": 716,
+        "left": 274
+      },
+      {
+        "x": 231,
+        "y": 728,
+        "width": 46,
+        "height": 46,
+        "top": 728,
+        "right": 277,
+        "bottom": 774,
+        "left": 231
+      },
+      {
+        "x": 274,
+        "y": 788,
+        "width": 46,
+        "height": 46,
+        "top": 788,
+        "right": 320,
+        "bottom": 834,
+        "left": 274
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "Cửa Boss khóa · 62%",
+    "charge": "39/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "visible": 180
+  },
+  "M390-full": {
+    "flask": {
+      "x": 334,
+      "y": 615,
+      "width": 46,
+      "height": 46,
+      "top": 615,
+      "right": 380,
+      "bottom": 661,
+      "left": 334
+    },
+    "caption": {
+      "x": 337.109375,
+      "y": 643.953125,
+      "width": 39.765625,
+      "height": 12.09375,
+      "top": 643.953125,
+      "right": 376.875,
+      "bottom": 656.046875,
+      "left": 337.109375
+    },
+    "note": {
+      "x": 309.15625,
+      "y": 590.8125,
+      "width": 70.84375,
+      "height": 19.1875,
+      "top": 590.8125,
+      "right": 380,
+      "bottom": 610,
+      "left": 309.15625
+    },
+    "siblings": [
+      {
+        "x": 242,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 286,
+        "bottom": 52,
+        "left": 242
+      },
+      {
+        "x": 289,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 333,
+        "bottom": 52,
+        "left": 289
+      },
+      {
+        "x": 336,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 380,
+        "bottom": 52,
+        "left": 336
+      },
+      {
+        "x": 316,
+        "y": 720,
+        "width": 64,
+        "height": 64,
+        "top": 720,
+        "right": 380,
+        "bottom": 784,
+        "left": 316
+      },
+      {
+        "x": 274,
+        "y": 670,
+        "width": 46,
+        "height": 46,
+        "top": 670,
+        "right": 320,
+        "bottom": 716,
+        "left": 274
+      },
+      {
+        "x": 231,
+        "y": 728,
+        "width": 46,
+        "height": 46,
+        "top": 728,
+        "right": 277,
+        "bottom": 774,
+        "left": 231
+      },
+      {
+        "x": 274,
+        "y": 788,
+        "width": 46,
+        "height": 46,
+        "top": 788,
+        "right": 320,
+        "bottom": 834,
+        "left": 274
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "Cửa Boss khóa · 0%",
+    "charge": "100/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "visible": 180
+  },
+  "M390-reuse": {
+    "flask": {
+      "x": 334,
+      "y": 615,
+      "width": 46,
+      "height": 46,
+      "top": 615,
+      "right": 380,
+      "bottom": 661,
+      "left": 334
+    },
+    "caption": {
+      "x": 340.171875,
+      "y": 643.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 643.953125,
+      "right": 373.828125,
+      "bottom": 656.046875,
+      "left": 340.171875
+    },
+    "note": {
+      "x": 298.28125,
+      "y": 590.8125,
+      "width": 81.71875,
+      "height": 19.1875,
+      "top": 590.8125,
+      "right": 380,
+      "bottom": 610,
+      "left": 298.28125
+    },
+    "siblings": [
+      {
+        "x": 242,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 286,
+        "bottom": 52,
+        "left": 242
+      },
+      {
+        "x": 289,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 333,
+        "bottom": 52,
+        "left": 289
+      },
+      {
+        "x": 336,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 380,
+        "bottom": 52,
+        "left": 336
+      },
+      {
+        "x": 316,
+        "y": 720,
+        "width": 64,
+        "height": 64,
+        "top": 720,
+        "right": 380,
+        "bottom": 784,
+        "left": 316
+      },
+      {
+        "x": 274,
+        "y": 670,
+        "width": 46,
+        "height": 46,
+        "top": 670,
+        "right": 320,
+        "bottom": 716,
+        "left": 274
+      },
+      {
+        "x": 231,
+        "y": 728,
+        "width": 46,
+        "height": 46,
+        "top": 728,
+        "right": 277,
+        "bottom": 774,
+        "left": 231
+      },
+      {
+        "x": 274,
+        "y": 788,
+        "width": 46,
+        "height": 46,
+        "top": 788,
+        "right": 320,
+        "bottom": 834,
+        "left": 274
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "Cửa Boss khóa · 62%",
+    "charge": "60/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "visible": 180
+  },
+  "M390-hot": {
+    "flask": {
+      "x": 334,
+      "y": 615,
+      "width": 46,
+      "height": 46,
+      "top": 615,
+      "right": 380,
+      "bottom": 661,
+      "left": 334
+    },
+    "caption": {
+      "x": 340.171875,
+      "y": 643.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 643.953125,
+      "right": 373.828125,
+      "bottom": 656.046875,
+      "left": 340.171875
+    },
+    "siblings": [
+      {
+        "x": 242,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 286,
+        "bottom": 52,
+        "left": 242
+      },
+      {
+        "x": 289,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 333,
+        "bottom": 52,
+        "left": 289
+      },
+      {
+        "x": 336,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 380,
+        "bottom": 52,
+        "left": 336
+      },
+      {
+        "x": 316,
+        "y": 720,
+        "width": 64,
+        "height": 64,
+        "top": 720,
+        "right": 380,
+        "bottom": 784,
+        "left": 316
+      },
+      {
+        "x": 274,
+        "y": 670,
+        "width": 46,
+        "height": 46,
+        "top": 670,
+        "right": 320,
+        "bottom": 716,
+        "left": 274
+      },
+      {
+        "x": 231,
+        "y": 728,
+        "width": 46,
+        "height": 46,
+        "top": 728,
+        "right": 277,
+        "bottom": 774,
+        "left": 231
+      },
+      {
+        "x": 274,
+        "y": 788,
+        "width": 46,
+        "height": 46,
+        "top": 788,
+        "right": 320,
+        "bottom": 834,
+        "left": 274
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "Cửa Boss khóa · 62%",
+    "charge": "60/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "visible": 180
+  },
+  "M390-pending": {
+    "flask": {
+      "x": 334,
+      "y": 615,
+      "width": 46,
+      "height": 46,
+      "top": 615,
+      "right": 380,
+      "bottom": 661,
+      "left": 334
+    },
+    "caption": {
+      "x": 340.171875,
+      "y": 643.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 643.953125,
+      "right": 373.828125,
+      "bottom": 656.046875,
+      "left": 340.171875
+    },
+    "siblings": [
+      {
+        "x": 276.8125,
+        "y": 57,
+        "width": 103.1875,
+        "height": 44,
+        "top": 57,
+        "right": 380,
+        "bottom": 101,
+        "left": 276.8125
+      },
+      {
+        "x": 242,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 286,
+        "bottom": 52,
+        "left": 242
+      },
+      {
+        "x": 289,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 333,
+        "bottom": 52,
+        "left": 289
+      },
+      {
+        "x": 336,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 380,
+        "bottom": 52,
+        "left": 336
+      },
+      {
+        "x": 316,
+        "y": 720,
+        "width": 64,
+        "height": 64,
+        "top": 720,
+        "right": 380,
+        "bottom": 784,
+        "left": 316
+      },
+      {
+        "x": 274,
+        "y": 670,
+        "width": 46,
+        "height": 46,
+        "top": 670,
+        "right": 320,
+        "bottom": 716,
+        "left": 274
+      },
+      {
+        "x": 231,
+        "y": 728,
+        "width": 46,
+        "height": 46,
+        "top": 728,
+        "right": 277,
+        "bottom": 774,
+        "left": 231
+      },
+      {
+        "x": 274,
+        "y": 788,
+        "width": 46,
+        "height": 46,
+        "top": 788,
+        "right": 320,
+        "bottom": 834,
+        "left": 274
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "75% · Chờ chọn thưởng",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "visible": 180
+  },
+  "M390-open": {
+    "flask": {
+      "x": 334,
+      "y": 615,
+      "width": 46,
+      "height": 46,
+      "top": 615,
+      "right": 380,
+      "bottom": 661,
+      "left": 334
+    },
+    "caption": {
+      "x": 340.171875,
+      "y": 643.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 643.953125,
+      "right": 373.828125,
+      "bottom": 656.046875,
+      "left": 340.171875
+    },
+    "siblings": [
+      {
+        "x": 242,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 286,
+        "bottom": 52,
+        "left": 242
+      },
+      {
+        "x": 289,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 333,
+        "bottom": 52,
+        "left": 289
+      },
+      {
+        "x": 336,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 380,
+        "bottom": 52,
+        "left": 336
+      },
+      {
+        "x": 316,
+        "y": 720,
+        "width": 64,
+        "height": 64,
+        "top": 720,
+        "right": 380,
+        "bottom": 784,
+        "left": 316
+      },
+      {
+        "x": 274,
+        "y": 670,
+        "width": 46,
+        "height": 46,
+        "top": 670,
+        "right": 320,
+        "bottom": 716,
+        "left": 274
+      },
+      {
+        "x": 231,
+        "y": 728,
+        "width": 46,
+        "height": 46,
+        "top": 728,
+        "right": 277,
+        "bottom": 774,
+        "left": 231
+      },
+      {
+        "x": 274,
+        "y": 788,
+        "width": 46,
+        "height": 46,
+        "top": 788,
+        "right": 320,
+        "bottom": 834,
+        "left": 274
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "Cửa Boss mở · 75%",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "visible": 180
+  },
+  "M390-error": {
+    "flask": {
+      "x": 334,
+      "y": 615,
+      "width": 46,
+      "height": 46,
+      "top": 615,
+      "right": 380,
+      "bottom": 661,
+      "left": 334
+    },
+    "caption": {
+      "x": 340.171875,
+      "y": 643.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 643.953125,
+      "right": 373.828125,
+      "bottom": 656.046875,
+      "left": 340.171875
+    },
+    "siblings": [
+      {
+        "x": 314.46875,
+        "y": 57,
+        "width": 65.53125,
+        "height": 44,
+        "top": 57,
+        "right": 380,
+        "bottom": 101,
+        "left": 314.46875
+      },
+      {
+        "x": 242,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 286,
+        "bottom": 52,
+        "left": 242
+      },
+      {
+        "x": 289,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 333,
+        "bottom": 52,
+        "left": 289
+      },
+      {
+        "x": 336,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 380,
+        "bottom": 52,
+        "left": 336
+      },
+      {
+        "x": 316,
+        "y": 720,
+        "width": 64,
+        "height": 64,
+        "top": 720,
+        "right": 380,
+        "bottom": 784,
+        "left": 316
+      },
+      {
+        "x": 274,
+        "y": 670,
+        "width": 46,
+        "height": 46,
+        "top": 670,
+        "right": 320,
+        "bottom": 716,
+        "left": 274
+      },
+      {
+        "x": 231,
+        "y": 728,
+        "width": 46,
+        "height": 46,
+        "top": 728,
+        "right": 277,
+        "bottom": 774,
+        "left": 231
+      },
+      {
+        "x": 274,
+        "y": 788,
+        "width": 46,
+        "height": 46,
+        "top": 788,
+        "right": 320,
+        "bottom": 834,
+        "left": 274
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "75% · Lỗi tạo thưởng",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "visible": 180
+  },
+  "M390-NW": {
+    "flask": {
+      "x": 334,
+      "y": 615,
+      "width": 46,
+      "height": 46,
+      "top": 615,
+      "right": 380,
+      "bottom": 661,
+      "left": 334
+    },
+    "caption": {
+      "x": 340.171875,
+      "y": 643.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 643.953125,
+      "right": 373.828125,
+      "bottom": 656.046875,
+      "left": 340.171875
+    },
+    "siblings": [
+      {
+        "x": 276.8125,
+        "y": 57,
+        "width": 103.1875,
+        "height": 44,
+        "top": 57,
+        "right": 380,
+        "bottom": 101,
+        "left": 276.8125
+      },
+      {
+        "x": 242,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 286,
+        "bottom": 52,
+        "left": 242
+      },
+      {
+        "x": 289,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 333,
+        "bottom": 52,
+        "left": 289
+      },
+      {
+        "x": 336,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 380,
+        "bottom": 52,
+        "left": 336
+      },
+      {
+        "x": 316,
+        "y": 720,
+        "width": 64,
+        "height": 64,
+        "top": 720,
+        "right": 380,
+        "bottom": 784,
+        "left": 316
+      },
+      {
+        "x": 274,
+        "y": 670,
+        "width": 46,
+        "height": 46,
+        "top": 670,
+        "right": 320,
+        "bottom": 716,
+        "left": 274
+      },
+      {
+        "x": 231,
+        "y": 728,
+        "width": 46,
+        "height": 46,
+        "top": 728,
+        "right": 277,
+        "bottom": 774,
+        "left": 231
+      },
+      {
+        "x": 274,
+        "y": 788,
+        "width": 46,
+        "height": 46,
+        "top": 788,
+        "right": 320,
+        "bottom": 834,
+        "left": 274
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "75% · Chờ chọn thưởng",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "visible": 168
+  },
+  "M390-NE": {
+    "flask": {
+      "x": 334,
+      "y": 615,
+      "width": 46,
+      "height": 46,
+      "top": 615,
+      "right": 380,
+      "bottom": 661,
+      "left": 334
+    },
+    "caption": {
+      "x": 340.171875,
+      "y": 643.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 643.953125,
+      "right": 373.828125,
+      "bottom": 656.046875,
+      "left": 340.171875
+    },
+    "siblings": [
+      {
+        "x": 276.8125,
+        "y": 57,
+        "width": 103.1875,
+        "height": 44,
+        "top": 57,
+        "right": 380,
+        "bottom": 101,
+        "left": 276.8125
+      },
+      {
+        "x": 242,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 286,
+        "bottom": 52,
+        "left": 242
+      },
+      {
+        "x": 289,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 333,
+        "bottom": 52,
+        "left": 289
+      },
+      {
+        "x": 336,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 380,
+        "bottom": 52,
+        "left": 336
+      },
+      {
+        "x": 316,
+        "y": 720,
+        "width": 64,
+        "height": 64,
+        "top": 720,
+        "right": 380,
+        "bottom": 784,
+        "left": 316
+      },
+      {
+        "x": 274,
+        "y": 670,
+        "width": 46,
+        "height": 46,
+        "top": 670,
+        "right": 320,
+        "bottom": 716,
+        "left": 274
+      },
+      {
+        "x": 231,
+        "y": 728,
+        "width": 46,
+        "height": 46,
+        "top": 728,
+        "right": 277,
+        "bottom": 774,
+        "left": 231
+      },
+      {
+        "x": 274,
+        "y": 788,
+        "width": 46,
+        "height": 46,
+        "top": 788,
+        "right": 320,
+        "bottom": 834,
+        "left": 274
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "75% · Chờ chọn thưởng",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "visible": 207
+  },
+  "M390-SW": {
+    "flask": {
+      "x": 334,
+      "y": 615,
+      "width": 46,
+      "height": 46,
+      "top": 615,
+      "right": 380,
+      "bottom": 661,
+      "left": 334
+    },
+    "caption": {
+      "x": 340.171875,
+      "y": 643.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 643.953125,
+      "right": 373.828125,
+      "bottom": 656.046875,
+      "left": 340.171875
+    },
+    "siblings": [
+      {
+        "x": 276.8125,
+        "y": 57,
+        "width": 103.1875,
+        "height": 44,
+        "top": 57,
+        "right": 380,
+        "bottom": 101,
+        "left": 276.8125
+      },
+      {
+        "x": 242,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 286,
+        "bottom": 52,
+        "left": 242
+      },
+      {
+        "x": 289,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 333,
+        "bottom": 52,
+        "left": 289
+      },
+      {
+        "x": 336,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 380,
+        "bottom": 52,
+        "left": 336
+      },
+      {
+        "x": 316,
+        "y": 720,
+        "width": 64,
+        "height": 64,
+        "top": 720,
+        "right": 380,
+        "bottom": 784,
+        "left": 316
+      },
+      {
+        "x": 274,
+        "y": 670,
+        "width": 46,
+        "height": 46,
+        "top": 670,
+        "right": 320,
+        "bottom": 716,
+        "left": 274
+      },
+      {
+        "x": 231,
+        "y": 728,
+        "width": 46,
+        "height": 46,
+        "top": 728,
+        "right": 277,
+        "bottom": 774,
+        "left": 231
+      },
+      {
+        "x": 274,
+        "y": 788,
+        "width": 46,
+        "height": 46,
+        "top": 788,
+        "right": 320,
+        "bottom": 834,
+        "left": 274
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "75% · Chờ chọn thưởng",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "visible": 59
+  },
+  "M390-SE": {
+    "flask": {
+      "x": 334,
+      "y": 615,
+      "width": 46,
+      "height": 46,
+      "top": 615,
+      "right": 380,
+      "bottom": 661,
+      "left": 334
+    },
+    "caption": {
+      "x": 340.171875,
+      "y": 643.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 643.953125,
+      "right": 373.828125,
+      "bottom": 656.046875,
+      "left": 340.171875
+    },
+    "siblings": [
+      {
+        "x": 276.8125,
+        "y": 57,
+        "width": 103.1875,
+        "height": 44,
+        "top": 57,
+        "right": 380,
+        "bottom": 101,
+        "left": 276.8125
+      },
+      {
+        "x": 242,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 286,
+        "bottom": 52,
+        "left": 242
+      },
+      {
+        "x": 289,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 333,
+        "bottom": 52,
+        "left": 289
+      },
+      {
+        "x": 336,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 380,
+        "bottom": 52,
+        "left": 336
+      },
+      {
+        "x": 316,
+        "y": 720,
+        "width": 64,
+        "height": 64,
+        "top": 720,
+        "right": 380,
+        "bottom": 784,
+        "left": 316
+      },
+      {
+        "x": 274,
+        "y": 670,
+        "width": 46,
+        "height": 46,
+        "top": 670,
+        "right": 320,
+        "bottom": 716,
+        "left": 274
+      },
+      {
+        "x": 231,
+        "y": 728,
+        "width": 46,
+        "height": 46,
+        "top": 728,
+        "right": 277,
+        "bottom": 774,
+        "left": 231
+      },
+      {
+        "x": 274,
+        "y": 788,
+        "width": 46,
+        "height": 46,
+        "top": 788,
+        "right": 320,
+        "bottom": 834,
+        "left": 274
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "75% · Chờ chọn thưởng",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "visible": 56
+  },
+  "L844-pending": {
+    "flask": {
+      "x": 754,
+      "y": 139,
+      "width": 46,
+      "height": 46,
+      "top": 139,
+      "right": 800,
+      "bottom": 185,
+      "left": 754
+    },
+    "caption": {
+      "x": 760.171875,
+      "y": 167.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 167.953125,
+      "right": 793.828125,
+      "bottom": 180.046875,
+      "left": 760.171875
+    },
+    "siblings": [
+      {
+        "x": 541.59375,
+        "y": 8,
+        "width": 114.40625,
+        "height": 44,
+        "top": 8,
+        "right": 656,
+        "bottom": 52,
+        "left": 541.59375
+      },
+      {
+        "x": 660,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 704,
+        "bottom": 52,
+        "left": 660
+      },
+      {
+        "x": 708,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 752,
+        "bottom": 52,
+        "left": 708
+      },
+      {
+        "x": 756,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 800,
+        "bottom": 52,
+        "left": 756
+      },
+      {
+        "x": 736,
+        "y": 244,
+        "width": 64,
+        "height": 64,
+        "top": 244,
+        "right": 800,
+        "bottom": 308,
+        "left": 736
+      },
+      {
+        "x": 694,
+        "y": 194,
+        "width": 46,
+        "height": 46,
+        "top": 194,
+        "right": 740,
+        "bottom": 240,
+        "left": 694
+      },
+      {
+        "x": 651,
+        "y": 252,
+        "width": 46,
+        "height": 46,
+        "top": 252,
+        "right": 697,
+        "bottom": 298,
+        "left": 651
+      },
+      {
+        "x": 694,
+        "y": 312,
+        "width": 46,
+        "height": 46,
+        "top": 312,
+        "right": 740,
+        "bottom": 358,
+        "left": 694
+      }
+    ],
+    "gate": {
+      "x": 276,
+      "y": 8,
+      "width": 135.765625,
+      "height": 46.546875,
+      "top": 8,
+      "right": 411.765625,
+      "bottom": 54.546875,
+      "left": 276
+    },
+    "label": "75% · Reward unclaimed",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "visible": 98
+  },
+  "L844-low": {
+    "flask": {
+      "x": 754,
+      "y": 139,
+      "width": 46,
+      "height": 46,
+      "top": 139,
+      "right": 800,
+      "bottom": 185,
+      "left": 754
+    },
+    "caption": {
+      "x": 760.171875,
+      "y": 167.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 167.953125,
+      "right": 793.828125,
+      "bottom": 180.046875,
+      "left": 760.171875
+    },
+    "note": {
+      "x": 708.984375,
+      "y": 114.8125,
+      "width": 91.015625,
+      "height": 19.1875,
+      "top": 114.8125,
+      "right": 800,
+      "bottom": 134,
+      "left": 708.984375
+    },
+    "siblings": [
+      {
+        "x": 660,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 704,
+        "bottom": 52,
+        "left": 660
+      },
+      {
+        "x": 708,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 752,
+        "bottom": 52,
+        "left": 708
+      },
+      {
+        "x": 756,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 800,
+        "bottom": 52,
+        "left": 756
+      },
+      {
+        "x": 736,
+        "y": 244,
+        "width": 64,
+        "height": 64,
+        "top": 244,
+        "right": 800,
+        "bottom": 308,
+        "left": 736
+      },
+      {
+        "x": 694,
+        "y": 194,
+        "width": 46,
+        "height": 46,
+        "top": 194,
+        "right": 740,
+        "bottom": 240,
+        "left": 694
+      },
+      {
+        "x": 651,
+        "y": 252,
+        "width": 46,
+        "height": 46,
+        "top": 252,
+        "right": 697,
+        "bottom": 298,
+        "left": 651
+      },
+      {
+        "x": 694,
+        "y": 312,
+        "width": 46,
+        "height": 46,
+        "top": 312,
+        "right": 740,
+        "bottom": 358,
+        "left": 694
+      }
+    ],
+    "gate": {
+      "x": 276,
+      "y": 8,
+      "width": 131.546875,
+      "height": 46.546875,
+      "top": 8,
+      "right": 407.546875,
+      "bottom": 54.546875,
+      "left": 276
+    },
+    "label": "Boss gate locked · 62%",
+    "charge": "39/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "visible": 98
+  },
+  "L844-hot": {
+    "flask": {
+      "x": 754,
+      "y": 139,
+      "width": 46,
+      "height": 46,
+      "top": 139,
+      "right": 800,
+      "bottom": 185,
+      "left": 754
+    },
+    "caption": {
+      "x": 760.171875,
+      "y": 167.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 167.953125,
+      "right": 793.828125,
+      "bottom": 180.046875,
+      "left": 760.171875
+    },
+    "siblings": [
+      {
+        "x": 660,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 704,
+        "bottom": 52,
+        "left": 660
+      },
+      {
+        "x": 708,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 752,
+        "bottom": 52,
+        "left": 708
+      },
+      {
+        "x": 756,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 800,
+        "bottom": 52,
+        "left": 756
+      },
+      {
+        "x": 736,
+        "y": 244,
+        "width": 64,
+        "height": 64,
+        "top": 244,
+        "right": 800,
+        "bottom": 308,
+        "left": 736
+      },
+      {
+        "x": 694,
+        "y": 194,
+        "width": 46,
+        "height": 46,
+        "top": 194,
+        "right": 740,
+        "bottom": 240,
+        "left": 694
+      },
+      {
+        "x": 651,
+        "y": 252,
+        "width": 46,
+        "height": 46,
+        "top": 252,
+        "right": 697,
+        "bottom": 298,
+        "left": 651
+      },
+      {
+        "x": 694,
+        "y": 312,
+        "width": 46,
+        "height": 46,
+        "top": 312,
+        "right": 740,
+        "bottom": 358,
+        "left": 694
+      }
+    ],
+    "gate": {
+      "x": 276,
+      "y": 8,
+      "width": 131.546875,
+      "height": 46.546875,
+      "top": 8,
+      "right": 407.546875,
+      "bottom": 54.546875,
+      "left": 276
+    },
+    "label": "Boss gate locked · 62%",
+    "charge": "60/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "visible": 98
+  },
+  "D1440-pending": {
+    "flask": {
+      "x": 1370,
+      "y": 944,
+      "width": 46,
+      "height": 46,
+      "top": 944,
+      "right": 1416,
+      "bottom": 990,
+      "left": 1370
+    },
+    "caption": {
+      "x": 1376.171875,
+      "y": 972.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 972.953125,
+      "right": 1409.828125,
+      "bottom": 985.046875,
+      "left": 1376.171875
+    },
+    "siblings": [
+      {
+        "x": 1157.59375,
+        "y": 8,
+        "width": 114.40625,
+        "height": 44,
+        "top": 8,
+        "right": 1272,
+        "bottom": 52,
+        "left": 1157.59375
+      },
+      {
+        "x": 1276,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1320,
+        "bottom": 52,
+        "left": 1276
+      },
+      {
+        "x": 1324,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1368,
+        "bottom": 52,
+        "left": 1324
+      },
+      {
+        "x": 1372,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1416,
+        "bottom": 52,
+        "left": 1372
+      },
+      {
+        "x": 1114,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1160,
+        "bottom": 990,
+        "left": 1114
+      },
+      {
+        "x": 1242,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1288,
+        "bottom": 990,
+        "left": 1242
+      },
+      {
+        "x": 1306,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1352,
+        "bottom": 990,
+        "left": 1306
+      },
+      {
+        "x": 1178,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1224,
+        "bottom": 990,
+        "left": 1178
+      }
+    ],
+    "gate": {
+      "x": 316,
+      "y": 8,
+      "width": 135.765625,
+      "height": 46.546875,
+      "top": 8,
+      "right": 451.765625,
+      "bottom": 54.546875,
+      "left": 316
+    },
+    "label": "75% · Reward unclaimed",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "visible": 98
+  },
+  "D1440-low": {
+    "flask": {
+      "x": 1370,
+      "y": 944,
+      "width": 46,
+      "height": 46,
+      "top": 944,
+      "right": 1416,
+      "bottom": 990,
+      "left": 1370
+    },
+    "caption": {
+      "x": 1376.171875,
+      "y": 972.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 972.953125,
+      "right": 1409.828125,
+      "bottom": 985.046875,
+      "left": 1376.171875
+    },
+    "note": {
+      "x": 1324.984375,
+      "y": 919.8125,
+      "width": 91.015625,
+      "height": 19.1875,
+      "top": 919.8125,
+      "right": 1416,
+      "bottom": 939,
+      "left": 1324.984375
+    },
+    "siblings": [
+      {
+        "x": 1276,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1320,
+        "bottom": 52,
+        "left": 1276
+      },
+      {
+        "x": 1324,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1368,
+        "bottom": 52,
+        "left": 1324
+      },
+      {
+        "x": 1372,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1416,
+        "bottom": 52,
+        "left": 1372
+      },
+      {
+        "x": 1114,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1160,
+        "bottom": 990,
+        "left": 1114
+      },
+      {
+        "x": 1242,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1288,
+        "bottom": 990,
+        "left": 1242
+      },
+      {
+        "x": 1306,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1352,
+        "bottom": 990,
+        "left": 1306
+      },
+      {
+        "x": 1178,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1224,
+        "bottom": 990,
+        "left": 1178
+      }
+    ],
+    "gate": {
+      "x": 316,
+      "y": 8,
+      "width": 131.546875,
+      "height": 46.546875,
+      "top": 8,
+      "right": 447.546875,
+      "bottom": 54.546875,
+      "left": 316
+    },
+    "label": "Boss gate locked · 62%",
+    "charge": "39/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "visible": 98
+  },
+  "D1440-hot": {
+    "flask": {
+      "x": 1370,
+      "y": 944,
+      "width": 46,
+      "height": 46,
+      "top": 944,
+      "right": 1416,
+      "bottom": 990,
+      "left": 1370
+    },
+    "caption": {
+      "x": 1376.171875,
+      "y": 972.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 972.953125,
+      "right": 1409.828125,
+      "bottom": 985.046875,
+      "left": 1376.171875
+    },
+    "siblings": [
+      {
+        "x": 1276,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1320,
+        "bottom": 52,
+        "left": 1276
+      },
+      {
+        "x": 1324,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1368,
+        "bottom": 52,
+        "left": 1324
+      },
+      {
+        "x": 1372,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1416,
+        "bottom": 52,
+        "left": 1372
+      },
+      {
+        "x": 1114,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1160,
+        "bottom": 990,
+        "left": 1114
+      },
+      {
+        "x": 1242,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1288,
+        "bottom": 990,
+        "left": 1242
+      },
+      {
+        "x": 1306,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1352,
+        "bottom": 990,
+        "left": 1306
+      },
+      {
+        "x": 1178,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1224,
+        "bottom": 990,
+        "left": 1178
+      }
+    ],
+    "gate": {
+      "x": 316,
+      "y": 8,
+      "width": 131.546875,
+      "height": 46.546875,
+      "top": 8,
+      "right": 447.546875,
+      "bottom": 54.546875,
+      "left": 316
+    },
+    "label": "Boss gate locked · 62%",
+    "charge": "60/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "visible": 98
+  },
+  "D1440-NW": {
+    "flask": {
+      "x": 1370,
+      "y": 944,
+      "width": 46,
+      "height": 46,
+      "top": 944,
+      "right": 1416,
+      "bottom": 990,
+      "left": 1370
+    },
+    "caption": {
+      "x": 1376.171875,
+      "y": 972.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 972.953125,
+      "right": 1409.828125,
+      "bottom": 985.046875,
+      "left": 1376.171875
+    },
+    "siblings": [
+      {
+        "x": 1157.59375,
+        "y": 8,
+        "width": 114.40625,
+        "height": 44,
+        "top": 8,
+        "right": 1272,
+        "bottom": 52,
+        "left": 1157.59375
+      },
+      {
+        "x": 1276,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1320,
+        "bottom": 52,
+        "left": 1276
+      },
+      {
+        "x": 1324,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1368,
+        "bottom": 52,
+        "left": 1324
+      },
+      {
+        "x": 1372,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1416,
+        "bottom": 52,
+        "left": 1372
+      },
+      {
+        "x": 1114,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1160,
+        "bottom": 990,
+        "left": 1114
+      },
+      {
+        "x": 1242,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1288,
+        "bottom": 990,
+        "left": 1242
+      },
+      {
+        "x": 1306,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1352,
+        "bottom": 990,
+        "left": 1306
+      },
+      {
+        "x": 1178,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1224,
+        "bottom": 990,
+        "left": 1178
+      }
+    ],
+    "gate": {
+      "x": 316,
+      "y": 8,
+      "width": 135.765625,
+      "height": 46.546875,
+      "top": 8,
+      "right": 451.765625,
+      "bottom": 54.546875,
+      "left": 316
+    },
+    "label": "75% · Reward unclaimed",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "visible": 76
+  },
+  "D1440-NE": {
+    "flask": {
+      "x": 1370,
+      "y": 944,
+      "width": 46,
+      "height": 46,
+      "top": 944,
+      "right": 1416,
+      "bottom": 990,
+      "left": 1370
+    },
+    "caption": {
+      "x": 1376.171875,
+      "y": 972.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 972.953125,
+      "right": 1409.828125,
+      "bottom": 985.046875,
+      "left": 1376.171875
+    },
+    "siblings": [
+      {
+        "x": 1157.59375,
+        "y": 8,
+        "width": 114.40625,
+        "height": 44,
+        "top": 8,
+        "right": 1272,
+        "bottom": 52,
+        "left": 1157.59375
+      },
+      {
+        "x": 1276,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1320,
+        "bottom": 52,
+        "left": 1276
+      },
+      {
+        "x": 1324,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1368,
+        "bottom": 52,
+        "left": 1324
+      },
+      {
+        "x": 1372,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1416,
+        "bottom": 52,
+        "left": 1372
+      },
+      {
+        "x": 1114,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1160,
+        "bottom": 990,
+        "left": 1114
+      },
+      {
+        "x": 1242,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1288,
+        "bottom": 990,
+        "left": 1242
+      },
+      {
+        "x": 1306,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1352,
+        "bottom": 990,
+        "left": 1306
+      },
+      {
+        "x": 1178,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1224,
+        "bottom": 990,
+        "left": 1178
+      }
+    ],
+    "gate": {
+      "x": 316,
+      "y": 8,
+      "width": 135.765625,
+      "height": 46.546875,
+      "top": 8,
+      "right": 451.765625,
+      "bottom": 54.546875,
+      "left": 316
+    },
+    "label": "75% · Reward unclaimed",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "visible": 77
+  },
+  "D1440-SW": {
+    "flask": {
+      "x": 1370,
+      "y": 944,
+      "width": 46,
+      "height": 46,
+      "top": 944,
+      "right": 1416,
+      "bottom": 990,
+      "left": 1370
+    },
+    "caption": {
+      "x": 1376.171875,
+      "y": 972.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 972.953125,
+      "right": 1409.828125,
+      "bottom": 985.046875,
+      "left": 1376.171875
+    },
+    "siblings": [
+      {
+        "x": 1157.59375,
+        "y": 8,
+        "width": 114.40625,
+        "height": 44,
+        "top": 8,
+        "right": 1272,
+        "bottom": 52,
+        "left": 1157.59375
+      },
+      {
+        "x": 1276,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1320,
+        "bottom": 52,
+        "left": 1276
+      },
+      {
+        "x": 1324,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1368,
+        "bottom": 52,
+        "left": 1324
+      },
+      {
+        "x": 1372,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1416,
+        "bottom": 52,
+        "left": 1372
+      },
+      {
+        "x": 1114,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1160,
+        "bottom": 990,
+        "left": 1114
+      },
+      {
+        "x": 1242,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1288,
+        "bottom": 990,
+        "left": 1242
+      },
+      {
+        "x": 1306,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1352,
+        "bottom": 990,
+        "left": 1306
+      },
+      {
+        "x": 1178,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1224,
+        "bottom": 990,
+        "left": 1178
+      }
+    ],
+    "gate": {
+      "x": 316,
+      "y": 8,
+      "width": 135.765625,
+      "height": 46.546875,
+      "top": 8,
+      "right": 451.765625,
+      "bottom": 54.546875,
+      "left": 316
+    },
+    "label": "75% · Reward unclaimed",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "visible": 41
+  },
+  "D1440-SE": {
+    "flask": {
+      "x": 1370,
+      "y": 944,
+      "width": 46,
+      "height": 46,
+      "top": 944,
+      "right": 1416,
+      "bottom": 990,
+      "left": 1370
+    },
+    "caption": {
+      "x": 1376.171875,
+      "y": 972.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 972.953125,
+      "right": 1409.828125,
+      "bottom": 985.046875,
+      "left": 1376.171875
+    },
+    "siblings": [
+      {
+        "x": 1157.59375,
+        "y": 8,
+        "width": 114.40625,
+        "height": 44,
+        "top": 8,
+        "right": 1272,
+        "bottom": 52,
+        "left": 1157.59375
+      },
+      {
+        "x": 1276,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1320,
+        "bottom": 52,
+        "left": 1276
+      },
+      {
+        "x": 1324,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1368,
+        "bottom": 52,
+        "left": 1324
+      },
+      {
+        "x": 1372,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1416,
+        "bottom": 52,
+        "left": 1372
+      },
+      {
+        "x": 1114,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1160,
+        "bottom": 990,
+        "left": 1114
+      },
+      {
+        "x": 1242,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1288,
+        "bottom": 990,
+        "left": 1242
+      },
+      {
+        "x": 1306,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1352,
+        "bottom": 990,
+        "left": 1306
+      },
+      {
+        "x": 1178,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1224,
+        "bottom": 990,
+        "left": 1178
+      }
+    ],
+    "gate": {
+      "x": 316,
+      "y": 8,
+      "width": 135.765625,
+      "height": 46.546875,
+      "top": 8,
+      "right": 451.765625,
+      "bottom": 54.546875,
+      "left": 316
+    },
+    "label": "75% · Reward unclaimed",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "visible": 38
+  },
+  "D1440-map": [
+    "Boss gate\n75%",
+    "Elite reward\n45%"
+  ]
+}

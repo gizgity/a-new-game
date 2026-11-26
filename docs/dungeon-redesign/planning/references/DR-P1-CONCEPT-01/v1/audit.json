@@ -1,0 +1,34 @@
+{
+  "task_id": "DR-P1-CONCEPT-01",
+  "revision": 1,
+  "technical": "PASS_STATIC_FLOOR_PORTION_ONLY",
+  "fullTarget": "PARTIAL_NOT_READY_FOR_USER_REVIEW",
+  "exports": 83,
+  "layouts": [
+    "M320",
+    "M390",
+    "L844",
+    "T768",
+    "D1440",
+    "D1920",
+    "M390-safe",
+    "L844-safe"
+  ],
+  "variants": [
+    1,
+    2,
+    3
+  ],
+  "comparisons": 83,
+  "geometryDriftFailures": 0,
+  "protectedFiles": 252,
+  "failures": [],
+  "production": false,
+  "runtime": "NOT_CHECKED",
+  "approval": null,
+  "openIssues": [
+    "ENV-REG-01",
+    "ENV-ARCH-01"
+  ],
+  "scope": "Floor art samples in inherited approved camera worksheet. Not registered module kit/full ENV target/actual runtime screenshot edit."
+}

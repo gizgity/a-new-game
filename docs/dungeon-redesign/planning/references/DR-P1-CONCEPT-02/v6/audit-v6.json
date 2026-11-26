@@ -1,0 +1,492 @@
+{
+  "task_id": "DR-P1-CONCEPT-02",
+  "revision": 6,
+  "technical": "PASS_FIXED_STORYBOARD_CONTEXT_REGISTRATION",
+  "fullTarget": "PARTIAL_NOT_REVIEW_READY",
+  "exports": 90,
+  "layouts": 8,
+  "poses": [
+    "turn",
+    "gate",
+    "NW",
+    "SW",
+    "SE"
+  ],
+  "worksheetComparisons": 90,
+  "previousComparisons": 30,
+  "rootCameraDiffs": 0,
+  "protectedFiles": 324,
+  "checkedG2Edges": 111,
+  "holes": 0,
+  "leak": 0,
+  "alphaContourMismatch": 0,
+  "sources": [
+    {
+      "id": "turn",
+      "poses": [
+        "turn"
+      ],
+      "fragments": 2,
+      "worldAnchor": [
+        1008,
+        2000
+      ],
+      "sourceSize": [
+        1896,
+        830
+      ],
+      "guideSize": [
+        1152,
+        504
+      ],
+      "uniformScale": 0.6075949367088608,
+      "frameCrop": [
+        0,
+        -0.1518987341772231
+      ]
+    },
+    {
+      "id": "northwest",
+      "poses": [
+        "NW"
+      ],
+      "fragments": 2,
+      "worldAnchor": [
+        1136,
+        384
+      ],
+      "sourceSize": [
+        1942,
+        809
+      ],
+      "guideSize": [
+        1152,
+        480
+      ],
+      "uniformScale": 0.5933250927070457,
+      "frameCrop": [
+        -0.11866501854137823,
+        2.842170943040401e-14
+      ]
+    },
+    {
+      "id": "gate",
+      "poses": [
+        "gate"
+      ],
+      "fragments": 2,
+      "worldAnchor": [
+        1120,
+        4928
+      ],
+      "sourceSize": [
+        2164,
+        726
+      ],
+      "guideSize": [
+        1216,
+        408
+      ],
+      "uniformScale": 0.5619834710743802,
+      "frameCrop": [
+        -0.06611570247935106,
+        0
+      ]
+    },
+    {
+      "id": "boss-south",
+      "poses": [
+        "SW",
+        "SE"
+      ],
+      "fragments": 1,
+      "worldAnchor": [
+        1072,
+        5344
+      ],
+      "sourceSize": [
+        1960,
+        802
+      ],
+      "guideSize": [
+        1408,
+        576
+      ],
+      "uniformScale": 0.7183673469387755,
+      "frameCrop": [
+        0,
+        -0.06530612244898748
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "D1440",
+      "pose": "gate",
+      "context": "gate",
+      "playerOverlap": 0,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "D1440",
+      "pose": "NW",
+      "context": "northwest",
+      "playerOverlap": 4,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "D1440",
+      "pose": "SE",
+      "context": "boss-south",
+      "playerOverlap": 2426,
+      "cueOverlap": 416,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "D1440",
+      "pose": "SW",
+      "context": "boss-south",
+      "playerOverlap": 2348,
+      "cueOverlap": 396,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "D1440",
+      "pose": "turn",
+      "context": "turn",
+      "playerOverlap": 0,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "D1920",
+      "pose": "gate",
+      "context": "gate",
+      "playerOverlap": 0,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "D1920",
+      "pose": "NW",
+      "context": "northwest",
+      "playerOverlap": 4,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "D1920",
+      "pose": "SE",
+      "context": "boss-south",
+      "playerOverlap": 2971,
+      "cueOverlap": 460,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "D1920",
+      "pose": "SW",
+      "context": "boss-south",
+      "playerOverlap": 2872,
+      "cueOverlap": 442,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "D1920",
+      "pose": "turn",
+      "context": "turn",
+      "playerOverlap": 0,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "L844",
+      "pose": "gate",
+      "context": "gate",
+      "playerOverlap": 0,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "L844",
+      "pose": "NW",
+      "context": "northwest",
+      "playerOverlap": 1,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "L844",
+      "pose": "SE",
+      "context": "boss-south",
+      "playerOverlap": 476,
+      "cueOverlap": 191,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "L844",
+      "pose": "SW",
+      "context": "boss-south",
+      "playerOverlap": 460,
+      "cueOverlap": 171,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "L844",
+      "pose": "turn",
+      "context": "turn",
+      "playerOverlap": 0,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "L844-safe",
+      "pose": "gate",
+      "context": "gate",
+      "playerOverlap": 0,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "L844-safe",
+      "pose": "NW",
+      "context": "northwest",
+      "playerOverlap": 0,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "L844-safe",
+      "pose": "SE",
+      "context": "boss-south",
+      "playerOverlap": 417,
+      "cueOverlap": 168,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "L844-safe",
+      "pose": "SW",
+      "context": "boss-south",
+      "playerOverlap": 403,
+      "cueOverlap": 163,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "L844-safe",
+      "pose": "turn",
+      "context": "turn",
+      "playerOverlap": 0,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "M320",
+      "pose": "gate",
+      "context": "gate",
+      "playerOverlap": 0,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "M320",
+      "pose": "NW",
+      "context": "northwest",
+      "playerOverlap": 0,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "M320",
+      "pose": "SE",
+      "context": "boss-south",
+      "playerOverlap": 234,
+      "cueOverlap": 127,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "M320",
+      "pose": "SW",
+      "context": "boss-south",
+      "playerOverlap": 227,
+      "cueOverlap": 126,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "M320",
+      "pose": "turn",
+      "context": "turn",
+      "playerOverlap": 0,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "M390",
+      "pose": "gate",
+      "context": "gate",
+      "playerOverlap": 0,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "M390",
+      "pose": "NW",
+      "context": "northwest",
+      "playerOverlap": 1,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "M390",
+      "pose": "SE",
+      "context": "boss-south",
+      "playerOverlap": 351,
+      "cueOverlap": 158,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "M390",
+      "pose": "SW",
+      "context": "boss-south",
+      "playerOverlap": 340,
+      "cueOverlap": 157,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "M390",
+      "pose": "turn",
+      "context": "turn",
+      "playerOverlap": 0,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "M390-safe",
+      "pose": "gate",
+      "context": "gate",
+      "playerOverlap": 0,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "M390-safe",
+      "pose": "NW",
+      "context": "northwest",
+      "playerOverlap": 1,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "M390-safe",
+      "pose": "SE",
+      "context": "boss-south",
+      "playerOverlap": 351,
+      "cueOverlap": 158,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "M390-safe",
+      "pose": "SW",
+      "context": "boss-south",
+      "playerOverlap": 340,
+      "cueOverlap": 157,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "M390-safe",
+      "pose": "turn",
+      "context": "turn",
+      "playerOverlap": 0,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "T768",
+      "pose": "gate",
+      "context": "gate",
+      "playerOverlap": 0,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "T768",
+      "pose": "NW",
+      "context": "northwest",
+      "playerOverlap": 2,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "T768",
+      "pose": "SE",
+      "context": "boss-south",
+      "playerOverlap": 1443,
+      "cueOverlap": 333,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "T768",
+      "pose": "SW",
+      "context": "boss-south",
+      "playerOverlap": 1394,
+      "cueOverlap": 309,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "T768",
+      "pose": "turn",
+      "context": "turn",
+      "playerOverlap": 0,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    }
+  ],
+  "semantic": {
+    "contextCoverage": "All five missing storyboard poses now have fixed artwork context. SW/SE share one source and anchor. Not a complete illustrated world or continuous traversal/follow proof.",
+    "paintedPlanes": "LOCALLY_CONSISTENT_QUALITATIVE for turn/boss-south A and northwest/gate B. Initial northwest/gate A rejected for visible cap drift; selected B preserves fixed guide shape more closely. Thin seam residuals remain, no exact pixel equality or user approval. V4 south fragment not repaired.",
+    "crowd": "V3_PARTIAL_UNCHANGED_NOT_RERUN",
+    "runtime": "NOT_CHECKED",
+    "visualApproval": null,
+    "playtest": null
+  }
+}

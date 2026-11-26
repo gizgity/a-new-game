@@ -1,0 +1,368 @@
+{
+  "ref_id": "DR-P3-GLYPH-T01",
+  "task_id": "DR-P3-CONCEPT-02",
+  "type": "TARGET",
+  "status": "APPROVED",
+  "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-02/inventory-v1.png",
+  "revision": 1,
+  "approval": {
+    "quote": "Duyệt visual DR-P3-GLYPH-T01 rev1",
+    "date": "2026-11-19",
+    "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi trình bộ ảnh rev1.",
+    "scope": "Hình, nghĩa và độ dễ đọc của 20 glyph ở 24/18 CSS px, cùng dấu hiệu sẵn sàng, hồi chiêu, không tương thích và bản trùng.",
+    "targetSha256": "530122fea1323c1756fd14bb8a61b1a988c8a845dc54c8e20c05e7889eb75a0c"
+  },
+  "view_context": "P1 rev2 seed 808, 320x720/390x844/844x390/1440x1000, 1 CSS px, glyph 24/18.",
+  "binding": "Ba reuse Q7B, 17 glyph mới, nghĩa từng hình và cue ready/CD/incompatible/bản trùng. Vị trí minh họa để thử cỡ. Layout và interaction do CONCEPT-03.",
+  "source": "Built-in ImageGen cho nghiên cứu glyph, SVG gốc Q7B cho reuse/frame và Chrome canvas cho mockup.",
+  "rights": "Output ImageGen theo điều khoản dịch vụ áp dụng. Asset Q7B và capture P1/Q7C từ repository của người dùng.",
+  "design": [
+    {
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P3_BUILD.md",
+      "sha256": "889236bbe0c2032048f8c9f1cf71e84f983b5accffada61d0f961a6426e9311e",
+      "normalization": "lf"
+    },
+    {
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P3_ACTIONS.md",
+      "sha256": "92ce0f81638e483eff1a5baceb285c1d9ddc5c0cd09f8ec64a419e6625f4edc5",
+      "normalization": "lf"
+    },
+    {
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P3_RESOLUTION.md",
+      "sha256": "091fd3ebcbd13e2805830f194ca341f8cd127d4ef25c65fc46381e7ce47973ba",
+      "normalization": "lf"
+    },
+    {
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P3_REWARDS.md",
+      "sha256": "7472a7f10e9f9aa814623579419242f34db1eb3fa8084e063403f883ee603710",
+      "normalization": "lf"
+    }
+  ],
+  "imageInputs": [
+    {
+      "context": "HUD Q7B accepted, ImageGen chính và Nova",
+      "path": "docs/q7b/hud-v3/dist-final-390.png",
+      "sha256": "9d71cdd18ae16d0e270f4a747a5296725e67abcf1769eb0ad9b4c9c12b9f4a29"
+    },
+    {
+      "context": "Nền draft Q7B, ImageGen chính",
+      "path": "docs/q7b/revision/draft-ready-390.png",
+      "sha256": "cf26221298dd75634b6b2d4abdd72bab9e6007b5705871fa883e1a07ad255842"
+    },
+    {
+      "context": "Runtime HUD/crowd Q7C, ImageGen chính",
+      "path": "docs/q7c/runtime/after-crowd-390.png",
+      "sha256": "1b6b1a91c04363be680ab087b9a08c0788823d9ffabda169dbea1cbe6713de92"
+    },
+    {
+      "context": "Runtime Q7C grayscale, ImageGen chính",
+      "path": "docs/q7c/runtime/after-grayscale-390.png",
+      "sha256": "61608a41b87ab91688035de9bca1995a212e3b95ba1761db61309a564190cd7a"
+    },
+    {
+      "context": "World P1 rev2, ImageGen chính",
+      "path": "docs/dungeon-redesign/evidence/DR-P1-REV2-REVIEW/M390-touch-hall.png",
+      "sha256": "a94312735eef27985fdc919dc5ac8ec938927dbe25420c2b651b9b1715f43a42"
+    },
+    {
+      "context": "Target skill P3 đã duyệt, ImageGen Nova",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/keyframes-v1.png",
+      "sha256": "e6630ff6db1181c87a4e0e54b44279906bef043ce12fbfc47e101ffc7ee9711e"
+    }
+  ],
+  "mockInputs": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/M320-compare-v1.png",
+      "sha256": "e4d16d02782a219247cdc0a3a8c1d1197909fb628d3f12b3acea69b6d2370f1d"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/M390-compare-v1.png",
+      "sha256": "851765909ba96f5c51a5ccb2069f01c19600e499553a6a76eca24daa855253fd"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/L844-compare-v1.png",
+      "sha256": "d5061a101737b0ccc8d76a18d7f20bc8970bc2966c9463039689e9fd6bf2f884"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/D1440-compare-v1.png",
+      "sha256": "02cbc61a179ae520c1e6a2bfdcc11ce1d66b2a77a8344b9de2a77abf5e7c43bd"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P1-REV2-REVIEW/M390-NW.png",
+      "sha256": "0258c4268ed2aee519661c6c6edae2ab414da5c7e79bce85bd9ee0bd23ba48dd"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P1-REV2-REVIEW/M390-NE.png",
+      "sha256": "bc0d82a7a55b6217e4bcb8e9b0ba9a69489ed1db266a8d97d4d2768a6ba6a81d"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P1-REV2-REVIEW/M390-SW.png",
+      "sha256": "781478928d82d86b0d84c433db2f4488924ebd7b9b6517fc222864c605be415c"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P1-REV2-REVIEW/M390-SE.png",
+      "sha256": "22f37e5fa89382690589f92ec826b2bf9d93bda3e2dfbd47abff71aa2c47facb"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P1-REV2-REVIEW/M320-pending-en.png",
+      "sha256": "f24fae8e765aa508ccb306f95d406737ab33fffc5ee6b992e9175be8b017a62c"
+    },
+    {
+      "path": "public/assets/ui/hud-icons.svg",
+      "sha256": "584ecd41ac48a120f8cd6abb1441957bed0bd534da6037a694a60e8677fabea3"
+    },
+    {
+      "path": "public/assets/ui/control-ring.svg",
+      "sha256": "b2abf66f6b30705b4a87247867a15dc1377da493fcf7c8934429f339744608a3"
+    },
+    {
+      "path": "public/assets/ui/control-power.svg",
+      "sha256": "926072d9e549ffd9970a281a406ab36b827342e46941e4b26168e528072c29e1"
+    }
+  ],
+  "glyphs": [
+    {
+      "id": "A1",
+      "label": "Liềm quét",
+      "cssPx": [
+        24,
+        18
+      ]
+    },
+    {
+      "id": "A2",
+      "label": "Đạn xuyên",
+      "cssPx": [
+        24,
+        18
+      ]
+    },
+    {
+      "id": "Dash",
+      "label": "Lướt",
+      "cssPx": [
+        24,
+        18
+      ]
+    },
+    {
+      "id": "A3",
+      "label": "Sóng xung",
+      "cssPx": [
+        24,
+        18
+      ]
+    },
+    {
+      "id": "A4",
+      "label": "Tia hội tụ",
+      "cssPx": [
+        24,
+        18
+      ]
+    },
+    {
+      "id": "A5",
+      "label": "Chấn nổ",
+      "cssPx": [
+        24,
+        18
+      ]
+    },
+    {
+      "id": "A6",
+      "label": "Vùng trì hãm",
+      "cssPx": [
+        24,
+        18
+      ]
+    },
+    {
+      "id": "A7",
+      "label": "Giáp hộ thân",
+      "cssPx": [
+        24,
+        18
+      ]
+    },
+    {
+      "id": "A8",
+      "label": "Trụ xuyên kích",
+      "cssPx": [
+        24,
+        18
+      ]
+    },
+    {
+      "id": "P1",
+      "label": "Đa đạn",
+      "cssPx": [
+        24,
+        18
+      ]
+    },
+    {
+      "id": "P2",
+      "label": "Xuyên",
+      "cssPx": [
+        24,
+        18
+      ]
+    },
+    {
+      "id": "P3",
+      "label": "Chain",
+      "cssPx": [
+        24,
+        18
+      ]
+    },
+    {
+      "id": "P4",
+      "label": "Mở rộng",
+      "cssPx": [
+        24,
+        18
+      ]
+    },
+    {
+      "id": "P5",
+      "label": "Lặp",
+      "cssPx": [
+        24,
+        18
+      ]
+    },
+    {
+      "id": "P6",
+      "label": "Kéo dài",
+      "cssPx": [
+        24,
+        18
+      ]
+    },
+    {
+      "id": "P7",
+      "label": "Tăng nhịp",
+      "cssPx": [
+        24,
+        18
+      ]
+    },
+    {
+      "id": "P8",
+      "label": "Hồi chiêu",
+      "cssPx": [
+        24,
+        18
+      ]
+    },
+    {
+      "id": "P9",
+      "label": "Cường hóa",
+      "cssPx": [
+        24,
+        18
+      ]
+    },
+    {
+      "id": "Flask",
+      "label": "Bình hồi phục",
+      "cssPx": [
+        24,
+        18
+      ]
+    },
+    {
+      "id": "Auto",
+      "label": "Tự đánh main",
+      "cssPx": [
+        24,
+        18
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "role": "CONCEPT_SOURCE",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-02/active-source-v1.png",
+      "sha256": "eb5092735dcf518710fc0c3d19ec1ca8fad2c0a023c35e8d576593d87c33897d"
+    },
+    {
+      "role": "CONCEPT_SOURCE",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-02/support-source-v1.png",
+      "sha256": "ffe79515ae129b1d7bf585c0c882c20dac380fba3750dede5a17c3f8ab5e8ce7"
+    },
+    {
+      "role": "CONCEPT_SOURCE",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-02/utility-source-v1.png",
+      "sha256": "f41114c82651f341ac42e1670096f1833fd00b4481a416fd5a6475ecbc1cdff2"
+    },
+    {
+      "role": "CONCEPT_SOURCE",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-02/nova-source-v1.png",
+      "sha256": "5498b8277a74069564f74915dff5582b6958a9abcd88eb09388a6fb2ba3f427d"
+    },
+    {
+      "role": "CONCEPT_COMPOSITE",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-02/inventory-v1.png",
+      "sha256": "530122fea1323c1756fd14bb8a61b1a988c8a845dc54c8e20c05e7889eb75a0c"
+    },
+    {
+      "role": "COMPARE",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-02/M320-compare-v1.png",
+      "sha256": "ab298bf733bd770bc00aae90edb48bb62d6528ba9c453461f46d46ba54ee2fbc"
+    },
+    {
+      "role": "COMPARE",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-02/M390-compare-v1.png",
+      "sha256": "ddd2eaaf967bbbc6e47f5fe566e92d51ea4a9075f14963f9435ff930e65abc85"
+    },
+    {
+      "role": "COMPARE",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-02/L844-compare-v1.png",
+      "sha256": "1533f2cea51c4222bb355637369d730d3503e322d1d5c7c7eb1ce214426a2e35"
+    },
+    {
+      "role": "COMPARE",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-02/D1440-compare-v1.png",
+      "sha256": "65fe67afe27e5f269d2b3787e7be130aae60a01df84dfd6852b92e269c3ad4ab"
+    },
+    {
+      "role": "COMPARE",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-02/M390-grayscale-v1.png",
+      "sha256": "65bf32084c3663dcd3aabae18f38a0ab7ace6be5457b4db52cd2aeb4a012ae11"
+    },
+    {
+      "role": "COMPARE",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-02/D1440-grayscale-v1.png",
+      "sha256": "4f9ff543f82f7461ea9d9a3dab2bbef89671f504ba1c02798bcb7237a4831a83"
+    },
+    {
+      "role": "COMPARE",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-02/corners-v1.png",
+      "sha256": "b151802a1b2a63de4204adbe9d65e60ee3f256f21babc8054bfdcfc7d6fd5574"
+    },
+    {
+      "role": "COMPARE",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-02/sockets-v1.png",
+      "sha256": "2d3ced2aceaabfcf9802bf3b9e793c6864e3b9a3218ff6d1312ef8ccfe6215b6"
+    },
+    {
+      "role": "QA",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-02/capture-v1.json",
+      "sha256": "012380e16d0e39f487eeecab1277f6f71c34c8b86a9771969dd5336b13d10de3",
+      "normalization": "lf"
+    },
+    {
+      "role": "PROVENANCE",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-02/PROMPTS.md",
+      "sha256": "0d8e1b4a83d8823640d32851bbde74bb03b884ac3979d794dfa04ad0a2d756b9",
+      "normalization": "lf"
+    }
+  ]
+}

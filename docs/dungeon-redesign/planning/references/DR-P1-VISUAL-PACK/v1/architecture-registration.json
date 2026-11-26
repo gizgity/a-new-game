@@ -1,0 +1,28 @@
+{
+  "case": "C00",
+  "scope": "ENTRY_M01_CORRIDOR_REGIONAL_ASSEMBLY",
+  "q": 0.75,
+  "scale": 1.5,
+  "sourceSize": [
+    1152,
+    1248
+  ],
+  "worldOrigin": [
+    1024,
+    128
+  ],
+  "worldExtent": [
+    768,
+    1024
+  ],
+  "worldRoot": [
+    1408,
+    640
+  ],
+  "imageRoot": [
+    576,
+    672
+  ],
+  "planeHeight": 64,
+  "geometry": "Exact C00 G2 16pxcell mask; illustrations do not define collision. Regional art applied at fixed root; same source registration for all3variants."
+}

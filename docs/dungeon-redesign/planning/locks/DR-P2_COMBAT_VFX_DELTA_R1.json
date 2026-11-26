@@ -1,0 +1,89 @@
+{
+  "milestone": "DR-P2",
+  "revision": 1,
+  "status": "LOCKED",
+  "date": "2026-11-24",
+  "task": "DR-P2-VFX-LOCK-01",
+  "scope": "Chỉ phần trình bày VFX của A1–A8 trên entry dungeon-p2 theo target chuyển động và màu rev2, trên nền DR-P2 rev1 và K-A rev1.",
+  "baseline": {
+    "revision": 1,
+    "path": "docs/dungeon-redesign/planning/locks/DR-P2_LOCK.json",
+    "sha256": "85657da21cdc998e492096875883b33e209a77f9010a60470008d56ec7752f51",
+    "normalization": "lf"
+  },
+  "issues": [],
+  "artifacts": [
+    {
+      "type": "SPEC",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P2_COMBAT_VFX_DELTA.md",
+      "sha256": "8de95c1f8dea27aeab034fecf068134d5a168e32bf10f52ae55d08ab6b73e9ab",
+      "normalization": "lf"
+    },
+    {
+      "type": "BASELINE",
+      "id": "K-A",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/locks/DR-P3_LOCK.json",
+      "sha256": "2cfb181524f23b5c62e5190ece8101a82aff6b9bea193564e2d4545d87e9f9b5",
+      "normalization": "lf"
+    },
+    {
+      "type": "TARGET",
+      "id": "DR-P3-SKILL-VFX-R2",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-SKILL-VFX-R2/rev2/manifest.json",
+      "sha256": "27ad12191d953792b3631fb2bd34eeb5753455dad24e913b9d0b673fc6e95d71",
+      "normalization": "lf",
+      "approval": {
+        "date": "2026-11-22",
+        "source": "Hội thoại hiện tại, lời người dùng sau bàn giao rev2.",
+        "quote": "tạm, t chưa thật sự hài lòng nhưng vẫn xem như đã có. chốt duyệt bước này luôn đi, chốt luôn của phiên làm trước mà m review",
+        "scope": "Duyệt visual mẫu chuyển động và màu VFX A1–A8, rev2."
+      }
+    },
+    {
+      "type": "EVIDENCE",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-SKILL-VFX-R2/rev2/README.md",
+      "sha256": "ce5463f52201d2fac079842879d213e1ac37bcd39318105a744080ca6b31076b",
+      "normalization": "lf"
+    },
+    {
+      "type": "EVIDENCE",
+      "path": "docs/dungeon-redesign/evidence/DR-P2-LIVE-REPAIR/M390-blast.webp",
+      "sha256": "ff73a534449ab1527fad59bec667d663b34a8a453867cee8040a56ddbbc68d8f"
+    },
+    {
+      "type": "EVIDENCE",
+      "path": "docs/dungeon-redesign/evidence/DR-P2-LIVE-REPAIR/D1440-shot.webp",
+      "sha256": "953058f720a4b09ceda68663d290b71cb49a44c5fcbc9a073f35436a57057621"
+    },
+    {
+      "type": "EVIDENCE",
+      "path": "docs/dungeon-redesign/evidence/DR-P2-VERIFY-01/M390-crowd.webp",
+      "sha256": "a49bd8fbb1db44c23665893f1f74c77e079d6bdf253a70e46a8c12431388b229"
+    },
+    {
+      "type": "EVIDENCE",
+      "path": "docs/dungeon-redesign/evidence/DR-P2-VERIFY-01/D1440-crowd.webp",
+      "sha256": "dd5d62d3b21db4bc2041d7aead80695833538af86e813ad303fff8b3400a048f"
+    }
+  ],
+  "approval": {
+    "quote": "Duyệt khóa delta VFX DR-P2 rev1",
+    "date": "2026-11-24",
+    "source": "docs/dungeon-redesign/planning/locks/DR-P2_COMBAT_VFX_DELTA_APPROVAL_R1.json. Hội thoại hiện tại, xác nhận trực tiếp sau khi trình đặc tả và manifest DRAFT của delta VFX DR-P2 rev1.",
+    "scope": "Chỉ phần trình bày VFX của A1–A8 trên entry dungeon-p2 theo target chuyển động và màu rev2, trên nền DR-P2 rev1 và K-A rev1."
+  },
+  "readiness": "USER_SPEC_LOCK_APPROVED",
+  "reviewedDraft": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P2_COMBAT_VFX_DELTA_R1_DRAFT.json",
+    "sha256": "3f5f644b2ade941fc0d3bf28c274e9e43b70600bf30e7d5a5f096167d9802188",
+    "normalization": "lf"
+  },
+  "approvalRecord": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P2_COMBAT_VFX_DELTA_APPROVAL_R1.json",
+    "sha256": "b353b87e53786bdcd11d56741482dc73916b55132613230f88c9c029b616302a",
+    "normalization": "lf"
+  }
+}

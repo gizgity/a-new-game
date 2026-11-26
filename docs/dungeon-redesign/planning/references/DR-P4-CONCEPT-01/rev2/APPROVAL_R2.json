@@ -1,0 +1,38 @@
+{
+  "task": "DR-P4-CONCEPT-01",
+  "target": "DR-P4-ARCHER-T01",
+  "revision": 2,
+  "status": "APPROVED",
+  "approval": {
+    "quote": "duyệt concept",
+    "date": "2026-11-25",
+    "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi gửi đường dẫn Wi-Fi của bản xem Sếu Khâm Liệm rev2.",
+    "scope": "Tạo hình và hướng trận Void Archer rev2 gồm sếu-nỏ, dụ mỏ mắc đinh để lộ chuông, phản ứng cận/xa và bước chéo sau nửa máu."
+  },
+  "reviewedArtifacts": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/manifest.json",
+      "sha256": "d2b6abc2d790b9783159cacb32982007ea7a172f4125c9f41b21beedf138d965",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/README.md",
+      "sha256": "05285a92cb88dc841a9e3e355ecf32fd75bebb0f3feca1357e5da5b28374df47",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/review.html",
+      "sha256": "843f0657f89a7fec96f4b7d15a975fd3be8bb06c11215d7249baafd832a11aa0"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/sequence.webp",
+      "sha256": "f6447b0aa1f989896697cf1344744d214898a32e47c9a099c7f07fc5ca1153d2"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/checks.json",
+      "sha256": "80391e63e53c39d05c48462bae61f9b249ad6a883e2813dc7ccb288435f7c896",
+      "normalization": "lf"
+    }
+  ],
+  "limits": "Thông số chiến đấu thuộc SPEC-04 và lock DR-P4. Nghiệm thu gameplay thuộc playtest runtime."
+}

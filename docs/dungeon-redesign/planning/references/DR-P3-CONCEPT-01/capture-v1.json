@@ -1,0 +1,599 @@
+{
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/157.0.8103.80",
+    "revision": "@5cb0fce6746acfc926045c45b23d811d479c49b9",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "jsVersion": "15.7.112.43"
+  },
+  "layouts": [
+    {
+      "label": "M320",
+      "skill": 6,
+      "frame": {
+        "origin": {
+          "x": 1408,
+          "y": 618
+        },
+        "zoom": 0.59375,
+        "q": 0.75,
+        "player": {
+          "x": 160,
+          "y": 378
+        },
+        "rect": {
+          "x": 8,
+          "y": 196,
+          "width": 304,
+          "height": 364
+        },
+        "enemies": 111,
+        "angles": [
+          0,
+          3.141592653589793
+        ],
+        "scope": {
+          "worldSpecVersion": 1,
+          "generatorVersion": 3,
+          "mapSeed": 808,
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "ascension": 0,
+          "modifierSnapshotId": "geometry-isolation-c00"
+        }
+      }
+    },
+    {
+      "label": "M390",
+      "skill": 5,
+      "frame": {
+        "origin": {
+          "x": 1408,
+          "y": 618
+        },
+        "zoom": 0.73046875,
+        "q": 0.75,
+        "player": {
+          "x": 195,
+          "y": 440
+        },
+        "rect": {
+          "x": 8,
+          "y": 196,
+          "width": 374,
+          "height": 488
+        },
+        "enemies": 120,
+        "angles": [
+          0,
+          3.141592653589793
+        ],
+        "scope": {
+          "worldSpecVersion": 1,
+          "generatorVersion": 3,
+          "mapSeed": 808,
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "ascension": 0,
+          "modifierSnapshotId": "geometry-isolation-c00"
+        }
+      }
+    },
+    {
+      "label": "L844",
+      "skill": 8,
+      "frame": {
+        "origin": {
+          "x": 1408,
+          "y": 618
+        },
+        "zoom": 0.8385416666666666,
+        "q": 0.75,
+        "player": {
+          "x": 422,
+          "y": 221
+        },
+        "rect": {
+          "x": 144,
+          "y": 60,
+          "width": 556,
+          "height": 322
+        },
+        "enemies": 98,
+        "angles": [
+          0,
+          3.141592653589793
+        ],
+        "scope": {
+          "worldSpecVersion": 1,
+          "generatorVersion": 3,
+          "mapSeed": 808,
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "ascension": 0,
+          "modifierSnapshotId": "geometry-isolation-c00"
+        }
+      }
+    },
+    {
+      "label": "D1440",
+      "skill": 4,
+      "frame": {
+        "origin": {
+          "x": 1408,
+          "y": 618
+        },
+        "zoom": 1.90625,
+        "q": 0.75,
+        "player": {
+          "x": 720,
+          "y": 562
+        },
+        "rect": {
+          "x": 24,
+          "y": 196,
+          "width": 1392,
+          "height": 732
+        },
+        "enemies": 98,
+        "angles": [
+          0,
+          3.141592653589793
+        ],
+        "scope": {
+          "worldSpecVersion": 1,
+          "generatorVersion": 3,
+          "mapSeed": 808,
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "ascension": 0,
+          "modifierSnapshotId": "geometry-isolation-c00"
+        }
+      }
+    }
+  ],
+  "corners": [
+    {
+      "label": "M390",
+      "name": "NW",
+      "frame": {
+        "origin": {
+          "x": 1144,
+          "y": 376
+        },
+        "zoom": 0.73046875,
+        "q": 0.75,
+        "player": {
+          "x": 44.5234375,
+          "y": 232.5234375
+        },
+        "rect": {
+          "x": 8,
+          "y": 196,
+          "width": 374,
+          "height": 488
+        },
+        "enemies": 140,
+        "angles": [
+          0,
+          3.141592653589793
+        ],
+        "scope": {
+          "worldSpecVersion": 1,
+          "generatorVersion": 3,
+          "mapSeed": 808,
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "ascension": 0,
+          "modifierSnapshotId": "geometry-isolation-c00"
+        }
+      }
+    },
+    {
+      "label": "M390",
+      "name": "NE",
+      "frame": {
+        "origin": {
+          "x": 1672,
+          "y": 376
+        },
+        "zoom": 0.73046875,
+        "q": 0.75,
+        "player": {
+          "x": 345.4765625,
+          "y": 232.5234375
+        },
+        "rect": {
+          "x": 8,
+          "y": 196,
+          "width": 374,
+          "height": 488
+        },
+        "enemies": 140,
+        "angles": [
+          0,
+          3.141592653589793
+        ],
+        "scope": {
+          "worldSpecVersion": 1,
+          "generatorVersion": 3,
+          "mapSeed": 808,
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "ascension": 0,
+          "modifierSnapshotId": "geometry-isolation-c00"
+        }
+      }
+    },
+    {
+      "label": "M390",
+      "name": "SW",
+      "frame": {
+        "origin": {
+          "x": 1144,
+          "y": 904
+        },
+        "zoom": 0.73046875,
+        "q": 0.75,
+        "player": {
+          "x": 44.5234375,
+          "y": 647.4765625
+        },
+        "rect": {
+          "x": 8,
+          "y": 196,
+          "width": 374,
+          "height": 488
+        },
+        "enemies": 101,
+        "angles": [
+          0,
+          3.141592653589793
+        ],
+        "scope": {
+          "worldSpecVersion": 1,
+          "generatorVersion": 3,
+          "mapSeed": 808,
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "ascension": 0,
+          "modifierSnapshotId": "geometry-isolation-c00"
+        }
+      }
+    },
+    {
+      "label": "M390",
+      "name": "SE",
+      "frame": {
+        "origin": {
+          "x": 1672,
+          "y": 904
+        },
+        "zoom": 0.73046875,
+        "q": 0.75,
+        "player": {
+          "x": 345.4765625,
+          "y": 647.4765625
+        },
+        "rect": {
+          "x": 8,
+          "y": 196,
+          "width": 374,
+          "height": 488
+        },
+        "enemies": 101,
+        "angles": [
+          0,
+          3.141592653589793
+        ],
+        "scope": {
+          "worldSpecVersion": 1,
+          "generatorVersion": 3,
+          "mapSeed": 808,
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "ascension": 0,
+          "modifierSnapshotId": "geometry-isolation-c00"
+        }
+      }
+    },
+    {
+      "label": "D1440",
+      "name": "NW",
+      "frame": {
+        "origin": {
+          "x": 1144,
+          "y": 376
+        },
+        "zoom": 1.90625,
+        "q": 0.75,
+        "player": {
+          "x": 119.3125,
+          "y": 291.31249999999994
+        },
+        "rect": {
+          "x": 24,
+          "y": 196,
+          "width": 1392,
+          "height": 732
+        },
+        "enemies": 98,
+        "angles": [
+          0,
+          3.141592653589793
+        ],
+        "scope": {
+          "worldSpecVersion": 1,
+          "generatorVersion": 3,
+          "mapSeed": 808,
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "ascension": 0,
+          "modifierSnapshotId": "geometry-isolation-c00"
+        }
+      }
+    },
+    {
+      "label": "D1440",
+      "name": "NE",
+      "frame": {
+        "origin": {
+          "x": 1672,
+          "y": 376
+        },
+        "zoom": 1.90625,
+        "q": 0.75,
+        "player": {
+          "x": 1320.6875,
+          "y": 291.31249999999994
+        },
+        "rect": {
+          "x": 24,
+          "y": 196,
+          "width": 1392,
+          "height": 732
+        },
+        "enemies": 98,
+        "angles": [
+          0,
+          3.141592653589793
+        ],
+        "scope": {
+          "worldSpecVersion": 1,
+          "generatorVersion": 3,
+          "mapSeed": 808,
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "ascension": 0,
+          "modifierSnapshotId": "geometry-isolation-c00"
+        }
+      }
+    },
+    {
+      "label": "D1440",
+      "name": "SW",
+      "frame": {
+        "origin": {
+          "x": 1144,
+          "y": 904
+        },
+        "zoom": 1.90625,
+        "q": 0.75,
+        "player": {
+          "x": 119.3125,
+          "y": 832.6875
+        },
+        "rect": {
+          "x": 24,
+          "y": 196,
+          "width": 1392,
+          "height": 732
+        },
+        "enemies": 101,
+        "angles": [
+          0,
+          3.141592653589793
+        ],
+        "scope": {
+          "worldSpecVersion": 1,
+          "generatorVersion": 3,
+          "mapSeed": 808,
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "ascension": 0,
+          "modifierSnapshotId": "geometry-isolation-c00"
+        }
+      }
+    },
+    {
+      "label": "D1440",
+      "name": "SE",
+      "frame": {
+        "origin": {
+          "x": 1672,
+          "y": 904
+        },
+        "zoom": 1.90625,
+        "q": 0.75,
+        "player": {
+          "x": 1320.6875,
+          "y": 832.6875
+        },
+        "rect": {
+          "x": 24,
+          "y": 196,
+          "width": 1392,
+          "height": 732
+        },
+        "enemies": 101,
+        "angles": [
+          0,
+          3.141592653589793
+        ],
+        "scope": {
+          "worldSpecVersion": 1,
+          "generatorVersion": 3,
+          "mapSeed": 808,
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "ascension": 0,
+          "modifierSnapshotId": "geometry-isolation-c00"
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "art": {
+    "player": [
+      1263,
+      1246
+    ],
+    "boxes": [
+      [
+        83,
+        65,
+        172,
+        215
+      ],
+      [
+        379,
+        75,
+        243,
+        205
+      ],
+      [
+        694,
+        65,
+        164,
+        214
+      ],
+      [
+        992,
+        73,
+        198,
+        207
+      ],
+      [
+        86,
+        364,
+        156,
+        204
+      ],
+      [
+        339,
+        357,
+        268,
+        211
+      ],
+      [
+        696,
+        356,
+        166,
+        213
+      ],
+      [
+        978,
+        390,
+        247,
+        181
+      ],
+      [
+        78,
+        654,
+        172,
+        211
+      ],
+      [
+        371,
+        667,
+        208,
+        189
+      ],
+      [
+        695,
+        654,
+        169,
+        211
+      ],
+      [
+        984,
+        663,
+        212,
+        201
+      ],
+      [
+        83,
+        957,
+        175,
+        218
+      ],
+      [
+        389,
+        967,
+        157,
+        203
+      ],
+      [
+        698,
+        966,
+        156,
+        202
+      ],
+      [
+        987,
+        968,
+        194,
+        215
+      ]
+    ],
+    "turret": [
+      1536,
+      1024
+    ],
+    "device": [
+      480,
+      334,
+      592,
+      403
+    ]
+  },
+  "gate": {
+    "frame": {
+      "origin": {
+        "x": 1344,
+        "y": 5274
+      },
+      "zoom": 1.90625,
+      "q": 0.75,
+      "player": {
+        "x": 720,
+        "y": 562
+      },
+      "rect": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "enemies": 0,
+      "angles": [
+        0,
+        3.141592653589793
+      ],
+      "scope": {
+        "worldSpecVersion": 1,
+        "generatorVersion": 3,
+        "mapSeed": 808,
+        "nodeId": "dr-world-808-g3",
+        "depth": 1,
+        "ascension": 0,
+        "modifierSnapshotId": "geometry-isolation-c00"
+      }
+    },
+    "state": "engaged",
+    "end": {
+      "x": 1344,
+      "y": 5152.01
+    }
+  }
+}

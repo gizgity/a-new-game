@@ -1,0 +1,292 @@
+{
+  "browser": "Chrome/157.0.8103.80",
+  "seed": 808,
+  "cases": [
+    {
+      "name": "M320",
+      "w": 320,
+      "h": 720,
+      "zoom": 0.59375,
+      "visible": 187
+    },
+    {
+      "name": "M390",
+      "w": 390,
+      "h": 844,
+      "zoom": 0.73046875,
+      "visible": 180
+    },
+    {
+      "name": "M390-NW",
+      "w": 390,
+      "h": 844,
+      "zoom": 0.73046875,
+      "visible": 232
+    },
+    {
+      "name": "M390-NE",
+      "w": 390,
+      "h": 844,
+      "zoom": 0.73046875,
+      "visible": 227
+    },
+    {
+      "name": "M390-SW",
+      "w": 390,
+      "h": 844,
+      "zoom": 0.73046875,
+      "visible": 101
+    },
+    {
+      "name": "M390-SE",
+      "w": 390,
+      "h": 844,
+      "zoom": 0.73046875,
+      "visible": 101
+    },
+    {
+      "name": "L844",
+      "w": 844,
+      "h": 390,
+      "zoom": 0.8385416666666666,
+      "visible": 98
+    },
+    {
+      "name": "D1440",
+      "w": 1440,
+      "h": 1000,
+      "zoom": 1.90625,
+      "visible": 101
+    },
+    {
+      "name": "D1440-NW",
+      "w": 1440,
+      "h": 1000,
+      "zoom": 1.90625,
+      "visible": 107
+    },
+    {
+      "name": "D1440-NE",
+      "w": 1440,
+      "h": 1000,
+      "zoom": 1.90625,
+      "visible": 107
+    },
+    {
+      "name": "D1440-SW",
+      "w": 1440,
+      "h": 1000,
+      "zoom": 1.90625,
+      "visible": 101
+    },
+    {
+      "name": "D1440-SE",
+      "w": 1440,
+      "h": 1000,
+      "zoom": 1.90625,
+      "visible": 101
+    }
+  ],
+  "frames": [
+    {
+      "key": "player/east/pulse",
+      "visible": 964,
+      "transparent": 803,
+      "edges": 15
+    },
+    {
+      "key": "player/east/channel",
+      "visible": 932,
+      "transparent": 501,
+      "edges": 17
+    },
+    {
+      "key": "player/east/cast",
+      "visible": 1033,
+      "transparent": 497,
+      "edges": 17
+    },
+    {
+      "key": "player/east/deploy",
+      "visible": 1024,
+      "transparent": 394,
+      "edges": 16
+    },
+    {
+      "key": "player/south/pulse",
+      "visible": 951,
+      "transparent": 604,
+      "edges": 16
+    },
+    {
+      "key": "player/south/channel",
+      "visible": 1058,
+      "transparent": 156,
+      "edges": 30
+    },
+    {
+      "key": "player/south/cast",
+      "visible": 902,
+      "transparent": 190,
+      "edges": 13
+    },
+    {
+      "key": "player/south/deploy",
+      "visible": 840,
+      "transparent": 147,
+      "edges": 27
+    },
+    {
+      "key": "player/north/pulse",
+      "visible": 964,
+      "transparent": 754,
+      "edges": 14
+    },
+    {
+      "key": "player/north/channel",
+      "visible": 890,
+      "transparent": 545,
+      "edges": 9
+    },
+    {
+      "key": "player/north/cast",
+      "visible": 1040,
+      "transparent": 628,
+      "edges": 11
+    },
+    {
+      "key": "player/north/deploy",
+      "visible": 846,
+      "transparent": 314,
+      "edges": 9
+    },
+    {
+      "key": "player/west/pulse",
+      "visible": 960,
+      "transparent": 890,
+      "edges": 13
+    },
+    {
+      "key": "player/west/channel",
+      "visible": 931,
+      "transparent": 489,
+      "edges": 16
+    },
+    {
+      "key": "player/west/cast",
+      "visible": 1164,
+      "transparent": 650,
+      "edges": 20
+    },
+    {
+      "key": "player/west/deploy",
+      "visible": 1161,
+      "transparent": 329,
+      "edges": 14
+    },
+    {
+      "key": "turret/0",
+      "visible": 503,
+      "transparent": 1417,
+      "edges": 0
+    },
+    {
+      "key": "turret/1",
+      "visible": 488,
+      "transparent": 1432,
+      "edges": 0
+    },
+    {
+      "key": "turret/2",
+      "visible": 455,
+      "transparent": 1465,
+      "edges": 0
+    },
+    {
+      "key": "turret/3",
+      "visible": 424,
+      "transparent": 1496,
+      "edges": 0
+    },
+    {
+      "key": "turret/4",
+      "visible": 417,
+      "transparent": 1503,
+      "edges": 0
+    },
+    {
+      "key": "turret/5",
+      "visible": 398,
+      "transparent": 1522,
+      "edges": 0
+    },
+    {
+      "key": "turret/6",
+      "visible": 401,
+      "transparent": 1519,
+      "edges": 0
+    },
+    {
+      "key": "turret/7",
+      "visible": 407,
+      "transparent": 1513,
+      "edges": 0
+    },
+    {
+      "key": "turret/8",
+      "visible": 410,
+      "transparent": 1510,
+      "edges": 0
+    },
+    {
+      "key": "turret/9",
+      "visible": 427,
+      "transparent": 1493,
+      "edges": 0
+    },
+    {
+      "key": "turret/10",
+      "visible": 441,
+      "transparent": 1479,
+      "edges": 0
+    },
+    {
+      "key": "turret/11",
+      "visible": 443,
+      "transparent": 1477,
+      "edges": 0
+    },
+    {
+      "key": "turret/12",
+      "visible": 448,
+      "transparent": 1472,
+      "edges": 0
+    },
+    {
+      "key": "turret/13",
+      "visible": 468,
+      "transparent": 1452,
+      "edges": 0
+    },
+    {
+      "key": "turret/14",
+      "visible": 493,
+      "transparent": 1427,
+      "edges": 0
+    },
+    {
+      "key": "turret/15",
+      "visible": 506,
+      "transparent": 1414,
+      "edges": 0
+    }
+  ],
+  "geometry": [
+    "sweep ±75°",
+    "beam ends at supplied 121.99 px wall point, width 22.4",
+    "zero-length beam is empty",
+    "pulse uses supplied center",
+    "ward has 6 segments",
+    "turret angle wraps"
+  ]
+}

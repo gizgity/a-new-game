@@ -1,0 +1,99 @@
+{
+  "kind": "TECHNICAL_GUIDE_NOT_ART_OR_WALL_KIT",
+  "caseId": "C00",
+  "worldGroundPolyline": [
+    [
+      1312,
+      128
+    ],
+    [
+      1328,
+      128
+    ],
+    [
+      1328,
+      80
+    ],
+    [
+      1344,
+      80
+    ],
+    [
+      1344,
+      64
+    ],
+    [
+      1360,
+      64
+    ],
+    [
+      1360,
+      48
+    ],
+    [
+      1376,
+      48
+    ],
+    [
+      1392,
+      48
+    ],
+    [
+      1408,
+      48
+    ],
+    [
+      1424,
+      48
+    ],
+    [
+      1440,
+      48
+    ],
+    [
+      1456,
+      48
+    ],
+    [
+      1456,
+      64
+    ],
+    [
+      1472,
+      64
+    ],
+    [
+      1472,
+      80
+    ],
+    [
+      1488,
+      80
+    ],
+    [
+      1488,
+      128
+    ],
+    [
+      1504,
+      128
+    ]
+  ],
+  "worldOrigin": [
+    1312,
+    48
+  ],
+  "imageOrigin": [
+    32,
+    336
+  ],
+  "imageSize": [
+    832,
+    608
+  ],
+  "pixelScale": 4,
+  "q": 0.75,
+  "face": 64,
+  "bevel": 12,
+  "scope": "One north boundary camera context fragment shared by entry and NE. Height64+12 retained as stress choices, not approved wall dimensions."
+}

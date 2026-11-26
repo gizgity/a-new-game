@@ -1,0 +1,685 @@
+{
+  "ticket": "DR-P2-CODE-06",
+  "date": "2026-11-23",
+  "lockRevision": 1,
+  "sliceRevision": 3,
+  "test": "tests/dungeon-warden.test.mjs",
+  "results": {
+    "total": 425,
+    "pass": 425,
+    "fail": 0
+  },
+  "cases": [
+    {
+      "name": "entry",
+      "seed": 808,
+      "rewardSeed": 42,
+      "injected": true,
+      "identity": {
+        "worldSpecVersion": 1,
+        "generatorVersion": 3,
+        "mapSeed": 808,
+        "nodeId": "dr-world-808-g3",
+        "depth": 1,
+        "ascension": 0,
+        "modifierSnapshotId": "geometry-isolation-c00"
+      },
+      "entryTick": 1,
+      "maskVersion": 2,
+      "boss": {
+        "x": 1344,
+        "y": 5440
+      },
+      "player": {
+        "x": 1344,
+        "y": 5184
+      },
+      "hp": 70,
+      "slowStep": 1.6000000000003638,
+      "rejected": "ENTRY_REJECTED"
+    },
+    {
+      "name": "areas",
+      "seed": 808,
+      "rewardSeed": 42,
+      "injected": true,
+      "sweep": {
+        "phase": "windup",
+        "start": 2,
+        "commit": 44,
+        "end": 53,
+        "attackId": 2,
+        "origin": {
+          "x": 1344,
+          "y": 5440
+        },
+        "aim": {
+          "x": 0,
+          "y": -1
+        },
+        "shape": {
+          "kind": "cone",
+          "radius": 128,
+          "direction": {
+            "x": 0,
+            "y": -1
+          },
+          "halfAngle": 1.3089969389957472
+        }
+      },
+      "slam": {
+        "phase": "windup",
+        "start": 113,
+        "commit": 167,
+        "end": 175,
+        "attackId": 3,
+        "origin": {
+          "x": 1344,
+          "y": 5344
+        },
+        "aim": {
+          "x": 0,
+          "y": -1
+        },
+        "shape": {
+          "kind": "disk",
+          "radius": 80
+        }
+      },
+      "sweepHit": [
+        {
+          "tick": 45,
+          "fraction": 1,
+          "cast": 2,
+          "emission": 0,
+          "family": "[\"p1-session-3\",2,0,false]",
+          "projectile": null,
+          "owner": 645,
+          "source": "sweep",
+          "target": -1,
+          "echo": false,
+          "hop": 0,
+          "offered": 18,
+          "damage": 18,
+          "absorbed": 0,
+          "hpBefore": 100,
+          "hpAfter": 82
+        }
+      ],
+      "dash": [
+        {
+          "target": -1,
+          "owner": 645,
+          "family": "[\"p1-session-3\",3,0,false]",
+          "fraction": 1,
+          "reason": "dash"
+        }
+      ]
+    },
+    {
+      "name": "hook",
+      "seed": 808,
+      "rewardSeed": 42,
+      "injected": true,
+      "results": [
+        {
+          "phase": "windup",
+          "start": 241,
+          "commit": 292,
+          "end": 362,
+          "attackId": 4,
+          "origin": {
+            "x": 1344,
+            "y": 5440
+          },
+          "aim": {
+            "x": 0,
+            "y": -1
+          },
+          "shape": {
+            "kind": "hook",
+            "radius": 12.8,
+            "range": 224,
+            "speed": 192,
+            "clippedLength": 224
+          },
+          "endTick": 362,
+          "endpoint": {
+            "x": 1344,
+            "y": 5216.000000000013
+          },
+          "ended": {
+            "family": "[\"p1-session-4\",4,0,false]",
+            "projectile": 0,
+            "fraction": 1,
+            "reason": "range"
+          }
+        },
+        {
+          "phase": "windup",
+          "start": 311,
+          "commit": 362,
+          "end": 403,
+          "attackId": 4,
+          "origin": {
+            "x": 1344,
+            "y": 5296
+          },
+          "aim": {
+            "x": 0,
+            "y": -1
+          },
+          "shape": {
+            "kind": "hook",
+            "radius": 12.8,
+            "range": 224,
+            "speed": 192,
+            "clippedLength": 131.1899999999996
+          },
+          "endTick": 381,
+          "endpoint": {
+            "x": 1344,
+            "y": 5236.2813082112825
+          },
+          "ended": {
+            "family": "[\"p1-session-5\",4,0,false]",
+            "projectile": 0,
+            "fraction": 0.6620911839751283,
+            "reason": "hit"
+          }
+        },
+        {
+          "phase": "windup",
+          "start": 311,
+          "commit": 362,
+          "end": 403,
+          "attackId": 4,
+          "origin": {
+            "x": 1344,
+            "y": 5296
+          },
+          "aim": {
+            "x": 0,
+            "y": -1
+          },
+          "shape": {
+            "kind": "hook",
+            "radius": 12.8,
+            "range": 224,
+            "speed": 192,
+            "clippedLength": 131.1899999999996
+          },
+          "endTick": 403,
+          "endpoint": {
+            "x": 1344,
+            "y": 5164.81
+          },
+          "ended": {
+            "family": "[\"p1-session-6\",4,0,false]",
+            "projectile": 0,
+            "fraction": 0.9968750000022053,
+            "reason": "wall"
+          }
+        }
+      ]
+    },
+    {
+      "name": "hookBoundary",
+      "seed": 808,
+      "rewardSeed": 42,
+      "injected": true,
+      "results": [
+        {
+          "scenario": "range",
+          "tick": 70,
+          "family": "[\"range\",1,0,false]",
+          "projectile": 0,
+          "fraction": 1,
+          "reason": "hit"
+        },
+        {
+          "scenario": "tie",
+          "tick": 70,
+          "family": "[\"tie\",1,0,false]",
+          "projectile": 0,
+          "fraction": 1,
+          "reason": "wall"
+        },
+        {
+          "scenario": "occluded",
+          "tick": 70,
+          "family": "[\"occluded\",1,0,false]",
+          "projectile": 0,
+          "fraction": 1,
+          "reason": "range"
+        }
+      ]
+    },
+    {
+      "name": "maskTransforms",
+      "seed": 808,
+      "rewardSeed": 42,
+      "injected": true,
+      "coverage": [
+        {
+          "seed": 17,
+          "transform": 0,
+          "checked": 42
+        },
+        {
+          "seed": 808,
+          "transform": 1,
+          "checked": 42
+        },
+        {
+          "seed": 13,
+          "transform": 2,
+          "checked": 42
+        },
+        {
+          "seed": 9,
+          "transform": 3,
+          "checked": 42
+        },
+        {
+          "seed": 24,
+          "transform": 4,
+          "checked": 42
+        },
+        {
+          "seed": 6,
+          "transform": 5,
+          "checked": 42
+        },
+        {
+          "seed": 1,
+          "transform": 6,
+          "checked": 42
+        },
+        {
+          "seed": 4,
+          "transform": 7,
+          "checked": 42
+        }
+      ]
+    },
+    {
+      "name": "realA1AndD05",
+      "seed": 808,
+      "rewardSeed": 42,
+      "injected": true,
+      "identity": {
+        "worldSpecVersion": 1,
+        "generatorVersion": 3,
+        "mapSeed": 808,
+        "nodeId": "dr-world-808-g3",
+        "depth": 1,
+        "ascension": 0,
+        "modifierSnapshotId": "p2-warden-d05-035"
+      },
+      "hit": {
+        "tick": 9,
+        "fraction": 1,
+        "cast": 3,
+        "emission": 0,
+        "family": "[\"p1-session-8\",3,0,false]",
+        "projectile": null,
+        "owner": -1,
+        "source": "A1",
+        "target": 645,
+        "echo": false,
+        "hop": 0,
+        "offered": 80,
+        "damage": 80,
+        "absorbed": 0,
+        "hpBefore": 2400,
+        "hpAfter": 2320
+      },
+      "sweep": {
+        "phase": "windup",
+        "start": 2,
+        "commit": 44,
+        "end": 53,
+        "attackId": 2,
+        "origin": {
+          "x": 1344,
+          "y": 5440
+        },
+        "aim": {
+          "x": 0,
+          "y": -1
+        },
+        "shape": {
+          "kind": "cone",
+          "radius": 132.48,
+          "direction": {
+            "x": 0,
+            "y": -1
+          },
+          "halfAngle": 1.3089969389957472
+        }
+      },
+      "slam": {
+        "phase": "windup",
+        "start": 113,
+        "commit": 167,
+        "end": 175,
+        "attackId": 4,
+        "origin": {
+          "x": 1344,
+          "y": 5363.2
+        },
+        "aim": {
+          "x": 0,
+          "y": -1
+        },
+        "shape": {
+          "kind": "disk",
+          "radius": 82.8
+        }
+      },
+      "hook": {
+        "phase": "windup",
+        "start": 241,
+        "commit": 292,
+        "end": 362,
+        "attackId": 5,
+        "origin": {
+          "x": 1344,
+          "y": 5440
+        },
+        "aim": {
+          "x": 0,
+          "y": -1
+        },
+        "shape": {
+          "kind": "hook",
+          "radius": 12.8,
+          "range": 224,
+          "speed": 192,
+          "clippedLength": 224
+        }
+      }
+    },
+    {
+      "name": "waves",
+      "seed": 808,
+      "rewardSeed": 42,
+      "injected": true,
+      "burst": {
+        "tick": 4,
+        "hp": 420,
+        "queue": [
+          75,
+          50,
+          25
+        ]
+      },
+      "first": {
+        "waveId": "[\"p1-session-9\",645,75]",
+        "padId": "12/0",
+        "tick": 149,
+        "outcome": "spawned",
+        "ids": [
+          646,
+          647,
+          648,
+          649,
+          650
+        ]
+      },
+      "addAttack": [
+        {
+          "target": -1,
+          "owner": 649,
+          "family": "[\"p1-session-9\",6,0,false]",
+          "fraction": 1,
+          "reason": "dash"
+        }
+      ],
+      "full": 416,
+      "missed": {
+        "waveId": "[\"p1-session-9\",645,50]",
+        "padId": "12/0",
+        "tick": 563,
+        "outcome": "missed",
+        "ids": []
+      },
+      "second": {
+        "waveId": "[\"p1-session-9\",645,50]",
+        "padId": "8/-4",
+        "tick": 728,
+        "outcome": "spawned",
+        "ids": [
+          651,
+          652,
+          653,
+          654,
+          655
+        ]
+      },
+      "third": {
+        "waveId": "[\"p1-session-9\",645,25]",
+        "padId": "8/-4",
+        "tick": 1014,
+        "outcome": "spawned",
+        "ids": [
+          656,
+          657,
+          658,
+          659,
+          660
+        ]
+      },
+      "terminal": {
+        "outcome": "bossDefeated",
+        "tick": 1015,
+        "removedAdds": [
+          657,
+          658,
+          659,
+          660
+        ]
+      },
+      "verdict": {
+        "token": "p1-session-9",
+        "identity": {
+          "worldSpecVersion": 1,
+          "generatorVersion": 3,
+          "mapSeed": 808,
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "ascension": 0,
+          "modifierSnapshotId": "geometry-isolation-c00"
+        },
+        "bossSpawnId": 645,
+        "endedAtTick": 1015,
+        "playerAlive": true,
+        "clearId": "[\"p2-code06-808\",\"dr-world-808-g3\",\"boss-clear\"]"
+      }
+    },
+    {
+      "name": "batchTerminal",
+      "seed": 808,
+      "rewardSeed": 42,
+      "injected": true,
+      "results": [
+        {
+          "mode": "early",
+          "tick": 44,
+          "hits": [
+            {
+              "tick": 44,
+              "fraction": 0.4800000000000011,
+              "cast": 3,
+              "emission": 0,
+              "family": "[\"p1-session-10\",3,0,false]",
+              "projectile": 0,
+              "owner": -1,
+              "source": "A2",
+              "target": 645,
+              "echo": false,
+              "hop": 0,
+              "offered": 3000,
+              "damage": 2400,
+              "absorbed": 0,
+              "hpBefore": 2400,
+              "hpAfter": 0
+            }
+          ],
+          "outcome": "bossDefeated",
+          "verdict": {
+            "token": "p1-session-10",
+            "identity": {
+              "worldSpecVersion": 1,
+              "generatorVersion": 3,
+              "mapSeed": 808,
+              "nodeId": "dr-world-808-g3",
+              "depth": 1,
+              "ascension": 0,
+              "modifierSnapshotId": "geometry-isolation-c00"
+            },
+            "bossSpawnId": 645,
+            "endedAtTick": 44,
+            "playerAlive": true,
+            "clearId": "[\"p2-code06-808\",\"dr-world-808-g3\",\"boss-clear\"]"
+          }
+        },
+        {
+          "mode": "endpoint",
+          "tick": 44,
+          "hits": [
+            {
+              "tick": 44,
+              "fraction": 1,
+              "cast": 2,
+              "emission": 0,
+              "family": "[\"p1-session-12\",2,0,false]",
+              "projectile": null,
+              "owner": 645,
+              "source": "sweep",
+              "target": -1,
+              "echo": false,
+              "hop": 0,
+              "offered": 18,
+              "damage": 12,
+              "absorbed": 0,
+              "hpBefore": 12,
+              "hpAfter": 0
+            },
+            {
+              "tick": 44,
+              "fraction": 1,
+              "cast": 3,
+              "emission": 0,
+              "family": "[\"p1-session-12\",3,0,false]",
+              "projectile": null,
+              "owner": -1,
+              "source": "A1",
+              "target": 645,
+              "echo": false,
+              "hop": 0,
+              "offered": 3000,
+              "damage": 2400,
+              "absorbed": 0,
+              "hpBefore": 2400,
+              "hpAfter": 0
+            }
+          ],
+          "outcome": "defeat",
+          "verdict": null
+        },
+        {
+          "mode": "alreadyActive",
+          "tick": 45,
+          "hits": [
+            {
+              "tick": 45,
+              "fraction": 0.7275000000000016,
+              "cast": 3,
+              "emission": 0,
+              "family": "[\"p1-session-14\",3,0,false]",
+              "projectile": 0,
+              "owner": -1,
+              "source": "A2",
+              "target": 645,
+              "echo": false,
+              "hop": 0,
+              "offered": 3000,
+              "damage": 2400,
+              "absorbed": 0,
+              "hpBefore": 2400,
+              "hpAfter": 0
+            },
+            {
+              "tick": 45,
+              "fraction": 1,
+              "cast": 2,
+              "emission": 0,
+              "family": "[\"p1-session-14\",2,0,false]",
+              "projectile": null,
+              "owner": 645,
+              "source": "sweep",
+              "target": -1,
+              "echo": false,
+              "hop": 0,
+              "offered": 18,
+              "damage": 12,
+              "absorbed": 0,
+              "hpBefore": 12,
+              "hpAfter": 0
+            }
+          ],
+          "outcome": "defeat",
+          "verdict": null
+        }
+      ]
+    },
+    {
+      "name": "cleanup",
+      "seed": 808,
+      "rewardSeed": 42,
+      "injected": true,
+      "results": [
+        {
+          "mode": "clear",
+          "preCleanupQueue": [
+            50,
+            25
+          ],
+          "projectiles": 1,
+          "terminal": {
+            "outcome": "bossDefeated",
+            "tick": 330,
+            "removedAdds": [
+              646,
+              647,
+              648,
+              649,
+              650
+            ]
+          }
+        },
+        {
+          "mode": "reset",
+          "preCleanupQueue": [
+            50,
+            25
+          ],
+          "projectiles": 1,
+          "terminal": {
+            "outcome": "discarded",
+            "tick": 329,
+            "removedAdds": [
+              646,
+              647,
+              648,
+              649,
+              650
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

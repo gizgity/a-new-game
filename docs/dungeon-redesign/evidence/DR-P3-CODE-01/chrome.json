@@ -1,0 +1,336 @@
+{
+  "browser": "Chrome/157.0.8103.80",
+  "seed": 808,
+  "cases": [
+    {
+      "name": "H03 desktop preview and commit",
+      "playRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1000
+      },
+      "zoom": 2.6041666666666665,
+      "preview": {
+        "slot": 0,
+        "result": {
+          "point": {
+            "x": 1487.9999921875,
+            "y": 128
+          },
+          "valid": true
+        }
+      },
+      "cast": {
+        "tick": 15,
+        "maskVersion": 0,
+        "type": "commit",
+        "id": "A6",
+        "cast": 1,
+        "origin": {
+          "x": 1408,
+          "y": 128
+        },
+        "zone": "dungeon",
+        "point": {
+          "x": 1487.9999921875,
+          "y": 128
+        },
+        "slot": 0,
+        "cooldownUntil": 615
+      }
+    },
+    {
+      "name": "H03 touch and desktop parity",
+      "playRect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "zoom": 0.76171875,
+      "preview": {
+        "slot": 0,
+        "result": {
+          "point": {
+            "x": 1488,
+            "y": 128
+          },
+          "valid": true
+        }
+      },
+      "cast": {
+        "tick": 20,
+        "maskVersion": 0,
+        "type": "commit",
+        "id": "A6",
+        "cast": 1,
+        "origin": {
+          "x": 1408,
+          "y": 128
+        },
+        "zone": "dungeon",
+        "point": {
+          "x": 1488,
+          "y": 128
+        },
+        "slot": 0,
+        "cooldownUntil": 620
+      },
+      "worldError": 0.000007812499916326487,
+      "desktopProjectedError": 0.00002034505186543356
+    },
+    {
+      "name": "H03 diagonal parity",
+      "mouseAim": {
+        "point": {
+          "x": 1447.2208984375,
+          "y": 197.72603125
+        },
+        "valid": true
+      },
+      "touchAim": {
+        "point": {
+          "x": 1447.2209462900046,
+          "y": 197.72596553547115
+        },
+        "valid": true
+      },
+      "cssError": 0.00021169587024163277,
+      "mouseEvent": {
+        "tick": 18,
+        "maskVersion": 0,
+        "type": "commit",
+        "id": "A6",
+        "cast": 1,
+        "origin": {
+          "x": 1408,
+          "y": 128
+        },
+        "zone": "dungeon",
+        "point": {
+          "x": 1447.2208984375,
+          "y": 197.72603125
+        },
+        "slot": 0,
+        "cooldownUntil": 618
+      },
+      "touchEvent": {
+        "tick": 20,
+        "maskVersion": 0,
+        "type": "commit",
+        "id": "A6",
+        "cast": 1,
+        "origin": {
+          "x": 1408,
+          "y": 128
+        },
+        "zone": "dungeon",
+        "point": {
+          "x": 1447.2209462900046,
+          "y": 197.72596553547115
+        },
+        "slot": 0,
+        "cooldownUntil": 620
+      }
+    },
+    {
+      "name": "H03 outside floor parity",
+      "mouseAim": {
+        "point": {
+          "x": 1408,
+          "y": -32
+        },
+        "valid": false
+      },
+      "touchAim": {
+        "point": {
+          "x": 1408,
+          "y": -32
+        },
+        "valid": false
+      },
+      "cssError": 0,
+      "mouseEvent": {
+        "tick": 3,
+        "maskVersion": 0,
+        "type": "reject",
+        "slot": 0,
+        "reason": "point"
+      },
+      "touchEvent": {
+        "tick": 8,
+        "maskVersion": 0,
+        "type": "reject",
+        "slot": 0,
+        "reason": "point"
+      }
+    },
+    {
+      "name": "H01 floating joystick and independent main 390",
+      "start": {
+        "x": 95,
+        "y": 420,
+        "id": 1
+      },
+      "move": {
+        "x": 234,
+        "y": 420,
+        "id": 1
+      },
+      "captured": {
+        "x": 95,
+        "y": 420
+      },
+      "second": {
+        "tick": 6,
+        "maskVersion": 0,
+        "type": "start",
+        "id": "A2",
+        "cast": 1,
+        "direction": {
+          "x": 6.123233995736766e-17,
+          "y": 1
+        }
+      },
+      "release": "touchEnd",
+      "tick": 10
+    },
+    {
+      "name": "H01 floating joystick and independent main 844",
+      "start": {
+        "x": 160,
+        "y": 210,
+        "id": 1
+      },
+      "move": {
+        "x": 506,
+        "y": 210,
+        "id": 1
+      },
+      "captured": {
+        "x": 160,
+        "y": 210
+      },
+      "second": {
+        "tick": 8,
+        "maskVersion": 0,
+        "type": "start",
+        "id": "A2",
+        "cast": 1,
+        "direction": {
+          "x": 6.123233995736766e-17,
+          "y": 1
+        }
+      },
+      "release": "touchCancel",
+      "tick": 12
+    },
+    {
+      "name": "H01/H02 HUD, empty slot, Dash and Flask",
+      "hp": {
+        "x": 56.890625,
+        "y": 83
+      },
+      "disabled": {
+        "x": 92.046875,
+        "y": 312
+      },
+      "dash": {
+        "tick": 21,
+        "maskVersion": 0,
+        "type": "dash",
+        "direction": {
+          "x": 6.123233995736766e-17,
+          "y": 1
+        },
+        "cancelPendingEchoes": true
+      },
+      "flask": {
+        "tick": 27,
+        "maskVersion": 0,
+        "type": "flask",
+        "sequence": 28
+      }
+    },
+    {
+      "name": "H02/T05 click and aim cannot pass through HUD",
+      "blocker": {
+        "x": 1339.953125,
+        "y": 858
+      },
+      "cooldowns": [
+        0,
+        0
+      ],
+      "outsideCanvas": true,
+      "rmb": true,
+      "esc": true
+    },
+    {
+      "name": "H04 touch resize, pointercancel, cancel zone and lost capture",
+      "playRect": {
+        "x": 0,
+        "y": 0,
+        "width": 844,
+        "height": 390
+      },
+      "pointerId": 7,
+      "move": {
+        "x": 0,
+        "y": 0
+      },
+      "casts": 0,
+      "cancelButton": {
+        "x": 675.5625,
+        "y": 358
+      },
+      "fresh": {
+        "tick": 43,
+        "maskVersion": 0,
+        "type": "commit",
+        "id": "A6",
+        "cast": 1,
+        "origin": {
+          "x": 1420.9999999999998,
+          "y": 128
+        },
+        "zone": "dungeon",
+        "point": {
+          "x": 1500.9999999999998,
+          "y": 128
+        },
+        "slot": 0,
+        "cooldownUntil": 643
+      }
+    },
+    {
+      "name": "H04 desktop panel pause and blur event",
+      "tickBeforeResume": 2,
+      "move": {
+        "x": 0,
+        "y": 0
+      },
+      "casts": 0
+    },
+    {
+      "name": "P1 regression entry, world movement and isolated import",
+      "playRect": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "seed": 808,
+      "before": {
+        "x": 1408,
+        "y": 128
+      },
+      "after": {
+        "x": 1408,
+        "y": 80.33333333333339
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,20 @@
+{
+  "milestone": "DR-P2",
+  "task": "DR-P2-AUDIO-LOCK-01",
+  "revision": 1,
+  "type": "SPEC_LOCK_APPROVAL",
+  "status": "APPROVED",
+  "approval": {
+    "quote": "Duyệt khóa delta âm thanh DR-P2 rev1",
+    "date": "2026-11-24",
+    "source": "Hội thoại hiện tại, xác nhận trực tiếp sau khi trình đặc tả và manifest DRAFT của delta tích hợp âm thanh DR-P2 rev1.",
+    "scope": "Delta tích hợp âm thanh chiến đấu cho entry dungeon-p2. Khóa riêng bổ sung này trên nền DR-P2 rev1."
+  },
+  "reviewedDraft": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P2_COMBAT_AUDIO_DELTA_R1_DRAFT.json",
+    "sha256": "784338fcdf1829a71b82fbf9af267f74f4edbb31efaf0b9f93857d6bc6952b8f",
+    "normalization": "lf"
+  },
+  "approvedArtifactSetSha256": "8e27c9cc3a127ff3d8722125426b01587cdb31c0264f063904e7880dd49555f8",
+  "artifactSetNormalization": "UTF-8 JSON.stringify reviewedDraft.artifacts, giữ thứ tự mảng và khóa"
+}

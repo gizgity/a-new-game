@@ -4,10 +4,18 @@ Schema1 · workflow rev2 · chỉ scope dungeon rework.
 
 ## Nguồn và cách cập nhật
 
-- PROGRESS.json là index nhỏ cho selector: thứ tự milestone, path plan/lock, task IDs/dependencies, readiness/issues, outputs và approval evidence. Không chứa bản sao nội dung spec hoặc status ticket.
+- PROGRESS.json là index nhỏ cho selector: path plan/lock, task IDs/dependencies, readiness/issues, outputs và approval evidence. Thứ tự milestone lấy từ P0 qua orderSource, không từ vị trí record trong milestones. Không chứa bản sao nội dung spec hoặc status ticket.
 - Status/Kind lấy từ header ticket thật: DRAFT, PLANNED, SPEC_READY, READY, IN_PROGRESS, BLOCKED, PARTIAL, NEEDS_REVIEW, ACCEPTED, DONE. PLAN/SPEC/CONCEPT có thể chạy trước lock; ART/CODE/VERIFY cần lock milestone.
 - Task đang làm cập nhật IN_PROGRESS; xong kỹ thuật nhưng chưa user acceptance dùng DONE hoặc NEEDS_REVIEW đúng scope. ACCEPTED cần user evidence; CONCEPT hoàn tất luôn cần approval thật trước coi là target sẵn sàng.
 - Field dependsOn liệt kê task IDs trong milestone. Hợp đồng với mốc khác ghi trong plan/spec, không tạo dependency giả tới task chưa có hoặc ép toàn planning tương lai. Khi đổi DAG, cập nhật cả plan và index rồi chạy status.
+
+## Nguồn thứ tự đã duyệt
+
+orderSource bắt buộc gồm path, sha256, normalization, revision, orderSection, dependencySection và approval (quote/date/source). Hiện path là DR-P0_PLAN.md rev1, normalization=lf, orderSection=6/dependencySection=5. Approval ghi lại user “y” đã duyệt P0, không là approval mới.
+
+Selector đọc các hàng Planning DR-Pn theo số thứ tự §6, kiểm IDs trùng/thiếu/thừa so registry và đối chiếu K-* producer/consumer trong §5. Milestones array chỉ giữ records; đảo array không được đổi tuyến. Metadata hiện sắp P1/P3/P2/P4/P5/P6 để dễ xem nhưng không là nguồn thứ tự thứ hai. Nguồn đổi hash/thiếu approval hoặc order trái dependency phải sửa/đối chiếu revision đã duyệt; không tự cập nhật hash, fallback theo số ID hay phục hồi global lock.
+
+Report luôn có planningOrder/orderSource khi resolve thành công để user kiểm chứng. Task dependencies/lock/acceptance của milestone hiện tại vẫn được kiểm như trước; planning order không tự cấp quyền vượt gate.
 
 ## Records
 
@@ -43,4 +51,4 @@ Script đọc, không ghi metadata hay tự approve. Mỗi report có milestone/
 
 Agent phải đọc nội dung liên quan sau selector. Nếu biết spec/ảnh/cross-contract còn thiếu mà index chưa ghi, bổ sung issues và đưa prompt sửa, không lấy nhãn PASS làm cớ dừng chờ review. Nếu output script sai do dữ liệu lỗi, sửa index theo artifact thật và kiểm lại; không sửa trạng thái cho đủ để đi tiếp.
 
-Các hồ sơ P0/P1 đã có trước C10 được giữ nguyên. Bước next hiện tại là reconcile process/dependencies của P1 theo milestone lock; mọi gap gameplay/art/reference thật vẫn cần được giải, không được xóa chỉ vì không còn global gate.
+Các hồ sơ P0/audit global giữ lịch sử. P1 đã migrate qua C10-P1-FLOW: approved plan/S1/PLAN-01 rev2 giữ snapshot *_R2_HISTORY.md; current plan/S1 rev3 + child rev4 và2SPEC rev1 theo lock P1. Planning audit PASS chỉ xác nhận phân rã/deps; các task design/targets phải thực hiện riêng, không xóa gap hoặc dùng status để tự khóa.

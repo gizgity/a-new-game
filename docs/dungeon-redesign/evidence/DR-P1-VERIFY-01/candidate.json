@@ -1,0 +1,143 @@
+{
+  "base": "dc16744",
+  "date": "2026-11-19",
+  "source": [
+    {
+      "path": "index.html",
+      "normalization": "lf",
+      "sha256": "c9b76dbb5cf7f38f25483149f916233b2e399c60b70efebb1a6eb81f79f4b150"
+    },
+    {
+      "path": "src/dungeonFixture.ts",
+      "normalization": "lf",
+      "sha256": "efd18e390997b206fc3f6771aac2b56af64f0dc4c45fb07afd6916ad1d5fe24d"
+    },
+    {
+      "path": "src/entry.ts",
+      "normalization": "lf",
+      "sha256": "c4211c6143b0ceced869b9f3b9b208198b29c8058100108fb123f98dcf8e3221"
+    },
+    {
+      "path": "src/i18n.ts",
+      "normalization": "lf",
+      "sha256": "80591ccfe243f89b3aca64745a2b70798d9177f5689723fb5f5f5724a36d7f5a"
+    },
+    {
+      "path": "src/ui/DungeonMinimap.ts",
+      "normalization": "lf",
+      "sha256": "0f96764e250ce94897bba5fbda6bded7da9f98f7f32506fc11e4f23eeeeb8f79"
+    },
+    {
+      "path": "src/ui/dungeon.css",
+      "normalization": "lf",
+      "sha256": "c8fe9155de04cc63f0e9829cd871abb46b19eb61b2da69c945152708fcb0266e"
+    },
+    {
+      "path": "src/game/config/dungeonSlots.ts",
+      "normalization": "lf",
+      "sha256": "a821045f4853a5a7c607139b58ba623b7a4968f70dca524d16c584c55329c597"
+    },
+    {
+      "path": "package.json",
+      "normalization": "lf",
+      "sha256": "574a49acd643e25eed03e1cda64af8a4803014d4faff30ee9cc389725f670a0c"
+    },
+    {
+      "path": "src/game/dungeon/camera.ts",
+      "normalization": "lf",
+      "sha256": "bfe347c2e706f765c6d5c1ccd2ae9f3c8d899ac24262cb4a62ebca1dc2404980"
+    },
+    {
+      "path": "src/game/dungeon/environment.ts",
+      "normalization": "lf",
+      "sha256": "f9b22f76e5fd702f2dd4b90a73388b438eb1e3b4194bf5d68f488c1cf4cadcaf"
+    },
+    {
+      "path": "src/game/dungeon/geometry.ts",
+      "normalization": "lf",
+      "sha256": "f2eeca6640467938c2897d8b73dc01a6c6276baa8193f486fcc002d9fbec7a06"
+    },
+    {
+      "path": "src/game/dungeon/input.ts",
+      "normalization": "lf",
+      "sha256": "bec458dc3dff6a7b324f263576d26193c9ea83fb394f31efaf87b22c36e69809"
+    },
+    {
+      "path": "src/game/dungeon/placement.ts",
+      "normalization": "lf",
+      "sha256": "fb1b287758fe11be36950c6b4b407259ed9cf3cf13aad03746cd6bc773be507b"
+    },
+    {
+      "path": "src/game/dungeon/queries.ts",
+      "normalization": "lf",
+      "sha256": "432c52f6430421bc9b4f2c6275280c61390bb76a6a8e7782c9eabd7637372ad6"
+    },
+    {
+      "path": "src/game/dungeon/random.ts",
+      "normalization": "lf",
+      "sha256": "bc7dfe990a360d58bc3f24437caccf22dcc6ef1c901d1c581ec61be9a5dcd90e"
+    },
+    {
+      "path": "src/game/dungeon/roster.ts",
+      "normalization": "lf",
+      "sha256": "d8b1ea5350809888bcd0c02f0a0e9cb43beac89e25101b2e067c6e012b2d38b3"
+    },
+    {
+      "path": "src/game/dungeon/session.ts",
+      "normalization": "lf",
+      "sha256": "092a240d92cfaa3bd5a98f47f8f603c2cb25b6958d6414e88330291355eaeea2"
+    },
+    {
+      "path": "src/game/dungeon/sha256.ts",
+      "normalization": "lf",
+      "sha256": "e002b2e9d1aac585978cd0ae507e300968b8086265ec1e7dfc42668e74381601"
+    },
+    {
+      "path": "src/game/dungeon/view.ts",
+      "normalization": "lf",
+      "sha256": "36d248377ec3c252c94b0701987f1568e8a74dcc8be9afdd5b8a78ffeadaf50a"
+    },
+    {
+      "path": "src/game/dungeon/world.ts",
+      "normalization": "lf",
+      "sha256": "0b6a9fad8d593eaae553e24b788fb32bd406fbde224e8eaac11e367b12217b21"
+    },
+    {
+      "path": "tests/dungeon-camera.test.mjs",
+      "normalization": "lf",
+      "sha256": "36a413f8b39d0a2c5475cc8f071a0a97de876e0e5affa7985919aa9464c8e09c"
+    },
+    {
+      "path": "tests/dungeon-queries.test.mjs",
+      "normalization": "lf",
+      "sha256": "386ace26ec0e4f55e81395e9441d7228f24df1f77c2aeac72a670c9537fe3051"
+    },
+    {
+      "path": "tests/dungeon-session.test.mjs",
+      "normalization": "lf",
+      "sha256": "7ad03214a915b8ee2fe497ead93514a729b20958d76f15aae4f570c285ebdebc"
+    },
+    {
+      "path": "tests/dungeon-world.test.mjs",
+      "normalization": "lf",
+      "sha256": "9831b61c4bad605c412547d3c40c3496ade4e81b8a372315387c6b00d704fcbf"
+    }
+  ],
+  "lock": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P1_LOCK.json",
+    "normalization": "lf",
+    "sha256": "55b59dc14ed89f82eacca3d7331acac42adaea78a928f99e92a78135e01d4053"
+  },
+  "metadata": {
+    "path": "public/assets/dungeon/metadata.json",
+    "normalization": "lf",
+    "sha256": "8e1aec7a162fd6fb932e02558e7f6fdb54b071070d7dc5192f94b0237489bb57"
+  },
+  "verifiedPngs": 57,
+  "tests": {
+    "passed": 311,
+    "failed": 0,
+    "build": "PASS",
+    "typecheck": "PASS"
+  }
+}

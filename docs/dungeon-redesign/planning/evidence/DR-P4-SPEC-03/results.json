@@ -1,0 +1,6504 @@
+{
+  "generatorVersion": 3,
+  "probes": [
+    [
+      "center",
+      6,
+      0
+    ],
+    [
+      "gate",
+      0.54,
+      -2.43
+    ],
+    [
+      "upperBay",
+      9,
+      -14.43
+    ],
+    [
+      "lowerBay",
+      8,
+      13.43
+    ],
+    [
+      "eastBay",
+      23.43,
+      2.9
+    ],
+    [
+      "northwestCorner",
+      1.54,
+      -10.43
+    ],
+    [
+      "northeastCorner",
+      21.43,
+      10.43
+    ]
+  ],
+  "baseTotals": {
+    "pass": 2052,
+    "wait": 132,
+    "combo": 168
+  },
+  "capTotals": {
+    "pass": 2052,
+    "wait": 132,
+    "combo": 168
+  },
+  "capB06Totals": {
+    "pass": 2052,
+    "wait": 132,
+    "combo": 168
+  },
+  "final": {
+    "hp": 39200,
+    "damage": 62.71999999999999
+  },
+  "cumulativeScalarInput": [
+    {
+      "id": "D01",
+      "depth": 1,
+      "numerator": 6,
+      "denominator": 1
+    },
+    {
+      "id": "D01",
+      "depth": 2,
+      "numerator": 6,
+      "denominator": 1
+    },
+    {
+      "id": "D01",
+      "depth": 3,
+      "numerator": 9,
+      "denominator": 1
+    },
+    {
+      "id": "D01",
+      "depth": 4,
+      "numerator": 9,
+      "denominator": 1
+    },
+    {
+      "id": "D01",
+      "depth": 5,
+      "numerator": 12,
+      "denominator": 1
+    },
+    {
+      "id": "D01",
+      "depth": 6,
+      "numerator": 12,
+      "denominator": 1
+    },
+    {
+      "id": "D01",
+      "depth": 7,
+      "numerator": 12,
+      "denominator": 1
+    },
+    {
+      "id": "D01",
+      "depth": 8,
+      "numerator": 12,
+      "denominator": 1
+    },
+    {
+      "id": "D01",
+      "depth": 9,
+      "numerator": 12,
+      "denominator": 1
+    },
+    {
+      "id": "D02",
+      "depth": 5,
+      "numerator": 8,
+      "denominator": 1
+    },
+    {
+      "id": "D02",
+      "depth": 6,
+      "numerator": 8,
+      "denominator": 1
+    },
+    {
+      "id": "D02",
+      "depth": 7,
+      "numerator": 8,
+      "denominator": 1
+    },
+    {
+      "id": "D02",
+      "depth": 8,
+      "numerator": 8,
+      "denominator": 1
+    },
+    {
+      "id": "D02",
+      "depth": 9,
+      "numerator": 8,
+      "denominator": 1
+    },
+    {
+      "id": "D03",
+      "depth": 7,
+      "numerator": 10,
+      "denominator": 1
+    },
+    {
+      "id": "D03",
+      "depth": 8,
+      "numerator": 10,
+      "denominator": 1
+    },
+    {
+      "id": "D04",
+      "depth": 3,
+      "numerator": 1,
+      "denominator": 1
+    },
+    {
+      "id": "D04",
+      "depth": 4,
+      "numerator": 1,
+      "denominator": 1
+    },
+    {
+      "id": "D05",
+      "depth": 5,
+      "numerator": 8,
+      "denominator": 1
+    },
+    {
+      "id": "D05",
+      "depth": 6,
+      "numerator": 8,
+      "denominator": 1
+    },
+    {
+      "id": "D12",
+      "depth": 7,
+      "numerator": 10,
+      "denominator": 1
+    },
+    {
+      "id": "D12",
+      "depth": 8,
+      "numerator": 10,
+      "denominator": 1
+    },
+    {
+      "id": "D12",
+      "depth": 9,
+      "numerator": 10,
+      "denominator": 1
+    }
+  ],
+  "rooms": [
+    {
+      "seed": 17,
+      "transform": 0,
+      "artVariant": 1,
+      "worldDigest": "bfb18f9d90ae5bc82e4acce4c4e4ec676299b15cdac798851d92634ebfa3b037",
+      "datum": [
+        [
+          5152,
+          704
+        ],
+        [
+          5184,
+          704
+        ],
+        [
+          5440,
+          704
+        ]
+      ],
+      "maskVersion": 1,
+      "padCount": 40,
+      "byPosition": {
+        "center": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "gate": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "upperBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "lowerBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "eastBay": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northwestCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northeastCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        }
+      },
+      "canonicalBossMaskDigest": "2edba768ebd85754bd0bb02023fb5a76ce520ab3347165906309d07904583036"
+    },
+    {
+      "seed": 808,
+      "transform": 1,
+      "artVariant": 3,
+      "worldDigest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+      "datum": [
+        [
+          1344,
+          5152
+        ],
+        [
+          1344,
+          5184
+        ],
+        [
+          1344,
+          5440
+        ]
+      ],
+      "maskVersion": 1,
+      "padCount": 40,
+      "byPosition": {
+        "center": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "gate": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "upperBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "lowerBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "eastBay": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northwestCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northeastCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        }
+      },
+      "canonicalBossMaskDigest": "2edba768ebd85754bd0bb02023fb5a76ce520ab3347165906309d07904583036"
+    },
+    {
+      "seed": 13,
+      "transform": 2,
+      "artVariant": 1,
+      "worldDigest": "e2bffca7c4c391889a6bdcb15d22ba96234496d3d1e1d195d5791d94791b838d",
+      "datum": [
+        [
+          896,
+          1344
+        ],
+        [
+          864,
+          1344
+        ],
+        [
+          608,
+          1344
+        ]
+      ],
+      "maskVersion": 1,
+      "padCount": 40,
+      "byPosition": {
+        "center": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "gate": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "upperBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "lowerBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "eastBay": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northwestCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northeastCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        }
+      },
+      "canonicalBossMaskDigest": "2edba768ebd85754bd0bb02023fb5a76ce520ab3347165906309d07904583036"
+    },
+    {
+      "seed": 9,
+      "transform": 3,
+      "artVariant": 3,
+      "worldDigest": "4c4a702a7bb2de3cd3eec9a1f2b2249a0843f4bbdb689ba8e4df91a52faee6e1",
+      "datum": [
+        [
+          704,
+          896
+        ],
+        [
+          704,
+          864
+        ],
+        [
+          704,
+          608
+        ]
+      ],
+      "maskVersion": 1,
+      "padCount": 40,
+      "byPosition": {
+        "center": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "gate": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "upperBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "lowerBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "eastBay": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northwestCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northeastCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        }
+      },
+      "canonicalBossMaskDigest": "2edba768ebd85754bd0bb02023fb5a76ce520ab3347165906309d07904583036"
+    },
+    {
+      "seed": 24,
+      "transform": 4,
+      "artVariant": 1,
+      "worldDigest": "f57679fe5fc44314f5caf7447350211374a05c9a8c0d1d2343fef35dc2979e43",
+      "datum": [
+        [
+          896,
+          704
+        ],
+        [
+          864,
+          704
+        ],
+        [
+          608,
+          704
+        ]
+      ],
+      "maskVersion": 1,
+      "padCount": 40,
+      "byPosition": {
+        "center": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "gate": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "upperBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "lowerBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "eastBay": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northwestCorner": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northeastCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        }
+      },
+      "canonicalBossMaskDigest": "2edba768ebd85754bd0bb02023fb5a76ce520ab3347165906309d07904583036"
+    },
+    {
+      "seed": 6,
+      "transform": 5,
+      "artVariant": 3,
+      "worldDigest": "d3f16873d5ad17e03de57d4a3ea9de9ca7d99ba6fd59d17c2396692b227cfbbc",
+      "datum": [
+        [
+          704,
+          5152
+        ],
+        [
+          704,
+          5184
+        ],
+        [
+          704,
+          5440
+        ]
+      ],
+      "maskVersion": 1,
+      "padCount": 40,
+      "byPosition": {
+        "center": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "gate": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "upperBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "lowerBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "eastBay": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northwestCorner": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northeastCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        }
+      },
+      "canonicalBossMaskDigest": "2edba768ebd85754bd0bb02023fb5a76ce520ab3347165906309d07904583036"
+    },
+    {
+      "seed": 1,
+      "transform": 6,
+      "artVariant": 1,
+      "worldDigest": "1ac6a7b38c457b37e8a943ef812111d1d25dec4d4045403844810195592f4d3d",
+      "datum": [
+        [
+          5792,
+          1344
+        ],
+        [
+          5824,
+          1344
+        ],
+        [
+          6080,
+          1344
+        ]
+      ],
+      "maskVersion": 1,
+      "padCount": 40,
+      "byPosition": {
+        "center": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "gate": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "upperBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "lowerBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "eastBay": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northwestCorner": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northeastCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        }
+      },
+      "canonicalBossMaskDigest": "2edba768ebd85754bd0bb02023fb5a76ce520ab3347165906309d07904583036"
+    },
+    {
+      "seed": 4,
+      "transform": 7,
+      "artVariant": 3,
+      "worldDigest": "b5bd1ec14eac705d9845837a6b274a80231adc1aeee91021374623a75dfad9b6",
+      "datum": [
+        [
+          1344,
+          896
+        ],
+        [
+          1344,
+          864
+        ],
+        [
+          1344,
+          608
+        ]
+      ],
+      "maskVersion": 1,
+      "padCount": 40,
+      "byPosition": {
+        "center": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "gate": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "upperBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "lowerBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "eastBay": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northwestCorner": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northeastCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        }
+      },
+      "canonicalBossMaskDigest": "2edba768ebd85754bd0bb02023fb5a76ce520ab3347165906309d07904583036"
+    },
+    {
+      "seed": 2,
+      "transform": 6,
+      "artVariant": 3,
+      "worldDigest": "d9b21de22290dfa342c17ba605b3f7069e0370baf3e5109c2609d4655d1180fb",
+      "datum": [
+        [
+          5792,
+          1344
+        ],
+        [
+          5824,
+          1344
+        ],
+        [
+          6080,
+          1344
+        ]
+      ],
+      "maskVersion": 1,
+      "padCount": 40,
+      "byPosition": {
+        "center": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "gate": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "upperBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "lowerBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "eastBay": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northwestCorner": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northeastCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        }
+      },
+      "canonicalBossMaskDigest": "2edba768ebd85754bd0bb02023fb5a76ce520ab3347165906309d07904583036"
+    },
+    {
+      "seed": 3,
+      "transform": 6,
+      "artVariant": 2,
+      "worldDigest": "ebd96e2c73b16726eff1cc8f83d3d9eaee899b1ca9c231c8b4d7f80b5945a95f",
+      "datum": [
+        [
+          5792,
+          1344
+        ],
+        [
+          5824,
+          1344
+        ],
+        [
+          6080,
+          1344
+        ]
+      ],
+      "maskVersion": 1,
+      "padCount": 40,
+      "byPosition": {
+        "center": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "gate": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "upperBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "lowerBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "eastBay": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northwestCorner": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northeastCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        }
+      },
+      "canonicalBossMaskDigest": "2edba768ebd85754bd0bb02023fb5a76ce520ab3347165906309d07904583036"
+    },
+    {
+      "seed": 8,
+      "transform": 1,
+      "artVariant": 1,
+      "worldDigest": "44e16b0433d1a32e29bddf382c0160a92bcf8f773b801a45d4cff9853c396603",
+      "datum": [
+        [
+          1344,
+          5792
+        ],
+        [
+          1344,
+          5824
+        ],
+        [
+          1344,
+          6080
+        ]
+      ],
+      "maskVersion": 1,
+      "padCount": 40,
+      "byPosition": {
+        "center": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "gate": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "upperBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "lowerBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "eastBay": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northwestCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northeastCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        }
+      },
+      "canonicalBossMaskDigest": "2edba768ebd85754bd0bb02023fb5a76ce520ab3347165906309d07904583036"
+    },
+    {
+      "seed": 11,
+      "transform": 1,
+      "artVariant": 2,
+      "worldDigest": "969b505126938fbc151cf4d09ce429484f38f2078e3ded103bd14d8b5a408766",
+      "datum": [
+        [
+          1344,
+          5152
+        ],
+        [
+          1344,
+          5184
+        ],
+        [
+          1344,
+          5440
+        ]
+      ],
+      "maskVersion": 1,
+      "padCount": 40,
+      "byPosition": {
+        "center": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "gate": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "upperBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "lowerBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "eastBay": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northwestCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northeastCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        }
+      },
+      "canonicalBossMaskDigest": "2edba768ebd85754bd0bb02023fb5a76ce520ab3347165906309d07904583036"
+    },
+    {
+      "seed": 14,
+      "transform": 3,
+      "artVariant": 2,
+      "worldDigest": "d4abbb9081941d37d1691d396cbaaf7e92c3d764b230f751d07bc741ca2ec7e0",
+      "datum": [
+        [
+          704,
+          896
+        ],
+        [
+          704,
+          864
+        ],
+        [
+          704,
+          608
+        ]
+      ],
+      "maskVersion": 1,
+      "padCount": 40,
+      "byPosition": {
+        "center": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "gate": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "upperBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "lowerBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "eastBay": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northwestCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northeastCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        }
+      },
+      "canonicalBossMaskDigest": "2edba768ebd85754bd0bb02023fb5a76ce520ab3347165906309d07904583036"
+    },
+    {
+      "seed": 20,
+      "transform": 7,
+      "artVariant": 2,
+      "worldDigest": "c504870446977eda544899868645b7c3b1066f59ba47fec2fd2a616d409966fc",
+      "datum": [
+        [
+          1344,
+          896
+        ],
+        [
+          1344,
+          864
+        ],
+        [
+          1344,
+          608
+        ]
+      ],
+      "maskVersion": 1,
+      "padCount": 40,
+      "byPosition": {
+        "center": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "gate": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "upperBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "lowerBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "eastBay": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northwestCorner": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northeastCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        }
+      },
+      "canonicalBossMaskDigest": "2edba768ebd85754bd0bb02023fb5a76ce520ab3347165906309d07904583036"
+    },
+    {
+      "seed": 22,
+      "transform": 0,
+      "artVariant": 3,
+      "worldDigest": "2fbebb73689c74e8e4ed71b7196c566b8ce6c4c3a43c56eac4f45f36d17a02ff",
+      "datum": [
+        [
+          5792,
+          704
+        ],
+        [
+          5824,
+          704
+        ],
+        [
+          6080,
+          704
+        ]
+      ],
+      "maskVersion": 1,
+      "padCount": 40,
+      "byPosition": {
+        "center": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "gate": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "upperBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "lowerBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "eastBay": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northwestCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northeastCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        }
+      },
+      "canonicalBossMaskDigest": "2edba768ebd85754bd0bb02023fb5a76ce520ab3347165906309d07904583036"
+    },
+    {
+      "seed": 26,
+      "transform": 3,
+      "artVariant": 1,
+      "worldDigest": "b3bb0658caefc933446a56ac6f784e35b47d76dbf15f1629ab16bfd87ae064bd",
+      "datum": [
+        [
+          704,
+          896
+        ],
+        [
+          704,
+          864
+        ],
+        [
+          704,
+          608
+        ]
+      ],
+      "maskVersion": 1,
+      "padCount": 40,
+      "byPosition": {
+        "center": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "gate": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "upperBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "lowerBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "eastBay": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northwestCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northeastCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        }
+      },
+      "canonicalBossMaskDigest": "2edba768ebd85754bd0bb02023fb5a76ce520ab3347165906309d07904583036"
+    },
+    {
+      "seed": 29,
+      "transform": 0,
+      "artVariant": 2,
+      "worldDigest": "87a1ce6dabc5a98f6d8fd7396a20932d615332d7ad1893c5c70e6c17eeeb300f",
+      "datum": [
+        [
+          5792,
+          704
+        ],
+        [
+          5824,
+          704
+        ],
+        [
+          6080,
+          704
+        ]
+      ],
+      "maskVersion": 1,
+      "padCount": 40,
+      "byPosition": {
+        "center": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "gate": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "upperBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "lowerBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "eastBay": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northwestCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northeastCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        }
+      },
+      "canonicalBossMaskDigest": "2edba768ebd85754bd0bb02023fb5a76ce520ab3347165906309d07904583036"
+    },
+    {
+      "seed": 30,
+      "transform": 2,
+      "artVariant": 3,
+      "worldDigest": "33fe3dd568b160ffc0d789a8647a612d15f4b04263d8d5bb6573c8fbbd712207",
+      "datum": [
+        [
+          896,
+          1344
+        ],
+        [
+          864,
+          1344
+        ],
+        [
+          608,
+          1344
+        ]
+      ],
+      "maskVersion": 1,
+      "padCount": 40,
+      "byPosition": {
+        "center": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "gate": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "upperBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "lowerBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "eastBay": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northwestCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northeastCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        }
+      },
+      "canonicalBossMaskDigest": "2edba768ebd85754bd0bb02023fb5a76ce520ab3347165906309d07904583036"
+    },
+    {
+      "seed": 33,
+      "transform": 4,
+      "artVariant": 2,
+      "worldDigest": "564223acd9bf185c8cadbefc8f72701664121387f4f461c0be86727eb8662fe6",
+      "datum": [
+        [
+          896,
+          704
+        ],
+        [
+          864,
+          704
+        ],
+        [
+          608,
+          704
+        ]
+      ],
+      "maskVersion": 1,
+      "padCount": 40,
+      "byPosition": {
+        "center": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "gate": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "upperBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "lowerBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "eastBay": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northwestCorner": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northeastCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        }
+      },
+      "canonicalBossMaskDigest": "2edba768ebd85754bd0bb02023fb5a76ce520ab3347165906309d07904583036"
+    },
+    {
+      "seed": 34,
+      "transform": 4,
+      "artVariant": 3,
+      "worldDigest": "508a67d7d436100852a5774e467ca07cfe5e6e6bce8b034a27ff15e41b43e644",
+      "datum": [
+        [
+          896,
+          704
+        ],
+        [
+          864,
+          704
+        ],
+        [
+          608,
+          704
+        ]
+      ],
+      "maskVersion": 1,
+      "padCount": 40,
+      "byPosition": {
+        "center": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "gate": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "upperBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "lowerBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "eastBay": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northwestCorner": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northeastCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        }
+      },
+      "canonicalBossMaskDigest": "2edba768ebd85754bd0bb02023fb5a76ce520ab3347165906309d07904583036"
+    },
+    {
+      "seed": 41,
+      "transform": 5,
+      "artVariant": 1,
+      "worldDigest": "61b808cc857c2b0f831cec4500033a2295e1dd657fb00396067f0e7876cc6a42",
+      "datum": [
+        [
+          704,
+          5792
+        ],
+        [
+          704,
+          5824
+        ],
+        [
+          704,
+          6080
+        ]
+      ],
+      "maskVersion": 1,
+      "padCount": 40,
+      "byPosition": {
+        "center": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "gate": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "upperBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "lowerBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "eastBay": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northwestCorner": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northeastCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        }
+      },
+      "canonicalBossMaskDigest": "2edba768ebd85754bd0bb02023fb5a76ce520ab3347165906309d07904583036"
+    },
+    {
+      "seed": 70,
+      "transform": 5,
+      "artVariant": 2,
+      "worldDigest": "41afb08e236961c358bb503954cc68de583ad9f3442aefd18c5e99a8516c1adb",
+      "datum": [
+        [
+          704,
+          5152
+        ],
+        [
+          704,
+          5184
+        ],
+        [
+          704,
+          5440
+        ]
+      ],
+      "maskVersion": 1,
+      "padCount": 40,
+      "byPosition": {
+        "center": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "gate": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "upperBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "lowerBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "eastBay": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northwestCorner": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northeastCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        }
+      },
+      "canonicalBossMaskDigest": "2edba768ebd85754bd0bb02023fb5a76ce520ab3347165906309d07904583036"
+    },
+    {
+      "seed": 71,
+      "transform": 2,
+      "artVariant": 2,
+      "worldDigest": "d958dfcf96a7db60e365f0dd413f40e252997437d3e38817df299453d14ab6e2",
+      "datum": [
+        [
+          896,
+          1344
+        ],
+        [
+          864,
+          1344
+        ],
+        [
+          608,
+          1344
+        ]
+      ],
+      "maskVersion": 1,
+      "padCount": 40,
+      "byPosition": {
+        "center": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "gate": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "upperBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "lowerBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "eastBay": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northwestCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northeastCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        }
+      },
+      "canonicalBossMaskDigest": "2edba768ebd85754bd0bb02023fb5a76ce520ab3347165906309d07904583036"
+    },
+    {
+      "seed": 86,
+      "transform": 7,
+      "artVariant": 1,
+      "worldDigest": "b988f3ffbb195b4f65e0dc8e7af5172040353627d1ddccd50097fb4fdc22fc2e",
+      "datum": [
+        [
+          1344,
+          896
+        ],
+        [
+          1344,
+          864
+        ],
+        [
+          1344,
+          608
+        ]
+      ],
+      "maskVersion": 1,
+      "padCount": 40,
+      "byPosition": {
+        "center": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "gate": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "upperBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "lowerBay": {
+          "base": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "caps": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          },
+          "capsB06": {
+            "pass": 13,
+            "wait": [],
+            "pair": true
+          }
+        },
+        "eastBay": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northwestCorner": {
+          "base": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 12,
+            "wait": [
+              "binder-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        },
+        "northeastCorner": {
+          "base": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "caps": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          },
+          "capsB06": {
+            "pass": 11,
+            "wait": [
+              "binder-seals",
+              "regent-seals"
+            ],
+            "pair": true,
+            "returnToCenter": true
+          }
+        }
+      },
+      "canonicalBossMaskDigest": "2edba768ebd85754bd0bb02023fb5a76ce520ab3347165906309d07904583036"
+    }
+  ],
+  "witness": {
+    "base/archer-fan": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1399.154,
+        5399.154
+      ],
+      "walkD": 2.438,
+      "clearanceD": 0.298,
+      "steps": 18,
+      "parts": [
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            -0.469,
+            -0.883
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            -0.242,
+            -0.97
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0,
+            -1
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0.242,
+            -0.97
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0.469,
+            -0.883
+          ],
+          "clippedLengthD": 7
+        }
+      ]
+    },
+    "base/archer-lanes": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1365.667,
+        5344
+      ],
+      "walkD": 0.677,
+      "clearanceD": 0.377,
+      "steps": 5,
+      "parts": [
+        {
+          "kind": "lane",
+          "origin": [
+            1280,
+            5440
+          ],
+          "axis": [
+            0,
+            -1
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "lane",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0,
+            -1
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "lane",
+          "origin": [
+            1408,
+            5440
+          ],
+          "axis": [
+            0,
+            -1
+          ],
+          "clippedLengthD": 7
+        }
+      ]
+    },
+    "base/archer-burst": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1396,
+        5344
+      ],
+      "walkD": 1.625,
+      "clearanceD": 0.341,
+      "steps": 12,
+      "parts": [
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            -0.208,
+            -0.978
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0,
+            -1
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0.208,
+            -0.978
+          ],
+          "clippedLengthD": 7
+        }
+      ]
+    },
+    "base/binder-seals": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1344,
+        5279
+      ],
+      "walkD": 2.031,
+      "clearanceD": 0.331,
+      "steps": 15,
+      "parts": [
+        {
+          "kind": "radial",
+          "origin": [
+            1344,
+            5344
+          ],
+          "innerD": 0,
+          "outerD": 1.7
+        },
+        {
+          "kind": "radial",
+          "origin": [
+            1424,
+            5344
+          ],
+          "innerD": 0,
+          "outerD": 1.7
+        },
+        {
+          "kind": "radial",
+          "origin": [
+            1264,
+            5344
+          ],
+          "innerD": 0,
+          "outerD": 1.7
+        }
+      ]
+    },
+    "base/binder-ring": {
+      "origin": [
+        1344,
+        5456
+      ],
+      "end": [
+        1344,
+        5370
+      ],
+      "walkD": 0.813,
+      "clearanceD": 0.313,
+      "steps": 6,
+      "parts": [
+        {
+          "kind": "radial",
+          "origin": [
+            1344,
+            5456
+          ],
+          "innerD": 3,
+          "outerD": 5
+        }
+      ]
+    },
+    "base/binder-cross": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1365.449,
+        5365.449
+      ],
+      "walkD": 0.948,
+      "clearanceD": 0.27,
+      "steps": 7,
+      "parts": [
+        {
+          "kind": "lane",
+          "origin": [
+            1344,
+            5344
+          ],
+          "axis": [
+            0,
+            -1
+          ],
+          "clippedLengthD": 3.5
+        },
+        {
+          "kind": "lane",
+          "origin": [
+            1344,
+            5344
+          ],
+          "axis": [
+            0,
+            1
+          ],
+          "clippedLengthD": 3.5
+        },
+        {
+          "kind": "lane",
+          "origin": [
+            1344,
+            5344
+          ],
+          "axis": [
+            1,
+            0
+          ],
+          "clippedLengthD": 3.5
+        },
+        {
+          "kind": "lane",
+          "origin": [
+            1344,
+            5344
+          ],
+          "axis": [
+            -1,
+            0
+          ],
+          "clippedLengthD": 3.5
+        }
+      ]
+    },
+    "base/regent-lane": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1365.667,
+        5344
+      ],
+      "walkD": 0.677,
+      "clearanceD": 0.277,
+      "steps": 5,
+      "parts": [
+        {
+          "kind": "lane",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0,
+            -1
+          ],
+          "clippedLengthD": 7
+        }
+      ]
+    },
+    "base/regent-fan": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1399.154,
+        5399.154
+      ],
+      "walkD": 2.438,
+      "clearanceD": 0.298,
+      "steps": 18,
+      "parts": [
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            -0.469,
+            -0.883
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            -0.242,
+            -0.97
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0,
+            -1
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0.242,
+            -0.97
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0.469,
+            -0.883
+          ],
+          "clippedLengthD": 7
+        }
+      ]
+    },
+    "base/regent-seals": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1291.91,
+        5396.09
+      ],
+      "walkD": 2.302,
+      "clearanceD": 0.302,
+      "steps": 17,
+      "parts": [
+        {
+          "kind": "radial",
+          "origin": [
+            1344,
+            5344
+          ],
+          "innerD": 0,
+          "outerD": 2
+        },
+        {
+          "kind": "radial",
+          "origin": [
+            1424,
+            5344
+          ],
+          "innerD": 0,
+          "outerD": 2
+        }
+      ]
+    },
+    "base/regent-slam": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1448,
+        5344
+      ],
+      "walkD": 3.25,
+      "clearanceD": 0.25,
+      "steps": 24,
+      "parts": [
+        {
+          "kind": "radial",
+          "origin": [
+            1344,
+            5344
+          ],
+          "innerD": 0,
+          "outerD": 3
+        }
+      ]
+    },
+    "base/regent-combo": {
+      "first": {
+        "origin": [
+          1344,
+          5440
+        ],
+        "end": [
+          1365.667,
+          5344
+        ],
+        "walkD": 0.677,
+        "clearanceD": 0.277,
+        "steps": 5,
+        "parts": [
+          {
+            "kind": "lane",
+            "origin": [
+              1344,
+              5440
+            ],
+            "axis": [
+              0,
+              -1
+            ],
+            "clippedLengthD": 7
+          }
+        ]
+      },
+      "second": {
+        "origin": [
+          1344,
+          5440
+        ],
+        "end": [
+          1420.821,
+          5399.154
+        ],
+        "walkD": 2.438,
+        "clearanceD": 0.362,
+        "steps": 18,
+        "parts": [
+          {
+            "kind": "ray",
+            "origin": [
+              1344,
+              5440
+            ],
+            "axis": [
+              -0.264,
+              -0.965
+            ],
+            "clippedLengthD": 7
+          },
+          {
+            "kind": "ray",
+            "origin": [
+              1344,
+              5440
+            ],
+            "axis": [
+              -0.022,
+              -1
+            ],
+            "clippedLengthD": 7
+          },
+          {
+            "kind": "ray",
+            "origin": [
+              1344,
+              5440
+            ],
+            "axis": [
+              0.22,
+              -0.975
+            ],
+            "clippedLengthD": 7
+          },
+          {
+            "kind": "ray",
+            "origin": [
+              1344,
+              5440
+            ],
+            "axis": [
+              0.45,
+              -0.893
+            ],
+            "clippedLengthD": 7
+          },
+          {
+            "kind": "ray",
+            "origin": [
+              1344,
+              5440
+            ],
+            "axis": [
+              0.652,
+              -0.758
+            ],
+            "clippedLengthD": 7
+          }
+        ]
+      },
+      "secondPlayer": [
+        1365.667,
+        5344
+      ]
+    },
+    "caps/archer-fan": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1399.154,
+        5399.154
+      ],
+      "walkD": 2.438,
+      "clearanceD": 0.298,
+      "steps": 18,
+      "parts": [
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            -0.469,
+            -0.883
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            -0.289,
+            -0.957
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            -0.098,
+            -0.995
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0.098,
+            -0.995
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0.289,
+            -0.957
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0.469,
+            -0.883
+          ],
+          "clippedLengthD": 7
+        }
+      ]
+    },
+    "caps/archer-lanes": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1365.667,
+        5344
+      ],
+      "walkD": 0.677,
+      "clearanceD": 0.377,
+      "steps": 5,
+      "parts": [
+        {
+          "kind": "lane",
+          "origin": [
+            1280,
+            5440
+          ],
+          "axis": [
+            0,
+            -1
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "lane",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0,
+            -1
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "lane",
+          "origin": [
+            1408,
+            5440
+          ],
+          "axis": [
+            0,
+            -1
+          ],
+          "clippedLengthD": 7
+        }
+      ]
+    },
+    "caps/archer-burst": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1396,
+        5344
+      ],
+      "walkD": 1.625,
+      "clearanceD": 0.341,
+      "steps": 12,
+      "parts": [
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            -0.208,
+            -0.978
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            -0.07,
+            -0.998
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0.07,
+            -0.998
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0.208,
+            -0.978
+          ],
+          "clippedLengthD": 7
+        }
+      ]
+    },
+    "caps/binder-seals": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1344,
+        5270.333
+      ],
+      "walkD": 2.302,
+      "clearanceD": 0.347,
+      "steps": 17,
+      "parts": [
+        {
+          "kind": "radial",
+          "origin": [
+            1344,
+            5344
+          ],
+          "innerD": 0,
+          "outerD": 1.9549999999999998
+        },
+        {
+          "kind": "radial",
+          "origin": [
+            1424,
+            5344
+          ],
+          "innerD": 0,
+          "outerD": 1.9549999999999998
+        },
+        {
+          "kind": "radial",
+          "origin": [
+            1264,
+            5344
+          ],
+          "innerD": 0,
+          "outerD": 1.9549999999999998
+        }
+      ]
+    },
+    "caps/binder-ring": {
+      "origin": [
+        1344,
+        5456
+      ],
+      "end": [
+        1344,
+        5370
+      ],
+      "walkD": 0.813,
+      "clearanceD": 0.313,
+      "steps": 6,
+      "parts": [
+        {
+          "kind": "radial",
+          "origin": [
+            1344,
+            5456
+          ],
+          "innerD": 3,
+          "outerD": 5.75
+        }
+      ]
+    },
+    "caps/binder-cross": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1365.449,
+        5365.449
+      ],
+      "walkD": 0.948,
+      "clearanceD": 0.27,
+      "steps": 7,
+      "parts": [
+        {
+          "kind": "lane",
+          "origin": [
+            1344,
+            5344
+          ],
+          "axis": [
+            0,
+            -1
+          ],
+          "clippedLengthD": 3.5
+        },
+        {
+          "kind": "lane",
+          "origin": [
+            1344,
+            5344
+          ],
+          "axis": [
+            0,
+            1
+          ],
+          "clippedLengthD": 3.5
+        },
+        {
+          "kind": "lane",
+          "origin": [
+            1344,
+            5344
+          ],
+          "axis": [
+            1,
+            0
+          ],
+          "clippedLengthD": 3.5
+        },
+        {
+          "kind": "lane",
+          "origin": [
+            1344,
+            5344
+          ],
+          "axis": [
+            -1,
+            0
+          ],
+          "clippedLengthD": 3.5
+        }
+      ]
+    },
+    "caps/regent-lane": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1365.667,
+        5344
+      ],
+      "walkD": 0.677,
+      "clearanceD": 0.277,
+      "steps": 5,
+      "parts": [
+        {
+          "kind": "lane",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0,
+            -1
+          ],
+          "clippedLengthD": 7
+        }
+      ]
+    },
+    "caps/regent-fan": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1399.154,
+        5399.154
+      ],
+      "walkD": 2.438,
+      "clearanceD": 0.298,
+      "steps": 18,
+      "parts": [
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            -0.469,
+            -0.883
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            -0.289,
+            -0.957
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            -0.098,
+            -0.995
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0.098,
+            -0.995
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0.289,
+            -0.957
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0.469,
+            -0.883
+          ],
+          "clippedLengthD": 7
+        }
+      ]
+    },
+    "caps/regent-seals": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1285.782,
+        5402.218
+      ],
+      "walkD": 2.573,
+      "clearanceD": 0.273,
+      "steps": 19,
+      "parts": [
+        {
+          "kind": "radial",
+          "origin": [
+            1344,
+            5344
+          ],
+          "innerD": 0,
+          "outerD": 2.3
+        },
+        {
+          "kind": "radial",
+          "origin": [
+            1424,
+            5344
+          ],
+          "innerD": 0,
+          "outerD": 2.3
+        }
+      ]
+    },
+    "caps/regent-slam": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1465.333,
+        5344
+      ],
+      "walkD": 3.792,
+      "clearanceD": 0.342,
+      "steps": 28,
+      "parts": [
+        {
+          "kind": "radial",
+          "origin": [
+            1344,
+            5344
+          ],
+          "innerD": 0,
+          "outerD": 3.4499999999999997
+        }
+      ]
+    },
+    "caps/regent-combo": {
+      "first": {
+        "origin": [
+          1344,
+          5440
+        ],
+        "end": [
+          1365.667,
+          5344
+        ],
+        "walkD": 0.677,
+        "clearanceD": 0.277,
+        "steps": 5,
+        "parts": [
+          {
+            "kind": "lane",
+            "origin": [
+              1344,
+              5440
+            ],
+            "axis": [
+              0,
+              -1
+            ],
+            "clippedLengthD": 7
+          }
+        ]
+      },
+      "second": {
+        "origin": [
+          1344,
+          5440
+        ],
+        "end": [
+          1420.821,
+          5399.154
+        ],
+        "walkD": 2.438,
+        "clearanceD": 0.362,
+        "steps": 18,
+        "parts": [
+          {
+            "kind": "ray",
+            "origin": [
+              1344,
+              5440
+            ],
+            "axis": [
+              -0.264,
+              -0.965
+            ],
+            "clippedLengthD": 7
+          },
+          {
+            "kind": "ray",
+            "origin": [
+              1344,
+              5440
+            ],
+            "axis": [
+              -0.071,
+              -0.997
+            ],
+            "clippedLengthD": 7
+          },
+          {
+            "kind": "ray",
+            "origin": [
+              1344,
+              5440
+            ],
+            "axis": [
+              0.124,
+              -0.992
+            ],
+            "clippedLengthD": 7
+          },
+          {
+            "kind": "ray",
+            "origin": [
+              1344,
+              5440
+            ],
+            "axis": [
+              0.314,
+              -0.949
+            ],
+            "clippedLengthD": 7
+          },
+          {
+            "kind": "ray",
+            "origin": [
+              1344,
+              5440
+            ],
+            "axis": [
+              0.493,
+              -0.87
+            ],
+            "clippedLengthD": 7
+          },
+          {
+            "kind": "ray",
+            "origin": [
+              1344,
+              5440
+            ],
+            "axis": [
+              0.652,
+              -0.758
+            ],
+            "clippedLengthD": 7
+          }
+        ]
+      },
+      "secondPlayer": [
+        1365.667,
+        5344
+      ]
+    },
+    "capsB06/archer-fan": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1399.154,
+        5399.154
+      ],
+      "walkD": 2.438,
+      "clearanceD": 0.298,
+      "steps": 15,
+      "parts": [
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            -0.469,
+            -0.883
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            -0.289,
+            -0.957
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            -0.098,
+            -0.995
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0.098,
+            -0.995
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0.289,
+            -0.957
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0.469,
+            -0.883
+          ],
+          "clippedLengthD": 7
+        }
+      ]
+    },
+    "capsB06/archer-lanes": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1364.8,
+        5344
+      ],
+      "walkD": 0.65,
+      "clearanceD": 0.35,
+      "steps": 4,
+      "parts": [
+        {
+          "kind": "lane",
+          "origin": [
+            1280,
+            5440
+          ],
+          "axis": [
+            0,
+            -1
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "lane",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0,
+            -1
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "lane",
+          "origin": [
+            1408,
+            5440
+          ],
+          "axis": [
+            0,
+            -1
+          ],
+          "clippedLengthD": 7
+        }
+      ]
+    },
+    "capsB06/archer-burst": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1396,
+        5344
+      ],
+      "walkD": 1.625,
+      "clearanceD": 0.341,
+      "steps": 10,
+      "parts": [
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            -0.208,
+            -0.978
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            -0.07,
+            -0.998
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0.07,
+            -0.998
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0.208,
+            -0.978
+          ],
+          "clippedLengthD": 7
+        }
+      ]
+    },
+    "capsB06/binder-seals": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1344,
+        5271.2
+      ],
+      "walkD": 2.275,
+      "clearanceD": 0.32,
+      "steps": 14,
+      "parts": [
+        {
+          "kind": "radial",
+          "origin": [
+            1344,
+            5344
+          ],
+          "innerD": 0,
+          "outerD": 1.9549999999999998
+        },
+        {
+          "kind": "radial",
+          "origin": [
+            1424,
+            5344
+          ],
+          "innerD": 0,
+          "outerD": 1.9549999999999998
+        },
+        {
+          "kind": "radial",
+          "origin": [
+            1264,
+            5344
+          ],
+          "innerD": 0,
+          "outerD": 1.9549999999999998
+        }
+      ]
+    },
+    "capsB06/binder-ring": {
+      "origin": [
+        1344,
+        5456
+      ],
+      "end": [
+        1344,
+        5370
+      ],
+      "walkD": 0.813,
+      "clearanceD": 0.313,
+      "steps": 5,
+      "parts": [
+        {
+          "kind": "radial",
+          "origin": [
+            1344,
+            5456
+          ],
+          "innerD": 3,
+          "outerD": 5.75
+        }
+      ]
+    },
+    "capsB06/binder-cross": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1366.062,
+        5366.062
+      ],
+      "walkD": 0.975,
+      "clearanceD": 0.289,
+      "steps": 6,
+      "parts": [
+        {
+          "kind": "lane",
+          "origin": [
+            1344,
+            5344
+          ],
+          "axis": [
+            0,
+            -1
+          ],
+          "clippedLengthD": 3.5
+        },
+        {
+          "kind": "lane",
+          "origin": [
+            1344,
+            5344
+          ],
+          "axis": [
+            0,
+            1
+          ],
+          "clippedLengthD": 3.5
+        },
+        {
+          "kind": "lane",
+          "origin": [
+            1344,
+            5344
+          ],
+          "axis": [
+            1,
+            0
+          ],
+          "clippedLengthD": 3.5
+        },
+        {
+          "kind": "lane",
+          "origin": [
+            1344,
+            5344
+          ],
+          "axis": [
+            -1,
+            0
+          ],
+          "clippedLengthD": 3.5
+        }
+      ]
+    },
+    "capsB06/regent-lane": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1364.8,
+        5344
+      ],
+      "walkD": 0.65,
+      "clearanceD": 0.25,
+      "steps": 4,
+      "parts": [
+        {
+          "kind": "lane",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0,
+            -1
+          ],
+          "clippedLengthD": 7
+        }
+      ]
+    },
+    "capsB06/regent-fan": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1399.154,
+        5399.154
+      ],
+      "walkD": 2.438,
+      "clearanceD": 0.298,
+      "steps": 15,
+      "parts": [
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            -0.469,
+            -0.883
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            -0.289,
+            -0.957
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            -0.098,
+            -0.995
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0.098,
+            -0.995
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0.289,
+            -0.957
+          ],
+          "clippedLengthD": 7
+        },
+        {
+          "kind": "ray",
+          "origin": [
+            1344,
+            5440
+          ],
+          "axis": [
+            0.469,
+            -0.883
+          ],
+          "clippedLengthD": 7
+        }
+      ]
+    },
+    "capsB06/regent-seals": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1285.169,
+        5402.831
+      ],
+      "walkD": 2.6,
+      "clearanceD": 0.3,
+      "steps": 16,
+      "parts": [
+        {
+          "kind": "radial",
+          "origin": [
+            1344,
+            5344
+          ],
+          "innerD": 0,
+          "outerD": 2.3
+        },
+        {
+          "kind": "radial",
+          "origin": [
+            1424,
+            5344
+          ],
+          "innerD": 0,
+          "outerD": 2.3
+        }
+      ]
+    },
+    "capsB06/regent-slam": {
+      "origin": [
+        1344,
+        5440
+      ],
+      "end": [
+        1463.6,
+        5344
+      ],
+      "walkD": 3.738,
+      "clearanceD": 0.287,
+      "steps": 23,
+      "parts": [
+        {
+          "kind": "radial",
+          "origin": [
+            1344,
+            5344
+          ],
+          "innerD": 0,
+          "outerD": 3.4499999999999997
+        }
+      ]
+    },
+    "capsB06/regent-combo": {
+      "first": {
+        "origin": [
+          1344,
+          5440
+        ],
+        "end": [
+          1364.8,
+          5344
+        ],
+        "walkD": 0.65,
+        "clearanceD": 0.25,
+        "steps": 4,
+        "parts": [
+          {
+            "kind": "lane",
+            "origin": [
+              1344,
+              5440
+            ],
+            "axis": [
+              0,
+              -1
+            ],
+            "clippedLengthD": 7
+          }
+        ]
+      },
+      "second": {
+        "origin": [
+          1344,
+          5440
+        ],
+        "end": [
+          1419.954,
+          5399.154
+        ],
+        "walkD": 2.438,
+        "clearanceD": 0.363,
+        "steps": 15,
+        "parts": [
+          {
+            "kind": "ray",
+            "origin": [
+              1344,
+              5440
+            ],
+            "axis": [
+              -0.272,
+              -0.962
+            ],
+            "clippedLengthD": 7
+          },
+          {
+            "kind": "ray",
+            "origin": [
+              1344,
+              5440
+            ],
+            "axis": [
+              -0.08,
+              -0.997
+            ],
+            "clippedLengthD": 7
+          },
+          {
+            "kind": "ray",
+            "origin": [
+              1344,
+              5440
+            ],
+            "axis": [
+              0.115,
+              -0.993
+            ],
+            "clippedLengthD": 7
+          },
+          {
+            "kind": "ray",
+            "origin": [
+              1344,
+              5440
+            ],
+            "axis": [
+              0.306,
+              -0.952
+            ],
+            "clippedLengthD": 7
+          },
+          {
+            "kind": "ray",
+            "origin": [
+              1344,
+              5440
+            ],
+            "axis": [
+              0.485,
+              -0.874
+            ],
+            "clippedLengthD": 7
+          },
+          {
+            "kind": "ray",
+            "origin": [
+              1344,
+              5440
+            ],
+            "axis": [
+              0.646,
+              -0.764
+            ],
+            "clippedLengthD": 7
+          }
+        ]
+      },
+      "secondPlayer": [
+        1364.8,
+        5344
+      ]
+    }
+  },
+  "gateClip": {
+    "seed": 808,
+    "origin": [
+      1344,
+      5248
+    ],
+    "gate": [
+      1344,
+      5152
+    ],
+    "requestedD": 7,
+    "clippedD": 3,
+    "before": [
+      1344,
+      5200
+    ],
+    "after": [
+      1344,
+      5144
+    ],
+    "hitsBefore": true,
+    "hitsAfter": false
+  },
+  "d05Rejection": {
+    "synthetic": true,
+    "player": [
+      172.8,
+      104
+    ],
+    "baseWitness": {
+      "origin": [
+        108.8,
+        104
+      ],
+      "end": [
+        276.8,
+        104
+      ],
+      "walkD": 3.25,
+      "clearanceD": 0.25,
+      "steps": 24,
+      "parts": [
+        {
+          "kind": "radial",
+          "origin": [
+            172.8,
+            104
+          ],
+          "innerD": 0,
+          "outerD": 3
+        }
+      ]
+    },
+    "cap": "NO_WITNESS",
+    "furthestTightPointD": 3.677,
+    "requiredClearanceD": 3.7
+  },
+  "datumDigest": "e56d2a41284c05dd4ba49f88be9afa8d79f64f448221b4c7dce158165caaa502"
+}

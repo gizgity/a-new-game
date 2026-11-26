@@ -1,0 +1,264 @@
+{
+  "task": "DR-P2-CODE-01",
+  "date": "2026-11-23",
+  "scope": "Runtime roster creation from K-W v3, no renderer",
+  "revisions": {
+    "p2Lock": 1,
+    "encounters": 3,
+    "worldLock": 2,
+    "actionLock": 1
+  },
+  "tests": {
+    "command": "node --test --test-reporter=tap tests/dungeon-encounters.test.mjs",
+    "node": "v25.2.1",
+    "passed": 5
+  },
+  "inputVectors": "docs/dungeon-redesign/planning/evidence/DR-P2-SPEC-01/vectors.json",
+  "worlds": [
+    {
+      "seed": 808,
+      "depth": 1,
+      "ascension": 0,
+      "packs": 45,
+      "actors": 644,
+      "nextSpawnId": 645,
+      "budget": {
+        "totalKill": 661,
+        "totalElite": 80,
+        "mainKill": 598,
+        "mainElite": 80
+      },
+      "worldDigest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+      "affixHash": "7c8943ba652fba4c571ba08a6af00a01c485a545e3eff37ece451f2da65f0a17",
+      "rosterHash": "9a324cb9b4db5d47a79be0a50264426855aec5ca9141c666a9ea1e9f1a2c35a2",
+      "draws": [
+        823,
+        19
+      ],
+      "actorHash": "9acf59ce0c110a146d49cc27605546004b7001ed9aeb187e53d0d9f9130d4f70"
+    },
+    {
+      "seed": 1,
+      "depth": 9,
+      "ascension": 4,
+      "packs": 66,
+      "actors": 985,
+      "nextSpawnId": 986,
+      "budget": {
+        "totalKill": 1082,
+        "totalElite": 334,
+        "mainKill": 981,
+        "mainElite": 334
+      },
+      "worldDigest": "2492294150b89c7bbefa78ee7f00695c1795228a558b2eedc635e64d186ca196",
+      "affixHash": "d421dbfe5c48a07c4fe6791d0349132e089f846a6b422c6b44f0ae335d1b9148",
+      "rosterHash": "d978b89f61c55f23a398e51e9b11740c26ddf1b9c0bf9ae0e4e4ad5a1c0a28a5",
+      "draws": [
+        1252,
+        25
+      ],
+      "actorHash": "de40413511497df200f95789099ec5fda9ba55393adcb89a5c1967f25f7377b4"
+    }
+  ],
+  "camera": {
+    "viewports": [
+      [
+        320,
+        720
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        1440,
+        1000
+      ]
+    ],
+    "actorHash": "9acf59ce0c110a146d49cc27605546004b7001ed9aeb187e53d0d9f9130d4f70"
+  },
+  "cappedStats": {
+    "identity": {
+      "worldSpecVersion": 1,
+      "generatorVersion": 3,
+      "mapSeed": 1,
+      "nodeId": "dr-world-1-g3",
+      "depth": 9,
+      "ascension": 4,
+      "modifierSnapshotId": "code-01-node-caps"
+    },
+    "mods": [
+      {
+        "id": "D01",
+        "depth": 1,
+        "numerator": 63,
+        "denominator": 10
+      },
+      {
+        "id": "D02",
+        "depth": 1,
+        "numerator": 21,
+        "denominator": 5
+      },
+      {
+        "id": "D03",
+        "depth": 1,
+        "numerator": 7,
+        "denominator": 2
+      },
+      {
+        "id": "D01",
+        "depth": 2,
+        "numerator": 63,
+        "denominator": 10
+      },
+      {
+        "id": "D02",
+        "depth": 2,
+        "numerator": 21,
+        "denominator": 5
+      },
+      {
+        "id": "D03",
+        "depth": 2,
+        "numerator": 7,
+        "denominator": 2
+      },
+      {
+        "id": "D01",
+        "depth": 3,
+        "numerator": 99,
+        "denominator": 10
+      },
+      {
+        "id": "D02",
+        "depth": 3,
+        "numerator": 33,
+        "denominator": 5
+      },
+      {
+        "id": "D03",
+        "depth": 3,
+        "numerator": 11,
+        "denominator": 2
+      },
+      {
+        "id": "D01",
+        "depth": 4,
+        "numerator": 99,
+        "denominator": 10
+      },
+      {
+        "id": "D02",
+        "depth": 4,
+        "numerator": 33,
+        "denominator": 5
+      },
+      {
+        "id": "D03",
+        "depth": 4,
+        "numerator": 11,
+        "denominator": 2
+      },
+      {
+        "id": "D01",
+        "depth": 5,
+        "numerator": 72,
+        "denominator": 5
+      },
+      {
+        "id": "D02",
+        "depth": 5,
+        "numerator": 48,
+        "denominator": 5
+      },
+      {
+        "id": "D03",
+        "depth": 5,
+        "numerator": 8,
+        "denominator": 1
+      },
+      {
+        "id": "D01",
+        "depth": 6,
+        "numerator": 72,
+        "denominator": 5
+      },
+      {
+        "id": "D02",
+        "depth": 6,
+        "numerator": 48,
+        "denominator": 5
+      },
+      {
+        "id": "D03",
+        "depth": 6,
+        "numerator": 8,
+        "denominator": 1
+      },
+      {
+        "id": "D01",
+        "depth": 7,
+        "numerator": 18,
+        "denominator": 1
+      },
+      {
+        "id": "D02",
+        "depth": 7,
+        "numerator": 12,
+        "denominator": 1
+      },
+      {
+        "id": "D03",
+        "depth": 7,
+        "numerator": 10,
+        "denominator": 1
+      },
+      {
+        "id": "D01",
+        "depth": 8,
+        "numerator": 18,
+        "denominator": 1
+      },
+      {
+        "id": "D02",
+        "depth": 8,
+        "numerator": 12,
+        "denominator": 1
+      },
+      {
+        "id": "D03",
+        "depth": 8,
+        "numerator": 10,
+        "denominator": 1
+      },
+      {
+        "id": "D01",
+        "depth": 9,
+        "numerator": 18,
+        "denominator": 1
+      },
+      {
+        "id": "D02",
+        "depth": 9,
+        "numerator": 12,
+        "denominator": 1
+      },
+      {
+        "id": "D03",
+        "depth": 9,
+        "numerator": 10,
+        "denominator": 1
+      }
+    ],
+    "memberId": "p000/m001",
+    "hp": 352.80000000000007,
+    "damage": 13.229999999999999,
+    "speed": 125,
+    "worldDigest": "21b32812f92e10e7eb0678dd6c71da6b433ac1abce58bb80ec8834493b7d98eb"
+  }
+}

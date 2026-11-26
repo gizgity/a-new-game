@@ -1,0 +1,167 @@
+{
+  "task_id": "DR-P1-CONCEPT-02",
+  "revision": 5,
+  "technical": "PASS_SHARED_ENTRY_NE_STATIC_REGISTRATION",
+  "fullTarget": "PARTIAL_NOT_REVIEW_READY",
+  "exports": 36,
+  "layouts": 8,
+  "poses": [
+    "entry",
+    "NE"
+  ],
+  "worksheetComparisons": 36,
+  "previousComparisons": 12,
+  "rootCameraDiffs": 0,
+  "protectedFiles": 267,
+  "sourceSize": [
+    1467,
+    1072
+  ],
+  "uniformSourceToGuideScale": 0.5671641791044776,
+  "frameCrop": [
+    -0.014925373134303754,
+    0
+  ],
+  "holes": 0,
+  "leak": 0,
+  "alphaContourMismatch": 0,
+  "rows": [
+    {
+      "id": "M320",
+      "pose": "entry",
+      "playerOverlap": 0,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "M320",
+      "pose": "NE",
+      "playerOverlap": 14,
+      "cueOverlap": 22,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "M390",
+      "pose": "entry",
+      "playerOverlap": 0,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "M390",
+      "pose": "NE",
+      "playerOverlap": 25,
+      "cueOverlap": 26,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "L844",
+      "pose": "entry",
+      "playerOverlap": 0,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "L844",
+      "pose": "NE",
+      "playerOverlap": 34,
+      "cueOverlap": 31,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "T768",
+      "pose": "entry",
+      "playerOverlap": 0,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "T768",
+      "pose": "NE",
+      "playerOverlap": 98,
+      "cueOverlap": 53,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "D1440",
+      "pose": "entry",
+      "playerOverlap": 0,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "D1440",
+      "pose": "NE",
+      "playerOverlap": 186,
+      "cueOverlap": 70,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "D1920",
+      "pose": "entry",
+      "playerOverlap": 0,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "D1920",
+      "pose": "NE",
+      "playerOverlap": 215,
+      "cueOverlap": 77,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "M390-safe",
+      "pose": "entry",
+      "playerOverlap": 0,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "M390-safe",
+      "pose": "NE",
+      "playerOverlap": 25,
+      "cueOverlap": 26,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "L844-safe",
+      "pose": "entry",
+      "playerOverlap": 0,
+      "cueOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    },
+    {
+      "id": "L844-safe",
+      "pose": "NE",
+      "playerOverlap": 31,
+      "cueOverlap": 27,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0
+    }
+  ],
+  "semantic": {
+    "artworkContinuity": "SHARED_SOURCE_AND_WORLD_ANCHOR_FOR_ENTRY_NE_ONLY; no interpolated motion or other boundaries",
+    "paintedPlanes": "LOCALLY_CONSISTENT_QUALITATIVE: cap and face follow the north guide without extra ledges or growing columns. Thin painted seam residuals visible in overlay; not exact pixel equality, approved target or proof for the V4 south fragment.",
+    "crowd": "V3_PARTIAL_UNCHANGED_NOT_RERUN",
+    "wholeFragmentFade": "STATIC_PROPOSAL_18_PERCENT_NOT_RUNTIME_STATE_MACHINE",
+    "runtime": "NOT_CHECKED",
+    "visualApproval": null,
+    "playtest": null
+  }
+}

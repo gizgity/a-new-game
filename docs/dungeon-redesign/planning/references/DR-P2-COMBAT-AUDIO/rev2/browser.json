@@ -1,0 +1,38 @@
+{
+  "browser": "Chrome/157.0.8103.81",
+  "method": "Local HTML, headless Chrome, simulated user gesture and viewport.",
+  "cases": [
+    {
+      "width": 320,
+      "height": 720,
+      "touch": true,
+      "played": 12,
+      "answerToggle": true,
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "played": 12,
+      "answerToggle": true,
+      "noOverflow": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "touch": true,
+      "played": 12,
+      "answerToggle": true,
+      "noOverflow": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "touch": false,
+      "played": 12,
+      "answerToggle": true,
+      "noOverflow": true
+    }
+  ]
+}

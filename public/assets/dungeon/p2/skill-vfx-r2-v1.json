@@ -1,0 +1,462 @@
+{
+  "frames": {
+    "a5-fissure": {
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 114,
+        "h": 68
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 114,
+        "h": 68
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 68
+      },
+      "pivot": {
+        "x": 0.50417,
+        "y": 0.98
+      },
+      "worldSize": {
+        "w": 57,
+        "h": 34
+      }
+    },
+    "a5-tongue": {
+      "frame": {
+        "x": 120,
+        "y": 2,
+        "w": 172,
+        "h": 216
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 172,
+        "h": 216
+      },
+      "sourceSize": {
+        "w": 172,
+        "h": 216
+      },
+      "pivot": {
+        "x": 0.63609,
+        "y": 0.9887
+      },
+      "worldSize": {
+        "w": 86,
+        "h": 108
+      }
+    },
+    "a5-split": {
+      "frame": {
+        "x": 296,
+        "y": 2,
+        "w": 250,
+        "h": 218
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 250,
+        "h": 218
+      },
+      "sourceSize": {
+        "w": 250,
+        "h": 218
+      },
+      "pivot": {
+        "x": 0.49548,
+        "y": 0.98982
+      },
+      "worldSize": {
+        "w": 125,
+        "h": 109
+      }
+    },
+    "a5-smoke": {
+      "frame": {
+        "x": 550,
+        "y": 2,
+        "w": 216,
+        "h": 196
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 216,
+        "h": 196
+      },
+      "sourceSize": {
+        "w": 216,
+        "h": 196
+      },
+      "pivot": {
+        "x": 0.44,
+        "y": 0.98942
+      },
+      "worldSize": {
+        "w": 108,
+        "h": 98
+      }
+    },
+    "a6-wind-0": {
+      "frame": {
+        "x": 770,
+        "y": 2,
+        "w": 192,
+        "h": 212
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 212
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 212
+      },
+      "pivot": {
+        "x": 0.47027,
+        "y": 0.9943
+      },
+      "worldSize": {
+        "w": 96,
+        "h": 106
+      }
+    },
+    "a6-wind-1": {
+      "frame": {
+        "x": 2,
+        "y": 224,
+        "w": 192,
+        "h": 212
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 212
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 212
+      },
+      "pivot": {
+        "x": 0.48209,
+        "y": 0.9942
+      },
+      "worldSize": {
+        "w": 96,
+        "h": 106
+      }
+    },
+    "a6-wind-2": {
+      "frame": {
+        "x": 198,
+        "y": 224,
+        "w": 192,
+        "h": 212
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 212
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 212
+      },
+      "pivot": {
+        "x": 0.456,
+        "y": 0.99425
+      },
+      "worldSize": {
+        "w": 96,
+        "h": 106
+      }
+    },
+    "a6-wind-3": {
+      "frame": {
+        "x": 394,
+        "y": 224,
+        "w": 192,
+        "h": 212
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 212
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 212
+      },
+      "pivot": {
+        "x": 0.47709,
+        "y": 0.9944
+      },
+      "worldSize": {
+        "w": 96,
+        "h": 106
+      }
+    },
+    "a1-blade": {
+      "frame": {
+        "x": 590,
+        "y": 224,
+        "w": 194,
+        "h": 174
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 194,
+        "h": 174
+      },
+      "sourceSize": {
+        "w": 194,
+        "h": 174
+      },
+      "pivot": {
+        "x": 0.48371,
+        "y": 0.5
+      },
+      "worldSize": {
+        "w": 97,
+        "h": 87
+      }
+    },
+    "a2-dart": {
+      "frame": {
+        "x": 788,
+        "y": 224,
+        "w": 88,
+        "h": 32
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 32
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 32
+      },
+      "pivot": {
+        "x": 0.98615,
+        "y": 0.46032
+      },
+      "worldSize": {
+        "w": 44,
+        "h": 16
+      }
+    },
+    "a3-crest": {
+      "frame": {
+        "x": 880,
+        "y": 224,
+        "w": 100,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 100,
+        "h": 60
+      },
+      "pivot": {
+        "x": 0.47215,
+        "y": 0.93578
+      },
+      "worldSize": {
+        "w": 50,
+        "h": 30
+      }
+    },
+    "a4-arc": {
+      "frame": {
+        "x": 2,
+        "y": 440,
+        "w": 288,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 288,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 288,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.50129,
+        "y": 0.44218
+      },
+      "worldSize": {
+        "w": 144,
+        "h": 20
+      }
+    },
+    "a7-plate": {
+      "frame": {
+        "x": 294,
+        "y": 440,
+        "w": 56,
+        "h": 48
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 48
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.50251,
+        "y": 0.49286
+      },
+      "worldSize": {
+        "w": 28,
+        "h": 24
+      }
+    },
+    "a8-shards": {
+      "frame": {
+        "x": 354,
+        "y": 440,
+        "w": 104,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 104,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 104,
+        "h": 56
+      },
+      "pivot": {
+        "x": 0.47857,
+        "y": 0.93706
+      },
+      "worldSize": {
+        "w": 52,
+        "h": 28
+      }
+    },
+    "a8-amber": {
+      "frame": {
+        "x": 462,
+        "y": 440,
+        "w": 52,
+        "h": 24
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 52,
+        "h": 24
+      },
+      "sourceSize": {
+        "w": 52,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.12367,
+        "y": 0.49107
+      },
+      "worldSize": {
+        "w": 26,
+        "h": 12
+      }
+    },
+    "a2-contact": {
+      "frame": {
+        "x": 518,
+        "y": 440,
+        "w": 38,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 38,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 38,
+        "h": 30
+      },
+      "pivot": {
+        "x": 0.46626,
+        "y": 0.53271
+      },
+      "worldSize": {
+        "w": 19,
+        "h": 15
+      }
+    }
+  },
+  "meta": {
+    "image": "skill-vfx-r2-v1.webp",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1024,
+      "h": 498
+    },
+    "scale": "1",
+    "pixelsPerWorldUnit": 2
+  }
+}

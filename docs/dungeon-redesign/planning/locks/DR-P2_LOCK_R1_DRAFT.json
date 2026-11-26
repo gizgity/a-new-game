@@ -1,0 +1,202 @@
+{
+  "milestone": "DR-P2",
+  "revision": 1,
+  "date": "2026-11-23",
+  "status": "DRAFT",
+  "readiness": "READY_FOR_SPEC_LOCK_REVIEW",
+  "task": "DR-P2-LOCK-01",
+  "issues": [],
+  "approval": null,
+  "scope": "Một lượt combat Hầm Ấn Vỡ nấc 1/A0 trên K-W/K-A, từ starter thật qua bầy, bình, mốc thưởng/cửa, một Chain Warden và thưởng an toàn với checkpoint trong bộ nhớ. Entry P2 riêng, mobile-first và desktop-equivalent.",
+  "precedence": [
+    "R01–R12 V1 là baseline và C10 điều phối lock riêng P2. K-W rev2 và K-A rev1 có quyền sở hữu như Plan rev3.",
+    "Encounters rev3 ràng buộc K-E, roster sống, affix, AI, bình, tiến độ và thứ tự batch. Slice rev3 ràng buộc entry, đúng một Chain Warden và checkpoint một map.",
+    "Design hình nằm trong bốn manifest target theo phạm vi từng approval. State/timing/collider lấy từ spec, mockup dùng để đối chiếu cách hiển thị.",
+    "P2 dùng HUD/input P3 theo K-A. ART-01/02/03 tạo nguồn production riêng. CODE-08/09 nối theo contract. Kết quả gameplay, visual tích hợp và thiết bị thuộc VERIFY-01."
+  ],
+  "baseline": [
+    {
+      "id": "K-W",
+      "milestone": "DR-P1",
+      "revision": 2,
+      "lock": {
+        "path": "docs/dungeon-redesign/planning/locks/DR-P1_LOCK_R2.json",
+        "sha256": "764a734a24a6f268b9503a4aa8b8758f45c558a85e03c00c3945dca3884061a3",
+        "normalization": "lf"
+      },
+      "acceptance": {
+        "path": "docs/dungeon-redesign/evidence/DR-P1-REV2-REVIEW/ACCEPTANCE.json",
+        "sha256": "d2b6fc4c31b0d6d546fe75810138b5858c8ba936146cde8c8ffe3bd983b395c3",
+        "normalization": "lf"
+      }
+    },
+    {
+      "id": "K-A",
+      "milestone": "DR-P3",
+      "revision": 1,
+      "lock": {
+        "path": "docs/dungeon-redesign/planning/locks/DR-P3_LOCK.json",
+        "sha256": "2cfb181524f23b5c62e5190ece8101a82aff6b9bea193564e2d4545d87e9f9b5",
+        "normalization": "lf"
+      },
+      "acceptance": {
+        "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/ACCEPTANCE.json",
+        "sha256": "522b0341d90cf5a5cb9e5a38d6d7887a2544dff9f6d6b6478caa71c8496fdad2",
+        "normalization": "lf"
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "type": "SPEC",
+      "revision": 3,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P2_ENCOUNTERS.md",
+      "sha256": "bdd29b9b0c4aadff27ff4a9f8eec789c359a9f7addc8f1b536b690066a2408cc",
+      "normalization": "lf"
+    },
+    {
+      "type": "SPEC",
+      "revision": 3,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P2_SLICE.md",
+      "sha256": "f17033afa3dc98a27f997dbc2b3daa26f26e77d83e8860297c085b6f78a03417",
+      "normalization": "lf"
+    },
+    {
+      "type": "TARGET",
+      "id": "DR-P2-PACK-T01",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/manifest.json",
+      "sha256": "43b13ea276f902a741a85050aa24ebb3d965c24d4962b6dfc8d2efc821ece979",
+      "normalization": "lf",
+      "approval": {
+        "quote": "ok đúng r",
+        "date": "2026-11-22",
+        "source": "Hội thoại hiện tại, ngay sau khi trình bộ tạo hình rev2.",
+        "scope": "Thân, trang bị và ba tư thế chờ, lấy đà, ra đòn của 17 tạo hình Grunt, Archer, Bulwark và Volatile trong DR-P2-PACK-T01 rev2.",
+        "targetSha256": "43b13ea276f902a741a85050aa24ebb3d965c24d4962b6dfc8d2efc821ece979"
+      }
+    },
+    {
+      "type": "TARGET",
+      "id": "DR-P2-WARDEN-T01",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/manifest.json",
+      "sha256": "6d994d12f4978229d510ad445320878a73cc46790fa2fd233ee85057e00366f1",
+      "normalization": "lf",
+      "approval": {
+        "quote": "duyệt",
+        "date": "2026-11-22",
+        "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi trình WARDEN-T01 rev1.",
+        "scope": "Tạo hình Chain Warden, chiều cao đứng 2:1 so với nhân vật và Grunt tiếp viện, tư thế và dấu báo của Càn quét, Nện xích và Phóng móc.",
+        "reviewedManifestSha256": "e287c10244877e5bc0bd18417bb5714f061b444c1dfe4215c2e38aafcc98564b",
+        "targetSha256": "6d994d12f4978229d510ad445320878a73cc46790fa2fd233ee85057e00366f1"
+      }
+    },
+    {
+      "type": "TARGET",
+      "id": "DR-P2-FLASK-T01",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/manifest.json",
+      "sha256": "8164c9e73a261d3de0db9dfd8543b1e0d371d0b5d7a9972b08d44e72957bd899",
+      "normalization": "lf",
+      "approval": {
+        "quote": "ok duyệt",
+        "date": "2026-11-23",
+        "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi trình FLASK-T01 rev2.",
+        "scope": "Hai trạng thái mặt nút sẵn sàng và hóa đá xám của Bình, Chính, Phụ 1, Phụ 2 và Lướt trong FLASK-T01 rev2.",
+        "reviewedManifestSha256": "2722e6d706cc00b8be1f5983ab7033477b89f535f296d707df699d1d2c5e6183",
+        "targetSha256": "8164c9e73a261d3de0db9dfd8543b1e0d371d0b5d7a9972b08d44e72957bd899"
+      }
+    },
+    {
+      "type": "TARGET",
+      "id": "DR-P2-CUES-T01",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-04/manifest.json",
+      "sha256": "738600e7ecc20c6f6b8a03783411cb4fddc9e543b0319e708a43af7471b3614c",
+      "normalization": "lf",
+      "approval": {
+        "quote": "ok duyệt",
+        "date": "2026-11-23",
+        "source": "Hội thoại hiện tại, ngay sau khi trình ảnh CUES-T01 rev1.",
+        "scope": "Dấu báo đòn thường và ba affix chủ động của quái, năm dấu tiếp viện Boss, phản hồi HUD khi chờ thưởng, lỗi/Thử lại, bấm bình và hồi máu dần.",
+        "reviewedManifestSha256": "1a5d6910002add787bd707df7cb9583ef8fef7d76c5e6055fb0db8a635815dab",
+        "targetSha256": "738600e7ecc20c6f6b8a03783411cb4fddc9e543b0319e708a43af7471b3614c"
+      }
+    },
+    {
+      "type": "PLAN",
+      "revision": 3,
+      "path": "docs/dungeon-redesign/planning/DR-P2_PLAN.md",
+      "sha256": "71e3f059013b488ca9d80cbe5f6dbbebb61b2c70eaedb2d38b6ff56caf018d70",
+      "normalization": "lf"
+    },
+    {
+      "type": "AUDIT",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/planning/DR-P2_READINESS_AUDIT_R2.md",
+      "sha256": "18269511c6ec5a21cc6d1a13b0d0ccb22ad62f68ce022ade9db46151fa82f28d",
+      "normalization": "lf"
+    },
+    {
+      "type": "TICKET_SNAPSHOT",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/locks/DR-P2_LOCK_R1_TICKETS.json",
+      "sha256": "4430e0c51496d1cb28c4b17b5966b0ef5edf8e1e8dab53895f0a5d0b3453da55",
+      "normalization": "lf"
+    },
+    {
+      "type": "BASELINE",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/DR-P0_PLAN.md",
+      "sha256": "785809404d276b5753c1268506142d223d4bc875516bbec3d7e53a5525ceaf7a",
+      "normalization": "lf"
+    },
+    {
+      "type": "BASELINE",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/REVIEW_V1.md",
+      "sha256": "a3042a3fa81d5bd32ef2b4fc222a4296d6ed3ab4b66c3bdd5b5158255f544154",
+      "normalization": "lf"
+    },
+    {
+      "type": "BASELINE",
+      "id": "K-W",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/planning/locks/DR-P1_LOCK_R2.json",
+      "sha256": "764a734a24a6f268b9503a4aa8b8758f45c558a85e03c00c3945dca3884061a3",
+      "normalization": "lf"
+    },
+    {
+      "type": "APPROVAL",
+      "id": "DR-P1",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/evidence/DR-P1-REV2-REVIEW/ACCEPTANCE.json",
+      "sha256": "d2b6fc4c31b0d6d546fe75810138b5858c8ba936146cde8c8ffe3bd983b395c3",
+      "normalization": "lf"
+    },
+    {
+      "type": "BASELINE",
+      "id": "K-A",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/locks/DR-P3_LOCK.json",
+      "sha256": "2cfb181524f23b5c62e5190ece8101a82aff6b9bea193564e2d4545d87e9f9b5",
+      "normalization": "lf"
+    },
+    {
+      "type": "APPROVAL",
+      "id": "DR-P3",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/ACCEPTANCE.json",
+      "sha256": "522b0341d90cf5a5cb9e5a38d6d7887a2544dff9f6d6b6478caa71c8496fdad2",
+      "normalization": "lf"
+    },
+    {
+      "type": "REVIEW",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/locks/DR-P2_LOCK_REVIEW.md",
+      "sha256": "789cd46090dc3c4698e34b128c70871e738488c14d1b35c49b06a8c6a1e777c2",
+      "normalization": "lf"
+    }
+  ]
+}

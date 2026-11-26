@@ -1,0 +1,55 @@
+/* Chỉ nạp trong bản ghép để duyệt visual. */
+.dungeon-actions-fixture [data-p2-petrified]:not([data-world-overlap]) .p3-combat-face {
+  color: #e2e5ea;
+  opacity: 1;
+  filter: none;
+  text-shadow: 0 1px 2px #17191d;
+}
+
+.dungeon-actions-fixture [data-p2-petrified] .p3-combat-face::before {
+  background: var(--p2-stone-face) center / 100% 100% no-repeat;
+  border-radius: 0;
+  box-shadow: none;
+  opacity: 1;
+}
+
+.dungeon-actions-fixture [data-p2-petrified] .p3-ability-icon {
+  color: #cbd0d5;
+  opacity: 1;
+}
+
+.dungeon-actions-fixture [data-p2-petrified] .p3-ability-icon::after,
+.dungeon-actions-fixture [data-p2-petrified] .p3-auto-ring,
+.dungeon-actions-fixture [data-p2-petrified] .p3-cooldown-ring {
+  display: none;
+}
+
+[data-p2-sample-action] .p3-combat-face small {
+  font-size: 0;
+}
+
+[data-p2-sample-action] .p3-combat-face small::after {
+  content: attr(data-p2-action-caption);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dungeon-actions-fixture [data-p2-petrified] .p2-reuse-arc {
+  inset: 3px;
+  background: conic-gradient(from 253deg, #d3d7dc calc(var(--p2-reuse-left) * .6), transparent 0);
+}
+
+.p3-combat-face .p2-stone-arc {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: conic-gradient(from 253deg, #d3d7dc calc(var(--p2-stone-left) * .6), transparent 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 0);
+  pointer-events: none;
+}
+
+[data-p2-petrified] .p2-flask-key {
+  color: #e2e5ea;
+  background: #272a2f;
+  border-color: #7e848d;
+}

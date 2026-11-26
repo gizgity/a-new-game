@@ -1,0 +1,44 @@
+[
+  {
+    "event": "entry",
+    "discovered": false,
+    "gate": "locked",
+    "known": 208,
+    "version": 0
+  },
+  {
+    "event": "discovered",
+    "discovered": true,
+    "gate": "locked",
+    "known": 390,
+    "version": 0
+  },
+  {
+    "event": "injected pending",
+    "discovered": true,
+    "gate": "locked",
+    "known": 390,
+    "version": 0
+  },
+  {
+    "event": "resolved",
+    "discovered": true,
+    "gate": "open",
+    "known": 390,
+    "version": 1
+  },
+  {
+    "event": "engaged",
+    "discovered": true,
+    "gate": "engaged",
+    "known": 390,
+    "version": 2
+  },
+  {
+    "event": "injected clear",
+    "discovered": true,
+    "gate": "cleared",
+    "known": 390,
+    "version": 3
+  }
+]

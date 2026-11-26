@@ -1,0 +1,312 @@
+{
+  "browser": "Chrome/157.0.8103.80",
+  "seed": 808,
+  "cases": [
+    {
+      "name": "A6 pause keeps field and time",
+      "field": {
+        "cast": 1,
+        "center": {
+          "x": 1487.9999921875,
+          "y": 128
+        },
+        "zone": "dungeon",
+        "radius": 112,
+        "expiresAt": 254,
+        "next": 44
+      },
+      "tick": 17
+    },
+    {
+      "name": "A6 input and first pulse 1440",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "touchMode": false,
+      "start": {
+        "tick": 2,
+        "maskVersion": 0,
+        "type": "start",
+        "id": "A6",
+        "cast": 1,
+        "point": {
+          "x": 1487.9999921875,
+          "y": 128
+        }
+      },
+      "commit": {
+        "tick": 14,
+        "maskVersion": 0,
+        "type": "commit",
+        "id": "A6",
+        "cast": 1,
+        "origin": {
+          "x": 1408,
+          "y": 128
+        },
+        "zone": "dungeon",
+        "point": {
+          "x": 1487.9999921875,
+          "y": 128
+        },
+        "slot": 0,
+        "cooldownUntil": 614
+      },
+      "field": {
+        "cast": 1,
+        "center": {
+          "x": 1487.9999921875,
+          "y": 128
+        },
+        "zone": "dungeon",
+        "radius": 112,
+        "expiresAt": 254,
+        "next": 44
+      },
+      "pulse": 44,
+      "hits": []
+    },
+    {
+      "name": "A5 and A6 independent ready ticks",
+      "blast": {
+        "tick": 62,
+        "maskVersion": 0,
+        "type": "commit",
+        "id": "A5",
+        "cast": 2,
+        "origin": {
+          "x": 1408,
+          "y": 128
+        },
+        "zone": "dungeon",
+        "point": {
+          "x": 1487.9999921875,
+          "y": 128
+        },
+        "slot": 1,
+        "cooldownUntil": 482
+      },
+      "field": {
+        "tick": 14,
+        "maskVersion": 0,
+        "type": "commit",
+        "id": "A6",
+        "cast": 1,
+        "origin": {
+          "x": 1408,
+          "y": 128
+        },
+        "zone": "dungeon",
+        "point": {
+          "x": 1487.9999921875,
+          "y": 128
+        },
+        "slot": 0,
+        "cooldownUntil": 614
+      },
+      "ready": [
+        614,
+        482
+      ]
+    },
+    {
+      "name": "P3 reset clears effects and cooldowns",
+      "newToken": true,
+      "state": {
+        "field": null,
+        "totem": null,
+        "ward": null,
+        "slows": []
+      },
+      "ready": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "A6 input and first pulse 390",
+      "viewport": [
+        390,
+        844
+      ],
+      "touchMode": true,
+      "start": {
+        "tick": 7,
+        "maskVersion": 0,
+        "type": "start",
+        "id": "A6",
+        "cast": 1,
+        "point": {
+          "x": 1488,
+          "y": 128
+        }
+      },
+      "commit": {
+        "tick": 19,
+        "maskVersion": 0,
+        "type": "commit",
+        "id": "A6",
+        "cast": 1,
+        "origin": {
+          "x": 1408,
+          "y": 128
+        },
+        "zone": "dungeon",
+        "point": {
+          "x": 1488,
+          "y": 128
+        },
+        "slot": 0,
+        "cooldownUntil": 619
+      },
+      "field": {
+        "cast": 1,
+        "center": {
+          "x": 1488,
+          "y": 128
+        },
+        "zone": "dungeon",
+        "radius": 112,
+        "expiresAt": 259,
+        "next": 49
+      },
+      "pulse": 49,
+      "hits": []
+    },
+    {
+      "name": "A6 input and first pulse 844",
+      "viewport": [
+        844,
+        390
+      ],
+      "touchMode": true,
+      "start": {
+        "tick": 7,
+        "maskVersion": 0,
+        "type": "start",
+        "id": "A6",
+        "cast": 1,
+        "point": {
+          "x": 1488,
+          "y": 128
+        }
+      },
+      "commit": {
+        "tick": 19,
+        "maskVersion": 0,
+        "type": "commit",
+        "id": "A6",
+        "cast": 1,
+        "origin": {
+          "x": 1408,
+          "y": 128
+        },
+        "zone": "dungeon",
+        "point": {
+          "x": 1488,
+          "y": 128
+        },
+        "slot": 0,
+        "cooldownUntil": 619
+      },
+      "field": {
+        "cast": 1,
+        "center": {
+          "x": 1488,
+          "y": 128
+        },
+        "zone": "dungeon",
+        "radius": 112,
+        "expiresAt": 259,
+        "next": 49
+      },
+      "pulse": 49,
+      "hits": []
+    },
+    {
+      "name": "A7 immediate press, repeat ignored, expires",
+      "commit": {
+        "tick": 1,
+        "maskVersion": 0,
+        "type": "commit",
+        "id": "A7",
+        "cast": 1,
+        "origin": {
+          "x": 1408,
+          "y": 128
+        },
+        "zone": "dungeon",
+        "slot": 0,
+        "cooldownUntil": 721
+      },
+      "capacity": {
+        "owner": -1,
+        "capacity": 30,
+        "expiresAt": 181
+      },
+      "now": 183
+    },
+    {
+      "name": "A8 manual placement and projectile owner",
+      "place": {
+        "tick": 56,
+        "maskVersion": 0,
+        "type": "commit",
+        "id": "A8",
+        "cast": 1,
+        "origin": {
+          "x": 1408,
+          "y": 279.66666666666686
+        },
+        "zone": "dungeon",
+        "point": {
+          "x": 1408,
+          "y": 316.51783966877645
+        },
+        "slot": 0,
+        "cooldownUntil": 776
+      },
+      "totem": {
+        "cast": 1,
+        "center": {
+          "x": 1408,
+          "y": 316.51783966877645
+        },
+        "zone": "dungeon",
+        "direction": null,
+        "expiresAt": 356,
+        "next": 86
+      },
+      "firstShot": 86,
+      "hit": {
+        "tick": 98,
+        "fraction": 0.1675250517537212,
+        "cast": 1,
+        "emission": 1,
+        "family": "[\"p1-session-1\",1,1,false]",
+        "projectile": 0,
+        "owner": -1,
+        "source": "A8",
+        "target": 7,
+        "echo": false,
+        "hop": 0,
+        "offered": 35,
+        "damage": 35,
+        "absorbed": 0,
+        "hpBefore": 1000,
+        "hpAfter": 965
+      }
+    },
+    {
+      "name": "P1 asset isolation",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "actions": false,
+      "seed": 808
+    }
+  ],
+  "errors": []
+}

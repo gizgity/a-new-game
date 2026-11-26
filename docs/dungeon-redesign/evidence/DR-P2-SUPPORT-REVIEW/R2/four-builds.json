@@ -1,0 +1,148 @@
+{
+  "base": {
+    "hits": [
+      {
+        "target": 1,
+        "hop": 0,
+        "tick": 4
+      }
+    ],
+    "end": "hit",
+    "final": {
+      "x": 22,
+      "y": 0
+    },
+    "segments": [
+      0
+    ]
+  },
+  "pierce": {
+    "hits": [
+      {
+        "target": 1,
+        "hop": 0,
+        "tick": 4
+      },
+      {
+        "target": 2,
+        "hop": 0,
+        "tick": 8
+      },
+      {
+        "target": 3,
+        "hop": 0,
+        "tick": 12
+      }
+    ],
+    "end": "hit",
+    "final": {
+      "x": 72,
+      "y": 0
+    },
+    "segments": [
+      0
+    ]
+  },
+  "empty": {
+    "hits": [
+      {
+        "target": 1,
+        "hop": 0,
+        "tick": 4
+      }
+    ],
+    "end": "range",
+    "final": {
+      "x": 224.0000000000001,
+      "y": 0
+    },
+    "segments": [
+      0
+    ]
+  },
+  "chain": {
+    "hits": [
+      {
+        "target": 1,
+        "hop": 0,
+        "tick": 4
+      },
+      {
+        "target": 2,
+        "hop": 1,
+        "tick": 15
+      },
+      {
+        "target": 3,
+        "hop": 2,
+        "tick": 26
+      }
+    ],
+    "end": "hit",
+    "final": {
+      "x": 25.000000000000004,
+      "y": 62
+    },
+    "segments": [
+      0,
+      1,
+      2
+    ]
+  },
+  "both": {
+    "hits": [
+      {
+        "target": 1,
+        "hop": 0,
+        "tick": 4
+      },
+      {
+        "target": 2,
+        "hop": 1,
+        "tick": 15
+      },
+      {
+        "target": 3,
+        "hop": 2,
+        "tick": 26
+      },
+      {
+        "target": 4,
+        "hop": 0,
+        "tick": 32
+      },
+      {
+        "target": 5,
+        "hop": 0,
+        "tick": 36
+      }
+    ],
+    "end": "hit",
+    "final": {
+      "x": 24.999999999999964,
+      "y": 125
+    },
+    "segments": [
+      0,
+      1,
+      2
+    ]
+  },
+  "noTarget": {
+    "hits": [
+      {
+        "target": 1,
+        "hop": 0,
+        "tick": 4
+      }
+    ],
+    "end": "hit",
+    "final": {
+      "x": 22,
+      "y": 0
+    },
+    "segments": [
+      0
+    ]
+  }
+}

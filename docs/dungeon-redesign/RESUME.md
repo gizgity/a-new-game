@@ -1,10 +1,31 @@
 # Tiếp tục sau compact — Dungeon/Skill Rework
 
-## CURRENT C10 — DUNGEON-PLAN-FLOW-02 (2026-11-15)
+
+## CURRENT — SPEC-03 DONE G2 design-only (2026-11-16)
+
+[Generation/feasibility rev1](planning/specs/DR-P1_GENERATION_FEASIBILITY.md) + S1rev4/placementrev2 có precedence delta rõ. GeneratorVersion2; G1 circle fit failure giữ snapshots, PL-FIT-01 resolved **ở PROPOSED design**, không user approval/lock. Giữ pocket radius9D/count45–70/escorts/radii/weights/gap/budgets;7–10main pockets, budget repartition giữ M/O,82slot catalog/collider unions.
+
+9cases/8,714member coordinates/181gap bounds PASS, mainroute149…209.792D, gap3…5.625709D, wall clearance≥0.130911px; C07cap1750members. C00 seed808 exact encounters; C01–08 synthetic extrema có nhãn, không production P5 path claim.13PLANNED tickets chỉ dependency bindings, không execution.3targets còn NONE, P1 NOT_SPEC_READY/NOT_LOCKED; Atlas provisional/user amendment giữ nguyên. Không runtime/code/art/build/deploy/approval mới, static worksheet không runtime evidence.
+
+**ONE NEXT ACTION: user gọi $dungeon-planning next để chọn một bước, dự kiến CONCEPT-02 camera/world lanes theo G2 + game-art/visual gate; chưa thực hiện sibling.**
+
+## CONTEXT C10-P1-FLOW — migration đã hoàn tất (2026-11-16)
+
+User next đã thực hiện đúng một bước repair: plan/S1 rev3,17tickets P1 gồm SPEC-02 placement input và SPEC-03 generation/feasibility mới; [readiness](planning/DR-P1_READINESS_C10.md) và CURRENT HANDOFF có kết quả. Approval rev2 giữ snapshots nguyên bytes; rev3/interface mới PROPOSED, chưa SPEC_READY/lock/targets/runtime/acceptance. Status cuối trả DR-P1-SPEC-01/execute_task; **chưa thực hiện SPEC-01** trong lượt repair. C11/orderSource/thứ tự P0 bên dưới giữ hiệu lực, không global gate.
+
+**ONE NEXT ACTION: user gọi $dungeon-planning next lần sau để làm SPEC-01 design-only nếu selector vẫn hợp lệ; giữ R06 và ghi footage/memo thật, không làm sibling.**
+
+## CONTEXT C11 — Thứ tự lấy trực tiếp từ P0 (2026-11-16)
+
+**Ưu tiên hơn snapshot bên dưới.** DUNGEON-PLAN-FLOW-03 sửa lệch thứ tự FLOW-02: next đọc DR-P0_PLAN.md rev1 §6 và contracts §5 qua PROGRESS.orderSource (path/hash/revision/approval). Order hiện **P1→P3→P2→P4→P5→P6**, không theo số ID/vị trí array. Thiếu/sai/stale nguồn phải repair_progress kèm prompt, không fallback. C10 lock/implement/nghiệm thu theo milestone giữ nguyên.
+
+Task correction không đổi P0 hoặc tự tạo approval/lock; chỉ bind/order registry. Session C10-P1-FLOW đang sửa P1/S1/tickets/progress đồng thời: giữ edits/snapshots của session đó, đọc actual ledger để biết action hiện tại. Focused tests35PASS; dry-run ban đầu P1/repair_planning, không được tool task này execute. **NEXT ACTION: user gọi $dungeon-planning next để làm một bước được chọn theo P0.**
+
+## SNAPSHOT C10-P1-FLOW — migrate planning P1 (2026-11-16)
 
 **Ưu tiên hơn mọi snapshot bên dưới.** User làm rõ implement từng milestone; global planning/lock là agent hiểu sai. [WORKFLOW rev2](planning/WORKFLOW.md), [SPEC_LOCK milestone index](planning/SPEC_LOCK.md), [PROGRESS.json](planning/PROGRESS.json) và skill dungeon-planning next là nguồn điều khiển hiện hành. User next cho agent tự chọn/làm một bước, không phải chỉ in lời đề nghị. Status chỉ kiểm. Nếu đã biết thiếu/sai phải đưa path, prompt sửa và điều kiện đạt, ưu tiên repair; không chờ review bản thiếu.
 
-P0/P1/S1/17tickets và audit đã có giữ nguyên; archived flow/lock global ở *_R1_HISTORY.md. Initial selector ở DR-P1 / repair_planning do P1 còn legacy global prerequisites. Session này chỉ sửa tool, không thực hiện migration/child task; không tự lock hoặc nghiệm thu. User cho push branch/shutdown cuối lượt, không main/Pages hoặc stage package-lock có trước. **NEXT ACTION: session mới gọi $dungeon-planning next để làm một bước được script chọn.**
+P1 đã migrate: plan/S1 rev3, child cũ rev4,17tickets trong P1 gồm2SPEC mới; [readiness](planning/DR-P1_READINESS_C10.md). Approved rev2 giữ nguyên bytes ở *_R2_HISTORY.md; P0/audit/baseline giữ lịch sử. Planning decomposition PASS khác design closure: Atlas/placement input/route-feasibility/3targets chưa có, NOT SPEC_READY/NOT_LOCKED; không implementation/approval/push/deploy mới. **NEXT ACTION: user gọi $dungeon-planning next lần sau để làm DR-P1-SPEC-01 nếu selector còn hợp lệ; dừng sau một bước.**
 
 ---
 

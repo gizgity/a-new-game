@@ -1,0 +1,21 @@
+{
+  "milestone": "DR-P1",
+  "revision": 2,
+  "type": "SPEC_LOCK_APPROVAL",
+  "status": "APPROVED",
+  "approval": {
+    "quote": "Duyệt khóa DR-P1 rev2",
+    "date": "2026-11-19",
+    "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi trình khóa DR-P1 rev2.",
+    "scope": "DR-P1_SPEC_LOCK_REVISION_2"
+  },
+  "reviewedDraft": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P1_LOCK_R2_DRAFT.json",
+    "sha256": "e80a5badb1554c345fd640a7de37551737ba454e387334bfbed23e493a78909f",
+    "normalization": "lf"
+  },
+  "approvedArtifactSetSha256": "312b100ab17544459a34ce4691a47f34e47377424f9d918abb811a6659d335cc",
+  "artifactSetNormalization": "UTF-8 JSON.stringify reviewedDraft.artifacts, giữ thứ tự mảng và khóa",
+  "scope": "World fixture memory-only của DR-P1. Candidate generator v3, seed/replay và motion cửa Boss theo phiên bản thử được duyệt.",
+  "milestoneAcceptance": null
+}

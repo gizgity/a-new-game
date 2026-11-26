@@ -1,0 +1,689 @@
+--- a/src/game/dungeon/damageResolver.ts
++++ b/src/game/dungeon/damageResolver.ts
+@@ -75,6 +75,10 @@
+   pierce: number;
+   hops: number;
+   stopped: boolean;
++  hop: number;
++  seeking?: number;
++  seekSpeed?: number;
++  stepDistance: number;
+ };
+ type Contact = {
+   kind: 'hit';
+@@ -305,9 +309,10 @@
+       return false;
+     });
+ 
++    const turns = new Set<Projectile>();
+     const resolve = (contact: TimedContact) => {
+       const { family, projectile, fraction } = contact;
+-      if (projectile?.stopped) return;
++      if (projectile && (projectile.stopped || turns.has(projectile))) return;
+       if (contact.kind !== 'hit') {
+         this.end(contact.projectile, fraction, contact.kind, endings);
+         return;
+@@ -324,12 +329,32 @@
+         slowContacts.push(slow);
+         return;
+       }
+-      this.hit(contact, 0, frame, hits, kills, blocks);
++      this.hit(contact, projectile?.seeking !== undefined ? projectile.hop : 0, frame, hits, kills, blocks);
+       if (!projectile) return;
++      projectile.seeking = undefined;
++      projectile.seekSpeed = undefined;
++      if (family.attack.source === 'A2' && projectile.hops > 0) {
++        const next = this.chainTarget(family, contact.point, frame);
++        if (next) {
++          const swept = distance(projectile.previous, projectile.point);
++          projectile.point = contact.point;
++          projectile.seeking = next.id;
++          const speed = projectile.family.attack.projectile.speed;
++          const gap = distance(contact.point, next.point);
++          projectile.seekSpeed = Math.min(speed, Math.max(speed * .3, (gap - next.radius) / .18));
++          projectile.hops--;
++          projectile.hop++;
++          // Refund the unused part of this sweep. The new segment starts at the real impact next tick.
++          const used = distance(projectile.previous, contact.point);
++          projectile.remaining = Math.max(projectile.remaining + swept - used, gap);
++          turns.add(projectile);
++          return;
++        }
++      }
+       if (projectile.pierce > 0) {
+         projectile.pierce--;
+       } else {
+-        this.chain(contact, projectile.hops, frame, hits, kills, blocks);
++        if (family.attack.source !== 'A2') this.chain(contact, projectile.hops, frame, hits, kills, blocks);
+         this.end(projectile, fraction, 'hit', endings);
+       }
+     };
+@@ -344,10 +369,14 @@
+     endpoint.push(...contacts);
+     const lanes = this.collectLanes(frame, endpoint);
+     for (const contact of endpoint.sort(contactOrder)) resolve(contact);
+-    const paths = this.projectiles.map(({ family, index, previous, point }) => ({
+-      family: family.id, source: family.attack.source, projectile: index, from: previous, to: point,
+-      ...(this.vfxGeometry && family.echo && { echo: true }),
+-    }));
++    const paths = this.projectiles.map(projectile => {
++      const {family, index, previous, point, hop} = projectile;
++      return {
++        family: family.id, source: family.attack.source, projectile: index, from: previous, to: point,
++        ...(hop > 0 && { segment: turns.has(projectile) ? hop - 1 : hop }),
++        ...(this.vfxGeometry && family.echo && { echo: true }),
++      };
++    });
+     this.projectiles = this.projectiles.filter(projectile => !projectile.stopped).concat(spawned);
+     const playerAlive = [...actors.values()].some(actor => actor.side === 'player' && actor.hp > 0);
+     return { token: this.token, tick, hits, kills, blocks, slowContacts, families, endings, areas, lanes, paths,
+@@ -389,7 +418,7 @@
+       spawned.push({
+         family: volleyFamily, index, point: attack.origin, previous: attack.origin,
+         direction: volleyDirection(heading, halfAngle, count, index),
+-        remaining: range, pierce, hops, stopped: false,
++        remaining: range, pierce, hops, hop: 0, stepDistance: 0, stopped: false,
+       });
+     }
+   }
+@@ -413,7 +442,12 @@
+   private sweep(projectile: Projectile, frame: DamageFrame, contacts: TimedContact[], targets: Iterable<DungeonDamageActor>) {
+     const { family, point: from } = projectile;
+     const { zone, radius = 0 } = family.attack;
+-    const travel = family.attack.projectile.speed * FIXED_STEP;
++    const target = projectile.seeking === undefined ? undefined : frame.actors.get(projectile.seeking);
++    if (target && this.eligible(family, target)) {
++      const dx = target.point.x - from.x, dy = target.point.y - from.y;
++      if (dx || dy) projectile.direction = unitVector({x: dx, y: dy});
++    }
++    const travel = projectile.stepDistance = (projectile.seekSpeed ?? family.attack.projectile.speed) * FIXED_STEP;
+     const length = Math.min(travel, projectile.remaining);
+     const end = along(from, projectile.direction, length);
+     const wall = frame.queries.firstWallHit(from, end, radius, zone);
+@@ -439,25 +473,30 @@
+ 
+   private end(projectile: Projectile, fraction: number, reason: ProjectileEnd['reason'], endings: ProjectileEnd[]) {
+     projectile.stopped = true;
+-    const travel = projectile.family.attack.projectile.speed * FIXED_STEP;
++    const travel = projectile.stepDistance;
+     projectile.point = along(projectile.previous, projectile.direction, fraction * travel);
+     endings.push({ family: projectile.family.id, projectile: projectile.index, fraction, reason });
++  }
++
++  private chainTarget(family: Family, point: Point, frame: DamageFrame) {
++    let nearest: DungeonDamageActor | null = null;
++    let nearestDistance = DUNGEON_HIT.chainRange;
++    for (const actor of frame.actors.values()) {
++      if (!this.eligible(family, actor)) continue;
++      const separation = distance(point, actor.point);
++      if (separation > nearestDistance || (nearest && separation === nearestDistance && actor.id >= nearest.id) ||
++          !frame.queries.lineOfSight(point, actor.point, family.attack.zone)) continue;
++      nearest = actor;
++      nearestDistance = separation;
++    }
++    return nearest;
+   }
+ 
+   private chain(contact: Contact, budget: number, frame: DamageFrame, hits: DungeonHitEvent[], kills: DungeonKillEvent[], blocks: BlockedContact[]) {
+     const { family } = contact;
+     let point = contact.point;
+     for (let hop = 1; hop <= budget; hop++) {
+-      let nearest: DungeonDamageActor | null = null;
+-      let nearestDistance = DUNGEON_HIT.chainRange;
+-      for (const actor of frame.actors.values()) {
+-        if (!this.eligible(family, actor)) continue;
+-        const separation = distance(point, actor.point);
+-        if (separation > nearestDistance || (nearest && separation === nearestDistance && actor.id >= nearest.id) ||
+-            !frame.queries.lineOfSight(point, actor.point, family.attack.zone)) continue;
+-        nearest = actor;
+-        nearestDistance = separation;
+-      }
++      const nearest = this.chainTarget(family, point, frame);
+       if (!nearest) break;
+       this.hit({ ...contact, point, target: nearest }, hop, frame, hits, kills, blocks);
+       point = nearest.point;
+--- a/src/ui/dungeonP3.css
++++ b/src/ui/dungeonP3.css
+@@ -260,6 +260,19 @@
+ .p3-slot-sockets { display: flex; gap: 4px; padding-inline-start: 8px; }
+ .p3-slot-sockets button { flex: 1; }
+ .p3-socket .p3-glyph { display: block; margin: auto; }
++.p3-slot-title-row { display: flex; gap: 4px; }
++.p3-slot-title-row > :first-child { min-width: 0; }
++.p3-slot-title-row > :last-child { padding-inline: 8px; }
++.p3-slot-sockets .p3-socket { min-width: 0; }
++.p3-details-stats {
++  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 8px;
++  margin: 0; padding: 8px; background: #1e171e; border: 1px solid var(--p3-rule);
++}
++.p3-details-stats dd { margin: 0; color: var(--p3-gilt); font-variant-numeric: tabular-nums; }
++.p3-details-rule { padding: 7px; border-inline-start: 2px solid var(--p3-gilt); }
++.p3-equipped-card { display: flex; align-items: center; gap: 8px; padding: 7px; border: 1px solid var(--p3-rule); }
++.p3-choice-preview { display: block; color: var(--p3-gilt); }
++.p3-choice-preview .p3-stat { color: inherit; }
+ .dungeon-actions-fixture .p3-bag-item { justify-content: space-between; background: #1e171e; border: 1px solid var(--p3-rule); }
+ .p3-bag-label { display: flex; align-items: center; gap: 8px; }
+ .p3-bag-item > button { max-width: 48%; flex: none; }
+@@ -317,3 +330,79 @@
+   .p3-sheet-header { min-height: 56px; padding-block: 5px; }
+   .p3-sheet-header h2 { font-size: 23px; }
+ }
++
++/* The panel owns vertical scrolling. Its sections keep their intrinsic height on short screens. */
++.dungeon-actions-fixture .dungeon-dialog[role="dialog"] {
++  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
++  align-content: stretch;
++  gap: 0;
++}
++.p3-sheet {
++  display: flex;
++  flex-direction: column;
++  width: min(700px, 100%);
++  padding: clamp(10px, 2vw, 20px);
++  gap: 10px;
++  overscroll-behavior: contain;
++  scrollbar-width: thin;
++}
++.p3-sheet > :not(dialog) { flex: none; min-width: 0; }
++.p3-sheet, .p3-picker { line-height: 1.4; }
++.p3-sheet :where(button, span, small, b, dt, dd, h2, h3) {
++  white-space: normal; overflow-wrap: anywhere;
++}
++.p3-sheet small { font: 400 .88em/1.4 system-ui, sans-serif; }
++.p3-sheet-header {
++  min-height: 70px; padding: 10px 58px 10px 12px;
++  display: flex; flex-direction: column; justify-content: center; gap: 4px;
++}
++.p3-sheet-header small { display: block; }
++.p3-sheet .p3-tabs button, .p3-sheet .p3-locales button { padding: 6px 8px; }
++.p3-slots, .p3-bag { grid-template-columns: minmax(0, 1fr); gap: 10px; }
++.p3-slot { grid-template-columns: minmax(0, 1fr); padding: 8px; gap: 7px; }
++.p3-slot-title-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
++.p3-slot-choice { padding: 8px; }
++.p3-slot-choice > span, .p3-equipped-card > span, .p3-picker-choice > span, .p3-bag-label > span { display: grid; gap: 2px; min-width: 0; }
++.p3-slot-title-row > :only-child { grid-column: 1 / -1; }
++.p3-slot-sockets { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; padding: 0; }
++.p3-slot-sockets .p3-socket { padding: 5px 3px; }
++.p3-socket small { margin-top: 2px; font-weight: 600; }
++.dungeon-actions-fixture .p3-bag-item {
++  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
++  padding: 9px; gap: 8px;
++}
++.p3-bag-label { min-width: 0; }
++.p3-bag-item > button { max-width: 14em; padding: 6px 9px; }
++.p3-picker { width: min(400px, calc(100% - 16px)); }
++.p3-picker-header { gap: 10px; padding: 8px 12px; }
++.p3-picker-header h3 { min-width: 0; }
++.p3-picker-header button { flex: none; }
++.p3-picker-body {
++  min-height: 0; min-width: 0; grid-template-columns: minmax(0, 1fr);
++  grid-auto-rows: max-content; padding: 12px; gap: 8px; touch-action: pan-y;
++}
++.dungeon-actions-fixture .p3-picker-choice { padding: 10px 12px; gap: 12px; }
++.p3-choice-preview { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 3px; }
++.p3-choice-preview .p3-stat { padding-inline-start: 6px; border-inline-start: 2px solid #866c4f; }
++.p3-details-stats { grid-template-columns: minmax(0, 1fr) fit-content(45%); padding: 8px 12px; gap: 0 12px; }
++.p3-details-stats :is(dt,dd) { padding-block: 5px; border-bottom: 1px solid #443941; }
++.p3-details-stats dd { text-align: end; }
++.p3-equipped-card { padding: 10px; background: #222624; border-inline-start: 3px solid #9fc9b5; }
++@media (max-width: 520px) {
++  .p3-sheet { padding: 8px; }
++  .p3-sheet-header h2 { font-size: 24px; }
++  .p3-picker { width: 100%; }
++  .p3-bag-item:has([data-upgrade]) { grid-template-columns: minmax(0,1fr); }
++  .p3-bag-item [data-upgrade] { max-width: none; }
++}
++@media (max-height: 500px) and (orientation: landscape) {
++  .p3-sheet-header { min-height: 48px; padding-block: 6px; }
++  .p3-touch .p3-picker { inset: 0 0 0 auto; width: min(460px, 74vw); max-height: 100%; height: 100%; }
++}
++@media (min-width: 700px) {
++  .p3-bag:has([data-panel-focus^="details-"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  .p3-bag:has([data-panel-focus^="details-"]) .p3-bag-item { grid-template-columns: minmax(0, 1fr); }
++  .p3-bag:has([data-panel-focus^="details-"]) .p3-bag-item > button { justify-self: end; }
++}
++
++.p3-main-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+--- a/src/ui/DungeonP3Panel.ts
++++ b/src/ui/DungeonP3Panel.ts
+@@ -7,7 +7,7 @@
+   type DungeonSocket, type DungeonSupportCopy } from '../game/dungeon/build';
+ import type { DungeonFixtureRun } from '../game/dungeon/fixtureRun';
+ import { D } from '../game/dungeon/geometry';
+-import { resolveDungeonSkill, type DungeonSkillStats } from '../game/dungeon/skillStats';
++import { resolveDungeonSkill, resolveDungeonSlotStats, type DungeonSkillStats } from '../game/dungeon/skillStats';
+ import { format, itemInfo, itemName, p3Glyph, slotNames } from './DungeonP3Hud';
+ 
+ type EditPayload<T = DungeonBuildCommand> = T extends DungeonBuildCommand
+@@ -19,7 +19,7 @@
+ type BuildEditor = {
+   preview: (payload: EditPayload) => BuildPreview | null;
+   commit: (preview: BuildPreview) => void;
+-  showDelta: (parent: HTMLElement, preview: BuildPreview) => void;
++  showDelta: (parent: HTMLElement, preview: BuildPreview, onlySlot?: DungeonSlotId) => void;
+ };
+ type Picker = { dialog: HTMLDialogElement; body: HTMLElement; position: () => void };
+ type PanelRun = Pick<DungeonFixtureRun, 'state' | 'draftWindow' | 'lastError' | 'progressSnapshot' | 'claim' | 'edit' | 'nodeStats'> & {
+@@ -93,6 +93,18 @@
+     ['p3Hops', stats.volley?.hops ?? 0], ['p3Echo', Number(stats.echo)],
+   ];
+   return values;
++}
++
++function statValue(key: TranslationKey, value: number) {
++  if (key === 'p3Echo') return value ? '✓' : '–';
++  const percent = key === 'p3Slow' || key === 'p3BossSlow';
++  const number = new Intl.NumberFormat(document.documentElement.lang, {maximumFractionDigits: 2});
++  const formatted = number.format(percent ? value * 100 : value);
++  if (percent) return formatted + '%';
++  if (['p3Cadence', 'p3Cooldown', 'p3Duration', 'p3SkillWindup', 'p3SkillRecovery'].includes(key)) return format('p3Seconds', formatted);
++  if (['p3Radius', 'p3SkillRange', 'p3SkillBeam'].includes(key)) return formatted + ' D';
++  if (key === 'p3VolleySpeed') return formatted + ' D/s';
++  return formatted;
+ }
+ 
+ export class DungeonP3Panel {
+@@ -171,7 +183,7 @@
+     const header = node('header', this.sheet, 'p3-sheet-header');
+     const title = node('h2', header);
+     title.id = 'p3-panel-title';
+-    title.textContent = t(this.showBuild && kind !== 'map' ? 'p3BuildTitle' : kind === 'map' ? 'dungeonMap' :
++    title.textContent = t(this.showBuild && kind !== 'map' ? (this.showBag ? 'p3Bag' : 'p3Loadout') : kind === 'map' ? 'dungeonMap' :
+       kind === 'pause' ? 'pause' : pending?.kind === 'boss' ? 'p3DraftBoss' : 'p3DraftMid');
+     if (kind !== 'map') {
+       const pauseHint = run?.buildWindow === 'prepare' ? 'p2SkillReviewHint' : 'p3PauseHint';
+@@ -206,7 +218,13 @@
+         const tabs = node('nav', this.sheet, 'p3-tabs');
+         button(tabs, t(kind === 'pause' ? 'p3Settings' : 'p3Reward'), () => changeTab(false), 'tab-first')
+           .setAttribute('aria-current', String(!this.showBuild));
+-        button(tabs, t('p3Build'), () => changeTab(true), 'tab-build').setAttribute('aria-current', String(this.showBuild));
++        tabs.classList.add('p3-main-tabs');
++        for (const bag of [false, true]) {
++          button(tabs, t(bag ? 'p3Bag' : 'p3Loadout'), () => {
++            this.showBag = bag;
++            changeTab(true);
++          }, bag ? 'tab-bag' : 'tab-build').setAttribute('aria-current', String(this.showBuild && this.showBag === bag));
++        }
+       }
+       if (this.showBuild && run && token) this.renderBuild(run, token, () => rerender(this));
+       else if (kind === 'draft' && run && token) this.renderReward(run, token, () => rerender(this));
+@@ -268,14 +286,6 @@
+   private renderBuild(run: PanelRun, token: string, redraw: () => void) {
+     const {build, runId, nodeId} = run.state;
+     const window = run.buildWindow ?? run.draftWindow;
+-    const tabs = node('nav', this.sheet, 'p3-tabs p3-loadout-tabs');
+-    for (const showBag of [false, true]) {
+-      button(tabs, t(showBag ? 'p3Bag' : 'p3Loadout'), () => {
+-        this.showBag = showBag;
+-        this.sheet.scrollTop = 0;
+-        redraw();
+-      }, showBag ? 'tab-bag' : 'tab-loadout').setAttribute('aria-current', String(this.showBag === showBag));
+-    }
+     if (run.lastError) this.showError(run.lastError);
+     const editor: BuildEditor | null = window ? {
+       preview: payload => {
+@@ -289,30 +299,34 @@
+         if (!run.lastError) this.onEdit();
+         redraw();
+       },
+-      showDelta: (parent, preview) => {
+-        for (const slot of build.slots) this.renderDelta(parent, slot.slotId, build, preview.build, run);
++      showDelta: (parent, preview, onlySlot) => {
++        for (const slot of build.slots) {
++          if (!onlySlot || slot.slotId === onlySlot) this.renderDelta(parent, slot.slotId, build, preview.build, run, !onlySlot);
++        }
+       },
+     } : null;
+-    if (this.showBag) this.renderBag(build, editor, redraw);
+-    else this.renderSlots(build, editor);
++    if (this.showBag) this.renderBag(build, editor, redraw, run);
++    else this.renderSlots(build, editor, run);
+     if (!editor) node('p', this.sheet).textContent = t('p3ReadOnly');
+     if (!(this.kind === 'draft' && run.state.pending?.kind === 'boss')) {
+       button(this.sheet, t('resume'), this.onClose, 'resume', 'p3-primary');
+     }
+   }
+ 
+-  private renderSlots(build: DungeonBuild, editor: BuildEditor | null) {
++  private renderSlots(build: DungeonBuild, editor: BuildEditor | null, run: PanelRun) {
+     const slots = node('div', this.sheet, 'p3-slots');
+     for (const slot of build.slots) {
+       const row = node('div', slots, 'p3-slot');
+       const slotLabel = t(slotNames[slot.slotId]);
+-      const pick = button(row, '', () => {
++      const header = node('div', row, 'p3-slot-title-row');
++      const pick = button(header, '', () => {
+         if (editor) this.pickActive(pick, build, slot, editor);
+       }, slot.slotId, 'p3-slot-choice');
+       pick.disabled = !editor;
+       pick.setAttribute('aria-haspopup', 'dialog');
+       if (slot.activeId) pick.append(this.glyph(slot.activeId));
+-      caption(pick, format('p3Level', slotLabel, slot.level), slot.activeId ? itemName(slot.activeId) : t('p3Empty'));
++      caption(pick, slot.activeId ? itemName(slot.activeId) : t('p3Empty'), format('p3Level', slotLabel, slot.level));
++      if (slot.activeId) this.skillDetailsButton(header, build, slot.activeId, run, slot, 'details-' + slot.slotId);
+       const sockets = node('div', row, 'p3-slot-sockets');
+       sockets.setAttribute('aria-label', t('p3BagSupports'));
+       const count = slot.slotId === 'main' ? DUNGEON_BUILD.mainSockets : DUNGEON_BUILD.auxSockets;
+@@ -322,14 +336,72 @@
+           copy.location.slotId === slot.slotId && copy.location.socketIndex === socketIndex);
+         const socket = button(sockets, current ? '' : slot.activeId ? '+' : '–', () => {
+           if (editor && slot.activeId) this.pickSupport(socket, build, to, slot.activeId, current, editor);
++          else if (current && slot.activeId) this.openPicker(socket, itemName(slot.activeId) + ' · ' + socketLabel(to),
++            picker => this.equippedSupportCard(picker.body, current));
+         }, slot.slotId + '.' + socketIndex, 'p3-socket');
+-        socket.disabled = !editor || !slot.activeId;
++        socket.disabled = !slot.activeId || !editor && !current;
+         socket.setAttribute('aria-haspopup', 'dialog');
+         socket.setAttribute('aria-label', socketLabel(to) + ' · ' + (current ? itemName(current.supportId) : t('p3Empty')));
+-        if (current) socket.append(this.glyph(current.supportId));
++        if (current) {
++          socket.append(this.glyph(current.supportId));
++          node('small', socket).textContent = itemName(current.supportId);
++        }
+       }
+       if (!slot.activeId && editor) node('small', row).textContent = t('p3BagEquipFirst');
+     }
++  }
++
++  private equippedSupportCard(parent: HTMLElement, current: DungeonSupportCopy) {
++    const equipped = node('div', parent, 'p3-equipped-card');
++    equipped.append(this.glyph(current.supportId));
++    caption(equipped, format('p3CurrentSupport', itemName(current.supportId)), itemInfo(current.supportId));
++  }
++
++  private skillDetailsButton(parent: HTMLElement, build: DungeonBuild, id: SkillId, run: PanelRun,
++    slot: DungeonBuildSlot | undefined, key: string) {
++    const trigger = button(parent, t('p3SkillDetails'), () => {
++      const stats = slot ? resolveDungeonSlotStats(build, slot.slotId, run.nodeStats) : resolveDungeonSkill(id, 1, [], run.nodeStats);
++      if (!stats) return;
++      this.openPicker(trigger, itemName(id), picker => {
++        const body = picker.body;
++        node('strong', body).textContent = slot ? format('p3Level', t(slotNames[slot.slotId]), slot.level) :
++          format('p3Level', t('p3Reserve'), 1);
++        node('p', body).textContent = itemInfo(id);
++        const values = new Map(describe(stats));
++        values.delete('p3Damage');
++        values.set(stats.volley ? 'p3DamagePerProjectile' : id === 'A4' || id === 'A6' ? 'p3DamagePerTick' : 'p3Damage', stats.damage);
++        values.set('p3Cadence', stats.interval);
++        values.set('p3SkillRange', stats.timing.range / D);
++        values.set('p3SkillWindup', stats.timing.windup);
++        values.set('p3SkillRecovery', stats.timing.recovery);
++        values.set('p3SkillBeam', stats.beamWidth / D);
++        values.set('p3BossSlow', stats.bossSlow);
++        if (stats.volley) values.set('p3VolleySpeed', stats.volley.speed / D);
++        const list = node('dl', body, 'p3-details-stats');
++        for (const [label, value] of values) {
++          if (!value && !(stats.volley && (label === 'p3Pierce' || label === 'p3Hops'))) continue;
++          node('dt', list).textContent = t(label);
++          node('dd', list).textContent = statValue(label, value);
++        }
++        if (id === 'A2' && stats.volley) {
++          const {hops, pierce} = stats.volley;
++          const rule = hops && pierce ? format('p3ChainOrder', hops, pierce) : hops ? format('p3ChainOnly', hops) :
++            pierce ? format('p3PierceOnly', pierce) : '';
++          if (rule) node('p', body, 'p3-details-rule').textContent = rule;
++        }
++        if (!slot) return;
++        const equipped = build.copies.filter(copy => copy.location !== 'bag' && copy.location.slotId === slot.slotId);
++        if (!equipped.length) return;
++        node('strong', body).textContent = t('p3BagSupports');
++        for (const copy of equipped) {
++          const row = node('div', body, 'p3-equipped-card');
++          row.append(this.glyph(copy.supportId));
++          caption(row, itemName(copy.supportId), itemInfo(copy.supportId));
++        }
++      });
++    }, key);
++    trigger.setAttribute('aria-label', t('p3SkillDetails') + ' · ' + itemName(id));
++    trigger.setAttribute('aria-haspopup', 'dialog');
+   }
+ 
+   private openPicker(trigger: HTMLElement, title: string, render: (picker: Picker) => void) {
+@@ -441,6 +513,7 @@
+       const showChoices = () => {
+         picker.body.replaceChildren();
+         if (current) {
++          this.equippedSupportCard(picker.body, current);
+           const preview = editor.preview({kind: 'move', copyId: current.copyId, from: to, to: 'bag'});
+           if (preview) button(picker.body, format('p3Remove', itemName(current.supportId)), () => {
+             picker.dialog.close();
+@@ -473,7 +546,10 @@
+             }
+           }, copy.copyId, 'p3-picker-choice');
+           option.append(this.glyph(copy.supportId));
+-          caption(option, name, location + ' · ' + itemInfo(copy.supportId));
++          caption(option, name, location);
++          const delta = node('span', option.lastElementChild as HTMLElement, 'p3-choice-preview');
++          editor.showDelta(delta, preview, to.slotId);
++          if (delta.childElementCount) delta.setAttribute('aria-label', t('p3ChangePreview'));
+         }
+         if (!hasOptions) node('p', picker.body).textContent = t('p3NoMatchingSupports');
+         if (picker.dialog.open) {
+@@ -485,7 +561,7 @@
+     });
+   }
+ 
+-  private renderBag(build: DungeonBuild, editor: BuildEditor | null, redraw: () => void) {
++  private renderBag(build: DungeonBuild, editor: BuildEditor | null, redraw: () => void, run: PanelRun) {
+     node('strong', this.sheet).textContent = format('p3OwnedSkills', build.ownedActives.length);
+     const tabs = node('nav', this.sheet, 'p3-tabs p3-bag-tabs');
+     tabs.dataset.bagTabs = '';
+@@ -498,7 +574,8 @@
+       for (const id of build.ownedActives) {
+         const slot = build.slots.find(candidate => candidate.activeId === id);
+         const label = slot ? format('p3EquippedAt', t(slotNames[slot.slotId])) : t('p3Reserve');
+-        this.bagRow(list, id, label + ' · ' + itemInfo(id));
++        const row = this.bagRow(list, id, label + ' · ' + itemInfo(id));
++        this.skillDetailsButton(row, build, id, run, slot, 'details-' + id);
+       }
+     } else if (this.bagTab === 'supports') {
+       const stored = build.copies.filter(copy => copy.location === 'bag').length;
+@@ -553,19 +630,19 @@
+     return row;
+   }
+ 
+-  private renderDelta(parent: HTMLElement, slotId: DungeonSlotId, before: DungeonBuild, after: DungeonBuild, run: PanelRun) {
++  private renderDelta(parent: HTMLElement, slotId: DungeonSlotId, before: DungeonBuild, after: DungeonBuild, run: PanelRun,
++    showSlot = true) {
+     function stats(build: DungeonBuild) {
+       const slot = build.slots.find(slot => slot.slotId === slotId)!;
+       const supports = build.copies.filter(copy => copy.location !== 'bag' && copy.location.slotId === slotId);
+       return slot.activeId ? resolveDungeonSkill(slot.activeId, slot.level, supports.map(copy => copy.supportId), run.nodeStats) : null;
+     }
+     const oldStats = new Map(describe(stats(before))), newStats = new Map(describe(stats(after)));
+-    const number = new Intl.NumberFormat(document.documentElement.lang, {maximumFractionDigits: 2});
+     for (const key of new Set([...oldStats.keys(), ...newStats.keys()])) {
+       const old = oldStats.get(key) ?? 0, next = newStats.get(key) ?? 0;
+       if (old === next) continue;
+-      const display = (value: number) => number.format(key === 'p3Slow' ? value * 100 : value) + (key === 'p3Slow' ? '%' : '');
+-      node('small', parent, 'p3-stat').textContent = t(slotNames[slotId]) + ' · ' + t(key) + ' ' + display(old) + ' → ' + display(next);
+-    }
+-  }
+-}
++      const slotLabel = showSlot ? t(slotNames[slotId]) + ' · ' : '';
++      node('small', parent, 'p3-stat').textContent = slotLabel + t(key) + ' ' + statValue(key, old) + ' → ' + statValue(key, next);
++    }
++  }
++}
+--- a/src/i18n.ts
++++ b/src/i18n.ts
+@@ -79,7 +79,7 @@
+   p3ReadOnly: "Mở thưởng để chỉnh kỹ năng.",
+   p3Settings: "Tùy chọn",
+   p3PauseHint: "Thời gian đang dừng",
+-  p2SkillReviewHint: "Bản thử VFX · Đổi tám kỹ năng trong tab Kỹ năng",
++  p2SkillReviewHint: "Bản thử VFX · Đổi kỹ năng và hỗ trợ trong Trang bị",
+   p3Mouse: "Chuột ngắm",
+   p3Lmb: "Chuột trái",
+   p3Space: "Space",
+@@ -87,7 +87,7 @@
+   p3FlaskShort: "Bình",
+   p3Seconds: "{0} giây",
+   p3A1: "Liềm quét",
+-  p3A2: "Đạn xuyên",
++  p3A2: "Đạn tinh thạch",
+   p3A3: "Sóng xung",
+   p3A4: "Tia hội tụ",
+   p3A5: "Chấn nổ",
+@@ -95,7 +95,7 @@
+   p3A7: "Giáp hộ thân",
+   p3A8: "Trụ xuyên kích",
+   p3A1Info: "Quét cận chiến hình cung",
+-  p3A2Info: "Đạn xuyên mục tiêu",
++  p3A2Info: "Đạn cơ bản dừng ở mục tiêu đầu tiên trúng phải.",
+   p3A3Info: "Xung sát thương quanh người",
+   p3A4Info: "Duy trì tia theo hướng ngắm",
+   p3A5Info: "Nổ tại điểm ngắm",
+@@ -122,6 +122,20 @@
+   p3P9Info: "+35% sát thương · Chính: −15% nhịp · Phụ: +20% hồi chiêu · Vùng/Giáp tăng hiệu lực",
+   p3Damage: "Sát thương",
+   p3Cadence: "Chu kỳ",
++  p3SkillDetails: "Chi tiết",
++  p3SkillRange: "Tầm",
++  p3SkillWindup: "Lấy đà",
++  p3SkillRecovery: "Hồi thế",
++  p3SkillBeam: "Bề rộng tia",
++  p3BossSlow: "Làm chậm Boss",
++  p3VolleySpeed: "Tốc độ đạn",
++  p3DamagePerProjectile: "Sát thương mỗi viên",
++  p3DamagePerTick: "Sát thương mỗi nhịp",
++  p3ChainOnly: "Đạn nảy tới địch gần chưa trúng, tối đa {0} lần. Hết lượt nảy hoặc thiếu đích thì dừng.",
++  p3PierceOnly: "Đạn bay thẳng qua tối đa {0} mục tiêu và dừng ở lần trúng tiếp theo. Đạn vẫn bay nếu phía sau trống.",
++  p3ChainOrder: "Khi trúng địch, đạn đổi hướng tới kẻ địch gần chưa trúng, tối đa {0} lần. Khi hết lượt nảy hoặc thiếu đích, đạn đi tiếp theo hướng hiện tại nếu còn lượt xuyên (tối đa {1}).",
++  p3CurrentSupport: "Đang gắn · {0}",
++  p3ChangePreview: "Thay đổi khi gắn",
+   p3Cooldown: "Hồi chiêu",
+   p3Radius: "Bán kính",
+   p3Duration: "Thời lượng",
+@@ -665,7 +679,7 @@
+   p3ReadOnly: "Open a reward to edit your build.",
+   p3Settings: "Options",
+   p3PauseHint: "Time is paused",
+-  p2SkillReviewHint: "VFX playtest · Swap all eight skills in Build",
++  p2SkillReviewHint: "VFX playtest · Change skills and supports in Loadout",
+   p3Mouse: "Mouse aim",
+   p3Lmb: "LMB",
+   p3Space: "Space",
+@@ -673,7 +687,7 @@
+   p3FlaskShort: "Flask",
+   p3Seconds: "{0} s",
+   p3A1: "Cleave",
+-  p3A2: "Shot",
++  p3A2: "Crystal Bolt",
+   p3A3: "Pulse",
+   p3A4: "Fracture Ray",
+   p3A5: "Blast",
+@@ -681,7 +695,7 @@
+   p3A7: "Ward",
+   p3A8: "Turret",
+   p3A1Info: "Melee sweep in an arc",
+-  p3A2Info: "Projectile pierces targets",
++  p3A2Info: "The base bolt stops at the first enemy it hits.",
+   p3A3Info: "Damage pulse around the caster",
+   p3A4Info: "Sustain a beam toward the aim point",
+   p3A5Info: "Explosion at the aim point",
+@@ -708,6 +722,20 @@
+   p3P9Info: "+35% damage · Main: −15% rate · Aux: +20% cooldown · Stronger Field/Ward",
+   p3Damage: "Damage",
+   p3Cadence: "Interval",
++  p3SkillDetails: "Details",
++  p3SkillRange: "Range",
++  p3SkillWindup: "Windup",
++  p3SkillRecovery: "Recovery",
++  p3SkillBeam: "Beam width",
++  p3BossSlow: "Boss slow",
++  p3VolleySpeed: "Projectile speed",
++  p3DamagePerProjectile: "Damage per projectile",
++  p3DamagePerTick: "Damage per tick",
++  p3ChainOnly: "The bolt bounces to a nearby unhit enemy up to {0} times. It stops when it runs out of bounces or targets.",
++  p3PierceOnly: "The bolt flies straight through up to {0} enemies and stops on the next hit. It keeps flying through empty space.",
++  p3ChainOrder: "On hit, the projectile turns toward a nearby unhit enemy, up to {0} times. With no bounce or target available it continues forward if it can still pierce (up to {1}).",
++  p3CurrentSupport: "Equipped · {0}",
++  p3ChangePreview: "Changes on equip",
+   p3Cooldown: "Cooldown",
+   p3Radius: "Radius",
+   p3Duration: "Duration",
+--- a/src/game/dungeon/p2Run.ts
++++ b/src/game/dungeon/p2Run.ts
+@@ -60,7 +60,7 @@
+     if (!rolled.ok) throw new Error(rolled.reason);
+     if (!created.ok) throw new Error(created.reason);
+     const extraAux = rolled.build.ownedActives.includes('A7') ? 'A8' : 'A7';
+-    const build: DungeonRewardState['build'] = skillReview ? {
++    let build: DungeonRewardState['build'] = skillReview ? {
+       ...rolled.build,
+       ownedActives: Object.keys(DUNGEON_EFFECTS) as SkillId[],
+       copies: [...rolled.build.copies, ...(Object.keys(DUNGEON_SUPPORT) as SupportId[])
+@@ -68,6 +68,17 @@
+         .map(supportId => ({ copyId: 'review:' + supportId, supportId, location: 'bag' as const }))],
+       slots: rolled.build.slots.map(slot => slot.slotId === 'sub2' ? { ...slot, activeId: extraAux } : slot),
+     } : rolled.build;
++    const presets: Partial<Record<string, SupportId[]>> = {base: [], chain: ['P3'], pierce: ['P2'], both: ['P3', 'P2']};
++    const preset = skillReview ? presets[new URLSearchParams(location.search).get('loadout') ?? ''] : undefined;
++    if (Array.isArray(preset)) {
++      const presetCopies = build.copies.map(copy => {
++        const index = preset.indexOf(copy.supportId);
++        if (index >= 0) return { ...copy, location: {slotId: 'main' as const, socketIndex: index} };
++        return copy.location !== 'bag' && copy.location.slotId === 'main' ? {...copy, location: 'bag' as const} : copy;
++      });
++      build = {...build, copies: presetCopies, slots: build.slots.map(slot =>
++        slot.slotId === 'main' ? {...slot, activeId: 'A2'} : slot)};
++    }
+     this.encounter = created.encounter;
+     this.nodeStats = resolveDungeonNodeStats(modifiers);
+     this.player = { id: -1, role: 'player', side: 'player', zone: 'dungeon', point: layout.entry, hp: this.nodeStats.maxHP, radius: PLAYER_RADIUS };
+--- a/src/game/dungeon/p2SkillVfx.ts
++++ b/src/game/dungeon/p2SkillVfx.ts
+@@ -82,7 +82,8 @@
+     for (const path of batch.paths) {
+       if (path.source !== 'A2' && path.source !== 'A8') continue;
+       const key = `${path.family}:${path.projectile}`;
+-      const from = this.flights.get(key)?.trail ?? path.from;
++      const last = this.flights.get(key);
++      const from = last && (last.segment ?? 0) === (path.segment ?? 0) ? last.trail : path.from;
+       const dx = path.to.x - from.x, dy = path.to.y - from.y;
+       const ratio = maxTrail / Math.hypot(dx, dy);
+       const trail = ratio < 1 ? { x: path.to.x - dx * ratio, y: path.to.y - dy * ratio } : from;
+@@ -94,7 +95,7 @@
+     this.flights = flights;
+     for (const hit of batch.hits) {
+       if (hit.owner !== player.id || !hit.point || hit.projectile === null || hit.damage + hit.absorbed <= 0) continue;
+-      if (hit.hop === 0) {
++      if (hit.hop === 0 || hit.source === 'A2') {
+         const path = hit.source === 'A2' && batch.paths.find(candidate =>
+           candidate.family === hit.family && candidate.projectile === hit.projectile);
+         const direction = path ? { x: path.to.x - path.from.x, y: path.to.y - path.from.y } : undefined;
+--- a/src/game/dungeon/p2SkillVfxView.ts
++++ b/src/game/dungeon/p2SkillVfxView.ts
+@@ -187,7 +187,7 @@
+           Math.min(1, width * q / 20), .96, Math.atan2(dy, dx), detailDepth);
+       }
+     }
+-    for (const { trail, to, source, echo } of frame.flights) {
++    for (const { trail, to, source, echo, segment } of frame.flights) {
+       if (!near(to, 46)) continue;
+       const start = project(trail), end = project(to);
+       const dx = end.x - start.x, dy = end.y - start.y;
+@@ -202,8 +202,9 @@
+         this.sprite('a8-amber', { x: end.x - dx * tail, y: end.y - dy * tail }, width / w, .84,
+           .95 * strength, Math.atan2(dy, dx), detailDepth);
+       } else {
+-        this.sprite('a2-bolt', end, Math.min(1, length / 39), 1, strength, Math.atan2(dy, dx),
+-          detailDepth, 0xffffff, p2A2Texture);
++        const width = segment ? Math.max(.48, Math.min(1, length / 39)) : Math.min(1, length / 39);
++        this.sprite('a2-bolt', end, width, segment ? 1.24 : 1, strength, Math.atan2(dy, dx),
++          detailDepth, segment ? 0x85ffdc : 0xffffff, p2A2Texture);
+       }
+     }
+     for (let i = this.used; i < this.sprites.length; i++) this.sprites[i].setVisible(false);
+--- a/src/game/dungeon/skillStats.ts
++++ b/src/game/dungeon/skillStats.ts
+@@ -90,7 +90,7 @@
+   const projectile = skill === 'A2' || skill === 'A8';
+   const buckets: DungeonSkillBuckets = {
+     damage: node.damage, rate: node.rate, size: node.size, cooldown: node.cooldown, duration: node.duration,
+-    projectiles: projectile ? 1 + node.projectiles : 0, pierce: skill === 'A2' ? 1 : 0, hops: 0,
++    projectiles: projectile ? 1 + node.projectiles : 0, pierce: 0, hops: 0,
+     shield: 0, slow: 0,
+   };
+   // Apply in catalog order so equip order cannot change floating-point sums.

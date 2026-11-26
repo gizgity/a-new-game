@@ -1,0 +1,190 @@
+{
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/157.0.8103.80",
+    "revision": "@5cb0fce6746acfc926045c45b23d811d479c49b9",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "jsVersion": "15.7.112.43"
+  },
+  "baseline": "dc16744",
+  "sourceMode": "Vite local + injected pose diagnostics",
+  "layouts": [],
+  "corners": [
+    {
+      "id": "M320",
+      "name": "NW",
+      "point": {
+        "x": 1144,
+        "y": 376
+      },
+      "projected": {
+        "x": 43.99999999999994,
+        "y": 232
+      },
+      "playerRect": {
+        "x": 38.65624999999994,
+        "y": 213.59375,
+        "width": 17.8125,
+        "height": 23.75
+      },
+      "playRect": {
+        "x": 8,
+        "y": 196,
+        "width": 304,
+        "height": 364
+      },
+      "zoom": 0.59375,
+      "walls": [
+        0.18,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gateAlpha": 1,
+      "guard": {
+        "wallDepth": 200,
+        "playerDepth": 400
+      },
+      "visibleSprites": 129
+    },
+    {
+      "id": "M320",
+      "name": "NE",
+      "point": {
+        "x": 1672,
+        "y": 376
+      },
+      "projected": {
+        "x": 276.00000000000006,
+        "y": 232
+      },
+      "playerRect": {
+        "x": 270.65625000000006,
+        "y": 213.59375,
+        "width": 17.8125,
+        "height": 23.75
+      },
+      "playRect": {
+        "x": 8,
+        "y": 196,
+        "width": 304,
+        "height": 364
+      },
+      "zoom": 0.59375,
+      "walls": [
+        1,
+        1,
+        0.18,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gateAlpha": 1,
+      "guard": {
+        "wallDepth": 200,
+        "playerDepth": 400
+      },
+      "visibleSprites": 129
+    },
+    {
+      "id": "M320",
+      "name": "SW",
+      "point": {
+        "x": 1144,
+        "y": 904
+      },
+      "projected": {
+        "x": 43.99999999999994,
+        "y": 524
+      },
+      "playerRect": {
+        "x": 38.65624999999994,
+        "y": 505.59375,
+        "width": 17.8125,
+        "height": 23.75
+      },
+      "playRect": {
+        "x": 8,
+        "y": 196,
+        "width": 304,
+        "height": 364
+      },
+      "zoom": 0.59375,
+      "walls": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.18,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gateAlpha": 1,
+      "guard": {
+        "wallDepth": 200,
+        "playerDepth": 400
+      },
+      "visibleSprites": 104
+    },
+    {
+      "id": "M320",
+      "name": "SE",
+      "point": {
+        "x": 1672,
+        "y": 904
+      },
+      "projected": {
+        "x": 276.00000000000006,
+        "y": 524
+      },
+      "playerRect": {
+        "x": 270.65625000000006,
+        "y": 505.59375,
+        "width": 17.8125,
+        "height": 23.75
+      },
+      "playRect": {
+        "x": 8,
+        "y": 196,
+        "width": 304,
+        "height": 364
+      },
+      "zoom": 0.59375,
+      "walls": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.18,
+        1,
+        1,
+        1
+      ],
+      "gateAlpha": 1,
+      "guard": {
+        "wallDepth": 200,
+        "playerDepth": 400
+      },
+      "visibleSprites": 104
+    }
+  ],
+  "smoke": [],
+  "errors": []
+}

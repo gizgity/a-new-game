@@ -2,12 +2,10 @@
 
 Parent milestone: DR-P1
 Kind: CODE
-Status: PLANNED
-Revision: 3 · 2026-11-15 — chỉ sửa metadata approval theo DR-P0-VERIFY-01, giữ yêu cầu/deps/AC rev2.
-Session assignment: NONE — chỉ tạo ticket trong planning DR-P1, chưa được giao execution.
-Source: R06/R11/R12 V1 tại cc6f54c, approval C09; chi tiết mới [S1 rev2](../specs/DR-P1_WORLD.md) **APPROVED — PLANNING ONLY**; S1 §3/5–8/10.
-Lock binding: DR-LOCK-01 rev0 **NOT_LOCKED**
-Execution card: NONE — dùng [A-H2](../../../combat-v2/TASK_CARD_TEMPLATE.md) khi được giao execution; ticket không cấp APPROVED FOR IMPLEMENTATION.
+Status: DONE
+Revision: 7 · 2026-11-19
+Execution card: [A-H2 rev1](../../../combat-v2/tasks/DR-P1-CODE-07.md).
+Lock: DR-P1 rev1, user “Duyệt khóa DR-P1 rev1” ngày 2026-11-17. [Ticket planning rev6](./DR-P1-CODE-07_R6_HISTORY.md).
 
 ## Intent và scope
 
@@ -19,8 +17,8 @@ Giữ nguyên: baseline approved ngoài đúng scope S1; không sửa Bible/DDR/
 
 ## Dependencies và thứ tự
 
-Spec dependencies: S1 locked; K-X seed/entry/error/isolation boundary và K-U shell/input flush contract finalized.
-Artifact/task dependencies: CODE-01…06 + approved3targets+ART kit; global lock/session assignment. World movement không chờ P2 combat runtime; Dash thật chờ P3 action adapter và verify phải ghi NOT CHECKED nếu chưa có.
+Spec dependencies: S1 locked; S1§10 W-I03/05/06 memory-only entry/error/isolation/shell/input flush được khóa P1.
+Artifact/task dependencies: CODE-01…06 + approved3targets+ART kit; lock P1/session assignment. World movement không chờ P2 combat runtime; Dash thật chờ P3 action adapter và verify phải ghi NOT CHECKED nếu chưa có.
 Input binding: ArenaScene lifecycle, TouchControls.sample/reset, main.ts memory fixture guard, progression current keys audit; branch default phải giữ baseline.
 Output: Entry world memory-only theo approved routing (URL parameter cụ thể chốt tại execution card), map definition/session/camera/minimap/environment wired, no production save reads/writes.
 Downstream: [plan§5–6](../DR-P1_PLAN.md#5-task-inventory-và-dependencies); chỉ consumer đúng hợp đồng/target được review, không tự kích hoạt.
@@ -43,32 +41,22 @@ Playable boundary: chỉ entry rework/fixture được giao sau lock; production
 
 Approved ENV/CAMERA/MINIMAP targets bắt buộc, world fixture là renderer actual; screenshot không thay user playtest. UI chỉ affordances đã approved cho world scope/K-U.
 Audio: N/A — P1 không đổi audio; event consumers future thuộc P6.
-Baseline source/provenance/approved scope và hashes: [plan§2](../DR-P1_PLAN.md#2-audit-sourceassets). Ref version mới/target approval: **NONE** hiện tại.
+Baseline source/provenance/approved scope và hashes: [plan§2](../DR-P1_PLAN.md#2-audit-sourceassets). Ref versions/approval: DR-ENV-T01 PACK-V1, DR-CAMERA-T01 V7, DR-MINIMAP-T01 PACK-V1 đã duyệt design/visual; exact bindings theo lockrev1. Runtime/production acceptance NONE.
 Concept/task có visual dùng game-art; concept không runtime asset. UI text qua t(key) cả vi/en; action hold-release/cancel/fresh-press theo K-A/K-U, không suy từ hình.
 
 ## Acceptance và evidence
 
-- [ ] AC1: Touch joystick/WASD vào map808, đi main/optional/gate không xuyên wall; camera/minimap real state, no legacy attack/draft/deadline side effects.
-- [ ] AC2: Pause→resume/blur/rotate/resize/exit/reentry fresh input/no accumulated time/no listener leaks.
-- [ ] AC3: Invalid world giữ entry error t(key), retry same identity, default accepted arena/save bytes không đổi.
-- [ ] AC4: No CODE before global lock, no hidden prototype/art production hoặc handoff claim Boss/combat đã đạt.
+- [x] AC1: Touch joystick/WASD vào map DR-WORLD-808-G2, đi main/optional/gate không xuyên wall; camera/minimap real state, no legacy attack/draft/deadline side effects.
+- [x] AC2: Pause→resume/blur/rotate/resize/exit/reentry fresh input/no accumulated time/no listener leaks.
+- [x] AC3: Invalid world giữ entry error t(key), retry same identity, default accepted arena/save bytes không đổi.
+- [x] AC4: No CODE before lock P1, no hidden prototype/art production hoặc handoff claim Boss/combat đã đạt.
 
 Verify plan: Typecheck/build + focused entry isolation/lifecycle; browser touch390/keyboard1440 normalworld flow, no writes accepted keys; full camera matrix VERIFY-02.
 Evidence cần có: Entry procedure/URL thực/code+spec hashes, storage spies/pre-post digests, screenshots/clip tại evidence/CODE-07.
 Coverage chưa kiểm: runtime dungeon/real-device/iOS/Safari/latency/FPS/human feel NOT CHECKED cho tới evidence thật; báo cáo docs không tự đóng các coverage này.
 
-## Readiness và approval
+## Kết quả
 
-Blocking TBD / closure: Global lock/K-X/K-U/contracts/targets/code deps thiếu; URL routing chưa chọn là implementation detail trước card, không blocking design TBD.
-Spec ready audit: **NOT SPEC_READY**; xem plan§7 và SPEC_LOCK, không tự trình lock P1 tách khỏi release.
-Approved spec/ref revisions: R06/R11/R12 baseline Design V1/C09; P0 plan rev1 approved planning. P1 plan/S1 rev2 APPROVED — PLANNING ONLY qua user “y”,2026-11-15 (binding tại đầu plan);3targets vẫn NONE, S1 chưa SPEC_READY/global lock. Ticket rev3 chỉ sửa metadata, chưa user approval mới; không nâng quyền execution.
-Global lock: DR-LOCK-01 rev0 NOT_LOCKED.
-Execution authorized: NO — cần session assignment riêng; CODE/ART còn cần global lock valid và approved spec/target.
-STOP nếu: thiếu quyền/task/dependency/target revision, ref không mở được, lock STALE/NOT_LOCKED khi CODE/ART, hoặc phải thay scope để PASS. Vẫn có thể bàn giao planning độc lập đã được giao.
+Đường vào `?playtest=dungeon-p1` nối Phaser, camera, input, fog và cửa Boss. Chrome headless có trace di chuyển và pause/resume/blur/resize/reset ở 390×844 touch và 1440×1000 keyboard, cùng ba ca cửa dùng progress injected đã ghi nhãn. Seed lỗi và retry giữ nguyên lỗi, không có session active. Không có lệnh đọc/ghi hai khóa save trong fixture. Hỗ trợ SHA-256 khi môi trường HTTP LAN thiếu SubtleCrypto với cùng digest canonical. 311/311 tests, typecheck và build PASS.
 
-## Kết quả hiện tại
-
-Changed files / commit / evidence execution: NONE — file này chỉ planning.
-Technical runtime / visual / user playtest: **NOT CHECKED / NONE / NONE**.
-NEXT ACTION: DỪNG; chờ đủ lock/deps và user giao CODE-07.
-
+[Bằng chứng](../evidence/CODE-07/flows.json). NEXT ACTION: DR-P1-VERIFY-01 — đối chiếu world/queries/lifecycle S1.

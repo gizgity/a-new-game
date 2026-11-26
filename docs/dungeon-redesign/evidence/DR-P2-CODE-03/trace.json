@@ -1,0 +1,543 @@
+{
+  "ticket": "DR-P2-CODE-03",
+  "revision": 1,
+  "spec": "DR-P2 Encounters rev3",
+  "command": "npm test",
+  "cases": [
+    {
+      "case": "cones",
+      "seed": null,
+      "rows": [
+        {
+          "role": "grunt",
+          "miss": false,
+          "due": 26,
+          "shape": {
+            "kind": "cone",
+            "radius": 57.6,
+            "halfAngle": 0.7853981633974483
+          },
+          "hp": 90,
+          "recoveryUntil": 40,
+          "family": "[\"pack-combat\",1,0,false]"
+        },
+        {
+          "role": "grunt",
+          "miss": true,
+          "due": 26,
+          "shape": {
+            "kind": "cone",
+            "radius": 57.6,
+            "halfAngle": 0.7853981633974483
+          },
+          "hp": 100,
+          "recoveryUntil": 40,
+          "family": "[\"pack-combat\",1,0,false]"
+        },
+        {
+          "role": "bulwark",
+          "miss": false,
+          "due": 45,
+          "shape": {
+            "kind": "cone",
+            "radius": 89.6,
+            "halfAngle": 0.8726646259971648
+          },
+          "hp": 90,
+          "recoveryUntil": 90,
+          "family": "[\"pack-combat\",1,0,false]"
+        },
+        {
+          "role": "bulwark",
+          "miss": true,
+          "due": 45,
+          "shape": {
+            "kind": "cone",
+            "radius": 89.6,
+            "halfAngle": 0.8726646259971648
+          },
+          "hp": 100,
+          "recoveryUntil": 90,
+          "family": "[\"pack-combat\",1,0,false]"
+        }
+      ]
+    },
+    {
+      "case": "volatile",
+      "seed": null,
+      "rows": [
+        {
+          "mode": "before",
+          "heroHP": 100,
+          "kill": {
+            "killId": "[\"pack-combat\",2]",
+            "tick": 51,
+            "target": 2,
+            "cast": 2,
+            "family": "[\"pack-combat\",2,0,false]",
+            "source": "test",
+            "owner": 0,
+            "role": "volatile",
+            "rarity": "white",
+            "add": false
+          },
+          "terminal": null,
+          "fraction": 0.5
+        },
+        {
+          "mode": "endpoint",
+          "heroHP": 90,
+          "kill": null,
+          "terminal": {
+            "token": "pack-combat",
+            "tick": 51,
+            "zone": "dungeon",
+            "target": 2,
+            "attackId": 1,
+            "kind": "selfDetonated",
+            "owner": null
+          },
+          "fraction": 1
+        },
+        {
+          "mode": "miss",
+          "heroHP": 100,
+          "kill": null,
+          "terminal": {
+            "token": "pack-combat",
+            "tick": 51,
+            "zone": "dungeon",
+            "target": 2,
+            "attackId": 1,
+            "kind": "selfDetonated",
+            "owner": null
+          },
+          "fraction": null
+        }
+      ]
+    },
+    {
+      "case": "simultaneous",
+      "seed": null,
+      "tick": 26,
+      "kills": [
+        {
+          "killId": "[\"pack-combat\",1]",
+          "tick": 26,
+          "target": 1,
+          "cast": 1,
+          "family": "[\"pack-combat\",1,0,false]",
+          "source": "test",
+          "owner": 0,
+          "role": "grunt",
+          "rarity": "white",
+          "add": false
+        },
+        {
+          "killId": "[\"pack-combat\",0]",
+          "tick": 26,
+          "target": 0,
+          "cast": 2,
+          "family": "[\"pack-combat\",2,0,false]",
+          "source": "grunt",
+          "owner": 1,
+          "role": "player",
+          "rarity": null,
+          "add": false
+        }
+      ],
+      "families": [
+        {
+          "id": "[\"pack-combat\",1,0,false]",
+          "cast": 1,
+          "emission": 0,
+          "echo": false
+        },
+        {
+          "id": "[\"pack-combat\",2,0,false]",
+          "cast": 2,
+          "emission": 0,
+          "echo": false
+        }
+      ]
+    },
+    {
+      "case": "archerWall",
+      "seed": null,
+      "cue": {
+        "key": "archer",
+        "slot": "ranged",
+        "origin": {
+          "x": 200,
+          "y": 200
+        },
+        "direction": {
+          "x": 1,
+          "y": 0
+        },
+        "shape": {
+          "kind": "volley",
+          "range": 224
+        },
+        "actorId": 1,
+        "attackId": 1,
+        "zone": "dungeon",
+        "startTick": 0,
+        "commitTick": 39,
+        "phase": "windup",
+        "projectile": {
+          "range": 224,
+          "radius": 3.2,
+          "speed": 224,
+          "count": 1,
+          "halfAngle": 0.20943951023931953
+        }
+      },
+      "ended": 92,
+      "paths": [
+        {
+          "family": "[\"pack-combat\",1,0,false]",
+          "source": "archer",
+          "projectile": 0,
+          "from": {
+            "x": 394.13333333333367,
+            "y": 200
+          },
+          "to": {
+            "x": 396.79,
+            "y": 200
+          }
+        }
+      ],
+      "endings": [
+        {
+          "family": "[\"pack-combat\",1,0,false]",
+          "projectile": 0,
+          "fraction": 0.7116071428570562,
+          "reason": "wall"
+        }
+      ]
+    },
+    {
+      "case": "wallTie",
+      "seed": null,
+      "fraction": 0.2,
+      "radii": [
+        3
+      ]
+    },
+    {
+      "case": "spinesAndMarks",
+      "seed": null,
+      "spines": {
+        "range": 224,
+        "radius": 3.2,
+        "speed": 291.2,
+        "count": 6,
+        "halfAngle": 0.41887902047863906
+      },
+      "volleyHits": [
+        {
+          "tick": 54,
+          "fraction": 0.3602426492108776,
+          "cast": 1,
+          "emission": 0,
+          "family": "[\"pack-combat\",1,0,false]",
+          "projectile": 2,
+          "owner": 1,
+          "source": "spines",
+          "target": 0,
+          "echo": false,
+          "hop": 0,
+          "offered": 5,
+          "damage": 5,
+          "absorbed": 0,
+          "hpBefore": 100,
+          "hpAfter": 95
+        }
+      ],
+      "spread": [
+        -0.41887902047864145,
+        -0.25132741228718647,
+        -0.08377580409572846,
+        0.08377580409572846,
+        0.25132741228718647,
+        0.41887902047864145
+      ],
+      "centers": [
+        {
+          "x": 350,
+          "y": 200
+        },
+        {
+          "x": 350,
+          "y": 240
+        },
+        {
+          "x": 350,
+          "y": 160
+        }
+      ],
+      "markHits": [
+        {
+          "tick": 60,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 1,
+          "family": "[\"pack-combat\",1,1,false]",
+          "projectile": null,
+          "owner": 1,
+          "source": "delayedMarks",
+          "target": 0,
+          "echo": false,
+          "hop": 0,
+          "offered": 5,
+          "damage": 5,
+          "absorbed": 0,
+          "hpBefore": 100,
+          "hpAfter": 95
+        }
+      ],
+      "ready": [
+        348,
+        360
+      ]
+    },
+    {
+      "case": "snare",
+      "seed": null,
+      "rows": [
+        {
+          "stepIn": 48,
+          "expires": 138,
+          "lastLane": 107,
+          "hp": 90,
+          "width": 24,
+          "length": 103.99000000000001
+        },
+        {
+          "stepIn": 107,
+          "expires": 197,
+          "lastLane": 107,
+          "hp": 100,
+          "width": 24,
+          "length": 103.99000000000001
+        },
+        {
+          "stepIn": 108,
+          "expires": null,
+          "lastLane": 107,
+          "hp": 100,
+          "width": 24,
+          "length": 103.99000000000001
+        }
+      ]
+    },
+    {
+      "case": "guard",
+      "seed": null,
+      "phases": [
+        65,
+        100,
+        65
+      ],
+      "idleDamage": [
+        50,
+        100,
+        80
+      ],
+      "windupDamage": 100,
+      "commit": [
+        {
+          "tick": 165,
+          "fraction": 1,
+          "cast": 5,
+          "emission": 0,
+          "family": "[\"pack-combat\",5,0,false]",
+          "projectile": null,
+          "owner": 1,
+          "source": "bulwark",
+          "target": 0,
+          "echo": false,
+          "hop": 0,
+          "offered": 10,
+          "damage": 10,
+          "absorbed": 0,
+          "hpBefore": 100,
+          "hpAfter": 90
+        },
+        {
+          "tick": 165,
+          "fraction": 1,
+          "cast": 6,
+          "emission": 0,
+          "family": "[\"pack-combat\",6,0,false]",
+          "projectile": null,
+          "owner": 0,
+          "source": "test",
+          "target": 1,
+          "echo": false,
+          "hop": 0,
+          "offered": 200,
+          "damage": 150,
+          "absorbed": 0,
+          "hpBefore": 150,
+          "hpAfter": 0
+        },
+        {
+          "tick": 165,
+          "fraction": 1,
+          "cast": 7,
+          "emission": 0,
+          "family": "[\"pack-combat\",7,0,false]",
+          "projectile": null,
+          "owner": 0,
+          "source": "test",
+          "target": 2,
+          "echo": false,
+          "hop": 0,
+          "offered": 100,
+          "damage": 100,
+          "absorbed": 0,
+          "hpBefore": 320,
+          "hpAfter": 220
+        }
+      ],
+      "auraEnd": 165
+    },
+    {
+      "case": "protection",
+      "seed": null,
+      "dash": [
+        {
+          "target": 0,
+          "owner": 1,
+          "family": "[\"pack-combat\",2,0,false]",
+          "fraction": 1,
+          "reason": "perfectDash"
+        },
+        {
+          "target": 0,
+          "owner": 1,
+          "family": "[\"pack-combat\",3,0,false]",
+          "fraction": 1,
+          "reason": "dash"
+        }
+      ],
+      "dashTail": [
+        {
+          "target": 0,
+          "owner": 1,
+          "family": "[\"pack-combat\",5,0,false]",
+          "fraction": 0.5,
+          "reason": "dash"
+        }
+      ],
+      "wardHit": {
+        "tick": 11,
+        "fraction": 1,
+        "cast": 6,
+        "emission": 0,
+        "family": "[\"pack-combat\",6,0,false]",
+        "projectile": null,
+        "owner": 1,
+        "source": "test",
+        "target": 0,
+        "echo": false,
+        "hop": 0,
+        "offered": 10,
+        "damage": 6,
+        "absorbed": 4,
+        "hpBefore": 100,
+        "hpAfter": 94
+      },
+      "deadline": {
+        "tick": 50,
+        "blocks": [
+          {
+            "target": 0,
+            "owner": 1,
+            "family": "[\"pack-combat\",7,0,false]",
+            "fraction": 0.5,
+            "reason": "postHit"
+          }
+        ],
+        "hit": {
+          "tick": 50,
+          "fraction": 1,
+          "cast": 8,
+          "emission": 0,
+          "family": "[\"pack-combat\",8,0,false]",
+          "projectile": null,
+          "owner": 1,
+          "source": "test",
+          "target": 0,
+          "echo": false,
+          "hop": 0,
+          "offered": 10,
+          "damage": 10,
+          "absorbed": 0,
+          "hpBefore": 94,
+          "hpAfter": 84
+        }
+      }
+    },
+    {
+      "case": "lockedWorldGate",
+      "seed": 808,
+      "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+      "commits": [
+        [
+          26,
+          3,
+          "grunt"
+        ],
+        [
+          26,
+          4,
+          "grunt"
+        ],
+        [
+          32,
+          16,
+          "grunt"
+        ],
+        [
+          39,
+          1,
+          "archer"
+        ],
+        [
+          39,
+          11,
+          "archer"
+        ],
+        [
+          39,
+          17,
+          "archer"
+        ],
+        [
+          39,
+          18,
+          "archer"
+        ]
+      ],
+      "hp": 95,
+      "projectilesBefore": 3,
+      "cancelled": [
+        17,
+        9,
+        10,
+        16,
+        11,
+        8,
+        12,
+        13,
+        15,
+        14
+      ],
+      "maskVersion": 2
+    }
+  ]
+}

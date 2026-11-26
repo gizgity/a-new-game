@@ -1,0 +1,73 @@
+{
+  "primary": [
+    {
+      "variant": 1,
+      "caseId": "C01",
+      "seed": 200,
+      "mode": "branch",
+      "transform": 3,
+      "source": "architecture-1-c01.png",
+      "worldRoot": [
+        640,
+        5088
+      ],
+      "imageRoot": [
+        576,
+        672
+      ],
+      "sourceSize": [
+        1152,
+        1248
+      ],
+      "pixelScale": 1.5,
+      "worldOrigin": [
+        256,
+        4576
+      ]
+    },
+    {
+      "variant": 2,
+      "caseId": "C08",
+      "seed": 904,
+      "mode": "loop",
+      "transform": 5,
+      "source": "architecture-2.png",
+      "worldRoot": [
+        640,
+        640
+      ],
+      "imageRoot": [
+        576,
+        672
+      ],
+      "sourceSize": [
+        1152,
+        1248
+      ],
+      "pixelScale": 1.5,
+      "binding": "Rigid translation only: entry/M01/first connector geometry congruent; no bitmap rotation/mirror or camera change."
+    },
+    {
+      "variant": 3,
+      "caseId": "C00",
+      "seed": 808,
+      "mode": "loop",
+      "transform": 1,
+      "source": "architecture-3.png",
+      "worldRoot": [
+        1408,
+        640
+      ],
+      "imageRoot": [
+        576,
+        672
+      ],
+      "sourceSize": [
+        1152,
+        1248
+      ],
+      "pixelScale": 1.5
+    }
+  ],
+  "source": "Existing SPEC03 ledger and member coordinates; C01/C08 explicitly synthetic worked fixtures, not full RNG/natural-run acceptance. C00 exact encounters but geometry isolation. Artwork does not change graph/count/roster."
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Phản hồi trúng đòn · P2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10131a;color:#f6efdd;font:16px/1.45 system-ui,sans-serif}main{max-width:1500px;margin:auto;padding:16px}h1{font-size:1.35rem;margin:0}p{margin:4px 0 12px;color:#c9c3bb}section{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin:8px 0 12px}label{display:grid;gap:3px;color:#d4ccbd;font-size:.84rem}select,button{background:#252a34;color:#fff4d9;border:1px solid #78716a;border-radius:4px;padding:6px;font:inherit;min-height:38px}figure{margin:0;overflow:auto;background:#080b11;text-align:center}img{display:block;margin:auto;max-width:100%;height:auto}figcaption{color:#d9d1c7;margin:6px 0}button{cursor:pointer}@media(max-width:600px){main{padding:8px}section{gap:6px}h1{font-size:1.15rem}label{font-size:.78rem}figure{margin-inline:-8px}}
+</style>
+<main>
+<h1>Phản hồi trúng đòn · Mẫu 1</h1>
+<p>Mẫu chuyển động ghép trên khung hình P2. Cảnh đứng yên để xem riêng khoảnh khắc mất máu.</p>
+<section>
+<label>Tình huống<select id="event"><option value="slice">Chém trúng quái</option><option value="playerHit">Nhân vật trúng đòn</option><option value="blast">Nổ giữa 16 quái</option></select></label>
+<label>Khung hình<select id="device"><option value="M390">390 × 844</option><option value="M320">320 × 640</option><option value="L844">844 × 390</option><option value="D1440">1440 × 1000</option></select></label>
+<label>So sánh<select id="mode"><option value="">Mẫu mới</option><option value="-before">Bản đang chơi</option></select></label>
+<button id="replay" type="button">Xem lại</button>
+</section>
+<figure><img id="shot" alt=""><figcaption id="caption"></figcaption></figure>
+</main>
+<script>
+const eventSelect=document.getElementById('event'),device=document.getElementById('device'),mode=document.getElementById('mode'),shot=document.getElementById('shot');
+const captions={slice:'Cùng nhát chém, hai quái mất 108 HP và bốn quái còn 60 HP bị hạ.',playerHit:'Nhân vật trúng đạn và mất 9,6 HP. Hãy nhìn phần giáp ở giữa bầy.',blast:'Một cú nổ hạ 16 quái. Số trên mỗi con là 45 hoặc 60 HP.'};
+device.value=innerWidth>=1000?'D1440':innerWidth>innerHeight?'L844':innerWidth<=320?'M320':'M390';
+function render(replay=false){
+  const dense=eventSelect.value==='blast';
+  if(dense)device.value='M390';
+  device.disabled=dense;
+  const file=device.value+'-'+eventSelect.value+mode.value+'.webp';
+  shot.src=file+(replay?'?replay='+Date.now():'');
+  shot.alt=mode.selectedOptions[0].text+' · '+eventSelect.selectedOptions[0].text;
+  document.getElementById('caption').textContent=captions[eventSelect.value];
+}
+for(const el of [eventSelect,device,mode])el.addEventListener('change',()=>render());
+document.getElementById('replay').addEventListener('click',()=>render(true));
+render();
+</script>
+</html>

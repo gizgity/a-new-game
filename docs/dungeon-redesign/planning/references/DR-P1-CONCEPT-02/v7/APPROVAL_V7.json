@@ -1,0 +1,64 @@
+{
+  "task_id": "DR-P1-CONCEPT-02",
+  "ref_id": "DR-CAMERA-T01",
+  "target_version": "DR-CAMERA-T01-V7",
+  "revision": 1,
+  "type": "TARGET",
+  "status": "APPROVED_DESIGN_VISUAL_ONLY",
+  "approval": {
+    "quote": "Duyệt CAMERA-T01 V7 cùng C2rev1/Addendumrev1 — chỉ design/visual",
+    "date": "2026-11-16",
+    "source": "Hội thoại task hiện tại, user xác nhận trực tiếp sau review CAMERA-T01 V7; không có permalink.",
+    "scope": "DESIGN_VISUAL_ONLY"
+  },
+  "approvedArtifacts": [
+    {
+      "path": "docs/dungeon-redesign/planning/specs/DR-P1_CAMERA_PROPOSAL.md",
+      "sha256": "759d26c990984330a234f9f38188c3ae061ef29537a4a5dacf04e9771c681bf4",
+      "normalization": "lf",
+      "revision": 1
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v7/C2_ADDENDUM_V7.md",
+      "sha256": "baf7a1fa8de5c14cf994c00c588bdac77026740b0deeb684b3d231145525272c",
+      "normalization": "lf",
+      "revision": 1
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v7/manifest-v7.json",
+      "sha256": "7c275e42f1ec531c761691a36d4e3ecd6da22df16426cd3188d2504f64cc6636",
+      "normalization": "lf",
+      "revision": 7
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v7/REVIEW.md",
+      "sha256": "403ae98f72a9856c66261c093c6e6a806c819b3f44c1021769ecb606a3416a88",
+      "normalization": "lf",
+      "revision": 1
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v7/audit-v7.json",
+      "sha256": "89abd273db2a21ca7c5c189981a60f7dadcc334bd7628c499241ffe59b3f6c40",
+      "normalization": "lf",
+      "revision": 7
+    }
+  ],
+  "binding": "Camera/layout C2: q=.75, uniform billboard, inverse, lanes, scale, fixed anchors/occlusion và cue priority trên enemy bodies/environment, dưới Player. Manifest V7 ràng buộc source/PNG/geometry đúng version.",
+  "supersedes": {
+    "scope": "Design camera S1§7 uniform projection/zoom/transform và W-I05 lane theo C2§1; explicit cue order theo Addendumrev1. Không sửa bytes S1 hoặc history.",
+    "unaffected": "G2 geometry, collider, roster/count/coords, RNG, gameplay/balance, Art Bible/DDR và các approval ngoài scope."
+  },
+  "source": "Hồ sơ V7 trong approvedArtifacts và manifest nguyên bytes. Nhãn PROPOSED/approval NONE trong package/cardrev7 là snapshot trước approval; record này bổ sung trạng thái hiện hành, không sửa lịch sử.",
+  "view_context": "Static composite camera study 8 layouts, full storyboard/foreground/crowd color-gray; baseline khác world/tick, không runtime A/B.",
+  "must_not_infer": [
+    "ENV-T01 hoặc MINIMAP-T01 approval",
+    "P1 spec lock hoặc milestone acceptance",
+    "Production/integration authorization",
+    "Runtime/input/motion/fade/device/FPS/playtest acceptance",
+    "Body exposure/cue pixel metrics là ngưỡng nghiệm thu được duyệt"
+  ],
+  "productionAuthorization": false,
+  "milestoneLock": "NOT_LOCKED",
+  "playtest": "NOT_CHECKED",
+  "consumerImpact": "CONCEPT-01 dùng camera target này; tự trình ENV dimensions/fade contract và revalidate nếu vượt camera stress envelope. CONCEPT-03 dùng slot đã duyệt. CODE/VERIFY sau milestone lock đối chiếu actual với target; không tự chạy consumers."
+}

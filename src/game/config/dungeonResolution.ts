@@ -1,0 +1,103 @@
+import type { AuxId, MainId } from '../dungeon/actions.js';
+import { D } from '../dungeon/geometry.js';
+
+export type SkillId = MainId | AuxId;
+
+type EffectBase = {
+  damage: number;
+  radius?: number;
+  beamWidth?: number;
+  interval?: number;
+  duration?: number;
+  durationLimit?: number;
+};
+
+export const DUNGEON_EFFECTS: Record<SkillId, EffectBase> = {
+  A1: { damage: 80, radius: 3.2 * D },
+  A2: { damage: 75 },
+  A3: { damage: 60, radius: 3.2 * D },
+  A4: { damage: 16, beamWidth: 0.7 * D },
+  A5: { damage: 240, radius: 3 * D },
+  A6: { damage: 8, radius: 3.5 * D, interval: 0.5, duration: 4, durationLimit: 8 },
+  A7: { damage: 0, duration: 3, durationLimit: 6 },
+  A8: { damage: 35, interval: 0.5, duration: 5, durationLimit: 8 },
+};
+
+export const DUNGEON_SUPPORT = {
+  P1: ['A2', 'A8'],
+  P2: ['A2', 'A8'],
+  P3: ['A2', 'A8'],
+  P4: ['A1', 'A3', 'A4', 'A5', 'A6'],
+  P5: ['A1', 'A2', 'A3', 'A5'],
+  P6: ['A6', 'A7', 'A8'],
+  P7: ['A1', 'A2', 'A3', 'A4', 'A8'],
+  P8: ['A5', 'A6', 'A7', 'A8'],
+  P9: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8'],
+} as const satisfies Record<string, readonly SkillId[]>;
+export type SupportId = keyof typeof DUNGEON_SUPPORT;
+
+export type DungeonSkillBuckets = {
+  damage: number; rate: number; size: number; cooldown: number; duration: number;
+  projectiles: number; pierce: number; hops: number; shield: number; slow: number;
+};
+type BucketChanges = Partial<DungeonSkillBuckets>;
+type SupportChanges = Readonly<{
+  all?: BucketChanges;
+  main?: BucketChanges;
+  aux?: BucketChanges;
+  skills?: Partial<Record<SkillId, BucketChanges>>;
+}>;
+
+export const DUNGEON_SUPPORT_CHANGES: Record<SupportId, SupportChanges> = {
+  P1: { all: { projectiles: 2, damage: -0.40 } },
+  P2: { all: { pierce: 2, damage: -0.10 } },
+  P3: { all: { hops: 2, damage: -0.25 } },
+  P4: { all: { size: 0.25, damage: -0.15 }, skills: { A6: { slow: -0.05 } } },
+  P5: { main: { rate: -0.20 }, aux: { cooldown: 0.20 } },
+  P6: { all: { duration: 0.50, cooldown: 0.15 } },
+  P7: { all: { rate: 0.25, damage: -0.10 } },
+  P8: { all: { cooldown: -0.25, damage: -0.10 }, skills: { A6: { slow: -0.05 }, A7: { shield: -0.10 } } },
+  P9: { all: { damage: 0.35 }, main: { rate: -0.15 }, aux: { cooldown: 0.20 },
+    skills: { A6: { slow: 0.15 }, A7: { shield: 0.25 } } },
+};
+
+export const DUNGEON_NODE_CAPS = {
+  B01: 120, B02: 40, B03: 30, B04: 25, B05: 60, B06: 20, B07: 25, B08: 50,
+  B09: 2, B10: 30, D01: 75, D02: 40, D03: 25, D04: 2, D05: 25, D09: 30, D10: 35, D11: 25, D12: 30,
+} as const;
+
+export const DUNGEON_CAPS = {
+  damageMin: 0.25, damageMax: 3, rateMin: -0.30, rateMax: 0.75, size: 0.60, duration: 0.60, cooldownMin: 0.50,
+  projectiles: 5, pierce: 5, hops: 3, shield: 0.60, slow: 0.60, bossSlow: 0.20, bossSlowFactor: 0.35,
+  flaskHealMin: 0.70, flaskHealMax: 1.25, flaskChargeMin: 0.65, flaskChargeMax: 1.50,
+} as const;
+
+export const DUNGEON_HIT = {
+  sweepHalfAngle: 75 * Math.PI / 180,
+  projectileSpeed: 12 * D, projectileRange: 7 * D, fanHalfAngle: Math.PI / 15,
+  chainRange: 4 * D, echoDelay: 0.18, echoDamage: 0.40,
+} as const;
+
+export const DUNGEON_LEVEL = {
+  damage: [1, 1.20, 1.45, 1.70, 2],
+  shield: [0.30, 0.35, 0.40, 0.45, 0.50],
+  slow: [0.35, 0.40, 0.45, 0.50, 0.55],
+} as const;
+
+// DR-P3 Rewards rev1. Upgrade costs are indexed by current level minus one.
+export const DUNGEON_BUILD = {
+  mainSockets: 3, auxSockets: 2, upgradeCosts: [2, 4, 6, 8], salvageShards: 2,
+} as const;
+
+export const DUNGEON_REWARDS = {
+  initialActives: ['A1', 'A2', 'A5', 'A7'], initialSupports: ['P4', 'P7', 'P8', 'P9'], finalDepth: 9,
+} as const satisfies { initialActives: readonly SkillId[]; initialSupports: readonly SupportId[]; finalDepth: number };
+
+export const DUNGEON_SCALING = {
+  monsterHP: [1, 1.08, 1.16, 1.26, 1.38, 1.52, 1.68, 1.88, 2.10],
+  monsterDamage: [1, 1.03, 1.06, 1.10, 1.15, 1.20, 1.25, 1.30, 1.35],
+  bossHP: [1, 1.25, 1.55, 1.90, 2.30, 2.75, 3.25, 3.80],
+  bossDamage: [1, 1.05, 1.10, 1.15, 1.20, 1.25, 1.30, 1.35],
+  ascensionHP: [1, 1.12, 1.26, 1.42, 1.60],
+  ascensionDamage: [1, 1.08, 1.18, 1.28, 1.40],
+} as const;

@@ -1,0 +1,2467 @@
+{
+  "scope": "Design fixtures; use existing world queries, not production rev2 or device playtest.",
+  "count": 72,
+  "gateArtChecks": 288,
+  "minimapLaneChecks": 288,
+  "shortestRun": 64,
+  "corridorCSS": [
+    2.313253012048193,
+    3.0476190476190474
+  ],
+  "errors": [],
+  "cases": [
+    {
+      "caseId": "C00",
+      "seed": 808,
+      "direction": 0,
+      "orientation": "E",
+      "maskIdentity": "f35f69639c58992e41296abd16c08a461f02fd8328be2fbb4822e2fd57748680",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-E.png",
+        "ENV-08-open-E.png",
+        "ENV-08-engaged-E.png",
+        "ENV-08-cleared-E.png"
+      ],
+      "world": {
+        "width": 6048,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 72,
+      "innerCorners": 72,
+      "floorCellCSS": 0.25396825396825395,
+      "corridorCSS": 3.0476190476190474,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 7932,
+        "eligible-undiscovered": 236,
+        "open": 8135,
+        "engaged": 8264,
+        "cleared": 8264,
+        "reload": 236,
+        "branch": 6154
+      }
+    },
+    {
+      "caseId": "C00",
+      "seed": 808,
+      "direction": 1,
+      "orientation": "N",
+      "maskIdentity": "f35f69639c58992e41296abd16c08a461f02fd8328be2fbb4822e2fd57748680",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-N.png",
+        "ENV-08-open-N.png",
+        "ENV-08-engaged-N.png",
+        "ENV-08-cleared-N.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 6048
+      },
+      "minRun": 64,
+      "outerCorners": 72,
+      "innerCorners": 72,
+      "floorCellCSS": 0.25396825396825395,
+      "corridorCSS": 3.0476190476190474,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 7932,
+        "eligible-undiscovered": 236,
+        "open": 8124,
+        "engaged": 8264,
+        "cleared": 8264,
+        "reload": 236,
+        "branch": 5816
+      }
+    },
+    {
+      "caseId": "C00",
+      "seed": 808,
+      "direction": 2,
+      "orientation": "W",
+      "maskIdentity": "f35f69639c58992e41296abd16c08a461f02fd8328be2fbb4822e2fd57748680",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-W.png",
+        "ENV-08-open-W.png",
+        "ENV-08-engaged-W.png",
+        "ENV-08-cleared-W.png"
+      ],
+      "world": {
+        "width": 6048,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 72,
+      "innerCorners": 72,
+      "floorCellCSS": 0.25396825396825395,
+      "corridorCSS": 3.0476190476190474,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 7932,
+        "eligible-undiscovered": 236,
+        "open": 8101,
+        "engaged": 8264,
+        "cleared": 8264,
+        "reload": 236,
+        "branch": 5791
+      }
+    },
+    {
+      "caseId": "C00",
+      "seed": 808,
+      "direction": 3,
+      "orientation": "S",
+      "maskIdentity": "f35f69639c58992e41296abd16c08a461f02fd8328be2fbb4822e2fd57748680",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-S.png",
+        "ENV-08-open-S.png",
+        "ENV-08-engaged-S.png",
+        "ENV-08-cleared-S.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 6048
+      },
+      "minRun": 64,
+      "outerCorners": 72,
+      "innerCorners": 72,
+      "floorCellCSS": 0.25396825396825395,
+      "corridorCSS": 3.0476190476190474,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 7932,
+        "eligible-undiscovered": 236,
+        "open": 8147,
+        "engaged": 8264,
+        "cleared": 8264,
+        "reload": 236,
+        "branch": 6170
+      }
+    },
+    {
+      "caseId": "C00",
+      "seed": 808,
+      "direction": 4,
+      "orientation": "W",
+      "maskIdentity": "f35f69639c58992e41296abd16c08a461f02fd8328be2fbb4822e2fd57748680",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-W.png",
+        "ENV-08-open-W.png",
+        "ENV-08-engaged-W.png",
+        "ENV-08-cleared-W.png"
+      ],
+      "world": {
+        "width": 6048,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 72,
+      "innerCorners": 72,
+      "floorCellCSS": 0.25396825396825395,
+      "corridorCSS": 3.0476190476190474,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C00",
+      "seed": 808,
+      "direction": 5,
+      "orientation": "N",
+      "maskIdentity": "f35f69639c58992e41296abd16c08a461f02fd8328be2fbb4822e2fd57748680",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-N.png",
+        "ENV-08-open-N.png",
+        "ENV-08-engaged-N.png",
+        "ENV-08-cleared-N.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 6048
+      },
+      "minRun": 64,
+      "outerCorners": 72,
+      "innerCorners": 72,
+      "floorCellCSS": 0.25396825396825395,
+      "corridorCSS": 3.0476190476190474,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C00",
+      "seed": 808,
+      "direction": 6,
+      "orientation": "E",
+      "maskIdentity": "f35f69639c58992e41296abd16c08a461f02fd8328be2fbb4822e2fd57748680",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-E.png",
+        "ENV-08-open-E.png",
+        "ENV-08-engaged-E.png",
+        "ENV-08-cleared-E.png"
+      ],
+      "world": {
+        "width": 6048,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 72,
+      "innerCorners": 72,
+      "floorCellCSS": 0.25396825396825395,
+      "corridorCSS": 3.0476190476190474,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C00",
+      "seed": 808,
+      "direction": 7,
+      "orientation": "S",
+      "maskIdentity": "f35f69639c58992e41296abd16c08a461f02fd8328be2fbb4822e2fd57748680",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-S.png",
+        "ENV-08-open-S.png",
+        "ENV-08-engaged-S.png",
+        "ENV-08-cleared-S.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 6048
+      },
+      "minRun": 64,
+      "outerCorners": 72,
+      "innerCorners": 72,
+      "floorCellCSS": 0.25396825396825395,
+      "corridorCSS": 3.0476190476190474,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C01",
+      "seed": 200,
+      "direction": 0,
+      "orientation": "E",
+      "maskIdentity": "ef8caeb62ffb94ebb14d4d978b41f9acda81cd90b4071be0104141adb851b7ce",
+      "variant": 1,
+      "placements": [
+        "ENV-08-locked-E.png",
+        "ENV-08-open-E.png",
+        "ENV-08-engaged-E.png",
+        "ENV-08-cleared-E.png"
+      ],
+      "world": {
+        "width": 6048,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 76,
+      "innerCorners": 72,
+      "floorCellCSS": 0.25396825396825395,
+      "corridorCSS": 3.0476190476190474,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C01",
+      "seed": 200,
+      "direction": 1,
+      "orientation": "N",
+      "maskIdentity": "ef8caeb62ffb94ebb14d4d978b41f9acda81cd90b4071be0104141adb851b7ce",
+      "variant": 1,
+      "placements": [
+        "ENV-08-locked-N.png",
+        "ENV-08-open-N.png",
+        "ENV-08-engaged-N.png",
+        "ENV-08-cleared-N.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 6048
+      },
+      "minRun": 64,
+      "outerCorners": 76,
+      "innerCorners": 72,
+      "floorCellCSS": 0.25396825396825395,
+      "corridorCSS": 3.0476190476190474,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C01",
+      "seed": 200,
+      "direction": 2,
+      "orientation": "W",
+      "maskIdentity": "ef8caeb62ffb94ebb14d4d978b41f9acda81cd90b4071be0104141adb851b7ce",
+      "variant": 1,
+      "placements": [
+        "ENV-08-locked-W.png",
+        "ENV-08-open-W.png",
+        "ENV-08-engaged-W.png",
+        "ENV-08-cleared-W.png"
+      ],
+      "world": {
+        "width": 6048,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 76,
+      "innerCorners": 72,
+      "floorCellCSS": 0.25396825396825395,
+      "corridorCSS": 3.0476190476190474,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C01",
+      "seed": 200,
+      "direction": 3,
+      "orientation": "S",
+      "maskIdentity": "ef8caeb62ffb94ebb14d4d978b41f9acda81cd90b4071be0104141adb851b7ce",
+      "variant": 1,
+      "placements": [
+        "ENV-08-locked-S.png",
+        "ENV-08-open-S.png",
+        "ENV-08-engaged-S.png",
+        "ENV-08-cleared-S.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 6048
+      },
+      "minRun": 64,
+      "outerCorners": 76,
+      "innerCorners": 72,
+      "floorCellCSS": 0.25396825396825395,
+      "corridorCSS": 3.0476190476190474,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C01",
+      "seed": 200,
+      "direction": 4,
+      "orientation": "W",
+      "maskIdentity": "ef8caeb62ffb94ebb14d4d978b41f9acda81cd90b4071be0104141adb851b7ce",
+      "variant": 1,
+      "placements": [
+        "ENV-08-locked-W.png",
+        "ENV-08-open-W.png",
+        "ENV-08-engaged-W.png",
+        "ENV-08-cleared-W.png"
+      ],
+      "world": {
+        "width": 6048,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 76,
+      "innerCorners": 72,
+      "floorCellCSS": 0.25396825396825395,
+      "corridorCSS": 3.0476190476190474,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C01",
+      "seed": 200,
+      "direction": 5,
+      "orientation": "N",
+      "maskIdentity": "ef8caeb62ffb94ebb14d4d978b41f9acda81cd90b4071be0104141adb851b7ce",
+      "variant": 1,
+      "placements": [
+        "ENV-08-locked-N.png",
+        "ENV-08-open-N.png",
+        "ENV-08-engaged-N.png",
+        "ENV-08-cleared-N.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 6048
+      },
+      "minRun": 64,
+      "outerCorners": 76,
+      "innerCorners": 72,
+      "floorCellCSS": 0.25396825396825395,
+      "corridorCSS": 3.0476190476190474,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C01",
+      "seed": 200,
+      "direction": 6,
+      "orientation": "E",
+      "maskIdentity": "ef8caeb62ffb94ebb14d4d978b41f9acda81cd90b4071be0104141adb851b7ce",
+      "variant": 1,
+      "placements": [
+        "ENV-08-locked-E.png",
+        "ENV-08-open-E.png",
+        "ENV-08-engaged-E.png",
+        "ENV-08-cleared-E.png"
+      ],
+      "world": {
+        "width": 6048,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 76,
+      "innerCorners": 72,
+      "floorCellCSS": 0.25396825396825395,
+      "corridorCSS": 3.0476190476190474,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C01",
+      "seed": 200,
+      "direction": 7,
+      "orientation": "S",
+      "maskIdentity": "ef8caeb62ffb94ebb14d4d978b41f9acda81cd90b4071be0104141adb851b7ce",
+      "variant": 1,
+      "placements": [
+        "ENV-08-locked-S.png",
+        "ENV-08-open-S.png",
+        "ENV-08-engaged-S.png",
+        "ENV-08-cleared-S.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 6048
+      },
+      "minRun": 64,
+      "outerCorners": 76,
+      "innerCorners": 72,
+      "floorCellCSS": 0.25396825396825395,
+      "corridorCSS": 3.0476190476190474,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C02",
+      "seed": 304,
+      "direction": 0,
+      "orientation": "E",
+      "maskIdentity": "0125d2bf45b3d52ef86e746232395ba034389e1a445e921da110e3be559c1320",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-E.png",
+        "ENV-08-open-E.png",
+        "ENV-08-engaged-E.png",
+        "ENV-08-cleared-E.png"
+      ],
+      "world": {
+        "width": 6688,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 77,
+      "innerCorners": 77,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C02",
+      "seed": 304,
+      "direction": 1,
+      "orientation": "N",
+      "maskIdentity": "0125d2bf45b3d52ef86e746232395ba034389e1a445e921da110e3be559c1320",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-N.png",
+        "ENV-08-open-N.png",
+        "ENV-08-engaged-N.png",
+        "ENV-08-cleared-N.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 6688
+      },
+      "minRun": 64,
+      "outerCorners": 77,
+      "innerCorners": 77,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C02",
+      "seed": 304,
+      "direction": 2,
+      "orientation": "W",
+      "maskIdentity": "0125d2bf45b3d52ef86e746232395ba034389e1a445e921da110e3be559c1320",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-W.png",
+        "ENV-08-open-W.png",
+        "ENV-08-engaged-W.png",
+        "ENV-08-cleared-W.png"
+      ],
+      "world": {
+        "width": 6688,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 77,
+      "innerCorners": 77,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C02",
+      "seed": 304,
+      "direction": 3,
+      "orientation": "S",
+      "maskIdentity": "0125d2bf45b3d52ef86e746232395ba034389e1a445e921da110e3be559c1320",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-S.png",
+        "ENV-08-open-S.png",
+        "ENV-08-engaged-S.png",
+        "ENV-08-cleared-S.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 6688
+      },
+      "minRun": 64,
+      "outerCorners": 77,
+      "innerCorners": 77,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C02",
+      "seed": 304,
+      "direction": 4,
+      "orientation": "W",
+      "maskIdentity": "0125d2bf45b3d52ef86e746232395ba034389e1a445e921da110e3be559c1320",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-W.png",
+        "ENV-08-open-W.png",
+        "ENV-08-engaged-W.png",
+        "ENV-08-cleared-W.png"
+      ],
+      "world": {
+        "width": 6688,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 77,
+      "innerCorners": 77,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C02",
+      "seed": 304,
+      "direction": 5,
+      "orientation": "N",
+      "maskIdentity": "0125d2bf45b3d52ef86e746232395ba034389e1a445e921da110e3be559c1320",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-N.png",
+        "ENV-08-open-N.png",
+        "ENV-08-engaged-N.png",
+        "ENV-08-cleared-N.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 6688
+      },
+      "minRun": 64,
+      "outerCorners": 77,
+      "innerCorners": 77,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C02",
+      "seed": 304,
+      "direction": 6,
+      "orientation": "E",
+      "maskIdentity": "0125d2bf45b3d52ef86e746232395ba034389e1a445e921da110e3be559c1320",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-E.png",
+        "ENV-08-open-E.png",
+        "ENV-08-engaged-E.png",
+        "ENV-08-cleared-E.png"
+      ],
+      "world": {
+        "width": 6688,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 77,
+      "innerCorners": 77,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C02",
+      "seed": 304,
+      "direction": 7,
+      "orientation": "S",
+      "maskIdentity": "0125d2bf45b3d52ef86e746232395ba034389e1a445e921da110e3be559c1320",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-S.png",
+        "ENV-08-open-S.png",
+        "ENV-08-engaged-S.png",
+        "ENV-08-cleared-S.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 6688
+      },
+      "minRun": 64,
+      "outerCorners": 77,
+      "innerCorners": 77,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C03",
+      "seed": 412,
+      "direction": 0,
+      "orientation": "E",
+      "maskIdentity": "7b534094b09ca51a1dccc6b3df34a42195d2a13f02018f798a37616f33cf576d",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-E.png",
+        "ENV-08-open-E.png",
+        "ENV-08-engaged-E.png",
+        "ENV-08-cleared-E.png"
+      ],
+      "world": {
+        "width": 6688,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 75,
+      "innerCorners": 75,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C03",
+      "seed": 412,
+      "direction": 1,
+      "orientation": "N",
+      "maskIdentity": "7b534094b09ca51a1dccc6b3df34a42195d2a13f02018f798a37616f33cf576d",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-N.png",
+        "ENV-08-open-N.png",
+        "ENV-08-engaged-N.png",
+        "ENV-08-cleared-N.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 6688
+      },
+      "minRun": 64,
+      "outerCorners": 75,
+      "innerCorners": 75,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C03",
+      "seed": 412,
+      "direction": 2,
+      "orientation": "W",
+      "maskIdentity": "7b534094b09ca51a1dccc6b3df34a42195d2a13f02018f798a37616f33cf576d",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-W.png",
+        "ENV-08-open-W.png",
+        "ENV-08-engaged-W.png",
+        "ENV-08-cleared-W.png"
+      ],
+      "world": {
+        "width": 6688,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 75,
+      "innerCorners": 75,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C03",
+      "seed": 412,
+      "direction": 3,
+      "orientation": "S",
+      "maskIdentity": "7b534094b09ca51a1dccc6b3df34a42195d2a13f02018f798a37616f33cf576d",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-S.png",
+        "ENV-08-open-S.png",
+        "ENV-08-engaged-S.png",
+        "ENV-08-cleared-S.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 6688
+      },
+      "minRun": 64,
+      "outerCorners": 75,
+      "innerCorners": 75,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C03",
+      "seed": 412,
+      "direction": 4,
+      "orientation": "W",
+      "maskIdentity": "7b534094b09ca51a1dccc6b3df34a42195d2a13f02018f798a37616f33cf576d",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-W.png",
+        "ENV-08-open-W.png",
+        "ENV-08-engaged-W.png",
+        "ENV-08-cleared-W.png"
+      ],
+      "world": {
+        "width": 6688,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 75,
+      "innerCorners": 75,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C03",
+      "seed": 412,
+      "direction": 5,
+      "orientation": "N",
+      "maskIdentity": "7b534094b09ca51a1dccc6b3df34a42195d2a13f02018f798a37616f33cf576d",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-N.png",
+        "ENV-08-open-N.png",
+        "ENV-08-engaged-N.png",
+        "ENV-08-cleared-N.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 6688
+      },
+      "minRun": 64,
+      "outerCorners": 75,
+      "innerCorners": 75,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C03",
+      "seed": 412,
+      "direction": 6,
+      "orientation": "E",
+      "maskIdentity": "7b534094b09ca51a1dccc6b3df34a42195d2a13f02018f798a37616f33cf576d",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-E.png",
+        "ENV-08-open-E.png",
+        "ENV-08-engaged-E.png",
+        "ENV-08-cleared-E.png"
+      ],
+      "world": {
+        "width": 6688,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 75,
+      "innerCorners": 75,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C03",
+      "seed": 412,
+      "direction": 7,
+      "orientation": "S",
+      "maskIdentity": "7b534094b09ca51a1dccc6b3df34a42195d2a13f02018f798a37616f33cf576d",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-S.png",
+        "ENV-08-open-S.png",
+        "ENV-08-engaged-S.png",
+        "ENV-08-cleared-S.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 6688
+      },
+      "minRun": 64,
+      "outerCorners": 75,
+      "innerCorners": 75,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C04",
+      "seed": 501,
+      "direction": 0,
+      "orientation": "E",
+      "maskIdentity": "71210697d3c49a4156d92d0007f8f38554de63a87c95885cc965a66ff6f47854",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-E.png",
+        "ENV-08-open-E.png",
+        "ENV-08-engaged-E.png",
+        "ENV-08-cleared-E.png"
+      ],
+      "world": {
+        "width": 7328,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 84,
+      "innerCorners": 80,
+      "floorCellCSS": 0.2096069868995633,
+      "corridorCSS": 2.5152838427947595,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C04",
+      "seed": 501,
+      "direction": 1,
+      "orientation": "N",
+      "maskIdentity": "71210697d3c49a4156d92d0007f8f38554de63a87c95885cc965a66ff6f47854",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-N.png",
+        "ENV-08-open-N.png",
+        "ENV-08-engaged-N.png",
+        "ENV-08-cleared-N.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 7328
+      },
+      "minRun": 64,
+      "outerCorners": 84,
+      "innerCorners": 80,
+      "floorCellCSS": 0.2096069868995633,
+      "corridorCSS": 2.5152838427947595,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C04",
+      "seed": 501,
+      "direction": 2,
+      "orientation": "W",
+      "maskIdentity": "71210697d3c49a4156d92d0007f8f38554de63a87c95885cc965a66ff6f47854",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-W.png",
+        "ENV-08-open-W.png",
+        "ENV-08-engaged-W.png",
+        "ENV-08-cleared-W.png"
+      ],
+      "world": {
+        "width": 7328,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 84,
+      "innerCorners": 80,
+      "floorCellCSS": 0.2096069868995633,
+      "corridorCSS": 2.5152838427947595,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C04",
+      "seed": 501,
+      "direction": 3,
+      "orientation": "S",
+      "maskIdentity": "71210697d3c49a4156d92d0007f8f38554de63a87c95885cc965a66ff6f47854",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-S.png",
+        "ENV-08-open-S.png",
+        "ENV-08-engaged-S.png",
+        "ENV-08-cleared-S.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 7328
+      },
+      "minRun": 64,
+      "outerCorners": 84,
+      "innerCorners": 80,
+      "floorCellCSS": 0.2096069868995633,
+      "corridorCSS": 2.5152838427947595,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C04",
+      "seed": 501,
+      "direction": 4,
+      "orientation": "W",
+      "maskIdentity": "71210697d3c49a4156d92d0007f8f38554de63a87c95885cc965a66ff6f47854",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-W.png",
+        "ENV-08-open-W.png",
+        "ENV-08-engaged-W.png",
+        "ENV-08-cleared-W.png"
+      ],
+      "world": {
+        "width": 7328,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 84,
+      "innerCorners": 80,
+      "floorCellCSS": 0.2096069868995633,
+      "corridorCSS": 2.5152838427947595,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C04",
+      "seed": 501,
+      "direction": 5,
+      "orientation": "N",
+      "maskIdentity": "71210697d3c49a4156d92d0007f8f38554de63a87c95885cc965a66ff6f47854",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-N.png",
+        "ENV-08-open-N.png",
+        "ENV-08-engaged-N.png",
+        "ENV-08-cleared-N.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 7328
+      },
+      "minRun": 64,
+      "outerCorners": 84,
+      "innerCorners": 80,
+      "floorCellCSS": 0.2096069868995633,
+      "corridorCSS": 2.5152838427947595,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C04",
+      "seed": 501,
+      "direction": 6,
+      "orientation": "E",
+      "maskIdentity": "71210697d3c49a4156d92d0007f8f38554de63a87c95885cc965a66ff6f47854",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-E.png",
+        "ENV-08-open-E.png",
+        "ENV-08-engaged-E.png",
+        "ENV-08-cleared-E.png"
+      ],
+      "world": {
+        "width": 7328,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 84,
+      "innerCorners": 80,
+      "floorCellCSS": 0.2096069868995633,
+      "corridorCSS": 2.5152838427947595,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C04",
+      "seed": 501,
+      "direction": 7,
+      "orientation": "S",
+      "maskIdentity": "71210697d3c49a4156d92d0007f8f38554de63a87c95885cc965a66ff6f47854",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-S.png",
+        "ENV-08-open-S.png",
+        "ENV-08-engaged-S.png",
+        "ENV-08-cleared-S.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 7328
+      },
+      "minRun": 64,
+      "outerCorners": 84,
+      "innerCorners": 80,
+      "floorCellCSS": 0.2096069868995633,
+      "corridorCSS": 2.5152838427947595,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C05",
+      "seed": 605,
+      "direction": 0,
+      "orientation": "E",
+      "maskIdentity": "9893e9187f1cb7f7787c0c4ca2c1d11fe267785130769cb66a60819f2d544896",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-E.png",
+        "ENV-08-open-E.png",
+        "ENV-08-engaged-E.png",
+        "ENV-08-cleared-E.png"
+      ],
+      "world": {
+        "width": 6688,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 81,
+      "innerCorners": 81,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C05",
+      "seed": 605,
+      "direction": 1,
+      "orientation": "N",
+      "maskIdentity": "9893e9187f1cb7f7787c0c4ca2c1d11fe267785130769cb66a60819f2d544896",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-N.png",
+        "ENV-08-open-N.png",
+        "ENV-08-engaged-N.png",
+        "ENV-08-cleared-N.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 6688
+      },
+      "minRun": 64,
+      "outerCorners": 81,
+      "innerCorners": 81,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C05",
+      "seed": 605,
+      "direction": 2,
+      "orientation": "W",
+      "maskIdentity": "9893e9187f1cb7f7787c0c4ca2c1d11fe267785130769cb66a60819f2d544896",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-W.png",
+        "ENV-08-open-W.png",
+        "ENV-08-engaged-W.png",
+        "ENV-08-cleared-W.png"
+      ],
+      "world": {
+        "width": 6688,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 81,
+      "innerCorners": 81,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C05",
+      "seed": 605,
+      "direction": 3,
+      "orientation": "S",
+      "maskIdentity": "9893e9187f1cb7f7787c0c4ca2c1d11fe267785130769cb66a60819f2d544896",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-S.png",
+        "ENV-08-open-S.png",
+        "ENV-08-engaged-S.png",
+        "ENV-08-cleared-S.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 6688
+      },
+      "minRun": 64,
+      "outerCorners": 81,
+      "innerCorners": 81,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C05",
+      "seed": 605,
+      "direction": 4,
+      "orientation": "W",
+      "maskIdentity": "9893e9187f1cb7f7787c0c4ca2c1d11fe267785130769cb66a60819f2d544896",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-W.png",
+        "ENV-08-open-W.png",
+        "ENV-08-engaged-W.png",
+        "ENV-08-cleared-W.png"
+      ],
+      "world": {
+        "width": 6688,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 81,
+      "innerCorners": 81,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C05",
+      "seed": 605,
+      "direction": 5,
+      "orientation": "N",
+      "maskIdentity": "9893e9187f1cb7f7787c0c4ca2c1d11fe267785130769cb66a60819f2d544896",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-N.png",
+        "ENV-08-open-N.png",
+        "ENV-08-engaged-N.png",
+        "ENV-08-cleared-N.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 6688
+      },
+      "minRun": 64,
+      "outerCorners": 81,
+      "innerCorners": 81,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C05",
+      "seed": 605,
+      "direction": 6,
+      "orientation": "E",
+      "maskIdentity": "9893e9187f1cb7f7787c0c4ca2c1d11fe267785130769cb66a60819f2d544896",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-E.png",
+        "ENV-08-open-E.png",
+        "ENV-08-engaged-E.png",
+        "ENV-08-cleared-E.png"
+      ],
+      "world": {
+        "width": 6688,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 81,
+      "innerCorners": 81,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C05",
+      "seed": 605,
+      "direction": 7,
+      "orientation": "S",
+      "maskIdentity": "9893e9187f1cb7f7787c0c4ca2c1d11fe267785130769cb66a60819f2d544896",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-S.png",
+        "ENV-08-open-S.png",
+        "ENV-08-engaged-S.png",
+        "ENV-08-cleared-S.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 6688
+      },
+      "minRun": 64,
+      "outerCorners": 81,
+      "innerCorners": 81,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C06",
+      "seed": 740,
+      "direction": 0,
+      "orientation": "E",
+      "maskIdentity": "a11e8dab64fe4e3e39fa64db9703e59a973e99a33eb36a6a0b5ca644df72d936",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-E.png",
+        "ENV-08-open-E.png",
+        "ENV-08-engaged-E.png",
+        "ENV-08-cleared-E.png"
+      ],
+      "world": {
+        "width": 7968,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 87,
+      "innerCorners": 87,
+      "floorCellCSS": 0.1927710843373494,
+      "corridorCSS": 2.313253012048193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C06",
+      "seed": 740,
+      "direction": 1,
+      "orientation": "N",
+      "maskIdentity": "a11e8dab64fe4e3e39fa64db9703e59a973e99a33eb36a6a0b5ca644df72d936",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-N.png",
+        "ENV-08-open-N.png",
+        "ENV-08-engaged-N.png",
+        "ENV-08-cleared-N.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 7968
+      },
+      "minRun": 64,
+      "outerCorners": 87,
+      "innerCorners": 87,
+      "floorCellCSS": 0.1927710843373494,
+      "corridorCSS": 2.313253012048193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C06",
+      "seed": 740,
+      "direction": 2,
+      "orientation": "W",
+      "maskIdentity": "a11e8dab64fe4e3e39fa64db9703e59a973e99a33eb36a6a0b5ca644df72d936",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-W.png",
+        "ENV-08-open-W.png",
+        "ENV-08-engaged-W.png",
+        "ENV-08-cleared-W.png"
+      ],
+      "world": {
+        "width": 7968,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 87,
+      "innerCorners": 87,
+      "floorCellCSS": 0.1927710843373494,
+      "corridorCSS": 2.313253012048193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C06",
+      "seed": 740,
+      "direction": 3,
+      "orientation": "S",
+      "maskIdentity": "a11e8dab64fe4e3e39fa64db9703e59a973e99a33eb36a6a0b5ca644df72d936",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-S.png",
+        "ENV-08-open-S.png",
+        "ENV-08-engaged-S.png",
+        "ENV-08-cleared-S.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 7968
+      },
+      "minRun": 64,
+      "outerCorners": 87,
+      "innerCorners": 87,
+      "floorCellCSS": 0.1927710843373494,
+      "corridorCSS": 2.313253012048193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C06",
+      "seed": 740,
+      "direction": 4,
+      "orientation": "W",
+      "maskIdentity": "a11e8dab64fe4e3e39fa64db9703e59a973e99a33eb36a6a0b5ca644df72d936",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-W.png",
+        "ENV-08-open-W.png",
+        "ENV-08-engaged-W.png",
+        "ENV-08-cleared-W.png"
+      ],
+      "world": {
+        "width": 7968,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 87,
+      "innerCorners": 87,
+      "floorCellCSS": 0.1927710843373494,
+      "corridorCSS": 2.313253012048193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C06",
+      "seed": 740,
+      "direction": 5,
+      "orientation": "N",
+      "maskIdentity": "a11e8dab64fe4e3e39fa64db9703e59a973e99a33eb36a6a0b5ca644df72d936",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-N.png",
+        "ENV-08-open-N.png",
+        "ENV-08-engaged-N.png",
+        "ENV-08-cleared-N.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 7968
+      },
+      "minRun": 64,
+      "outerCorners": 87,
+      "innerCorners": 87,
+      "floorCellCSS": 0.1927710843373494,
+      "corridorCSS": 2.313253012048193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C06",
+      "seed": 740,
+      "direction": 6,
+      "orientation": "E",
+      "maskIdentity": "a11e8dab64fe4e3e39fa64db9703e59a973e99a33eb36a6a0b5ca644df72d936",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-E.png",
+        "ENV-08-open-E.png",
+        "ENV-08-engaged-E.png",
+        "ENV-08-cleared-E.png"
+      ],
+      "world": {
+        "width": 7968,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 87,
+      "innerCorners": 87,
+      "floorCellCSS": 0.1927710843373494,
+      "corridorCSS": 2.313253012048193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C06",
+      "seed": 740,
+      "direction": 7,
+      "orientation": "S",
+      "maskIdentity": "a11e8dab64fe4e3e39fa64db9703e59a973e99a33eb36a6a0b5ca644df72d936",
+      "variant": 3,
+      "placements": [
+        "ENV-08-locked-S.png",
+        "ENV-08-open-S.png",
+        "ENV-08-engaged-S.png",
+        "ENV-08-cleared-S.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 7968
+      },
+      "minRun": 64,
+      "outerCorners": 87,
+      "innerCorners": 87,
+      "floorCellCSS": 0.1927710843373494,
+      "corridorCSS": 2.313253012048193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C07",
+      "seed": 800,
+      "direction": 0,
+      "orientation": "E",
+      "maskIdentity": "bac20adaeb0ba403bfeac84970f23bf4f0c0404a71a45da48bf3a9b1ffa2b9f6",
+      "variant": 2,
+      "placements": [
+        "ENV-08-locked-E.png",
+        "ENV-08-open-E.png",
+        "ENV-08-engaged-E.png",
+        "ENV-08-cleared-E.png"
+      ],
+      "world": {
+        "width": 7968,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 83,
+      "innerCorners": 83,
+      "floorCellCSS": 0.1927710843373494,
+      "corridorCSS": 2.313253012048193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C07",
+      "seed": 800,
+      "direction": 1,
+      "orientation": "N",
+      "maskIdentity": "bac20adaeb0ba403bfeac84970f23bf4f0c0404a71a45da48bf3a9b1ffa2b9f6",
+      "variant": 2,
+      "placements": [
+        "ENV-08-locked-N.png",
+        "ENV-08-open-N.png",
+        "ENV-08-engaged-N.png",
+        "ENV-08-cleared-N.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 7968
+      },
+      "minRun": 64,
+      "outerCorners": 83,
+      "innerCorners": 83,
+      "floorCellCSS": 0.1927710843373494,
+      "corridorCSS": 2.313253012048193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C07",
+      "seed": 800,
+      "direction": 2,
+      "orientation": "W",
+      "maskIdentity": "bac20adaeb0ba403bfeac84970f23bf4f0c0404a71a45da48bf3a9b1ffa2b9f6",
+      "variant": 2,
+      "placements": [
+        "ENV-08-locked-W.png",
+        "ENV-08-open-W.png",
+        "ENV-08-engaged-W.png",
+        "ENV-08-cleared-W.png"
+      ],
+      "world": {
+        "width": 7968,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 83,
+      "innerCorners": 83,
+      "floorCellCSS": 0.1927710843373494,
+      "corridorCSS": 2.313253012048193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C07",
+      "seed": 800,
+      "direction": 3,
+      "orientation": "S",
+      "maskIdentity": "bac20adaeb0ba403bfeac84970f23bf4f0c0404a71a45da48bf3a9b1ffa2b9f6",
+      "variant": 2,
+      "placements": [
+        "ENV-08-locked-S.png",
+        "ENV-08-open-S.png",
+        "ENV-08-engaged-S.png",
+        "ENV-08-cleared-S.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 7968
+      },
+      "minRun": 64,
+      "outerCorners": 83,
+      "innerCorners": 83,
+      "floorCellCSS": 0.1927710843373494,
+      "corridorCSS": 2.313253012048193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 10992,
+        "eligible-undiscovered": 236,
+        "open": 11207,
+        "engaged": 11324,
+        "cleared": 11324,
+        "reload": 236,
+        "branch": 4974
+      }
+    },
+    {
+      "caseId": "C07",
+      "seed": 800,
+      "direction": 4,
+      "orientation": "W",
+      "maskIdentity": "bac20adaeb0ba403bfeac84970f23bf4f0c0404a71a45da48bf3a9b1ffa2b9f6",
+      "variant": 2,
+      "placements": [
+        "ENV-08-locked-W.png",
+        "ENV-08-open-W.png",
+        "ENV-08-engaged-W.png",
+        "ENV-08-cleared-W.png"
+      ],
+      "world": {
+        "width": 7968,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 83,
+      "innerCorners": 83,
+      "floorCellCSS": 0.1927710843373494,
+      "corridorCSS": 2.313253012048193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C07",
+      "seed": 800,
+      "direction": 5,
+      "orientation": "N",
+      "maskIdentity": "bac20adaeb0ba403bfeac84970f23bf4f0c0404a71a45da48bf3a9b1ffa2b9f6",
+      "variant": 2,
+      "placements": [
+        "ENV-08-locked-N.png",
+        "ENV-08-open-N.png",
+        "ENV-08-engaged-N.png",
+        "ENV-08-cleared-N.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 7968
+      },
+      "minRun": 64,
+      "outerCorners": 83,
+      "innerCorners": 83,
+      "floorCellCSS": 0.1927710843373494,
+      "corridorCSS": 2.313253012048193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C07",
+      "seed": 800,
+      "direction": 6,
+      "orientation": "E",
+      "maskIdentity": "bac20adaeb0ba403bfeac84970f23bf4f0c0404a71a45da48bf3a9b1ffa2b9f6",
+      "variant": 2,
+      "placements": [
+        "ENV-08-locked-E.png",
+        "ENV-08-open-E.png",
+        "ENV-08-engaged-E.png",
+        "ENV-08-cleared-E.png"
+      ],
+      "world": {
+        "width": 7968,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 83,
+      "innerCorners": 83,
+      "floorCellCSS": 0.1927710843373494,
+      "corridorCSS": 2.313253012048193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C07",
+      "seed": 800,
+      "direction": 7,
+      "orientation": "S",
+      "maskIdentity": "bac20adaeb0ba403bfeac84970f23bf4f0c0404a71a45da48bf3a9b1ffa2b9f6",
+      "variant": 2,
+      "placements": [
+        "ENV-08-locked-S.png",
+        "ENV-08-open-S.png",
+        "ENV-08-engaged-S.png",
+        "ENV-08-cleared-S.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 7968
+      },
+      "minRun": 64,
+      "outerCorners": 83,
+      "innerCorners": 83,
+      "floorCellCSS": 0.1927710843373494,
+      "corridorCSS": 2.313253012048193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C08",
+      "seed": 904,
+      "direction": 0,
+      "orientation": "E",
+      "maskIdentity": "9b70e878ab9da2d18b8043bb8288f145f6fa1c7bdabbd140c8be6f8c0a860f25",
+      "variant": 2,
+      "placements": [
+        "ENV-08-locked-E.png",
+        "ENV-08-open-E.png",
+        "ENV-08-engaged-E.png",
+        "ENV-08-cleared-E.png"
+      ],
+      "world": {
+        "width": 6688,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 75,
+      "innerCorners": 75,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C08",
+      "seed": 904,
+      "direction": 1,
+      "orientation": "N",
+      "maskIdentity": "9b70e878ab9da2d18b8043bb8288f145f6fa1c7bdabbd140c8be6f8c0a860f25",
+      "variant": 2,
+      "placements": [
+        "ENV-08-locked-N.png",
+        "ENV-08-open-N.png",
+        "ENV-08-engaged-N.png",
+        "ENV-08-cleared-N.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 6688
+      },
+      "minRun": 64,
+      "outerCorners": 75,
+      "innerCorners": 75,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C08",
+      "seed": 904,
+      "direction": 2,
+      "orientation": "W",
+      "maskIdentity": "9b70e878ab9da2d18b8043bb8288f145f6fa1c7bdabbd140c8be6f8c0a860f25",
+      "variant": 2,
+      "placements": [
+        "ENV-08-locked-W.png",
+        "ENV-08-open-W.png",
+        "ENV-08-engaged-W.png",
+        "ENV-08-cleared-W.png"
+      ],
+      "world": {
+        "width": 6688,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 75,
+      "innerCorners": 75,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C08",
+      "seed": 904,
+      "direction": 3,
+      "orientation": "S",
+      "maskIdentity": "9b70e878ab9da2d18b8043bb8288f145f6fa1c7bdabbd140c8be6f8c0a860f25",
+      "variant": 2,
+      "placements": [
+        "ENV-08-locked-S.png",
+        "ENV-08-open-S.png",
+        "ENV-08-engaged-S.png",
+        "ENV-08-cleared-S.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 6688
+      },
+      "minRun": 64,
+      "outerCorners": 75,
+      "innerCorners": 75,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C08",
+      "seed": 904,
+      "direction": 4,
+      "orientation": "W",
+      "maskIdentity": "9b70e878ab9da2d18b8043bb8288f145f6fa1c7bdabbd140c8be6f8c0a860f25",
+      "variant": 2,
+      "placements": [
+        "ENV-08-locked-W.png",
+        "ENV-08-open-W.png",
+        "ENV-08-engaged-W.png",
+        "ENV-08-cleared-W.png"
+      ],
+      "world": {
+        "width": 6688,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 75,
+      "innerCorners": 75,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C08",
+      "seed": 904,
+      "direction": 5,
+      "orientation": "N",
+      "maskIdentity": "9b70e878ab9da2d18b8043bb8288f145f6fa1c7bdabbd140c8be6f8c0a860f25",
+      "variant": 2,
+      "placements": [
+        "ENV-08-locked-N.png",
+        "ENV-08-open-N.png",
+        "ENV-08-engaged-N.png",
+        "ENV-08-cleared-N.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 6688
+      },
+      "minRun": 64,
+      "outerCorners": 75,
+      "innerCorners": 75,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C08",
+      "seed": 904,
+      "direction": 6,
+      "orientation": "E",
+      "maskIdentity": "9b70e878ab9da2d18b8043bb8288f145f6fa1c7bdabbd140c8be6f8c0a860f25",
+      "variant": 2,
+      "placements": [
+        "ENV-08-locked-E.png",
+        "ENV-08-open-E.png",
+        "ENV-08-engaged-E.png",
+        "ENV-08-cleared-E.png"
+      ],
+      "world": {
+        "width": 6688,
+        "height": 2048
+      },
+      "minRun": 64,
+      "outerCorners": 75,
+      "innerCorners": 75,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    },
+    {
+      "caseId": "C08",
+      "seed": 904,
+      "direction": 7,
+      "orientation": "S",
+      "maskIdentity": "9b70e878ab9da2d18b8043bb8288f145f6fa1c7bdabbd140c8be6f8c0a860f25",
+      "variant": 2,
+      "placements": [
+        "ENV-08-locked-S.png",
+        "ENV-08-open-S.png",
+        "ENV-08-engaged-S.png",
+        "ENV-08-cleared-S.png"
+      ],
+      "world": {
+        "width": 2048,
+        "height": 6688
+      },
+      "minRun": 64,
+      "outerCorners": 75,
+      "innerCorners": 75,
+      "floorCellCSS": 0.22966507177033493,
+      "corridorCSS": 2.7559808612440193,
+      "knownCounts": {
+        "unknown": 0,
+        "partial": 236,
+        "paused": 236,
+        "discovered-locked": 214,
+        "eligible-undiscovered": 236,
+        "open": 642,
+        "engaged": 782,
+        "cleared": 782,
+        "reload": 236
+      }
+    }
+  ]
+}

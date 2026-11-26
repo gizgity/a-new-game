@@ -1,0 +1,597 @@
+{
+  "tickRate": 60,
+  "cases": [
+    {
+      "name": "A5 clamp and echo",
+      "data": {
+        "start": {
+          "type": "start",
+          "id": "A5",
+          "cast": 1,
+          "point": {
+            "x": 392,
+            "y": 200
+          }
+        },
+        "commit": {
+          "tick": 15,
+          "sequence": 16,
+          "maskVersion": 0,
+          "target": null,
+          "events": [
+            {
+              "type": "commit",
+              "id": "A5",
+              "cast": 1,
+              "origin": {
+                "x": 200,
+                "y": 200
+              },
+              "zone": "dungeon",
+              "point": {
+                "x": 392,
+                "y": 200
+              },
+              "slot": 0,
+              "cooldownUntil": 519
+            }
+          ],
+          "channel": null
+        },
+        "hit": [
+          [
+            1,
+            240
+          ]
+        ],
+        "echo": [
+          {
+            "tick": 26,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"aux\",1,0,true]",
+            "projectile": null,
+            "owner": 0,
+            "source": "A5",
+            "target": 1,
+            "echo": true,
+            "hop": 0,
+            "offered": 96,
+            "damage": 96,
+            "absorbed": 0,
+            "hpBefore": 760,
+            "hpAfter": 664
+          }
+        ],
+        "cue": {
+          "kind": "blast",
+          "preview": false,
+          "center": {
+            "x": 392,
+            "y": 200
+          },
+          "radius": 96
+        }
+      }
+    },
+    {
+      "name": "A5 Dash",
+      "data": [
+        {
+          "dashAt": 14,
+          "events": [
+            {
+              "type": "cancel",
+              "cast": 1,
+              "reason": "dash"
+            },
+            {
+              "type": "dash",
+              "direction": {
+                "x": 1,
+                "y": 0
+              },
+              "cancelPendingEchoes": true
+            }
+          ],
+          "cd": [
+            0,
+            0
+          ],
+          "hit": []
+        },
+        {
+          "dashAt": 15,
+          "events": [
+            {
+              "type": "cancel",
+              "cast": 1,
+              "reason": "dash"
+            },
+            {
+              "type": "dash",
+              "direction": {
+                "x": 1,
+                "y": 0
+              },
+              "cancelPendingEchoes": true
+            }
+          ],
+          "cd": [
+            0,
+            0
+          ],
+          "hit": []
+        },
+        {
+          "dashAt": 16,
+          "events": [
+            {
+              "type": "dash",
+              "direction": {
+                "x": 1,
+                "y": 0
+              },
+              "cancelPendingEchoes": true
+            }
+          ],
+          "cd": [
+            519,
+            0
+          ],
+          "hit": [
+            [
+              1,
+              240
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "K-W corner and changed gate",
+      "data": {
+        "seed": 808,
+        "reject": {
+          "tick": 0,
+          "sequence": 1,
+          "maskVersion": 0,
+          "target": null,
+          "events": [
+            {
+              "type": "reject",
+              "slot": 0,
+              "reason": "point"
+            }
+          ],
+          "channel": null
+        },
+        "rejectedCommit": {
+          "tick": 15,
+          "sequence": 16,
+          "maskVersion": 2,
+          "target": null,
+          "events": [
+            {
+              "type": "cancel",
+              "cast": 1,
+              "reason": "invalid-point"
+            }
+          ],
+          "channel": null
+        },
+        "cooldowns": [
+          0,
+          0
+        ],
+        "fieldAtCorner": {
+          "slow": [
+            0.35,
+            0
+          ],
+          "hit": [
+            [
+              1,
+              8
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "A6 snapshot and lifetime",
+      "data": {
+        "commit": {
+          "tick": 12,
+          "sequence": 13,
+          "maskVersion": 0,
+          "target": null,
+          "events": [
+            {
+              "type": "commit",
+              "id": "A6",
+              "cast": 1,
+              "origin": {
+                "x": 200,
+                "y": 200
+              },
+              "zone": "dungeon",
+              "point": {
+                "x": 200,
+                "y": 200
+              },
+              "slot": 0,
+              "cooldownUntil": 732
+            }
+          ],
+          "channel": null
+        },
+        "field": {
+          "cast": 1,
+          "center": {
+            "x": 200,
+            "y": 200
+          },
+          "zone": "dungeon",
+          "radius": 140,
+          "expiresAt": 252,
+          "next": 42
+        },
+        "slow": [
+          0.6,
+          0.2,
+          0
+        ],
+        "pauseTick": 41,
+        "first": [
+          {
+            "tick": 42,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 1,
+            "family": "[\"aux\",1,1,false]",
+            "projectile": null,
+            "owner": 0,
+            "source": "A6",
+            "target": 1,
+            "echo": false,
+            "hop": 0,
+            "offered": 9.6,
+            "damage": 9.600000000000023,
+            "absorbed": 0,
+            "hpBefore": 1000,
+            "hpAfter": 990.4
+          },
+          {
+            "tick": 42,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 1,
+            "family": "[\"aux\",1,1,false]",
+            "projectile": null,
+            "owner": 0,
+            "source": "A6",
+            "target": 2,
+            "echo": false,
+            "hop": 0,
+            "offered": 9.6,
+            "damage": 9.600000000000023,
+            "absorbed": 0,
+            "hpBefore": 1000,
+            "hpAfter": 990.4
+          }
+        ],
+        "pulses": [
+          42,
+          72,
+          102,
+          132,
+          162,
+          192,
+          222,
+          252
+        ],
+        "afterExpiry": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "A6 replace before old pulse",
+      "data": {
+        "replacement": {
+          "tick": 42,
+          "sequence": 43,
+          "maskVersion": 0,
+          "target": null,
+          "events": [
+            {
+              "type": "commit",
+              "id": "A6",
+              "cast": 2,
+              "origin": {
+                "x": 200,
+                "y": 200
+              },
+              "zone": "dungeon",
+              "point": {
+                "x": 320,
+                "y": 200
+              },
+              "slot": 1,
+              "cooldownUntil": 492
+            }
+          ],
+          "channel": null
+        },
+        "field": {
+          "cast": 2,
+          "center": {
+            "x": 320,
+            "y": 200
+          },
+          "zone": "dungeon",
+          "radius": 112,
+          "expiresAt": 282,
+          "next": 72
+        },
+        "damage": [
+          {
+            "tick": 72,
+            "fraction": 1,
+            "cast": 2,
+            "emission": 1,
+            "family": "[\"aux\",2,1,false]",
+            "projectile": null,
+            "owner": 0,
+            "source": "A6",
+            "target": 2,
+            "echo": false,
+            "hop": 0,
+            "offered": 7.2,
+            "damage": 7.2000000000000455,
+            "absorbed": 0,
+            "hpBefore": 1000,
+            "hpAfter": 992.8
+          }
+        ],
+        "cooldowns": [
+          612,
+          492
+        ],
+        "slows": [
+          0,
+          0.3
+        ]
+      }
+    },
+    {
+      "name": "A7 grant, refresh, depletion and natural expiry",
+      "data": {
+        "grant": {
+          "owner": 0,
+          "capacity": 30,
+          "expiresAt": 180
+        },
+        "refresh": {
+          "owner": 0,
+          "capacity": 60,
+          "expiresAt": 182
+        },
+        "refreshCooldowns": [
+          720,
+          865.9999999999999
+        ],
+        "depleted": [
+          {
+            "tick": 4,
+            "fraction": 1,
+            "cast": 100,
+            "emission": 2,
+            "family": "[\"aux\",100,2,false]",
+            "projectile": null,
+            "owner": 1,
+            "source": "fixture",
+            "target": 0,
+            "echo": false,
+            "hop": 0,
+            "offered": 63,
+            "damage": 3,
+            "absorbed": 60,
+            "hpBefore": 100,
+            "hpAfter": 97
+          },
+          {
+            "tick": 4,
+            "fraction": 1,
+            "cast": 100,
+            "emission": 3,
+            "family": "[\"aux\",100,3,false]",
+            "projectile": null,
+            "owner": 1,
+            "source": "fixture",
+            "target": 0,
+            "echo": false,
+            "hop": 0,
+            "offered": 1,
+            "damage": 1,
+            "absorbed": 0,
+            "hpBefore": 97,
+            "hpAfter": 96
+          }
+        ],
+        "expiresAt": 180
+      }
+    },
+    {
+      "name": "A8 skipped beat and last shot",
+      "data": {
+        "placement": {
+          "cast": 1,
+          "center": {
+            "x": 210,
+            "y": 200
+          },
+          "zone": "dungeon",
+          "direction": null,
+          "expiresAt": 316,
+          "next": 46
+        },
+        "skippedTick": 46,
+        "second": {
+          "kind": "volley",
+          "cast": 1,
+          "emission": 2,
+          "owner": 0,
+          "source": "A8",
+          "side": "player",
+          "origin": {
+            "x": 210,
+            "y": 200
+          },
+          "zone": "dungeon",
+          "damage": 35,
+          "direction": {
+            "x": 1,
+            "y": 0
+          },
+          "projectile": {
+            "speed": 384,
+            "range": 224,
+            "count": 1,
+            "pierce": 0,
+            "hops": 0
+          }
+        },
+        "lastTick": 316,
+        "last": {
+          "kind": "volley",
+          "cast": 1,
+          "emission": 10,
+          "owner": 0,
+          "source": "A8",
+          "side": "player",
+          "origin": {
+            "x": 210,
+            "y": 200
+          },
+          "zone": "dungeon",
+          "damage": 35,
+          "direction": {
+            "x": 1,
+            "y": 0
+          },
+          "projectile": {
+            "speed": 384,
+            "range": 224,
+            "count": 1,
+            "pierce": 0,
+            "hops": 0
+          }
+        },
+        "kills": [
+          {
+            "killId": "[\"aux\",3]",
+            "tick": 317,
+            "target": 3,
+            "cast": 1,
+            "family": "[\"aux\",1,10,false]",
+            "source": "A8",
+            "owner": 0,
+            "role": "grunt",
+            "rarity": null,
+            "add": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "A8 replacement, Dash and fractional cadence",
+      "data": {
+        "placed": {
+          "cast": 1,
+          "center": {
+            "x": 210,
+            "y": 200
+          },
+          "zone": "dungeon",
+          "direction": null,
+          "expiresAt": 315,
+          "next": 39
+        },
+        "switched": {
+          "cast": 2,
+          "center": {
+            "x": 220,
+            "y": 200
+          },
+          "zone": "dungeon",
+          "direction": null,
+          "expiresAt": 340,
+          "next": 70
+        },
+        "oldHit": {
+          "tick": 69,
+          "fraction": 0.21875000000006836,
+          "cast": 1,
+          "emission": 1,
+          "family": "[\"aux\",1,1,false]",
+          "projectile": 1,
+          "owner": 0,
+          "source": "A8",
+          "target": 1,
+          "echo": false,
+          "hop": 0,
+          "offered": 17.5,
+          "damage": 17.5,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 982.5
+        },
+        "shot2": {
+          "kind": "volley",
+          "cast": 2,
+          "emission": 1,
+          "owner": 0,
+          "source": "A8",
+          "side": "player",
+          "origin": {
+            "x": 220,
+            "y": 200
+          },
+          "zone": "dungeon",
+          "damage": 35,
+          "direction": {
+            "x": 1,
+            "y": 0
+          },
+          "projectile": {
+            "speed": 384,
+            "range": 224,
+            "count": 1,
+            "pierce": 0,
+            "hops": 0
+          }
+        },
+        "ticks": [
+          38,
+          60,
+          82,
+          104,
+          127,
+          149,
+          171,
+          193,
+          215,
+          238,
+          260,
+          282,
+          304
+        ]
+      }
+    }
+  ]
+}

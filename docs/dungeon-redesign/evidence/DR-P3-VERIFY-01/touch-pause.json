@@ -1,0 +1,719 @@
+{
+  "date": "2026-11-21",
+  "browser": "Chrome/157.0.8103.80",
+  "setup": "playtest=dungeon-p3&seed=808&rewardSeed=42&actions=field&touchPause=1",
+  "baseline": "build with GLYPH-T01 repairs",
+  "candidate": {
+    "path": "dist/assets/dungeonActionFixture-BJsTB3eF.js",
+    "sha256": "b1aa4f8f7d90d6ef068f0979812b010959ac170ac414f76c9b1d2b97b71e36cb"
+  },
+  "technical": {
+    "test": 379,
+    "typecheck": "PASS",
+    "build": "PASS"
+  },
+  "before": [
+    {
+      "kind": "move",
+      "viewport": [
+        390,
+        844
+      ],
+      "injectBlur": false,
+      "whileHolding": "playing",
+      "indicator": true,
+      "after": "playing",
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "CANVAS",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "pointerup",
+          "target": "MAIN",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        }
+      ]
+    },
+    {
+      "kind": "move",
+      "viewport": [
+        390,
+        844
+      ],
+      "injectBlur": true,
+      "whileHolding": "paused",
+      "indicator": false,
+      "after": "paused",
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "CANVAS",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "blur",
+          "target": "window",
+          "hidden": false,
+          "focused": true,
+          "trusted": false
+        },
+        {
+          "type": "focus",
+          "target": "ARTICLE",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "phase",
+          "value": "paused"
+        },
+        {
+          "type": "pointerup",
+          "target": "CANVAS",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        }
+      ]
+    },
+    {
+      "kind": "aim",
+      "viewport": [
+        390,
+        844
+      ],
+      "injectBlur": false,
+      "whileHolding": "playing",
+      "indicator": true,
+      "after": "playing",
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "SPAN",
+          "control": {},
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "pointerup",
+          "target": "MAIN",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        }
+      ]
+    },
+    {
+      "kind": "aim",
+      "viewport": [
+        390,
+        844
+      ],
+      "injectBlur": true,
+      "whileHolding": "paused",
+      "indicator": false,
+      "after": "paused",
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "SPAN",
+          "control": {},
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "blur",
+          "target": "window",
+          "hidden": false,
+          "focused": true,
+          "trusted": false
+        },
+        {
+          "type": "focus",
+          "target": "ARTICLE",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "phase",
+          "value": "paused"
+        },
+        {
+          "type": "pointerup",
+          "target": "SPAN",
+          "control": {},
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        }
+      ]
+    },
+    {
+      "kind": "move",
+      "viewport": [
+        844,
+        390
+      ],
+      "injectBlur": false,
+      "whileHolding": "playing",
+      "indicator": true,
+      "after": "playing",
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "CANVAS",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "pointerup",
+          "target": "MAIN",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        }
+      ]
+    },
+    {
+      "kind": "move",
+      "viewport": [
+        844,
+        390
+      ],
+      "injectBlur": true,
+      "whileHolding": "paused",
+      "indicator": false,
+      "after": "paused",
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "CANVAS",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "blur",
+          "target": "window",
+          "hidden": false,
+          "focused": true,
+          "trusted": false
+        },
+        {
+          "type": "focus",
+          "target": "ARTICLE",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "phase",
+          "value": "paused"
+        },
+        {
+          "type": "pointerup",
+          "target": "CANVAS",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        }
+      ]
+    },
+    {
+      "kind": "aim",
+      "viewport": [
+        844,
+        390
+      ],
+      "injectBlur": false,
+      "whileHolding": "playing",
+      "indicator": true,
+      "after": "playing",
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "SPAN",
+          "control": {},
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "pointerup",
+          "target": "MAIN",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        }
+      ]
+    },
+    {
+      "kind": "aim",
+      "viewport": [
+        844,
+        390
+      ],
+      "injectBlur": true,
+      "whileHolding": "paused",
+      "indicator": false,
+      "after": "paused",
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "SPAN",
+          "control": {},
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "blur",
+          "target": "window",
+          "hidden": false,
+          "focused": true,
+          "trusted": false
+        },
+        {
+          "type": "focus",
+          "target": "ARTICLE",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "phase",
+          "value": "paused"
+        },
+        {
+          "type": "pointerup",
+          "target": "SPAN",
+          "control": {},
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        }
+      ]
+    },
+    {
+      "kind": "tab switch and Escape",
+      "events": [
+        {
+          "type": "blur",
+          "target": "window",
+          "hidden": false,
+          "focused": false,
+          "trusted": true
+        },
+        {
+          "type": "phase",
+          "value": "paused"
+        },
+        {
+          "type": "visibilitychange",
+          "hidden": true,
+          "focused": false,
+          "trusted": true
+        },
+        {
+          "type": "visibilitychange",
+          "hidden": false,
+          "focused": false,
+          "trusted": true
+        },
+        {
+          "type": "focus",
+          "target": "window",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "focus",
+          "target": "ARTICLE",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "target": "BUTTON",
+          "control": {},
+          "hidden": false,
+          "focused": true,
+          "trusted": false
+        },
+        {
+          "type": "blur",
+          "target": "ARTICLE",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "phase",
+          "value": "playing"
+        },
+        {
+          "type": "keydown",
+          "target": "BODY",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "focus",
+          "target": "ARTICLE",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "phase",
+          "value": "paused"
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "kind": "move",
+      "viewport": [
+        390,
+        844
+      ],
+      "injectBlur": false,
+      "whileHolding": "playing",
+      "indicator": true,
+      "after": "playing",
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "CANVAS",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "pointerup",
+          "target": "MAIN",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        }
+      ]
+    },
+    {
+      "kind": "move",
+      "viewport": [
+        390,
+        844
+      ],
+      "injectBlur": true,
+      "whileHolding": "playing",
+      "indicator": true,
+      "after": "playing",
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "CANVAS",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "blur",
+          "target": "window",
+          "hidden": false,
+          "focused": true,
+          "trusted": false
+        },
+        {
+          "type": "pointerup",
+          "target": "MAIN",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        }
+      ]
+    },
+    {
+      "kind": "aim",
+      "viewport": [
+        390,
+        844
+      ],
+      "injectBlur": false,
+      "whileHolding": "playing",
+      "indicator": true,
+      "after": "playing",
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "SPAN",
+          "control": {},
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "pointerup",
+          "target": "MAIN",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        }
+      ]
+    },
+    {
+      "kind": "aim",
+      "viewport": [
+        390,
+        844
+      ],
+      "injectBlur": true,
+      "whileHolding": "playing",
+      "indicator": true,
+      "after": "playing",
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "SPAN",
+          "control": {},
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "blur",
+          "target": "window",
+          "hidden": false,
+          "focused": true,
+          "trusted": false
+        },
+        {
+          "type": "pointerup",
+          "target": "MAIN",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        }
+      ]
+    },
+    {
+      "kind": "move",
+      "viewport": [
+        844,
+        390
+      ],
+      "injectBlur": false,
+      "whileHolding": "playing",
+      "indicator": true,
+      "after": "playing",
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "CANVAS",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "pointerup",
+          "target": "MAIN",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        }
+      ]
+    },
+    {
+      "kind": "move",
+      "viewport": [
+        844,
+        390
+      ],
+      "injectBlur": true,
+      "whileHolding": "playing",
+      "indicator": true,
+      "after": "playing",
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "CANVAS",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "blur",
+          "target": "window",
+          "hidden": false,
+          "focused": true,
+          "trusted": false
+        },
+        {
+          "type": "pointerup",
+          "target": "MAIN",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        }
+      ]
+    },
+    {
+      "kind": "aim",
+      "viewport": [
+        844,
+        390
+      ],
+      "injectBlur": false,
+      "whileHolding": "playing",
+      "indicator": true,
+      "after": "playing",
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "SPAN",
+          "control": {},
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "pointerup",
+          "target": "MAIN",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        }
+      ]
+    },
+    {
+      "kind": "aim",
+      "viewport": [
+        844,
+        390
+      ],
+      "injectBlur": true,
+      "whileHolding": "playing",
+      "indicator": true,
+      "after": "playing",
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "SPAN",
+          "control": {},
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "blur",
+          "target": "window",
+          "hidden": false,
+          "focused": true,
+          "trusted": false
+        },
+        {
+          "type": "pointerup",
+          "target": "MAIN",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        }
+      ]
+    },
+    {
+      "kind": "tab switch and Escape",
+      "events": [
+        {
+          "type": "blur",
+          "target": "window",
+          "hidden": false,
+          "focused": false,
+          "trusted": true
+        },
+        {
+          "type": "phase",
+          "value": "paused"
+        },
+        {
+          "type": "visibilitychange",
+          "hidden": true,
+          "focused": false,
+          "trusted": true
+        },
+        {
+          "type": "visibilitychange",
+          "hidden": false,
+          "focused": false,
+          "trusted": true
+        },
+        {
+          "type": "focus",
+          "target": "window",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "focus",
+          "target": "ARTICLE",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "target": "BUTTON",
+          "control": {},
+          "hidden": false,
+          "focused": true,
+          "trusted": false
+        },
+        {
+          "type": "blur",
+          "target": "ARTICLE",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "phase",
+          "value": "playing"
+        },
+        {
+          "type": "keydown",
+          "target": "BODY",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "focus",
+          "target": "ARTICLE",
+          "hidden": false,
+          "focused": true,
+          "trusted": true
+        },
+        {
+          "type": "phase",
+          "value": "paused"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+{
+  "milestone": "DR-P1",
+  "revision": 2,
+  "date": "2026-11-19",
+  "status": "LOCKED",
+  "readiness": "SPEC_LOCKED_BY_USER",
+  "task": "DR-P1-LOCK-02",
+  "issues": [],
+  "approval": {
+    "quote": "Duyệt khóa DR-P1 rev2",
+    "date": "2026-11-19",
+    "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi trình khóa DR-P1 rev2.",
+    "scope": "DR-P1_SPEC_LOCK_REVISION_2"
+  },
+  "baselineLock": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P1_LOCK.json",
+    "sha256": "55b59dc14ed89f82eacca3d7331acac42adaea78a928f99e92a78135e01d4053",
+    "normalization": "lf"
+  },
+  "scope": "World fixture memory-only của DR-P1. Candidate generator v3, seed/replay và motion cửa Boss theo phiên bản thử được duyệt.",
+  "precedence": [
+    "R01–R12, S1 rev4 và các delta đã khóa rev1 áp dụng trong phạm vi ghi ở baseline lock.",
+    "Delta phòng rev3 và catalog canonical rev2 thay footprint, port, tuyến và binding phụ thuộc mask cho generator v3. Graph, roster, budget và slot carrier dùng G2. Generator v2 giữ baseline.",
+    "C2/V7 và PACK V1 cung cấp chuẩn camera, cue, kit và glyph. Fixture rev2 cung cấp target motion open→engaged và runtime binding đã duyệt trong phạm vi fixture.",
+    "Hồ sơ review rev2 ghi coverage và phạm vi hợp đồng P1 với các consumer."
+  ],
+  "artifacts": [
+    {
+      "type": "SPEC",
+      "revision": 4,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P1_WORLD.md",
+      "sha256": "02e528e5e7be84640ba4be6e7eafb684aa3b7c21e376dd83bea874e6942e14d9",
+      "normalization": "lf"
+    },
+    {
+      "type": "SPEC",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P1_ATLAS_REFERENCE.md",
+      "sha256": "dad4de7efbd476f48127c637a96c9315ddedb095506c8dc2e5751f2cbc9f9e15",
+      "normalization": "lf"
+    },
+    {
+      "type": "SPEC",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P1_PLACEMENT_INPUT.md",
+      "sha256": "79c4dce9621529082313f923a71809004193e9a691f1163bc3c22a16fff49591",
+      "normalization": "lf"
+    },
+    {
+      "type": "SPEC",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P1_GENERATION_FEASIBILITY.md",
+      "sha256": "0bc78ee1b9236ed51e8f438b627be0ad6ed54019c72004eebe392e22c7f563e5",
+      "normalization": "lf"
+    },
+    {
+      "type": "SPEC",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P1_CAMERA_PROPOSAL.md",
+      "sha256": "759d26c990984330a234f9f38188c3ae061ef29537a4a5dacf04e9771c681bf4",
+      "normalization": "lf"
+    },
+    {
+      "type": "SPEC",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v7/C2_ADDENDUM_V7.md",
+      "sha256": "baf7a1fa8de5c14cf994c00c588bdac77026740b0deeb684b3d231145525272c",
+      "normalization": "lf"
+    },
+    {
+      "type": "SPEC",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/ENV_CONTRACT.md",
+      "sha256": "c74774bcd0297b257de7db1737d223f8654af6f6c5cbbd5917404d0d82b1450f",
+      "normalization": "lf"
+    },
+    {
+      "type": "SPEC",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/MINIMAP_CONTRACT.md",
+      "sha256": "f49eed1d32ab217c33d83ca697cb99217e1a92d100f0728774b0beee6c48d0f3",
+      "normalization": "lf"
+    },
+    {
+      "type": "TARGET",
+      "id": "DR-ENV-T01",
+      "version": "PACK-V1",
+      "revision": 1,
+      "approval": {
+        "quote": "oki duyệt",
+        "date": "2026-11-17",
+        "source": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/APPROVAL_V1.json; Hội thoại task hiện tại; user xác nhận ngay sau giải thích gallery/không gian né và scope ENV +MINIMAP PACKV1 design/visual. Không có permalink.",
+        "scope": "DESIGN_VISUAL_ONLY"
+      },
+      "contract": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/ENV_CONTRACT.md",
+      "approvalRecord": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/APPROVAL_V1.json",
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/manifest.json",
+      "sha256": "a9dfb0d8d717cfa876a94312f0e409f24bc2d1f8c442b70317fda01bb4a37e28",
+      "normalization": "lf"
+    },
+    {
+      "type": "TARGET",
+      "id": "DR-CAMERA-T01",
+      "version": "V7",
+      "revision": 7,
+      "approval": {
+        "quote": "Duyệt CAMERA-T01 V7 cùng C2rev1/Addendumrev1 — chỉ design/visual",
+        "date": "2026-11-16",
+        "source": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v7/APPROVAL_V7.json; Hội thoại task hiện tại, user xác nhận trực tiếp sau review CAMERA-T01 V7; không có permalink.",
+        "scope": "DESIGN_VISUAL_ONLY"
+      },
+      "approvalRecord": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v7/APPROVAL_V7.json",
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v7/manifest-v7.json",
+      "sha256": "7c275e42f1ec531c761691a36d4e3ecd6da22df16426cd3188d2504f64cc6636",
+      "normalization": "lf"
+    },
+    {
+      "type": "TARGET",
+      "id": "DR-MINIMAP-T01",
+      "version": "PACK-V1",
+      "revision": 1,
+      "approval": {
+        "quote": "oki duyệt",
+        "date": "2026-11-17",
+        "source": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/APPROVAL_V1.json; Hội thoại task hiện tại; user xác nhận ngay sau giải thích gallery/không gian né và scope ENV +MINIMAP PACKV1 design/visual. Không có permalink.",
+        "scope": "DESIGN_VISUAL_ONLY"
+      },
+      "contract": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/MINIMAP_CONTRACT.md",
+      "approvalRecord": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/APPROVAL_V1.json",
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/manifest.json",
+      "sha256": "a9dfb0d8d717cfa876a94312f0e409f24bc2d1f8c442b70317fda01bb4a37e28",
+      "normalization": "lf"
+    },
+    {
+      "type": "APPROVAL",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/APPROVAL_V1.json",
+      "sha256": "a7716616e0e5308e490d89f1e7cfca3e6d9ab89c1be86989ebfe490a4d78f82c",
+      "normalization": "lf"
+    },
+    {
+      "type": "APPROVAL",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v7/APPROVAL_V7.json",
+      "sha256": "8f1589f64cf26ccb4344a990794565853b97a30ea93e55e6ed167d91fe30fa0d",
+      "normalization": "lf"
+    },
+    {
+      "type": "PLAN",
+      "revision": 18,
+      "path": "docs/dungeon-redesign/planning/DR-P1_PLAN_R18_LOCK_SNAPSHOT.md",
+      "sha256": "5949d38d152478c206c85d7019f43bdc91e40eacc4adf2c25b05495412a91e73",
+      "normalization": "lf"
+    },
+    {
+      "type": "BASELINE",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/REVIEW_V1.md",
+      "sha256": "a3042a3fa81d5bd32ef2b4fc222a4296d6ed3ab4b66c3bdd5b5158255f544154",
+      "normalization": "lf"
+    },
+    {
+      "type": "BASELINE",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/DR-P0_PLAN.md",
+      "sha256": "785809404d276b5753c1268506142d223d4bc875516bbec3d7e53a5525ceaf7a",
+      "normalization": "lf"
+    },
+    {
+      "type": "BASELINE",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/locks/DR-P1_LOCK.json",
+      "sha256": "55b59dc14ed89f82eacca3d7331acac42adaea78a928f99e92a78135e01d4053",
+      "normalization": "lf"
+    },
+    {
+      "type": "SPEC",
+      "revision": 3,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P1_ASYMMETRIC_RUN_DELTA.md",
+      "sha256": "98371ae3225b977cb1cbc04c3acd344b9bdea63e897c6854428482357c6d86fd",
+      "normalization": "lf"
+    },
+    {
+      "type": "SPEC",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/evidence/DR-P1-ROOM-SHAPES-R2/run-layout.mjs",
+      "sha256": "ebccc02a507ae55779df4812bf1dc2e8321feb5ad6a928709fac72e1a0c340d4",
+      "normalization": "lf"
+    },
+    {
+      "type": "SPEC",
+      "revision": 1,
+      "path": "docs/combat-v2/tasks/DR-P1-GATE-CLOSE.md",
+      "sha256": "94f71dd272bc914be8d2cffb1fe13d7dca29c8c8578981338ed99cdafe57e291",
+      "normalization": "lf"
+    },
+    {
+      "type": "TARGET",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/evidence/DR-P1-ROOM-SHAPES-R2/concept-composites.json",
+      "sha256": "1b9afe6b0cc475132b339aca074a5f036c4c6579dc64cfdbdb2d82b8b30ea4ab",
+      "normalization": "lf",
+      "id": "DR-P1-ASYMMETRIC-ROOMS-T02",
+      "contract": "docs/dungeon-redesign/planning/specs/DR-P1_ASYMMETRIC_RUN_DELTA.md",
+      "approvalRecord": "docs/dungeon-redesign/evidence/DR-P1-ROOM-SHAPES-R2/README.md",
+      "approval": {
+        "quote": "duyệt, và nhớ phòng seed random mới mỗi lần vào 1 dungeon mới",
+        "date": "2026-11-19",
+        "source": "docs/dungeon-redesign/evidence/DR-P1-ROOM-SHAPES-R2/README.md",
+        "scope": "ASYMMETRIC_ROOM_CONCEPT_REV2_AND_NEW_DUNGEON_SEED_REQUIREMENT"
+      }
+    },
+    {
+      "type": "TARGET",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/evidence/DR-P1-REV2-PLAYTEST/README.md",
+      "sha256": "b6d6dc95dd1f5934d8fc0d19fad84dd42b1a70641d5c10a297e898f17c768928",
+      "normalization": "lf",
+      "id": "DR-P1-REV2-FIXTURE-T01",
+      "contract": "docs/combat-v2/tasks/DR-P1-GATE-CLOSE.md",
+      "approvalRecord": "docs/combat-v2/tasks/DR-P1-REV2-PLAYTEST.md",
+      "approval": {
+        "quote": "duyệt r",
+        "date": "2026-11-19",
+        "source": "docs/combat-v2/tasks/DR-P1-REV2-PLAYTEST.md#nghiệm-thu-bản-thử",
+        "scope": "SPEC_FIXTURE_REV2_ROOM_SHAPES_SEED_RESET_AND_GATE_MOTION_ONLY"
+      },
+      "offlineHtmlSha256": "a3dcdd9edf169d942631f9940b0db8de9e2a598662da57362cf68aa18ba61c07"
+    },
+    {
+      "type": "APPROVAL",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/evidence/DR-P1-ROOM-SHAPES-R2/README.md",
+      "sha256": "f0cc21695849c568fa15e4d36243736d6a1e8de6fe08cde21fb90ff6bbdd1e09",
+      "normalization": "lf"
+    },
+    {
+      "type": "APPROVAL",
+      "revision": 1,
+      "path": "docs/combat-v2/tasks/DR-P1-REV2-PLAYTEST.md",
+      "sha256": "1d507f4734ed19cc79b87e32ed5e3f65e2503e80af95e8694e5b3ecf9b814fef",
+      "normalization": "lf"
+    },
+    {
+      "type": "REVIEW",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/planning/locks/DR-P1_LOCK_R2_REVIEW.md",
+      "sha256": "6fb23d7def044ac1030a19c04efb01037bfdbb371ba79674959eff7a35f0a1ca",
+      "normalization": "lf"
+    },
+    {
+      "type": "EVIDENCE",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/evidence/DR-P1-ROOM-SHAPES-R2/image-provenance.json",
+      "sha256": "a2f82fb63c6a8b521f5f28480a14adaa549329117545d9c88d329d1351e8c507",
+      "normalization": "lf"
+    },
+    {
+      "type": "EVIDENCE",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/evidence/DR-P1-ROOM-SHAPES-R2/run-audit.json",
+      "sha256": "76a083d60eec750a624c12f1ba95d14bf606b9f9e364da1453ea4ba383df694a",
+      "normalization": "lf"
+    },
+    {
+      "type": "EVIDENCE",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/evidence/DR-P1-ROOM-SHAPES-R2/visual-binding-audit.json",
+      "sha256": "0aed67cc4bd76c1defe01fe2adba712c53a21fe75c9b6e5635c65a13fd301ba9",
+      "normalization": "lf"
+    },
+    {
+      "type": "EVIDENCE",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/evidence/DR-P1-ROOM-SHAPES-R2/M390-hall-composite-concept.png",
+      "sha256": "a4fc769a20514c5729cde5a33fb8a87e366b4e4e4a253f2f37d98dd3321dce97",
+      "normalization": "bytes"
+    },
+    {
+      "type": "EVIDENCE",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/evidence/DR-P1-ROOM-SHAPES-R2/M320-hall-composite-concept.png",
+      "sha256": "e14cb98a640b930e4c625f888cd0c651c16ce5c3dd877d4b64a832fee6c14feb",
+      "normalization": "bytes"
+    },
+    {
+      "type": "EVIDENCE",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/evidence/DR-P1-ROOM-SHAPES-R2/L844-boss-composite-concept.png",
+      "sha256": "49188b212155e9aeaa4f5c8c905c76717e9812b6e5df551f7702b78f1ef7ea6e",
+      "normalization": "bytes"
+    },
+    {
+      "type": "EVIDENCE",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/evidence/DR-P1-ROOM-SHAPES-R2/D1440-boss-composite-concept.png",
+      "sha256": "ad23c7dcfe6b7f01cfed88f9bb688a1f98e22944b4bd4a94c9a0fbe6c97d2c18",
+      "normalization": "bytes"
+    },
+    {
+      "type": "EVIDENCE",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/evidence/DR-P1-REV2-PLAYTEST/browser-check.json",
+      "sha256": "5cc4c8cdc7e782ca0deea6d5385b0cc10c09c332455adf5a451a9ab53fe20eee",
+      "normalization": "lf"
+    },
+    {
+      "type": "EVIDENCE",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/evidence/DR-P1-REV2-PLAYTEST/mobile-room.png",
+      "sha256": "890d8e02241553d22767420f213f6051f7fd4ecc3ff5e42b1ef87c77ce16a6f7",
+      "normalization": "bytes"
+    },
+    {
+      "type": "EVIDENCE",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/evidence/DR-P1-REV2-PLAYTEST/mobile-gate.png",
+      "sha256": "443c92c84be2fd2c3cb7ee4b45211550b24bd6feed9b6c020d582c501b33f50b",
+      "normalization": "bytes"
+    },
+    {
+      "type": "EVIDENCE",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/evidence/DR-P1-REV2-PLAYTEST/lan-mobile-gate.png",
+      "sha256": "0baf9a9918753d2f9938839f456312e98517a7951b468135de2adedb92147a02",
+      "normalization": "bytes"
+    },
+    {
+      "type": "EVIDENCE",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/art/DR-P1-ART-01/QA.md",
+      "sha256": "704ac13448003e10aabfc02946341a10d8034ecee66bead800095c2f2009749e",
+      "normalization": "lf"
+    }
+  ],
+  "approvalRecord": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P1_LOCK_APPROVAL_R2.json",
+    "sha256": "71e6b04fac30faf3f058238ed456d834e5f11775f6ed60d0c426706b501c20de",
+    "normalization": "lf"
+  }
+}

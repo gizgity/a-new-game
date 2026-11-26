@@ -1,0 +1,728 @@
+{
+  "task": "DR-P1-CONCEPT-03",
+  "kind": "STATIC_SVG_CONCEPT",
+  "topology": "C00 DR-WORLD-808-G2",
+  "samePlayerPose": [
+    1408,
+    128
+  ],
+  "slot": [
+    112,
+    112
+  ],
+  "content": [
+    96,
+    96
+  ],
+  "glyphViewBox": [
+    16,
+    16
+  ],
+  "runtimeGateGlyphExtent": 6,
+  "strokeCSS": 1.1,
+  "localeStats": [
+    {
+      "lang": "vi",
+      "state": "unknown",
+      "label": "Chưa khám phá",
+      "dictionaryKey": "mapUnexplored",
+      "knownCount": 0,
+      "discovered": false,
+      "gateRendered": false,
+      "gateState": "unknown",
+      "player": [
+        1408,
+        128
+      ],
+      "playerMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "gateMapPoint": [
+        62.435754189944134,
+        90.05586592178771
+      ],
+      "entryMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "worldBounds": {
+        "width": 2048,
+        "height": 5728
+      },
+      "scale": 0.01675977653631285,
+      "offset": [
+        38.837988826815646,
+        8
+      ],
+      "northUp": true,
+      "passive": true,
+      "minCorridorPixels": 3.217877094972067,
+      "kind": "INJECTED_STATE_CONCEPT_NOT_RUNTIME_FOG_OR_LOS"
+    },
+    {
+      "lang": "vi",
+      "state": "partial",
+      "label": "Đã khám phá một phần",
+      "dictionaryKey": "partial",
+      "knownCount": 208,
+      "discovered": false,
+      "gateRendered": false,
+      "gateState": "partial",
+      "player": [
+        1408,
+        128
+      ],
+      "playerMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "gateMapPoint": [
+        62.435754189944134,
+        90.05586592178771
+      ],
+      "entryMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "worldBounds": {
+        "width": 2048,
+        "height": 5728
+      },
+      "scale": 0.01675977653631285,
+      "offset": [
+        38.837988826815646,
+        8
+      ],
+      "northUp": true,
+      "passive": true,
+      "minCorridorPixels": 3.217877094972067,
+      "kind": "INJECTED_STATE_CONCEPT_NOT_RUNTIME_FOG_OR_LOS"
+    },
+    {
+      "lang": "vi",
+      "state": "eligible-unknown",
+      "label": "Đủ điều kiện · chưa khám phá cửa",
+      "dictionaryKey": "eligible",
+      "knownCount": 208,
+      "discovered": false,
+      "gateRendered": false,
+      "gateState": "open",
+      "player": [
+        1408,
+        128
+      ],
+      "playerMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "gateMapPoint": [
+        62.435754189944134,
+        90.05586592178771
+      ],
+      "entryMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "worldBounds": {
+        "width": 2048,
+        "height": 5728
+      },
+      "scale": 0.01675977653631285,
+      "offset": [
+        38.837988826815646,
+        8
+      ],
+      "northUp": true,
+      "passive": true,
+      "minCorridorPixels": 3.217877094972067,
+      "kind": "INJECTED_STATE_CONCEPT_NOT_RUNTIME_FOG_OR_LOS"
+    },
+    {
+      "lang": "vi",
+      "state": "locked",
+      "label": "Cửa Boss khóa",
+      "dictionaryKey": "bossGateLocked",
+      "knownCount": 6728,
+      "discovered": true,
+      "gateRendered": true,
+      "gateState": "locked",
+      "player": [
+        1408,
+        128
+      ],
+      "playerMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "gateMapPoint": [
+        62.435754189944134,
+        90.05586592178771
+      ],
+      "entryMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "worldBounds": {
+        "width": 2048,
+        "height": 5728
+      },
+      "scale": 0.01675977653631285,
+      "offset": [
+        38.837988826815646,
+        8
+      ],
+      "northUp": true,
+      "passive": true,
+      "minCorridorPixels": 3.217877094972067,
+      "kind": "INJECTED_STATE_CONCEPT_NOT_RUNTIME_FOG_OR_LOS"
+    },
+    {
+      "lang": "vi",
+      "state": "open",
+      "label": "Cửa Boss mở",
+      "dictionaryKey": "bossGateOpen",
+      "knownCount": 6728,
+      "discovered": true,
+      "gateRendered": true,
+      "gateState": "open",
+      "player": [
+        1408,
+        128
+      ],
+      "playerMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "gateMapPoint": [
+        62.435754189944134,
+        90.05586592178771
+      ],
+      "entryMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "worldBounds": {
+        "width": 2048,
+        "height": 5728
+      },
+      "scale": 0.01675977653631285,
+      "offset": [
+        38.837988826815646,
+        8
+      ],
+      "northUp": true,
+      "passive": true,
+      "minCorridorPixels": 3.217877094972067,
+      "kind": "INJECTED_STATE_CONCEPT_NOT_RUNTIME_FOG_OR_LOS"
+    },
+    {
+      "lang": "vi",
+      "state": "engaged",
+      "label": "Đang giao chiến",
+      "dictionaryKey": "bossGateEngaged",
+      "knownCount": 6728,
+      "discovered": true,
+      "gateRendered": true,
+      "gateState": "engaged",
+      "player": [
+        1408,
+        128
+      ],
+      "playerMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "gateMapPoint": [
+        62.435754189944134,
+        90.05586592178771
+      ],
+      "entryMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "worldBounds": {
+        "width": 2048,
+        "height": 5728
+      },
+      "scale": 0.01675977653631285,
+      "offset": [
+        38.837988826815646,
+        8
+      ],
+      "northUp": true,
+      "passive": true,
+      "minCorridorPixels": 3.217877094972067,
+      "kind": "INJECTED_STATE_CONCEPT_NOT_RUNTIME_FOG_OR_LOS"
+    },
+    {
+      "lang": "vi",
+      "state": "cleared",
+      "label": "Đã hoàn thành",
+      "dictionaryKey": "bossGateCleared",
+      "knownCount": 8168,
+      "discovered": true,
+      "gateRendered": true,
+      "gateState": "cleared",
+      "player": [
+        1408,
+        128
+      ],
+      "playerMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "gateMapPoint": [
+        62.435754189944134,
+        90.05586592178771
+      ],
+      "entryMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "worldBounds": {
+        "width": 2048,
+        "height": 5728
+      },
+      "scale": 0.01675977653631285,
+      "offset": [
+        38.837988826815646,
+        8
+      ],
+      "northUp": true,
+      "passive": true,
+      "minCorridorPixels": 3.217877094972067,
+      "kind": "INJECTED_STATE_CONCEPT_NOT_RUNTIME_FOG_OR_LOS"
+    },
+    {
+      "lang": "vi",
+      "state": "paused",
+      "label": "Tạm dừng · giữ bản đồ",
+      "dictionaryKey": "paused",
+      "knownCount": 6728,
+      "discovered": true,
+      "gateRendered": true,
+      "gateState": "locked",
+      "player": [
+        1408,
+        128
+      ],
+      "playerMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "gateMapPoint": [
+        62.435754189944134,
+        90.05586592178771
+      ],
+      "entryMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "worldBounds": {
+        "width": 2048,
+        "height": 5728
+      },
+      "scale": 0.01675977653631285,
+      "offset": [
+        38.837988826815646,
+        8
+      ],
+      "northUp": true,
+      "passive": true,
+      "minCorridorPixels": 3.217877094972067,
+      "kind": "INJECTED_STATE_CONCEPT_NOT_RUNTIME_FOG_OR_LOS"
+    },
+    {
+      "lang": "vi",
+      "state": "reload",
+      "label": "Vào lại · fog đặt lại",
+      "dictionaryKey": "reload",
+      "knownCount": 0,
+      "discovered": false,
+      "gateRendered": false,
+      "gateState": "reload",
+      "player": [
+        1408,
+        128
+      ],
+      "playerMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "gateMapPoint": [
+        62.435754189944134,
+        90.05586592178771
+      ],
+      "entryMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "worldBounds": {
+        "width": 2048,
+        "height": 5728
+      },
+      "scale": 0.01675977653631285,
+      "offset": [
+        38.837988826815646,
+        8
+      ],
+      "northUp": true,
+      "passive": true,
+      "minCorridorPixels": 3.217877094972067,
+      "kind": "INJECTED_STATE_CONCEPT_NOT_RUNTIME_FOG_OR_LOS"
+    },
+    {
+      "lang": "en",
+      "state": "unknown",
+      "label": "Unexplored",
+      "dictionaryKey": "mapUnexplored",
+      "knownCount": 0,
+      "discovered": false,
+      "gateRendered": false,
+      "gateState": "unknown",
+      "player": [
+        1408,
+        128
+      ],
+      "playerMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "gateMapPoint": [
+        62.435754189944134,
+        90.05586592178771
+      ],
+      "entryMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "worldBounds": {
+        "width": 2048,
+        "height": 5728
+      },
+      "scale": 0.01675977653631285,
+      "offset": [
+        38.837988826815646,
+        8
+      ],
+      "northUp": true,
+      "passive": true,
+      "minCorridorPixels": 3.217877094972067,
+      "kind": "INJECTED_STATE_CONCEPT_NOT_RUNTIME_FOG_OR_LOS"
+    },
+    {
+      "lang": "en",
+      "state": "partial",
+      "label": "Partially explored",
+      "dictionaryKey": "partial",
+      "knownCount": 208,
+      "discovered": false,
+      "gateRendered": false,
+      "gateState": "partial",
+      "player": [
+        1408,
+        128
+      ],
+      "playerMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "gateMapPoint": [
+        62.435754189944134,
+        90.05586592178771
+      ],
+      "entryMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "worldBounds": {
+        "width": 2048,
+        "height": 5728
+      },
+      "scale": 0.01675977653631285,
+      "offset": [
+        38.837988826815646,
+        8
+      ],
+      "northUp": true,
+      "passive": true,
+      "minCorridorPixels": 3.217877094972067,
+      "kind": "INJECTED_STATE_CONCEPT_NOT_RUNTIME_FOG_OR_LOS"
+    },
+    {
+      "lang": "en",
+      "state": "eligible-unknown",
+      "label": "Eligible · gate undiscovered",
+      "dictionaryKey": "eligible",
+      "knownCount": 208,
+      "discovered": false,
+      "gateRendered": false,
+      "gateState": "open",
+      "player": [
+        1408,
+        128
+      ],
+      "playerMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "gateMapPoint": [
+        62.435754189944134,
+        90.05586592178771
+      ],
+      "entryMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "worldBounds": {
+        "width": 2048,
+        "height": 5728
+      },
+      "scale": 0.01675977653631285,
+      "offset": [
+        38.837988826815646,
+        8
+      ],
+      "northUp": true,
+      "passive": true,
+      "minCorridorPixels": 3.217877094972067,
+      "kind": "INJECTED_STATE_CONCEPT_NOT_RUNTIME_FOG_OR_LOS"
+    },
+    {
+      "lang": "en",
+      "state": "locked",
+      "label": "Boss gate locked",
+      "dictionaryKey": "bossGateLocked",
+      "knownCount": 6728,
+      "discovered": true,
+      "gateRendered": true,
+      "gateState": "locked",
+      "player": [
+        1408,
+        128
+      ],
+      "playerMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "gateMapPoint": [
+        62.435754189944134,
+        90.05586592178771
+      ],
+      "entryMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "worldBounds": {
+        "width": 2048,
+        "height": 5728
+      },
+      "scale": 0.01675977653631285,
+      "offset": [
+        38.837988826815646,
+        8
+      ],
+      "northUp": true,
+      "passive": true,
+      "minCorridorPixels": 3.217877094972067,
+      "kind": "INJECTED_STATE_CONCEPT_NOT_RUNTIME_FOG_OR_LOS"
+    },
+    {
+      "lang": "en",
+      "state": "open",
+      "label": "Boss gate open",
+      "dictionaryKey": "bossGateOpen",
+      "knownCount": 6728,
+      "discovered": true,
+      "gateRendered": true,
+      "gateState": "open",
+      "player": [
+        1408,
+        128
+      ],
+      "playerMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "gateMapPoint": [
+        62.435754189944134,
+        90.05586592178771
+      ],
+      "entryMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "worldBounds": {
+        "width": 2048,
+        "height": 5728
+      },
+      "scale": 0.01675977653631285,
+      "offset": [
+        38.837988826815646,
+        8
+      ],
+      "northUp": true,
+      "passive": true,
+      "minCorridorPixels": 3.217877094972067,
+      "kind": "INJECTED_STATE_CONCEPT_NOT_RUNTIME_FOG_OR_LOS"
+    },
+    {
+      "lang": "en",
+      "state": "engaged",
+      "label": "Boss engaged",
+      "dictionaryKey": "bossGateEngaged",
+      "knownCount": 6728,
+      "discovered": true,
+      "gateRendered": true,
+      "gateState": "engaged",
+      "player": [
+        1408,
+        128
+      ],
+      "playerMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "gateMapPoint": [
+        62.435754189944134,
+        90.05586592178771
+      ],
+      "entryMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "worldBounds": {
+        "width": 2048,
+        "height": 5728
+      },
+      "scale": 0.01675977653631285,
+      "offset": [
+        38.837988826815646,
+        8
+      ],
+      "northUp": true,
+      "passive": true,
+      "minCorridorPixels": 3.217877094972067,
+      "kind": "INJECTED_STATE_CONCEPT_NOT_RUNTIME_FOG_OR_LOS"
+    },
+    {
+      "lang": "en",
+      "state": "cleared",
+      "label": "Cleared",
+      "dictionaryKey": "bossGateCleared",
+      "knownCount": 8168,
+      "discovered": true,
+      "gateRendered": true,
+      "gateState": "cleared",
+      "player": [
+        1408,
+        128
+      ],
+      "playerMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "gateMapPoint": [
+        62.435754189944134,
+        90.05586592178771
+      ],
+      "entryMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "worldBounds": {
+        "width": 2048,
+        "height": 5728
+      },
+      "scale": 0.01675977653631285,
+      "offset": [
+        38.837988826815646,
+        8
+      ],
+      "northUp": true,
+      "passive": true,
+      "minCorridorPixels": 3.217877094972067,
+      "kind": "INJECTED_STATE_CONCEPT_NOT_RUNTIME_FOG_OR_LOS"
+    },
+    {
+      "lang": "en",
+      "state": "paused",
+      "label": "Paused · map retained",
+      "dictionaryKey": "paused",
+      "knownCount": 6728,
+      "discovered": true,
+      "gateRendered": true,
+      "gateState": "locked",
+      "player": [
+        1408,
+        128
+      ],
+      "playerMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "gateMapPoint": [
+        62.435754189944134,
+        90.05586592178771
+      ],
+      "entryMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "worldBounds": {
+        "width": 2048,
+        "height": 5728
+      },
+      "scale": 0.01675977653631285,
+      "offset": [
+        38.837988826815646,
+        8
+      ],
+      "northUp": true,
+      "passive": true,
+      "minCorridorPixels": 3.217877094972067,
+      "kind": "INJECTED_STATE_CONCEPT_NOT_RUNTIME_FOG_OR_LOS"
+    },
+    {
+      "lang": "en",
+      "state": "reload",
+      "label": "Re-enter · fog reset",
+      "dictionaryKey": "reload",
+      "knownCount": 0,
+      "discovered": false,
+      "gateRendered": false,
+      "gateState": "reload",
+      "player": [
+        1408,
+        128
+      ],
+      "playerMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "gateMapPoint": [
+        62.435754189944134,
+        90.05586592178771
+      ],
+      "entryMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "worldBounds": {
+        "width": 2048,
+        "height": 5728
+      },
+      "scale": 0.01675977653631285,
+      "offset": [
+        38.837988826815646,
+        8
+      ],
+      "northUp": true,
+      "passive": true,
+      "minCorridorPixels": 3.217877094972067,
+      "kind": "INJECTED_STATE_CONCEPT_NOT_RUNTIME_FOG_OR_LOS"
+    }
+  ],
+  "rights": "Original authored SVG using project Q7B obsidian bevel family, not third-party assets or screenshot crops."
+}

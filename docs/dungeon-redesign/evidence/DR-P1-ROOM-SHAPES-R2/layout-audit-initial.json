@@ -1,0 +1,2464 @@
+{
+  "scope": "Offline segment and selected roster placements. Not a generator, complete P1 run, or runtime-art check.",
+  "layoutSha256": "9b5b8ad53378332d9d59d772cbb219479197befcadf39ff359847d2738057a6d",
+  "cases": 9,
+  "directions": 8,
+  "validatedPlacements": 13096,
+  "maxHallOccupancy": 150,
+  "maxCryptOccupancy": 125,
+  "minimumEntryClearanceD": 10.00579928710271,
+  "minimumClusterGapLowerD": 3.125,
+  "maximumClusterGapWitnessD": null,
+  "errors": [
+    {
+      "caseId": "C00",
+      "direction": 0,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C01",
+      "direction": 0,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.749375000000001,
+      "witnessD": null
+    },
+    {
+      "caseId": "C02",
+      "direction": 0,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C03",
+      "direction": 0,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.006207453319876,
+      "witnessD": null
+    },
+    {
+      "caseId": "C04",
+      "direction": 0,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.006207453319876,
+      "witnessD": null
+    },
+    {
+      "caseId": "C05",
+      "direction": 0,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C06",
+      "direction": 0,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C07",
+      "direction": 0,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C08",
+      "direction": 0,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C00",
+      "direction": 1,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C01",
+      "direction": 1,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.749375000000001,
+      "witnessD": null
+    },
+    {
+      "caseId": "C02",
+      "direction": 1,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C03",
+      "direction": 1,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.0062074533198775,
+      "witnessD": null
+    },
+    {
+      "caseId": "C04",
+      "direction": 1,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.0062074533198775,
+      "witnessD": null
+    },
+    {
+      "caseId": "C05",
+      "direction": 1,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C06",
+      "direction": 1,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C07",
+      "direction": 1,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C08",
+      "direction": 1,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C00",
+      "direction": 2,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C01",
+      "direction": 2,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.749375000000001,
+      "witnessD": null
+    },
+    {
+      "caseId": "C02",
+      "direction": 2,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C03",
+      "direction": 2,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.0062074533198775,
+      "witnessD": null
+    },
+    {
+      "caseId": "C04",
+      "direction": 2,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.0062074533198775,
+      "witnessD": null
+    },
+    {
+      "caseId": "C05",
+      "direction": 2,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C06",
+      "direction": 2,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C07",
+      "direction": 2,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C08",
+      "direction": 2,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C00",
+      "direction": 3,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C01",
+      "direction": 3,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.749375000000001,
+      "witnessD": null
+    },
+    {
+      "caseId": "C02",
+      "direction": 3,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C03",
+      "direction": 3,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.006207453319876,
+      "witnessD": null
+    },
+    {
+      "caseId": "C04",
+      "direction": 3,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.006207453319876,
+      "witnessD": null
+    },
+    {
+      "caseId": "C05",
+      "direction": 3,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C06",
+      "direction": 3,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C07",
+      "direction": 3,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C08",
+      "direction": 3,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C00",
+      "direction": 4,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C01",
+      "direction": 4,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.749375000000001,
+      "witnessD": null
+    },
+    {
+      "caseId": "C02",
+      "direction": 4,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C03",
+      "direction": 4,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.006207453319876,
+      "witnessD": null
+    },
+    {
+      "caseId": "C04",
+      "direction": 4,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.006207453319876,
+      "witnessD": null
+    },
+    {
+      "caseId": "C05",
+      "direction": 4,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C06",
+      "direction": 4,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C07",
+      "direction": 4,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C08",
+      "direction": 4,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C00",
+      "direction": 5,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C01",
+      "direction": 5,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.749375000000001,
+      "witnessD": null
+    },
+    {
+      "caseId": "C02",
+      "direction": 5,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C03",
+      "direction": 5,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.0062074533198775,
+      "witnessD": null
+    },
+    {
+      "caseId": "C04",
+      "direction": 5,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.0062074533198775,
+      "witnessD": null
+    },
+    {
+      "caseId": "C05",
+      "direction": 5,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C06",
+      "direction": 5,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C07",
+      "direction": 5,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C08",
+      "direction": 5,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C00",
+      "direction": 6,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C01",
+      "direction": 6,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.749375000000001,
+      "witnessD": null
+    },
+    {
+      "caseId": "C02",
+      "direction": 6,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C03",
+      "direction": 6,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.0062074533198775,
+      "witnessD": null
+    },
+    {
+      "caseId": "C04",
+      "direction": 6,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.0062074533198775,
+      "witnessD": null
+    },
+    {
+      "caseId": "C05",
+      "direction": 6,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C06",
+      "direction": 6,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C07",
+      "direction": 6,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C08",
+      "direction": 6,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C00",
+      "direction": 7,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C01",
+      "direction": 7,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.749375000000001,
+      "witnessD": null
+    },
+    {
+      "caseId": "C02",
+      "direction": 7,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C03",
+      "direction": 7,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.0062074533198775,
+      "witnessD": null
+    },
+    {
+      "caseId": "C04",
+      "direction": 7,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.0062074533198775,
+      "witnessD": null
+    },
+    {
+      "caseId": "C05",
+      "direction": 7,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C06",
+      "direction": 7,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C07",
+      "direction": 7,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    },
+    {
+      "caseId": "C08",
+      "direction": 7,
+      "seam": "hall-to-crypt",
+      "lowerD": 6.326537948808227,
+      "witnessD": null
+    }
+  ],
+  "results": [
+    {
+      "caseId": "C00",
+      "direction": 0,
+      "hall": 98,
+      "crypt": 36,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C01",
+      "direction": 0,
+      "hall": 54,
+      "crypt": 36,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.749375000000001,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C02",
+      "direction": 0,
+      "hall": 114,
+      "crypt": 76,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C03",
+      "direction": 0,
+      "hall": 114,
+      "crypt": 76,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.006207453319876,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C04",
+      "direction": 0,
+      "hall": 114,
+      "crypt": 95,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.006207453319876,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C05",
+      "direction": 0,
+      "hall": 54,
+      "crypt": 36,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C06",
+      "direction": 0,
+      "hall": 114,
+      "crypt": 95,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C07",
+      "direction": 0,
+      "hall": 150,
+      "crypt": 125,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C08",
+      "direction": 0,
+      "hall": 150,
+      "crypt": 100,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C00",
+      "direction": 1,
+      "hall": 98,
+      "crypt": 36,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C01",
+      "direction": 1,
+      "hall": 54,
+      "crypt": 36,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.749375000000001,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C02",
+      "direction": 1,
+      "hall": 114,
+      "crypt": 76,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C03",
+      "direction": 1,
+      "hall": 114,
+      "crypt": 76,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.0062074533198775,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C04",
+      "direction": 1,
+      "hall": 114,
+      "crypt": 95,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.0062074533198775,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C05",
+      "direction": 1,
+      "hall": 54,
+      "crypt": 36,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C06",
+      "direction": 1,
+      "hall": 114,
+      "crypt": 95,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C07",
+      "direction": 1,
+      "hall": 150,
+      "crypt": 125,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C08",
+      "direction": 1,
+      "hall": 150,
+      "crypt": 100,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C00",
+      "direction": 2,
+      "hall": 98,
+      "crypt": 36,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C01",
+      "direction": 2,
+      "hall": 54,
+      "crypt": 36,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.749375000000001,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C02",
+      "direction": 2,
+      "hall": 114,
+      "crypt": 76,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C03",
+      "direction": 2,
+      "hall": 114,
+      "crypt": 76,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.0062074533198775,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C04",
+      "direction": 2,
+      "hall": 114,
+      "crypt": 95,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.0062074533198775,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C05",
+      "direction": 2,
+      "hall": 54,
+      "crypt": 36,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C06",
+      "direction": 2,
+      "hall": 114,
+      "crypt": 95,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C07",
+      "direction": 2,
+      "hall": 150,
+      "crypt": 125,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C08",
+      "direction": 2,
+      "hall": 150,
+      "crypt": 100,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C00",
+      "direction": 3,
+      "hall": 98,
+      "crypt": 36,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C01",
+      "direction": 3,
+      "hall": 54,
+      "crypt": 36,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.749375000000001,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C02",
+      "direction": 3,
+      "hall": 114,
+      "crypt": 76,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C03",
+      "direction": 3,
+      "hall": 114,
+      "crypt": 76,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.006207453319876,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C04",
+      "direction": 3,
+      "hall": 114,
+      "crypt": 95,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.006207453319876,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C05",
+      "direction": 3,
+      "hall": 54,
+      "crypt": 36,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C06",
+      "direction": 3,
+      "hall": 114,
+      "crypt": 95,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C07",
+      "direction": 3,
+      "hall": 150,
+      "crypt": 125,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C08",
+      "direction": 3,
+      "hall": 150,
+      "crypt": 100,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C00",
+      "direction": 4,
+      "hall": 98,
+      "crypt": 36,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C01",
+      "direction": 4,
+      "hall": 54,
+      "crypt": 36,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.749375000000001,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C02",
+      "direction": 4,
+      "hall": 114,
+      "crypt": 76,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C03",
+      "direction": 4,
+      "hall": 114,
+      "crypt": 76,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.006207453319876,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C04",
+      "direction": 4,
+      "hall": 114,
+      "crypt": 95,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.006207453319876,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C05",
+      "direction": 4,
+      "hall": 54,
+      "crypt": 36,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C06",
+      "direction": 4,
+      "hall": 114,
+      "crypt": 95,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C07",
+      "direction": 4,
+      "hall": 150,
+      "crypt": 125,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C08",
+      "direction": 4,
+      "hall": 150,
+      "crypt": 100,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C00",
+      "direction": 5,
+      "hall": 98,
+      "crypt": 36,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C01",
+      "direction": 5,
+      "hall": 54,
+      "crypt": 36,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.749375000000001,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C02",
+      "direction": 5,
+      "hall": 114,
+      "crypt": 76,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C03",
+      "direction": 5,
+      "hall": 114,
+      "crypt": 76,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.0062074533198775,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C04",
+      "direction": 5,
+      "hall": 114,
+      "crypt": 95,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.0062074533198775,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C05",
+      "direction": 5,
+      "hall": 54,
+      "crypt": 36,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C06",
+      "direction": 5,
+      "hall": 114,
+      "crypt": 95,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C07",
+      "direction": 5,
+      "hall": 150,
+      "crypt": 125,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C08",
+      "direction": 5,
+      "hall": 150,
+      "crypt": 100,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C00",
+      "direction": 6,
+      "hall": 98,
+      "crypt": 36,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C01",
+      "direction": 6,
+      "hall": 54,
+      "crypt": 36,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.749375000000001,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C02",
+      "direction": 6,
+      "hall": 114,
+      "crypt": 76,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C03",
+      "direction": 6,
+      "hall": 114,
+      "crypt": 76,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.0062074533198775,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C04",
+      "direction": 6,
+      "hall": 114,
+      "crypt": 95,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.0062074533198775,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C05",
+      "direction": 6,
+      "hall": 54,
+      "crypt": 36,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C06",
+      "direction": 6,
+      "hall": 114,
+      "crypt": 95,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C07",
+      "direction": 6,
+      "hall": 150,
+      "crypt": 125,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C08",
+      "direction": 6,
+      "hall": 150,
+      "crypt": 100,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C00",
+      "direction": 7,
+      "hall": 98,
+      "crypt": 36,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C01",
+      "direction": 7,
+      "hall": 54,
+      "crypt": 36,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.749375000000001,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C02",
+      "direction": 7,
+      "hall": 114,
+      "crypt": 76,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C03",
+      "direction": 7,
+      "hall": 114,
+      "crypt": 76,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.0062074533198775,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C04",
+      "direction": 7,
+      "hall": 114,
+      "crypt": 95,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.0062074533198775,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C05",
+      "direction": 7,
+      "hall": 54,
+      "crypt": 36,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C06",
+      "direction": 7,
+      "hall": 114,
+      "crypt": 95,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C07",
+      "direction": 7,
+      "hall": 150,
+      "crypt": 125,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    },
+    {
+      "caseId": "C08",
+      "direction": 7,
+      "hall": 150,
+      "crypt": 100,
+      "minEntryD": 10.00579928710271,
+      "overlap": 0,
+      "unsafe": 0,
+      "unreachable": 0,
+      "pairs": [
+        {
+          "seam": "M01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "O01",
+          "lowerD": 3.125,
+          "witnessD": 3.125
+        },
+        {
+          "seam": "hall-to-crypt",
+          "lowerD": 6.326537948808227,
+          "witnessD": null
+        }
+      ]
+    }
+  ]
+}

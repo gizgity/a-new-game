@@ -1,0 +1,19 @@
+{
+  "task": "DR-P2-CODE-10",
+  "milestone": "DR-P2",
+  "revision": 1,
+  "status": "ACCEPTED",
+  "approval": {
+    "quote": "ok, duyệt",
+    "date": "2026-11-24",
+    "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi bàn giao bản nghe trong trận audio-r2. Không có permalink.",
+    "scope": "Âm thanh rev2 tích hợp cho A1–A8 và Player mất HP trong entry DR-P2."
+  },
+  "build": {
+    "branch": "codex/dungeon-skill-rework",
+    "entry": "http://127.0.0.1:4187/a-new-game/?playtest=dungeon-p2&lang=vi&v=audio-r2",
+    "indexSha256": "7348556a817e1beef8ef0dff59881be14076dc70ecb72e60e51ab5d8d8dffa55",
+    "bundleSha256": "effa8219dc12730b9e1747f97f8848ba19ffa46db0df40b36ec4e8db7c6b79a2"
+  },
+  "coverage": "Thiết bị và trình duyệt của người dùng chưa được nêu. Coverage tự động theo báo cáo kỹ thuật của ticket."
+}

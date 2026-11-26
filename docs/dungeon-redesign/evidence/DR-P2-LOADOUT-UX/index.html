@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bộ kỹ năng · CURSEBREAK</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:linear-gradient(#071117b8,#071117de),url(arena.webp) center/cover fixed;color:#e8f1ed;font:16px/1.4 system-ui}main,dialog{background:#101e23;border:1px solid #436064;padding:20px;color:inherit}main{max-width:540px;margin:5vh auto}h1,h2,p{margin:0 0 12px}small,button span{color:#aabfbc}article{padding:12px 0;border-top:1px solid #2f464b}button{cursor:pointer;text-align:left;color:inherit;background:#172b30;border:1px solid #385256;border-radius:6px;padding:9px 12px;min-height:44px;font:inherit}button:focus-visible{outline:3px solid #b6f7de}button:hover{border-color:#7ebcae}button:disabled{opacity:.65;cursor:default}button svg{width:24px;height:24px;color:#9de1c7;fill:none;stroke:currentColor;flex:none}button strong,button span{display:block}button span{font-size:13px}.skill,.choice{display:flex;align-items:center;gap:12px;width:100%}.skill{background:#203c40}.skill:after{content:'⌄';margin-left:auto}.sockets{display:flex;gap:6px;margin:7px 0 0 9px}.sockets button{flex:1;font-size:13px;padding:5px;text-align:center}.sockets svg{display:block;margin:auto}dialog{position:fixed;margin:0;width:min(365px,95vw);max-height:85dvh;overflow:auto;border-radius:10px;box-shadow:0 12px 48px #0009}dialog::backdrop{background:#03080b91}header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}header h2{font-size:19px;margin:0}.choice{margin:6px 0}.notice{color:#ffda9f}#status{min-height:1.5em;color:#a2dfc8;margin-top:12px}@media(max-width:650px),(pointer:coarse){main{margin:0 auto;padding:15px}dialog{inset:auto 0 0!important;width:100%;max-height:80dvh;border-radius:14px 14px 0 0;padding-bottom:max(16px,env(safe-area-inset-bottom))}}
+.tabs{display:flex;gap:8px;margin-bottom:16px}.tabs button{flex:1;text-align:center}.tabs [aria-pressed=true]{border-color:#9de1c7;background:#203c40}.bag-group{margin:16px 0 0}.bag-group h2{font-size:18px;margin-bottom:6px}.bag-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #2f464b}.bag-label{display:flex;align-items:center;gap:8px;min-width:0}.bag-label svg{width:24px;height:24px;flex:none;color:#9de1c7;fill:none;stroke:currentColor}.bag-item small{display:block}.bag-item button{max-width:52%;flex:none;font-size:13px}.bag-summary{color:#a2dfc8;margin-bottom:6px}#status:empty{min-height:0;margin:0}
+</style>
+<main>
+  <h1>Bộ kỹ năng</h1>
+  <nav class="tabs" aria-label="Quản lý kỹ năng">
+    <button id="loadout-tab" type="button" aria-pressed="true" aria-controls="slots">Trang bị</button>
+    <button id="bag-tab" type="button" aria-pressed="false" aria-controls="bag">Túi đồ</button>
+  </nav>
+  <p id="status" role="status"></p>
+  <section id="slots"></section>
+  <section id="bag" hidden>
+    <p id="bag-summary" class="bag-summary"></p>
+    <nav id="bag-tabs" class="tabs" aria-label="Nội dung túi đồ">
+      <button id="bag-skills" type="button" aria-pressed="true" aria-controls="bag-content">Kỹ năng</button>
+      <button id="bag-supports" type="button" aria-pressed="false" aria-controls="bag-content">Hỗ trợ</button>
+      <button id="bag-upgrades" type="button" aria-pressed="false" aria-controls="bag-content">Nâng cấp</button>
+    </nav>
+    <div id="bag-content"></div>
+  </section>
+</main>
+<dialog aria-labelledby="title"><header><h2 id="title"></h2><button id="close" aria-label="Đóng">×</button></header><section id="choices"></section></dialog>
+<script type="module" src="picker.js"></script></html>

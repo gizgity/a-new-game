@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CURSEBREAK · Thử nghiệm pose và cue A1</title>
+<style>
+  :root { color-scheme: dark; font: 15px/1.5 system-ui,sans-serif; color:#dcece9; background:#090f15; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:clamp(12px, 3vw, 34px); }
+  main { max-width:1160px; margin:auto; }
+  header { border-top:2px solid #6bf3d0; padding-top:17px; }
+  header p, .toolbar { margin:0 0 14px; }
+  h1 { margin:0 0 5px; font-size:clamp(24px,4vw,40px); letter-spacing:-.04em; color:#ecfff9; }
+  h2 { margin:0 0 10px; font-size:17px; }
+  header p, .note, small { color:#a1b6bc; }
+  .toolbar { display:flex; flex-wrap:wrap; gap:9px 14px; align-items:end; padding:12px; border:1px solid #27424a; background:#0e1922; }
+  .toolbar label { display:grid; gap:3px; font-size:13px; }
+  .toolbar .check { display:flex; align-items:center; min-height:37px; }
+  button, select { color:#dcece9; min-height:37px; border:1px solid #3d5d63; background:#172a33; border-radius:4px; padding:6px 9px; font:inherit; }
+  button { background:#9dffe2; color:#08281f; border-color:#9dffe2; font-weight:700; cursor:pointer; }
+  input { accent-color:#84f3cd; }
+  .frames, .detail { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  figure { margin:0; border:1px solid #27424a; background:#0e1922; padding:9px; }
+  figcaption { color:#cce2dd; margin:0 0 8px; font-weight:650; }
+  canvas { display:block; max-width:100%; height:auto; image-rendering:pixelated; background:#0a1218; }
+  canvas.fit { width:100%; }
+  .detail { margin-top:18px; }
+  .swatches { display:flex; gap:10px; flex-wrap:wrap; }
+  .swatches canvas { width:240px; }
+  .note { margin:10px 0 12px; font-size:13px; }
+  @media(max-width:720px) { .frames,.detail { grid-template-columns:1fr; } .toolbar { gap:6px 10px; } }
+</style>
+<main>
+  <header>
+    <h1>CURSEBREAK · Thử nghiệm Liềm quét</h1>
+    <p>Hai pose hướng đông trên cùng một cảnh Phaser P1 seed 808. Cung A1 được vẽ bằng code ở cả hai khung để so riêng chất lượng pose.</p>
+  </header>
+  <div class="toolbar">
+    <label>Cảnh <select id="scene"></select></label>
+    <label>Tick <input id="tick" type="range" min="0" max="14" value="6"><output id="phase"></output></label>
+    <button id="play" type="button">Phát A1 chậm</button>
+    <label class="check"><input id="gray" type="checkbox"> Grayscale</label>
+    <label class="check"><input id="full" type="checkbox"> Toàn khung</label>
+  </div>
+  <div class="frames">
+    <figure><figcaption>Atlas Q7C · attack hướng đông</figcaption><canvas id="baseline" aria-label="Pose Q7C và cung A1 trên nền dungeon"></canvas></figure>
+    <figure><figcaption>Pose tự vẽ · Canvas tạo texture một lần</figcaption><canvas id="candidate" aria-label="Pose tự vẽ và cung A1 trên nền dungeon"></canvas></figure>
+  </div>
+  <p id="scene-note" class="note"></p>
+  <div class="detail">
+    <figure><figcaption>Pose commit phóng 3×</figcaption>
+      <div class="swatches">
+        <div><small>Q7C</small><canvas id="old-pose" width="80" height="56" aria-label="Sprite Q7C phóng lớn"></canvas></div>
+        <div><small>Vẽ bằng code</small><canvas id="new-pose" width="80" height="56" aria-label="Sprite vẽ bằng code phóng lớn"></canvas></div>
+      </div>
+    </figure>
+    <figure><figcaption>DR-P3-SKILL-T01 rev1 · target A1 commit</figcaption>
+      <canvas id="target" width="320" height="205" aria-label="Target keyframe A1 từ hồ sơ đã duyệt"></canvas>
+    </figure>
+  </div>
+  <p class="note">Bản ghép kiểm hình, với quái tĩnh và dấu nguy hiểm mô phỏng. Tại tick 6, pose và cung A1 cùng xuất hiện. Tick 0–5 và 7–14 dùng pose Q7C trong cả hai khung.</p>
+</main>
+<script>
+/* POSE_SOURCE */
+const study = /* STUDY_DATA */ null;
+const byId = id => document.getElementById(id);
+const scene = byId('scene');
+const tick = byId('tick');
+const gray = byId('gray');
+const full = byId('full');
+const cachedPose = makePose();
+const poses = {};
+
+function readImage(url) {
+  const image = new Image();
+  image.src = url;
+  return image.decode().then(() => image);
+}
+
+function atlasPose(atlas, key) {
+  const { frame, spriteSourceSize, sourceSize } = study.frames[key];
+  const canvas = document.createElement('canvas');
+  canvas.width = 80;
+  canvas.height = 56;
+  const x = 24 - sourceSize.w / 2 + spriteSourceSize.x;
+  const y = 29 - 3 - sourceSize.h / 2 + spriteSourceSize.y;
+  canvas.getContext('2d').drawImage(atlas, frame.x, frame.y, frame.w, frame.h, x, y, frame.w, frame.h);
+  return canvas;
+}
+
+function paint(canvas, variant) {
+  const shot = study.scenes[scene.value];
+  const { x, y } = shot.projected;
+  const { w, h, q, zoom } = shot;
+  const cropWidth = full.checked ? w : Math.min(w, 480);
+  const cropHeight = full.checked ? h : Math.min(h, 300);
+  const left = Math.round(Math.max(0, Math.min(w - cropWidth, x - cropWidth / 2)));
+  const top = Math.round(Math.max(0, Math.min(h - cropHeight, y - cropHeight / 2)));
+  canvas.width = cropWidth;
+  canvas.height = cropHeight;
+  const context = canvas.getContext('2d');
+  context.imageSmoothingEnabled = false;
+  context.filter = gray.checked ? 'grayscale(1)' : 'none';
+  context.drawImage(shot.image, left, top, cropWidth, cropHeight, 0, 0, cropWidth, cropHeight);
+  const centerX = x - left;
+  const centerY = y - top;
+  const frame = Number(tick.value);
+  if (frame >= 6 && frame < 11) {
+    drawSweep(context, centerX, centerY, zoom, q, 0, '#6bf3d0', 1 - (frame - 6) * .16);
+  }
+  const body = frame < 6 ? poses.windup : frame > 6 ? poses.recovery : variant;
+  const verticalAnchor = body === cachedPose ? 34 : 29;
+  context.drawImage(body, centerX - 24 * zoom, centerY - verticalAnchor * zoom, 80 * zoom, 56 * zoom);
+  if (!shot.corner) {
+    drawSweep(context, centerX + 116 * zoom, centerY - 18 * zoom * q, zoom, q, Math.PI, '#ffe599', 1, true);
+  }
+}
+
+let animation = 0;
+function render() {
+  paint(byId('baseline'), poses.attack);
+  paint(byId('candidate'), cachedPose);
+  const frame = Number(tick.value);
+  byId('phase').value = frame + ' · ' + (frame < 6 ? 'Lấy đà' : frame === 6 ? 'Commit' : 'Hồi pose');
+  const shot = study.scenes[scene.value];
+  byId('scene-note').textContent = shot.w + ' × ' + shot.h + ' · ' + shot.visible + ' quái trong fixture · thân 40 world px ≈ '
+    + Math.round(40 * shot.zoom) + ' CSS px. '
+    + (shot.corner ? 'Ca ép vị trí vào góc khung. Cung có thể bị cắt ở bìa.' : 'Dấu amber biểu diễn đòn địch.');
+}
+
+function play() {
+  cancelAnimationFrame(animation);
+  const start = performance.now();
+  const step = time => {
+    tick.value = Math.min(14, Math.floor((time - start) / 65));
+    render();
+    if (+tick.value < 14) animation = requestAnimationFrame(step);
+  };
+  animation = requestAnimationFrame(step);
+}
+
+const toPng = canvas => canvas.toDataURL('image/png').split(',')[1];
+const median = values => values.sort((a,b) => a-b)[Math.floor(values.length / 2)];
+
+window.studyBench = () => {
+  const canvas = document.createElement('canvas');
+  canvas.width = 960;
+  canvas.height = 560;
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  function batch(generateEach) {
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    const start = performance.now();
+    for (let i = 0; i < 120; i++) {
+      context.drawImage(generateEach ? makePose() : cachedPose, i % 12 * 80, Math.floor(i / 12) * 56);
+    }
+    context.getImageData(0, 0, canvas.width, canvas.height);
+    return performance.now() - start;
+  }
+  const generate = [], cached = [], fresh = [];
+  batch(true);
+  for (let i = 0; i < 21; i++) {
+    generate.push(batch(true));
+    cached.push(batch(false));
+    const start = performance.now();
+    makePose().getContext('2d').getImageData(0, 0, 1, 1);
+    fresh.push(performance.now() - start);
+  }
+  return {
+    generateEachP50ms: median(generate),
+    cachedP50ms: median(cached),
+    singlePoseP50ms: median(fresh),
+    benchmarkActorCount: 120,
+    samples: 21,
+    posePng: toPng(cachedPose),
+    referencePng: toPng(poses.attack)
+  };
+};
+
+(async () => {
+  const [atlas, target] = await Promise.all([readImage(study.atlas), readImage(study.target)]);
+  await Promise.all(Object.values(study.scenes).map(async shot => { shot.image = await readImage(shot.url); }));
+  for (const key of ['attack','windup','recovery']) poses[key] = atlasPose(atlas, 'player/east/' + key);
+  byId('old-pose').getContext('2d').drawImage(poses.attack, 0, 0);
+  byId('new-pose').getContext('2d').drawImage(cachedPose, 0, 0);
+  byId('target').getContext('2d').drawImage(target, 344, 340, 320, 205, 0, 0, 320, 205);
+  for (const shot of Object.values(study.scenes)) {
+    const label = shot.w + ' × ' + shot.h + (shot.corner ? ' · góc ' + shot.corner : '');
+    scene.add(new Option(label, shot.name));
+  }
+  scene.value = 'M390';
+  for (const control of [scene, tick, gray, full]) {
+    control.addEventListener('input', () => { cancelAnimationFrame(animation); render(); });
+  }
+  byId('play').addEventListener('click', play);
+  render();
+  window.studyReady = true;
+})().catch(error => { document.body.textContent = error.message; throw error; });
+</script>

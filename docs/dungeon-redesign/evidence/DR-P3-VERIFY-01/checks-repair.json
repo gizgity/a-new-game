@@ -1,0 +1,49 @@
+{
+  "baseline": "dc16744c959d41e146fb1c4b4d1306c8d002520f",
+  "candidate": "worktree after 01A and 01B",
+  "specLock": 1,
+  "test": {
+    "command": "npm.cmd test",
+    "status": "PASS",
+    "tests": 378,
+    "focused": [
+      "✔ A1 to A3 keep admitted directions and main cadence across release, interrupt, and auto toggle (1.698ms)",
+      "✔ Draft swap keeps the physical slot levels, both live cooldowns and the Ward committed by the old build (6.4494ms)"
+    ]
+  },
+  "build": {
+    "command": "npm.cmd run build",
+    "status": "PASS",
+    "typecheck": "PASS",
+    "warning": "Vite minified chunk size >500 kB"
+  },
+  "dist": [
+    {
+      "path": "dist/assets/dungeonActionFixture-C3xnzrcM.css",
+      "sha256": "46feff2818017536eccb36e4e4428742f21803ae6c72c7bec8249d36b4db326a"
+    },
+    {
+      "path": "dist/assets/dungeonActionFixture-DkwWbjoi.js",
+      "sha256": "7291802d174e4bf5c052d8907c0185c856208c53aac333bd67cc0bf83864f470"
+    },
+    {
+      "path": "dist/assets/dungeonFixture-BLBUzVIA.js",
+      "sha256": "b192982c6a452fc8a363da23facce231d2851a49b9fb4f0f28779f338531d9e1"
+    },
+    {
+      "path": "dist/assets/dungeonFixture-DND9rrTC.css",
+      "sha256": "ae285ed928a886963c18b609f35af0c8e3f46d48c5fc9b99099e646e87f882f9"
+    }
+  ],
+  "chrome": {
+    "version": "Chrome/157.0.8103.80",
+    "cases": [
+      "01A incompatible then valid vi",
+      "01A incompatible then valid en",
+      "01B cooldown lifecycle M390",
+      "01B cooldown lifecycle D1440",
+      "01B unstepped clock touch routing",
+      "01B unstepped clock touch routing"
+    ]
+  }
+}

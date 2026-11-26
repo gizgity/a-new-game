@@ -1,0 +1,7744 @@
+{
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/157.0.8103.80",
+    "revision": "@5cb0fce6746acfc926045c45b23d811d479c49b9",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "jsVersion": "15.7.112.43"
+  },
+  "mode": "file-only, 1 CSS px = 1 image px",
+  "layouts": [
+    {
+      "name": "M320-hud-v2",
+      "view": "M320",
+      "state": "ready",
+      "lang": "vi",
+      "gray": false,
+      "width": 320,
+      "height": 720,
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "baseline": "../../DR-P3-CONCEPT-02/M320-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        320,
+        720,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "location",
+          "rect": [
+            8,
+            11.875,
+            149.15625,
+            36.25
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            165.15625,
+            8,
+            94.84375,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "pause",
+          "rect": [
+            268,
+            8,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            60,
+            176,
+            34
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate progress condensed",
+          "rect": [
+            8,
+            97,
+            176,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "map",
+          "rect": [
+            192,
+            62,
+            112,
+            130
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            8,
+            144,
+            176,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main ",
+          "rect": [
+            257,
+            660,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat sub cooldown",
+          "rect": [
+            167,
+            614,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty ",
+          "rect": [
+            215,
+            614,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash ",
+          "rect": [
+            186,
+            664,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask ",
+          "rect": [
+            263,
+            614,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            32,
+            613,
+            86,
+            86
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            165.15625,
+            8,
+            94.84375,
+            44
+          ],
+          "client": 93,
+          "width": 93
+        },
+        {
+          "rect": [
+            268,
+            8,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            8,
+            144,
+            176,
+            44
+          ],
+          "client": 174,
+          "width": 174
+        },
+        {
+          "rect": [
+            257,
+            660,
+            52,
+            52
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            167,
+            614,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            215,
+            614,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            186,
+            664,
+            48,
+            48
+          ],
+          "client": 46,
+          "width": 46
+        },
+        {
+          "rect": [
+            263,
+            614,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            32,
+            613,
+            86,
+            86
+          ],
+          "client": 84,
+          "width": 84
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false
+    },
+    {
+      "name": "M390-hud-v2",
+      "view": "M390",
+      "state": "ready",
+      "lang": "vi",
+      "gray": false,
+      "width": 390,
+      "height": 844,
+      "play": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "baseline": "../../DR-P3-CONCEPT-02/M390-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        390,
+        844,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "location",
+          "rect": [
+            8,
+            11.875,
+            219.15625,
+            36.25
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            235.15625,
+            8,
+            94.84375,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "pause",
+          "rect": [
+            338,
+            8,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            60,
+            246,
+            34
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate progress condensed",
+          "rect": [
+            8,
+            97,
+            246,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "map",
+          "rect": [
+            262,
+            62,
+            112,
+            130
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            8,
+            144,
+            246,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main ",
+          "rect": [
+            327,
+            784,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat sub cooldown",
+          "rect": [
+            237,
+            738,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty ",
+          "rect": [
+            285,
+            738,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash ",
+          "rect": [
+            256,
+            788,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask ",
+          "rect": [
+            333,
+            738,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            32,
+            737,
+            86,
+            86
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            235.15625,
+            8,
+            94.84375,
+            44
+          ],
+          "client": 93,
+          "width": 93
+        },
+        {
+          "rect": [
+            338,
+            8,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            8,
+            144,
+            246,
+            44
+          ],
+          "client": 244,
+          "width": 244
+        },
+        {
+          "rect": [
+            327,
+            784,
+            52,
+            52
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            237,
+            738,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            285,
+            738,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            256,
+            788,
+            48,
+            48
+          ],
+          "client": 46,
+          "width": 46
+        },
+        {
+          "rect": [
+            333,
+            738,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            32,
+            737,
+            86,
+            86
+          ],
+          "client": 84,
+          "width": 84
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false
+    },
+    {
+      "name": "L844-hud-v2",
+      "view": "L844",
+      "state": "ready",
+      "lang": "vi",
+      "gray": false,
+      "width": 844,
+      "height": 390,
+      "play": [
+        144,
+        60,
+        556,
+        322
+      ],
+      "baseline": "../../DR-P3-CONCEPT-02/L844-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        844,
+        390,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "location",
+          "rect": [
+            8,
+            11.875,
+            673.15625,
+            36.25
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            689.15625,
+            8,
+            94.84375,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "pause",
+          "rect": [
+            792,
+            8,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            60,
+            128,
+            55
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate progress",
+          "rect": [
+            8,
+            121,
+            128,
+            73
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "map",
+          "rect": [
+            716,
+            60,
+            112,
+            130
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            8,
+            201,
+            128,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main ",
+          "rect": [
+            778,
+            326,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat sub cooldown",
+          "rect": [
+            725,
+            274,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty ",
+          "rect": [
+            783,
+            274,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash ",
+          "rect": [
+            720,
+            330,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask ",
+          "rect": [
+            785,
+            222,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            30,
+            283,
+            86,
+            86
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            689.15625,
+            8,
+            94.84375,
+            44
+          ],
+          "client": 93,
+          "width": 93
+        },
+        {
+          "rect": [
+            792,
+            8,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            8,
+            201,
+            128,
+            44
+          ],
+          "client": 126,
+          "width": 126
+        },
+        {
+          "rect": [
+            778,
+            326,
+            52,
+            52
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            725,
+            274,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            783,
+            274,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            720,
+            330,
+            48,
+            48
+          ],
+          "client": 46,
+          "width": 46
+        },
+        {
+          "rect": [
+            785,
+            222,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            30,
+            283,
+            86,
+            86
+          ],
+          "client": 84,
+          "width": 84
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false
+    },
+    {
+      "name": "L844safe-hud-v2",
+      "view": "L844safe",
+      "state": "ready",
+      "lang": "en",
+      "gray": false,
+      "width": 844,
+      "height": 390,
+      "play": [
+        168,
+        60,
+        508,
+        312
+      ],
+      "baseline": "../../../../evidence/DR-P1-REV2-REVIEW/L844-safe-pending-en.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        24,
+        10,
+        24
+      ],
+      "locale": "en",
+      "inner": [
+        844,
+        390,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "location",
+          "rect": [
+            32,
+            11.875,
+            629.125,
+            36.25
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            669.125,
+            8,
+            90.875,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "pause",
+          "rect": [
+            768,
+            8,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate vitals",
+          "rect": [
+            32,
+            60,
+            128,
+            55
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate progress",
+          "rect": [
+            32,
+            121,
+            128,
+            73
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "map",
+          "rect": [
+            692,
+            60,
+            112,
+            130
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            32,
+            201,
+            128,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main ",
+          "rect": [
+            754,
+            316,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat sub cooldown",
+          "rect": [
+            701,
+            264,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty ",
+          "rect": [
+            759,
+            264,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash ",
+          "rect": [
+            696,
+            320,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask ",
+          "rect": [
+            761,
+            212,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            54,
+            273,
+            86,
+            86
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            669.125,
+            8,
+            90.875,
+            44
+          ],
+          "client": 89,
+          "width": 89
+        },
+        {
+          "rect": [
+            768,
+            8,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            32,
+            201,
+            128,
+            44
+          ],
+          "client": 126,
+          "width": 126
+        },
+        {
+          "rect": [
+            754,
+            316,
+            52,
+            52
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            701,
+            264,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            759,
+            264,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            696,
+            320,
+            48,
+            48
+          ],
+          "client": 46,
+          "width": 46
+        },
+        {
+          "rect": [
+            761,
+            212,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            54,
+            273,
+            86,
+            86
+          ],
+          "client": 84,
+          "width": 84
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false
+    },
+    {
+      "name": "D1440-hud-v2",
+      "view": "D1440",
+      "state": "ready",
+      "lang": "vi",
+      "gray": false,
+      "width": 1440,
+      "height": 1000,
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "baseline": "../../DR-P3-CONCEPT-02/D1440-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        1440,
+        1000,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "location",
+          "rect": [
+            24,
+            11.875,
+            1237.15625,
+            36.25
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            1269.15625,
+            8,
+            94.84375,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "pause",
+          "rect": [
+            1372,
+            8,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate vitals",
+          "rect": [
+            24,
+            68,
+            272,
+            93
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate progress",
+          "rect": [
+            308,
+            68,
+            318,
+            93
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "map",
+          "rect": [
+            1296,
+            62,
+            112,
+            130
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            638,
+            68,
+            173,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main ",
+          "rect": [
+            1156,
+            942,
+            48,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat sub cooldown",
+          "rect": [
+            1211,
+            942,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty ",
+          "rect": [
+            1261,
+            942,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash ",
+          "rect": [
+            1311,
+            942,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask ",
+          "rect": [
+            1361,
+            942,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "desktop-keys",
+          "rect": [
+            24,
+            958,
+            340,
+            28
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            1269.15625,
+            8,
+            94.84375,
+            44
+          ],
+          "client": 93,
+          "width": 93
+        },
+        {
+          "rect": [
+            1372,
+            8,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            638,
+            68,
+            173,
+            44
+          ],
+          "client": 171,
+          "width": 171
+        },
+        {
+          "rect": [
+            1156,
+            942,
+            48,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            1211,
+            942,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1261,
+            942,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1311,
+            942,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1361,
+            942,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false
+    },
+    {
+      "name": "M320-aim-v2",
+      "view": "M320",
+      "state": "aim",
+      "lang": "vi",
+      "gray": false,
+      "width": 320,
+      "height": 720,
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "baseline": "../../DR-P3-CONCEPT-02/M320-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        320,
+        720,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "location",
+          "rect": [
+            8,
+            11.875,
+            149.15625,
+            36.25
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            165.15625,
+            8,
+            94.84375,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "pause",
+          "rect": [
+            268,
+            8,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            60,
+            176,
+            34
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate progress condensed",
+          "rect": [
+            8,
+            97,
+            176,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "map",
+          "rect": [
+            192,
+            62,
+            112,
+            130
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            8,
+            144,
+            176,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main ",
+          "rect": [
+            257,
+            660,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat sub aimed",
+          "rect": [
+            167,
+            614,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty ",
+          "rect": [
+            215,
+            614,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash ",
+          "rect": [
+            186,
+            664,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask ",
+          "rect": [
+            263,
+            614,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "cancel-hint",
+          "rect": [
+            167,
+            568,
+            140,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            32,
+            613,
+            86,
+            86
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            165.15625,
+            8,
+            94.84375,
+            44
+          ],
+          "client": 93,
+          "width": 93
+        },
+        {
+          "rect": [
+            268,
+            8,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            8,
+            144,
+            176,
+            44
+          ],
+          "client": 174,
+          "width": 174
+        },
+        {
+          "rect": [
+            257,
+            660,
+            52,
+            52
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            167,
+            614,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            215,
+            614,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            186,
+            664,
+            48,
+            48
+          ],
+          "client": 46,
+          "width": 46
+        },
+        {
+          "rect": [
+            263,
+            614,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            167,
+            568,
+            140,
+            44
+          ],
+          "client": 138,
+          "width": 138
+        },
+        {
+          "rect": [
+            32,
+            613,
+            86,
+            86
+          ],
+          "client": 84,
+          "width": 84
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false
+    },
+    {
+      "name": "M390-gray-v2",
+      "view": "M390",
+      "state": "ready",
+      "lang": "vi",
+      "gray": true,
+      "width": 390,
+      "height": 844,
+      "play": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "baseline": "../../DR-P3-CONCEPT-02/M390-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        390,
+        844,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "location",
+          "rect": [
+            8,
+            11.875,
+            219.15625,
+            36.25
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            235.15625,
+            8,
+            94.84375,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "pause",
+          "rect": [
+            338,
+            8,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            60,
+            246,
+            34
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate progress condensed",
+          "rect": [
+            8,
+            97,
+            246,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "map",
+          "rect": [
+            262,
+            62,
+            112,
+            130
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            8,
+            144,
+            246,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main ",
+          "rect": [
+            327,
+            784,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat sub cooldown",
+          "rect": [
+            237,
+            738,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty ",
+          "rect": [
+            285,
+            738,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash ",
+          "rect": [
+            256,
+            788,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask ",
+          "rect": [
+            333,
+            738,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            32,
+            737,
+            86,
+            86
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            235.15625,
+            8,
+            94.84375,
+            44
+          ],
+          "client": 93,
+          "width": 93
+        },
+        {
+          "rect": [
+            338,
+            8,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            8,
+            144,
+            246,
+            44
+          ],
+          "client": 244,
+          "width": 244
+        },
+        {
+          "rect": [
+            327,
+            784,
+            52,
+            52
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            237,
+            738,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            285,
+            738,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            256,
+            788,
+            48,
+            48
+          ],
+          "client": 46,
+          "width": 46
+        },
+        {
+          "rect": [
+            333,
+            738,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            32,
+            737,
+            86,
+            86
+          ],
+          "client": 84,
+          "width": 84
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false
+    },
+    {
+      "name": "M390-manual-en-v2",
+      "view": "M390",
+      "state": "manual",
+      "lang": "en",
+      "gray": false,
+      "width": 390,
+      "height": 844,
+      "play": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "baseline": "../../DR-P3-CONCEPT-02/M390-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "en",
+      "inner": [
+        390,
+        844,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "location",
+          "rect": [
+            8,
+            11.875,
+            222.296875,
+            36.25
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            238.296875,
+            8,
+            91.703125,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "pause",
+          "rect": [
+            338,
+            8,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            60,
+            246,
+            34
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate progress condensed",
+          "rect": [
+            8,
+            97,
+            246,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "map",
+          "rect": [
+            262,
+            62,
+            112,
+            130
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main ",
+          "rect": [
+            327,
+            784,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat sub cooldown",
+          "rect": [
+            237,
+            738,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty ",
+          "rect": [
+            285,
+            738,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash ",
+          "rect": [
+            256,
+            788,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask ",
+          "rect": [
+            333,
+            738,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            32,
+            737,
+            86,
+            86
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            238.296875,
+            8,
+            91.703125,
+            44
+          ],
+          "client": 90,
+          "width": 90
+        },
+        {
+          "rect": [
+            338,
+            8,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            327,
+            784,
+            52,
+            52
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            237,
+            738,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            285,
+            738,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            256,
+            788,
+            48,
+            48
+          ],
+          "client": 46,
+          "width": 46
+        },
+        {
+          "rect": [
+            333,
+            738,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            32,
+            737,
+            86,
+            86
+          ],
+          "client": 84,
+          "width": 84
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false
+    },
+    {
+      "name": "D1440-gate-v2",
+      "view": "D1440",
+      "state": "gate",
+      "lang": "vi",
+      "gray": false,
+      "width": 1440,
+      "height": 1000,
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "baseline": "../../DR-P3-CONCEPT-02/D1440-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        1440,
+        1000,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "location",
+          "rect": [
+            24,
+            11.875,
+            1237.15625,
+            36.25
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            1269.15625,
+            8,
+            94.84375,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "pause",
+          "rect": [
+            1372,
+            8,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate vitals",
+          "rect": [
+            24,
+            68,
+            272,
+            93
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate progress",
+          "rect": [
+            308,
+            68,
+            318,
+            93
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "map",
+          "rect": [
+            1296,
+            62,
+            112,
+            130
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main ",
+          "rect": [
+            1156,
+            942,
+            48,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat sub cooldown",
+          "rect": [
+            1211,
+            942,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty ",
+          "rect": [
+            1261,
+            942,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash ",
+          "rect": [
+            1311,
+            942,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask ",
+          "rect": [
+            1361,
+            942,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "desktop-keys",
+          "rect": [
+            24,
+            958,
+            340,
+            28
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            1269.15625,
+            8,
+            94.84375,
+            44
+          ],
+          "client": 93,
+          "width": 93
+        },
+        {
+          "rect": [
+            1372,
+            8,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1156,
+            942,
+            48,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            1211,
+            942,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1261,
+            942,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1311,
+            942,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1361,
+            942,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false
+    },
+    {
+      "name": "L844safe-aim-en-v2",
+      "view": "L844safe",
+      "state": "aim",
+      "lang": "en",
+      "gray": false,
+      "width": 844,
+      "height": 390,
+      "play": [
+        168,
+        60,
+        508,
+        312
+      ],
+      "baseline": "../../../../evidence/DR-P1-REV2-REVIEW/L844-safe-pending-en.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        24,
+        10,
+        24
+      ],
+      "locale": "en",
+      "inner": [
+        844,
+        390,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "location",
+          "rect": [
+            32,
+            11.875,
+            629.125,
+            36.25
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            669.125,
+            8,
+            90.875,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "pause",
+          "rect": [
+            768,
+            8,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate vitals",
+          "rect": [
+            32,
+            60,
+            128,
+            55
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate progress",
+          "rect": [
+            32,
+            121,
+            128,
+            73
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "map",
+          "rect": [
+            692,
+            60,
+            112,
+            130
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            32,
+            201,
+            128,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main ",
+          "rect": [
+            754,
+            316,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat sub aimed",
+          "rect": [
+            701,
+            264,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty ",
+          "rect": [
+            759,
+            264,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash ",
+          "rect": [
+            696,
+            320,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask ",
+          "rect": [
+            761,
+            212,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "cancel-hint",
+          "rect": [
+            689,
+            212,
+            65,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            54,
+            273,
+            86,
+            86
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            669.125,
+            8,
+            90.875,
+            44
+          ],
+          "client": 89,
+          "width": 89
+        },
+        {
+          "rect": [
+            768,
+            8,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            32,
+            201,
+            128,
+            44
+          ],
+          "client": 126,
+          "width": 126
+        },
+        {
+          "rect": [
+            754,
+            316,
+            52,
+            52
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            701,
+            264,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            759,
+            264,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            696,
+            320,
+            48,
+            48
+          ],
+          "client": 46,
+          "width": 46
+        },
+        {
+          "rect": [
+            761,
+            212,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            689,
+            212,
+            65,
+            44
+          ],
+          "client": 63,
+          "width": 63
+        },
+        {
+          "rect": [
+            54,
+            273,
+            86,
+            86
+          ],
+          "client": 84,
+          "width": 84
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false
+    },
+    {
+      "name": "D1440-aim-en-v2",
+      "view": "D1440",
+      "state": "aim",
+      "lang": "en",
+      "gray": false,
+      "width": 1440,
+      "height": 1000,
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "baseline": "../../DR-P3-CONCEPT-02/D1440-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "en",
+      "inner": [
+        1440,
+        1000,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "location",
+          "rect": [
+            24,
+            11.875,
+            1241.125,
+            36.25
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            1273.125,
+            8,
+            90.875,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "pause",
+          "rect": [
+            1372,
+            8,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate vitals",
+          "rect": [
+            24,
+            68,
+            272,
+            93
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate progress",
+          "rect": [
+            308,
+            68,
+            318,
+            93
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "map",
+          "rect": [
+            1296,
+            62,
+            112,
+            130
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            638,
+            68,
+            173,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main ",
+          "rect": [
+            1156,
+            942,
+            48,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat sub aimed",
+          "rect": [
+            1211,
+            942,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty ",
+          "rect": [
+            1261,
+            942,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash ",
+          "rect": [
+            1311,
+            942,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask ",
+          "rect": [
+            1361,
+            942,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "cancel-hint",
+          "rect": [
+            997,
+            942,
+            151,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "desktop-keys",
+          "rect": [
+            24,
+            958,
+            340,
+            28
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            1273.125,
+            8,
+            90.875,
+            44
+          ],
+          "client": 89,
+          "width": 89
+        },
+        {
+          "rect": [
+            1372,
+            8,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            638,
+            68,
+            173,
+            44
+          ],
+          "client": 171,
+          "width": 171
+        },
+        {
+          "rect": [
+            1156,
+            942,
+            48,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            1211,
+            942,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1261,
+            942,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1311,
+            942,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1361,
+            942,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            997,
+            942,
+            151,
+            44
+          ],
+          "client": 149,
+          "width": 149
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false
+    },
+    {
+      "name": "D1440-gray-v2",
+      "view": "D1440",
+      "state": "ready",
+      "lang": "vi",
+      "gray": true,
+      "width": 1440,
+      "height": 1000,
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "baseline": "../../DR-P3-CONCEPT-02/D1440-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        1440,
+        1000,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "location",
+          "rect": [
+            24,
+            11.875,
+            1237.15625,
+            36.25
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            1269.15625,
+            8,
+            94.84375,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "pause",
+          "rect": [
+            1372,
+            8,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate vitals",
+          "rect": [
+            24,
+            68,
+            272,
+            93
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate progress",
+          "rect": [
+            308,
+            68,
+            318,
+            93
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "map",
+          "rect": [
+            1296,
+            62,
+            112,
+            130
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            638,
+            68,
+            173,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main ",
+          "rect": [
+            1156,
+            942,
+            48,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat sub cooldown",
+          "rect": [
+            1211,
+            942,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty ",
+          "rect": [
+            1261,
+            942,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash ",
+          "rect": [
+            1311,
+            942,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask ",
+          "rect": [
+            1361,
+            942,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "desktop-keys",
+          "rect": [
+            24,
+            958,
+            340,
+            28
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            1269.15625,
+            8,
+            94.84375,
+            44
+          ],
+          "client": 93,
+          "width": 93
+        },
+        {
+          "rect": [
+            1372,
+            8,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            638,
+            68,
+            173,
+            44
+          ],
+          "client": 171,
+          "width": 171
+        },
+        {
+          "rect": [
+            1156,
+            942,
+            48,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            1211,
+            942,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1261,
+            942,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1311,
+            942,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1361,
+            942,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        }
+      ],
+      "panel": null,
+      "scroll": null,
+      "fixed": [],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": false
+    },
+    {
+      "name": "M320-draft-v2",
+      "view": "M320",
+      "state": "draft",
+      "lang": "vi",
+      "gray": false,
+      "width": 320,
+      "height": 720,
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "baseline": "../../DR-P3-CONCEPT-02/M320-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        320,
+        720,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "location",
+          "rect": [
+            8,
+            11.875,
+            149.15625,
+            36.25
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            165.15625,
+            8,
+            94.84375,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "pause",
+          "rect": [
+            268,
+            8,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            60,
+            176,
+            34
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate progress condensed",
+          "rect": [
+            8,
+            97,
+            176,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "map",
+          "rect": [
+            192,
+            62,
+            112,
+            130
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            8,
+            144,
+            176,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main ",
+          "rect": [
+            257,
+            660,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat sub cooldown",
+          "rect": [
+            167,
+            614,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty ",
+          "rect": [
+            215,
+            614,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash ",
+          "rect": [
+            186,
+            664,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask ",
+          "rect": [
+            263,
+            614,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            32,
+            613,
+            86,
+            86
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            165.15625,
+            8,
+            94.84375,
+            44
+          ],
+          "client": 93,
+          "width": 93
+        },
+        {
+          "rect": [
+            268,
+            8,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            8,
+            144,
+            176,
+            44
+          ],
+          "client": 174,
+          "width": 174
+        },
+        {
+          "rect": [
+            257,
+            660,
+            52,
+            52
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            167,
+            614,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            215,
+            614,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            186,
+            664,
+            48,
+            48
+          ],
+          "client": 46,
+          "width": 46
+        },
+        {
+          "rect": [
+            263,
+            614,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            32,
+            613,
+            86,
+            86
+          ],
+          "client": 84,
+          "width": 84
+        },
+        {
+          "rect": [
+            247.8125,
+            190.296875,
+            54.1875,
+            44
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            18,
+            242.296875,
+            139,
+            44
+          ],
+          "client": 137,
+          "width": 137
+        },
+        {
+          "rect": [
+            163,
+            242.296875,
+            139,
+            44
+          ],
+          "client": 137,
+          "width": 137
+        },
+        {
+          "rect": [
+            18,
+            294.296875,
+            284,
+            48.078125
+          ],
+          "client": 282,
+          "width": 282
+        },
+        {
+          "rect": [
+            18,
+            348.375,
+            284,
+            62.65625
+          ],
+          "client": 282,
+          "width": 282
+        },
+        {
+          "rect": [
+            18,
+            417.03125,
+            284,
+            62.65625
+          ],
+          "client": 282,
+          "width": 282
+        },
+        {
+          "rect": [
+            18,
+            487.6875,
+            284,
+            44
+          ],
+          "client": 282,
+          "width": 282
+        }
+      ],
+      "panel": [
+        8,
+        178.296875,
+        304,
+        363.390625
+      ],
+      "scroll": {
+        "current": 0,
+        "client": 185,
+        "height": 185,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          18,
+          190.296875,
+          284,
+          44
+        ],
+        [
+          18,
+          242.296875,
+          284,
+          44
+        ],
+        [
+          18,
+          487.6875,
+          284,
+          44
+        ]
+      ],
+      "offers": 3,
+      "sockets": [],
+      "backgroundInert": true
+    },
+    {
+      "name": "L844safe-draft-en-v2",
+      "view": "L844safe",
+      "state": "draft",
+      "lang": "en",
+      "gray": false,
+      "width": 844,
+      "height": 390,
+      "play": [
+        168,
+        60,
+        508,
+        312
+      ],
+      "baseline": "../../../../evidence/DR-P1-REV2-REVIEW/L844-safe-pending-en.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        24,
+        10,
+        24
+      ],
+      "locale": "en",
+      "inner": [
+        844,
+        390,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "location",
+          "rect": [
+            32,
+            11.875,
+            629.125,
+            36.25
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            669.125,
+            8,
+            90.875,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "pause",
+          "rect": [
+            768,
+            8,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate vitals",
+          "rect": [
+            32,
+            60,
+            128,
+            55
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate progress",
+          "rect": [
+            32,
+            121,
+            128,
+            73
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "map",
+          "rect": [
+            692,
+            60,
+            112,
+            130
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            32,
+            201,
+            128,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main ",
+          "rect": [
+            754,
+            316,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat sub cooldown",
+          "rect": [
+            701,
+            264,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty ",
+          "rect": [
+            759,
+            264,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash ",
+          "rect": [
+            696,
+            320,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask ",
+          "rect": [
+            761,
+            212,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            54,
+            273,
+            86,
+            86
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            669.125,
+            8,
+            90.875,
+            44
+          ],
+          "client": 89,
+          "width": 89
+        },
+        {
+          "rect": [
+            768,
+            8,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            32,
+            201,
+            128,
+            44
+          ],
+          "client": 126,
+          "width": 126
+        },
+        {
+          "rect": [
+            754,
+            316,
+            52,
+            52
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            701,
+            264,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            759,
+            264,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            696,
+            320,
+            48,
+            48
+          ],
+          "client": 46,
+          "width": 46
+        },
+        {
+          "rect": [
+            761,
+            212,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            54,
+            273,
+            86,
+            86
+          ],
+          "client": 84,
+          "width": 84
+        },
+        {
+          "rect": [
+            690.46875,
+            81.671875,
+            53.53125,
+            44
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            100,
+            134.546875,
+            319,
+            44
+          ],
+          "client": 317,
+          "width": 317
+        },
+        {
+          "rect": [
+            425,
+            134.546875,
+            319,
+            44
+          ],
+          "client": 317,
+          "width": 317
+        },
+        {
+          "rect": [
+            100,
+            186.546875,
+            210.65625,
+            62.65625
+          ],
+          "client": 209,
+          "width": 209
+        },
+        {
+          "rect": [
+            316.65625,
+            186.546875,
+            210.671875,
+            62.65625
+          ],
+          "client": 209,
+          "width": 209
+        },
+        {
+          "rect": [
+            533.328125,
+            186.546875,
+            210.671875,
+            62.65625
+          ],
+          "client": 209,
+          "width": 209
+        },
+        {
+          "rect": [
+            100,
+            257.203125,
+            644,
+            44
+          ],
+          "client": 642,
+          "width": 642
+        }
+      ],
+      "panel": [
+        86,
+        64.796875,
+        672,
+        250.40625
+      ],
+      "scroll": {
+        "current": 0,
+        "client": 63,
+        "height": 63,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          100,
+          80.796875,
+          644,
+          45.75
+        ],
+        [
+          100,
+          134.546875,
+          644,
+          44
+        ],
+        [
+          100,
+          257.203125,
+          644,
+          44
+        ]
+      ],
+      "offers": 3,
+      "sockets": [],
+      "backgroundInert": true
+    },
+    {
+      "name": "M320-build-en-v2",
+      "view": "M320",
+      "state": "build",
+      "lang": "en",
+      "gray": false,
+      "width": 320,
+      "height": 720,
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "baseline": "../../DR-P3-CONCEPT-02/M320-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "en",
+      "inner": [
+        320,
+        720,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "location",
+          "rect": [
+            8,
+            11.875,
+            153.125,
+            36.25
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            169.125,
+            8,
+            90.875,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "pause",
+          "rect": [
+            268,
+            8,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            60,
+            176,
+            34
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate progress condensed",
+          "rect": [
+            8,
+            97,
+            176,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "map",
+          "rect": [
+            192,
+            62,
+            112,
+            130
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            8,
+            144,
+            176,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main ",
+          "rect": [
+            257,
+            660,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat sub cooldown",
+          "rect": [
+            167,
+            614,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty ",
+          "rect": [
+            215,
+            614,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash ",
+          "rect": [
+            186,
+            664,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask ",
+          "rect": [
+            263,
+            614,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            32,
+            613,
+            86,
+            86
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            169.125,
+            8,
+            90.875,
+            44
+          ],
+          "client": 89,
+          "width": 89
+        },
+        {
+          "rect": [
+            268,
+            8,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            8,
+            144,
+            176,
+            44
+          ],
+          "client": 174,
+          "width": 174
+        },
+        {
+          "rect": [
+            257,
+            660,
+            52,
+            52
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            167,
+            614,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            215,
+            614,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            186,
+            664,
+            48,
+            48
+          ],
+          "client": 46,
+          "width": 46
+        },
+        {
+          "rect": [
+            263,
+            614,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            32,
+            613,
+            86,
+            86
+          ],
+          "client": 84,
+          "width": 84
+        },
+        {
+          "rect": [
+            248.46875,
+            82,
+            53.53125,
+            44
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            18,
+            134,
+            139,
+            44
+          ],
+          "client": 137,
+          "width": 137
+        },
+        {
+          "rect": [
+            163,
+            134,
+            139,
+            44
+          ],
+          "client": 137,
+          "width": 137
+        },
+        {
+          "rect": [
+            23,
+            191,
+            120,
+            44
+          ],
+          "client": 118,
+          "width": 118
+        },
+        {
+          "rect": [
+            147,
+            191,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            195,
+            191,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            243,
+            191,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            23,
+            253,
+            168,
+            44
+          ],
+          "client": 166,
+          "width": 166
+        },
+        {
+          "rect": [
+            195,
+            253,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            243,
+            253,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            23,
+            315,
+            168,
+            44
+          ],
+          "client": 166,
+          "width": 166
+        },
+        {
+          "rect": [
+            195,
+            315,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            243,
+            315,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            18,
+            397.5,
+            134,
+            48.078125
+          ],
+          "client": 132,
+          "width": 132
+        },
+        {
+          "rect": [
+            158,
+            397.5,
+            134,
+            48.078125
+          ],
+          "client": 132,
+          "width": 132
+        },
+        {
+          "rect": [
+            18,
+            451.578125,
+            134,
+            48.078125
+          ],
+          "client": 132,
+          "width": 132
+        },
+        {
+          "rect": [
+            158,
+            451.578125,
+            134,
+            48.078125
+          ],
+          "client": 132,
+          "width": 132
+        },
+        {
+          "rect": [
+            27,
+            575.65625,
+            256,
+            44
+          ],
+          "client": 254,
+          "width": 254
+        },
+        {
+          "rect": [
+            27,
+            625.65625,
+            125,
+            44
+          ],
+          "client": 123,
+          "width": 123
+        },
+        {
+          "rect": [
+            158,
+            625.65625,
+            125,
+            44
+          ],
+          "client": 123,
+          "width": 123
+        }
+      ],
+      "panel": [
+        8,
+        70,
+        304,
+        580
+      ],
+      "scroll": {
+        "current": 0,
+        "client": 454,
+        "height": 493,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          18,
+          82,
+          284,
+          44
+        ],
+        [
+          18,
+          134,
+          284,
+          44
+        ]
+      ],
+      "offers": 0,
+      "sockets": [
+        3,
+        2,
+        2
+      ],
+      "backgroundInert": true
+    },
+    {
+      "name": "M320-build-scroll-en-v2",
+      "view": "M320",
+      "state": "build",
+      "lang": "en",
+      "gray": false,
+      "width": 320,
+      "height": 720,
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "baseline": "../../DR-P3-CONCEPT-02/M320-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "en",
+      "inner": [
+        320,
+        720,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "location",
+          "rect": [
+            8,
+            11.875,
+            153.125,
+            36.25
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            169.125,
+            8,
+            90.875,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "pause",
+          "rect": [
+            268,
+            8,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            60,
+            176,
+            34
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate progress condensed",
+          "rect": [
+            8,
+            97,
+            176,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "map",
+          "rect": [
+            192,
+            62,
+            112,
+            130
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            8,
+            144,
+            176,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main ",
+          "rect": [
+            257,
+            660,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat sub cooldown",
+          "rect": [
+            167,
+            614,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty ",
+          "rect": [
+            215,
+            614,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash ",
+          "rect": [
+            186,
+            664,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask ",
+          "rect": [
+            263,
+            614,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            32,
+            613,
+            86,
+            86
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            169.125,
+            8,
+            90.875,
+            44
+          ],
+          "client": 89,
+          "width": 89
+        },
+        {
+          "rect": [
+            268,
+            8,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            8,
+            144,
+            176,
+            44
+          ],
+          "client": 174,
+          "width": 174
+        },
+        {
+          "rect": [
+            257,
+            660,
+            52,
+            52
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            167,
+            614,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            215,
+            614,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            186,
+            664,
+            48,
+            48
+          ],
+          "client": 46,
+          "width": 46
+        },
+        {
+          "rect": [
+            263,
+            614,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            32,
+            613,
+            86,
+            86
+          ],
+          "client": 84,
+          "width": 84
+        },
+        {
+          "rect": [
+            248.46875,
+            82,
+            53.53125,
+            44
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            18,
+            134,
+            139,
+            44
+          ],
+          "client": 137,
+          "width": 137
+        },
+        {
+          "rect": [
+            163,
+            134,
+            139,
+            44
+          ],
+          "client": 137,
+          "width": 137
+        },
+        {
+          "rect": [
+            23,
+            152,
+            120,
+            44
+          ],
+          "client": 118,
+          "width": 118
+        },
+        {
+          "rect": [
+            147,
+            152,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            195,
+            152,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            243,
+            152,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            23,
+            214,
+            168,
+            44
+          ],
+          "client": 166,
+          "width": 166
+        },
+        {
+          "rect": [
+            195,
+            214,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            243,
+            214,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            23,
+            276,
+            168,
+            44
+          ],
+          "client": 166,
+          "width": 166
+        },
+        {
+          "rect": [
+            195,
+            276,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            243,
+            276,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            18,
+            358.5,
+            134,
+            48.078125
+          ],
+          "client": 132,
+          "width": 132
+        },
+        {
+          "rect": [
+            158,
+            358.5,
+            134,
+            48.078125
+          ],
+          "client": 132,
+          "width": 132
+        },
+        {
+          "rect": [
+            18,
+            412.578125,
+            134,
+            48.078125
+          ],
+          "client": 132,
+          "width": 132
+        },
+        {
+          "rect": [
+            158,
+            412.578125,
+            134,
+            48.078125
+          ],
+          "client": 132,
+          "width": 132
+        },
+        {
+          "rect": [
+            27,
+            536.65625,
+            256,
+            44
+          ],
+          "client": 254,
+          "width": 254
+        },
+        {
+          "rect": [
+            27,
+            586.65625,
+            125,
+            44
+          ],
+          "client": 123,
+          "width": 123
+        },
+        {
+          "rect": [
+            158,
+            586.65625,
+            125,
+            44
+          ],
+          "client": 123,
+          "width": 123
+        }
+      ],
+      "panel": [
+        8,
+        70,
+        304,
+        580
+      ],
+      "scroll": {
+        "current": 39,
+        "client": 454,
+        "height": 493,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          18,
+          82,
+          284,
+          44
+        ],
+        [
+          18,
+          134,
+          284,
+          44
+        ]
+      ],
+      "offers": 0,
+      "sockets": [
+        3,
+        2,
+        2
+      ],
+      "backgroundInert": true
+    },
+    {
+      "name": "L844safe-build-scroll-en-v2",
+      "view": "L844safe",
+      "state": "build",
+      "lang": "en",
+      "gray": false,
+      "width": 844,
+      "height": 390,
+      "play": [
+        168,
+        60,
+        508,
+        312
+      ],
+      "baseline": "../../../../evidence/DR-P1-REV2-REVIEW/L844-safe-pending-en.png",
+      "crop": [
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        24,
+        10,
+        24
+      ],
+      "locale": "en",
+      "inner": [
+        844,
+        390,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "location",
+          "rect": [
+            32,
+            11.875,
+            629.125,
+            36.25
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            669.125,
+            8,
+            90.875,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "pause",
+          "rect": [
+            768,
+            8,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate vitals",
+          "rect": [
+            32,
+            60,
+            128,
+            55
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate progress",
+          "rect": [
+            32,
+            121,
+            128,
+            73
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "map",
+          "rect": [
+            692,
+            60,
+            112,
+            130
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            32,
+            201,
+            128,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main ",
+          "rect": [
+            754,
+            316,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat sub cooldown",
+          "rect": [
+            701,
+            264,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty ",
+          "rect": [
+            759,
+            264,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash ",
+          "rect": [
+            696,
+            320,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask ",
+          "rect": [
+            761,
+            212,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            54,
+            273,
+            86,
+            86
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            669.125,
+            8,
+            90.875,
+            44
+          ],
+          "client": 89,
+          "width": 89
+        },
+        {
+          "rect": [
+            768,
+            8,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            32,
+            201,
+            128,
+            44
+          ],
+          "client": 126,
+          "width": 126
+        },
+        {
+          "rect": [
+            754,
+            316,
+            52,
+            52
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            701,
+            264,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            759,
+            264,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            696,
+            320,
+            48,
+            48
+          ],
+          "client": 46,
+          "width": 46
+        },
+        {
+          "rect": [
+            761,
+            212,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            54,
+            273,
+            86,
+            86
+          ],
+          "client": 84,
+          "width": 84
+        },
+        {
+          "rect": [
+            690.46875,
+            24.875,
+            53.53125,
+            44
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            100,
+            77.75,
+            319,
+            44
+          ],
+          "client": 317,
+          "width": 317
+        },
+        {
+          "rect": [
+            425,
+            77.75,
+            319,
+            44
+          ],
+          "client": 317,
+          "width": 317
+        },
+        {
+          "rect": [
+            105,
+            -130.25,
+            480,
+            44
+          ],
+          "client": 478,
+          "width": 478
+        },
+        {
+          "rect": [
+            589,
+            -130.25,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            637,
+            -130.25,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            685,
+            -130.25,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            105,
+            -68.25,
+            528,
+            44
+          ],
+          "client": 526,
+          "width": 526
+        },
+        {
+          "rect": [
+            637,
+            -68.25,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            685,
+            -68.25,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            105,
+            -6.25,
+            528,
+            44
+          ],
+          "client": 526,
+          "width": 526
+        },
+        {
+          "rect": [
+            637,
+            -6.25,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            685,
+            -6.25,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            100,
+            76.25,
+            314,
+            48.078125
+          ],
+          "client": 312,
+          "width": 312
+        },
+        {
+          "rect": [
+            420,
+            76.25,
+            314,
+            48.078125
+          ],
+          "client": 312,
+          "width": 312
+        },
+        {
+          "rect": [
+            100,
+            130.328125,
+            314,
+            48.078125
+          ],
+          "client": 312,
+          "width": 312
+        },
+        {
+          "rect": [
+            420,
+            130.328125,
+            314,
+            48.078125
+          ],
+          "client": 312,
+          "width": 312
+        },
+        {
+          "rect": [
+            109,
+            254.40625,
+            616,
+            44
+          ],
+          "client": 614,
+          "width": 614
+        },
+        {
+          "rect": [
+            109,
+            304.40625,
+            305,
+            44
+          ],
+          "client": 303,
+          "width": 303
+        },
+        {
+          "rect": [
+            420,
+            304.40625,
+            305,
+            44
+          ],
+          "client": 303,
+          "width": 303
+        }
+      ],
+      "panel": [
+        86,
+        8,
+        672,
+        364
+      ],
+      "scroll": {
+        "current": 265,
+        "client": 228,
+        "height": 493,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          100,
+          24,
+          644,
+          45.75
+        ],
+        [
+          100,
+          77.75,
+          644,
+          44
+        ]
+      ],
+      "offers": 0,
+      "sockets": [
+        3,
+        2,
+        2
+      ],
+      "backgroundInert": true
+    },
+    {
+      "name": "M390-salvage-v2",
+      "view": "M390",
+      "state": "salvage",
+      "lang": "vi",
+      "gray": false,
+      "width": 390,
+      "height": 844,
+      "play": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "baseline": "../../DR-P3-CONCEPT-02/M390-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        390,
+        844,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "location",
+          "rect": [
+            8,
+            11.875,
+            219.15625,
+            36.25
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            235.15625,
+            8,
+            94.84375,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "pause",
+          "rect": [
+            338,
+            8,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            60,
+            246,
+            34
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate progress condensed",
+          "rect": [
+            8,
+            97,
+            246,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "map",
+          "rect": [
+            262,
+            62,
+            112,
+            130
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            8,
+            144,
+            246,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main ",
+          "rect": [
+            327,
+            784,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat sub cooldown",
+          "rect": [
+            237,
+            738,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty ",
+          "rect": [
+            285,
+            738,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash ",
+          "rect": [
+            256,
+            788,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask ",
+          "rect": [
+            333,
+            738,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            32,
+            737,
+            86,
+            86
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            235.15625,
+            8,
+            94.84375,
+            44
+          ],
+          "client": 93,
+          "width": 93
+        },
+        {
+          "rect": [
+            338,
+            8,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            8,
+            144,
+            246,
+            44
+          ],
+          "client": 244,
+          "width": 244
+        },
+        {
+          "rect": [
+            327,
+            784,
+            52,
+            52
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            237,
+            738,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            285,
+            738,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            256,
+            788,
+            48,
+            48
+          ],
+          "client": 46,
+          "width": 46
+        },
+        {
+          "rect": [
+            333,
+            738,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            32,
+            737,
+            86,
+            86
+          ],
+          "client": 84,
+          "width": 84
+        },
+        {
+          "rect": [
+            313.8125,
+            155.671875,
+            54.1875,
+            44
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            22,
+            207.671875,
+            170,
+            44
+          ],
+          "client": 168,
+          "width": 168
+        },
+        {
+          "rect": [
+            198,
+            207.671875,
+            170,
+            44
+          ],
+          "client": 168,
+          "width": 168
+        },
+        {
+          "rect": [
+            27,
+            264.671875,
+            192,
+            44
+          ],
+          "client": 190,
+          "width": 190
+        },
+        {
+          "rect": [
+            223,
+            264.671875,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            271,
+            264.671875,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            319,
+            264.671875,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            27,
+            326.671875,
+            240,
+            44
+          ],
+          "client": 238,
+          "width": 238
+        },
+        {
+          "rect": [
+            271,
+            326.671875,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            319,
+            326.671875,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            27,
+            388.671875,
+            240,
+            44
+          ],
+          "client": 238,
+          "width": 238
+        },
+        {
+          "rect": [
+            271,
+            388.671875,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            319,
+            388.671875,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            22,
+            471.171875,
+            170,
+            48.078125
+          ],
+          "client": 168,
+          "width": 168
+        },
+        {
+          "rect": [
+            198,
+            471.171875,
+            170,
+            48.078125
+          ],
+          "client": 168,
+          "width": 168
+        },
+        {
+          "rect": [
+            22,
+            525.25,
+            170,
+            48.078125
+          ],
+          "client": 168,
+          "width": 168
+        },
+        {
+          "rect": [
+            198,
+            525.25,
+            170,
+            48.078125
+          ],
+          "client": 168,
+          "width": 168
+        },
+        {
+          "rect": [
+            31,
+            637.328125,
+            161,
+            44
+          ],
+          "client": 159,
+          "width": 159
+        },
+        {
+          "rect": [
+            198,
+            637.328125,
+            161,
+            44
+          ],
+          "client": 159,
+          "width": 159
+        }
+      ],
+      "panel": [
+        8,
+        139.671875,
+        374,
+        564.65625
+      ],
+      "scroll": {
+        "current": 0,
+        "client": 431,
+        "height": 431,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          22,
+          155.671875,
+          346,
+          44
+        ],
+        [
+          22,
+          207.671875,
+          346,
+          44
+        ]
+      ],
+      "offers": 0,
+      "sockets": [
+        3,
+        2,
+        2
+      ],
+      "backgroundInert": true
+    },
+    {
+      "name": "D1440-reject-en-v2",
+      "view": "D1440",
+      "state": "reject",
+      "lang": "en",
+      "gray": false,
+      "width": 1440,
+      "height": 1000,
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "baseline": "../../DR-P3-CONCEPT-02/D1440-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "en",
+      "inner": [
+        1440,
+        1000,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "location",
+          "rect": [
+            24,
+            11.875,
+            1241.125,
+            36.25
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            1273.125,
+            8,
+            90.875,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "pause",
+          "rect": [
+            1372,
+            8,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate vitals",
+          "rect": [
+            24,
+            68,
+            272,
+            93
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate progress",
+          "rect": [
+            308,
+            68,
+            318,
+            93
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "map",
+          "rect": [
+            1296,
+            62,
+            112,
+            130
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            638,
+            68,
+            173,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main ",
+          "rect": [
+            1156,
+            942,
+            48,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat sub cooldown",
+          "rect": [
+            1211,
+            942,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty ",
+          "rect": [
+            1261,
+            942,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash ",
+          "rect": [
+            1311,
+            942,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask ",
+          "rect": [
+            1361,
+            942,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "desktop-keys",
+          "rect": [
+            24,
+            958,
+            340,
+            28
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            1273.125,
+            8,
+            90.875,
+            44
+          ],
+          "client": 89,
+          "width": 89
+        },
+        {
+          "rect": [
+            1372,
+            8,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            638,
+            68,
+            173,
+            44
+          ],
+          "client": 171,
+          "width": 171
+        },
+        {
+          "rect": [
+            1156,
+            942,
+            48,
+            44
+          ],
+          "client": 44,
+          "width": 44
+        },
+        {
+          "rect": [
+            1211,
+            942,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1261,
+            942,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1311,
+            942,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            1361,
+            942,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            988.46875,
+            239.421875,
+            53.53125,
+            44
+          ],
+          "client": 52,
+          "width": 52
+        },
+        {
+          "rect": [
+            398,
+            292.296875,
+            319,
+            44
+          ],
+          "client": 317,
+          "width": 317
+        },
+        {
+          "rect": [
+            723,
+            292.296875,
+            319,
+            44
+          ],
+          "client": 317,
+          "width": 317
+        },
+        {
+          "rect": [
+            403,
+            349.296875,
+            490,
+            44
+          ],
+          "client": 488,
+          "width": 488
+        },
+        {
+          "rect": [
+            897,
+            349.296875,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            945,
+            349.296875,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            993,
+            349.296875,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            403,
+            411.296875,
+            538,
+            44
+          ],
+          "client": 536,
+          "width": 536
+        },
+        {
+          "rect": [
+            945,
+            411.296875,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            993,
+            411.296875,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            403,
+            473.296875,
+            538,
+            44
+          ],
+          "client": 536,
+          "width": 536
+        },
+        {
+          "rect": [
+            945,
+            473.296875,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            993,
+            473.296875,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            398,
+            555.796875,
+            319,
+            48.078125
+          ],
+          "client": 317,
+          "width": 317
+        },
+        {
+          "rect": [
+            723,
+            555.796875,
+            319,
+            48.078125
+          ],
+          "client": 317,
+          "width": 317
+        },
+        {
+          "rect": [
+            398,
+            609.875,
+            319,
+            48.078125
+          ],
+          "client": 317,
+          "width": 317
+        },
+        {
+          "rect": [
+            723,
+            609.875,
+            319,
+            48.078125
+          ],
+          "client": 317,
+          "width": 317
+        },
+        {
+          "rect": [
+            407,
+            710.453125,
+            626,
+            44
+          ],
+          "client": 624,
+          "width": 624
+        }
+      ],
+      "panel": [
+        384,
+        222.546875,
+        672,
+        554.90625
+      ],
+      "scroll": {
+        "current": 0,
+        "client": 419,
+        "height": 419,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          398,
+          238.546875,
+          644,
+          45.75
+        ],
+        [
+          398,
+          292.296875,
+          644,
+          44
+        ]
+      ],
+      "offers": 0,
+      "sockets": [
+        3,
+        2,
+        2
+      ],
+      "backgroundInert": true
+    },
+    {
+      "name": "M320-pause-v2",
+      "view": "M320",
+      "state": "pause",
+      "lang": "vi",
+      "gray": false,
+      "width": 320,
+      "height": 720,
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "baseline": "../../DR-P3-CONCEPT-02/M320-compare-v1.png",
+      "crop": [
+        16,
+        84
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locale": "vi",
+      "inner": [
+        320,
+        720,
+        1
+      ],
+      "boxes": [
+        {
+          "class": "location",
+          "rect": [
+            8,
+            11.875,
+            149.15625,
+            36.25
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "auto",
+          "rect": [
+            165.15625,
+            8,
+            94.84375,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "pause",
+          "rect": [
+            268,
+            8,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate vitals",
+          "rect": [
+            8,
+            60,
+            176,
+            34
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "plate progress condensed",
+          "rect": [
+            8,
+            97,
+            176,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "map",
+          "rect": [
+            192,
+            62,
+            112,
+            130
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "reward",
+          "rect": [
+            8,
+            144,
+            176,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat main ",
+          "rect": [
+            257,
+            660,
+            52,
+            52
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat sub cooldown",
+          "rect": [
+            167,
+            614,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat empty ",
+          "rect": [
+            215,
+            614,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat dash ",
+          "rect": [
+            186,
+            664,
+            48,
+            48
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "combat flask ",
+          "rect": [
+            263,
+            614,
+            44,
+            44
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        },
+        {
+          "class": "stick",
+          "rect": [
+            32,
+            613,
+            86,
+            86
+          ],
+          "overflows": [
+            false,
+            false
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "rect": [
+            165.15625,
+            8,
+            94.84375,
+            44
+          ],
+          "client": 93,
+          "width": 93
+        },
+        {
+          "rect": [
+            268,
+            8,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            8,
+            144,
+            176,
+            44
+          ],
+          "client": 174,
+          "width": 174
+        },
+        {
+          "rect": [
+            257,
+            660,
+            52,
+            52
+          ],
+          "client": 48,
+          "width": 48
+        },
+        {
+          "rect": [
+            167,
+            614,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            215,
+            614,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            186,
+            664,
+            48,
+            48
+          ],
+          "client": 46,
+          "width": 46
+        },
+        {
+          "rect": [
+            263,
+            614,
+            44,
+            44
+          ],
+          "client": 42,
+          "width": 42
+        },
+        {
+          "rect": [
+            32,
+            613,
+            86,
+            86
+          ],
+          "client": 84,
+          "width": 84
+        },
+        {
+          "rect": [
+            18,
+            341,
+            139,
+            44
+          ],
+          "client": 137,
+          "width": 137
+        },
+        {
+          "rect": [
+            163,
+            341,
+            139,
+            44
+          ],
+          "client": 137,
+          "width": 137
+        },
+        {
+          "rect": [
+            18,
+            393,
+            284,
+            44
+          ],
+          "client": 282,
+          "width": 282
+        }
+      ],
+      "panel": [
+        8,
+        273,
+        304,
+        174
+      ],
+      "scroll": {
+        "current": 0,
+        "client": 70,
+        "height": 70,
+        "horizontal": 0
+      },
+      "fixed": [
+        [
+          18,
+          285,
+          284,
+          22.5
+        ],
+        [
+          18,
+          393,
+          284,
+          44
+        ]
+      ],
+      "offers": 0,
+      "sockets": [],
+      "backgroundInert": true
+    }
+  ],
+  "corners": [
+    {
+      "view": "M320",
+      "position": "NW",
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "crop": [
+        8,
+        196,
+        170,
+        168
+      ],
+      "source": "../baseline/M320-NW.png"
+    },
+    {
+      "view": "M320",
+      "position": "NE",
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "crop": [
+        142,
+        196,
+        170,
+        168
+      ],
+      "source": "../baseline/M320-NE.png"
+    },
+    {
+      "view": "M320",
+      "position": "SW",
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "crop": [
+        8,
+        392,
+        170,
+        168
+      ],
+      "source": "../baseline/M320-SW.png"
+    },
+    {
+      "view": "M320",
+      "position": "SE",
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "crop": [
+        142,
+        392,
+        170,
+        168
+      ],
+      "source": "../baseline/M320-SE.png"
+    },
+    {
+      "view": "M390",
+      "position": "NW",
+      "play": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "crop": [
+        8,
+        196,
+        170,
+        168
+      ],
+      "source": "../../../../evidence/DR-P1-REV2-REVIEW/M390-NW.png"
+    },
+    {
+      "view": "M390",
+      "position": "NE",
+      "play": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "crop": [
+        212,
+        196,
+        170,
+        168
+      ],
+      "source": "../../../../evidence/DR-P1-REV2-REVIEW/M390-NE.png"
+    },
+    {
+      "view": "M390",
+      "position": "SW",
+      "play": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "crop": [
+        8,
+        516,
+        170,
+        168
+      ],
+      "source": "../../../../evidence/DR-P1-REV2-REVIEW/M390-SW.png"
+    },
+    {
+      "view": "M390",
+      "position": "SE",
+      "play": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "crop": [
+        212,
+        516,
+        170,
+        168
+      ],
+      "source": "../../../../evidence/DR-P1-REV2-REVIEW/M390-SE.png"
+    },
+    {
+      "view": "D1440",
+      "position": "NW",
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "crop": [
+        24,
+        196,
+        170,
+        168
+      ],
+      "source": "../../../../evidence/DR-P1-REV2-REVIEW/D1440-NW.png"
+    },
+    {
+      "view": "D1440",
+      "position": "NE",
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "crop": [
+        1246,
+        196,
+        170,
+        168
+      ],
+      "source": "../../../../evidence/DR-P1-REV2-REVIEW/D1440-NE.png"
+    },
+    {
+      "view": "D1440",
+      "position": "SW",
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "crop": [
+        24,
+        760,
+        170,
+        168
+      ],
+      "source": "../../../../evidence/DR-P1-REV2-REVIEW/D1440-SW.png"
+    },
+    {
+      "view": "D1440",
+      "position": "SE",
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "crop": [
+        1246,
+        760,
+        170,
+        168
+      ],
+      "source": "../../../../evidence/DR-P1-REV2-REVIEW/D1440-SE.png"
+    }
+  ],
+  "comparisons": [
+    {
+      "view": "M320",
+      "suffix": "compare-v2",
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M390",
+      "suffix": "compare-v2",
+      "play": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "L844",
+      "suffix": "compare-v2",
+      "play": [
+        144,
+        60,
+        556,
+        322
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "L844safe",
+      "suffix": "compare-v2",
+      "play": [
+        168,
+        60,
+        508,
+        312
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "D1440",
+      "suffix": "compare-v2",
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M320",
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M320",
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M320",
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M320",
+      "play": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M390",
+      "play": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M390",
+      "play": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M390",
+      "play": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "M390",
+      "play": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "D1440",
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "D1440",
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "D1440",
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "changedPixels": 0
+    },
+    {
+      "view": "D1440",
+      "play": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "changedPixels": 0
+    }
+  ]
+}

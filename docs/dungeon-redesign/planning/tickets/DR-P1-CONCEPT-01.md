@@ -2,73 +2,49 @@
 
 Parent milestone: DR-P1
 Kind: CONCEPT
-Status: PLANNED
-Revision: 3 · 2026-11-15 — chỉ sửa metadata approval theo DR-P0-VERIFY-01, giữ yêu cầu/deps/AC rev2.
-Session assignment: NONE — chỉ tạo ticket trong planning DR-P1, chưa được giao execution.
-Source: R06/R11/R12 V1 tại cc6f54c, approval C09; chi tiết mới [S1 rev2](../specs/DR-P1_WORLD.md) **APPROVED — PLANNING ONLY**; S1 §2/4/5/9.
-Lock binding: DR-LOCK-01 rev0 **NOT_LOCKED**
-Execution card: NONE — dùng [A-H2](../../../combat-v2/TASK_CARD_TEMPLATE.md) khi được giao execution; ticket không cấp APPROVED FOR IMPLEMENTATION.
+Status: ACCEPTED
+Revision: 8 · 2026-11-17 — ACCEPTED — USER DESIGN/VISUAL APPROVAL ONLY.
+Session assignment: user duyệt ENV V1 concept direction để gen tiếp, giao hết phần hình P1 trong một lượt và shutdown sau hoàn tất. Batch scope supersede routine1step/next đúng lượt này; không lock/production approval.
+Source: R06/R11/R12 V1/C09; S1rev4+placementrev2+generationrev1 G2. Camera V7/C2rev1/Addendumrev1 user approved design/visual2026-11-16.
+Execution card: [A-H2 rev2](../../../combat-v2/tasks/DR-P1-CONCEPT-01.md); [rev6 ticket history](DR-P1-CONCEPT-01_R6_HISTORY.md) giữ nguyên.
+Lock binding: DR-P1 / locks/DR-P1_LOCK.json — NOT_LOCKED, chưa manifest.
 
-## Intent và scope
+## Approval hiện hành — chỉ design/visual
 
-Before: Arena floor accepted không có wall/door/pocket kit.
-Outcome: ENV-T01 thể hiện một biome đọc collision được, gate4state và sheet export/pivot đủ để sản xuất riêng.
-IN: Concept10families/gate4states, mapping ba biến thể kiến trúc R06 trong cùng biome/bộ art, scale/occlusion study và mockup geometry808; không dùng một fixture làm target đủ ba biến thể.
-OUT: Production source/crop board/runtime, Boss/actor redesign, đổi collision/biome direction/Bible.
-Giữ nguyên: baseline approved ngoài đúng scope S1; không sửa Bible/DDR/approval lịch sử. Supersedes: NONE lúc planning; proposal không tự thay baseline.
+User ngày2026-11-17 **“oki duyệt”** sau review gallery và giải thích không gian né. [Approval recordrev1](../references/DR-P1-VISUAL-PACK/v1/APPROVAL_V1.json) bind exact PACKV1/ENVcontractrev1/MINIMAPcontractrev1/manifest và scope. DR-ENV-T01 version PACK-V1 đã user duyệt design/visual. Không phải P1lock/production/integration hoặc runtime/playtest acceptance.
 
-## Dependencies và thứ tự
+Giữ lưu ý kiểm đủ khoảng trống né bằng combat thật; ảnh dùng geometry candidate G2, không hứa thay diện tích/hình dạng tùy ý trong runtime. Nếu sửa thiết kế cần delta/impact/approval và revalidation; không tự tăng phòng/giảm quái.
 
-Spec dependencies: S1 rev được review §2/4/5/9; camera geometry §7 candidate; R11 và Bible giữ direction.
-Artifact/task dependencies: Ảnh baseline thật plan§2 + source floor/Q7A manifests; K-U/camera closure trước final target lock, không cần renderer dungeon.
-Input binding: DR-BL-ENV/M390/D1440/G390 đã mở; lúc execution mở thêm320/844/corners và đúng actor source nếu cần ImageGen input.
-Output: DỰ KIẾN docs/dungeon-redesign/references/DR-P1-CONCEPT-01/: manifest A3, concept-v1, exact prompts/inputs/hashes/rights/checklist, ENV-T01 khi user duyệt.
-Downstream: [plan§5–6](../DR-P1_PLAN.md#5-task-inventory-và-dependencies); chỉ consumer đúng hợp đồng/target được review, không tự kích hoạt.
+Ticketrev7 giữ nguyên trong [history](DR-P1-CONCEPT-01_R7_HISTORY.md); package/cards giữ snapshot trước approval. Các nhãn pending/NONE/NEEDS_REVIEW và NEXT ACTION review phía dưới là **lịch sử trước approval**, record này thay chỉ về trạng thái target. **NEXT ACTION hiện hành:** khi user giao `$dungeon-planning next`, chuẩn bị hồ sơ lock riêng P1 theo selector; chưa tự khóa hoặc mở production.
 
-## Việc cần làm cụ thể
+## Intent / scope / dependencies
 
-1. Dùng game-art; mở approved images thực và truyền vào ImageGen; ghi exact prompts/negative constraints/provenance.
-2. Vẽ environment-only concept inventory S1§9; gate locked/open/engaged/cleared, inner/outer corner, join/rim/backdrop; không tự thêm hazard/reward shrine.
-3. Chốt proposed pixel dimensions/world footprint/anchor/padding/orientation/occlusion cho từng family/state để ART không đoán.
-4. Ghép trên baseline renderer thật cùng actor scale, annotation geometry808/camera mới; label COMPOSITE CONCEPT, phần world chưa runtime; không sửa scene để tạo mockup.
-5. So mobile/desktop/crowd/grayscale/4góc; sửa lệch palette/threat/collider-readability, bàn giao user visual approval đúng revision.
+Outcome giữ nguyên: DR-ENV-T01 có10families, gate4states, ba biến thể kiến trúc cùng biome, geometry/registration/export contract và mockup đủ trước lock. Không giảm goal thành floor skins.
+IN: design sources/guide/registration/contracts/static-context/provenance/verification. OUT: src/public/production/gameplay/AI/balance/collision/save/engine/newbiome/Bible/DDR/lock/main/deploy.
+Dependencies SPEC-03 DONE +CONCEPT-02 ACCEPTED design/visual; source floor Q7A và actors/HUD Q7C accepted. Code/ART/VERIFY runtime vẫn cần milestone lock, không đợi renderer để tạo concept.
 
-Audit source thực tế: ArenaScene.drawArena, ActorArt, asset hashes/manifests trong plan§2; planned module source chưa có.
-Data/state/input-output/lifecycle: Must match route/collision footprint/palette P0–P3/gate semantics; flexible ornament yên/packing nguồn trong target; must not infer hitbox/rules/FPS từ ảnh.
-Thông số: dẫn S1 §2/4/5/9; gameplay số nguồn R01/R05–R09 tại Review V1, không tự tạo bảng balance thứ hai.
-Implementation choices: có thể chọn tổ chức module/caching/packing tối giản khi giữ contract/target và không dependency mới; thay thiết kế/geometry/input phải trình delta, không tự quyết để tiện code.
-Playable boundary: chỉ entry rework/fixture được giao sau lock; production/default accepted và save cũ ngoài scope.
+## Output và bindings
 
-## Visual/audio/UI bindings
+[Visual package V1](../references/DR-P1-VISUAL-PACK/v1/README.md), [gallery](../references/DR-P1-VISUAL-PACK/v1/index.html), [ENVcontractrev1](../references/DR-P1-VISUAL-PACK/v1/ENV_CONTRACT.md), [registration](../references/DR-P1-VISUAL-PACK/v1/registration.json), [primaryseed bindings](../references/DR-P1-VISUAL-PACK/v1/variant-bindings.json), [manifest](../references/DR-P1-VISUAL-PACK/v1/manifest.json)/[audit](../references/DR-P1-VISUAL-PACK/v1/audit.json).
+Candidate DR-ENV-T01-PACK-V1, CONCEPT, approval NONE. V1inventory/triptych được user duyệt làm hướng generation theo [record](../references/DR-P1-VISUAL-PACK/v1/DIRECTION_APPROVAL.json), không approval hình mới/fullENV.
+Must match camera q=.75/billboard/lanes/7D/P0cue priority, exactG2mask/collider/roster/membercoords/counts, original atlas. Flexible assetpacking/source sampling/caching khi giữ world appearance/root; observable delta cần review. Không derive collider/LOS từ pixels.
+Primary V1C01seed200branch/t3, V2C08seed904loop/t5, V3C00seed808loop/t1; workedfixtures synthetic/geometry-isolation có nhãn, không naturalrun/RNGacceptance. Không chỉ một fixture đổi floor để giả ba kiến trúc.
+Sources qua ImageGen actual refs, exact prompts/model-seedNOT_PROVIDED/rights/hash riêng; source production sau đúng gate, không crop concept board thành runtime assets.
 
-Target dự kiến DR-ENV-T01/NONE; reference scope cũ không approve dungeon. Viewports R12, gồm320/390/844/768×1024/1440×1000/1920×1080; baseline1440×900 phải ghi đúng, capture baseline mới nếu cần. Gate/edge/corner states đầy đủ.
-Audio: N/A — P1 không đổi audio; event consumers future thuộc P6.
-Baseline source/provenance/approved scope và hashes: [plan§2](../DR-P1_PLAN.md#2-audit-sourceassets). Ref version mới/target approval: **NONE** hiện tại.
-Concept/task có visual dùng game-art; concept không runtime asset. UI text qua t(key) cả vi/en; action hold-release/cancel/fresh-press theo K-A/K-U, không suy từ hình.
+## Acceptance / evidence
 
-## Acceptance và evidence
+- [x] AC1:10families +16gateviews, orientations/root/footprint/pixel metadata và3architecture mapping có ảnh thật.
+- [x] AC2:8layouts/entry/turn/gate/Boss/4corners/opaque-cut/crowd150+actualprimaryM01rosters/gray; Player/cue, no canvas/HUD overlap theo C2.
+- [x] AC3:before thực/after concept/scale/prompt/inputs/rights rõ; actualbaseline walloverlays giữ floor/combat/HUD, fullnewG2composite tách nhãn.
+- [x] AC4:dừng NEEDS_REVIEW/AWAITING USER DESIGN-VISUAL APPROVAL, không tự accepted/lock/runtime.
 
-- [ ] AC1: 10families đủ geometry/registration/export sheet, các state gate phân biệt không chỉ màu; có bảng variant1–3→family dùng chung/khác, target chứng minh ba biến thể kiến trúc R06 trong cùng bộ art, không chỉ xoay/lật fixture. Visual differences chưa được thiết kế/duyệt vẫn OPEN.
-- [ ] AC2: Wall/gate art không che Player/cue ở edge/corner; crowd/grayscale so cùng scene, không gán PASS phần chưa có.
-- [ ] AC3: Concept có before/after scale/context/prompt/input/rights/binding, không production crops.
-- [ ] AC4: Dừng AWAITING USER VISUAL APPROVAL, quote/revision NONE tới khi user duyệt.
+Checkboxes là completeness artifacts; user visual judgment chưa có. Full-package [review scope](../references/DR-P1-VISUAL-PACK/v1/REVIEW.md) cho user xem sau khi bật máy.
 
-Verify plan: Consistency/scale/mockup QA theo game-art; không code/build/deploy, motion/device/FPS NOT CHECKED.
-Evidence cần có: Manifest+prompts+images+same-scene comparisons+checklist; user quote/version khi có.
-Coverage chưa kiểm: runtime dungeon/real-device/iOS/Safari/latency/FPS/human feel NOT CHECKED cho tới evidence thật; báo cáo docs không tự đóng các coverage này.
+## Closure / validation / gates
 
-## Readiness và approval
+ENV-REG-01/ENV-ARCH-01 resolved **in proposed design**: đủsource/guide/planeoverlays/contracts/primarygeometry/context. Không còn missing-image gap. C01attemptA sai geometry đã loại, regenB đúngguide; Bossaccent sửa ink-only/no fake platform; landscapelegend/gateline cũ đã sửa. Không sửa Bible/spec để hợp failedoutput.
+PASS_STATIC_VISUAL_PACKAGE; exact checks ở audit/source manifest,735protected files giữ bytes. Allstatic root/camera/atlas/count/slot comparisons và priority/locale/gate-leak checks; not device/physics/runtime acceptance.
+P1 vẫn PLANNING/chưa SPEC_READY/LOCKED/accepted. ENV/MINIMAP newtargets NONE; camera approval giữ nguyên. Không build/typecheck/game tests vì chỉdocs/static art; actual input/follow/motion/fade/combat/device/iOS/Safari/FPS/playtest NOT CHECKED.
+No src/public/gameplay/save/dependency/Bible/DDR/commit/push/main/Pages. Shutdown là yêu cầu riêng của user sau khi lưu artifacts/handoff.
 
-Blocking TBD / closure: Target/images/export sheet chưa có; camera/HUD closure phải khớp K-U trước lock; task này chưa được giao tạo ảnh.
-Spec ready audit: **NOT SPEC_READY**; xem plan§7 và SPEC_LOCK, không tự trình lock P1 tách khỏi release.
-Approved spec/ref revisions: R06/R11/R12 baseline Design V1/C09; P0 plan rev1 approved planning. P1 plan/S1 rev2 APPROVED — PLANNING ONLY qua user “y”,2026-11-15 (binding tại đầu plan);3targets vẫn NONE, S1 chưa SPEC_READY/global lock. Ticket rev3 chỉ sửa metadata, chưa user approval mới; không nâng quyền execution.
-Global lock: DR-LOCK-01 rev0 NOT_LOCKED.
-Execution authorized: NO — cần session assignment riêng; CODE/ART còn cần global lock valid và approved spec/target.
-STOP nếu: thiếu quyền/task/dependency/target revision, ref không mở được, lock STALE/NOT_LOCKED khi CODE/ART, hoặc phải thay scope để PASS. Vẫn có thể bàn giao planning độc lập đã được giao.
-
-## Kết quả hiện tại
-
-Changed files / commit / evidence execution: NONE — file này chỉ planning.
-Technical runtime / visual / user playtest: **NOT CHECKED / NONE / NONE**.
-NEXT ACTION: DỪNG; chờ user giao CONCEPT-01 design-only.
-
+NEXT ACTION: user review ENV +MINIMAP PACKV1 theo REVIEW.md; chỉ design/visual. Không tự mở implementation/lock hoặc thêm generation ngoài feedback.

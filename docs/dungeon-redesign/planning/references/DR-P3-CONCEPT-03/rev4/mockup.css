@@ -1,0 +1,43 @@
+@import url("../rev3/mockup.css");
+
+.portrait .combat,.landscape .combat { --rim: #88c5ff; }
+:is(.portrait,.landscape) .combat.flask { --rim: #ff8780; }
+:is(.portrait,.landscape) .combat.main { --rim: #f9d978; }
+:is(.portrait,.landscape) .combat.dash { --rim: #d3a3ff; }
+:is(.portrait,.landscape) .combat::before {
+  box-shadow: inset 0 0 0 2px var(--rim);
+}
+:is(.portrait,.landscape) .combat.empty { filter: none; }
+:is(.portrait,.landscape) .combat.empty::before { opacity: .52; }
+.auto-ring {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from 30deg, transparent 5%, #fff3b4 17%, #ffdb66 26%, transparent 45%, transparent 56%, #fff3b4 69%, #ffdb66 77%, transparent 96%);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), black calc(100% - 2.5px));
+  animation: auto-orbit 1.45s linear infinite;
+}
+@keyframes auto-orbit { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .auto-ring { animation: none; } }
+
+.move-area {
+  position: absolute; inset: 0 50% 0 0; touch-action: none; user-select: none;
+}
+.stick { pointer-events: none; }
+.stick i,.stick::after { transform: translate(var(--stick-x,0px),var(--stick-y,0px)) rotate(45deg); }
+#screen { touch-action: none; }
+.world { pointer-events: none; }
+.viewport-insets {
+  visibility: hidden; position: fixed; pointer-events: none;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.portrait-seal {
+  background-color: #341421;
+  background-image: url('../rev3/art/descent.png');
+  background-size: auto 119%;
+  background-position: 85% 52%;
+}
+#screen .test-world { position: absolute; inset: 0; }
+.test-world .dungeon-play { outline: 0; }
+.test-world .dungeon-dialog,
+.test-world :is(.dungeon-header,.dungeon-hud,.dungeon-map,.dungeon-keys,[data-aim]) { visibility: hidden; }
+.test-world [data-move] { border: 0; padding: 0; background: transparent; font-size: 0; }
+.test-world [data-move]::after { display: none; }

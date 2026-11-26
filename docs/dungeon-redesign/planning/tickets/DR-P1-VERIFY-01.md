@@ -2,12 +2,10 @@
 
 Parent milestone: DR-P1
 Kind: VERIFY
-Status: PLANNED
-Revision: 3 · 2026-11-15 — chỉ sửa metadata approval theo DR-P0-VERIFY-01, giữ yêu cầu/deps/AC rev2.
-Session assignment: NONE — chỉ tạo ticket trong planning DR-P1, chưa được giao execution.
-Source: R06/R11/R12 V1 tại cc6f54c, approval C09; chi tiết mới [S1 rev2](../specs/DR-P1_WORLD.md) **APPROVED — PLANNING ONLY**; S1 §11 W01–06/08.
-Lock binding: DR-LOCK-01 rev0 **NOT_LOCKED**
-Execution card: NONE — dùng [A-H2](../../../combat-v2/TASK_CARD_TEMPLATE.md) khi được giao execution; ticket không cấp APPROVED FOR IMPLEMENTATION.
+Status: DONE
+Revision: 7 · 2026-11-19
+Execution card: [A-H2 rev1](../../../combat-v2/tasks/DR-P1-VERIFY-01.md).
+Lock: DR-P1 rev1, user “Duyệt khóa DR-P1 rev1” ngày 2026-11-17. [Ticket planning rev6](./DR-P1-VERIFY-01_R6_HISTORY.md).
 
 ## Intent và scope
 
@@ -20,7 +18,7 @@ Giữ nguyên: baseline approved ngoài đúng scope S1; không sửa Bible/DDR/
 ## Dependencies và thứ tự
 
 Spec dependencies: S1 locked exact version; K-A/K-E/K-B/K-X contracts mapped; AC S1 W01–06/08.
-Artifact/task dependencies: CODE-07 và all P1 implementations; K-E actual annotation cho budget, P3 core adapter cho Dash/ground-cast/wall hits, P2/P4 actual gate encounter cho isolation. Áp dụng bảng S1§11: annotated K-E input/feasibility và mọi tiêu chí world P1 là bắt buộc; P2/P3/P4 combat/P5 full-save runtime là kiểm tích hợp chuyển owner, không prerequisite nghiệm thu world. PARTIAL chỉ mô tả tích hợp còn thiếu, không miễn hoặc ACCEPT core P1 còn thiếu.
+Artifact/task dependencies: CODE-07 và all P1 implementations; SPEC-02/03 actual annotation cho budget, P3 core adapter cho Dash/ground-cast/wall hits, P2/P4 actual gate encounter cho isolation. Áp dụng bảng S1§11: annotated K-E input/feasibility và mọi tiêu chí world P1 là bắt buộc; P2/P3/P4 combat/P5 full-save runtime là kiểm tích hợp chuyển owner, không prerequisite nghiệm thu world. PARTIAL chỉ mô tả tích hợp còn thiếu, không miễn hoặc ACCEPT core P1 còn thiếu.
 Input binding: Build/source/target/spec identities + seed808 và transformed seeds/depth/Asc/mod edge fixtures; fixture injected metadata không thay actual integration.
 Output: DỰ KIẾN docs/dungeon-redesign/evidence/DR-P1-VERIFY-01/REPORT.md + minimal raw seed/case tables/traces.
 Downstream: [plan§5–6](../DR-P1_PLAN.md#5-task-inventory-và-dependencies); chỉ consumer đúng hợp đồng/target được review, không tự kích hoạt.
@@ -43,32 +41,26 @@ Playable boundary: chỉ entry rework/fixture được giao sau lock; production
 
 Visual review N/A cho báo cáo logic; gate/source drawings chỉ evidence context, không TARGET hoặc user approval.
 Audio: N/A — P1 không đổi audio; event consumers future thuộc P6.
-Baseline source/provenance/approved scope và hashes: [plan§2](../DR-P1_PLAN.md#2-audit-sourceassets). Ref version mới/target approval: **NONE** hiện tại.
+Baseline source/provenance/approved scope và hashes: [plan§2](../DR-P1_PLAN.md#2-audit-sourceassets). Ref versions/approval: DR-ENV-T01 PACK-V1, DR-CAMERA-T01 V7, DR-MINIMAP-T01 PACK-V1 đã duyệt design/visual; exact bindings theo lockrev1. Runtime/production acceptance NONE.
 Concept/task có visual dùng game-art; concept không runtime asset. UI text qua t(key) cả vi/en; action hold-release/cancel/fresh-press theo K-A/K-U, không suy từ hình.
 
 ## Acceptance và evidence
 
-- [ ] AC1: Mọi outcome P1 trong W01–06/08/S1§11 có PASS/FAIL và raw evidence seed/version, rounding/retry/fixed snapshots, annotated budgets+feasibility; core NOT CHECKED/BUDGET_UNANNOTATED không đủ nghiệm thu P1.
-- [ ] AC2: Bảng chuyển tích hợp ghi owner P2/P3/P4/P5 và evidence actual cần có cho action wall-hit/Boss combat/full-save; chưa adapter ghi NOT CHECKED riêng phần đó, vẫn kiểm đầy đủ query/gate injected state/session rebuild/no production writes của P1.
-- [ ] AC3: Technical tests/typecheck/build thích hợp PASS trước handoff, fail có owner/blocker, không tự sửa ngoài scope.
-- [ ] AC4: Không gán user acceptance hoặc mở P2/P3/milestone tiếp từ report.
+- [x] AC1: Mọi outcome P1 trong W01–06/08/S1§11 có PASS/FAIL và raw evidence seed/version, rounding/retry/fixed snapshots, annotated budgets+feasibility; core NOT CHECKED/BUDGET_UNANNOTATED không đủ nghiệm thu P1.
+- [x] AC2: Bảng chuyển tích hợp ghi owner P2/P3/P4/P5 và evidence actual cần có cho action wall-hit/Boss combat/full-save; chưa adapter ghi NOT CHECKED riêng phần đó, vẫn kiểm đầy đủ query/gate injected state/session rebuild/no production writes của P1.
+- [x] AC3: Technical tests/typecheck/build thích hợp PASS trước handoff, fail có owner/blocker, không tự sửa ngoài scope.
+- [x] AC4: Không gán user acceptance hoặc mở P2/P3/milestone tiếp từ report.
 
 Verify plan: Dùng existing focused Node tests + browser cases cần thiết; không framework/CI mới; build/test sau changes trước verify không lặp vô lý nếu exact hash đã có PASS.
 Evidence cần có: Case matrix seeds/versions/input/expected/actual/digests + traces; device emulation labels, no naturalrun/FPS claims.
 Coverage chưa kiểm: runtime dungeon/real-device/iOS/Safari/latency/FPS/human feel NOT CHECKED cho tới evidence thật; báo cáo docs không tự đóng các coverage này.
 
-## Readiness và approval
+## Atlas estimate — cập nhật khi nghiệm thu đúng scope
 
-Blocking TBD / closure: Runtime/deps/global lock NONE; actual full combat/save cases phụ thuộc P2/P3/P4/P5 artifacts sau này.
-Spec ready audit: **NOT SPEC_READY**; xem plan§7 và SPEC_LOCK, không tự trình lock P1 tách khỏi release.
-Approved spec/ref revisions: R06/R11/R12 baseline Design V1/C09; P0 plan rev1 approved planning. P1 plan/S1 rev2 APPROVED — PLANNING ONLY qua user “y”,2026-11-15 (binding tại đầu plan);3targets vẫn NONE, S1 chưa SPEC_READY/global lock. Ticket rev3 chỉ sửa metadata, chưa user approval mới; không nâng quyền execution.
-Global lock: DR-LOCK-01 rev0 NOT_LOCKED.
-Execution authorized: NO — cần session assignment riêng; CODE/ART còn cần global lock valid và approved spec/target.
-STOP nếu: thiếu quyền/task/dependency/target revision, ref không mở được, lock STALE/NOT_LOCKED khi CODE/ART, hoặc phải thay scope để PASS. Vẫn có thể bàn giao planning độc lập đã được giao.
+User2026-11-16 “cho phép kết luận với con số tương đối, sẽ cập nhật lại vào lúc nghiệm thu”: [memo Atlas rev2](../specs/DR-P1_ATLAS_REFERENCE.md) kết luận tạm cho planning. Khi VERIFY được giao, dùng actual annotated placements/pack-cluster counts/gap/budgets và camera/readability của P1 để cập nhật memo; không đổi approximate video observations thành exact facts. Combat cadence/active-visible/clear feel còn cần P2 runtime và nghiệm thu hai nền tảng. Giữ feasibility trước lock, không dùng waiver reference để miễn geometry/route/world AC hoặc tự tune R06. Lượt này chỉ thêm note, chưa execution VERIFY.
 
-## Kết quả hiện tại
+## Kết quả
 
-Changed files / commit / evidence execution: NONE — file này chỉ planning.
-Technical runtime / visual / user playtest: **NOT CHECKED / NONE / NONE**.
-NEXT ACTION: DỪNG; chờ implementations/deps và user giao VERIFY-01.
+W01–06/08 PASS trong phạm vi P1. 9 ca khớp worksheet và 8 canonical graph, traversal touch qua M05/O01, kiểm cửa theo progress injected, lỗi/retry/reset và không truy cập save. 311/311 tests, typecheck và build PASS. Bảng consumer ở report.
 
+[Bằng chứng](../../evidence/DR-P1-VERIFY-01/REPORT.md). NEXT ACTION: DR-P1-VERIFY-02 — camera, visual và playtest package.

@@ -1,0 +1,96 @@
+{
+  "tick": 46,
+  "sprites": [
+    "a2-concept-hit",
+    "a2-concept-hit",
+    "a2-concept-bolt"
+  ],
+  "vfxCommands": [
+    0,
+    0
+  ],
+  "aimCommands": [
+    12
+  ],
+  "hits": [
+    {
+      "tick": 42,
+      "fraction": 0.503772150099291,
+      "cast": 1,
+      "emission": 0,
+      "family": "[\"p1-session-1\",1,0,false]",
+      "projectile": 0,
+      "owner": -1,
+      "source": "A2",
+      "target": 8,
+      "echo": false,
+      "hop": 0,
+      "offered": 101.25,
+      "damage": 60,
+      "absorbed": 0,
+      "hpBefore": 60,
+      "hpAfter": 0,
+      "point": {
+        "x": 1408,
+        "y": 341.35747509396873
+      }
+    },
+    {
+      "tick": 46,
+      "fraction": 0.18280120271132763,
+      "cast": 1,
+      "emission": 0,
+      "family": "[\"p1-session-1\",1,0,false]",
+      "projectile": 0,
+      "owner": -1,
+      "source": "A2",
+      "target": 41,
+      "echo": false,
+      "hop": 0,
+      "offered": 101.25,
+      "damage": 60,
+      "absorbed": 0,
+      "hpBefore": 60,
+      "hpAfter": 0,
+      "point": {
+        "x": 1408,
+        "y": 364.90326103068566
+      }
+    }
+  ],
+  "bolt": [
+    33,
+    17,
+    1,
+    1408,
+    273.67744577301426
+  ],
+  "contact": [
+    36.36,
+    26.46,
+    0.5
+  ],
+  "zoom": 0.76171875,
+  "flights": [
+    {
+      "family": "[\"p1-session-1\",1,0,false]",
+      "source": "A2",
+      "projectile": 0,
+      "from": {
+        "x": 1408,
+        "y": 363.7333333333332
+      },
+      "to": {
+        "x": 1408,
+        "y": 364.90326103068566
+      },
+      "trail": {
+        "x": 1408,
+        "y": 320.90326103068566
+      },
+      "ended": true
+    }
+  ],
+  "phase": "prepare",
+  "renderer": 2
+}

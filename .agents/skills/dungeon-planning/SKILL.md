@@ -13,8 +13,8 @@ description: Planning, khóa specs và triển khai dungeon rework theo từng m
 
 ## Đọc tiến độ và chọn bước
 
-1. Đọc CURRENT [HANDOFF](../../../HANDOFF.md), [WORKFLOW rev2](../../../docs/dungeon-redesign/planning/WORKFLOW.md) và [SPEC_LOCK index](../../../docs/dungeon-redesign/planning/SPEC_LOCK.md). R01–R12 đã duyệt; C10 đổi thành **plan→lock→implement→accept từng milestone**, không đợi plan toàn rework. P0 điều phối không chặn P1 bằng closure toàn release.
-2. Chạy tại repo: `node docs/dungeon-redesign/planning/next.mjs next --json` (hoặc status). Script [next.mjs](../../../docs/dungeon-redesign/planning/next.mjs) đọc [PROGRESS.json](../../../docs/dungeon-redesign/planning/PROGRESS.json), metadata ticket và proofs; không tự ghi/approve/execute. Agent mới là bên thực hiện bước trả về.
+1. Đọc CURRENT [HANDOFF](../../../HANDOFF.md), [WORKFLOW hiện hành](../../../docs/dungeon-redesign/planning/WORKFLOW.md) và [SPEC_LOCK index](../../../docs/dungeon-redesign/planning/SPEC_LOCK.md). R01–R12 đã duyệt; C10 đổi thành **plan→lock→implement→accept từng milestone**, không đợi plan toàn rework. P0 điều phối không chặn P1 bằng closure toàn release.
+2. Chạy tại repo: `node docs/dungeon-redesign/planning/next.mjs next --json` (hoặc status). Script [next.mjs](../../../docs/dungeon-redesign/planning/next.mjs) đọc [PROGRESS.json](../../../docs/dungeon-redesign/planning/PROGRESS.json), metadata ticket và proofs; không tự ghi/approve/execute. Thứ tự lấy từ P0 §6, đối chiếu contracts §5 qua orderSource đúng revision/hash/approval: hiện P1→P3→P2→P4→P5→P6. Không đọc thứ tự theo số ID hay array; nguồn thiếu/sai/stale phải sửa, không fallback. Chỉ lấy order/contracts, không phục hồi global lock lịch sử. Agent mới là bên thực hiện bước trả về.
 3. Đối chiếu nội dung thật theo paths/reasons; đọc Harness/Design Bible/Reference Protocol/A-H2 và đúng ticket/spec/refs khi cần. Giải thích ngắn đang ở milestone/task nào và sẽ làm một việc gì, rồi làm trong scope user next đã giao. Không chỉ in prompt rồi dừng khi action có thể thực hiện.
 
 ## Khi thiếu hoặc sai

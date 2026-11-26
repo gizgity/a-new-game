@@ -1,0 +1,36 @@
+import fs from 'node:fs/promises';
+import crypto from 'node:crypto';
+const dir='docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3';
+const read=p=>fs.readFile(p,'utf8').then(JSON.parse),hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+const data=await read(dir+'/../v2/worksheet-v2.json'),reg=await read(dir+'/registration-v3.json'),shots=await read(dir+'/exports-v3.json');
+const frameData=await read('public/assets/actors/occult-actors.json'),foot={player:12,grunt:18,archer:19,volatile:18,bulwark:25};
+let checkedRoots=0,maxError=0;const foreground=[],sizes=[];
+const canOccupy=(m,[x,y])=>{const s=new Set(m.cells.map(p=>p.join(',')));for(let cy=Math.floor((y-16)/16)*16;cy<=y+16;cy+=16)for(let cx=Math.floor((x-16)/16)*16;cx<=x+16;cx+=16){if(s.has(cx+','+cy))continue;if(Math.hypot(Math.max(cx-x,0,x-cx-16),Math.max(cy-y,0,y-cy-16))<16.01)return false}return true};
+for(const s of shots){
+ const r=data.rows.find(r=>r.id===s.id),m=data.models.find(m=>m.id===s.caseId),png=await fs.readFile(s.file);
+ if(png.readUInt32BE(16)!==r.W||png.readUInt32BE(20)!==r.H)throw Error('PNG size '+s.file);
+ if(!s.playerBody.full||s.q!==r.q||s.z!==r.z||JSON.stringify(s.rect)!==JSON.stringify(r.rect))throw Error('Scale/player crop '+s.file);
+ if(!canOccupy(m,s.playerWorld))throw Error('Player solid '+s.file);
+ const project=([x,y])=>[r.rect.x+r.rect.width/2+(x-s.cameraWorld[0])*r.z,r.rect.y+r.rect.height/2+(y-s.cameraWorld[1])*r.z*r.q];
+ for(const b of s.bodies){const w=b.id==='player'?s.playerWorld:m.members.find(a=>a.id===b.id),p=project(Array.isArray(w)?w:[w.x,w.y]),f=frameData.frames[b.frame],a=f.frame,t=f.spriteSourceSize,o=f.sourceSize;
+  const expected=[p[0]+(t.x-o.w/2)*r.z,p[1]+(t.y-o.h/2-(1-r.q)*foot[b.kind])*r.z,a.w*r.z,a.h*r.z],actual=[b.screenRect.x,b.screenRect.y,b.screenRect.width,b.screenRect.height];
+  maxError=Math.max(maxError,...expected.map((v,i)=>Math.abs(v-actual[i])),...p.map((v,i)=>Math.abs(v-b.root[i])));checkedRoots++;
+ }
+ if(s.pose==='foreground'&&s.wallAudit.mode==='cut'&&!s.job.gray){const a=s.wallAudit;if(a.playerWouldOverlap!==a.playerOpaque||a.playerPriorityMismatch||a.cuePriorityMismatch||!a.cueWouldOverlap)throw Error('Occlusion experiment '+s.id);foreground.push({id:s.id,opaquePlayerPixels:a.playerOpaque,coveredWithoutCut:a.playerWouldOverlap,cuePixels:a.cueOpaque,cueOverlap:a.cueWouldOverlap,playerPriorityMismatch:a.playerPriorityMismatch,cuePriorityMismatch:a.cuePriorityMismatch})}
+ sizes.push({path:s.file,width:r.W,height:r.H});
+}
+if(shots.length!==58||foreground.length!==8||maxError>1e-7)throw Error('Export count / root mismatch');
+for(const m of data.models){const cells=new Set(m.cells.map(p=>p.join(','))),dx=m.points.center[0]-1408,dy=m.points.center[1]-640;for(let i=1;i<reg.worldGroundPolyline.length;i++){const a=reg.worldGroundPolyline[i-1],b=reg.worldGroundPolyline[i];if(a[1]!==b[1])continue;for(let x=a[0];x<b[0];x+=16)if(!cells.has([x+dx,a[1]-16+dy].join(','))||cells.has([x+dx,a[1]+dy].join(',')))throw Error('Wall root not south boundary '+m.id)}}
+const protectedProofs=[];
+for(const file of ['manifest.json','v2/manifest-v2.json']){
+ const manifest=await read(dir+'/../'+file),proofs=[...(manifest.files||[]),...(manifest.sources||[]),...(manifest.spec?[manifest.spec]:[]),...(manifest.card?[manifest.card]:[])];
+ for(const p of proofs){let actualPath=p.path;if(manifest.revision===2&&p===manifest.card)actualPath='docs/combat-v2/tasks/DR-P1-CONCEPT-02_R2_HISTORY.md';let bytes=await fs.readFile(actualPath);if(p.normalization==='lf')bytes=Buffer.from(bytes.toString('utf8').replaceAll('\r\n','\n'));if(hash(bytes)!==p.sha256)throw Error('Protected proof changed '+actualPath);protectedProofs.push({path:actualPath,sha256:p.sha256,normalization:p.normalization||'bytes'})}
+}
+const audit={task:'DR-P1-CONCEPT-02',revision:3,kind:'STATIC_ARTWORK_OCCLUSION_EXPERIMENT_NOT_RUNTIME',technicalLocal:'PASS',fullTarget:'NOT_READY',exports:58,layouts:8,checkedActorRootsAndFrames:checkedRoots,maxSourceCoordinateAndAtlasRectErrorCSSpx:maxError,validForegroundCollider:true,wallRootsOnExactG2ExposedEdges:true,foreground,protectedProofCount:protectedProofs.length,protectedProofs,canvasSizes:sizes,sourceRegistration:{status:'FAIL_FULL_TARGET',uniformSourceScale:704/1075,heightShortfallWorld:(832-1218*704/1075)/4,noIndependentAxisStretch:true},crowdRisk:'150 individual roles overlap strongly, especially gray; no full hierarchy PASS',artworkStoryboard:'PARTIAL: one M01 fragment only; other edges/gate/turn/corners lack continuous art',runtime:'NOT_CHECKED',visualApproval:null,playtest:null};
+await fs.writeFile(dir+'/audit-v3.json',JSON.stringify(audit,null,2)+'\n');
+let gallery=`<!doctype html><html lang="vi"><meta charset="utf-8"><title>Camera V3 — local occlusion experiment</title><style>body{font:14px/1.5 Segoe UI;background:#080c15;color:#d9e9e8;margin:24px}a{color:#9dffe2}section{display:flex;flex-wrap:wrap;gap:24px}figure{margin:0;max-width:100%}img{display:block;max-width:min(640px,90vw);max-height:720px;object-fit:contain;object-position:top left}.native img{max-width:none;max-height:none}figcaption{padding:8px 0;color:#ffe599}p{max-width:1000px}</style><h1>Camera ARPG V3 — PROPOSED / PARTIAL</h1><p><a href="README.md">Report, FAIL và bước sửa</a> · <a href="manifest-v3.json">Manifest/rights</a> · <a href="audit-v3.json">Audit</a>. Đây là COMPOSITE CONCEPT, không runtime screenshot hoặc target approved. C2/G2 numeric và atlas gốc; một wall illustration cục bộ, full camera art target còn thiếu. Canvas PNG đúng kích thước fixture; browser window không phải device viewport.</p><p><button onclick="document.body.classList.toggle('native')">Bật/tắt PNG 1:1 — cuộn ngang nếu cần</button> Gallery mặc định thu ảnh để xem; mở PNG hoặc bật1:1 khi kiểm scale. Không suy actual input/device/FPS từ ảnh tĩnh.</p><h2>Baseline thật / worksheet V2</h2><p>Runtime baseline giữ version tại manifestV1, khác world/tick với worksheet. V3 reflow, không pixel-preserving HUD. Các ảnh này không A/B cùng simulation.</p><section>`;
+for(const id of ['M320','M390','L844','T768','D1440','D1920'])gallery+=`<figure><a href="../baseline/${id}.png"><img loading="lazy" src="../baseline/${id}.png"></a><figcaption>${id} — BASELINE RUNTIME THẬT</figcaption></figure><figure><a href="../v2/mockups/id-${id}_case-C00_pose-center_count-60.png"><img loading="lazy" src="../v2/mockups/id-${id}_case-C00_pose-center_count-60.png"></a><figcaption>${id} — V2 WORKSHEET, không wall art</figcaption></figure>`;
+gallery+='</section><h2>V3 full-size static canvas exports</h2><p>Foreground opaque/cut cùng root, khác layer/fade duy nhất. 150 color/gray cùng scene. Storyboard ở entry/turn/gate/corners chỉ có local fragment M01, chưa artwork continuous.</p><section>';
+for(const s of shots)gallery+=`<figure><a href="${s.file.slice(dir.length+1)}"><img loading="lazy" src="${s.file.slice(dir.length+1)}"></a><figcaption>${s.id} / ${s.caseId} / ${s.pose} / count${s.count} / ${s.wallAudit.mode}${s.job.gray?' / GRAY':''}<br>CONCEPT · full${s.fullyVisible} partial${s.partial}; wall experiment only</figcaption></figure>`;
+gallery+='</section></html>';await fs.writeFile(dir+'/index.html',gallery);
+console.log(JSON.stringify({exports:shots.length,layouts:8,checkedRoots,maxError,protectedProofs:protectedProofs.length,localTechnical:'PASS',fullTarget:'NOT_READY'}));

@@ -1,0 +1,196 @@
+{
+  "id": "DR-P2-WARDEN-T01",
+  "revision": 1,
+  "task": "DR-P2-CONCEPT-02",
+  "date": "2026-11-22",
+  "status": "USER_VISUAL_APPROVED",
+  "approval": {
+    "quote": "duyệt",
+    "date": "2026-11-22",
+    "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi trình WARDEN-T01 rev1.",
+    "scope": "Tạo hình Chain Warden, chiều cao đứng 2:1 so với nhân vật và Grunt tiếp viện, tư thế và dấu báo của Càn quét, Nện xích và Phóng móc.",
+    "reviewedManifestSha256": "e287c10244877e5bc0bd18417bb5714f061b444c1dfe4215c2e38aafcc98564b"
+  },
+  "mode": "concept composite",
+  "capture": {
+    "fixture": "dungeon-p3",
+    "seed": 808,
+    "rewardSeed": 42,
+    "gate": "engaged",
+    "browser": "Chrome 157 headless",
+    "DPR": 1
+  },
+  "source": {
+    "tool": "ImageGen",
+    "seed": null,
+    "model": null,
+    "rights": "Service terms; concept only"
+  },
+  "inputs": [
+    {
+      "path": "docs/dungeon-redesign/planning/specs/DR-P2_SLICE.md",
+      "sha256": "f17033afa3dc98a27f997dbc2b3daa26f26e77d83e8860297c085b6f78a03417",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/evidence/DR-P2-SPEC-03/README.md",
+      "sha256": "fe0bea6625739d17f809d70a4ee210c8bedb0aa8f3e38e6d59d3354f4acbc1c3",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/q7c/source/player-production-v1.png",
+      "sha256": "eb81ece6ee5704e6934bd6ec67ee6ebff1f0e89a65673b8bea679a9202662ca5"
+    },
+    {
+      "path": "public/assets/actors/occult-actors.png",
+      "sha256": "e5c40ac0851be3f1147719c79eed3e574a6664510406a5de7eb7cb83f4542a71"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/grunt.png",
+      "sha256": "347d7fb9a7c1e4cc09f16fcf614cf4d8dc0b8b2b9fad0d1878bd6c59869a1afa"
+    },
+    {
+      "path": "docs/q7c/source/chain-warden-production-v1.png",
+      "sha256": "87c8ca3c37d7c2ccf0dbe627a382daab31a8899c110983ada4983109fa184f70"
+    },
+    {
+      "path": "docs/q7c/artwork/chain-warden-patterns-v1.png",
+      "sha256": "aecd7fa96a7f6d89a6ad413d25aa5601c864a5701da9243c2cb99598495b13c9"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/roster.webp",
+      "sha256": "f3762edb387b4dbb33731529dece12cd81724638d5f74174050af5f130e5e874"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P1-ROOM-SHAPES-R2/M390-boss.png",
+      "sha256": "4e2e5e77c6993d689962247477fd5d2d4f64f05a7f36d9b7f961f74627ea8fab"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/manifest.json",
+      "sha256": "43b13ea276f902a741a85050aa24ebb3d965c24d4962b6dfc8d2efc821ece979",
+      "normalization": "lf"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/D1440-baseline.png",
+      "sha256": "70f86637bd8a806eb1d4914c511f421a9c70fafbd60dd2d7695dae5bf3ce3a7e"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/D1440-corners.webp",
+      "sha256": "8226c30417a5922aa7ed7575d1c551e3a0f019a82b4d4e13d625677147e24891"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/D1440.webp",
+      "sha256": "fb55803f710baf61abe4dc6298e7ab434c4015b95d8b054832365f18be4b9937"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/gate-baseline.png",
+      "sha256": "95f2635a71bda94201e61bc1b9b0923d84504fbab52a7476ce11d77809d0d870"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/gate.webp",
+      "sha256": "3768285580699091e239faf852478ea5a94069d1be58a38d90e02157aa1e08f8"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/hook.webp",
+      "sha256": "ea8dd1664e023e96adcedf653724b387ec2864bd36de33a7e851165c72ec8760"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/idle.webp",
+      "sha256": "8fb49688385cda15688d0f31c8d34a9e52fbccf0755b5d7637a03f662ad1c2c1"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/L844-baseline.png",
+      "sha256": "a0a34042cc7ec0f69ce81e5b72ad4825117d44a5497d6fa91d01faa301b82836"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/L844.webp",
+      "sha256": "6ae5c332b8951088e5ffdcb779146a3fb7c92d9ba6e7a55a5a1896555d9efe18"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/M320-baseline.png",
+      "sha256": "e8013053314b5097b17b730efc06d3d494a891811b5dbc19288c2e0b590105a1"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/M320.webp",
+      "sha256": "e0ada798e4ea073f5a8c48dac0066b6b2fc723ce2ffb166d71d68696aec7b328"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/M390-baseline.png",
+      "sha256": "b155bf8cbb6759f2a2bded2a308ce0f023aa277906c4fd373d500b7bff9a4010"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/M390-corners.webp",
+      "sha256": "8b62d1c4dc659e6302a2d29316a07fce22c55b59bd4f4b95a8499bb9f3ac2ed9"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/M390-gray.webp",
+      "sha256": "3762514b6e634edf79fb64d650554e1f46752269de903b1a4111ebc506563425"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/M390.webp",
+      "sha256": "6be0bb747593b73e3e26bd220fc65d2da78cf683588e9ca22662c4bdc863e7f8"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/moves.webp",
+      "sha256": "1bc7e8336e6421de1abd5810db71e6f17972747c5cba27253693f486347ed4f5"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/poses-v1.png",
+      "sha256": "6c72bd42e60b69658705aa5845692335481b31ebf313713864e7c729dc5f6250"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/prompts.json",
+      "sha256": "60d7a0efab76b954cc6a426e0f4519c3462d8e6e21bbcd7092ab928b0b04f5c4",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/Q7C-comparison.webp",
+      "sha256": "19563e7e99bd0f4f0d2847978c48c003c50fe8bca662c2a2427783c4d8354db2"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/README.md",
+      "sha256": "bfb5062a40e98a96a78ea30553cb8a2e7b0cf5b3c726df18ccdef61cdc561f17",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/reinforcement-cue.webp",
+      "sha256": "dce70e8ee6880c7cc6ef15077fad27c869a37823f92c813631a369086cb8d308"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/reinforcements.webp",
+      "sha256": "399445550cf548d268574857acb0721135ae319c5ab0bd200c329e5b608769bd"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/scales.json",
+      "sha256": "88172ebb5bd760a8f12380bc4005fb247cbf3c40a13a580ed7973c7695e25ff7",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/size.webp",
+      "sha256": "e00cc1a4a50b9b2132237adab58db0d8dd0e9ef3adb8150363928e6016f64d34"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/slam.webp",
+      "sha256": "178887c1bc712bf56142b0ac028defa8370ec68245aabcd91a34d3b201dafffa"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/sweep.webp",
+      "sha256": "a286d8c016867be4855e906b2b5fc1dcd01b2adfe897fa978d97bfec19b41016"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/views-prompt.json",
+      "sha256": "eb051b5e16661db8281d1dc23d580a27208a8f9721332369420bbe772ffefdf9",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/views-v1.png",
+      "sha256": "2ed3ad9cb0d0ccca8e7adb4b2c09c5200fe43c13defc2371d216a85029b01933"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/warden-v1.png",
+      "sha256": "f1e6cc45db6121960e9858c62a31e7962a65d5d0536d31f5629a264ca9acd989"
+    }
+  ]
+}

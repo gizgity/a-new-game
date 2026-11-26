@@ -1,0 +1,77 @@
+{
+  "scope": "Only unchanged pixels outside measured canvas, not scene geometry/scale/visual acceptance",
+  "rows": [
+    {
+      "id": "M320",
+      "gray": false,
+      "outsidePixels": 133760,
+      "mismatchedOutsidePixels": 0
+    },
+    {
+      "id": "M320",
+      "gray": true,
+      "outsidePixels": 133760,
+      "mismatchedOutsidePixels": 0
+    },
+    {
+      "id": "M390",
+      "gray": false,
+      "outsidePixels": 163992,
+      "mismatchedOutsidePixels": 0
+    },
+    {
+      "id": "M390",
+      "gray": true,
+      "outsidePixels": 163992,
+      "mismatchedOutsidePixels": 0
+    },
+    {
+      "id": "L844",
+      "gray": false,
+      "outsidePixels": 200780,
+      "mismatchedOutsidePixels": 0
+    },
+    {
+      "id": "L844",
+      "gray": true,
+      "outsidePixels": 200780,
+      "mismatchedOutsidePixels": 0
+    },
+    {
+      "id": "T768",
+      "gray": false,
+      "outsidePixels": 318432,
+      "mismatchedOutsidePixels": 0
+    },
+    {
+      "id": "T768",
+      "gray": true,
+      "outsidePixels": 318432,
+      "mismatchedOutsidePixels": 0
+    },
+    {
+      "id": "D1440",
+      "gray": false,
+      "outsidePixels": 557892,
+      "mismatchedOutsidePixels": 0
+    },
+    {
+      "id": "D1440",
+      "gray": true,
+      "outsidePixels": 557892,
+      "mismatchedOutsidePixels": 0
+    },
+    {
+      "id": "D1920",
+      "gray": false,
+      "outsidePixels": 735012,
+      "mismatchedOutsidePixels": 0
+    },
+    {
+      "id": "D1920",
+      "gray": true,
+      "outsidePixels": 735012,
+      "mismatchedOutsidePixels": 0
+    }
+  ]
+}

@@ -1,0 +1,1874 @@
+{
+  "browser": "Chrome/157.0.8103.80",
+  "geometry": [
+    {
+      "role": "header",
+      "width": 1086,
+      "height": 362,
+      "center": [
+        58,
+        5,
+        23,
+        255
+      ],
+      "corners": [
+        255,
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "role": "portrait",
+      "width": 80,
+      "height": 100,
+      "center": [
+        114,
+        127,
+        91,
+        255
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "role": "seal",
+      "width": 100,
+      "height": 100,
+      "center": [
+        32,
+        22,
+        37,
+        255
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "file": "M320-low-crowd.png",
+      "view": "M320",
+      "width": 320,
+      "height": 720,
+      "state": "low",
+      "scene": "crowd",
+      "gray": false,
+      "lang": "vi",
+      "referenceLayout": "rev4",
+      "world": [
+        0,
+        0,
+        320,
+        720
+      ],
+      "portrait": [
+        8,
+        9.5,
+        40,
+        50
+      ],
+      "hp": {
+        "value": "18",
+        "bounds": [
+          65.5,
+          14,
+          33.828125,
+          27.546875
+        ]
+      },
+      "main": {
+        "bounds": [
+          246,
+          596,
+          64,
+          64
+        ],
+        "glyph": [
+          263,
+          607,
+          30,
+          30
+        ]
+      },
+      "hud": [
+        {
+          "name": "plate vitals low",
+          "bounds": [
+            8,
+            9,
+            160,
+            51
+          ]
+        },
+        {
+          "name": "chapter",
+          "bounds": [
+            13,
+            65,
+            175,
+            51
+          ]
+        },
+        {
+          "name": "tools",
+          "bounds": [
+            172,
+            10,
+            140,
+            46
+          ]
+        },
+        {
+          "name": "combat main",
+          "bounds": [
+            246,
+            596,
+            64,
+            64
+          ]
+        },
+        {
+          "name": "combat dash",
+          "bounds": [
+            202,
+            662,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "combat cooldown",
+          "bounds": [
+            201,
+            544,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "combat empty",
+          "bounds": [
+            161,
+            603,
+            46,
+            46
+          ]
+        },
+        {
+          "name": "combat flask",
+          "bounds": [
+            263,
+            491,
+            46,
+            46
+          ]
+        },
+        {
+          "name": "stick",
+          "bounds": [
+            20,
+            592,
+            78,
+            78
+          ]
+        }
+      ],
+      "header": null
+    },
+    {
+      "file": "M320-draft-normal.png",
+      "view": "M320",
+      "width": 320,
+      "height": 720,
+      "state": "draft",
+      "scene": "normal",
+      "gray": false,
+      "lang": "vi",
+      "referenceLayout": "rev4",
+      "world": [
+        0,
+        0,
+        320,
+        720
+      ],
+      "portrait": [
+        8,
+        9.5,
+        40,
+        50
+      ],
+      "hp": {
+        "value": "41",
+        "bounds": [
+          65.5,
+          14,
+          33.046875,
+          27.546875
+        ]
+      },
+      "main": {
+        "bounds": [
+          246,
+          596,
+          64,
+          64
+        ],
+        "glyph": [
+          263,
+          607,
+          30,
+          30
+        ]
+      },
+      "hud": [
+        {
+          "name": "plate vitals",
+          "bounds": [
+            8,
+            9,
+            160,
+            51
+          ]
+        },
+        {
+          "name": "chapter",
+          "bounds": [
+            13,
+            65,
+            175,
+            51
+          ]
+        },
+        {
+          "name": "tools",
+          "bounds": [
+            172,
+            10,
+            140,
+            46
+          ]
+        },
+        {
+          "name": "reward",
+          "bounds": [
+            195,
+            63,
+            117,
+            44
+          ]
+        },
+        {
+          "name": "combat main",
+          "bounds": [
+            246,
+            596,
+            64,
+            64
+          ]
+        },
+        {
+          "name": "combat dash",
+          "bounds": [
+            202,
+            662,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "combat cooldown",
+          "bounds": [
+            201,
+            544,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "combat empty",
+          "bounds": [
+            161,
+            603,
+            46,
+            46
+          ]
+        },
+        {
+          "name": "combat flask",
+          "bounds": [
+            263,
+            491,
+            46,
+            46
+          ]
+        },
+        {
+          "name": "stick",
+          "bounds": [
+            20,
+            592,
+            78,
+            78
+          ]
+        }
+      ],
+      "header": {
+        "bounds": [
+          17,
+          153,
+          286,
+          88
+        ],
+        "title": [
+          27,
+          163,
+          212,
+          49.25
+        ],
+        "text": "Thưởng giữa bản đồ",
+        "overflow": false
+      }
+    },
+    {
+      "file": "M390-combat-crowd.png",
+      "view": "M390",
+      "width": 390,
+      "height": 844,
+      "state": "combat",
+      "scene": "crowd",
+      "gray": false,
+      "lang": "vi",
+      "referenceLayout": "rev4",
+      "world": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "portrait": [
+        8,
+        9.5,
+        40,
+        50
+      ],
+      "hp": {
+        "value": "41",
+        "bounds": [
+          65.5,
+          14,
+          33.046875,
+          27.546875
+        ]
+      },
+      "main": {
+        "bounds": [
+          316,
+          720,
+          64,
+          64
+        ],
+        "glyph": [
+          333,
+          731,
+          30,
+          30
+        ]
+      },
+      "hud": [
+        {
+          "name": "plate vitals",
+          "bounds": [
+            8,
+            9,
+            215,
+            51
+          ]
+        },
+        {
+          "name": "chapter",
+          "bounds": [
+            13,
+            65,
+            245,
+            51
+          ]
+        },
+        {
+          "name": "tools",
+          "bounds": [
+            242,
+            10,
+            140,
+            46
+          ]
+        },
+        {
+          "name": "combat main",
+          "bounds": [
+            316,
+            720,
+            64,
+            64
+          ]
+        },
+        {
+          "name": "combat dash",
+          "bounds": [
+            272,
+            786,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "combat cooldown",
+          "bounds": [
+            271,
+            668,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "combat empty",
+          "bounds": [
+            231,
+            727,
+            46,
+            46
+          ]
+        },
+        {
+          "name": "combat flask",
+          "bounds": [
+            333,
+            615,
+            46,
+            46
+          ]
+        },
+        {
+          "name": "stick",
+          "bounds": [
+            20,
+            716,
+            78,
+            78
+          ]
+        }
+      ],
+      "header": null
+    },
+    {
+      "file": "M390-pause-normal.png",
+      "view": "M390",
+      "width": 390,
+      "height": 844,
+      "state": "pause",
+      "scene": "normal",
+      "gray": false,
+      "lang": "en",
+      "referenceLayout": "rev4",
+      "world": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "portrait": [
+        8,
+        9.5,
+        40,
+        50
+      ],
+      "hp": {
+        "value": "41",
+        "bounds": [
+          65.5,
+          14,
+          33.046875,
+          27.546875
+        ]
+      },
+      "main": {
+        "bounds": [
+          316,
+          720,
+          64,
+          64
+        ],
+        "glyph": [
+          333,
+          731,
+          30,
+          30
+        ]
+      },
+      "hud": [
+        {
+          "name": "plate vitals",
+          "bounds": [
+            8,
+            9,
+            215,
+            51
+          ]
+        },
+        {
+          "name": "chapter",
+          "bounds": [
+            13,
+            65,
+            245,
+            51
+          ]
+        },
+        {
+          "name": "tools",
+          "bounds": [
+            242,
+            10,
+            140,
+            46
+          ]
+        },
+        {
+          "name": "reward",
+          "bounds": [
+            265,
+            63,
+            117,
+            44
+          ]
+        },
+        {
+          "name": "combat main",
+          "bounds": [
+            316,
+            720,
+            64,
+            64
+          ]
+        },
+        {
+          "name": "combat dash",
+          "bounds": [
+            272,
+            786,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "combat cooldown",
+          "bounds": [
+            271,
+            668,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "combat empty",
+          "bounds": [
+            231,
+            727,
+            46,
+            46
+          ]
+        },
+        {
+          "name": "combat flask",
+          "bounds": [
+            333,
+            615,
+            46,
+            46
+          ]
+        },
+        {
+          "name": "stick",
+          "bounds": [
+            20,
+            716,
+            78,
+            78
+          ]
+        }
+      ],
+      "header": {
+        "bounds": [
+          15,
+          311.09375,
+          360,
+          88
+        ],
+        "title": [
+          25,
+          321.09375,
+          78.15625,
+          23.515625
+        ],
+        "text": "Paused",
+        "overflow": false
+      }
+    },
+    {
+      "file": "L844safe-combat-crowd.png",
+      "view": "L844safe",
+      "width": 844,
+      "height": 390,
+      "state": "combat",
+      "scene": "crowd",
+      "gray": false,
+      "lang": "vi",
+      "referenceLayout": "rev4",
+      "world": [
+        0,
+        0,
+        844,
+        390
+      ],
+      "portrait": [
+        32,
+        9.5,
+        40,
+        50
+      ],
+      "hp": {
+        "value": "41",
+        "bounds": [
+          89.5,
+          14,
+          33.046875,
+          27.546875
+        ]
+      },
+      "main": {
+        "bounds": [
+          746,
+          256,
+          64,
+          64
+        ],
+        "glyph": [
+          763,
+          267,
+          30,
+          30
+        ]
+      },
+      "hud": [
+        {
+          "name": "plate vitals",
+          "bounds": [
+            32,
+            9,
+            208,
+            51
+          ]
+        },
+        {
+          "name": "chapter",
+          "bounds": [
+            257,
+            8,
+            210,
+            48
+          ]
+        },
+        {
+          "name": "tools",
+          "bounds": [
+            672,
+            10,
+            140,
+            46
+          ]
+        },
+        {
+          "name": "combat main",
+          "bounds": [
+            746,
+            256,
+            64,
+            64
+          ]
+        },
+        {
+          "name": "combat dash",
+          "bounds": [
+            702,
+            322,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "combat cooldown",
+          "bounds": [
+            701,
+            204,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "combat empty",
+          "bounds": [
+            661,
+            263,
+            46,
+            46
+          ]
+        },
+        {
+          "name": "combat flask",
+          "bounds": [
+            763,
+            151,
+            46,
+            46
+          ]
+        },
+        {
+          "name": "stick",
+          "bounds": [
+            52,
+            245,
+            78,
+            78
+          ]
+        }
+      ],
+      "header": null
+    },
+    {
+      "file": "L844safe-draft-normal.png",
+      "view": "L844safe",
+      "width": 844,
+      "height": 390,
+      "state": "draft",
+      "scene": "normal",
+      "gray": false,
+      "lang": "en",
+      "referenceLayout": "rev4",
+      "world": [
+        0,
+        0,
+        844,
+        390
+      ],
+      "portrait": [
+        32,
+        9.5,
+        40,
+        50
+      ],
+      "hp": {
+        "value": "41",
+        "bounds": [
+          89.5,
+          14,
+          33.046875,
+          27.546875
+        ]
+      },
+      "main": {
+        "bounds": [
+          746,
+          256,
+          64,
+          64
+        ],
+        "glyph": [
+          763,
+          267,
+          30,
+          30
+        ]
+      },
+      "hud": [
+        {
+          "name": "plate vitals",
+          "bounds": [
+            32,
+            9,
+            208,
+            51
+          ]
+        },
+        {
+          "name": "chapter",
+          "bounds": [
+            257,
+            8,
+            210,
+            48
+          ]
+        },
+        {
+          "name": "tools",
+          "bounds": [
+            672,
+            10,
+            140,
+            46
+          ]
+        },
+        {
+          "name": "reward",
+          "bounds": [
+            536,
+            11,
+            126,
+            44
+          ]
+        },
+        {
+          "name": "combat main",
+          "bounds": [
+            746,
+            256,
+            64,
+            64
+          ]
+        },
+        {
+          "name": "combat dash",
+          "bounds": [
+            702,
+            322,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "combat cooldown",
+          "bounds": [
+            701,
+            204,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "combat empty",
+          "bounds": [
+            661,
+            263,
+            46,
+            46
+          ]
+        },
+        {
+          "name": "combat flask",
+          "bounds": [
+            763,
+            151,
+            46,
+            46
+          ]
+        },
+        {
+          "name": "stick",
+          "bounds": [
+            52,
+            245,
+            78,
+            78
+          ]
+        }
+      ],
+      "header": {
+        "bounds": [
+          94,
+          67.5,
+          656,
+          55
+        ],
+        "title": [
+          102,
+          71.5,
+          199.546875,
+          25.75
+        ],
+        "text": "Mid-map reward",
+        "overflow": false
+      }
+    },
+    {
+      "file": "D1440-combat-normal.png",
+      "view": "D1440",
+      "width": 1440,
+      "height": 1000,
+      "state": "combat",
+      "scene": "normal",
+      "gray": false,
+      "lang": "vi",
+      "referenceLayout": "rev3",
+      "world": [
+        0,
+        0,
+        1440,
+        1000
+      ],
+      "portrait": [
+        24,
+        9.5,
+        40,
+        50
+      ],
+      "hp": {
+        "value": "41",
+        "bounds": [
+          81.5,
+          14,
+          33.046875,
+          27.546875
+        ]
+      },
+      "main": {
+        "bounds": [
+          1096,
+          939,
+          52,
+          52
+        ],
+        "glyph": [
+          1107,
+          944,
+          30,
+          30
+        ]
+      },
+      "hud": [
+        {
+          "name": "plate vitals",
+          "bounds": [
+            24,
+            9,
+            284,
+            51
+          ]
+        },
+        {
+          "name": "chapter",
+          "bounds": [
+            338,
+            8,
+            282,
+            48
+          ]
+        },
+        {
+          "name": "tools",
+          "bounds": [
+            1276,
+            10,
+            140,
+            46
+          ]
+        },
+        {
+          "name": "combat main",
+          "bounds": [
+            1096,
+            939,
+            52,
+            52
+          ]
+        },
+        {
+          "name": "combat dash",
+          "bounds": [
+            1164,
+            940,
+            50,
+            50
+          ]
+        },
+        {
+          "name": "combat cooldown",
+          "bounds": [
+            1236,
+            942,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "combat empty",
+          "bounds": [
+            1301,
+            942,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "combat flask",
+          "bounds": [
+            1365,
+            942,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "desktop-keys",
+          "bounds": [
+            284,
+            948,
+            320,
+            34
+          ]
+        }
+      ],
+      "header": null
+    },
+    {
+      "file": "D1440-reject-normal.png",
+      "view": "D1440",
+      "width": 1440,
+      "height": 1000,
+      "state": "reject",
+      "scene": "normal",
+      "gray": false,
+      "lang": "en",
+      "referenceLayout": "rev3",
+      "world": [
+        0,
+        0,
+        1440,
+        1000
+      ],
+      "portrait": [
+        24,
+        9.5,
+        40,
+        50
+      ],
+      "hp": {
+        "value": "41",
+        "bounds": [
+          81.5,
+          14,
+          33.046875,
+          27.546875
+        ]
+      },
+      "main": {
+        "bounds": [
+          1096,
+          939,
+          52,
+          52
+        ],
+        "glyph": [
+          1107,
+          944,
+          30,
+          30
+        ]
+      },
+      "hud": [
+        {
+          "name": "plate vitals",
+          "bounds": [
+            24,
+            9,
+            284,
+            51
+          ]
+        },
+        {
+          "name": "chapter",
+          "bounds": [
+            338,
+            8,
+            282,
+            48
+          ]
+        },
+        {
+          "name": "tools",
+          "bounds": [
+            1276,
+            10,
+            140,
+            46
+          ]
+        },
+        {
+          "name": "reward",
+          "bounds": [
+            1140,
+            11,
+            126,
+            44
+          ]
+        },
+        {
+          "name": "combat main",
+          "bounds": [
+            1096,
+            939,
+            52,
+            52
+          ]
+        },
+        {
+          "name": "combat dash",
+          "bounds": [
+            1164,
+            940,
+            50,
+            50
+          ]
+        },
+        {
+          "name": "combat cooldown",
+          "bounds": [
+            1236,
+            942,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "combat empty",
+          "bounds": [
+            1301,
+            942,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "combat flask",
+          "bounds": [
+            1365,
+            942,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "desktop-keys",
+          "bounds": [
+            284,
+            948,
+            320,
+            34
+          ]
+        }
+      ],
+      "header": {
+        "bounds": [
+          399,
+          213.59375,
+          642,
+          88
+        ],
+        "title": [
+          409,
+          223.59375,
+          173.4375,
+          38.078125
+        ],
+        "text": "Run build",
+        "overflow": false
+      }
+    },
+    {
+      "file": "M390-combat-crowd-gray.png",
+      "view": "M390",
+      "width": 390,
+      "height": 844,
+      "state": "combat",
+      "scene": "crowd",
+      "gray": true,
+      "lang": "vi",
+      "referenceLayout": "rev4",
+      "world": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "portrait": [
+        8,
+        9.5,
+        40,
+        50
+      ],
+      "hp": {
+        "value": "41",
+        "bounds": [
+          65.5,
+          14,
+          33.046875,
+          27.546875
+        ]
+      },
+      "main": {
+        "bounds": [
+          316,
+          720,
+          64,
+          64
+        ],
+        "glyph": [
+          333,
+          731,
+          30,
+          30
+        ]
+      },
+      "hud": [
+        {
+          "name": "plate vitals",
+          "bounds": [
+            8,
+            9,
+            215,
+            51
+          ]
+        },
+        {
+          "name": "chapter",
+          "bounds": [
+            13,
+            65,
+            245,
+            51
+          ]
+        },
+        {
+          "name": "tools",
+          "bounds": [
+            242,
+            10,
+            140,
+            46
+          ]
+        },
+        {
+          "name": "combat main",
+          "bounds": [
+            316,
+            720,
+            64,
+            64
+          ]
+        },
+        {
+          "name": "combat dash",
+          "bounds": [
+            272,
+            786,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "combat cooldown",
+          "bounds": [
+            271,
+            668,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "combat empty",
+          "bounds": [
+            231,
+            727,
+            46,
+            46
+          ]
+        },
+        {
+          "name": "combat flask",
+          "bounds": [
+            333,
+            615,
+            46,
+            46
+          ]
+        },
+        {
+          "name": "stick",
+          "bounds": [
+            20,
+            716,
+            78,
+            78
+          ]
+        }
+      ],
+      "header": null
+    },
+    {
+      "file": "M390-combat-NW.png",
+      "view": "M390",
+      "width": 390,
+      "height": 844,
+      "state": "combat",
+      "scene": "NW",
+      "gray": false,
+      "lang": "vi",
+      "referenceLayout": "rev4",
+      "world": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "portrait": [
+        8,
+        9.5,
+        40,
+        50
+      ],
+      "hp": {
+        "value": "41",
+        "bounds": [
+          65.5,
+          14,
+          33.046875,
+          27.546875
+        ]
+      },
+      "main": {
+        "bounds": [
+          316,
+          720,
+          64,
+          64
+        ],
+        "glyph": [
+          333,
+          731,
+          30,
+          30
+        ]
+      },
+      "hud": [
+        {
+          "name": "plate vitals",
+          "bounds": [
+            8,
+            9,
+            215,
+            51
+          ]
+        },
+        {
+          "name": "chapter",
+          "bounds": [
+            13,
+            65,
+            245,
+            51
+          ]
+        },
+        {
+          "name": "tools",
+          "bounds": [
+            242,
+            10,
+            140,
+            46
+          ]
+        },
+        {
+          "name": "combat main",
+          "bounds": [
+            316,
+            720,
+            64,
+            64
+          ]
+        },
+        {
+          "name": "combat dash",
+          "bounds": [
+            272,
+            786,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "combat cooldown",
+          "bounds": [
+            271,
+            668,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "combat empty",
+          "bounds": [
+            231,
+            727,
+            46,
+            46
+          ]
+        },
+        {
+          "name": "combat flask",
+          "bounds": [
+            333,
+            615,
+            46,
+            46
+          ]
+        },
+        {
+          "name": "stick",
+          "bounds": [
+            20,
+            716,
+            78,
+            78
+          ]
+        }
+      ],
+      "header": null,
+      "playerBounds": [
+        31.96484374999997,
+        137.35546875,
+        21.9140625,
+        29.21875
+      ],
+      "overlap": []
+    },
+    {
+      "file": "M390-combat-NE.png",
+      "view": "M390",
+      "width": 390,
+      "height": 844,
+      "state": "combat",
+      "scene": "NE",
+      "gray": false,
+      "lang": "vi",
+      "referenceLayout": "rev4",
+      "world": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "portrait": [
+        8,
+        9.5,
+        40,
+        50
+      ],
+      "hp": {
+        "value": "41",
+        "bounds": [
+          65.5,
+          14,
+          33.046875,
+          27.546875
+        ]
+      },
+      "main": {
+        "bounds": [
+          316,
+          720,
+          64,
+          64
+        ],
+        "glyph": [
+          333,
+          731,
+          30,
+          30
+        ]
+      },
+      "hud": [
+        {
+          "name": "plate vitals",
+          "bounds": [
+            8,
+            9,
+            215,
+            51
+          ]
+        },
+        {
+          "name": "chapter",
+          "bounds": [
+            13,
+            65,
+            245,
+            51
+          ]
+        },
+        {
+          "name": "tools",
+          "bounds": [
+            242,
+            10,
+            140,
+            46
+          ]
+        },
+        {
+          "name": "combat main",
+          "bounds": [
+            316,
+            720,
+            64,
+            64
+          ]
+        },
+        {
+          "name": "combat dash",
+          "bounds": [
+            272,
+            786,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "combat cooldown",
+          "bounds": [
+            271,
+            668,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "combat empty",
+          "bounds": [
+            231,
+            727,
+            46,
+            46
+          ]
+        },
+        {
+          "name": "combat flask",
+          "bounds": [
+            333,
+            615,
+            46,
+            46
+          ]
+        },
+        {
+          "name": "stick",
+          "bounds": [
+            20,
+            716,
+            78,
+            78
+          ]
+        }
+      ],
+      "header": null,
+      "playerBounds": [
+        341.96484375,
+        137.35546875,
+        21.9140625,
+        29.21875
+      ],
+      "overlap": []
+    },
+    {
+      "file": "M390-combat-SW.png",
+      "view": "M390",
+      "width": 390,
+      "height": 844,
+      "state": "combat",
+      "scene": "SW",
+      "gray": false,
+      "lang": "vi",
+      "referenceLayout": "rev4",
+      "world": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "portrait": [
+        8,
+        9.5,
+        40,
+        50
+      ],
+      "hp": {
+        "value": "41",
+        "bounds": [
+          65.5,
+          14,
+          33.046875,
+          27.546875
+        ]
+      },
+      "main": {
+        "bounds": [
+          316,
+          720,
+          64,
+          64
+        ],
+        "glyph": [
+          333,
+          731,
+          30,
+          30
+        ]
+      },
+      "hud": [
+        {
+          "name": "plate vitals",
+          "bounds": [
+            8,
+            9,
+            215,
+            51
+          ]
+        },
+        {
+          "name": "chapter",
+          "bounds": [
+            13,
+            65,
+            245,
+            51
+          ]
+        },
+        {
+          "name": "tools",
+          "bounds": [
+            242,
+            10,
+            140,
+            46
+          ]
+        },
+        {
+          "name": "combat main",
+          "bounds": [
+            316,
+            720,
+            64,
+            64
+          ]
+        },
+        {
+          "name": "combat dash",
+          "bounds": [
+            272,
+            786,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "combat cooldown",
+          "bounds": [
+            271,
+            668,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "combat empty",
+          "bounds": [
+            231,
+            727,
+            46,
+            46
+          ]
+        },
+        {
+          "name": "combat flask",
+          "bounds": [
+            333,
+            615,
+            46,
+            46
+          ]
+        },
+        {
+          "name": "stick",
+          "bounds": [
+            20,
+            716,
+            78,
+            78
+          ]
+        }
+      ],
+      "header": null,
+      "playerBounds": [
+        31.96484374999997,
+        625.35546875,
+        21.9140625,
+        29.21875
+      ],
+      "overlap": []
+    },
+    {
+      "file": "M390-combat-SE.png",
+      "view": "M390",
+      "width": 390,
+      "height": 844,
+      "state": "combat",
+      "scene": "SE",
+      "gray": false,
+      "lang": "vi",
+      "referenceLayout": "rev4",
+      "world": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "portrait": [
+        8,
+        9.5,
+        40,
+        50
+      ],
+      "hp": {
+        "value": "41",
+        "bounds": [
+          65.5,
+          14,
+          33.046875,
+          27.546875
+        ]
+      },
+      "main": {
+        "bounds": [
+          316,
+          720,
+          64,
+          64
+        ],
+        "glyph": [
+          333,
+          731,
+          30,
+          30
+        ]
+      },
+      "hud": [
+        {
+          "name": "plate vitals",
+          "bounds": [
+            8,
+            9,
+            215,
+            51
+          ]
+        },
+        {
+          "name": "chapter",
+          "bounds": [
+            13,
+            65,
+            245,
+            51
+          ]
+        },
+        {
+          "name": "tools",
+          "bounds": [
+            242,
+            10,
+            140,
+            46
+          ]
+        },
+        {
+          "name": "combat main",
+          "bounds": [
+            316,
+            720,
+            64,
+            64
+          ]
+        },
+        {
+          "name": "combat dash",
+          "bounds": [
+            272,
+            786,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "combat cooldown",
+          "bounds": [
+            271,
+            668,
+            48,
+            48
+          ]
+        },
+        {
+          "name": "combat empty",
+          "bounds": [
+            231,
+            727,
+            46,
+            46
+          ]
+        },
+        {
+          "name": "combat flask",
+          "bounds": [
+            333,
+            615,
+            46,
+            46
+          ]
+        },
+        {
+          "name": "stick",
+          "bounds": [
+            20,
+            716,
+            78,
+            78
+          ]
+        }
+      ],
+      "header": null,
+      "playerBounds": [
+        341.96484375,
+        625.35546875,
+        21.9140625,
+        29.21875
+      ],
+      "overlap": [
+        "combat flask"
+      ]
+    }
+  ]
+}

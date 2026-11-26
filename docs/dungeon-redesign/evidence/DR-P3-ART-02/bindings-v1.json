@@ -1,0 +1,399 @@
+{
+  "revision": 1,
+  "task": "DR-P3-ART-02",
+  "target": {
+    "id": "DR-P3-GLYPH-T01",
+    "revision": 1,
+    "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-02/inventory-v1.png",
+    "sha256": "530122fea1323c1756fd14bb8a61b1a988c8a845dc54c8e20c05e7889eb75a0c",
+    "manifest": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-02/manifest-v1.json"
+  },
+  "sources": {
+    "q7b": {
+      "path": "public/assets/ui/hud-icons.svg",
+      "sha256": "584ecd41ac48a120f8cd6abb1441957bed0bd534da6037a694a60e8677fabea3",
+      "provenance": "Symbol original của repo, Q7B accepted."
+    },
+    "p3": {
+      "path": "public/assets/dungeon/p3/glyphs-v1.svg",
+      "sha256": "9d62277b7de20830d97917205c609f460187e096c058d524b424cc79898fb03e",
+      "provenance": "SVG tác giả repo vẽ thủ công theo target, cũng là export runtime. Không dùng pixel từ concept.",
+      "bytes": 3352,
+      "gzipEstimateBytes": 1074
+    }
+  },
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "sizesCssPx": {
+    "control": 24,
+    "socket": 18
+  },
+  "svgStyle": { "fill": "none", "stroke": "currentColor", "stroke-width": "1.6", "stroke-linecap": "square", "stroke-linejoin": "miter" },
+  "tint": "currentColor. color chỉ ghi tông trong target đối chiếu. Áp màu theo vai trò và trạng thái ở view.",
+  "glyphs": [
+    {
+      "id": "A1",
+      "symbol": "melee",
+      "role": "active",
+      "source": "q7b",
+      "color": "#95F3CD",
+      "targetCells": [
+        [
+          34,
+          107
+        ],
+        [
+          72,
+          110
+        ]
+      ],
+      "delta": "Dùng symbol Q7B nguyên bản."
+    },
+    {
+      "id": "A2",
+      "symbol": "shoot",
+      "role": "active",
+      "source": "q7b",
+      "color": "#95F3CD",
+      "targetCells": [
+        [
+          134,
+          107
+        ],
+        [
+          172,
+          110
+        ]
+      ],
+      "delta": "Dùng symbol Q7B nguyên bản."
+    },
+    {
+      "id": "Dash",
+      "symbol": "dash",
+      "role": "control",
+      "source": "q7b",
+      "color": "#CAB1FA",
+      "targetCells": [
+        [
+          234,
+          107
+        ],
+        [
+          272,
+          110
+        ]
+      ],
+      "delta": "Dùng symbol Q7B nguyên bản."
+    },
+    {
+      "id": "A3",
+      "symbol": "a3",
+      "role": "active",
+      "source": "p3",
+      "color": "#95F3CD",
+      "targetCells": [
+        [
+          34,
+          212
+        ],
+        [
+          72,
+          215
+        ]
+      ],
+      "delta": "Tâm tròn và bốn tia có mép thẳng."
+    },
+    {
+      "id": "A4",
+      "symbol": "a4",
+      "role": "active",
+      "source": "p3",
+      "color": "#95F3CD",
+      "targetCells": [
+        [
+          134,
+          212
+        ],
+        [
+          172,
+          215
+        ]
+      ],
+      "delta": "Đầu phát hình nêm, hai tia tách nét."
+    },
+    {
+      "id": "A5",
+      "symbol": "a5",
+      "role": "active",
+      "source": "p3",
+      "color": "#95F3CD",
+      "targetCells": [
+        [
+          234,
+          212
+        ],
+        [
+          272,
+          215
+        ]
+      ],
+      "delta": "Giản lược cạnh vụn, giữ khe rỗng và tia dài chéo."
+    },
+    {
+      "id": "A6",
+      "symbol": "a6",
+      "role": "active",
+      "source": "p3",
+      "color": "#95F3CD",
+      "targetCells": [
+        [
+          334,
+          212
+        ],
+        [
+          372,
+          215
+        ]
+      ],
+      "delta": "Bốn đoạn viền và dấu hạ riêng ở tâm."
+    },
+    {
+      "id": "A7",
+      "symbol": "a7",
+      "role": "active",
+      "source": "p3",
+      "color": "#95F3CD",
+      "targetCells": [
+        [
+          434,
+          212
+        ],
+        [
+          472,
+          215
+        ]
+      ],
+      "delta": "Khiên viền một nét, trục dọc liền."
+    },
+    {
+      "id": "A8",
+      "symbol": "a8",
+      "role": "active",
+      "source": "p3",
+      "color": "#95F3CD",
+      "targetCells": [
+        [
+          534,
+          212
+        ],
+        [
+          572,
+          215
+        ]
+      ],
+      "delta": "Giản lược facet ở chân đế, giữ đầu và nòng ngang."
+    },
+    {
+      "id": "P1",
+      "symbol": "p1",
+      "role": "support",
+      "source": "p3",
+      "color": "#B8D5D8",
+      "targetCells": [
+        [
+          34,
+          317
+        ],
+        [
+          72,
+          320
+        ]
+      ],
+      "delta": "Giữ điểm hội tụ trái và ba đầu nhánh."
+    },
+    {
+      "id": "P2",
+      "symbol": "p2",
+      "role": "support",
+      "source": "p3",
+      "color": "#B8D5D8",
+      "targetCells": [
+        [
+          134,
+          317
+        ],
+        [
+          172,
+          320
+        ]
+      ],
+      "delta": "Mũi thẳng qua tâm thoi và nhô bên phải."
+    },
+    {
+      "id": "P3",
+      "symbol": "p3",
+      "role": "support",
+      "source": "p3",
+      "color": "#B8D5D8",
+      "targetCells": [
+        [
+          234,
+          317
+        ],
+        [
+          272,
+          320
+        ]
+      ],
+      "delta": "Ba nút rỗng nối chéo với nét mảnh."
+    },
+    {
+      "id": "P4",
+      "symbol": "p4",
+      "role": "support",
+      "source": "p3",
+      "color": "#B8D5D8",
+      "targetCells": [
+        [
+          334,
+          317
+        ],
+        [
+          372,
+          320
+        ]
+      ],
+      "delta": "Bốn vát góc đặc, tâm trong suốt."
+    },
+    {
+      "id": "P5",
+      "symbol": "p5",
+      "role": "support",
+      "source": "p3",
+      "color": "#B8D5D8",
+      "targetCells": [
+        [
+          434,
+          317
+        ],
+        [
+          472,
+          320
+        ]
+      ],
+      "delta": "Hai cung cong tách khoảng trắng."
+    },
+    {
+      "id": "P6",
+      "symbol": "p6",
+      "role": "support",
+      "source": "p3",
+      "color": "#B8D5D8",
+      "targetCells": [
+        [
+          534,
+          317
+        ],
+        [
+          572,
+          320
+        ]
+      ],
+      "delta": "Giữ thanh đầu, hai đường chéo và khoảng rỗng."
+    },
+    {
+      "id": "P7",
+      "symbol": "p7",
+      "role": "support",
+      "source": "p3",
+      "color": "#B8D5D8",
+      "targetCells": [
+        [
+          634,
+          317
+        ],
+        [
+          672,
+          320
+        ]
+      ],
+      "delta": "Ba cột đặc, cao dần từ trái."
+    },
+    {
+      "id": "P8",
+      "symbol": "p8",
+      "role": "support",
+      "source": "p3",
+      "color": "#B8D5D8",
+      "targetCells": [
+        [
+          734,
+          317
+        ],
+        [
+          772,
+          320
+        ]
+      ],
+      "delta": "Vòng gãy cạnh, mũi quay liền với vòng và chấm tròn ở tâm."
+    },
+    {
+      "id": "P9",
+      "symbol": "p9",
+      "role": "support",
+      "source": "p3",
+      "color": "#B8D5D8",
+      "targetCells": [
+        [
+          834,
+          317
+        ],
+        [
+          872,
+          320
+        ]
+      ],
+      "delta": "Mũi tên và nút dưới dùng hai khối tách rời."
+    },
+    {
+      "id": "Flask",
+      "symbol": "flask",
+      "role": "control",
+      "source": "p3",
+      "color": "#F2C58B",
+      "targetCells": [
+        [
+          34,
+          422
+        ],
+        [
+          72,
+          425
+        ]
+      ],
+      "delta": "Một nét viền quanh nắp, cổ, thân và vạch chất lỏng."
+    },
+    {
+      "id": "Auto",
+      "symbol": "auto",
+      "role": "control",
+      "source": "p3",
+      "color": "#74E8FC",
+      "targetCells": [
+        [
+          134,
+          422
+        ],
+        [
+          172,
+          425
+        ]
+      ],
+      "delta": "Mắt ngang, hạch thoi và ngoặc vuông tách khỏi A2."
+    }
+  ]
+}

@@ -1,0 +1,940 @@
+{
+  "id": "DR-P2-ART-01",
+  "revision": 1,
+  "date": "2026-11-23",
+  "lock": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P2_LOCK.json",
+    "sha256": "85657da21cdc998e492096875883b33e209a77f9010a60470008d56ec7752f51",
+    "normalization": "lf",
+    "revision": 1
+  },
+  "target": {
+    "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/manifest.json",
+    "sha256": "43b13ea276f902a741a85050aa24ebb3d965c24d4962b6dfc8d2efc821ece979",
+    "normalization": "lf",
+    "revision": 2,
+    "approval": {
+      "quote": "ok đúng r",
+      "date": "2026-11-22",
+      "source": "Hội thoại hiện tại, ngay sau khi trình bộ tạo hình rev2.",
+      "scope": "Thân, trang bị và ba tư thế chờ, lấy đà, ra đòn của 17 tạo hình Grunt, Archer, Bulwark và Volatile trong DR-P2-PACK-T01 rev2."
+    }
+  },
+  "generation": {
+    "path": "docs/dungeon-redesign/art/DR-P2-ART-01/generation-v1.json",
+    "sha256": "e27f2cd33ea00b9a9ed7e5bd190fc2e9f097ca6e65d3c9b8940442663e928a53",
+    "normalization": "lf"
+  },
+  "sourceSheets": [
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/grunt-escort-blue.png",
+      "sha256": "9f1c5db084e2df16ab7ab88b561e10ba10c627bdc72d32cde0239161aa3aa73d",
+      "bytes": 1601839,
+      "width": 1774,
+      "height": 887,
+      "packed": true,
+      "imageInputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/grunt.png",
+          "sha256": "347d7fb9a7c1e4cc09f16fcf614cf4d8dc0b8b2b9fad0d1878bd6c59869a1afa",
+          "bytes": 1613024
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/impact.png",
+          "sha256": "188e4152e405e6db3798444454ccc9c2f6fa3cc69b506a080ca03dae9873ce31",
+          "bytes": 1560893
+        },
+        {
+          "path": "docs/q7c/source/grunt-production-v1.png",
+          "sha256": "5b4d4566e3c6a4729167299bc29d1324dd363a2f4409c67512248364a05fd1d4",
+          "bytes": 1539040
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/M390-hud.png",
+          "sha256": "19ed65ffad101ad5d853554c4200ee98ad6d888cb24b159cb59804d918bd4f56",
+          "bytes": 302495
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/crowd-80.webp",
+          "sha256": "fccfd0466dd89d2d77aae3c90b7d10efacec13dd888a3fac24fe80b312c535fd",
+          "bytes": 251662
+        }
+      ]
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/grunt-leader-white.png",
+      "sha256": "df8810b8f6bbbb8b9e58d6ba0f8b7d09849cd121ac3172ac60fa9f6da6410480",
+      "bytes": 1687401,
+      "width": 1659,
+      "height": 948,
+      "packed": true,
+      "imageInputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/grunt.png",
+          "sha256": "347d7fb9a7c1e4cc09f16fcf614cf4d8dc0b8b2b9fad0d1878bd6c59869a1afa",
+          "bytes": 1613024
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/impact.png",
+          "sha256": "188e4152e405e6db3798444454ccc9c2f6fa3cc69b506a080ca03dae9873ce31",
+          "bytes": 1560893
+        },
+        {
+          "path": "docs/q7c/source/grunt-production-v1.png",
+          "sha256": "5b4d4566e3c6a4729167299bc29d1324dd363a2f4409c67512248364a05fd1d4",
+          "bytes": 1539040
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/M390-hud.png",
+          "sha256": "19ed65ffad101ad5d853554c4200ee98ad6d888cb24b159cb59804d918bd4f56",
+          "bytes": 302495
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/crowd-80.webp",
+          "sha256": "fccfd0466dd89d2d77aae3c90b7d10efacec13dd888a3fac24fe80b312c535fd",
+          "bytes": 251662
+        }
+      ]
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/grunt-leader-blue.png",
+      "sha256": "1e3264f4e9398e50ff4098126491949ce78664fa55759384b6a3ac008fc4fe69",
+      "bytes": 1704206,
+      "width": 1774,
+      "height": 887,
+      "packed": true,
+      "imageInputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/grunt.png",
+          "sha256": "347d7fb9a7c1e4cc09f16fcf614cf4d8dc0b8b2b9fad0d1878bd6c59869a1afa",
+          "bytes": 1613024
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/impact.png",
+          "sha256": "188e4152e405e6db3798444454ccc9c2f6fa3cc69b506a080ca03dae9873ce31",
+          "bytes": 1560893
+        },
+        {
+          "path": "docs/q7c/source/grunt-production-v1.png",
+          "sha256": "5b4d4566e3c6a4729167299bc29d1324dd363a2f4409c67512248364a05fd1d4",
+          "bytes": 1539040
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/M390-hud.png",
+          "sha256": "19ed65ffad101ad5d853554c4200ee98ad6d888cb24b159cb59804d918bd4f56",
+          "bytes": 302495
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/crowd-80.webp",
+          "sha256": "fccfd0466dd89d2d77aae3c90b7d10efacec13dd888a3fac24fe80b312c535fd",
+          "bytes": 251662
+        }
+      ]
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/grunt-leader-amber.png",
+      "sha256": "b26c26a7cf0bdcfa21cfeb9454f8a07afb3c1d846e9288915912e4dccd62f1ca",
+      "bytes": 1805788,
+      "width": 1659,
+      "height": 948,
+      "packed": true,
+      "imageInputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/grunt.png",
+          "sha256": "347d7fb9a7c1e4cc09f16fcf614cf4d8dc0b8b2b9fad0d1878bd6c59869a1afa",
+          "bytes": 1613024
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/impact.png",
+          "sha256": "188e4152e405e6db3798444454ccc9c2f6fa3cc69b506a080ca03dae9873ce31",
+          "bytes": 1560893
+        },
+        {
+          "path": "docs/q7c/source/grunt-production-v1.png",
+          "sha256": "5b4d4566e3c6a4729167299bc29d1324dd363a2f4409c67512248364a05fd1d4",
+          "bytes": 1539040
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/M390-hud.png",
+          "sha256": "19ed65ffad101ad5d853554c4200ee98ad6d888cb24b159cb59804d918bd4f56",
+          "bytes": 302495
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/crowd-80.webp",
+          "sha256": "fccfd0466dd89d2d77aae3c90b7d10efacec13dd888a3fac24fe80b312c535fd",
+          "bytes": 251662
+        }
+      ]
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/archer-escort-white.png",
+      "sha256": "53af549d3a004d6e3eb01fbfa8cb4a586e9d85b5b208c538055b38b835c496bc",
+      "bytes": 1726626,
+      "width": 1774,
+      "height": 887,
+      "packed": true,
+      "imageInputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/archer.png",
+          "sha256": "e53f8f09b1ee91de914d78fc2b4fad80a828cf444007824295b1cf8b12f41a7e",
+          "bytes": 1660783
+        },
+        {
+          "path": "docs/q7c/source/archer-production-v1.png",
+          "sha256": "220c2080c11d8e986cce2f64fb16c6b01b03892ca5bca693321d1b56b2e495bb",
+          "bytes": 1668909
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/M390-hud.png",
+          "sha256": "19ed65ffad101ad5d853554c4200ee98ad6d888cb24b159cb59804d918bd4f56",
+          "bytes": 302495
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/crowd-80.webp",
+          "sha256": "fccfd0466dd89d2d77aae3c90b7d10efacec13dd888a3fac24fe80b312c535fd",
+          "bytes": 251662
+        }
+      ]
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/archer-escort-blue.png",
+      "sha256": "9619b9fc71a27b775456c3433f2b7de0b2615976b58a49c4c4b9998fcf4f48da",
+      "bytes": 1752915,
+      "width": 1774,
+      "height": 887,
+      "packed": true,
+      "imageInputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/archer.png",
+          "sha256": "e53f8f09b1ee91de914d78fc2b4fad80a828cf444007824295b1cf8b12f41a7e",
+          "bytes": 1660783
+        },
+        {
+          "path": "docs/q7c/source/archer-production-v1.png",
+          "sha256": "220c2080c11d8e986cce2f64fb16c6b01b03892ca5bca693321d1b56b2e495bb",
+          "bytes": 1668909
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/M390-hud.png",
+          "sha256": "19ed65ffad101ad5d853554c4200ee98ad6d888cb24b159cb59804d918bd4f56",
+          "bytes": 302495
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/crowd-80.webp",
+          "sha256": "fccfd0466dd89d2d77aae3c90b7d10efacec13dd888a3fac24fe80b312c535fd",
+          "bytes": 251662
+        }
+      ]
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/archer-leader-white.png",
+      "sha256": "a44a7fde09ce9c2ada215d83fc7414d2242949f210d79f9bdbeb1b1f84582624",
+      "bytes": 2047274,
+      "width": 1659,
+      "height": 948,
+      "packed": true,
+      "imageInputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/archer.png",
+          "sha256": "e53f8f09b1ee91de914d78fc2b4fad80a828cf444007824295b1cf8b12f41a7e",
+          "bytes": 1660783
+        },
+        {
+          "path": "docs/q7c/source/archer-production-v1.png",
+          "sha256": "220c2080c11d8e986cce2f64fb16c6b01b03892ca5bca693321d1b56b2e495bb",
+          "bytes": 1668909
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/M390-hud.png",
+          "sha256": "19ed65ffad101ad5d853554c4200ee98ad6d888cb24b159cb59804d918bd4f56",
+          "bytes": 302495
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/crowd-80.webp",
+          "sha256": "fccfd0466dd89d2d77aae3c90b7d10efacec13dd888a3fac24fe80b312c535fd",
+          "bytes": 251662
+        }
+      ]
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/archer-leader-blue.png",
+      "sha256": "fc06fb3947a224530e03844bdfccf5f38efc0a1a69432ba0a385cf2b7079a4fc",
+      "bytes": 1750037,
+      "width": 1774,
+      "height": 887,
+      "packed": true,
+      "imageInputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/archer.png",
+          "sha256": "e53f8f09b1ee91de914d78fc2b4fad80a828cf444007824295b1cf8b12f41a7e",
+          "bytes": 1660783
+        },
+        {
+          "path": "docs/q7c/source/archer-production-v1.png",
+          "sha256": "220c2080c11d8e986cce2f64fb16c6b01b03892ca5bca693321d1b56b2e495bb",
+          "bytes": 1668909
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/M390-hud.png",
+          "sha256": "19ed65ffad101ad5d853554c4200ee98ad6d888cb24b159cb59804d918bd4f56",
+          "bytes": 302495
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/crowd-80.webp",
+          "sha256": "fccfd0466dd89d2d77aae3c90b7d10efacec13dd888a3fac24fe80b312c535fd",
+          "bytes": 251662
+        }
+      ]
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/archer-leader-amber.png",
+      "sha256": "e3d8b43e5df49f28ca0ba826e6900016ccb4a917195c0cc6faee4bf49d3e78c7",
+      "bytes": 1950139,
+      "width": 1774,
+      "height": 887,
+      "packed": true,
+      "imageInputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/archer.png",
+          "sha256": "e53f8f09b1ee91de914d78fc2b4fad80a828cf444007824295b1cf8b12f41a7e",
+          "bytes": 1660783
+        },
+        {
+          "path": "docs/q7c/source/archer-production-v1.png",
+          "sha256": "220c2080c11d8e986cce2f64fb16c6b01b03892ca5bca693321d1b56b2e495bb",
+          "bytes": 1668909
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/M390-hud.png",
+          "sha256": "19ed65ffad101ad5d853554c4200ee98ad6d888cb24b159cb59804d918bd4f56",
+          "bytes": 302495
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/crowd-80.webp",
+          "sha256": "fccfd0466dd89d2d77aae3c90b7d10efacec13dd888a3fac24fe80b312c535fd",
+          "bytes": 251662
+        }
+      ]
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/bulwark-escort-white.png",
+      "sha256": "027f42461e3b5b541dac7dc3e3b10fda0c4d27fd6b9f41339c767938bb02d61e",
+      "bytes": 1659570,
+      "width": 1659,
+      "height": 948,
+      "packed": true,
+      "imageInputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/bulwark.png",
+          "sha256": "7f88ed5a1a5d56a2cbc1a17435a4c56dd1c5e22d9401afdb742e090e98a06ca4",
+          "bytes": 1672427
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/impact.png",
+          "sha256": "188e4152e405e6db3798444454ccc9c2f6fa3cc69b506a080ca03dae9873ce31",
+          "bytes": 1560893
+        },
+        {
+          "path": "docs/q7c/source/bulwark-production-v1.png",
+          "sha256": "1e9de475b7c20afd62cb13a0f0032537543dd9cada4eeca9e23f6c3b18ea5f48",
+          "bytes": 1818807
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/M390-hud.png",
+          "sha256": "19ed65ffad101ad5d853554c4200ee98ad6d888cb24b159cb59804d918bd4f56",
+          "bytes": 302495
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/crowd-80.webp",
+          "sha256": "fccfd0466dd89d2d77aae3c90b7d10efacec13dd888a3fac24fe80b312c535fd",
+          "bytes": 251662
+        }
+      ]
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/bulwark-escort-blue.png",
+      "sha256": "1bf1081fed7814dc2ed8deadf36c0dcb77f5528e2f0d5b4744d656a59692074b",
+      "bytes": 1663963,
+      "width": 1659,
+      "height": 948,
+      "packed": true,
+      "imageInputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/bulwark.png",
+          "sha256": "7f88ed5a1a5d56a2cbc1a17435a4c56dd1c5e22d9401afdb742e090e98a06ca4",
+          "bytes": 1672427
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/impact.png",
+          "sha256": "188e4152e405e6db3798444454ccc9c2f6fa3cc69b506a080ca03dae9873ce31",
+          "bytes": 1560893
+        },
+        {
+          "path": "docs/q7c/source/bulwark-production-v1.png",
+          "sha256": "1e9de475b7c20afd62cb13a0f0032537543dd9cada4eeca9e23f6c3b18ea5f48",
+          "bytes": 1818807
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/M390-hud.png",
+          "sha256": "19ed65ffad101ad5d853554c4200ee98ad6d888cb24b159cb59804d918bd4f56",
+          "bytes": 302495
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/crowd-80.webp",
+          "sha256": "fccfd0466dd89d2d77aae3c90b7d10efacec13dd888a3fac24fe80b312c535fd",
+          "bytes": 251662
+        }
+      ]
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/bulwark-leader-white.png",
+      "sha256": "5cc7badba822bf65d9a9e7992058b6150347bad067efee48774bb0759fbb5d4b",
+      "bytes": 1895575,
+      "width": 1659,
+      "height": 948,
+      "packed": true,
+      "imageInputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/bulwark.png",
+          "sha256": "7f88ed5a1a5d56a2cbc1a17435a4c56dd1c5e22d9401afdb742e090e98a06ca4",
+          "bytes": 1672427
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/impact.png",
+          "sha256": "188e4152e405e6db3798444454ccc9c2f6fa3cc69b506a080ca03dae9873ce31",
+          "bytes": 1560893
+        },
+        {
+          "path": "docs/q7c/source/bulwark-production-v1.png",
+          "sha256": "1e9de475b7c20afd62cb13a0f0032537543dd9cada4eeca9e23f6c3b18ea5f48",
+          "bytes": 1818807
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/M390-hud.png",
+          "sha256": "19ed65ffad101ad5d853554c4200ee98ad6d888cb24b159cb59804d918bd4f56",
+          "bytes": 302495
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/crowd-80.webp",
+          "sha256": "fccfd0466dd89d2d77aae3c90b7d10efacec13dd888a3fac24fe80b312c535fd",
+          "bytes": 251662
+        }
+      ]
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/bulwark-leader-blue.png",
+      "sha256": "087d4dcc96fc3166b350edce6543684efa4bde22f23c4c63bbbd44f6f8603574",
+      "bytes": 1701519,
+      "width": 1774,
+      "height": 887,
+      "packed": true,
+      "imageInputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/bulwark.png",
+          "sha256": "7f88ed5a1a5d56a2cbc1a17435a4c56dd1c5e22d9401afdb742e090e98a06ca4",
+          "bytes": 1672427
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/impact.png",
+          "sha256": "188e4152e405e6db3798444454ccc9c2f6fa3cc69b506a080ca03dae9873ce31",
+          "bytes": 1560893
+        },
+        {
+          "path": "docs/q7c/source/bulwark-production-v1.png",
+          "sha256": "1e9de475b7c20afd62cb13a0f0032537543dd9cada4eeca9e23f6c3b18ea5f48",
+          "bytes": 1818807
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/M390-hud.png",
+          "sha256": "19ed65ffad101ad5d853554c4200ee98ad6d888cb24b159cb59804d918bd4f56",
+          "bytes": 302495
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/crowd-80.webp",
+          "sha256": "fccfd0466dd89d2d77aae3c90b7d10efacec13dd888a3fac24fe80b312c535fd",
+          "bytes": 251662
+        }
+      ]
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/bulwark-leader-amber.png",
+      "sha256": "9d0e0b5b9098f47facb7166ce3b53f282763ca29b3a25fb96a2ac7144739215a",
+      "bytes": 3032619,
+      "width": 1659,
+      "height": 948,
+      "packed": false,
+      "imageInputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/bulwark.png",
+          "sha256": "7f88ed5a1a5d56a2cbc1a17435a4c56dd1c5e22d9401afdb742e090e98a06ca4",
+          "bytes": 1672427
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/impact.png",
+          "sha256": "188e4152e405e6db3798444454ccc9c2f6fa3cc69b506a080ca03dae9873ce31",
+          "bytes": 1560893
+        },
+        {
+          "path": "docs/q7c/source/bulwark-production-v1.png",
+          "sha256": "1e9de475b7c20afd62cb13a0f0032537543dd9cada4eeca9e23f6c3b18ea5f48",
+          "bytes": 1818807
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/M390-hud.png",
+          "sha256": "19ed65ffad101ad5d853554c4200ee98ad6d888cb24b159cb59804d918bd4f56",
+          "bytes": 302495
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/crowd-80.webp",
+          "sha256": "fccfd0466dd89d2d77aae3c90b7d10efacec13dd888a3fac24fe80b312c535fd",
+          "bytes": 251662
+        }
+      ]
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/volatile-escort-white.png",
+      "sha256": "1a61609f9aa6357199c4a82cc35c30c5e631346a67bd907d99e20ead38566e1b",
+      "bytes": 1937671,
+      "width": 1536,
+      "height": 1024,
+      "packed": true,
+      "imageInputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/volatile.png",
+          "sha256": "cbad42e370b2b67d15034d4b47f0c2af492088467282805f3f0f5b21e84fde26",
+          "bytes": 1707858
+        },
+        {
+          "path": "docs/q7c/source/volatile-production-v1.png",
+          "sha256": "dbc925003feb5b40a44a463566aaef74b9e491a937487eada9948c3dd0c52deb",
+          "bytes": 1436656
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/M390-hud.png",
+          "sha256": "19ed65ffad101ad5d853554c4200ee98ad6d888cb24b159cb59804d918bd4f56",
+          "bytes": 302495
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/crowd-80.webp",
+          "sha256": "fccfd0466dd89d2d77aae3c90b7d10efacec13dd888a3fac24fe80b312c535fd",
+          "bytes": 251662
+        }
+      ]
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/volatile-escort-blue.png",
+      "sha256": "ac0923c5bcf974c87626c53ec8c776a2a207f8a00e07be98f564574b681f2588",
+      "bytes": 2234166,
+      "width": 1536,
+      "height": 1024,
+      "packed": true,
+      "imageInputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/volatile.png",
+          "sha256": "cbad42e370b2b67d15034d4b47f0c2af492088467282805f3f0f5b21e84fde26",
+          "bytes": 1707858
+        },
+        {
+          "path": "docs/q7c/source/volatile-production-v1.png",
+          "sha256": "dbc925003feb5b40a44a463566aaef74b9e491a937487eada9948c3dd0c52deb",
+          "bytes": 1436656
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/M390-hud.png",
+          "sha256": "19ed65ffad101ad5d853554c4200ee98ad6d888cb24b159cb59804d918bd4f56",
+          "bytes": 302495
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/crowd-80.webp",
+          "sha256": "fccfd0466dd89d2d77aae3c90b7d10efacec13dd888a3fac24fe80b312c535fd",
+          "bytes": 251662
+        }
+      ]
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/grunt-escort-white.png",
+      "sha256": "f54d2e1527da011a9fe9fe3e5a8413dd8d32fe8b2b1390956ed9407385fa5165",
+      "bytes": 1515952,
+      "width": 1774,
+      "height": 887,
+      "packed": true,
+      "imageInputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/grunt.png",
+          "sha256": "347d7fb9a7c1e4cc09f16fcf614cf4d8dc0b8b2b9fad0d1878bd6c59869a1afa",
+          "bytes": 1613024
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/impact.png",
+          "sha256": "188e4152e405e6db3798444454ccc9c2f6fa3cc69b506a080ca03dae9873ce31",
+          "bytes": 1560893
+        },
+        {
+          "path": "docs/q7c/source/grunt-production-v1.png",
+          "sha256": "5b4d4566e3c6a4729167299bc29d1324dd363a2f4409c67512248364a05fd1d4",
+          "bytes": 1539040
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/M390-hud.png",
+          "sha256": "19ed65ffad101ad5d853554c4200ee98ad6d888cb24b159cb59804d918bd4f56",
+          "bytes": 302495
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/crowd-80.webp",
+          "sha256": "fccfd0466dd89d2d77aae3c90b7d10efacec13dd888a3fac24fe80b312c535fd",
+          "bytes": 251662
+        }
+      ]
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/grunt-escort-white-commit.png",
+      "sha256": "26dbb8bd14fcb2223db9c49281b876c5d8fe32af1a980c16f42b1cd6172cac61",
+      "bytes": 704335,
+      "width": 1263,
+      "height": 1246,
+      "packed": true,
+      "imageInputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/grunt.png",
+          "sha256": "347d7fb9a7c1e4cc09f16fcf614cf4d8dc0b8b2b9fad0d1878bd6c59869a1afa",
+          "bytes": 1613024
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/impact.png",
+          "sha256": "188e4152e405e6db3798444454ccc9c2f6fa3cc69b506a080ca03dae9873ce31",
+          "bytes": 1560893
+        },
+        {
+          "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/grunt-escort-white.png",
+          "sha256": "f54d2e1527da011a9fe9fe3e5a8413dd8d32fe8b2b1390956ed9407385fa5165",
+          "bytes": 1515952
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/M390-hud.png",
+          "sha256": "19ed65ffad101ad5d853554c4200ee98ad6d888cb24b159cb59804d918bd4f56",
+          "bytes": 302495
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/crowd-80.webp",
+          "sha256": "fccfd0466dd89d2d77aae3c90b7d10efacec13dd888a3fac24fe80b312c535fd",
+          "bytes": 251662
+        }
+      ]
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/bulwark-leader-amber-r2.png",
+      "sha256": "0c0fdf0f26091ac3ffa63a98fbfe6196464f3d745f1e11f0c86e6523bbd4ac98",
+      "bytes": 1886874,
+      "width": 1659,
+      "height": 948,
+      "packed": true,
+      "imageInputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/bulwark.png",
+          "sha256": "7f88ed5a1a5d56a2cbc1a17435a4c56dd1c5e22d9401afdb742e090e98a06ca4",
+          "bytes": 1672427
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/impact.png",
+          "sha256": "188e4152e405e6db3798444454ccc9c2f6fa3cc69b506a080ca03dae9873ce31",
+          "bytes": 1560893
+        },
+        {
+          "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/bulwark-leader-white.png",
+          "sha256": "5cc7badba822bf65d9a9e7992058b6150347bad067efee48774bb0759fbb5d4b",
+          "bytes": 1895575
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/M390-hud.png",
+          "sha256": "19ed65ffad101ad5d853554c4200ee98ad6d888cb24b159cb59804d918bd4f56",
+          "bytes": 302495
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/crowd-80.webp",
+          "sha256": "fccfd0466dd89d2d77aae3c90b7d10efacec13dd888a3fac24fe80b312c535fd",
+          "bytes": 251662
+        }
+      ]
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/grunt-leader-white-pose-r2.png",
+      "sha256": "182379fa0c6e3ed31e100ce7e36070d5bcf182c6bd8046ca4e653199294027eb",
+      "bytes": 924879,
+      "width": 1312,
+      "height": 1199,
+      "packed": true,
+      "imageInputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/grunt.png",
+          "sha256": "347d7fb9a7c1e4cc09f16fcf614cf4d8dc0b8b2b9fad0d1878bd6c59869a1afa",
+          "bytes": 1613024
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/impact.png",
+          "sha256": "188e4152e405e6db3798444454ccc9c2f6fa3cc69b506a080ca03dae9873ce31",
+          "bytes": 1560893
+        },
+        {
+          "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/grunt-leader-white.png",
+          "sha256": "df8810b8f6bbbb8b9e58d6ba0f8b7d09849cd121ac3172ac60fa9f6da6410480",
+          "bytes": 1687401
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/M390-hud.png",
+          "sha256": "19ed65ffad101ad5d853554c4200ee98ad6d888cb24b159cb59804d918bd4f56",
+          "bytes": 302495
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/crowd-80.webp",
+          "sha256": "fccfd0466dd89d2d77aae3c90b7d10efacec13dd888a3fac24fe80b312c535fd",
+          "bytes": 251662
+        }
+      ]
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/grunt-affix.png",
+      "sha256": "e0c1f189d4834361ec1c88a03c0812e2e23ac29ea81a5c05ecb3815863c99336",
+      "bytes": 1505475,
+      "width": 1774,
+      "height": 887,
+      "packed": true,
+      "imageInputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/grunt.png",
+          "sha256": "347d7fb9a7c1e4cc09f16fcf614cf4d8dc0b8b2b9fad0d1878bd6c59869a1afa",
+          "bytes": 1613024
+        },
+        {
+          "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/grunt-leader-blue.png",
+          "sha256": "1e3264f4e9398e50ff4098126491949ce78664fa55759384b6a3ac008fc4fe69",
+          "bytes": 1704206
+        },
+        {
+          "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/grunt-leader-amber.png",
+          "sha256": "b26c26a7cf0bdcfa21cfeb9454f8a07afb3c1d846e9288915912e4dccd62f1ca",
+          "bytes": 1805788
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-04/spines.webp",
+          "sha256": "0e89aba8d8f5016153609cb6251616d270780e9112ef1b49ca570aa5170cd971",
+          "bytes": 208550
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/M390-hud.png",
+          "sha256": "19ed65ffad101ad5d853554c4200ee98ad6d888cb24b159cb59804d918bd4f56",
+          "bytes": 302495
+        }
+      ]
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/archer-affix.png",
+      "sha256": "f96580b3b8974af56788d880d7e6403330bef2f91ba7f38bb559e79c0d679852",
+      "bytes": 1652715,
+      "width": 1774,
+      "height": 887,
+      "packed": true,
+      "imageInputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/archer.png",
+          "sha256": "e53f8f09b1ee91de914d78fc2b4fad80a828cf444007824295b1cf8b12f41a7e",
+          "bytes": 1660783
+        },
+        {
+          "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/archer-leader-blue.png",
+          "sha256": "fc06fb3947a224530e03844bdfccf5f38efc0a1a69432ba0a385cf2b7079a4fc",
+          "bytes": 1750037
+        },
+        {
+          "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/archer-leader-amber.png",
+          "sha256": "e3d8b43e5df49f28ca0ba826e6900016ccb4a917195c0cc6faee4bf49d3e78c7",
+          "bytes": 1950139
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-04/spines.webp",
+          "sha256": "0e89aba8d8f5016153609cb6251616d270780e9112ef1b49ca570aa5170cd971",
+          "bytes": 208550
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/M390-hud.png",
+          "sha256": "19ed65ffad101ad5d853554c4200ee98ad6d888cb24b159cb59804d918bd4f56",
+          "bytes": 302495
+        }
+      ]
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/bulwark-affix.png",
+      "sha256": "efcff6661686a6acf39190a77754299cdf8449a2772cdb0e11ab5a67110872d2",
+      "bytes": 1134843,
+      "width": 1774,
+      "height": 887,
+      "packed": true,
+      "imageInputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/bulwark.png",
+          "sha256": "7f88ed5a1a5d56a2cbc1a17435a4c56dd1c5e22d9401afdb742e090e98a06ca4",
+          "bytes": 1672427
+        },
+        {
+          "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/bulwark-leader-blue.png",
+          "sha256": "087d4dcc96fc3166b350edce6543684efa4bde22f23c4c63bbbd44f6f8603574",
+          "bytes": 1701519
+        },
+        {
+          "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/bulwark-leader-amber.png",
+          "sha256": "9d0e0b5b9098f47facb7166ce3b53f282763ca29b3a25fb96a2ac7144739215a",
+          "bytes": 3032619
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-04/spines.webp",
+          "sha256": "0e89aba8d8f5016153609cb6251616d270780e9112ef1b49ca570aa5170cd971",
+          "bytes": 208550
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/M390-hud.png",
+          "sha256": "19ed65ffad101ad5d853554c4200ee98ad6d888cb24b159cb59804d918bd4f56",
+          "bytes": 302495
+        }
+      ]
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/bulwark-blue-affix-r2.png",
+      "sha256": "bec8a21debdee0d79ae7ab4a5752626d944cd5ed0405e760bcfcdf95d440716a",
+      "bytes": 1291308,
+      "width": 1312,
+      "height": 1199,
+      "packed": true,
+      "imageInputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/bulwark.png",
+          "sha256": "7f88ed5a1a5d56a2cbc1a17435a4c56dd1c5e22d9401afdb742e090e98a06ca4",
+          "bytes": 1672427
+        },
+        {
+          "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/bulwark-leader-blue.png",
+          "sha256": "087d4dcc96fc3166b350edce6543684efa4bde22f23c4c63bbbd44f6f8603574",
+          "bytes": 1701519
+        },
+        {
+          "path": "docs/dungeon-redesign/art/DR-P2-ART-01/source/bulwark-affix.png",
+          "sha256": "efcff6661686a6acf39190a77754299cdf8449a2772cdb0e11ab5a67110872d2",
+          "bytes": 1134843
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/M390-hud.png",
+          "sha256": "19ed65ffad101ad5d853554c4200ee98ad6d888cb24b159cb59804d918bd4f56",
+          "bytes": 302495
+        },
+        {
+          "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/crowd-80.webp",
+          "sha256": "fccfd0466dd89d2d77aae3c90b7d10efacec13dd888a3fac24fe80b312c535fd",
+          "bytes": 251662
+        }
+      ]
+    }
+  ],
+  "runtime": {
+    "artifacts": [
+      {
+        "path": "public/assets/dungeon/p2/pack-actors-v1.png",
+        "sha256": "a93623a0608fc3ea14083a1694bcc296edb9340f7f3b8c0a07ae1ae505014f09",
+        "bytes": 2676899
+      },
+      {
+        "path": "public/assets/dungeon/p2/pack-actors-v1.json",
+        "sha256": "5f757751e495de35a8b643ddffe8ad96628242f080fcb0460b878fa0348cf8b6",
+        "normalization": "lf"
+      }
+    ],
+    "width": 1024,
+    "height": 2048,
+    "decodedRgbaBytes": 8388608,
+    "roleFrames": 468,
+    "affixFrames": 24,
+    "variants": 17,
+    "pivot": [
+      72,
+      96
+    ],
+    "registration": {
+      "path": "docs/dungeon-redesign/art/DR-P2-ART-01/bindings-v1.json",
+      "sha256": "d6f436706cefe7e4496b4aac59d775b25f4f41003bb2812aaf22169126ab7ac6",
+      "normalization": "lf"
+    }
+  },
+  "evidence": [
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P2-ART-01/crowd-120.webp",
+      "sha256": "3922447df3accd282d86102f39c39c1c58e634063d8b890c841328545a729fe6",
+      "bytes": 469724
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P2-ART-01/crowd-80.webp",
+      "sha256": "59995399d0fb5e4b04ef5c0a7d9977d5f9c9553f050cad5a26ce6c8b6cf77357",
+      "bytes": 414688
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P2-ART-01/D1440-corners.webp",
+      "sha256": "dadc9d170334e15027b5073610263c6734600d128b37f004e3cafdeffe07cca6",
+      "bytes": 309430
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P2-ART-01/D1440.webp",
+      "sha256": "bfb2e07cee6989bf16e2f4e55cd4d4ad37e4b7cb4fe8fa5fb1558c4b6081313a",
+      "bytes": 1004608
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P2-ART-01/escort.webp",
+      "sha256": "d32af70f8778fdf548670baf0c045bd2b65bb37b9c0d7cd05059909cc6c9735f",
+      "bytes": 267534
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P2-ART-01/L844.webp",
+      "sha256": "155670f30c7d2256ef42df9f07e62a579b9c015ffac4eef9967dff8f26579bfd",
+      "bytes": 429572
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P2-ART-01/M320.webp",
+      "sha256": "bbad2a183db2abda9178a1578c004b7561847d62c5fad1527dfe9e0d550b591a",
+      "bytes": 257504
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P2-ART-01/M390-corners.webp",
+      "sha256": "614012bd9814d96059f34e5fdc6e4ef26d0c0f5912e67d95552bcb6dfae090f2",
+      "bytes": 167712
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P2-ART-01/M390-gray.webp",
+      "sha256": "2b379fd6d0a8c44109273518d53dbe742310f7d1d4d84785f0579555e07604d0",
+      "bytes": 135710
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P2-ART-01/M390.webp",
+      "sha256": "e210faaa34e3be95ddc9a5691f34fd6a30ec125b9298fd8b743345130412ca32",
+      "bytes": 362234
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P2-ART-01/README.md",
+      "sha256": "d8be6cee8688beacda585c09d6a6c4f109ff6a522d1da18f8077032c92871333",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P2-ART-01/roster-scale.webp",
+      "sha256": "059e4c1938ae4cdc95beda5d07ad3a45cf10d597ef94a00a9b1fdaab22d23d6e",
+      "bytes": 322120
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P2-ART-01/scenes.json",
+      "sha256": "8705a388439e001f5042e6d949553d23f6bbbda92c4b43b350d1df374bfe4231",
+      "normalization": "lf"
+    }
+  ],
+  "checks": {
+    "technical": "PASS",
+    "build": "PASS",
+    "typecheck": "PASS",
+    "distAssetBytes": "MATCH",
+    "visual": "Compared production sprite composites to approved target",
+    "integratedRuntime": "Pending CODE-08",
+    "devicePlaytest": "Pending VERIFY-01"
+  }
+}

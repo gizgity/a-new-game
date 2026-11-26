@@ -1,0 +1,11 @@
+import fs from 'node:fs/promises';
+const dir='docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v7';
+let html=await fs.readFile(dir+'/../v4/scene.html','utf8');
+const registration=await fs.readFile(dir+'/registration-v7.json','utf8'),composition=await fs.readFile(dir+'/composition-v7.js','utf8');
+const start=html.indexOf('const playerBody=bodies.at(-1);'),end=html.indexOf("ctx.strokeStyle='#9dffe2';",start);
+if(start<0||end<0)throw Error('Missing V4 composition boundary');
+html=html.slice(0,start)+`const playerBody=bodies.at(-1);const registration=${registration.trim()};\n`+composition+'\n'+html.slice(end);
+const point='p=r.rect,z=r.z,q=r.q;';if(!html.includes(point))throw Error('Missing C2 state binding');
+html=html.replace(point,point+`if(params.has('sweep')){const sweep=Number(params.get('sweep'));if(!Number.isFinite(sweep)||Math.abs(sweep)>1)throw Error('Invalid analytic camera sweep');state.cam=[state.player[0]+24*sweep,state.player[1]];}`);
+html=html.replaceAll('CONCEPT CAMERA V4','CONCEPT CAMERA V7').replaceAll('CAMERA CONCEPT V4','CAMERA CONCEPT V7');
+await fs.writeFile(dir+'/scene.html',html);

@@ -1,0 +1,233 @@
+{
+  "rewardSeed": 42,
+  "injections": [
+    "n1/n2 milestone events",
+    "entry rollback from in-memory JSON",
+    "one Boss write failure before publishing",
+    "P5 handoff simulated by carrying confirmed build into n2 input"
+  ],
+  "maps": [
+    {
+      "identity": {
+        "worldSpecVersion": 1,
+        "generatorVersion": 3,
+        "mapSeed": 808,
+        "nodeId": "n1",
+        "modifierSnapshotId": "verify-n1",
+        "depth": 1,
+        "ascension": 0
+      },
+      "digest": "af7539f703f9246407899233c59bf4f670667268f6874a5038cec69d5d499ab4",
+      "token": "p1-session-1",
+      "replayToken": "p1-session-2",
+      "offer": {
+        "runId": "verify-p3",
+        "nodeId": "n1",
+        "depth": 1,
+        "kind": "mid",
+        "claimId": "[\"verify-p3\",\"n1\",\"mid\"]",
+        "offers": [
+          "A7",
+          "P7",
+          "P4"
+        ]
+      },
+      "replayed": {
+        "runId": "verify-p3",
+        "nodeId": "n1",
+        "depth": 1,
+        "kind": "mid",
+        "claimId": "[\"verify-p3\",\"n1\",\"mid\"]",
+        "offers": [
+          "A7",
+          "P7",
+          "P4"
+        ]
+      },
+      "bossPending": {
+        "runId": "verify-p3",
+        "nodeId": "n1",
+        "depth": 1,
+        "kind": "boss",
+        "claimId": "[\"verify-p3\",\"n1\",\"boss\"]",
+        "offers": [
+          "P9",
+          "P7",
+          "A7"
+        ]
+      },
+      "bossReceipt": {
+        "claimId": "[\"verify-p3\",\"n1\",\"boss\"]",
+        "selectedId": "A7",
+        "resultBuildRev": 2
+      },
+      "equipped": {
+        "buildRev": 3,
+        "ownedActives": [
+          "A1",
+          "A5",
+          "A7"
+        ],
+        "copies": [
+          {
+            "copyId": "[\"[\\\"verify-p3\\\",\\\"starter\\\"]\",\"P9\"]",
+            "supportId": "P9",
+            "location": {
+              "slotId": "main",
+              "socketIndex": 0
+            }
+          },
+          {
+            "copyId": "[\"[\\\"verify-p3\\\",\\\"n1\\\",\\\"mid\\\"]\",\"P7\"]",
+            "supportId": "P7",
+            "location": "bag"
+          }
+        ],
+        "slots": [
+          {
+            "slotId": "main",
+            "activeId": "A1",
+            "level": 1
+          },
+          {
+            "slotId": "sub1",
+            "activeId": "A5",
+            "level": 1
+          },
+          {
+            "slotId": "sub2",
+            "activeId": "A7",
+            "level": 1
+          }
+        ],
+        "shards": 0
+      }
+    },
+    {
+      "identity": {
+        "worldSpecVersion": 1,
+        "generatorVersion": 3,
+        "mapSeed": 809,
+        "nodeId": "n2",
+        "modifierSnapshotId": "verify-n2",
+        "depth": 2,
+        "ascension": 0
+      },
+      "digest": "f33a38fabb57f8da03d639e92e9424089fd485a12c78dc4f42d9491af7d57e44",
+      "token": "p1-session-3",
+      "entry": {
+        "runId": "verify-p3",
+        "nodeId": "n2",
+        "depth": 2,
+        "build": {
+          "buildRev": 3,
+          "ownedActives": [
+            "A1",
+            "A5",
+            "A7"
+          ],
+          "copies": [
+            {
+              "copyId": "[\"[\\\"verify-p3\\\",\\\"starter\\\"]\",\"P9\"]",
+              "supportId": "P9",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 0
+              }
+            },
+            {
+              "copyId": "[\"[\\\"verify-p3\\\",\\\"n1\\\",\\\"mid\\\"]\",\"P7\"]",
+              "supportId": "P7",
+              "location": "bag"
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": "A7",
+              "level": 1
+            }
+          ],
+          "shards": 0
+        },
+        "pending": null,
+        "receipts": {}
+      },
+      "pending": {
+        "runId": "verify-p3",
+        "nodeId": "n2",
+        "depth": 2,
+        "kind": "mid",
+        "claimId": "[\"verify-p3\",\"n2\",\"mid\"]",
+        "offers": [
+          "A2",
+          "P7",
+          "P9"
+        ]
+      },
+      "claimed": {
+        "claimId": "[\"verify-p3\",\"n2\",\"mid\"]",
+        "selectedId": "A2",
+        "resultBuildRev": 4
+      },
+      "build": {
+        "buildRev": 4,
+        "ownedActives": [
+          "A1",
+          "A5",
+          "A7",
+          "A2"
+        ],
+        "copies": [
+          {
+            "copyId": "[\"[\\\"verify-p3\\\",\\\"starter\\\"]\",\"P9\"]",
+            "supportId": "P9",
+            "location": {
+              "slotId": "main",
+              "socketIndex": 0
+            }
+          },
+          {
+            "copyId": "[\"[\\\"verify-p3\\\",\\\"n1\\\",\\\"mid\\\"]\",\"P7\"]",
+            "supportId": "P7",
+            "location": "bag"
+          }
+        ],
+        "slots": [
+          {
+            "slotId": "main",
+            "activeId": "A1",
+            "level": 1
+          },
+          {
+            "slotId": "sub1",
+            "activeId": "A5",
+            "level": 1
+          },
+          {
+            "slotId": "sub2",
+            "activeId": "A7",
+            "level": 1
+          }
+        ],
+        "shards": 0
+      }
+    }
+  ],
+  "checks": {
+    "stableOffers": true,
+    "writeFailurePreservedPending": true,
+    "retryDoesNotDuplicate": true,
+    "staleSessionAndNodeRejected": true
+  }
+}

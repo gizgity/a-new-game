@@ -1,0 +1,1842 @@
+[
+  {
+    "path": "src/audioAudition.ts",
+    "sha256": "0b77e1ea988c0c62eabc1e25e3bf380b968932c36c7b267ed930a6b22e24e28e"
+  },
+  {
+    "path": "src/designHarness.css",
+    "sha256": "547fe3523436ebafdb52367d61689eac060af1583fd8d1ba9005b8795d3fa01b"
+  },
+  {
+    "path": "src/designHarness.ts",
+    "sha256": "b56d0c03a8bd518c3f162398b02ee9b43b3899659b3a305df7d712b9b1b412c6"
+  },
+  {
+    "path": "src/game/ActorArt.ts",
+    "sha256": "d80b29f874d525d3fa1ec7b66a0848765b6ee3dcaae4a195d4c024accecd653a"
+  },
+  {
+    "path": "src/game/ActorPose.ts",
+    "sha256": "85b263ffbbbdfe05fbba5c91babb13256fd8ec94f24d3ea15cf48d50c34c0f1a"
+  },
+  {
+    "path": "src/game/AdaptiveMusic.ts",
+    "sha256": "94c48780d502d32c2ca06e3b7e5af43ce77fd4e2d881142827fe7eaeabe0cc5f"
+  },
+  {
+    "path": "src/game/AnomalyEffects.ts",
+    "sha256": "6f748f306bc9fb29facd5ed008b8afc34493b1469e0e5e626e65735d2ea5e823"
+  },
+  {
+    "path": "src/game/AnomalyVisual.ts",
+    "sha256": "532dea4554f00146d016303b04859ed9bb7807b7642f3a863852c17a86636195"
+  },
+  {
+    "path": "src/game/ArenaScene.ts",
+    "sha256": "36631ec8c09f9d2ddbbd6abf3e08281c0368069da3fb9def9ed3fe5a92de9c58"
+  },
+  {
+    "path": "src/game/arrival.ts",
+    "sha256": "d3a3654da4426fb17d3701821b8adbc933f1e2bd3f3df16bbf5f2a0afb160cfd"
+  },
+  {
+    "path": "src/game/ascension.ts",
+    "sha256": "f73522c5d9f749ad80892e316a40c055f9aad4654a2c33c21ad2d6a385f054c2"
+  },
+  {
+    "path": "src/game/AscensionEffects.ts",
+    "sha256": "f0646d79fa8246790096218aee3c8d3f06eb886c9b4fea7e05c063e76fa931fd"
+  },
+  {
+    "path": "src/game/AscensionVisual.ts",
+    "sha256": "2e8d5517fe465f71f467c81de16828f316ab294071a1830ef685944a8f111226"
+  },
+  {
+    "path": "src/game/audio.ts",
+    "sha256": "8fadf34a841a1f88910f2e0616b948ea4e092cbdd7180cedb4c3ec25acf6c3a2"
+  },
+  {
+    "path": "src/game/autoAim.ts",
+    "sha256": "1b1f5be1419de55fff325e6dcf09dc3fe9e8ba9b1b66448e2940734a3e8425cc"
+  },
+  {
+    "path": "src/game/barrier.ts",
+    "sha256": "49ad06c59a619ca8efff29b227157ec64f4809116227ae496e38f4267ecd421e"
+  },
+  {
+    "path": "src/game/BarrierVisual.ts",
+    "sha256": "5cc69f497360624a747924833b4bf4a5f410b0751ce6059672cd438f50dd7591"
+  },
+  {
+    "path": "src/game/BossArrival.ts",
+    "sha256": "633d89638fe8f5b5544292bf5be9b10f50353f19143fe0647967583333aa4e6e"
+  },
+  {
+    "path": "src/game/BuildEffects.ts",
+    "sha256": "8e55839f7897a9d85b1e0955f4a62a3b3b5481db7cdd75db43b89d6a4308c2be"
+  },
+  {
+    "path": "src/game/builds.ts",
+    "sha256": "ebcfbafd8635206d775a1fa01a5e0f4fcea4358eb8fed86e18dfb8ff7a01437d"
+  },
+  {
+    "path": "src/game/BuildVisual.ts",
+    "sha256": "c8ecec8d98e1fcddcdedf0464f0a8e8685faeeb62fbbb600fd944f773df80fc3"
+  },
+  {
+    "path": "src/game/chargedVfx.ts",
+    "sha256": "a5c64c2ea86ebdff759da3a21dfe98ad22b72402746e496ba1734877ea01e663"
+  },
+  {
+    "path": "src/game/collection.ts",
+    "sha256": "ceac7c8a4d2822b2a53623771afe030d7abd079c17554c1b5119a904a35e5472"
+  },
+  {
+    "path": "src/game/combat.ts",
+    "sha256": "86e49c29b6434db1e07ee9f78fcb7d3732f78ca254d6675e04408572090402b8"
+  },
+  {
+    "path": "src/game/config/anomalies.ts",
+    "sha256": "a4b7c59f3cf2e9c5dc4ef2be45fb21643ac5208f71e8160af380301af0657ba6"
+  },
+  {
+    "path": "src/game/config/anomalyVfx.ts",
+    "sha256": "b252141c1233e729de467cfb7d4b493a0024a86823acf588cab91549f1424acc"
+  },
+  {
+    "path": "src/game/config/ascension.ts",
+    "sha256": "9e4609344f8208f7c6a5a60cc032e5cf712a9c540e4ea9200b2443a1d36e19cd"
+  },
+  {
+    "path": "src/game/config/ascensionVfx.ts",
+    "sha256": "4bf7d84166ed2974e283bd9497414b9555c930605a9fe1bc38286e0a7a4d5b69"
+  },
+  {
+    "path": "src/game/config/audio.ts",
+    "sha256": "09a8f7e7bf6d6c18c2a1d11d4c246ad26fee34affc9343baa16a05b60ec6e747"
+  },
+  {
+    "path": "src/game/config/balance.ts",
+    "sha256": "adc7ac1f72a1b689d1acde8c0ec47acf6d9115597eefe5c1ad6823da7192e673"
+  },
+  {
+    "path": "src/game/config/draft.ts",
+    "sha256": "c3f5ec7caa2d0114b6a6cd7fc8246ee841725ad2705cc3aabb2d40865a80b0f3"
+  },
+  {
+    "path": "src/game/config/elementalAudio.ts",
+    "sha256": "4a4c6e241a721e49cee93a95219854e97d4e0c9641884b35c01df787df5cc1eb"
+  },
+  {
+    "path": "src/game/config/feedback.ts",
+    "sha256": "cdaea6264a609d94094eb2477404550b23246dca6e868c6b0375261204c915e1"
+  },
+  {
+    "path": "src/game/config/legacy.ts",
+    "sha256": "2a3130c27c3b3a958a9d68bdeef2e190fa6f7a31718cce4271c43ab230f9d8a4"
+  },
+  {
+    "path": "src/game/config/playtests.ts",
+    "sha256": "9a7e5629ba56be90b95a8ca3a60e32d227cef38d713a9bd3669305d1c468849e"
+  },
+  {
+    "path": "src/game/Draft.ts",
+    "sha256": "f1e88a548dff7f4605288bf428cb09a1c32b51c159b9e9f9dd0206de30b3eae0"
+  },
+  {
+    "path": "src/game/DraftSignals.ts",
+    "sha256": "052434adc6f7071162be256c9302145d4358a7f5404ad28ed661eb6e40bbadc6"
+  },
+  {
+    "path": "src/game/elementalAudio.ts",
+    "sha256": "49c40bc09aaf6341478983b9e7a889a7f7adc16198147d3aa3c63bfcf0869058"
+  },
+  {
+    "path": "src/game/EnemySprites.ts",
+    "sha256": "7e8fe6f58ac738140d0dc04389c499849d13c5259a2165fe5325863872e51f24"
+  },
+  {
+    "path": "src/game/EnemyVisual.ts",
+    "sha256": "a0ff5ecc6a6201c3d1a3556094ee2471034c133ee368723c6c05d41af69ee3a8"
+  },
+  {
+    "path": "src/game/impactMotion.ts",
+    "sha256": "0f69ad0fc3ced6baa3ef1bf4bdf0570f5fafa12b139c4ff881b74d338180dbf1"
+  },
+  {
+    "path": "src/game/legacy.ts",
+    "sha256": "eb56a4074a3bb5074e1e9b7caf15c21c4b06d598ef3eec217fc3273e87f1278a"
+  },
+  {
+    "path": "src/game/LegacyEffects.ts",
+    "sha256": "d1d3df2e6d3b44c4f4da878d82d0a95d79516d3df032fe81a2c68d1ba41f16c5"
+  },
+  {
+    "path": "src/game/LegacyVisual.ts",
+    "sha256": "1bca33860899f23832c1864a655347e8f31688f30edb24b0a6ffd241ac49c6a6"
+  },
+  {
+    "path": "src/game/movement.ts",
+    "sha256": "4eae84a6bfef01f2610d3606d97d6aea3b98bfd974b53442488e96e7b5839de2"
+  },
+  {
+    "path": "src/game/PlayerVisual.ts",
+    "sha256": "2123bae61e9e4a555b8a072a76a4baff4403b554f2662f1528b83db52fe34a8f"
+  },
+  {
+    "path": "src/game/progression.ts",
+    "sha256": "8e5b7c03e43ef4741cb39954f69c16839afb06f0b7173f5716bd73da78cc2429"
+  },
+  {
+    "path": "src/game/run.ts",
+    "sha256": "3b3fcb61203bedb05334e9a8d496f6c7539681ff62e348da62fc038fb6adc546"
+  },
+  {
+    "path": "src/game/RunResultVisual.ts",
+    "sha256": "560d6043d08768f961da2e623a4b1b7bebf8efc881d57071544c4adeffa4a7d1"
+  },
+  {
+    "path": "src/game/touchAim.ts",
+    "sha256": "9e709f9c4e18f47297308f097d97022913f5aec262f5224061a3ad17a1c0afc8"
+  },
+  {
+    "path": "src/game/TrailVisual.ts",
+    "sha256": "f23337d037a725396cde3d742bc0526be815fbe29f754e52ef0ee7ed0c31e244"
+  },
+  {
+    "path": "src/game/Tutorial.ts",
+    "sha256": "22e4649e9fdbd218e590376f967172462a38200ed7680f1d14b8041b5a2bb47c"
+  },
+  {
+    "path": "src/harnessAutoplay.ts",
+    "sha256": "5657dea80e609c76e0c93df9563d10060907d14199056f59be3e36ee3dff4331"
+  },
+  {
+    "path": "src/harnessPreview.ts",
+    "sha256": "b2bd583da6826a6cf23c6d7cfd82428b8c08377821e5f058de0a6d509d86c63e"
+  },
+  {
+    "path": "src/i18n.ts",
+    "sha256": "3c8b3590b3fb4ec9a6da330cf5072e71dad04c0f62fe4cb2a3b7b671604337c7"
+  },
+  {
+    "path": "src/main.ts",
+    "sha256": "6048d593a20fbbe3eccdab806a01a2459df0433a66866288be094c48454b08dd"
+  },
+  {
+    "path": "src/musicPlaytest.ts",
+    "sha256": "81d7f2a7fcfeab78e2527103517090abb4e8b8c49e8e8c1b9ad56af0a1a329de"
+  },
+  {
+    "path": "src/style.css",
+    "sha256": "bd87546b2826010b7742e6d7f547267939d951038710ae254d5e9288124f15f2"
+  },
+  {
+    "path": "src/ui/CollectionPanels.ts",
+    "sha256": "1e613e0f26ad9fedf5806f9f278bcde76aec6a832fc542b83e2bd657f7eb1d91"
+  },
+  {
+    "path": "src/ui/CombatHUD.ts",
+    "sha256": "027386eeeeee0cb7fd7d915717105951765852cc9295979cc78db1d6919787e6"
+  },
+  {
+    "path": "src/ui/DraftInteractionGuard.ts",
+    "sha256": "126297092c644e2e13a35f84a70fd8904756d59b2b89d01ab05513a340c11237"
+  },
+  {
+    "path": "src/ui/HUDFeedback.ts",
+    "sha256": "a75312c94e48a58092a4e904a5da4a7b72338430c5b03fe1c8ede9c55d1bbddb"
+  },
+  {
+    "path": "src/ui/TouchControls.ts",
+    "sha256": "6e9af8ec705548e71b659e783dd5627ce82f68a4c2b9376d45a1795a64648f66"
+  },
+  {
+    "path": "public/assets/actors/enraged-transform.png",
+    "sha256": "7b84192fb1644b0c5a5958c518d89e71fd193bd99e2dc746e26fc1f5f06d0553"
+  },
+  {
+    "path": "public/assets/actors/occult-actors.json",
+    "sha256": "473b58f57757f00e6a9a0c8a35db0a902096815a57a5807c1a09f1c742f1554c"
+  },
+  {
+    "path": "public/assets/actors/occult-actors.png",
+    "sha256": "e5c40ac0851be3f1147719c79eed3e574a6664510406a5de7eb7cb83f4542a71"
+  },
+  {
+    "path": "public/assets/arena/arrival-edge.png",
+    "sha256": "4bd17243e268ec9b7e869e025d6e732757e72a16bac729c17d71857d750e1aff"
+  },
+  {
+    "path": "public/assets/arena/broken-seal-v2.webp",
+    "sha256": "71b8d5b2b0850d40cd7c39a795a8caee129e4b14dc7f08f20093d17c18fea70a"
+  },
+  {
+    "path": "public/assets/fractured-vessel.svg",
+    "sha256": "6a9f26e4a51011a5704d19a2ec44c1ff8e91c6e7acb736e25026cb1be2d1ba04"
+  },
+  {
+    "path": "public/assets/music/anomaly.flac",
+    "sha256": "6c7b823f7a96f94850648d96319e79623ccda737c5d6e34326241927e74d4b98"
+  },
+  {
+    "path": "public/assets/music/anomaly.wav",
+    "sha256": "098cac406116c2c251224acf2794be81d39cfd2cd11e63aef5d70eac66c02c22"
+  },
+  {
+    "path": "public/assets/music/arena-base.flac",
+    "sha256": "c5fdd61bd937347a9a856ed5cde4dd6c1dac0a097cce8f92136324b78b1e5c90"
+  },
+  {
+    "path": "public/assets/music/arena-base.wav",
+    "sha256": "58add45db2e53ba0bc3a45edd404990aa90ba482cd5280c2ad537b838453e86c"
+  },
+  {
+    "path": "public/assets/music/boss-core.flac",
+    "sha256": "2323cedc7417cde63f355e3742c36cafd585f2315a1946d7d2b48fe32a790291"
+  },
+  {
+    "path": "public/assets/music/boss-core.wav",
+    "sha256": "2a6532e2cff37d015a3d1e2e9ec3d2b3d1273164d734a97ccfb5eaed03378a6c"
+  },
+  {
+    "path": "public/assets/music/defeat.flac",
+    "sha256": "231895133cb0deae317c2863d7c9f64aefa481af8325f51868dd684f8c994e58"
+  },
+  {
+    "path": "public/assets/music/defeat.wav",
+    "sha256": "e82b1f24cee91e028215ebc1f74199beda53b9a154daa80108719c6e4f5cd398"
+  },
+  {
+    "path": "public/assets/music/enraged.flac",
+    "sha256": "3c336c63c6ae4b8dd5f29319bbd18a9e4f30f6f3accc3ce2de35373154c4261b"
+  },
+  {
+    "path": "public/assets/music/enraged.wav",
+    "sha256": "d341ed2d9b30d4895051138d50f74e491c8ca6a6461c0fd7faa7b89286741d65"
+  },
+  {
+    "path": "public/assets/music/tension.flac",
+    "sha256": "07dc9016d533e40da1306db760dfd590cf56eda96c178a1f00831fa06f30efe5"
+  },
+  {
+    "path": "public/assets/music/tension.wav",
+    "sha256": "99624c6d57e612499d57a27fa80ee090306e964ab1c0cc86c35fa78c0389d05d"
+  },
+  {
+    "path": "public/assets/music/victory.flac",
+    "sha256": "82b5c778c7c184c471409f9396dbdd132cb62528ef7d4df60d9d279265ce4649"
+  },
+  {
+    "path": "public/assets/music/victory.wav",
+    "sha256": "0e985235393e0355049b5ac7fa3b04727bd903c5a8fe3f669429df99f766e864"
+  },
+  {
+    "path": "public/assets/ui/attack-pair.svg",
+    "sha256": "f2796f2df8ea9d5c3f3602298e95b23e56e00e310329e7bbfbde6d850b30c82f"
+  },
+  {
+    "path": "public/assets/ui/control-power.svg",
+    "sha256": "926072d9e549ffd9970a281a406ab36b827342e46941e4b26168e528072c29e1"
+  },
+  {
+    "path": "public/assets/ui/control-ring.svg",
+    "sha256": "b2abf66f6b30705b4a87247867a15dc1377da493fcf7c8934429f339744608a3"
+  },
+  {
+    "path": "public/assets/ui/hud-frame.svg",
+    "sha256": "8b48dadfa04d8305b184ae9794948f33f7f6fcbdb59b767f5e2a7fa5626c6bc0"
+  },
+  {
+    "path": "public/assets/ui/hud-icons.svg",
+    "sha256": "584ecd41ac48a120f8cd6abb1441957bed0bd534da6037a694a60e8677fabea3"
+  },
+  {
+    "path": "public/assets/ui/hud-inset.svg",
+    "sha256": "c35041008737efd62a4ae6b2fba0c523f1971c325078b940debf9ccf62fe62e7"
+  },
+  {
+    "path": "public/assets/vfx/anomaly-ground-cracks.png",
+    "sha256": "aa268c416a579386166def7e0d8d4d18c68681f92ab4f0b93ec94cc58a6a362d"
+  },
+  {
+    "path": "public/assets/vfx/anomaly-motifs.json",
+    "sha256": "e63e6e46a1589b68d3a42e5520091adb78153b4dab459ef98a8536854baffd80"
+  },
+  {
+    "path": "public/assets/vfx/anomaly-motifs.png",
+    "sha256": "5884014fee29162b76167fd840efcb4e27a5109f138d64ebec8b37d249047a49"
+  },
+  {
+    "path": "public/assets/vfx/ascension-motifs.json",
+    "sha256": "f47df8877dfd09c72ef822b51d3a3460d69cf7c0bac853d60c431817c46089be"
+  },
+  {
+    "path": "public/assets/vfx/ascension-motifs.png",
+    "sha256": "ad74b36dec5bac84a228784dd25b5f29cf90d0036cb63e90cd8698921778a0ef"
+  },
+  {
+    "path": "public/assets/vfx/elemental-trails.json",
+    "sha256": "c750cb8799d745399105ca35e7e743e82dfaac31db62dd22cba6424fc6d0a9ec"
+  },
+  {
+    "path": "public/assets/vfx/elemental-trails.png",
+    "sha256": "82a6dee87f0638f6895e531bf0b13d521929ac60afff8622b5e05db1f5d34347"
+  },
+  {
+    "path": "public/favicon.svg",
+    "sha256": "2df869cdd77cb87dd66d28ad6258633cbffa21eb45be36cee763ee1257663fbe"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/audit-v2.json",
+    "sha256": "a716868d8a24506ac5d47bea7d9670fc8b5b78eb5388e971ef42e8fa6b4c9fd6"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/calculate-worksheet.mjs",
+    "sha256": "93cc2ba4e9d933656c6028aa87d9cb77475fecf11b4672d5567c5e80fbca6b41"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/exports-v2.json",
+    "sha256": "b2ae2e1da2c47649eeb57c6bad38c403db890a157abb171b8f3d49509bf7b31f"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/index.html",
+    "sha256": "31321920960109afc9e2a15e6426730c614a4716dbfa2288ab57525d287bdfb3"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/manifest-v2.json",
+    "sha256": "884818f871fd43739eba15a4ca84bf0cdd3caf19c41b420fd55a75ba27066476"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-D1440_case-C00_pose-center_count-0_facing-east.png",
+    "sha256": "a054869e7cdabb4c24b506671600b2b81478cf7293df5ba15fb13826410f753d"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-D1440_case-C00_pose-center_count-0_facing-north.png",
+    "sha256": "fd41472b0a852ea3bae5cd59c85bcfa56f52f3425a31b100d4b00db04fe785bc"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-D1440_case-C00_pose-center_count-0_facing-west.png",
+    "sha256": "1ba1733458e2a1cadb15ceac10e4cd94b97c5c762a3ebffc6535a005f3712a1a"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-D1440_case-C00_pose-center_count-60.png",
+    "sha256": "2e323bf49c7ff389e2ff32c6cebb85581194f281c08ba5628e5d2a4614501837"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-D1440_case-C00_pose-center_count-60_offset-1_lang-en.png",
+    "sha256": "d5ebf8d0d8a864ddce795c2bb214a7e60f305cf7bbf9c37644f06a769e8b38c8"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-D1440_case-C00_pose-entry_count-0.png",
+    "sha256": "34b1bb962fed088a4d02efd8c3b54cf6acb996ee232d84c58a53994cfaba12df"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-D1440_case-C00_pose-gate_count-0.png",
+    "sha256": "e29bbee7a863d5833df4e3152a00a8eacb9b06b1db44041bbca6937af41e3dcf"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-D1440_case-C00_pose-NE_count-0.png",
+    "sha256": "09829ee1e43c469520f7f498ed2538c899132a32a5efba47c0d7a3fb2b8c51b4"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-D1440_case-C00_pose-NW_count-0.png",
+    "sha256": "381ab584afe1f14b3e72a647c3a09e9c4e253e1628b86a0dc52ef91be1992bdf"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-D1440_case-C00_pose-SE_count-0.png",
+    "sha256": "0b88a49b16d82127b52c7f72b98ba1902f13620012a68f80f466caf2ce372083"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-D1440_case-C00_pose-SW_count-0.png",
+    "sha256": "bc9f33caa5e3f558554f74a3b6b6263ab30da24e0ca692e647bbab3c07c66eed"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-D1440_case-C00_pose-turn_count-0.png",
+    "sha256": "57f6299c0d3f6f4e80c867588cc0f9b752aa56204e4f0fa03b8de98bc558ce3c"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-D1440_case-C00_pose-wall_count-0.png",
+    "sha256": "38b636b85bccad8c27ee8181a5456c8f08aa52e67fd037816e409d4d73233e1e"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-D1440_case-C00_pose-wall_count-0_occlusion-true.png",
+    "sha256": "66d8d58757be08f77297c506f6ac0a45a2c40a6f39b608b6e67f5448f2c675b0"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-D1440_case-C07_pose-center_count-120.png",
+    "sha256": "7d8e046ac9195138d629d0b5d292d65ed352d1b72f945d3bf7ea2f6676907c3a"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-D1440_case-C07_pose-center_count-150.png",
+    "sha256": "82fa07f0505b54ae2267eac71a61872c0ff01764e5daafee1a556cf7be52d0a6"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-D1440_case-C07_pose-center_count-150_gray-true.png",
+    "sha256": "fe745d31ba73de45b9ba9b021c26fb3447c5a33eca1a37065dbea25df32fab6e"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-D1440_case-C07_pose-center_count-30.png",
+    "sha256": "f0e64411c37aecb715d0265ce81401ea7901de27b54adab12105c0dc21a03e70"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-D1440_case-C07_pose-center_count-80.png",
+    "sha256": "0df14dce69d9e90d65b63a0b4fa36e1c305ba8b4f936bb2944bb94202d345136"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-D1920_case-C00_pose-center_count-60.png",
+    "sha256": "5f7f9c4ab4a880e8b0b86d7fe16a136c7c49880fa4a703aa8bea8a08b1e38b9e"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-D1920_case-C07_pose-center_count-150_gray-true.png",
+    "sha256": "5183bbba28f5bb4f835a6f16b1ff06dcd7c4cec4301f4df60aebe04e8a89a625"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-L844-safe_case-C00_pose-center_count-60.png",
+    "sha256": "4ff35a6eab23e8c326645239c67cd7599634e5ded48f07d8482f60783758c059"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-L844-safe_case-C07_pose-center_count-150_gray-true.png",
+    "sha256": "97bea5685706e3c1de112620513b2c57a4e9b317fcf9b009806b368658ece961"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-L844_case-C00_pose-center_count-60.png",
+    "sha256": "08744a727491bc521218c4043e486d2db1f704aabdb75c12501e0b23a67a260f"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-L844_case-C07_pose-center_count-150_gray-true.png",
+    "sha256": "1dd491f9f88b014747ac91b3733f17e0f873997bfee23c65de45e6aaf0887c0d"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-M320_case-C00_pose-center_count-60.png",
+    "sha256": "f662b1ff25fa4eb35398f747a773ad68453a10bbdf55bc80113b8648de583785"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-M320_case-C07_pose-center_count-150_gray-true.png",
+    "sha256": "a1d6b45237f775f96d49352413dc39aa1bd3fcb86051a7b1c59023dcdedf52cc"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-M390-safe_case-C00_pose-center_count-60.png",
+    "sha256": "9efc3291e259d852398e865b127d3e94d133a47afe89e0e879f4741be668d7bf"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-M390-safe_case-C07_pose-center_count-150_gray-true.png",
+    "sha256": "c8963a69d01b30e848c0054a1a3a8e5f3a9e3ed483bb219fc6467dffc674dc8d"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-M390_case-C00_pose-center_count-0_facing-east.png",
+    "sha256": "9d2474888d7bea90b974f0ea0d26d6c39be66bfa57179a964d1953439e00be2d"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-M390_case-C00_pose-center_count-0_facing-north.png",
+    "sha256": "24c3975c713a82fe2399ff8737a29a2ffd2a2364916474adc48f199f07a0cc4e"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-M390_case-C00_pose-center_count-0_facing-west.png",
+    "sha256": "5ec674153a5b8c33f65ad149f972e5ca5de0a5c6e9b6d5bb06dd7073e9693a76"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-M390_case-C00_pose-center_count-60.png",
+    "sha256": "97b223b51c55c84656725627366b513087aa5e8255e09f600c34d353e75c9a17"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-M390_case-C00_pose-center_count-60_offset-1_lang-en.png",
+    "sha256": "753dd414f727c73b8e0a3e4fe089e5d756ad51d9329e1f47f905b579afff6183"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-M390_case-C00_pose-entry_count-0.png",
+    "sha256": "8e5de46fae4edf35d4760a5048bea43e456658a7c4d71a8f854513167062fb60"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-M390_case-C00_pose-gate_count-0.png",
+    "sha256": "9d3b7379b418df12cac545f25ba7f0271984405a970d41911139ff04296c46c8"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-M390_case-C00_pose-NE_count-0.png",
+    "sha256": "4c9140684c4466561fe2dd1740e2e017cc65a955c1d0ecfeeb15446223e9a4bf"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-M390_case-C00_pose-NW_count-0.png",
+    "sha256": "fff4e4b8d50a61c153eea477c0aba057edf06eb71cc4c4ef9712bce3f2caa4e6"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-M390_case-C00_pose-SE_count-0.png",
+    "sha256": "2ee0573cc02a5509c154b09455ed6de1284ebae23b1f982daf1385b7592624d8"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-M390_case-C00_pose-SW_count-0.png",
+    "sha256": "2f2e3312dc7e5944598871405372a277671d2d229d548ec837ae55b50eeaeca7"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-M390_case-C00_pose-turn_count-0.png",
+    "sha256": "e124cc4f382a058321d3dc1fbf7818d8eb481c2ca0be8f1e068aced0e8dc1866"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-M390_case-C00_pose-wall_count-0.png",
+    "sha256": "1f5c56f6ae26f42660790f12244ec26468ec751393509887156581bfc1c57db9"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-M390_case-C00_pose-wall_count-0_occlusion-true.png",
+    "sha256": "599ba73f9202b3c8b574b0dc249f145d59d789559200d775ad4e935ae6006d2d"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-M390_case-C07_pose-center_count-120.png",
+    "sha256": "f762c0b25c2da528614f3942995ca2eac692a929a5f95b8be774870979ebc3ff"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-M390_case-C07_pose-center_count-150.png",
+    "sha256": "9f8fdaaf218b147a319fd61eba83ea7a21484ef75a9df5bccb9d587d829fd439"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-M390_case-C07_pose-center_count-150_gray-true.png",
+    "sha256": "b5f86e13e6ed1d1a64df3f7040500f93a22cd3155c725b5d536f5ae6c5bf6841"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-M390_case-C07_pose-center_count-30.png",
+    "sha256": "3b5f3a47e66cb921b889855facdfe4e0d4920a9c7008d37127826cdc5e0c8a55"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-M390_case-C07_pose-center_count-80.png",
+    "sha256": "a52a2e80e4ad610c86e30843ff3482f1073046e2b46080c665585be4ce7375bf"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-T768_case-C00_pose-center_count-60.png",
+    "sha256": "f43b3886f79639e238942ff0b7bcac961469ed8aee3183f6540c4d7f55474a38"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/mockups/id-T768_case-C07_pose-center_count-150_gray-true.png",
+    "sha256": "652fd85f44d8c9f6faf131d53af4558c7709505b7a288edbbd1b087819d7956e"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/README.md",
+    "sha256": "d4368df15843a6b38de76a0ca829af7a029cefb98f0be60c71b32fa3ffa4db64"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/scene.html",
+    "sha256": "fbfa36deb6a590fe45c4e5dff5a9adf6ba9b283e317819f7f5ff769bdb2c1493"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/worksheet-v2.json",
+    "sha256": "f8f47c0092e4469247573090057ecdc63300ec67d0633f7abd4539e5dd7eafb3"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/audit-v3.json",
+    "sha256": "00cc62952df5a1e69845eedc7e78974f20886c250cf794f932d41b38669e3fe7"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/audit-v3.mjs",
+    "sha256": "ac13f808c72305db4085ea3ecaf152cc66d4a6b0a3fb6b5518136c9b8d74387d"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/chrome-file.mjs",
+    "sha256": "d4c3aa57e9e6848f1c431a68b1ce37c91496f85b799b3275361fc8dc149f810b"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/export-v3.mjs",
+    "sha256": "5531243d33ba16a9debd3547b38ba625dee19e864f38ae551d58434c88b2241f"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/exports-v3.json",
+    "sha256": "2bca6e6723899191e07dac76b6d25da224d2cd9306779875ac791a9494c31361"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/index.html",
+    "sha256": "d5c3a9eb50f15c675eb8eb6c50b3692f8f6df73f942889ca7c28009945dde5ad"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/make-guide.mjs",
+    "sha256": "e38d2ff0673c0ce6827b32b7402a32e78e277d8c2515596529b2d4766df6cf7c"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/make-scene.mjs",
+    "sha256": "98d80a90a746f1ef52e797fd34ea5aa429d8d3db5cc3cdf5f88b55cb4a0411e6"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/manifest-v3.json",
+    "sha256": "c164850ca78e9b2c194daceacc7da0f1d67984ad7cd86eb4a364d2ec1bdce9fd"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-D1440_case-C00_pose-entry_count-0_wall-cut.png",
+    "sha256": "ec8d52790f4d3ae2da617eeb4ccbdbbf5f571141183b26ce41398749f180047a"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-D1440_case-C00_pose-foreground_count-0_wall-cut.png",
+    "sha256": "ec948aec6c2a800f5e94157da268b369e0cfad11e348c987fa35bf9866bb8836"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-D1440_case-C00_pose-foreground_count-0_wall-cut_gray-true.png",
+    "sha256": "28e380b29b4c1eb2efbf7e8728af0f3c4d7356744bb3dfd3c96b9def4e905e75"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-D1440_case-C00_pose-foreground_count-0_wall-uncut.png",
+    "sha256": "f275d152da718edfe94bdc9b9fde1d5daa7a561aa5fafcc5a2d5baf9f1fd18e4"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-D1440_case-C00_pose-gate_count-0_wall-cut.png",
+    "sha256": "014ba5b1c2ff159c14eea216d0e41dc9ab87f181418f5df6d4baa503eb29acf0"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-D1440_case-C00_pose-NE_count-0_wall-cut.png",
+    "sha256": "f2a62e64edb3429057b93e5b3f170819f95850279de2a2fe7ab3d90ee07a5247"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-D1440_case-C00_pose-NW_count-0_wall-cut.png",
+    "sha256": "e03065d64fc9a1a7c856c955564202f17fb83b4e66877674b8ea38825250dd2f"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-D1440_case-C00_pose-SE_count-0_wall-cut.png",
+    "sha256": "c494a6c112c941176051241258f88051d94db0652e6ef8e8c27f5c8e2e412200"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-D1440_case-C00_pose-SW_count-0_wall-cut.png",
+    "sha256": "da8165b6de3e7225b15d40fe7f891c9ba1f20452578056094a9c1207d30cb2ee"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-D1440_case-C00_pose-turn_count-0_wall-cut.png",
+    "sha256": "070baf140c630ad26d683b552ac46363ab5b8a3418ad8bbc00bc2d7eb5eda137"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-D1440_case-C00_pose-wall_count-0_wall-cut.png",
+    "sha256": "475fe3b844601fce2375bee70c218da427131b6af337dfeea6943b4713f50549"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-D1440_case-C07_pose-center_count-120_wall-cut.png",
+    "sha256": "99c9eaa0c4f17927e1dfc5c112533315288fd2533a0064efac53c6fc4fe3ea7c"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-D1440_case-C07_pose-center_count-150_wall-cut.png",
+    "sha256": "d64ff56c3739312b28697f3d7b3653bc65731ffb6e7d80db0a7804548270443c"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-D1440_case-C07_pose-center_count-150_wall-cut_gray-true.png",
+    "sha256": "30093d02fed747a691ef8a56cd2b012782ad7446bcb295370936f7550aaa10e0"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-D1440_case-C07_pose-center_count-30_wall-cut.png",
+    "sha256": "b8f2423efb72ed499884e017198a0d6abbadbe9d9586f81dec1f1df9dd98e872"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-D1440_case-C07_pose-center_count-60_wall-cut.png",
+    "sha256": "0381af4a66e76e0184bcb7aefd5ea53eee6c9fd6dd9f760be6d21200236f29e5"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-D1440_case-C07_pose-center_count-80_wall-cut.png",
+    "sha256": "bc03e9cde9439841a4e244fa18a8e1d9ba55a4395d44aaa22fef0317a9ca9daa"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-D1920_case-C00_pose-foreground_count-0_wall-cut.png",
+    "sha256": "74383690b1d9b48546b9d77e71f0e729215b31769866a9e30efed7c67ceccf26"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-D1920_case-C00_pose-foreground_count-0_wall-uncut.png",
+    "sha256": "d7aeaead63fcdfebe7df0723f278526fad50126c71f76afb480c5e9b561b753b"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-D1920_case-C07_pose-center_count-150_wall-cut.png",
+    "sha256": "1b3e4582da806f000715a7707bc638f660da724b70caec4d91cb95c8cbd2f221"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-D1920_case-C07_pose-center_count-150_wall-cut_gray-true.png",
+    "sha256": "5f1fe509aa43438564d8aa7475bbd00e46139e93aeed7ab0acc1a18277e037f2"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-L844-safe_case-C00_pose-foreground_count-0_wall-cut.png",
+    "sha256": "3531d228d138c0f025faf7f46ee148b2bdc705c2dd7cbd2bbe3df6b6043b28a6"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-L844-safe_case-C00_pose-foreground_count-0_wall-uncut.png",
+    "sha256": "09483eb68557173336971897448497feb2cb189b59e93d28ca3e6a684a408286"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-L844-safe_case-C07_pose-center_count-150_wall-cut.png",
+    "sha256": "372b13fb9cb887fcd3b270ee36219a34c51638df3b0605085e83f974045f74af"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-L844-safe_case-C07_pose-center_count-150_wall-cut_gray-true.png",
+    "sha256": "cf38d6607a55514d1c5551c2ece634a15f015441107fea683542f258a4b12f47"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-L844_case-C00_pose-foreground_count-0_wall-cut.png",
+    "sha256": "a0e34c8c72edf7c4fe7d744dd6f70d1f32813fe63356ca9f1c511edbc8224cd5"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-L844_case-C00_pose-foreground_count-0_wall-uncut.png",
+    "sha256": "80e26808fd1426990e3b3068d1eaa10231a76d12480eb623c1be87b9ac690d2c"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-L844_case-C07_pose-center_count-150_wall-cut.png",
+    "sha256": "c503bac4d442238aec588740a39739e43fa8b6795248c3fbd53a64689ba248da"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-L844_case-C07_pose-center_count-150_wall-cut_gray-true.png",
+    "sha256": "97ad6d938e2f0eb7c4ad228917bc2bad025e33e28a3e19d52026fd3fc5d00f5d"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-M320_case-C00_pose-foreground_count-0_wall-cut.png",
+    "sha256": "01d4d11784b8fbae9dee3e02bfd6efadd9488b857a08734adee0a8438e5731cf"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-M320_case-C00_pose-foreground_count-0_wall-uncut.png",
+    "sha256": "30d73b4b1607af2ba7eec37d9550bf9728d5aa4e895ae7f7494b671eae85c304"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-M320_case-C07_pose-center_count-150_wall-cut.png",
+    "sha256": "741f93823a1c28c4faae42a8d5558495d1ed7731f4eff9dfa57c96465e5b8c7f"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-M320_case-C07_pose-center_count-150_wall-cut_gray-true.png",
+    "sha256": "4c43cd9154de9841064681a30f1cb36311dcca64155d2e82464e4dbf922d90f0"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-M390-safe_case-C00_pose-foreground_count-0_wall-cut.png",
+    "sha256": "177df662217c96581f96529defdfc1e9c869cd755e2d45a0c5a6c2b576c9ba94"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-M390-safe_case-C00_pose-foreground_count-0_wall-uncut.png",
+    "sha256": "d97f8d68ade598d9acc8cd42a5daaf5edd00de8c771ee759b399fd2f1eff0249"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-M390-safe_case-C07_pose-center_count-150_wall-cut.png",
+    "sha256": "3579f9d91b4d4a82fb3b39a247cd6c07cc9d9931b6a8fe67b086dff1903080b0"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-M390-safe_case-C07_pose-center_count-150_wall-cut_gray-true.png",
+    "sha256": "784c628f66cdb0cf2877fa233f05a8cf4bcbf8bedcf3878b5261bfedab9855dc"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-M390_case-C00_pose-entry_count-0_wall-cut.png",
+    "sha256": "46d4b1af4d3b8754a987989be46d41d317b0ea63c44e4f9358b429ffb55c9a51"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-M390_case-C00_pose-foreground_count-0_wall-cut.png",
+    "sha256": "c532f1ccd2c4e86533149212c77ea4b168ed13d7b3d8883e1e9d621a812954a9"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-M390_case-C00_pose-foreground_count-0_wall-cut_gray-true.png",
+    "sha256": "796dd8c19e0fb957659563dac27e5cbef84799a66268074e4879b43aff392f81"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-M390_case-C00_pose-foreground_count-0_wall-uncut.png",
+    "sha256": "22ad919b2eace00773795aa70495eeeb9d77b64787d954712b929489ac60d7c9"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-M390_case-C00_pose-gate_count-0_wall-cut.png",
+    "sha256": "a23014e1c595a50af769ea7079b809820a445a42be75a776f331d61ce0a4d165"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-M390_case-C00_pose-NE_count-0_wall-cut.png",
+    "sha256": "3ec19bba90f625c6407a9017351682e47857d941ead59c7b599cdbf7888ca1a0"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-M390_case-C00_pose-NW_count-0_wall-cut.png",
+    "sha256": "9a4381fb6d604db6ad97effe600932c507120749f149a89f6e5965da00e8b733"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-M390_case-C00_pose-SE_count-0_wall-cut.png",
+    "sha256": "8574fba9eefa2173d9950169da268fe16c6552822c4b26994c6769988f67303d"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-M390_case-C00_pose-SW_count-0_wall-cut.png",
+    "sha256": "b98bff252940edf26395b3a99884b0a84bc2b34ec4a54d4703e8031e02450521"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-M390_case-C00_pose-turn_count-0_wall-cut.png",
+    "sha256": "c8ead152fac4ff82df16592a3068d33bc30099c622ca90cdadcba7fc4985524e"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-M390_case-C00_pose-wall_count-0_wall-cut.png",
+    "sha256": "3623a1654baadef4aa1c839cb51a6958e9e6767e81fc3b83904bf41b49258002"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-M390_case-C07_pose-center_count-120_wall-cut.png",
+    "sha256": "29f8380c28a09c791cb454dc673a731ad50d06dc454f95723b98ce31b3d4d25c"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-M390_case-C07_pose-center_count-150_wall-cut.png",
+    "sha256": "1f508459313c5496a83cae71f4bc4b524c203b40c0e34702f5f8533bffdf0adf"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-M390_case-C07_pose-center_count-150_wall-cut_gray-true.png",
+    "sha256": "d65b1c41b07289e0486c91901c344c91c08a871d60fc85a596dffd1cdd046af9"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-M390_case-C07_pose-center_count-30_wall-cut.png",
+    "sha256": "33b5663e7055129c07548d0e9edf6da42217fb5975c29807b721be6f4b5866fb"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-M390_case-C07_pose-center_count-60_wall-cut.png",
+    "sha256": "ec29102164c7851d445fffcc9cbbd5a26da59eb4122ff695025a275697283166"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-M390_case-C07_pose-center_count-80_wall-cut.png",
+    "sha256": "62b81c3ba05da867d37a0ed13bdff199adc3af3b50cab5d44cc01042e7ea2bb8"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-T768_case-C00_pose-foreground_count-0_wall-cut.png",
+    "sha256": "e88ebbeff5e5a9bccde8d8353bcb72c560a4ef8a6f9b6dc889c6ea14d5a06a06"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-T768_case-C00_pose-foreground_count-0_wall-uncut.png",
+    "sha256": "beab889d05423ae6e79cceabc00bdef1dec7689c518061b1d2f5bc55ef2fab21"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-T768_case-C07_pose-center_count-150_wall-cut.png",
+    "sha256": "f913de434d6fde020c7912a50ef2f561c065a9567dbe2e6dab69aebd2a5dd2ef"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/mockups/id-T768_case-C07_pose-center_count-150_wall-cut_gray-true.png",
+    "sha256": "18eec5f72621de7ca2afb3043a7cbd2ce119e379da31c8f6da90d426632d1fc2"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/README.md",
+    "sha256": "8295249883d4bc6e596c818161b99f56285899c14d73967dbd69f7480f2a6208"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/registration-v3.json",
+    "sha256": "c10aced11e6b31422acf3f42166d05e140add44c0a5b6ea1bcd85582289d3a35"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/scene.html",
+    "sha256": "baeff41f019844d49cc1b3169bd225824e536000b4b3c9fa439cdd7e1f5e093c"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/source/PROMPT_V3A.txt",
+    "sha256": "9a2e6f956622e15072c4fb3c8a5b0967c72abc8852445796fdcacc4f4cc995bd"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/source/PROMPT_V3B.txt",
+    "sha256": "84b7156c377d9da624031c1b91bac3a6b4c935a1f0f9bcbf35ca6666ce539131"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/source/registration-guide.png",
+    "sha256": "f6a997e69cbb2830bc10f534e106213977a63131f1d16cae9b0a553cd66415ac"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/source/registration-guide.svg",
+    "sha256": "c423587f0ed2186eea056a2b7f33835d6b816ac0a34aadbb870d58daf8e868c7"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/source/wall-study-v3a-rejected.png",
+    "sha256": "70f7e8222ff12dbf429531f3820009ead9b3d4d5dcd36595f627c98d183c4336"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v3/source/wall-study-v3b.png",
+    "sha256": "35f9b34d529f88ca86a95b6286f06d6032ba93c1d1b27967d825c4d00d104746"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/audit-v4.json",
+    "sha256": "68fd949fc4a3e5d63eb4af3136e766f73e952a2c8de0a0907d42bbe1549a1c84"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/audit-v4.mjs",
+    "sha256": "a102619c03371ee0bc9ea8641a779d1d07a68f24e2c80d4b43f13d553d572396"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/export-v4.mjs",
+    "sha256": "acc84d40fbde5413e4f669ebfa826ebd07d74c3309cdd952ea762cd72d40371e"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/exports-v4.json",
+    "sha256": "37d59bda8ca6ea16d791710c04127946d342e7cebba6df3fbb8c819535eb1a85"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/index.html",
+    "sha256": "d6e959fc0d1ad53036bf4e3beaaf1362b8f8d927f3cb3d4501f9ba1bdd638e50"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/make-scene.mjs",
+    "sha256": "45d8d7896576adf44259fcf2efd032b9e8ba1e4e8098020d33d783ae9beaf341"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/manifest-v4.json",
+    "sha256": "ff839829986704a237dca9547276cd8aab381e09bad59e5c287eaaa93d09e99c"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/mockups/id-D1440_case-C00_pose-foreground_count-0_wall-cut.png",
+    "sha256": "c203736f9142969a8eb2b53c5cfa54128e89c65f778d077b651b4d6593f53108"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/mockups/id-D1440_case-C00_pose-foreground_count-0_wall-cut_gray-true.png",
+    "sha256": "0a060c80c689159b6eb6215d9e29116736ecc2d99a7f427a625fddf046563314"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/mockups/id-D1440_case-C00_pose-foreground_count-0_wall-uncut.png",
+    "sha256": "f67d780bc60ef154243748d81b4b5e998f4c535225630cb35ecd1cbf9a627e6c"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/mockups/id-D1920_case-C00_pose-foreground_count-0_wall-cut.png",
+    "sha256": "df9b2509149cde9f25fcfb9bb0d3a046a9a912a515061e983897818a52113f73"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/mockups/id-D1920_case-C00_pose-foreground_count-0_wall-uncut.png",
+    "sha256": "2ad7e752587703e5a5236a18b41aed59ba3a569a1946332357a75df02d9f40c0"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/mockups/id-L844-safe_case-C00_pose-foreground_count-0_wall-cut.png",
+    "sha256": "cd993bfb5a72a43ba523449ac00f4c997ed4e51e37a8b7bde2a9b225e053e024"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/mockups/id-L844-safe_case-C00_pose-foreground_count-0_wall-uncut.png",
+    "sha256": "5baac3dacf649d80b1570fd029b7b477d9f389018b378982512b0026f85a4f4d"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/mockups/id-L844_case-C00_pose-foreground_count-0_wall-cut.png",
+    "sha256": "6a720b4c876e40c7a39bedcb42ddeab1acc2ed9e9a54fbf777de9e443070fbe2"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/mockups/id-L844_case-C00_pose-foreground_count-0_wall-uncut.png",
+    "sha256": "ef034e6a2c00786f71c35d76e16a087d5c3f7572d64a2a0a7ac34e52042a027a"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/mockups/id-M320_case-C00_pose-foreground_count-0_wall-cut.png",
+    "sha256": "f4d3a5d28ca941ac730b0a317ed29338c556cfe3f5d5d095f31c36ff5850b6ad"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/mockups/id-M320_case-C00_pose-foreground_count-0_wall-uncut.png",
+    "sha256": "dbc15cb5efe8c6aedb0990384106a13faa24bcdf2fe3038bf55472d4295cfcf9"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/mockups/id-M390-safe_case-C00_pose-foreground_count-0_wall-cut.png",
+    "sha256": "ca435b1b0a7650ad0fe66fa45a880135915ab7d6211c4b59b356f0bbd106b7d9"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/mockups/id-M390-safe_case-C00_pose-foreground_count-0_wall-uncut.png",
+    "sha256": "018bd498253d9cb73ddd607b83f74db48e2d37195e0135cb946a1588ed5a75a4"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/mockups/id-M390_case-C00_pose-foreground_count-0_wall-cut.png",
+    "sha256": "ac7ad341fce6c20a10593b8acb8d95920a8776c952fead83a1fbfe60865fdafa"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/mockups/id-M390_case-C00_pose-foreground_count-0_wall-cut_gray-true.png",
+    "sha256": "cff42b0c032561bba65ddf9f21f46a8c585f873fcc4a832f43dcf71a3964960b"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/mockups/id-M390_case-C00_pose-foreground_count-0_wall-uncut.png",
+    "sha256": "905cbb890f6a984da0df6c23054faeb0ee9929fd5ff4b9d0a25bd0322d01d047"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/mockups/id-T768_case-C00_pose-foreground_count-0_wall-cut.png",
+    "sha256": "1bcf0a7d6410b354eb9bbd3a90f812629a1a904cda86b73bde1a430a51d9d5c0"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/mockups/id-T768_case-C00_pose-foreground_count-0_wall-uncut.png",
+    "sha256": "a31905070659a73a8de50c81e36308494b4cd7123d41d53ebd1ece179029cd5b"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/README.md",
+    "sha256": "a9198cb7f840ea7a5008ec3426d1c0130aed04b4a3375f5e77044888c876bf06"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/scene.html",
+    "sha256": "3ce6982445c3e35c2ab546c688c00233f60104089ca4abf994bf67d6a91f8e48"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/source/PROMPT_V4.txt",
+    "sha256": "dab7aeba89e743696f523ab5ec5ba57814a6ef70de74abdac1714ef9ebfa747f"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v4/source/wall-material-v4.png",
+    "sha256": "ece161408942fb2c9b54b06609a743bd49aec941b509ec9b180625b96f3a729f"
+  },
+  {
+    "path": "ART_BIBLE.md",
+    "sha256": "15da15840b14ff261a8313643d5088c9e98fa2b2d9915905c0c3b37df1fa41fc"
+  },
+  {
+    "path": "DESIGN_DECISIONS.md",
+    "sha256": "cb3f8a3652e766445cf399a229f1dc00a5fc78d65b8e82a775eb670d14588323"
+  },
+  {
+    "path": "GAME_BRIEF.md",
+    "sha256": "fa5ec60160244c982c553729dca53bdd6a6a0e17262b54121fc9a78f1c29a8ef"
+  },
+  {
+    "path": "package-lock.json",
+    "sha256": "42f4579fd99a0d649c9918e0eae48821aa23a2cec57aedd71c105841aad1359d"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/specs/DR-P1_CAMERA_PROPOSAL.md",
+    "sha256": "759d26c990984330a234f9f38188c3ae061ef29537a4a5dacf04e9771c681bf4"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/specs/DR-P1_WORLD.md",
+    "sha256": "02e528e5e7be84640ba4be6e7eafb684aa3b7c21e376dd83bea874e6942e14d9"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/specs/DR-P1_GENERATION_FEASIBILITY.md",
+    "sha256": "0bc78ee1b9236ed51e8f438b627be0ad6ed54019c72004eebe392e22c7f563e5"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/audit-v5.json",
+    "sha256": "3376c7e43ef0607e36ea16513f785cd2bcaa11172161de5a55cf0f7ec79bc3c7"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/audit-v5.mjs",
+    "sha256": "a1cd339bbbc8a6c0628a2f69856b7a9d4930020c66f0de79351ed6e4faad5418"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/export-v5.mjs",
+    "sha256": "800894b3e6f3f21d25752fe52c878b3fbfc742fe7a3f5022e3684b7e1ec7ac77"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/exports-v5.json",
+    "sha256": "6b4ef78565ac047f68b20cb6abf6fe4c9cf1e98c3e4afed1072f3dedda54f16e"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/index.html",
+    "sha256": "7d481a26349d72bf3f4f4a6223f2d2371753874ac0a01ebe68657bf48c95261a"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/make-scene.mjs",
+    "sha256": "2902ff20d288f991ddb17bafea50c4d6c110a1366ff39531643505224fcac2e0"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/manifest-v5.json",
+    "sha256": "a4316af6682e475bfd90402f2ddb0b31edaea050fc8d462a9784f20639e8c330"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-D1440_case-C00_pose-entry_count-0_wall-cut.png",
+    "sha256": "32a91b08ef8e6020376da9d9d95839aff00074203255d70ea1a3cf6da2719e24"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-D1440_case-C00_pose-entry_count-0_wall-uncut.png",
+    "sha256": "7ee1398fcdfb932c82c43f839cb72e9eb0fdcb754fc5d9dcae183c49b007785e"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-D1440_case-C00_pose-entry_count-0_wall-uncut_gray-true.png",
+    "sha256": "f33f96b7e2b655a93d8771ceb97870b65d4c8dfd2c061e108abe152b08114253"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-D1440_case-C00_pose-NE_count-0_wall-cut.png",
+    "sha256": "1fdffc4847096f1d198d5fc08e2f4845ccb8aa4afd2d6478f891dfe67f3a6ae4"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-D1440_case-C00_pose-NE_count-0_wall-uncut.png",
+    "sha256": "5fc2abaafc5892434b062bd68e521ac3e41d7cdad4d7c120f853c6da2b0a97f6"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-D1440_case-C00_pose-NE_count-0_wall-uncut_gray-true.png",
+    "sha256": "ec5e96f841a44f76489d4c389bdde67c8969379eba6e577420b2568205427818"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-D1920_case-C00_pose-entry_count-0_wall-cut.png",
+    "sha256": "34017cf5cb621f7260cd2a9af9324d476ebc02260599672470c4153dedfb6dd9"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-D1920_case-C00_pose-entry_count-0_wall-uncut.png",
+    "sha256": "c6c0120290130482aa85c8db95eddfd7bf43fd071c33efab9c83a47022f81351"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-D1920_case-C00_pose-NE_count-0_wall-cut.png",
+    "sha256": "809b023172edd677ee3aa7cc44ce74af51380eb92c75d41fd8bde6829d5fc7a5"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-D1920_case-C00_pose-NE_count-0_wall-uncut.png",
+    "sha256": "607db00f9a92cf640a26af40dafe88be60124c83c938de801e1ede3b6fcfb863"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-L844-safe_case-C00_pose-entry_count-0_wall-cut.png",
+    "sha256": "4df24edea1bf06b4e12ba63af916f1792b30026efbdc8f9d304519eab976690e"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-L844-safe_case-C00_pose-entry_count-0_wall-uncut.png",
+    "sha256": "59f57ab94db4999680adfbbe38782fa034df2ade9dbaeea59e25f848b8321c36"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-L844-safe_case-C00_pose-NE_count-0_wall-cut.png",
+    "sha256": "9dca5fa6e5550ffa762d1836fa9b9f7de39e250eba832d038a3f63c58b712a51"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-L844-safe_case-C00_pose-NE_count-0_wall-uncut.png",
+    "sha256": "9ccd2587c96568740d0a5c91d7a1361b53ba91182d6d0587c7955e70b38995e2"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-L844_case-C00_pose-entry_count-0_wall-cut.png",
+    "sha256": "30dc145532d2fe9a3190c3dc5484d667196765305eb2f3eaba79ef1a7176a2b6"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-L844_case-C00_pose-entry_count-0_wall-uncut.png",
+    "sha256": "eebb43cc8d4b52e2dd0431e55d50e2f1a04430c389aceaabf881427b6a184277"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-L844_case-C00_pose-NE_count-0_wall-cut.png",
+    "sha256": "f09f1e799e610767a91611f2b3517398f4410567c853113809042c2754dae991"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-L844_case-C00_pose-NE_count-0_wall-uncut.png",
+    "sha256": "a88c87029d7493718eda8d256eb56f79a1dab05bca74740d63723b58dfa3ff5b"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-M320_case-C00_pose-entry_count-0_wall-cut.png",
+    "sha256": "1616356c5c796750a7c2234feca60398dd93bc5d7f2143773aac6ee200578108"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-M320_case-C00_pose-entry_count-0_wall-uncut.png",
+    "sha256": "02f6e14cfa2cc00bd4f8d75806a6f1ff350fe440b0d817d2d074b7c500c18033"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-M320_case-C00_pose-NE_count-0_wall-cut.png",
+    "sha256": "383df029f7092252144512d6ea964051d90a13276eb05dba1409725a40fdf240"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-M320_case-C00_pose-NE_count-0_wall-uncut.png",
+    "sha256": "e447da3d1a9305e73e8ae2ef01f69653cf81f53842237de32a17fd73a9bf3ec5"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-M390-safe_case-C00_pose-entry_count-0_wall-cut.png",
+    "sha256": "847f5665d9221823ed77cbb19e5cb252be970227c4a3a8334ccd1e52bb9604a6"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-M390-safe_case-C00_pose-entry_count-0_wall-uncut.png",
+    "sha256": "2204e566fe120dcb4f5589c897fedf7631c67f48a885312801ebd657c8048fe2"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-M390-safe_case-C00_pose-NE_count-0_wall-cut.png",
+    "sha256": "fdf5b61f80774b0246bd29af32f741bd668648d51282e6e5a305a674aaf66179"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-M390-safe_case-C00_pose-NE_count-0_wall-uncut.png",
+    "sha256": "ce536d1945a80008a742bca1c0eeacac08d065fdae3916af25daface16f63d2d"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-M390_case-C00_pose-entry_count-0_wall-cut.png",
+    "sha256": "18c6ab0a42ec45a62fcbe71a2e78976211398daf5fe9995a24fa471038686c3b"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-M390_case-C00_pose-entry_count-0_wall-uncut.png",
+    "sha256": "c33504c218793d836e4bbe48afa7fe861fb8d6a6d1a8d19f4c447b07f33afc69"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-M390_case-C00_pose-entry_count-0_wall-uncut_gray-true.png",
+    "sha256": "2794fc872f8274ea16e6f57bc3f10c453046823fe0aa77860ed99eb0f881147b"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-M390_case-C00_pose-NE_count-0_wall-cut.png",
+    "sha256": "eb291dda723adf2155d565432ab1bd25ead59e9e7b78d4023b80f66fc1f2074c"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-M390_case-C00_pose-NE_count-0_wall-uncut.png",
+    "sha256": "9baca8dafe3947c9e1e5896392fbfdbd30b4418e14102118ef98d9556d23d617"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-M390_case-C00_pose-NE_count-0_wall-uncut_gray-true.png",
+    "sha256": "6284d8301e7f301fb2652b4c4cf0cfb71e8ed942f9a5ca3663bb0c4c4101676c"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-T768_case-C00_pose-entry_count-0_wall-cut.png",
+    "sha256": "098a4706c6307a2d0e6cd09631c0f4097e52eecf72d75c377e5ed00783527826"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-T768_case-C00_pose-entry_count-0_wall-uncut.png",
+    "sha256": "f8811503ed53ffa57c81660b7df056c13bec1c3f9b311af37a7cb9120d311219"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-T768_case-C00_pose-NE_count-0_wall-cut.png",
+    "sha256": "5e7c57abe3703ad6f6a318296ab39d7d65b2ec010802e3cfe2b463e334b69528"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/mockups/id-T768_case-C00_pose-NE_count-0_wall-uncut.png",
+    "sha256": "d4f4ab116036dfd25771a38a6a7ecca80dfa74dd7b26109aeb5dca0e2c0560de"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/package-v5.mjs",
+    "sha256": "c95ea362a2725233c493d6bdbd3bf795cdb5f8861f23e09516afdedc463bce8c"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/planes-overlay-v5.png",
+    "sha256": "d6249f48d12caa6920dc5b8a3e33614b8315176439f11a63f5ecc3542cf4a5a7"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/planes-v5.mjs",
+    "sha256": "184197f3c4926bcf1bd6279df8b6e3d89dcee45f85154e66fe512c9539070d68"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/planes.html",
+    "sha256": "c1008888413bba7360eb60173177cdd6bb06a66be8f0db49fb5edc564584a8d5"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/prepare-v5.mjs",
+    "sha256": "99d19031cf9742e1ae25fc9950718a5b4a3c49394b55e8d4f58dbff72b7abd89"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/protected-v5.json",
+    "sha256": "2fc60b1741476895527d90249cc6538581a409f4472853134af00a9f4335cbb9"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/README.md",
+    "sha256": "c623dfbe7e0ca69c00fbb9fac7ec18867a077cddb25a2a14ff9162f9ec9ee4eb"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/registration-v5.json",
+    "sha256": "717fbf04241672e5ad7aa62e41d35c4cc00ffa52676a661a4d633f8508a6b282"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/scene.html",
+    "sha256": "b280b96609450019124478050875e9e6b57d8ecb7609ae249efb1329e74ba31c"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/source/entry-guide.png",
+    "sha256": "b8b8ca4a415c6d5de828dcfb2e65977d3a259db38ef2c842b2fb71dd8fa6fc78"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/source/entry-guide.svg",
+    "sha256": "380eebd2810e1713800720bd3e37d70f261ccc87b917a107ffddea6c798d0198"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/source/entry-wall-v5.png",
+    "sha256": "a1efaef99a2d02324d4b5c0ab22f28594a19ed68a57e91744526b91e9edfc76e"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/source/guide-export.html",
+    "sha256": "1eea8c807458f8ba428078e117a9873b409c2544919dd3a25a14920d5365a819"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/../v5/source/PROMPT_V5.txt",
+    "sha256": "4a1cc4b9afa70c89712df6172b30a4c70d9c11de2d1a12a7c2daff9c3ec89874"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/audit-v6.json",
+    "sha256": "43de593c980f3ef7c460b0595df2b1aa8c4d5a0e113a26d1f14f5118fe7d45e3"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/audit-v6.mjs",
+    "sha256": "96bc095aff5b5d387acdb3dffb2ffaa815c0aff6cb4b54083a7a9731882cd49b"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/export-v6.mjs",
+    "sha256": "af1099089e4a7e947211301e1de4688d08c9f5c250ae7a0cf46377855569b0db"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/exports-v6.json",
+    "sha256": "28cee4966c09c097959321f5f31260301fee3002fde65f1a6ddf2af4b383ece5"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/index.html",
+    "sha256": "34781adfe47cb3db605d9369371101cc68f9eef4725aaffb6896dee412e198a4"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/make-scene.mjs",
+    "sha256": "558d2a2e594984e6d94730719194b886c657d017c24055c6fd48066cc8f1d1bd"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/manifest-v6.json",
+    "sha256": "764653c52c26fdb22c915407434f67ac7c9d9359ffd5d97e5e4972610a1a2950"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-D1440_case-C00_pose-gate_count-0_wall-cut.png",
+    "sha256": "58dff9fb3eb5759de78af90c7a96abc220abb55468ba17863c525de2ab52e681"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-D1440_case-C00_pose-gate_count-0_wall-cut_gray-true.png",
+    "sha256": "29407b03ee2acca366cf2b175de2f514c6e0886b69caede59b2d93155f2ed799"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-D1440_case-C00_pose-gate_count-0_wall-uncut.png",
+    "sha256": "f3a4865c037cc4aba782bb46e1ef1cd62701c2ae678ecfbe0726c96de7f3d6ed"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-D1440_case-C00_pose-NW_count-0_wall-cut.png",
+    "sha256": "0e91bf4ee1bcb82bdb8dd171a1b0595c4da6b05f76c8f2e7de0627d356d9d539"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-D1440_case-C00_pose-NW_count-0_wall-cut_gray-true.png",
+    "sha256": "f5035cf3d90fc444f58cef48c56e920978046a06553ccafeb66492ea6249b509"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-D1440_case-C00_pose-NW_count-0_wall-uncut.png",
+    "sha256": "e9d5ac1d248c372617805997857e8efb7bcbcea7829d0bfe71755e0b4492bfc5"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-D1440_case-C00_pose-SE_count-0_wall-cut.png",
+    "sha256": "384a5b053df49d3226c89a6ff5a9a5b5a0c72a949de9a29a67b1019c94ef6a63"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-D1440_case-C00_pose-SE_count-0_wall-cut_gray-true.png",
+    "sha256": "b6ceda26e5b526a86017090a31061d2535509e765cb9611ab9190878d2643219"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-D1440_case-C00_pose-SE_count-0_wall-uncut.png",
+    "sha256": "b20b57934e51a293e5441ee5067d6250bc5db8f0e8940bf84c4aac9f2ad039c6"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-D1440_case-C00_pose-SW_count-0_wall-cut.png",
+    "sha256": "999393e73b8e66c184c6a298b5866f7a1da15866e763474c9f6233eaa8d19011"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-D1440_case-C00_pose-SW_count-0_wall-cut_gray-true.png",
+    "sha256": "fcb098d81f998ea2293941b79f95b436e21d4219eb4981022984723cd39581cc"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-D1440_case-C00_pose-SW_count-0_wall-uncut.png",
+    "sha256": "c7b92b0f2c569c8682467a409b0df5b17eeae8c264bcd8b57d1d65738934ca4d"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-D1440_case-C00_pose-turn_count-0_wall-cut.png",
+    "sha256": "75558f068786ebc2d733223500d413394a3ac1e261e89a29a67d052c5603df7b"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-D1440_case-C00_pose-turn_count-0_wall-cut_gray-true.png",
+    "sha256": "a8146aac2fad08d1f808eb8081faf5d676cfb9157de9c58070acec6c1030b3e4"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-D1440_case-C00_pose-turn_count-0_wall-uncut.png",
+    "sha256": "bcbaa3b4c0247ed84099bbddf968a07a3a205722bcc60e54f81f16f13f39f496"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-D1920_case-C00_pose-gate_count-0_wall-cut.png",
+    "sha256": "932619ce0a6d74f4447fecb5a741acc7eaf2b53dfbcd22d8675ee93755604056"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-D1920_case-C00_pose-gate_count-0_wall-uncut.png",
+    "sha256": "86c9da20b61832ae7359ac95b9f685b6b1b97af5b03e79212e8e080afec8134f"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-D1920_case-C00_pose-NW_count-0_wall-cut.png",
+    "sha256": "385156b1b67c6b7a126227dae4635c626d05a57c15a9992b5e46cfcffb75a0ab"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-D1920_case-C00_pose-NW_count-0_wall-uncut.png",
+    "sha256": "66b7133c5967de4c502e5ab9de272f0c11213412da874412c249e0e821f0b3f7"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-D1920_case-C00_pose-SE_count-0_wall-cut.png",
+    "sha256": "1ae7a737d02007676ec299276b7791c278c1069fe6138915319265b9dc22bd4c"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-D1920_case-C00_pose-SE_count-0_wall-uncut.png",
+    "sha256": "d2acb333551fd54b8d8587cc33125cde59cea37e8bbfb69f0feda6fe96ec570d"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-D1920_case-C00_pose-SW_count-0_wall-cut.png",
+    "sha256": "3602e31ee90454eecb7361e4afa6ba8c913560134d6d03405f3ca5cf14f1b160"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-D1920_case-C00_pose-SW_count-0_wall-uncut.png",
+    "sha256": "96e7724d71e60d688d07589498254198db73c7ba7b0c67fe5f7b5232045adb77"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-D1920_case-C00_pose-turn_count-0_wall-cut.png",
+    "sha256": "657c8c2e5569f1303b95b219b91edbb2bb46a9bb8e0493ff9d92cdb932d55871"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-D1920_case-C00_pose-turn_count-0_wall-uncut.png",
+    "sha256": "7c271936916e6ce1d158d3fd516fa19c3857481382d43b980886bce0bfc3bdd5"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-L844-safe_case-C00_pose-gate_count-0_wall-cut.png",
+    "sha256": "8507ec8ea649e7c56de151c1879ee3a8a0daab72ec1f0488a6ca188be7a7dc17"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-L844-safe_case-C00_pose-gate_count-0_wall-uncut.png",
+    "sha256": "253ded4ba8fe34fe459ffed6fc58c92eb8efff0c8688136af35a050a61c4470d"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-L844-safe_case-C00_pose-NW_count-0_wall-cut.png",
+    "sha256": "7725a7bfe9bdccefbab7c338ca34533ff3eda5be7eb35c4ceb6d6db1616993f2"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-L844-safe_case-C00_pose-NW_count-0_wall-uncut.png",
+    "sha256": "b1250baf73adf34e596b19842a7663fa1cd6a1fbfb8481855650bb9b449aa83e"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-L844-safe_case-C00_pose-SE_count-0_wall-cut.png",
+    "sha256": "5c3c4497d4b5b22f7d181da7e8f495bfa741156756751bda501b6fc32abd4678"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-L844-safe_case-C00_pose-SE_count-0_wall-uncut.png",
+    "sha256": "5fec2bb2aceec4de23a269f6cdcc8cb878d83834c82974ae316e0249ab72bf48"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-L844-safe_case-C00_pose-SW_count-0_wall-cut.png",
+    "sha256": "3f595a2f147bca5af7af41e9509a8d258e5f38ee3b3719fdc26114005c74dc5f"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-L844-safe_case-C00_pose-SW_count-0_wall-uncut.png",
+    "sha256": "af9caf5ec8a74bf47474715acc7e16bed9037ee947c279d945182b339d690327"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-L844-safe_case-C00_pose-turn_count-0_wall-cut.png",
+    "sha256": "2c658b76a3aebf8f3cf672394af8553f2c628032a1a6649488f227d32c404e81"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-L844-safe_case-C00_pose-turn_count-0_wall-uncut.png",
+    "sha256": "588821b9627b03bfbc20322bbd60e811e5d27b18243ab11137e2333af670531f"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-L844_case-C00_pose-gate_count-0_wall-cut.png",
+    "sha256": "71ca422ba8e892228ac99ab66d613d83193c1aa61766f1cedeedf4be86451961"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-L844_case-C00_pose-gate_count-0_wall-uncut.png",
+    "sha256": "bbc011417f0a17417b514edd1934364a00455ed67063512663ccf45a23e9f316"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-L844_case-C00_pose-NW_count-0_wall-cut.png",
+    "sha256": "0bc8c22f1d2166be2989c80d5c2dc16dddc9511ce1496e4875f17e4ba30fe2ad"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-L844_case-C00_pose-NW_count-0_wall-uncut.png",
+    "sha256": "48c04cf34a1ae906521ae26f2a01ca0e6787f7f9c4ae204fd59917df66cec857"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-L844_case-C00_pose-SE_count-0_wall-cut.png",
+    "sha256": "85e8a027d47215343b7dc209760ef4fa61aa6feb70b2c1f9702821bd80f59722"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-L844_case-C00_pose-SE_count-0_wall-uncut.png",
+    "sha256": "409cf911918ef76eceab5c0421778450c120be71ecbdd6e3e19d34145304dd53"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-L844_case-C00_pose-SW_count-0_wall-cut.png",
+    "sha256": "4727ad51dc51de96cc56778bb8bffe6b3a220d694de833357bd8ce6c22969e3a"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-L844_case-C00_pose-SW_count-0_wall-uncut.png",
+    "sha256": "ead39b82697cd0e41509959015639afd4313f626d500f66a22d1f7175edaeeff"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-L844_case-C00_pose-turn_count-0_wall-cut.png",
+    "sha256": "9640541379edac69fe7512fb7f662cc87e9d8647dd9654e1b108874941a87b61"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-L844_case-C00_pose-turn_count-0_wall-uncut.png",
+    "sha256": "0fd17ee9e9589e7b20c36fffed730af0f4d378414ce9300422a7464e2dcdb8cc"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M320_case-C00_pose-gate_count-0_wall-cut.png",
+    "sha256": "57a921c91c75b34b818976083cd8b324ba79c1a183a6ca261c4a4df0ffa84f2b"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M320_case-C00_pose-gate_count-0_wall-uncut.png",
+    "sha256": "5be9a78c89b380be9f99c0b0b4edaa438ee1b88dc67080f57d3f349477fb1f4d"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M320_case-C00_pose-NW_count-0_wall-cut.png",
+    "sha256": "0975362919c3995f6b0b91429f012da8eb8763521ec5f4dcbe58264237673ba4"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M320_case-C00_pose-NW_count-0_wall-uncut.png",
+    "sha256": "6184070a2728ef7e9ce2c6f38a38e0260ee726352bfb47725f46ceb1938864ef"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M320_case-C00_pose-SE_count-0_wall-cut.png",
+    "sha256": "eb9e3b048ed58a6cb42be4acf72a05759e6d2a1e4a9b34322be356b384190ad9"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M320_case-C00_pose-SE_count-0_wall-uncut.png",
+    "sha256": "a7ed464de8c5d30234fed98b3eed431ce8fabf9d468eec3e47a117cf5313c6bc"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M320_case-C00_pose-SW_count-0_wall-cut.png",
+    "sha256": "d8c9ccd525237a95a2bccbd4b575b761282f324539b8b578755808c187a86393"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M320_case-C00_pose-SW_count-0_wall-uncut.png",
+    "sha256": "caecb002f367522b23b8e526028fe844488d8286b6a0247649b0041bc51e981b"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M320_case-C00_pose-turn_count-0_wall-cut.png",
+    "sha256": "874179e014011cecbd9efcc6e5dcab611fe14f941f2bdd1688647fa020001aa3"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M320_case-C00_pose-turn_count-0_wall-uncut.png",
+    "sha256": "5fcce0bcb3de3e20eac0e9fb551afd89a38440bfdafe60b043ae24b3975e5d43"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M390-safe_case-C00_pose-gate_count-0_wall-cut.png",
+    "sha256": "d3d5ce7d8a8b3395e651de2d2961d32e049ba91ec56e05847d264db934c7a90a"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M390-safe_case-C00_pose-gate_count-0_wall-uncut.png",
+    "sha256": "daf92deb4e29f4fe1b6127c8aca8c6de12a7d0c59818dd24041a4f1e01d41b0e"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M390-safe_case-C00_pose-NW_count-0_wall-cut.png",
+    "sha256": "c73c547eabef355688da500571c18bd8b4a8f9935f48a5b5c3eecdb1cd5f6ff4"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M390-safe_case-C00_pose-NW_count-0_wall-uncut.png",
+    "sha256": "010fec13690e36362143ac78007f18ae862a10341f40629da97ba6f64c133bbb"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M390-safe_case-C00_pose-SE_count-0_wall-cut.png",
+    "sha256": "57f032002c6e2f8b8d0de7c9c458cf08993f790823d66399e7d9f7c4f76ef829"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M390-safe_case-C00_pose-SE_count-0_wall-uncut.png",
+    "sha256": "36dc0d50ec49b1de9562c99d52c54f54dfbd91e2d86fb7e221426c3060727061"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M390-safe_case-C00_pose-SW_count-0_wall-cut.png",
+    "sha256": "7af1aa180c9a8f7d426c29ffa67776fdd306a491df35d587c08b91f2bb7b6a0c"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M390-safe_case-C00_pose-SW_count-0_wall-uncut.png",
+    "sha256": "65911ddc6c9a60907dc94f709b240bc29959e3f92fa2ee6978cc228e7aa53e5e"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M390-safe_case-C00_pose-turn_count-0_wall-cut.png",
+    "sha256": "a741299e6dbdcfed4a81a38187a155a64416ffe7e8fa5a4433c384c7097ff879"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M390-safe_case-C00_pose-turn_count-0_wall-uncut.png",
+    "sha256": "80a9c60d50c8e06d9da3ff9ce3f176ceeb5d5b748e5c1a2c9318e199e322352e"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M390_case-C00_pose-gate_count-0_wall-cut.png",
+    "sha256": "ec8a182c4fe4613659bbbc1bd6e7b44d2747198568c9b90a35c9d74e4475ef38"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M390_case-C00_pose-gate_count-0_wall-cut_gray-true.png",
+    "sha256": "a37dd67d5d38cd0189cd0c4a37603b43c663ca5b4ab48707da3a2b0dfa11eeab"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M390_case-C00_pose-gate_count-0_wall-uncut.png",
+    "sha256": "28a84ac3b515c4f8a33f6bc688eb89900dd7ee70f1ce238ab22560f593f030cc"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M390_case-C00_pose-NW_count-0_wall-cut.png",
+    "sha256": "99d15be299f74256f1a20c54cd9c376f7199ebf55886d19248d472a4e514c97e"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M390_case-C00_pose-NW_count-0_wall-cut_gray-true.png",
+    "sha256": "ee08c787f8a2f97d49bb654fca33a7c52f8cbce7e27adad0236240c657d8cd16"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M390_case-C00_pose-NW_count-0_wall-uncut.png",
+    "sha256": "30f75d8ec40fa6776f8187a5455e47a25be8de18a62005bd76546b3aaa07cbbf"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M390_case-C00_pose-SE_count-0_wall-cut.png",
+    "sha256": "7c8841ca6481f9c47879d95447bc7896c73aee608f15d272d89047b446454c5f"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M390_case-C00_pose-SE_count-0_wall-cut_gray-true.png",
+    "sha256": "3c1c2e06c423e1a05bec0902637e9b47874c79ce9763620ed3c7b40f46ee1080"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M390_case-C00_pose-SE_count-0_wall-uncut.png",
+    "sha256": "4de2cbba7d71f244a622521c8ae0e7cdcae1c9795fe488497b8491e6c8675c35"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M390_case-C00_pose-SW_count-0_wall-cut.png",
+    "sha256": "9c43504c4f1d408b7402afb9f21dab6cd88530508b0732a881deb1a549414114"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M390_case-C00_pose-SW_count-0_wall-cut_gray-true.png",
+    "sha256": "49ae6de0dfb08c5f7e098600d0326fa0785cf87e5691404fd4ef00261de03c49"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M390_case-C00_pose-SW_count-0_wall-uncut.png",
+    "sha256": "c6998e8ea2df78e62a096e6d9cb8593740a0f8b552dcb0ca9c55d67cb50f47ae"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M390_case-C00_pose-turn_count-0_wall-cut.png",
+    "sha256": "c932badaca7e7a34e527711a2f75216f190e2c104a4eceafd5f72799bf974e36"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M390_case-C00_pose-turn_count-0_wall-cut_gray-true.png",
+    "sha256": "77e1da3b3b3c84c47192f5d150c297039587207b75f6b2fd3f9cd0bc925a33ad"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-M390_case-C00_pose-turn_count-0_wall-uncut.png",
+    "sha256": "65acc3b75ac7cc8a433bf93cd2fa117cfbc3b43c8a1df70a7c79c8c21c5f2225"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-T768_case-C00_pose-gate_count-0_wall-cut.png",
+    "sha256": "0ae7826d0829dfb44b68a84928fdbced4f6f83518a5fd3c2ccaf049af015465f"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-T768_case-C00_pose-gate_count-0_wall-uncut.png",
+    "sha256": "9a8dbc94a43176d78716fc73dbd5e7845c6bcb975a9dde8f1160a9d25503f9c2"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-T768_case-C00_pose-NW_count-0_wall-cut.png",
+    "sha256": "381622f703d75a3c023571536d9d61faf5489082100b50ad77c5cb109fdfb6e5"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-T768_case-C00_pose-NW_count-0_wall-uncut.png",
+    "sha256": "9fb8854949263c53abd835078e43fcdd1fe66d8fe1fe9c9b7e60abe466fa4b43"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-T768_case-C00_pose-SE_count-0_wall-cut.png",
+    "sha256": "b938bc12833f8834329bf4d7181b611753688fc798eebfed398131ea2de1fc63"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-T768_case-C00_pose-SE_count-0_wall-uncut.png",
+    "sha256": "56cd7d1e74a6b8ab68785701eac44ac2c18973acc9dbd8b9137395519e38f6ea"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-T768_case-C00_pose-SW_count-0_wall-cut.png",
+    "sha256": "a7f564df6b387a94a36427d31e5416303d171e5e5c2da95aa546063e03d7447a"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-T768_case-C00_pose-SW_count-0_wall-uncut.png",
+    "sha256": "4ed92f12faff3b21cd21e1c1b8dfd0c98815b55d8f195d49d91e0f9bf2e6dd18"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-T768_case-C00_pose-turn_count-0_wall-cut.png",
+    "sha256": "7f3eb961709a470bb8b7f0f80b395ae4d82cfdf907b33dbb6a6623bdfef321e0"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/mockups/id-T768_case-C00_pose-turn_count-0_wall-uncut.png",
+    "sha256": "e4ac7d577424940a3c85ecad247555fb57a5b937295ccecdcb04cddd3f2cd203"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/package-v6.mjs",
+    "sha256": "ed88dc65925e038ba3bbe1ba02a331aaf04b027ad5c50ce449888af91c9f24f4"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/planes-boss-south.html",
+    "sha256": "89b1356da04f784592a1e1704c1a306cc4ba066e75a5b8b1fe0cf9fa7d2d9ad9"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/planes-boss-south.png",
+    "sha256": "440528f82ece67b84a02baf2dfb914eafe98581dfc14a00a196bb48e4d8402b4"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/planes-gate.html",
+    "sha256": "554889f636b3c315187b1777587d229345bd0df4440a7e9a402ed46c5178bce3"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/planes-gate.png",
+    "sha256": "327cf2d8e79f0e224b4de46d783a6eab282f4f73e0346c257dcd5277dd65129d"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/planes-northwest.html",
+    "sha256": "1c5e24c9ab379cf14d0fb51386fd89f7f9c6a5aa7a91e83d0cdc2d964a5a99c7"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/planes-northwest.png",
+    "sha256": "ca47b880ad2550cdd0f03aa5c212603a2f026d88d483a492fe31afe709a6c6c9"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/planes-turn.html",
+    "sha256": "e1d7704d52121b5d7baa4c1bd5815db9084399a0cddc40a4d3d8a1112b38852a"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/planes-turn.png",
+    "sha256": "f66f8abe9b0e4f7d1017798f542d36b2b183f3307b081e15ff4c2ce1fa2590f3"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/planes-v6.mjs",
+    "sha256": "02a6cc6b4e0ef0d2db292c1b3ca52d3e33b7022f1418e829441fef3c0eaa0d90"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/prepare-v6.mjs",
+    "sha256": "16060091be192a84e7765b26506eed486ab979773ed38daa19b04e08274e60e4"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/protected-v6.json",
+    "sha256": "2d04f751d44323c8d1400f780de6ae64bb85f3ae3ecf04cb0d4881bb66f9961e"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/README.md",
+    "sha256": "5b3588f7cc9f16f663c7ae9d212694c184d4cfcd5cbf64e8f1e667f40b9d9fb0"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/registration-v6.json",
+    "sha256": "ebb0ad4c712c9570b99e5866daa5a3d706e2789f5bdb831a75ed015a81899cf2"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/scene.html",
+    "sha256": "66fe314a87bccb621aeaed08ade5b194f29414a6852358486d6f6d87db219d99"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/source/boss-south-guide.html",
+    "sha256": "7326b20920631b34124218922c101ed42ff69c52930bb9015ff71ae6af3c84fc"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/source/boss-south-guide.png",
+    "sha256": "2c4f70b467dc1c5a9f7967ac017bfce8f0da5a823ec427704df55c85354e0cfe"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/source/boss-south-guide.svg",
+    "sha256": "3f7beb6d56d97c29c16cff7e438b053155415267df076d681a8772d4e70aa682"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/source/boss-south-wall-v6.png",
+    "sha256": "74da159f41dafa2736eab7f61ad14157c0b6baf384dd472edc31aaa5fd457880"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/source/gate-guide.html",
+    "sha256": "07a0643cb9d7c0dcdf68a3224ad039f25d06c48f44439fc5b9093a050fe4d536"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/source/gate-guide.png",
+    "sha256": "8af4aba5a8c18e8044882ca7717e271e688fcb7a12a28e515cea12d3ebcd0edc"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/source/gate-guide.svg",
+    "sha256": "d42d6d30fe79f211f2d3f2d18e64d218fde9c7b2048a0a184f5e8800d3ee5cfe"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/source/gate-wall-v6.png",
+    "sha256": "c7ac8721d3ad5a1bbab9833488bd5cba323faaf84e2d2826ddfabdbee21d0cd8"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/source/gate-wall-v6b.png",
+    "sha256": "242de30f28d3cd4d7738d3fc6ea785e9892902f51361655e220eb754de61b9ec"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/source/northwest-guide.html",
+    "sha256": "f3a92a024e01711a25a5ee27f543bc72a4e19ccedce4bc1dfc88827ee04196be"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/source/northwest-guide.png",
+    "sha256": "7d02ab777aad3d0b351d69c7c5e0b05356c00acee608e7513e58affb504dee5f"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/source/northwest-guide.svg",
+    "sha256": "f76433966d596a019147fa27b961494e2778b167c7abfb2f2a1477be2aa97eaa"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/source/northwest-wall-v6.png",
+    "sha256": "c55424f3eebacbb5f58d4c9fe8985d5065a59c76b02bb3cf5c752fc09061ba66"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/source/northwest-wall-v6b.png",
+    "sha256": "4777d948a0d372594bdd71ca3b6fe8c8f8b4e9c5c4130cf52eb81ef607686ac6"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/source/PROMPT_boss-south.txt",
+    "sha256": "50d3341d871ac80f5f628d380f751368d081888799d1ef879017f39a87ccd5b9"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/source/PROMPT_gate.txt",
+    "sha256": "82f5992146b233ae5ff728a1206667386129cfa220f980b9aa41d8c4bd56e5ce"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/source/PROMPT_gate_B.txt",
+    "sha256": "8ff253c2f4aa9df5cc412a81e0f3d0ec3afcfae11ccc766abc9f74d56deb733c"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/source/PROMPT_northwest.txt",
+    "sha256": "b424dc440c757edfc5a4daa1c7550d90ff19270f46537397a3ead4f88bc0606b"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/source/PROMPT_northwest_B.txt",
+    "sha256": "0db38e052683b0d97100aa006b368fa18e56fcfd5ee0e07c5cb6969f2d48c5ea"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/source/PROMPT_turn.txt",
+    "sha256": "15936be3bca89abe6c835d608076e83018e7746a578d7936f55ba4b1aa73573c"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/source/turn-guide.html",
+    "sha256": "d244a89a6d76cbd126d5aa7bd73c7a2b37a6425c1bb3533b5820ccb42457c8a6"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/source/turn-guide.png",
+    "sha256": "e3765945ed175caada4cda38502a5a3a3807ba2b68cd9e41279a9781aac2d3b7"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/source/turn-guide.svg",
+    "sha256": "0be14fdbe55d0c6a8de0e475f24a649a6f3d2752bbc348886873135e8a55b104"
+  },
+  {
+    "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v6/source/turn-wall-v6.png",
+    "sha256": "85ee52087d543018870ba8875f4a14ca9e6e81d6be76efd225e2f37cd8cd7349"
+  }
+]

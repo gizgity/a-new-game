@@ -1,0 +1,208 @@
+{
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/157.0.8103.80",
+    "revision": "@5cb0fce6746acfc926045c45b23d811d479c49b9",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "jsVersion": "15.7.112.43"
+  },
+  "seed": 808,
+  "rewardSeed": 42,
+  "checks": {
+    "desktop": {
+      "ready": {
+        "preview": [
+          {
+            "slot": 0,
+            "result": {
+              "point": {
+                "x": 1408,
+                "y": 143.36
+              },
+              "valid": true
+            }
+          }
+        ],
+        "cast": null,
+        "tick": 13,
+        "stone": false,
+        "cancel": false,
+        "point": {
+          "x": 1408,
+          "y": 128
+        },
+        "aux": []
+      },
+      "grey": {
+        "preview": [],
+        "cast": {
+          "kind": "auxRecovery",
+          "due": 41
+        },
+        "tick": 39,
+        "stone": true,
+        "cancel": false,
+        "point": {
+          "x": 1408,
+          "y": 128
+        },
+        "aux": [
+          {
+            "slot": 0,
+            "id": "A5",
+            "point": {
+              "x": 1408,
+              "y": 143.36
+            }
+          }
+        ]
+      },
+      "held": {
+        "preview": [],
+        "cast": null,
+        "tick": 450,
+        "stone": false,
+        "cancel": false,
+        "point": {
+          "x": 1408,
+          "y": 128
+        },
+        "aux": [
+          {
+            "slot": 0,
+            "id": "A5",
+            "point": {
+              "x": 1408,
+              "y": 143.36
+            }
+          }
+        ]
+      },
+      "fresh": {
+        "preview": [
+          {
+            "slot": 0,
+            "result": {
+              "point": {
+                "x": 1408,
+                "y": 143.36
+              },
+              "valid": true
+            }
+          }
+        ],
+        "cast": null,
+        "tick": 450,
+        "stone": false,
+        "cancel": false,
+        "point": {
+          "x": 1408,
+          "y": 128
+        },
+        "aux": [
+          {
+            "slot": 0,
+            "id": "A5",
+            "point": {
+              "x": 1408,
+              "y": 143.36
+            }
+          }
+        ]
+      },
+      "accepted": [
+        {
+          "slot": 0,
+          "id": "A5",
+          "point": {
+            "x": 1408,
+            "y": 143.36
+          }
+        },
+        {
+          "slot": 0,
+          "id": "A5",
+          "point": {
+            "x": 1408,
+            "y": 143.36
+          }
+        }
+      ]
+    },
+    "touch": {
+      "blocked": {
+        "preview": [],
+        "cast": {
+          "kind": "auxRecovery",
+          "due": 36
+        },
+        "tick": 28,
+        "stone": true,
+        "cancel": false,
+        "point": {
+          "x": 1408,
+          "y": 128
+        },
+        "aux": [
+          {
+            "slot": 0,
+            "id": "A5",
+            "point": {
+              "x": 1408,
+              "y": 320
+            }
+          }
+        ]
+      }
+    },
+    "body": {
+      "diagnostic": true,
+      "configured": {
+        "from": {
+          "x": 1408,
+          "y": 128
+        },
+        "body": {
+          "x": 1408,
+          "y": 184
+        },
+        "radius": 20,
+        "id": 1
+      },
+      "stopped": {
+        "preview": [],
+        "cast": null,
+        "tick": 32,
+        "stone": false,
+        "cancel": false,
+        "point": {
+          "x": 1408,
+          "y": 147.99
+        },
+        "aux": []
+      },
+      "crossed": {
+        "preview": [],
+        "cast": null,
+        "tick": 51,
+        "stone": false,
+        "cancel": false,
+        "point": {
+          "x": 1408,
+          "y": 313.646666666666
+        },
+        "aux": []
+      }
+    }
+  },
+  "preview": {
+    "url": "http://192.168.1.4:4173/a-new-game/?playtest=dungeon-p2&lang=vi&v=body-vfx",
+    "phase": "playing",
+    "bundles": [
+      "dungeonFixture-Czu7Uw-i.js",
+      "dungeonFixture-DND9rrTC.css",
+      "dungeonActionFixture-C9Kqje82.js",
+      "dungeonActionFixture-CIC2XBBJ.css"
+    ]
+  }
+}

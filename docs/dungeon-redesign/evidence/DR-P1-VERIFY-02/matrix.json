@@ -1,0 +1,3346 @@
+[
+  {
+    "id": "M320",
+    "width": 320,
+    "height": 720,
+    "touch": true,
+    "safe": false,
+    "state": {
+      "phase": "playing",
+      "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+      "token": "p1-session-1",
+      "gate": "locked",
+      "known": 208,
+      "bossDiscovered": false,
+      "maskVersion": 0,
+      "player": {
+        "x": 1408,
+        "y": 128
+      },
+      "angle": 1.5707963267948966,
+      "aim": null,
+      "playRect": {
+        "x": 8,
+        "y": 196,
+        "width": 304,
+        "height": 364
+      },
+      "zoom": 0.59375,
+      "center": {
+        "x": 1408,
+        "y": 128
+      },
+      "counts": {
+        "visibleSprites": 41,
+        "chunks": 12,
+        "regionalPieces": 25,
+        "chunkTextures": 13
+      },
+      "lastError": ""
+    },
+    "layout": {
+      "canvas": {
+        "x": 8,
+        "y": 196,
+        "width": 304,
+        "height": 364,
+        "top": 196,
+        "right": 312,
+        "bottom": 560,
+        "left": 8
+      },
+      "map": {
+        "x": 192,
+        "y": 68,
+        "width": 112,
+        "height": 112,
+        "top": 68,
+        "right": 304,
+        "bottom": 180,
+        "left": 192
+      },
+      "blocks": [
+        {
+          "x": 168.203125,
+          "y": 8,
+          "width": 47.796875,
+          "height": 44,
+          "top": 8,
+          "right": 216,
+          "bottom": 52,
+          "left": 168.203125
+        },
+        {
+          "x": 220,
+          "y": 8,
+          "width": 44,
+          "height": 44,
+          "top": 8,
+          "right": 264,
+          "bottom": 52,
+          "left": 220
+        },
+        {
+          "x": 268,
+          "y": 8,
+          "width": 44,
+          "height": 44,
+          "top": 8,
+          "right": 312,
+          "bottom": 52,
+          "left": 268
+        }
+      ],
+      "locale": "vi",
+      "passive": "none",
+      "clip": false
+    },
+    "placements": [
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "center",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 196,
+          "width": 304,
+          "height": 364
+        },
+        "zoom": 0.59375,
+        "player": {
+          "x": 1408,
+          "y": 640
+        },
+        "diagnosticMemberSubset": 98,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 98,
+          "chunks": 15,
+          "regionalPieces": 25,
+          "chunkTextures": 24
+        },
+        "visible": {
+          "x": 1152,
+          "y": 231.29824561403507,
+          "width": 512,
+          "height": 817.4035087719299
+        },
+        "roundtrip": {
+          "x": 1491.7,
+          "y": 586.8699999999999
+        },
+        "file": "M320-center.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "wall",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 196,
+          "width": 304,
+          "height": 364
+        },
+        "zoom": 0.59375,
+        "player": {
+          "x": 1640,
+          "y": 640
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 15,
+          "regionalPieces": 25,
+          "chunkTextures": 16
+        },
+        "visible": {
+          "x": 1384,
+          "y": 231.29824561403507,
+          "width": 512,
+          "height": 817.4035087719299
+        },
+        "roundtrip": {
+          "x": 1723.7,
+          "y": 586.8699999999999
+        },
+        "file": "M320-wall.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "gate",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 196,
+          "width": 304,
+          "height": 364
+        },
+        "zoom": 0.59375,
+        "player": {
+          "x": 1408,
+          "y": 4864
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 12,
+          "regionalPieces": 25,
+          "chunkTextures": 22
+        },
+        "visible": {
+          "x": 1152,
+          "y": 4455.298245614035,
+          "width": 512,
+          "height": 817.4035087719299
+        },
+        "roundtrip": {
+          "x": 1491.7,
+          "y": 4810.87
+        },
+        "file": "M320-gate.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "NW",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 196,
+          "width": 304,
+          "height": 364
+        },
+        "zoom": 0.59375,
+        "player": {
+          "x": 1176,
+          "y": 536
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 15,
+          "regionalPieces": 25,
+          "chunkTextures": 16
+        },
+        "visible": {
+          "x": 920,
+          "y": 127.29824561403507,
+          "width": 512,
+          "height": 817.4035087719299
+        },
+        "roundtrip": {
+          "x": 1259.7,
+          "y": 482.86999999999995
+        },
+        "file": "M320-NW.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "NE",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 196,
+          "width": 304,
+          "height": 364
+        },
+        "zoom": 0.59375,
+        "player": {
+          "x": 1480,
+          "y": 152
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 12,
+          "regionalPieces": 25,
+          "chunkTextures": 13
+        },
+        "visible": {
+          "x": 1224,
+          "y": -256.70175438596493,
+          "width": 512,
+          "height": 817.4035087719299
+        },
+        "roundtrip": {
+          "x": 1563.7,
+          "y": 98.86999999999995
+        },
+        "file": "M320-NE.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "SW",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 196,
+          "width": 304,
+          "height": 364
+        },
+        "zoom": 0.59375,
+        "player": {
+          "x": 1112,
+          "y": 5368
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 12,
+          "regionalPieces": 25,
+          "chunkTextures": 11
+        },
+        "visible": {
+          "x": 856,
+          "y": 4959.298245614035,
+          "width": 512,
+          "height": 817.4035087719299
+        },
+        "roundtrip": {
+          "x": 1195.7,
+          "y": 5314.87
+        },
+        "file": "M320-SW.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "SE",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 196,
+          "width": 304,
+          "height": 364
+        },
+        "zoom": 0.59375,
+        "player": {
+          "x": 1640,
+          "y": 5464
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 12,
+          "regionalPieces": 25,
+          "chunkTextures": 11
+        },
+        "visible": {
+          "x": 1384,
+          "y": 5055.298245614035,
+          "width": 512,
+          "height": 817.4035087719299
+        },
+        "roundtrip": {
+          "x": 1723.7,
+          "y": 5410.87
+        },
+        "file": "M320-SE.png"
+      }
+    ],
+    "cleaned": {
+      "children": 0,
+      "chunkTextures": 0
+    }
+  },
+  {
+    "id": "M390",
+    "width": 390,
+    "height": 844,
+    "touch": true,
+    "safe": false,
+    "state": {
+      "phase": "playing",
+      "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+      "token": "p1-session-1",
+      "gate": "locked",
+      "known": 208,
+      "bossDiscovered": false,
+      "maskVersion": 0,
+      "player": {
+        "x": 1408,
+        "y": 128
+      },
+      "angle": 1.5707963267948966,
+      "aim": null,
+      "playRect": {
+        "x": 8,
+        "y": 196,
+        "width": 374,
+        "height": 488
+      },
+      "zoom": 0.73046875,
+      "center": {
+        "x": 1408,
+        "y": 128
+      },
+      "counts": {
+        "visibleSprites": 41,
+        "chunks": 12,
+        "regionalPieces": 25,
+        "chunkTextures": 13
+      },
+      "lastError": ""
+    },
+    "layout": {
+      "canvas": {
+        "x": 8,
+        "y": 196,
+        "width": 374,
+        "height": 488,
+        "top": 196,
+        "right": 382,
+        "bottom": 684,
+        "left": 8
+      },
+      "map": {
+        "x": 262,
+        "y": 68,
+        "width": 112,
+        "height": 112,
+        "top": 68,
+        "right": 374,
+        "bottom": 180,
+        "left": 262
+      },
+      "blocks": [
+        {
+          "x": 238.203125,
+          "y": 8,
+          "width": 47.796875,
+          "height": 44,
+          "top": 8,
+          "right": 286,
+          "bottom": 52,
+          "left": 238.203125
+        },
+        {
+          "x": 290,
+          "y": 8,
+          "width": 44,
+          "height": 44,
+          "top": 8,
+          "right": 334,
+          "bottom": 52,
+          "left": 290
+        },
+        {
+          "x": 338,
+          "y": 8,
+          "width": 44,
+          "height": 44,
+          "top": 8,
+          "right": 382,
+          "bottom": 52,
+          "left": 338
+        }
+      ],
+      "locale": "vi",
+      "passive": "none",
+      "clip": false
+    },
+    "placements": [
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "center",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 196,
+          "width": 374,
+          "height": 488
+        },
+        "zoom": 0.73046875,
+        "player": {
+          "x": 1408,
+          "y": 640
+        },
+        "diagnosticMemberSubset": 98,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 98,
+          "chunks": 15,
+          "regionalPieces": 25,
+          "chunkTextures": 24
+        },
+        "visible": {
+          "x": 1152,
+          "y": 194.62388591800357,
+          "width": 512,
+          "height": 890.7522281639929
+        },
+        "roundtrip": {
+          "x": 1491.7,
+          "y": 586.87
+        },
+        "file": "M390-center.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "wall",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 196,
+          "width": 374,
+          "height": 488
+        },
+        "zoom": 0.73046875,
+        "player": {
+          "x": 1640,
+          "y": 640
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 15,
+          "regionalPieces": 25,
+          "chunkTextures": 16
+        },
+        "visible": {
+          "x": 1384,
+          "y": 194.62388591800357,
+          "width": 512,
+          "height": 890.7522281639929
+        },
+        "roundtrip": {
+          "x": 1723.7,
+          "y": 586.87
+        },
+        "file": "M390-wall.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "gate",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 196,
+          "width": 374,
+          "height": 488
+        },
+        "zoom": 0.73046875,
+        "player": {
+          "x": 1408,
+          "y": 4864
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 15,
+          "regionalPieces": 25,
+          "chunkTextures": 28
+        },
+        "visible": {
+          "x": 1152,
+          "y": 4418.623885918004,
+          "width": 512,
+          "height": 890.7522281639929
+        },
+        "roundtrip": {
+          "x": 1491.7,
+          "y": 4810.87
+        },
+        "file": "M390-gate.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "NW",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 196,
+          "width": 374,
+          "height": 488
+        },
+        "zoom": 0.73046875,
+        "player": {
+          "x": 1176,
+          "y": 536
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 15,
+          "regionalPieces": 25,
+          "chunkTextures": 16
+        },
+        "visible": {
+          "x": 920,
+          "y": 90.62388591800357,
+          "width": 512,
+          "height": 890.7522281639929
+        },
+        "roundtrip": {
+          "x": 1259.7,
+          "y": 482.87
+        },
+        "file": "M390-NW.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "NE",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 196,
+          "width": 374,
+          "height": 488
+        },
+        "zoom": 0.73046875,
+        "player": {
+          "x": 1480,
+          "y": 152
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 12,
+          "regionalPieces": 25,
+          "chunkTextures": 13
+        },
+        "visible": {
+          "x": 1224,
+          "y": -293.37611408199643,
+          "width": 512,
+          "height": 890.7522281639929
+        },
+        "roundtrip": {
+          "x": 1563.7,
+          "y": 98.87
+        },
+        "file": "M390-NE.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "SW",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 196,
+          "width": 374,
+          "height": 488
+        },
+        "zoom": 0.73046875,
+        "player": {
+          "x": 1112,
+          "y": 5368
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 12,
+          "regionalPieces": 25,
+          "chunkTextures": 11
+        },
+        "visible": {
+          "x": 856,
+          "y": 4922.623885918004,
+          "width": 512,
+          "height": 890.7522281639929
+        },
+        "roundtrip": {
+          "x": 1195.7,
+          "y": 5314.87
+        },
+        "file": "M390-SW.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "SE",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 196,
+          "width": 374,
+          "height": 488
+        },
+        "zoom": 0.73046875,
+        "player": {
+          "x": 1640,
+          "y": 5464
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 12,
+          "regionalPieces": 25,
+          "chunkTextures": 11
+        },
+        "visible": {
+          "x": 1384,
+          "y": 5018.623885918004,
+          "width": 512,
+          "height": 890.7522281639929
+        },
+        "roundtrip": {
+          "x": 1723.7,
+          "y": 5410.87
+        },
+        "file": "M390-SE.png"
+      }
+    ],
+    "cleaned": {
+      "children": 0,
+      "chunkTextures": 0
+    }
+  },
+  {
+    "id": "L844",
+    "width": 844,
+    "height": 390,
+    "touch": true,
+    "safe": false,
+    "state": {
+      "phase": "playing",
+      "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+      "token": "p1-session-1",
+      "gate": "locked",
+      "known": 208,
+      "bossDiscovered": false,
+      "maskVersion": 0,
+      "player": {
+        "x": 1408,
+        "y": 128
+      },
+      "angle": 1.5707963267948966,
+      "aim": null,
+      "playRect": {
+        "x": 144,
+        "y": 60,
+        "width": 556,
+        "height": 322
+      },
+      "zoom": 0.8385416666666666,
+      "center": {
+        "x": 1408,
+        "y": 128
+      },
+      "counts": {
+        "visibleSprites": 17,
+        "chunks": 9,
+        "regionalPieces": 25,
+        "chunkTextures": 8
+      },
+      "lastError": ""
+    },
+    "layout": {
+      "canvas": {
+        "x": 144,
+        "y": 60,
+        "width": 556,
+        "height": 322,
+        "top": 60,
+        "right": 700,
+        "bottom": 382,
+        "left": 144
+      },
+      "map": {
+        "x": 716,
+        "y": 60,
+        "width": 112,
+        "height": 112,
+        "top": 60,
+        "right": 828,
+        "bottom": 172,
+        "left": 716
+      },
+      "blocks": [
+        {
+          "x": 692.203125,
+          "y": 8,
+          "width": 47.796875,
+          "height": 44,
+          "top": 8,
+          "right": 740,
+          "bottom": 52,
+          "left": 692.203125
+        },
+        {
+          "x": 744,
+          "y": 8,
+          "width": 44,
+          "height": 44,
+          "top": 8,
+          "right": 788,
+          "bottom": 52,
+          "left": 744
+        },
+        {
+          "x": 792,
+          "y": 8,
+          "width": 44,
+          "height": 44,
+          "top": 8,
+          "right": 836,
+          "bottom": 52,
+          "left": 792
+        }
+      ],
+      "locale": "vi",
+      "passive": "none",
+      "clip": false
+    },
+    "placements": [
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "center",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 144,
+          "y": 60,
+          "width": 556,
+          "height": 322
+        },
+        "zoom": 0.8385416666666666,
+        "player": {
+          "x": 1408,
+          "y": 640
+        },
+        "diagnosticMemberSubset": 98,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 98,
+          "chunks": 9,
+          "regionalPieces": 25,
+          "chunkTextures": 17
+        },
+        "visible": {
+          "x": 1076.472049689441,
+          "y": 384,
+          "width": 663.055900621118,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1491.7,
+          "y": 586.87
+        },
+        "file": "L844-center.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "wall",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 144,
+          "y": 60,
+          "width": 556,
+          "height": 322
+        },
+        "zoom": 0.8385416666666666,
+        "player": {
+          "x": 1640,
+          "y": 640
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 9,
+          "regionalPieces": 25,
+          "chunkTextures": 11
+        },
+        "visible": {
+          "x": 1308.472049689441,
+          "y": 384,
+          "width": 663.055900621118,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1723.7,
+          "y": 586.87
+        },
+        "file": "L844-wall.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "gate",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 144,
+          "y": 60,
+          "width": 556,
+          "height": 322
+        },
+        "zoom": 0.8385416666666666,
+        "player": {
+          "x": 1408,
+          "y": 4864
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 9,
+          "regionalPieces": 25,
+          "chunkTextures": 17
+        },
+        "visible": {
+          "x": 1076.472049689441,
+          "y": 4608,
+          "width": 663.055900621118,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1491.7,
+          "y": 4810.87
+        },
+        "file": "L844-gate.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "NW",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 144,
+          "y": 60,
+          "width": 556,
+          "height": 322
+        },
+        "zoom": 0.8385416666666666,
+        "player": {
+          "x": 1176,
+          "y": 536
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 9,
+          "regionalPieces": 25,
+          "chunkTextures": 11
+        },
+        "visible": {
+          "x": 844.4720496894411,
+          "y": 280,
+          "width": 663.055900621118,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1259.7,
+          "y": 482.87
+        },
+        "file": "L844-NW.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "NE",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 144,
+          "y": 60,
+          "width": 556,
+          "height": 322
+        },
+        "zoom": 0.8385416666666666,
+        "player": {
+          "x": 1480,
+          "y": 152
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 12,
+          "regionalPieces": 25,
+          "chunkTextures": 8
+        },
+        "visible": {
+          "x": 1148.472049689441,
+          "y": -104,
+          "width": 663.055900621118,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1563.7,
+          "y": 98.87
+        },
+        "file": "L844-NE.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "SW",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 144,
+          "y": 60,
+          "width": 556,
+          "height": 322
+        },
+        "zoom": 0.8385416666666666,
+        "player": {
+          "x": 1112,
+          "y": 5368
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 12,
+          "regionalPieces": 25,
+          "chunkTextures": 11
+        },
+        "visible": {
+          "x": 780.4720496894411,
+          "y": 5112,
+          "width": 663.055900621118,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1195.7,
+          "y": 5314.87
+        },
+        "file": "L844-SW.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "SE",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 144,
+          "y": 60,
+          "width": 556,
+          "height": 322
+        },
+        "zoom": 0.8385416666666666,
+        "player": {
+          "x": 1640,
+          "y": 5464
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 9,
+          "regionalPieces": 25,
+          "chunkTextures": 7
+        },
+        "visible": {
+          "x": 1308.472049689441,
+          "y": 5208,
+          "width": 663.055900621118,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1723.7,
+          "y": 5410.87
+        },
+        "file": "L844-SE.png"
+      }
+    ],
+    "cleaned": {
+      "children": 0,
+      "chunkTextures": 0
+    }
+  },
+  {
+    "id": "T768",
+    "width": 768,
+    "height": 1024,
+    "touch": true,
+    "safe": false,
+    "state": {
+      "phase": "playing",
+      "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+      "token": "p1-session-1",
+      "gate": "locked",
+      "known": 208,
+      "bossDiscovered": false,
+      "maskVersion": 0,
+      "player": {
+        "x": 1408,
+        "y": 128
+      },
+      "angle": 1.5707963267948966,
+      "aim": null,
+      "playRect": {
+        "x": 8,
+        "y": 196,
+        "width": 752,
+        "height": 668
+      },
+      "zoom": 1.46875,
+      "center": {
+        "x": 1408,
+        "y": 128
+      },
+      "counts": {
+        "visibleSprites": 25,
+        "chunks": 12,
+        "regionalPieces": 25,
+        "chunkTextures": 13
+      },
+      "lastError": ""
+    },
+    "layout": {
+      "canvas": {
+        "x": 8,
+        "y": 196,
+        "width": 752,
+        "height": 668,
+        "top": 196,
+        "right": 760,
+        "bottom": 864,
+        "left": 8
+      },
+      "map": {
+        "x": 640,
+        "y": 68,
+        "width": 112,
+        "height": 112,
+        "top": 68,
+        "right": 752,
+        "bottom": 180,
+        "left": 640
+      },
+      "blocks": [
+        {
+          "x": 616.203125,
+          "y": 8,
+          "width": 47.796875,
+          "height": 44,
+          "top": 8,
+          "right": 664,
+          "bottom": 52,
+          "left": 616.203125
+        },
+        {
+          "x": 668,
+          "y": 8,
+          "width": 44,
+          "height": 44,
+          "top": 8,
+          "right": 712,
+          "bottom": 52,
+          "left": 668
+        },
+        {
+          "x": 716,
+          "y": 8,
+          "width": 44,
+          "height": 44,
+          "top": 8,
+          "right": 760,
+          "bottom": 52,
+          "left": 716
+        }
+      ],
+      "locale": "vi",
+      "passive": "none",
+      "clip": false
+    },
+    "placements": [
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "center",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 196,
+          "width": 752,
+          "height": 668
+        },
+        "zoom": 1.46875,
+        "player": {
+          "x": 1408,
+          "y": 640
+        },
+        "diagnosticMemberSubset": 98,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 98,
+          "chunks": 12,
+          "regionalPieces": 25,
+          "chunkTextures": 22
+        },
+        "visible": {
+          "x": 1152,
+          "y": 336.79432624113474,
+          "width": 512,
+          "height": 606.4113475177305
+        },
+        "roundtrip": {
+          "x": 1491.7,
+          "y": 586.87
+        },
+        "file": "T768-center.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "wall",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 196,
+          "width": 752,
+          "height": 668
+        },
+        "zoom": 1.46875,
+        "player": {
+          "x": 1640,
+          "y": 640
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 12,
+          "regionalPieces": 25,
+          "chunkTextures": 14
+        },
+        "visible": {
+          "x": 1384,
+          "y": 336.79432624113474,
+          "width": 512,
+          "height": 606.4113475177305
+        },
+        "roundtrip": {
+          "x": 1723.7,
+          "y": 586.87
+        },
+        "file": "T768-wall.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "gate",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 196,
+          "width": 752,
+          "height": 668
+        },
+        "zoom": 1.46875,
+        "player": {
+          "x": 1408,
+          "y": 4864
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 12,
+          "regionalPieces": 25,
+          "chunkTextures": 22
+        },
+        "visible": {
+          "x": 1152,
+          "y": 4560.7943262411345,
+          "width": 512,
+          "height": 606.4113475177305
+        },
+        "roundtrip": {
+          "x": 1491.7,
+          "y": 4810.87
+        },
+        "file": "T768-gate.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "NW",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 196,
+          "width": 752,
+          "height": 668
+        },
+        "zoom": 1.46875,
+        "player": {
+          "x": 1176,
+          "y": 536
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 12,
+          "regionalPieces": 25,
+          "chunkTextures": 13
+        },
+        "visible": {
+          "x": 920,
+          "y": 232.79432624113474,
+          "width": 512,
+          "height": 606.4113475177305
+        },
+        "roundtrip": {
+          "x": 1259.7,
+          "y": 482.87
+        },
+        "file": "T768-NW.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "NE",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 196,
+          "width": 752,
+          "height": 668
+        },
+        "zoom": 1.46875,
+        "player": {
+          "x": 1480,
+          "y": 152
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 12,
+          "regionalPieces": 25,
+          "chunkTextures": 13
+        },
+        "visible": {
+          "x": 1224,
+          "y": -151.20567375886526,
+          "width": 512,
+          "height": 606.4113475177305
+        },
+        "roundtrip": {
+          "x": 1563.7,
+          "y": 98.86999999999999
+        },
+        "file": "T768-NE.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "SW",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 196,
+          "width": 752,
+          "height": 668
+        },
+        "zoom": 1.46875,
+        "player": {
+          "x": 1112,
+          "y": 5368
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 12,
+          "regionalPieces": 25,
+          "chunkTextures": 11
+        },
+        "visible": {
+          "x": 856,
+          "y": 5064.7943262411345,
+          "width": 512,
+          "height": 606.4113475177305
+        },
+        "roundtrip": {
+          "x": 1195.7,
+          "y": 5314.87
+        },
+        "file": "T768-SW.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "SE",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 196,
+          "width": 752,
+          "height": 668
+        },
+        "zoom": 1.46875,
+        "player": {
+          "x": 1640,
+          "y": 5464
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 9,
+          "regionalPieces": 25,
+          "chunkTextures": 7
+        },
+        "visible": {
+          "x": 1384,
+          "y": 5160.7943262411345,
+          "width": 512,
+          "height": 606.4113475177305
+        },
+        "roundtrip": {
+          "x": 1723.7,
+          "y": 5410.87
+        },
+        "file": "T768-SE.png"
+      }
+    ],
+    "cleaned": {
+      "children": 0,
+      "chunkTextures": 0
+    }
+  },
+  {
+    "id": "D1440",
+    "width": 1440,
+    "height": 1000,
+    "touch": false,
+    "safe": false,
+    "state": {
+      "phase": "playing",
+      "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+      "token": "p1-session-1",
+      "gate": "locked",
+      "known": 208,
+      "bossDiscovered": false,
+      "maskVersion": 0,
+      "player": {
+        "x": 1408,
+        "y": 128
+      },
+      "angle": 1.5707963267948966,
+      "aim": null,
+      "playRect": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "zoom": 1.90625,
+      "center": {
+        "x": 1408,
+        "y": 128
+      },
+      "counts": {
+        "visibleSprites": 17,
+        "chunks": 9,
+        "regionalPieces": 25,
+        "chunkTextures": 8
+      },
+      "lastError": ""
+    },
+    "layout": {
+      "canvas": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732,
+        "top": 196,
+        "right": 1416,
+        "bottom": 928,
+        "left": 24
+      },
+      "map": {
+        "x": 1296,
+        "y": 68,
+        "width": 112,
+        "height": 112,
+        "top": 68,
+        "right": 1408,
+        "bottom": 180,
+        "left": 1296
+      },
+      "blocks": [
+        {
+          "x": 1271.375,
+          "y": 8,
+          "width": 44.828125,
+          "height": 44,
+          "top": 8,
+          "right": 1316.203125,
+          "bottom": 52,
+          "left": 1271.375
+        },
+        {
+          "x": 1320.203125,
+          "y": 8,
+          "width": 44,
+          "height": 44,
+          "top": 8,
+          "right": 1364.203125,
+          "bottom": 52,
+          "left": 1320.203125
+        },
+        {
+          "x": 1368.203125,
+          "y": 8,
+          "width": 47.796875,
+          "height": 44,
+          "top": 8,
+          "right": 1416,
+          "bottom": 52,
+          "left": 1368.203125
+        }
+      ],
+      "locale": "en",
+      "passive": "none",
+      "clip": false
+    },
+    "placements": [
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "center",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 24,
+          "y": 196,
+          "width": 1392,
+          "height": 732
+        },
+        "zoom": 1.90625,
+        "player": {
+          "x": 1408,
+          "y": 640
+        },
+        "diagnosticMemberSubset": 98,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 98,
+          "chunks": 9,
+          "regionalPieces": 25,
+          "chunkTextures": 17
+        },
+        "visible": {
+          "x": 1042.8852459016393,
+          "y": 384,
+          "width": 730.2295081967213,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1491.7,
+          "y": 586.87
+        },
+        "file": "D1440-center.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "wall",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 24,
+          "y": 196,
+          "width": 1392,
+          "height": 732
+        },
+        "zoom": 1.90625,
+        "player": {
+          "x": 1640,
+          "y": 640
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 12,
+          "regionalPieces": 25,
+          "chunkTextures": 17
+        },
+        "visible": {
+          "x": 1274.8852459016393,
+          "y": 384,
+          "width": 730.2295081967213,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1723.7,
+          "y": 586.87
+        },
+        "file": "D1440-wall.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "gate",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 24,
+          "y": 196,
+          "width": 1392,
+          "height": 732
+        },
+        "zoom": 1.90625,
+        "player": {
+          "x": 1408,
+          "y": 4864
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 9,
+          "regionalPieces": 25,
+          "chunkTextures": 17
+        },
+        "visible": {
+          "x": 1042.8852459016393,
+          "y": 4608,
+          "width": 730.2295081967213,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1491.7,
+          "y": 4810.87
+        },
+        "file": "D1440-gate.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "NW",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 24,
+          "y": 196,
+          "width": 1392,
+          "height": 732
+        },
+        "zoom": 1.90625,
+        "player": {
+          "x": 1176,
+          "y": 536
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 12,
+          "regionalPieces": 25,
+          "chunkTextures": 17
+        },
+        "visible": {
+          "x": 810.8852459016393,
+          "y": 280,
+          "width": 730.2295081967213,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1259.7,
+          "y": 482.87
+        },
+        "file": "D1440-NW.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "NE",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 24,
+          "y": 196,
+          "width": 1392,
+          "height": 732
+        },
+        "zoom": 1.90625,
+        "player": {
+          "x": 1480,
+          "y": 152
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 12,
+          "regionalPieces": 25,
+          "chunkTextures": 8
+        },
+        "visible": {
+          "x": 1114.8852459016393,
+          "y": -104,
+          "width": 730.2295081967213,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1563.7,
+          "y": 98.87
+        },
+        "file": "D1440-NE.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "SW",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 24,
+          "y": 196,
+          "width": 1392,
+          "height": 732
+        },
+        "zoom": 1.90625,
+        "player": {
+          "x": 1112,
+          "y": 5368
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 16,
+          "regionalPieces": 25,
+          "chunkTextures": 11
+        },
+        "visible": {
+          "x": 746.8852459016393,
+          "y": 5112,
+          "width": 730.2295081967213,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1195.7,
+          "y": 5314.87
+        },
+        "file": "D1440-SW.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "SE",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 24,
+          "y": 196,
+          "width": 1392,
+          "height": 732
+        },
+        "zoom": 1.90625,
+        "player": {
+          "x": 1640,
+          "y": 5464
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 12,
+          "regionalPieces": 25,
+          "chunkTextures": 11
+        },
+        "visible": {
+          "x": 1274.8852459016393,
+          "y": 5208,
+          "width": 730.2295081967213,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1723.7,
+          "y": 5410.87
+        },
+        "file": "D1440-SE.png"
+      }
+    ],
+    "cleaned": {
+      "children": 0,
+      "chunkTextures": 0
+    }
+  },
+  {
+    "id": "D1920",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "safe": false,
+    "state": {
+      "phase": "playing",
+      "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+      "token": "p1-session-1",
+      "gate": "locked",
+      "known": 208,
+      "bossDiscovered": false,
+      "maskVersion": 0,
+      "player": {
+        "x": 1408,
+        "y": 128
+      },
+      "angle": 1.5707963267948966,
+      "aim": null,
+      "playRect": {
+        "x": 24,
+        "y": 196,
+        "width": 1872,
+        "height": 812
+      },
+      "zoom": 2.1145833333333335,
+      "center": {
+        "x": 1408,
+        "y": 128
+      },
+      "counts": {
+        "visibleSprites": 17,
+        "chunks": 15,
+        "regionalPieces": 25,
+        "chunkTextures": 8
+      },
+      "lastError": ""
+    },
+    "layout": {
+      "canvas": {
+        "x": 24,
+        "y": 196,
+        "width": 1872,
+        "height": 812,
+        "top": 196,
+        "right": 1896,
+        "bottom": 1008,
+        "left": 24
+      },
+      "map": {
+        "x": 1776,
+        "y": 68,
+        "width": 112,
+        "height": 112,
+        "top": 68,
+        "right": 1888,
+        "bottom": 180,
+        "left": 1776
+      },
+      "blocks": [
+        {
+          "x": 1751.375,
+          "y": 8,
+          "width": 44.828125,
+          "height": 44,
+          "top": 8,
+          "right": 1796.203125,
+          "bottom": 52,
+          "left": 1751.375
+        },
+        {
+          "x": 1800.203125,
+          "y": 8,
+          "width": 44,
+          "height": 44,
+          "top": 8,
+          "right": 1844.203125,
+          "bottom": 52,
+          "left": 1800.203125
+        },
+        {
+          "x": 1848.203125,
+          "y": 8,
+          "width": 47.796875,
+          "height": 44,
+          "top": 8,
+          "right": 1896,
+          "bottom": 52,
+          "left": 1848.203125
+        }
+      ],
+      "locale": "en",
+      "passive": "none",
+      "clip": false
+    },
+    "placements": [
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "center",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 24,
+          "y": 196,
+          "width": 1872,
+          "height": 812
+        },
+        "zoom": 2.1145833333333335,
+        "player": {
+          "x": 1408,
+          "y": 640
+        },
+        "diagnosticMemberSubset": 98,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 98,
+          "chunks": 15,
+          "regionalPieces": 25,
+          "chunkTextures": 17
+        },
+        "visible": {
+          "x": 965.3596059113302,
+          "y": 384,
+          "width": 885.2807881773398,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1491.7,
+          "y": 586.87
+        },
+        "file": "D1920-center.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "wall",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 24,
+          "y": 196,
+          "width": 1872,
+          "height": 812
+        },
+        "zoom": 2.1145833333333335,
+        "player": {
+          "x": 1640,
+          "y": 640
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 15,
+          "regionalPieces": 25,
+          "chunkTextures": 17
+        },
+        "visible": {
+          "x": 1197.3596059113302,
+          "y": 384,
+          "width": 885.2807881773398,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1723.7,
+          "y": 586.87
+        },
+        "file": "D1920-wall.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "gate",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 24,
+          "y": 196,
+          "width": 1872,
+          "height": 812
+        },
+        "zoom": 2.1145833333333335,
+        "player": {
+          "x": 1408,
+          "y": 4864
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 15,
+          "regionalPieces": 25,
+          "chunkTextures": 17
+        },
+        "visible": {
+          "x": 965.3596059113302,
+          "y": 4608,
+          "width": 885.2807881773398,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1491.7,
+          "y": 4810.87
+        },
+        "file": "D1920-gate.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "NW",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 24,
+          "y": 196,
+          "width": 1872,
+          "height": 812
+        },
+        "zoom": 2.1145833333333335,
+        "player": {
+          "x": 1176,
+          "y": 536
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 15,
+          "regionalPieces": 25,
+          "chunkTextures": 17
+        },
+        "visible": {
+          "x": 733.3596059113302,
+          "y": 280,
+          "width": 885.2807881773398,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1259.7,
+          "y": 482.87
+        },
+        "file": "D1920-NW.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "NE",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 24,
+          "y": 196,
+          "width": 1872,
+          "height": 812
+        },
+        "zoom": 2.1145833333333335,
+        "player": {
+          "x": 1480,
+          "y": 152
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 12,
+          "regionalPieces": 25,
+          "chunkTextures": 8
+        },
+        "visible": {
+          "x": 1037.3596059113302,
+          "y": -104,
+          "width": 885.2807881773398,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1563.7,
+          "y": 98.87
+        },
+        "file": "D1920-NE.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "SW",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 24,
+          "y": 196,
+          "width": 1872,
+          "height": 812
+        },
+        "zoom": 2.1145833333333335,
+        "player": {
+          "x": 1112,
+          "y": 5368
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 20,
+          "regionalPieces": 25,
+          "chunkTextures": 17
+        },
+        "visible": {
+          "x": 669.3596059113302,
+          "y": 5112,
+          "width": 885.2807881773398,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1195.7,
+          "y": 5314.87
+        },
+        "file": "D1920-SW.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "SE",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 24,
+          "y": 196,
+          "width": 1872,
+          "height": 812
+        },
+        "zoom": 2.1145833333333335,
+        "player": {
+          "x": 1640,
+          "y": 5464
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 15,
+          "regionalPieces": 25,
+          "chunkTextures": 11
+        },
+        "visible": {
+          "x": 1197.3596059113302,
+          "y": 5208,
+          "width": 885.2807881773398,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1723.7,
+          "y": 5410.87
+        },
+        "file": "D1920-SE.png"
+      }
+    ],
+    "cleaned": {
+      "children": 0,
+      "chunkTextures": 0
+    }
+  },
+  {
+    "id": "M390-safe",
+    "width": 390,
+    "height": 844,
+    "touch": true,
+    "safe": true,
+    "state": {
+      "phase": "playing",
+      "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+      "token": "p1-session-1",
+      "gate": "locked",
+      "known": 208,
+      "bossDiscovered": false,
+      "maskVersion": 0,
+      "player": {
+        "x": 1408,
+        "y": 128
+      },
+      "angle": 1.5707963267948966,
+      "aim": null,
+      "playRect": {
+        "x": 8,
+        "y": 220,
+        "width": 374,
+        "height": 448
+      },
+      "zoom": 0.73046875,
+      "center": {
+        "x": 1408,
+        "y": 128
+      },
+      "counts": {
+        "visibleSprites": 41,
+        "chunks": 12,
+        "regionalPieces": 25,
+        "chunkTextures": 13
+      },
+      "lastError": ""
+    },
+    "layout": {
+      "canvas": {
+        "x": 8,
+        "y": 220,
+        "width": 374,
+        "height": 448,
+        "top": 220,
+        "right": 382,
+        "bottom": 668,
+        "left": 8
+      },
+      "map": {
+        "x": 262,
+        "y": 92,
+        "width": 112,
+        "height": 112,
+        "top": 92,
+        "right": 374,
+        "bottom": 204,
+        "left": 262
+      },
+      "blocks": [
+        {
+          "x": 238.203125,
+          "y": 32,
+          "width": 47.796875,
+          "height": 44,
+          "top": 32,
+          "right": 286,
+          "bottom": 76,
+          "left": 238.203125
+        },
+        {
+          "x": 290,
+          "y": 32,
+          "width": 44,
+          "height": 44,
+          "top": 32,
+          "right": 334,
+          "bottom": 76,
+          "left": 290
+        },
+        {
+          "x": 338,
+          "y": 32,
+          "width": 44,
+          "height": 44,
+          "top": 32,
+          "right": 382,
+          "bottom": 76,
+          "left": 338
+        }
+      ],
+      "locale": "vi",
+      "passive": "none",
+      "clip": false
+    },
+    "placements": [
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "center",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 220,
+          "width": 374,
+          "height": 448
+        },
+        "zoom": 0.73046875,
+        "player": {
+          "x": 1408,
+          "y": 640
+        },
+        "diagnosticMemberSubset": 98,
+        "insets": {
+          "top": 24,
+          "right": 0,
+          "bottom": 16,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 98,
+          "chunks": 15,
+          "regionalPieces": 25,
+          "chunkTextures": 24
+        },
+        "visible": {
+          "x": 1152,
+          "y": 231.1301247771836,
+          "width": 512,
+          "height": 817.7397504456328
+        },
+        "roundtrip": {
+          "x": 1491.7,
+          "y": 586.87
+        },
+        "file": "M390-safe-center.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "wall",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 220,
+          "width": 374,
+          "height": 448
+        },
+        "zoom": 0.73046875,
+        "player": {
+          "x": 1640,
+          "y": 640
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 24,
+          "right": 0,
+          "bottom": 16,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 15,
+          "regionalPieces": 25,
+          "chunkTextures": 16
+        },
+        "visible": {
+          "x": 1384,
+          "y": 231.1301247771836,
+          "width": 512,
+          "height": 817.7397504456328
+        },
+        "roundtrip": {
+          "x": 1723.7,
+          "y": 586.87
+        },
+        "file": "M390-safe-wall.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "gate",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 220,
+          "width": 374,
+          "height": 448
+        },
+        "zoom": 0.73046875,
+        "player": {
+          "x": 1408,
+          "y": 4864
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 24,
+          "right": 0,
+          "bottom": 16,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 12,
+          "regionalPieces": 25,
+          "chunkTextures": 22
+        },
+        "visible": {
+          "x": 1152,
+          "y": 4455.1301247771835,
+          "width": 512,
+          "height": 817.7397504456328
+        },
+        "roundtrip": {
+          "x": 1491.7,
+          "y": 4810.87
+        },
+        "file": "M390-safe-gate.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "NW",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 220,
+          "width": 374,
+          "height": 448
+        },
+        "zoom": 0.73046875,
+        "player": {
+          "x": 1176,
+          "y": 536
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 24,
+          "right": 0,
+          "bottom": 16,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 15,
+          "regionalPieces": 25,
+          "chunkTextures": 16
+        },
+        "visible": {
+          "x": 920,
+          "y": 127.1301247771836,
+          "width": 512,
+          "height": 817.7397504456328
+        },
+        "roundtrip": {
+          "x": 1259.7,
+          "y": 482.87
+        },
+        "file": "M390-safe-NW.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "NE",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 220,
+          "width": 374,
+          "height": 448
+        },
+        "zoom": 0.73046875,
+        "player": {
+          "x": 1480,
+          "y": 152
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 24,
+          "right": 0,
+          "bottom": 16,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 12,
+          "regionalPieces": 25,
+          "chunkTextures": 13
+        },
+        "visible": {
+          "x": 1224,
+          "y": -256.8698752228164,
+          "width": 512,
+          "height": 817.7397504456328
+        },
+        "roundtrip": {
+          "x": 1563.7,
+          "y": 98.87
+        },
+        "file": "M390-safe-NE.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "SW",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 220,
+          "width": 374,
+          "height": 448
+        },
+        "zoom": 0.73046875,
+        "player": {
+          "x": 1112,
+          "y": 5368
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 24,
+          "right": 0,
+          "bottom": 16,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 12,
+          "regionalPieces": 25,
+          "chunkTextures": 11
+        },
+        "visible": {
+          "x": 856,
+          "y": 4959.1301247771835,
+          "width": 512,
+          "height": 817.7397504456328
+        },
+        "roundtrip": {
+          "x": 1195.7,
+          "y": 5314.87
+        },
+        "file": "M390-safe-SW.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "SE",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 8,
+          "y": 220,
+          "width": 374,
+          "height": 448
+        },
+        "zoom": 0.73046875,
+        "player": {
+          "x": 1640,
+          "y": 5464
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 24,
+          "right": 0,
+          "bottom": 16,
+          "left": 0
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 12,
+          "regionalPieces": 25,
+          "chunkTextures": 11
+        },
+        "visible": {
+          "x": 1384,
+          "y": 5055.1301247771835,
+          "width": 512,
+          "height": 817.7397504456328
+        },
+        "roundtrip": {
+          "x": 1723.7,
+          "y": 5410.87
+        },
+        "file": "M390-safe-SE.png"
+      }
+    ],
+    "cleaned": {
+      "children": 0,
+      "chunkTextures": 0
+    }
+  },
+  {
+    "id": "L844-safe",
+    "width": 844,
+    "height": 390,
+    "touch": true,
+    "safe": true,
+    "state": {
+      "phase": "playing",
+      "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+      "token": "p1-session-1",
+      "gate": "locked",
+      "known": 208,
+      "bossDiscovered": false,
+      "maskVersion": 0,
+      "player": {
+        "x": 1408,
+        "y": 128
+      },
+      "angle": 1.5707963267948966,
+      "aim": null,
+      "playRect": {
+        "x": 188,
+        "y": 60,
+        "width": 468,
+        "height": 301
+      },
+      "zoom": 0.7838541666666666,
+      "center": {
+        "x": 1408,
+        "y": 128
+      },
+      "counts": {
+        "visibleSprites": 17,
+        "chunks": 9,
+        "regionalPieces": 25,
+        "chunkTextures": 8
+      },
+      "lastError": ""
+    },
+    "layout": {
+      "canvas": {
+        "x": 188,
+        "y": 60,
+        "width": 468,
+        "height": 301,
+        "top": 60,
+        "right": 656,
+        "bottom": 361,
+        "left": 188
+      },
+      "map": {
+        "x": 672,
+        "y": 60,
+        "width": 112,
+        "height": 112,
+        "top": 60,
+        "right": 784,
+        "bottom": 172,
+        "left": 672
+      },
+      "blocks": [
+        {
+          "x": 648.203125,
+          "y": 8,
+          "width": 47.796875,
+          "height": 44,
+          "top": 8,
+          "right": 696,
+          "bottom": 52,
+          "left": 648.203125
+        },
+        {
+          "x": 700,
+          "y": 8,
+          "width": 44,
+          "height": 44,
+          "top": 8,
+          "right": 744,
+          "bottom": 52,
+          "left": 700
+        },
+        {
+          "x": 748,
+          "y": 8,
+          "width": 44,
+          "height": 44,
+          "top": 8,
+          "right": 792,
+          "bottom": 52,
+          "left": 748
+        }
+      ],
+      "locale": "vi",
+      "passive": "none",
+      "clip": false
+    },
+    "placements": [
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "center",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 188,
+          "y": 60,
+          "width": 468,
+          "height": 301
+        },
+        "zoom": 0.7838541666666666,
+        "player": {
+          "x": 1408,
+          "y": 640
+        },
+        "diagnosticMemberSubset": 98,
+        "insets": {
+          "top": 0,
+          "right": 44,
+          "bottom": 21,
+          "left": 44
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 98,
+          "chunks": 9,
+          "regionalPieces": 25,
+          "chunkTextures": 17
+        },
+        "visible": {
+          "x": 1109.4750830564785,
+          "y": 384,
+          "width": 597.0498338870432,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1491.7,
+          "y": 586.87
+        },
+        "file": "L844-safe-center.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "wall",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 188,
+          "y": 60,
+          "width": 468,
+          "height": 301
+        },
+        "zoom": 0.7838541666666666,
+        "player": {
+          "x": 1640,
+          "y": 640
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 44,
+          "bottom": 21,
+          "left": 44
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 9,
+          "regionalPieces": 25,
+          "chunkTextures": 11
+        },
+        "visible": {
+          "x": 1341.4750830564785,
+          "y": 384,
+          "width": 597.0498338870432,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1723.7,
+          "y": 586.87
+        },
+        "file": "L844-safe-wall.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "gate",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 188,
+          "y": 60,
+          "width": 468,
+          "height": 301
+        },
+        "zoom": 0.7838541666666666,
+        "player": {
+          "x": 1408,
+          "y": 4864
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 44,
+          "bottom": 21,
+          "left": 44
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 9,
+          "regionalPieces": 25,
+          "chunkTextures": 17
+        },
+        "visible": {
+          "x": 1109.4750830564785,
+          "y": 4608,
+          "width": 597.0498338870432,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1491.7,
+          "y": 4810.87
+        },
+        "file": "L844-safe-gate.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "NW",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 188,
+          "y": 60,
+          "width": 468,
+          "height": 301
+        },
+        "zoom": 0.7838541666666666,
+        "player": {
+          "x": 1176,
+          "y": 536
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 44,
+          "bottom": 21,
+          "left": 44
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 9,
+          "regionalPieces": 25,
+          "chunkTextures": 11
+        },
+        "visible": {
+          "x": 877.4750830564784,
+          "y": 280,
+          "width": 597.0498338870432,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1259.7,
+          "y": 482.87
+        },
+        "file": "L844-safe-NW.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "NE",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 188,
+          "y": 60,
+          "width": 468,
+          "height": 301
+        },
+        "zoom": 0.7838541666666666,
+        "player": {
+          "x": 1480,
+          "y": 152
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 44,
+          "bottom": 21,
+          "left": 44
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 9,
+          "regionalPieces": 25,
+          "chunkTextures": 8
+        },
+        "visible": {
+          "x": 1181.4750830564785,
+          "y": -104,
+          "width": 597.0498338870432,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1563.7,
+          "y": 98.86999999999998
+        },
+        "file": "L844-safe-NE.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "SW",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 188,
+          "y": 60,
+          "width": 468,
+          "height": 301
+        },
+        "zoom": 0.7838541666666666,
+        "player": {
+          "x": 1112,
+          "y": 5368
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 44,
+          "bottom": 21,
+          "left": 44
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 12,
+          "regionalPieces": 25,
+          "chunkTextures": 11
+        },
+        "visible": {
+          "x": 813.4750830564784,
+          "y": 5112,
+          "width": 597.0498338870432,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1195.7,
+          "y": 5314.87
+        },
+        "file": "L844-safe-SW.png"
+      },
+      {
+        "cid": "C00",
+        "seed": 808,
+        "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+        "variant": 3,
+        "pose": "SE",
+        "gate": "locked",
+        "gray": false,
+        "play": {
+          "x": 188,
+          "y": 60,
+          "width": 468,
+          "height": 301
+        },
+        "zoom": 0.7838541666666666,
+        "player": {
+          "x": 1640,
+          "y": 5464
+        },
+        "diagnosticMemberSubset": 0,
+        "insets": {
+          "top": 0,
+          "right": 44,
+          "bottom": 21,
+          "left": 44
+        },
+        "occupiable": true,
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 9,
+          "regionalPieces": 25,
+          "chunkTextures": 7
+        },
+        "visible": {
+          "x": 1341.4750830564785,
+          "y": 5208,
+          "width": 597.0498338870432,
+          "height": 512
+        },
+        "roundtrip": {
+          "x": 1723.7,
+          "y": 5410.87
+        },
+        "file": "L844-safe-SE.png"
+      }
+    ],
+    "cleaned": {
+      "children": 0,
+      "chunkTextures": 0
+    }
+  }
+]

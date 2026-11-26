@@ -1,0 +1,692 @@
+{
+  "browser": "Chrome/157.0.8103.81",
+  "method": "file HTML at native captured canvas size, concept only",
+  "motionTick": 22,
+  "captures": {
+    "M320-fan": {
+      "file": "stills/M320-fan.webp",
+      "id": "M320",
+      "pattern": "fan",
+      "tick": 43,
+      "limit": 168,
+      "work": {
+        "clip": [
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "walk": 20,
+        "pose": "west",
+        "adds": 5
+      },
+      "size": [
+        320,
+        720
+      ],
+      "gray": false,
+      "crowd": true,
+      "extra": false
+    },
+    "M390-lanes": {
+      "file": "stills/M390-lanes.webp",
+      "id": "M390",
+      "pattern": "lanes",
+      "tick": 54,
+      "limit": 140,
+      "work": {
+        "clip": [
+          7,
+          7,
+          7
+        ],
+        "walk": 5,
+        "pose": "west",
+        "adds": 5
+      },
+      "size": [
+        390,
+        844
+      ],
+      "gray": false,
+      "crowd": true,
+      "extra": false
+    },
+    "M390-lanes-gray": {
+      "file": "stills/M390-lanes-gray.webp",
+      "id": "M390",
+      "pattern": "lanes",
+      "tick": 54,
+      "limit": 140,
+      "work": {
+        "clip": [
+          7,
+          7,
+          7
+        ],
+        "walk": 5,
+        "pose": "west",
+        "adds": 5
+      },
+      "size": [
+        390,
+        844
+      ],
+      "gray": true,
+      "crowd": true,
+      "extra": false
+    },
+    "L844-burst": {
+      "file": "stills/L844-burst.webp",
+      "id": "L844",
+      "pattern": "burst",
+      "tick": 50,
+      "limit": 150,
+      "work": {
+        "clip": [
+          7,
+          7,
+          7
+        ],
+        "walk": 13,
+        "pose": "west",
+        "adds": 5
+      },
+      "size": [
+        844,
+        390
+      ],
+      "gray": false,
+      "crowd": false,
+      "extra": false
+    },
+    "D1440-lanes": {
+      "file": "stills/D1440-lanes.webp",
+      "id": "D1440",
+      "pattern": "lanes",
+      "tick": 54,
+      "limit": 140,
+      "work": {
+        "clip": [
+          7,
+          7,
+          7
+        ],
+        "walk": 5,
+        "pose": "west",
+        "adds": 5
+      },
+      "size": [
+        1440,
+        1000
+      ],
+      "gray": false,
+      "crowd": false,
+      "extra": false
+    },
+    "M390-gate": {
+      "file": "stills/M390-gate.webp",
+      "id": "gate",
+      "pattern": "lanes",
+      "tick": 54,
+      "limit": 140,
+      "work": {
+        "clip": [
+          3.499687499999993,
+          3.499687499999993,
+          3.499687499999993
+        ],
+        "walk": 5,
+        "pose": "north",
+        "adds": 5
+      },
+      "size": [
+        390,
+        844
+      ],
+      "gray": false,
+      "crowd": false,
+      "extra": false
+    },
+    "M390-fan-d04": {
+      "file": "stills/M390-fan-d04.webp",
+      "id": "M390",
+      "pattern": "fan",
+      "tick": 43,
+      "limit": 168,
+      "work": {
+        "clip": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "walk": 20,
+        "pose": "west",
+        "adds": 5
+      },
+      "size": [
+        390,
+        844
+      ],
+      "gray": false,
+      "crowd": false,
+      "extra": true
+    },
+    "fan-8": {
+      "file": "stills/fan-8.webp",
+      "id": "M390",
+      "pattern": "fan",
+      "tick": 8,
+      "limit": 168,
+      "work": {
+        "clip": [
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "walk": 20,
+        "pose": "west",
+        "adds": 5
+      },
+      "size": [
+        390,
+        844
+      ],
+      "gray": false,
+      "crowd": false,
+      "extra": false
+    },
+    "fan-44": {
+      "file": "stills/fan-44.webp",
+      "id": "M390",
+      "pattern": "fan",
+      "tick": 44,
+      "limit": 168,
+      "work": {
+        "clip": [
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "walk": 20,
+        "pose": "west",
+        "adds": 5
+      },
+      "size": [
+        390,
+        844
+      ],
+      "gray": false,
+      "crowd": false,
+      "extra": false
+    },
+    "fan-62": {
+      "file": "stills/fan-62.webp",
+      "id": "M390",
+      "pattern": "fan",
+      "tick": 62,
+      "limit": 168,
+      "work": {
+        "clip": [
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "walk": 20,
+        "pose": "west",
+        "adds": 5
+      },
+      "size": [
+        390,
+        844
+      ],
+      "gray": false,
+      "crowd": false,
+      "extra": false
+    },
+    "fan-118": {
+      "file": "stills/fan-118.webp",
+      "id": "M390",
+      "pattern": "fan",
+      "tick": 118,
+      "limit": 168,
+      "work": {
+        "clip": [
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "walk": 20,
+        "pose": "west",
+        "adds": 5
+      },
+      "size": [
+        390,
+        844
+      ],
+      "gray": false,
+      "crowd": false,
+      "extra": false
+    },
+    "lanes-8": {
+      "file": "stills/lanes-8.webp",
+      "id": "M390",
+      "pattern": "lanes",
+      "tick": 8,
+      "limit": 140,
+      "work": {
+        "clip": [
+          7,
+          7,
+          7
+        ],
+        "walk": 5,
+        "pose": "west",
+        "adds": 5
+      },
+      "size": [
+        390,
+        844
+      ],
+      "gray": false,
+      "crowd": false,
+      "extra": false
+    },
+    "lanes-55": {
+      "file": "stills/lanes-55.webp",
+      "id": "M390",
+      "pattern": "lanes",
+      "tick": 55,
+      "limit": 140,
+      "work": {
+        "clip": [
+          7,
+          7,
+          7
+        ],
+        "walk": 5,
+        "pose": "west",
+        "adds": 5
+      },
+      "size": [
+        390,
+        844
+      ],
+      "gray": false,
+      "crowd": false,
+      "extra": false
+    },
+    "lanes-64": {
+      "file": "stills/lanes-64.webp",
+      "id": "M390",
+      "pattern": "lanes",
+      "tick": 64,
+      "limit": 140,
+      "work": {
+        "clip": [
+          7,
+          7,
+          7
+        ],
+        "walk": 5,
+        "pose": "west",
+        "adds": 5
+      },
+      "size": [
+        390,
+        844
+      ],
+      "gray": false,
+      "crowd": false,
+      "extra": false
+    },
+    "lanes-86": {
+      "file": "stills/lanes-86.webp",
+      "id": "M390",
+      "pattern": "lanes",
+      "tick": 86,
+      "limit": 140,
+      "work": {
+        "clip": [
+          7,
+          7,
+          7
+        ],
+        "walk": 5,
+        "pose": "west",
+        "adds": 5
+      },
+      "size": [
+        390,
+        844
+      ],
+      "gray": false,
+      "crowd": false,
+      "extra": false
+    },
+    "burst-8": {
+      "file": "stills/burst-8.webp",
+      "id": "M390",
+      "pattern": "burst",
+      "tick": 8,
+      "limit": 150,
+      "work": {
+        "clip": [
+          7,
+          7,
+          7
+        ],
+        "walk": 13,
+        "pose": "west",
+        "adds": 5
+      },
+      "size": [
+        390,
+        844
+      ],
+      "gray": false,
+      "crowd": false,
+      "extra": false
+    },
+    "burst-56": {
+      "file": "stills/burst-56.webp",
+      "id": "M390",
+      "pattern": "burst",
+      "tick": 56,
+      "limit": 150,
+      "work": {
+        "clip": [
+          7,
+          7,
+          7
+        ],
+        "walk": 13,
+        "pose": "west",
+        "adds": 5
+      },
+      "size": [
+        390,
+        844
+      ],
+      "gray": false,
+      "crowd": false,
+      "extra": false
+    },
+    "burst-71": {
+      "file": "stills/burst-71.webp",
+      "id": "M390",
+      "pattern": "burst",
+      "tick": 71,
+      "limit": 150,
+      "work": {
+        "clip": [
+          7,
+          7,
+          7
+        ],
+        "walk": 13,
+        "pose": "west",
+        "adds": 5
+      },
+      "size": [
+        390,
+        844
+      ],
+      "gray": false,
+      "crowd": false,
+      "extra": false
+    },
+    "burst-86": {
+      "file": "stills/burst-86.webp",
+      "id": "M390",
+      "pattern": "burst",
+      "tick": 86,
+      "limit": 150,
+      "work": {
+        "clip": [
+          7,
+          7,
+          7
+        ],
+        "walk": 13,
+        "pose": "west",
+        "adds": 5
+      },
+      "size": [
+        390,
+        844
+      ],
+      "gray": false,
+      "crowd": false,
+      "extra": false
+    },
+    "burst-128": {
+      "file": "stills/burst-128.webp",
+      "id": "M390",
+      "pattern": "burst",
+      "tick": 128,
+      "limit": 150,
+      "work": {
+        "clip": [
+          7,
+          7,
+          7
+        ],
+        "walk": 13,
+        "pose": "west",
+        "adds": 5
+      },
+      "size": [
+        390,
+        844
+      ],
+      "gray": false,
+      "crowd": false,
+      "extra": false
+    },
+    "M390-NW": {
+      "file": "stills/M390-NW.webp",
+      "id": "M390-NW",
+      "pattern": "lanes",
+      "tick": 8,
+      "limit": 140,
+      "work": {
+        "clip": [
+          7,
+          7,
+          7
+        ],
+        "walk": 5,
+        "pose": "west",
+        "adds": 5
+      },
+      "size": [
+        390,
+        844
+      ],
+      "gray": false,
+      "crowd": false,
+      "extra": false
+    },
+    "M390-NE": {
+      "file": "stills/M390-NE.webp",
+      "id": "M390-NE",
+      "pattern": "lanes",
+      "tick": 8,
+      "limit": 140,
+      "work": {
+        "clip": [
+          7,
+          7,
+          7
+        ],
+        "walk": 5,
+        "pose": "east",
+        "adds": 5
+      },
+      "size": [
+        390,
+        844
+      ],
+      "gray": false,
+      "crowd": false,
+      "extra": false
+    },
+    "M390-SW": {
+      "file": "stills/M390-SW.webp",
+      "id": "M390-SW",
+      "pattern": "lanes",
+      "tick": 8,
+      "limit": 140,
+      "work": {
+        "clip": [
+          4.571461331460318,
+          4.226507879796704,
+          2.8667893218382106
+        ],
+        "walk": 5,
+        "pose": "north",
+        "adds": 0
+      },
+      "size": [
+        390,
+        844
+      ],
+      "gray": false,
+      "crowd": false,
+      "extra": false
+    },
+    "M390-SE": {
+      "file": "stills/M390-SE.webp",
+      "id": "M390-SE",
+      "pattern": "lanes",
+      "tick": 8,
+      "limit": 140,
+      "work": {
+        "clip": [
+          2.8667893218382106,
+          4.226507879796704,
+          4.571461331460318
+        ],
+        "walk": 5,
+        "pose": "north",
+        "adds": 5
+      },
+      "size": [
+        390,
+        844
+      ],
+      "gray": false,
+      "crowd": false,
+      "extra": false
+    },
+    "D1440-NW": {
+      "file": "stills/D1440-NW.webp",
+      "id": "D1440-NW",
+      "pattern": "lanes",
+      "tick": 8,
+      "limit": 140,
+      "work": {
+        "clip": [
+          7,
+          7,
+          7
+        ],
+        "walk": 5,
+        "pose": "north",
+        "adds": 5
+      },
+      "size": [
+        1440,
+        1000
+      ],
+      "gray": false,
+      "crowd": false,
+      "extra": false
+    },
+    "D1440-NE": {
+      "file": "stills/D1440-NE.webp",
+      "id": "D1440-NE",
+      "pattern": "lanes",
+      "tick": 8,
+      "limit": 140,
+      "work": {
+        "clip": [
+          7,
+          7,
+          7
+        ],
+        "walk": 5,
+        "pose": "north",
+        "adds": 5
+      },
+      "size": [
+        1440,
+        1000
+      ],
+      "gray": false,
+      "crowd": false,
+      "extra": false
+    },
+    "D1440-SW": {
+      "file": "stills/D1440-SW.webp",
+      "id": "D1440-SW",
+      "pattern": "lanes",
+      "tick": 8,
+      "limit": 140,
+      "work": {
+        "clip": [
+          7,
+          7,
+          7
+        ],
+        "walk": 5,
+        "pose": "west",
+        "adds": 0
+      },
+      "size": [
+        1440,
+        1000
+      ],
+      "gray": false,
+      "crowd": false,
+      "extra": false
+    },
+    "D1440-SE": {
+      "file": "stills/D1440-SE.webp",
+      "id": "D1440-SE",
+      "pattern": "lanes",
+      "tick": 8,
+      "limit": 140,
+      "work": {
+        "clip": [
+          7,
+          7,
+          7
+        ],
+        "walk": 5,
+        "pose": "east",
+        "adds": 0
+      },
+      "size": [
+        1440,
+        1000
+      ],
+      "gray": false,
+      "crowd": false,
+      "extra": false
+    }
+  }
+}

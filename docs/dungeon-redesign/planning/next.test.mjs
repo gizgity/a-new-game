@@ -33,13 +33,21 @@ function fixture(t) {
     review: { ready: true, outputs: [proof('output.md')] }, acceptance: null,
   };
   const data = { schemaVersion: 1, milestones: [ms, { id: 'DR-P2', plan: 'future-plan.md', lock: 'future-lock.json', tasks: [] }] };
+  const setOrder = (order, contracts = null) => {
+    const names = ['K-W', 'K-A', 'K-E', 'K-B', 'K-X', 'K-U'];
+    const dependencies = contracts ?? order.map((id, i) => `| ${names[i]} / ${id.replace('DR-', '')} | ${i ? names[i - 1] : 'baseline'} | contract |`).join('\n');
+    write('P0_PLAN.md', `# Approved P0\n\n## 5. Dependencies hợp đồng\n${dependencies}\n\n## 6. Thứ tự planning\n`
+      + order.map((id, i) => `| ${i + 1} | Planning ${id} | outcome |`).join('\n') + '\n');
+    data.orderSource = { ...proof('P0_PLAN.md'), normalization: 'lf', revision: 1, orderSection: 6, dependencySection: 5, approval };
+  };
+  setOrder(['DR-P1', 'DR-P2']);
   const lock = { milestone: 'DR-P1', revision: 1, status: 'LOCKED', approval, artifacts: [
     { ...proof('spec.md'), type: 'SPEC' },
     { ...proof('target.png'), type: 'TARGET', id: 'TARGET-01', approval },
   ] };
   const save = () => { json('docs/dungeon-redesign/planning/PROGRESS.json', data); json('lock.json', lock); };
   const run = () => { save(); return inspectProgress(root); };
-  return { root, data, ms, lock, write, json, proof, ticket, save, run };
+  return { root, data, ms, lock, write, json, proof, ticket, save, run, setOrder };
 }
 
 test('missing current plan selects planning, without demanding future plans', t => {
@@ -158,4 +166,44 @@ test('explicit LF proof survives Windows checkout line endings, not semantic edi
 test('binary target cannot hide byte changes behind text normalization', t => {
   const f = fixture(t); f.lock.artifacts[1].normalization = 'lf';
   assert.equal(f.run().action, 'repair_lock');
+});
+test('P0 order wins over shuffled progress registry, with current milestone gates intact', t => {
+  const f = fixture(t); f.data.milestones.reverse();
+  const r = f.run(); assert.equal(r.milestone, 'DR-P1'); assert.equal(r.action, 'execute_task');
+  assert.deepEqual(r.planningOrder, ['DR-P1', 'DR-P2']);
+});
+test('after accepted P1, approved P0 selects P3 before P2 regardless of registry order', t => {
+  const f = fixture(t); f.data.milestones.push({ id: 'DR-P3', plan: 'p3-plan.md', lock: 'p3-lock.json', tasks: [] });
+  f.setOrder(['DR-P1', 'DR-P3', 'DR-P2']);
+  f.ticket('DR-P1-CODE-01', 'CODE', 'DONE');
+  f.ms.tasks[1].completion = { technical: 'PASS', outputs: [f.proof('output.md')] };
+  f.ms.acceptance = { outputs: [f.proof('output.md')], approval };
+  const r = f.run(); assert.equal(r.action, 'plan_milestone'); assert.equal(r.milestone, 'DR-P3');
+});
+test('missing P0 source never silently falls back to numeric registry order', t => {
+  const f = fixture(t); delete f.data.orderSource;
+  const r = f.run(); assert.equal(r.action, 'repair_progress'); assert.match(r.reasons.join(' '), /orderSource/);
+});
+test('changed source bytes require resolving approved revision before routing', t => {
+  const f = fixture(t); f.write('P0_PLAN.md', 'Changed without approval');
+  const r = f.run(); assert.equal(r.action, 'repair_progress'); assert.match(r.reasons.join(' '), /P0_PLAN.md/);
+});
+test('duplicate or omitted order rows cannot silently skip a milestone', t => {
+  const f = fixture(t); f.setOrder(['DR-P1', 'DR-P1']);
+  const r = f.run(); assert.equal(r.action, 'repair_progress'); assert.match(r.reasons.join(' '), /trùng\/thiếu\/thừa/);
+});
+test('P0 order conflicting with its contract dependencies requests repair instead of reordering', t => {
+  const f = fixture(t); f.setOrder(['DR-P1', 'DR-P2'], '| K-W / P1 | K-A | first |\n| K-A / P2 | baseline | second |');
+  const r = f.run(); assert.equal(r.action, 'repair_progress'); assert.match(r.suggestedPrompt, /trái dependency/);
+});
+test('contract with missing producer is a repairable source error', t => {
+  const f = fixture(t); f.setOrder(['DR-P1', 'DR-P2'], '| K-W / P1 | baseline | first |\n| K-A / P2 | K-MISSING | second |');
+  assert.equal(f.run().action, 'repair_progress');
+});
+test('P0 LF-bound source survives CRLF checkout and does not reintroduce global gates', t => {
+  const f = fixture(t); const p = path.join(f.root, 'P0_PLAN.md');
+  const content = fs.readFileSync(p, 'utf8') + '\n## 7. Lịch sử\nOld global lock note, superseded by milestone flow.\n';
+  f.write('P0_PLAN.md', content); f.data.orderSource.sha256 = sha(content);
+  f.write('P0_PLAN.md', content.replace(/\n/g, '\r\n'));
+  const r = f.run(); assert.equal(r.action, 'execute_task'); assert.equal(r.milestone, 'DR-P1');
 });

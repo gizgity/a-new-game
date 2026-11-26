@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sếu Khâm Liệm · Void Archer rev2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#11131a;color:#eee7dc;font:16px/1.45 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:18px}h1{margin:0;font:600 clamp(26px,5vw,43px)/1.2 Georgia,serif}header p{margin:5px 0 18px;color:#c4b9aa}.layout{display:grid;grid-template-columns:minmax(230px,340px) 1fr;gap:24px}section{min-width:0}label{display:block;margin:12px 0 3px}select,button{font:inherit;color:inherit;background:#252632;border:1px solid #655e67;border-radius:4px;padding:7px}select{max-width:100%}button{cursor:pointer}button:disabled{opacity:.4}h2{font-size:19px;margin-bottom:4px}p{margin:5px 0 12px}figure{margin:0;text-align:center}canvas{max-height:78vh;max-width:100%;width:auto;height:auto;vertical-align:top}a{color:#efd598}nav{display:flex;gap:8px;margin-top:12px}@media(max-width:640px){.layout{grid-template-columns:1fr;gap:10px}canvas{max-height:66vh}main{padding:12px}.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.controls label{margin:0}}
+</style>
+<main><header><h1>Sếu Khâm Liệm</h1><p>Void Archer rev2 · Phân cảnh concept trên ảnh chụp phòng Boss</p></header>
+<div class="layout"><section><div class="controls"><label for="branch">Cách đối phó</label><select id="branch"><option value="trap">Dụ mỏ vào đinh</option><option value="miss">Né thẳng ra ngoài</option><option value="close">Áp sát dưới cánh</option><option value="far">Giữ xa trục đinh</option><option value="flank">Đổi góc sau nửa máu</option></select>
+<label for="scene">Khung hình</label><select id="scene"></select>
+<label><input type="checkbox" id="crowd" checked> Tiếp viện</label><label><input type="checkbox" id="gray"> Thang xám</label></div>
+<h2 id="phase"></h2><p id="description"></p><nav><button id="prev">← Trước</button><button id="next">Tiếp →</button></nav><p id="counter"></p>
+<a href="heron.png">Ba tư thế gốc</a> · <a href="../layers/P2-baseline.webp">Phòng Warden P2</a>
+</section><figure><canvas id="view" aria-label="Phân cảnh trên nền và HUD đã chụp"></canvas></figure></div></main>
+<script src="../scenes.js"></script><script src="review.js"></script></html>

@@ -1,0 +1,619 @@
+{
+  "version": "concept rev1",
+  "icons": [
+    {
+      "id": "A1",
+      "label": "Liềm quét",
+      "bounds": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "inkPixels": null
+    },
+    {
+      "id": "A2",
+      "label": "Đạn xuyên",
+      "bounds": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "inkPixels": null
+    },
+    {
+      "id": "Dash",
+      "label": "Lướt",
+      "bounds": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "inkPixels": null
+    },
+    {
+      "id": "A3",
+      "label": "Sóng xung",
+      "bounds": [
+        351,
+        357,
+        561,
+        549
+      ],
+      "inkPixels": 63266
+    },
+    {
+      "id": "A4",
+      "label": "Tia hội tụ",
+      "bounds": [
+        96,
+        250,
+        320,
+        85
+      ],
+      "inkPixels": 15367
+    },
+    {
+      "id": "A5",
+      "label": "Chấn nổ",
+      "bounds": [
+        72,
+        88,
+        347,
+        391
+      ],
+      "inkPixels": 23836
+    },
+    {
+      "id": "A6",
+      "label": "Vùng trì hãm",
+      "bounds": [
+        101,
+        160,
+        310,
+        180
+      ],
+      "inkPixels": 14365
+    },
+    {
+      "id": "A7",
+      "label": "Giáp hộ thân",
+      "bounds": [
+        116,
+        80,
+        280,
+        344
+      ],
+      "inkPixels": 29804
+    },
+    {
+      "id": "A8",
+      "label": "Trụ xuyên kích",
+      "bounds": [
+        71,
+        130,
+        350,
+        248
+      ],
+      "inkPixels": 29032
+    },
+    {
+      "id": "P1",
+      "label": "Đa đạn",
+      "bounds": [
+        62,
+        99,
+        285,
+        285
+      ],
+      "inkPixels": 23631
+    },
+    {
+      "id": "P2",
+      "label": "Xuyên",
+      "bounds": [
+        35,
+        101,
+        343,
+        277
+      ],
+      "inkPixels": 28617
+    },
+    {
+      "id": "P3",
+      "label": "Chain",
+      "bounds": [
+        39,
+        87,
+        328,
+        297
+      ],
+      "inkPixels": 19862
+    },
+    {
+      "id": "P4",
+      "label": "Mở rộng",
+      "bounds": [
+        87,
+        77,
+        263,
+        265
+      ],
+      "inkPixels": 15780
+    },
+    {
+      "id": "P5",
+      "label": "Lặp",
+      "bounds": [
+        113,
+        70,
+        196,
+        290
+      ],
+      "inkPixels": 19364
+    },
+    {
+      "id": "P6",
+      "label": "Kéo dài",
+      "bounds": [
+        85,
+        74,
+        229,
+        268
+      ],
+      "inkPixels": 24919
+    },
+    {
+      "id": "P7",
+      "label": "Tăng nhịp",
+      "bounds": [
+        102,
+        97,
+        230,
+        194
+      ],
+      "inkPixels": 22714
+    },
+    {
+      "id": "P8",
+      "label": "Hồi chiêu",
+      "bounds": [
+        58,
+        43,
+        270,
+        285
+      ],
+      "inkPixels": 26386
+    },
+    {
+      "id": "P9",
+      "label": "Cường hóa",
+      "bounds": [
+        102,
+        32,
+        193,
+        303
+      ],
+      "inkPixels": 18531
+    },
+    {
+      "id": "Flask",
+      "label": "Bình hồi phục",
+      "bounds": [
+        256,
+        163,
+        435,
+        589
+      ],
+      "inkPixels": 89727
+    },
+    {
+      "id": "Auto",
+      "label": "Tự đánh main",
+      "bounds": [
+        66,
+        331,
+        672,
+        262
+      ],
+      "inkPixels": 67394
+    }
+  ],
+  "layouts": [
+    {
+      "key": "M320",
+      "width": 320,
+      "height": 720,
+      "playRect": [
+        8,
+        196,
+        304,
+        364
+      ],
+      "playRectPixelsIdentical": true,
+      "controls": [
+        {
+          "id": "A4",
+          "x": 190,
+          "y": 617,
+          "hitArea": 44
+        },
+        {
+          "id": "A5",
+          "x": 238,
+          "y": 617,
+          "hitArea": 44
+        },
+        {
+          "id": "A7",
+          "x": 286,
+          "y": 617,
+          "hitArea": 44
+        },
+        {
+          "id": "Dash",
+          "x": 190,
+          "y": 669,
+          "hitArea": 44
+        },
+        {
+          "id": "Flask",
+          "x": 238,
+          "y": 669,
+          "hitArea": 44
+        },
+        {
+          "id": "Auto",
+          "x": 286,
+          "y": 669,
+          "hitArea": 44
+        }
+      ]
+    },
+    {
+      "key": "M390",
+      "width": 390,
+      "height": 844,
+      "playRect": [
+        8,
+        196,
+        374,
+        488
+      ],
+      "playRectPixelsIdentical": true,
+      "controls": [
+        {
+          "id": "A4",
+          "x": 243,
+          "y": 741,
+          "hitArea": 44
+        },
+        {
+          "id": "A5",
+          "x": 291,
+          "y": 741,
+          "hitArea": 44
+        },
+        {
+          "id": "A7",
+          "x": 339,
+          "y": 741,
+          "hitArea": 44
+        },
+        {
+          "id": "Dash",
+          "x": 243,
+          "y": 793,
+          "hitArea": 44
+        },
+        {
+          "id": "Flask",
+          "x": 291,
+          "y": 793,
+          "hitArea": 44
+        },
+        {
+          "id": "Auto",
+          "x": 339,
+          "y": 793,
+          "hitArea": 44
+        }
+      ]
+    },
+    {
+      "key": "L844",
+      "width": 844,
+      "height": 390,
+      "playRect": [
+        144,
+        60,
+        556,
+        322
+      ],
+      "playRectPixelsIdentical": true,
+      "controls": [
+        {
+          "id": "A4",
+          "x": 740,
+          "y": 225,
+          "hitArea": 44
+        },
+        {
+          "id": "A5",
+          "x": 799,
+          "y": 225,
+          "hitArea": 44
+        },
+        {
+          "id": "A7",
+          "x": 740,
+          "y": 284,
+          "hitArea": 44
+        },
+        {
+          "id": "Dash",
+          "x": 799,
+          "y": 284,
+          "hitArea": 44
+        },
+        {
+          "id": "Flask",
+          "x": 740,
+          "y": 343,
+          "hitArea": 44
+        },
+        {
+          "id": "Auto",
+          "x": 799,
+          "y": 343,
+          "hitArea": 44
+        }
+      ]
+    },
+    {
+      "key": "D1440",
+      "width": 1440,
+      "height": 1000,
+      "playRect": [
+        24,
+        196,
+        1392,
+        732
+      ],
+      "playRectPixelsIdentical": true,
+      "controls": [
+        {
+          "id": "A4",
+          "x": 1070,
+          "y": 964,
+          "hitArea": 44
+        },
+        {
+          "id": "A5",
+          "x": 1127,
+          "y": 964,
+          "hitArea": 44
+        },
+        {
+          "id": "A7",
+          "x": 1184,
+          "y": 964,
+          "hitArea": 44
+        },
+        {
+          "id": "Dash",
+          "x": 1241,
+          "y": 964,
+          "hitArea": 44
+        },
+        {
+          "id": "Flask",
+          "x": 1298,
+          "y": 964,
+          "hitArea": 44
+        },
+        {
+          "id": "Auto",
+          "x": 1355,
+          "y": 964,
+          "hitArea": 44
+        }
+      ]
+    }
+  ],
+  "corners": [
+    {
+      "key": "NW",
+      "playCrop": [
+        8,
+        196,
+        150,
+        140
+      ],
+      "controls": [
+        [
+          "A4",
+          243,
+          741
+        ],
+        [
+          "A5",
+          291,
+          741
+        ],
+        [
+          "A7",
+          339,
+          741
+        ],
+        [
+          "Dash",
+          243,
+          793
+        ],
+        [
+          "Flask",
+          291,
+          793
+        ],
+        [
+          "Auto",
+          339,
+          793
+        ]
+      ]
+    },
+    {
+      "key": "NE",
+      "playCrop": [
+        232,
+        196,
+        150,
+        140
+      ],
+      "controls": [
+        [
+          "A4",
+          243,
+          741
+        ],
+        [
+          "A5",
+          291,
+          741
+        ],
+        [
+          "A7",
+          339,
+          741
+        ],
+        [
+          "Dash",
+          243,
+          793
+        ],
+        [
+          "Flask",
+          291,
+          793
+        ],
+        [
+          "Auto",
+          339,
+          793
+        ]
+      ]
+    },
+    {
+      "key": "SW",
+      "playCrop": [
+        8,
+        544,
+        150,
+        140
+      ],
+      "controls": [
+        [
+          "A4",
+          243,
+          741
+        ],
+        [
+          "A5",
+          291,
+          741
+        ],
+        [
+          "A7",
+          339,
+          741
+        ],
+        [
+          "Dash",
+          243,
+          793
+        ],
+        [
+          "Flask",
+          291,
+          793
+        ],
+        [
+          "Auto",
+          339,
+          793
+        ]
+      ]
+    },
+    {
+      "key": "SE",
+      "playCrop": [
+        232,
+        544,
+        150,
+        140
+      ],
+      "controls": [
+        [
+          "A4",
+          243,
+          741
+        ],
+        [
+          "A5",
+          291,
+          741
+        ],
+        [
+          "A7",
+          339,
+          741
+        ],
+        [
+          "Dash",
+          243,
+          793
+        ],
+        [
+          "Flask",
+          291,
+          793
+        ],
+        [
+          "Auto",
+          339,
+          793
+        ]
+      ]
+    }
+  ],
+  "sockets": {
+    "key": "M320-pending-en",
+    "overlay": [
+      17,
+      69,
+      171,
+      108
+    ],
+    "glyphSize": 18,
+    "socket": [
+      28,
+      24
+    ],
+    "states": [
+      "P1 equipped A2",
+      "P1 inventory ×2",
+      "P2 incompatible A7"
+    ]
+  },
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/157.0.8103.80",
+    "revision": "@5cb0fce6746acfc926045c45b23d811d479c49b9",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "jsVersion": "15.7.112.43"
+  }
+}

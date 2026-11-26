@@ -1,0 +1,210 @@
+{
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/157.0.8103.81",
+    "revision": "@889506582cb857405853ea070cac2e36fcf16534",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "jsVersion": "15.7.112.43"
+  },
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 1,
+  "seed": 808,
+  "render": true,
+  "measurements": {
+    "baseline": {
+      "start": {
+        "tick": 86,
+        "point": {
+          "x": 1425.9183825050775,
+          "y": 394.8606144696139
+        },
+        "visible": 133
+      },
+      "end": {
+        "tick": 232,
+        "point": {
+          "x": 1398.868004881849,
+          "y": 662.5535595331087
+        },
+        "visible": 161
+      },
+      "cpuSceneMs": {
+        "samples": 306,
+        "p50": 0.8,
+        "p95": 1.5,
+        "max": 7.7
+      },
+      "rafMs": {
+        "samples": 306,
+        "p50": 8,
+        "p95": 8.1,
+        "max": 8.1
+      },
+      "commits": [
+        "A1",
+        "A1",
+        "A1",
+        "A1",
+        "A1"
+      ],
+      "assets": [
+        "dungeonFixture-DTlmK8WT.js",
+        "dungeonFixture-DND9rrTC.css",
+        "combat-rev2.wav",
+        "combat-rev2.json"
+      ]
+    },
+    "candidate": {
+      "start": {
+        "tick": 85,
+        "point": {
+          "x": 1425.9183825050775,
+          "y": 390.5272811362806
+        },
+        "visible": 133
+      },
+      "end": {
+        "tick": 232,
+        "point": {
+          "x": 1398.868004881849,
+          "y": 662.5535595331087
+        },
+        "visible": 161
+      },
+      "cpuSceneMs": {
+        "samples": 305,
+        "p50": 0.7,
+        "p95": 1.6,
+        "max": 12.7
+      },
+      "rafMs": {
+        "samples": 305,
+        "p50": 8,
+        "p95": 8.1,
+        "max": 8.1
+      },
+      "commits": [
+        "A1",
+        "A1",
+        "A1",
+        "A1",
+        "A1"
+      ],
+      "assets": [
+        "dungeonFixture-CZoB-7ol.js",
+        "dungeonFixture-DND9rrTC.css",
+        "combat-rev2.wav",
+        "combat-rev2.json",
+        "skill-vfx-r2-v1.webp",
+        "skill-vfx-r2-v1.json"
+      ]
+    },
+    "candidate-repeat": {
+      "start": {
+        "tick": 86,
+        "point": {
+          "x": 1425.9183825050775,
+          "y": 394.8606144696139
+        },
+        "visible": 133
+      },
+      "end": {
+        "tick": 233,
+        "point": {
+          "x": 1398.868004881849,
+          "y": 662.5535595331087
+        },
+        "visible": 161
+      },
+      "cpuSceneMs": {
+        "samples": 305,
+        "p50": 0.8,
+        "p95": 1.7,
+        "max": 8.5
+      },
+      "rafMs": {
+        "samples": 305,
+        "p50": 8,
+        "p95": 8.1,
+        "max": 8.5
+      },
+      "commits": [
+        "A1",
+        "A1",
+        "A1",
+        "A1",
+        "A1"
+      ],
+      "assets": [
+        "dungeonFixture-CZoB-7ol.js",
+        "dungeonFixture-DND9rrTC.css",
+        "combat-rev2.wav",
+        "combat-rev2.json",
+        "skill-vfx-r2-v1.json",
+        "skill-vfx-r2-v1.webp"
+      ]
+    },
+    "baseline-repeat": {
+      "start": {
+        "tick": 84,
+        "point": {
+          "x": 1426.0979676962977,
+          "y": 381.88634900626704
+        },
+        "visible": 133
+      },
+      "end": {
+        "tick": 232,
+        "point": {
+          "x": 1398.868004881849,
+          "y": 662.5535595331087
+        },
+        "visible": 161
+      },
+      "cpuSceneMs": {
+        "samples": 306,
+        "p50": 0.7,
+        "p95": 1.7,
+        "max": 14.5
+      },
+      "rafMs": {
+        "samples": 306,
+        "p50": 8,
+        "p95": 8.1,
+        "max": 16.1
+      },
+      "commits": [
+        "A1",
+        "A1",
+        "A1",
+        "A1",
+        "A1"
+      ],
+      "assets": [
+        "dungeonFixture-DTlmK8WT.js",
+        "dungeonFixture-DND9rrTC.css",
+        "combat-rev2.wav",
+        "combat-rev2.json"
+      ]
+    }
+  },
+  "smoke": {
+    "dungeon-p1": {
+      "phase": "playing",
+      "canvas": true,
+      "vfx": false
+    },
+    "dungeon-p3": {
+      "phase": "playing",
+      "canvas": true,
+      "vfx": false
+    },
+    "arena": {
+      "canvas": true,
+      "vfx": false
+    }
+  }
+}

@@ -2,12 +2,10 @@
 
 Parent milestone: DR-P1
 Kind: CODE
-Status: PLANNED
-Revision: 3 · 2026-11-15 — chỉ sửa metadata approval theo DR-P0-VERIFY-01, giữ yêu cầu/deps/AC rev2.
-Session assignment: NONE — chỉ tạo ticket trong planning DR-P1, chưa được giao execution.
-Source: R06/R11/R12 V1 tại cc6f54c, approval C09; chi tiết mới [S1 rev2](../specs/DR-P1_WORLD.md) **APPROVED — PLANNING ONLY**; S1 §8/9.
-Lock binding: DR-LOCK-01 rev0 **NOT_LOCKED**
-Execution card: NONE — dùng [A-H2](../../../combat-v2/TASK_CARD_TEMPLATE.md) khi được giao execution; ticket không cấp APPROVED FOR IMPLEMENTATION.
+Status: DONE
+Revision: 7 · 2026-11-18
+Execution card: [A-H2 rev1](../../../combat-v2/tasks/DR-P1-CODE-05.md).
+Lock: DR-P1 rev1, user “Duyệt khóa DR-P1 rev1” ngày 2026-11-17. [Ticket planning rev6](./DR-P1-CODE-05_R6_HISTORY.md).
 
 ## Intent và scope
 
@@ -19,8 +17,8 @@ Giữ nguyên: baseline approved ngoài đúng scope S1; không sửa Bible/DDR/
 
 ## Dependencies và thứ tự
 
-Spec dependencies: S1 locked; MINIMAP-T01 approved gồm SVG source/export/stroke/anchor contract; K-U slot keys/lifecycle finalized.
-Artifact/task dependencies: CODE-03/04, CONCEPT-03 APPROVED, global lock+assignment; glyph production thuộc task này theo target, không cần bitmap ART ticket rỗng.
+Spec dependencies: S1 locked; MINIMAP-T01 approved gồm SVG source/export/stroke/anchor contract; S1§10 W-I05/06 slot/keys/lifecycle P1 đã chốt trong CONCEPT-02/03.
+Artifact/task dependencies: CODE-03/04, CONCEPT-03 APPROVED, lock P1+assignment; glyph production thuộc task này theo target, không cần bitmap ART ticket rỗng.
 Input binding: src/ui/CombatHUD.ts pattern, src/i18n.ts actual dictionaries/t; HUD SVG source provenance manifest Q7B.
 Output: DỰ KIẾN src/ui minimap view + public/assets/ui SVG nếu cần thật + src/i18n.ts keys, không filename giả đã tồn tại.
 Downstream: [plan§5–6](../DR-P1_PLAN.md#5-task-inventory-và-dependencies); chỉ consumer đúng hợp đồng/target được review, không tự kích hoạt.
@@ -43,32 +41,22 @@ Playable boundary: chỉ entry rework/fixture được giao sau lock; production
 
 MINIMAP-T01 NONE; must match state shapes/unknown/privacy/slot scale; flexible SVG packing/DOM organisation. Full matrix/2locale/crowd/grayscale/4góc.
 Audio: N/A — P1 không đổi audio; event consumers future thuộc P6.
-Baseline source/provenance/approved scope và hashes: [plan§2](../DR-P1_PLAN.md#2-audit-sourceassets). Ref version mới/target approval: **NONE** hiện tại.
+Baseline source/provenance/approved scope và hashes: [plan§2](../DR-P1_PLAN.md#2-audit-sourceassets). Ref versions/approval: DR-ENV-T01 PACK-V1, DR-CAMERA-T01 V7, DR-MINIMAP-T01 PACK-V1 đã duyệt design/visual; exact bindings theo lockrev1. Runtime/production acceptance NONE.
 Concept/task có visual dùng game-art; concept không runtime asset. UI text qua t(key) cả vi/en; action hold-release/cancel/fresh-press theo K-A/K-U, không suy từ hình.
 
 ## Acceptance và evidence
 
-- [ ] AC1: Unknown topology/undiscovered Boss không hiện, marker actual Player/gate không nhảy do fit vùng reveal.
-- [ ] AC2: 320 và desktop đọc đường/player/gate, vi/en không clip, minimap không intercept aim/touch canvas.
-- [ ] AC3: Refresh/reset/session/locale/resize không marker leak/duplicate listener; state readonly.
-- [ ] AC4: SVG source+rights/hash đầy đủ, no external icon package/Bible changes.
+- [x] AC1: Unknown topology/undiscovered Boss không hiện, marker actual Player/gate không nhảy do fit vùng reveal.
+- [x] AC2: 320 và desktop đọc đường/player/gate, vi/en không clip, minimap không intercept aim/touch canvas.
+- [x] AC3: Refresh/reset/session/locale/resize không marker leak/duplicate listener; state readonly.
+- [x] AC4: SVG source+rights/hash đầy đủ, no external icon package/Bible changes.
 
 Verify plan: Typecheck/build + focused view-state binding nếu cần, browser full matrix two locales/grayscale/corners.
 Evidence cần có: Target/actual/baseline comparisons, rects/state metadata/code hashes tại evidence/CODE-05.
 Coverage chưa kiểm: runtime dungeon/real-device/iOS/Safari/latency/FPS/human feel NOT CHECKED cho tới evidence thật; báo cáo docs không tự đóng các coverage này.
 
-## Readiness và approval
+## Kết quả execution
 
-Blocking TBD / closure: Approved slot/glyph target/K-U/global lock và CODE-03/04 thiếu.
-Spec ready audit: **NOT SPEC_READY**; xem plan§7 và SPEC_LOCK, không tự trình lock P1 tách khỏi release.
-Approved spec/ref revisions: R06/R11/R12 baseline Design V1/C09; P0 plan rev1 approved planning. P1 plan/S1 rev2 APPROVED — PLANNING ONLY qua user “y”,2026-11-15 (binding tại đầu plan);3targets vẫn NONE, S1 chưa SPEC_READY/global lock. Ticket rev3 chỉ sửa metadata, chưa user approval mới; không nâng quyền execution.
-Global lock: DR-LOCK-01 rev0 NOT_LOCKED.
-Execution authorized: NO — cần session assignment riêng; CODE/ART còn cần global lock valid và approved spec/target.
-STOP nếu: thiếu quyền/task/dependency/target revision, ref không mở được, lock STALE/NOT_LOCKED khi CODE/ART, hoặc phải thay scope để PASS. Vẫn có thể bàn giao planning độc lập đã được giao.
+Renderer minimap đọc known cells từ session, giữ bounds cố định, legend vi/en, sáu glyph SVG gốc. Chrome headless: 36 trường hợp 320/1440, vi/en và chín trạng thái; 112², pointer-events none, labels không tràn. Bốn ảnh renderer của component cạnh states.json. Đã so board native 320 vi. Typecheck/build PASS. Shell đầy đủ do CODE-07 nối.
 
-## Kết quả hiện tại
-
-Changed files / commit / evidence execution: NONE — file này chỉ planning.
-Technical runtime / visual / user playtest: **NOT CHECKED / NONE / NONE**.
-NEXT ACTION: DỪNG; chờ đủ lock/deps và user giao CODE-05.
-
+[Bằng chứng](../evidence/CODE-05/states.json). NEXT ACTION: DR-P1-CODE-06 — renderer môi trường.

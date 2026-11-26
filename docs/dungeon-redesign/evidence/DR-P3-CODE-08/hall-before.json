@@ -1,0 +1,187 @@
+{
+  "browser": "Chrome/157.0.8103.80",
+  "cases": [
+    {
+      "name": "hall-before-320",
+      "tick": 128,
+      "p": {
+        "x": 1408,
+        "y": 617.6666666666667
+      },
+      "center": {
+        "x": 1408,
+        "y": 616.8446720848723
+      },
+      "zoom": 0.625,
+      "count": 180,
+      "hits": [],
+      "cues": [
+        {
+          "kind": "field",
+          "phase": "active",
+          "center": {
+            "x": 1485.999988902699,
+            "y": 617.6666666666667
+          },
+          "radius": 112
+        }
+      ],
+      "viewport": {
+        "w": 320,
+        "h": 720
+      }
+    },
+    {
+      "name": "hall-before-390",
+      "tick": 132,
+      "p": {
+        "x": 1408,
+        "y": 617.6666666666667
+      },
+      "center": {
+        "x": 1408,
+        "y": 617.2266846725751
+      },
+      "zoom": 0.76171875,
+      "count": 169,
+      "hits": [
+        {
+          "tick": 132,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 0,
+          "family": "[\"p1-session-1\",1,0,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A5",
+          "target": 4,
+          "echo": false,
+          "hop": 0,
+          "offered": 240,
+          "damage": 240,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 760
+        },
+        {
+          "tick": 132,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 0,
+          "family": "[\"p1-session-1\",1,0,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A5",
+          "target": 5,
+          "echo": false,
+          "hop": 0,
+          "offered": 240,
+          "damage": 240,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 760
+        },
+        {
+          "tick": 132,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 0,
+          "family": "[\"p1-session-1\",1,0,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A5",
+          "target": 27,
+          "echo": false,
+          "hop": 0,
+          "offered": 240,
+          "damage": 240,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 760
+        }
+      ],
+      "cues": [
+        {
+          "kind": "blast",
+          "preview": false,
+          "center": {
+            "x": 1501.6000532670455,
+            "y": 617.6666666666667
+          },
+          "radius": 96
+        }
+      ],
+      "viewport": {
+        "w": 390,
+        "h": 844
+      }
+    },
+    {
+      "name": "hall-before-844",
+      "tick": 162,
+      "p": {
+        "x": 1408,
+        "y": 617.6666666666667
+      },
+      "center": {
+        "x": 1408,
+        "y": 617.665977036303
+      },
+      "zoom": 1.015625,
+      "count": 98,
+      "hits": [],
+      "cues": [
+        {
+          "kind": "projectile",
+          "from": {
+            "x": 1486.0000443892045,
+            "y": 617.6666666666667
+          },
+          "to": {
+            "x": 1488.8769513643695,
+            "y": 611.949726378694
+          }
+        }
+      ],
+      "viewport": {
+        "w": 844,
+        "h": 390
+      }
+    },
+    {
+      "name": "hall-before-1440",
+      "tick": 130,
+      "p": {
+        "x": 1408,
+        "y": 617.6666666666667
+      },
+      "center": {
+        "x": 1430.7984914913677,
+        "y": 619.5394463229194
+      },
+      "zoom": 2.6041666666666665,
+      "count": 98,
+      "hits": [],
+      "cues": [
+        {
+          "kind": "beam",
+          "from": {
+            "x": 1408,
+            "y": 617.6666666666667
+          },
+          "to": {
+            "x": 1614.3499513461152,
+            "y": 643.8142780194436
+          },
+          "width": 22.4,
+          "hit": true
+        }
+      ],
+      "viewport": {
+        "w": 1440,
+        "h": 1000
+      }
+    }
+  ],
+  "errors": []
+}

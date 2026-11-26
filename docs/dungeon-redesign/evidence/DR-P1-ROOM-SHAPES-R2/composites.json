@@ -1,0 +1,773 @@
+{
+  "status": "design-only mockup. Phaser + approved kit, new mask, same scale and actor atlas with actual runtime frame outside playRect. UI/fog shown in frame is old.",
+  "checks": [
+    {
+      "viewport": "M320",
+      "case": "C07",
+      "pose": "hall",
+      "gateState": "locked",
+      "crowd": false,
+      "gray": false,
+      "play": {
+        "x": 8,
+        "y": 196,
+        "width": 304,
+        "height": 364
+      },
+      "zoom": 0.59375,
+      "q": 0.75,
+      "actorCentersVisible": 0,
+      "sourceMembers": 0,
+      "poseWorld": {
+        "x": 856,
+        "y": 752
+      },
+      "file": "M320-hall-clear.png",
+      "baseline": "../DR-P1-VERIFY-02/M320-entry.png"
+    },
+    {
+      "viewport": "M320",
+      "case": "C07",
+      "pose": "hall",
+      "gateState": "locked",
+      "crowd": true,
+      "gray": false,
+      "play": {
+        "x": 8,
+        "y": 196,
+        "width": 304,
+        "height": 364
+      },
+      "zoom": 0.59375,
+      "q": 0.75,
+      "actorCentersVisible": 150,
+      "sourceMembers": 275,
+      "poseWorld": {
+        "x": 672,
+        "y": 768
+      },
+      "file": "M320-hall.png",
+      "baseline": "../DR-P1-VERIFY-02/M320-entry.png"
+    },
+    {
+      "viewport": "M320",
+      "case": "C07",
+      "pose": "hall",
+      "gateState": "locked",
+      "crowd": true,
+      "gray": true,
+      "play": {
+        "x": 8,
+        "y": 196,
+        "width": 304,
+        "height": 364
+      },
+      "zoom": 0.59375,
+      "q": 0.75,
+      "actorCentersVisible": 150,
+      "sourceMembers": 275,
+      "poseWorld": {
+        "x": 672,
+        "y": 768
+      },
+      "file": "M320-hall-gray.png",
+      "baseline": "../DR-P1-VERIFY-02/M320-entry.png"
+    },
+    {
+      "viewport": "M320",
+      "case": "C07",
+      "pose": "elbow",
+      "gateState": "locked",
+      "crowd": false,
+      "gray": false,
+      "play": {
+        "x": 8,
+        "y": 196,
+        "width": 304,
+        "height": 364
+      },
+      "zoom": 0.59375,
+      "q": 0.75,
+      "actorCentersVisible": 0,
+      "sourceMembers": 0,
+      "poseWorld": {
+        "x": 768,
+        "y": 1312
+      },
+      "file": "M320-elbow.png",
+      "baseline": "../DR-P1-VERIFY-02/M320-entry.png"
+    },
+    {
+      "viewport": "M320",
+      "case": "C07",
+      "pose": "gate",
+      "gateState": "locked",
+      "crowd": false,
+      "gray": false,
+      "play": {
+        "x": 8,
+        "y": 196,
+        "width": 304,
+        "height": 364
+      },
+      "zoom": 0.59375,
+      "q": 0.75,
+      "actorCentersVisible": 0,
+      "sourceMembers": 0,
+      "poseWorld": {
+        "x": 1248,
+        "y": 1760
+      },
+      "file": "M320-gate.png",
+      "baseline": "../DR-P1-VERIFY-02/M320-entry.png"
+    },
+    {
+      "viewport": "M320",
+      "case": "C07",
+      "pose": "boss",
+      "gateState": "engaged",
+      "crowd": false,
+      "gray": false,
+      "play": {
+        "x": 8,
+        "y": 196,
+        "width": 304,
+        "height": 364
+      },
+      "zoom": 0.59375,
+      "q": 0.75,
+      "actorCentersVisible": 0,
+      "sourceMembers": 0,
+      "poseWorld": {
+        "x": 1184,
+        "y": 1896
+      },
+      "file": "M320-boss.png",
+      "baseline": "../DR-P1-VERIFY-02/M320-entry.png"
+    },
+    {
+      "viewport": "M390",
+      "case": "C00",
+      "pose": "hall",
+      "gateState": "locked",
+      "crowd": false,
+      "gray": false,
+      "play": {
+        "x": 8,
+        "y": 196,
+        "width": 374,
+        "height": 488
+      },
+      "zoom": 0.73046875,
+      "q": 0.75,
+      "actorCentersVisible": 0,
+      "sourceMembers": 0,
+      "poseWorld": {
+        "x": 856,
+        "y": 752
+      },
+      "file": "M390-hall-clear.png",
+      "baseline": "../DR-P1-VERIFY-02/M390-entry.png"
+    },
+    {
+      "viewport": "M390",
+      "case": "C00",
+      "pose": "hall",
+      "gateState": "locked",
+      "crowd": true,
+      "gray": false,
+      "play": {
+        "x": 8,
+        "y": 196,
+        "width": 374,
+        "height": 488
+      },
+      "zoom": 0.73046875,
+      "q": 0.75,
+      "actorCentersVisible": 98,
+      "sourceMembers": 134,
+      "poseWorld": {
+        "x": 672,
+        "y": 768
+      },
+      "file": "M390-hall.png",
+      "baseline": "../DR-P1-VERIFY-02/M390-entry.png"
+    },
+    {
+      "viewport": "M390",
+      "case": "C00",
+      "pose": "hall",
+      "gateState": "locked",
+      "crowd": true,
+      "gray": true,
+      "play": {
+        "x": 8,
+        "y": 196,
+        "width": 374,
+        "height": 488
+      },
+      "zoom": 0.73046875,
+      "q": 0.75,
+      "actorCentersVisible": 98,
+      "sourceMembers": 134,
+      "poseWorld": {
+        "x": 672,
+        "y": 768
+      },
+      "file": "M390-hall-gray.png",
+      "baseline": "../DR-P1-VERIFY-02/M390-entry.png"
+    },
+    {
+      "viewport": "M390",
+      "case": "C00",
+      "pose": "elbow",
+      "gateState": "locked",
+      "crowd": false,
+      "gray": false,
+      "play": {
+        "x": 8,
+        "y": 196,
+        "width": 374,
+        "height": 488
+      },
+      "zoom": 0.73046875,
+      "q": 0.75,
+      "actorCentersVisible": 0,
+      "sourceMembers": 0,
+      "poseWorld": {
+        "x": 768,
+        "y": 1312
+      },
+      "file": "M390-elbow.png",
+      "baseline": "../DR-P1-VERIFY-02/M390-entry.png"
+    },
+    {
+      "viewport": "M390",
+      "case": "C00",
+      "pose": "gate",
+      "gateState": "locked",
+      "crowd": false,
+      "gray": false,
+      "play": {
+        "x": 8,
+        "y": 196,
+        "width": 374,
+        "height": 488
+      },
+      "zoom": 0.73046875,
+      "q": 0.75,
+      "actorCentersVisible": 0,
+      "sourceMembers": 0,
+      "poseWorld": {
+        "x": 1248,
+        "y": 1760
+      },
+      "file": "M390-gate.png",
+      "baseline": "../DR-P1-VERIFY-02/M390-entry.png"
+    },
+    {
+      "viewport": "M390",
+      "case": "C00",
+      "pose": "boss",
+      "gateState": "engaged",
+      "crowd": false,
+      "gray": false,
+      "play": {
+        "x": 8,
+        "y": 196,
+        "width": 374,
+        "height": 488
+      },
+      "zoom": 0.73046875,
+      "q": 0.75,
+      "actorCentersVisible": 0,
+      "sourceMembers": 0,
+      "poseWorld": {
+        "x": 1184,
+        "y": 1896
+      },
+      "file": "M390-boss.png",
+      "baseline": "../DR-P1-VERIFY-02/M390-entry.png"
+    },
+    {
+      "viewport": "M390",
+      "case": "C00",
+      "pose": "northwest",
+      "gateState": "locked",
+      "crowd": false,
+      "gray": false,
+      "play": {
+        "x": 8,
+        "y": 196,
+        "width": 374,
+        "height": 488
+      },
+      "zoom": 0.73046875,
+      "q": 0.75,
+      "actorCentersVisible": 0,
+      "sourceMembers": 0,
+      "poseWorld": {
+        "x": 384,
+        "y": 512
+      },
+      "file": "M390-northwest.png",
+      "baseline": "../DR-P1-VERIFY-02/M390-entry.png"
+    },
+    {
+      "viewport": "M390",
+      "case": "C00",
+      "pose": "northeast",
+      "gateState": "locked",
+      "crowd": false,
+      "gray": false,
+      "play": {
+        "x": 8,
+        "y": 196,
+        "width": 374,
+        "height": 488
+      },
+      "zoom": 0.73046875,
+      "q": 0.75,
+      "actorCentersVisible": 0,
+      "sourceMembers": 0,
+      "poseWorld": {
+        "x": 1728,
+        "y": 512
+      },
+      "file": "M390-northeast.png",
+      "baseline": "../DR-P1-VERIFY-02/M390-entry.png"
+    },
+    {
+      "viewport": "M390",
+      "case": "C00",
+      "pose": "southwest",
+      "gateState": "locked",
+      "crowd": false,
+      "gray": false,
+      "play": {
+        "x": 8,
+        "y": 196,
+        "width": 374,
+        "height": 488
+      },
+      "zoom": 0.73046875,
+      "q": 0.75,
+      "actorCentersVisible": 0,
+      "sourceMembers": 0,
+      "poseWorld": {
+        "x": 544,
+        "y": 2240
+      },
+      "file": "M390-southwest.png",
+      "baseline": "../DR-P1-VERIFY-02/M390-entry.png"
+    },
+    {
+      "viewport": "M390",
+      "case": "C00",
+      "pose": "southeast",
+      "gateState": "locked",
+      "crowd": false,
+      "gray": false,
+      "play": {
+        "x": 8,
+        "y": 196,
+        "width": 374,
+        "height": 488
+      },
+      "zoom": 0.73046875,
+      "q": 0.75,
+      "actorCentersVisible": 0,
+      "sourceMembers": 0,
+      "poseWorld": {
+        "x": 1536,
+        "y": 2144
+      },
+      "file": "M390-southeast.png",
+      "baseline": "../DR-P1-VERIFY-02/M390-entry.png"
+    },
+    {
+      "viewport": "L844",
+      "case": "C00",
+      "pose": "hall",
+      "gateState": "locked",
+      "crowd": false,
+      "gray": false,
+      "play": {
+        "x": 144,
+        "y": 60,
+        "width": 556,
+        "height": 322
+      },
+      "zoom": 0.8385416666666666,
+      "q": 0.75,
+      "actorCentersVisible": 0,
+      "sourceMembers": 0,
+      "poseWorld": {
+        "x": 856,
+        "y": 752
+      },
+      "file": "L844-hall-clear.png",
+      "baseline": "../DR-P1-VERIFY-02/L844-entry.png"
+    },
+    {
+      "viewport": "L844",
+      "case": "C00",
+      "pose": "hall",
+      "gateState": "locked",
+      "crowd": true,
+      "gray": false,
+      "play": {
+        "x": 144,
+        "y": 60,
+        "width": 556,
+        "height": 322
+      },
+      "zoom": 0.8385416666666666,
+      "q": 0.75,
+      "actorCentersVisible": 98,
+      "sourceMembers": 134,
+      "poseWorld": {
+        "x": 672,
+        "y": 768
+      },
+      "file": "L844-hall.png",
+      "baseline": "../DR-P1-VERIFY-02/L844-entry.png"
+    },
+    {
+      "viewport": "L844",
+      "case": "C00",
+      "pose": "hall",
+      "gateState": "locked",
+      "crowd": true,
+      "gray": true,
+      "play": {
+        "x": 144,
+        "y": 60,
+        "width": 556,
+        "height": 322
+      },
+      "zoom": 0.8385416666666666,
+      "q": 0.75,
+      "actorCentersVisible": 98,
+      "sourceMembers": 134,
+      "poseWorld": {
+        "x": 672,
+        "y": 768
+      },
+      "file": "L844-hall-gray.png",
+      "baseline": "../DR-P1-VERIFY-02/L844-entry.png"
+    },
+    {
+      "viewport": "L844",
+      "case": "C00",
+      "pose": "elbow",
+      "gateState": "locked",
+      "crowd": false,
+      "gray": false,
+      "play": {
+        "x": 144,
+        "y": 60,
+        "width": 556,
+        "height": 322
+      },
+      "zoom": 0.8385416666666666,
+      "q": 0.75,
+      "actorCentersVisible": 0,
+      "sourceMembers": 0,
+      "poseWorld": {
+        "x": 768,
+        "y": 1312
+      },
+      "file": "L844-elbow.png",
+      "baseline": "../DR-P1-VERIFY-02/L844-entry.png"
+    },
+    {
+      "viewport": "L844",
+      "case": "C00",
+      "pose": "gate",
+      "gateState": "locked",
+      "crowd": false,
+      "gray": false,
+      "play": {
+        "x": 144,
+        "y": 60,
+        "width": 556,
+        "height": 322
+      },
+      "zoom": 0.8385416666666666,
+      "q": 0.75,
+      "actorCentersVisible": 0,
+      "sourceMembers": 0,
+      "poseWorld": {
+        "x": 1248,
+        "y": 1760
+      },
+      "file": "L844-gate.png",
+      "baseline": "../DR-P1-VERIFY-02/L844-entry.png"
+    },
+    {
+      "viewport": "L844",
+      "case": "C00",
+      "pose": "boss",
+      "gateState": "engaged",
+      "crowd": false,
+      "gray": false,
+      "play": {
+        "x": 144,
+        "y": 60,
+        "width": 556,
+        "height": 322
+      },
+      "zoom": 0.8385416666666666,
+      "q": 0.75,
+      "actorCentersVisible": 0,
+      "sourceMembers": 0,
+      "poseWorld": {
+        "x": 1184,
+        "y": 1896
+      },
+      "file": "L844-boss.png",
+      "baseline": "../DR-P1-VERIFY-02/L844-entry.png"
+    },
+    {
+      "viewport": "D1440",
+      "case": "C07",
+      "pose": "hall",
+      "gateState": "locked",
+      "crowd": false,
+      "gray": false,
+      "play": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "zoom": 1.90625,
+      "q": 0.75,
+      "actorCentersVisible": 0,
+      "sourceMembers": 0,
+      "poseWorld": {
+        "x": 856,
+        "y": 752
+      },
+      "file": "D1440-hall-clear.png",
+      "baseline": "../DR-P1-VERIFY-02/D1440-entry.png"
+    },
+    {
+      "viewport": "D1440",
+      "case": "C07",
+      "pose": "hall",
+      "gateState": "locked",
+      "crowd": true,
+      "gray": false,
+      "play": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "zoom": 1.90625,
+      "q": 0.75,
+      "actorCentersVisible": 151,
+      "sourceMembers": 275,
+      "poseWorld": {
+        "x": 672,
+        "y": 768
+      },
+      "file": "D1440-hall.png",
+      "baseline": "../DR-P1-VERIFY-02/D1440-entry.png"
+    },
+    {
+      "viewport": "D1440",
+      "case": "C07",
+      "pose": "hall",
+      "gateState": "locked",
+      "crowd": true,
+      "gray": true,
+      "play": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "zoom": 1.90625,
+      "q": 0.75,
+      "actorCentersVisible": 151,
+      "sourceMembers": 275,
+      "poseWorld": {
+        "x": 672,
+        "y": 768
+      },
+      "file": "D1440-hall-gray.png",
+      "baseline": "../DR-P1-VERIFY-02/D1440-entry.png"
+    },
+    {
+      "viewport": "D1440",
+      "case": "C07",
+      "pose": "elbow",
+      "gateState": "locked",
+      "crowd": false,
+      "gray": false,
+      "play": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "zoom": 1.90625,
+      "q": 0.75,
+      "actorCentersVisible": 0,
+      "sourceMembers": 0,
+      "poseWorld": {
+        "x": 768,
+        "y": 1312
+      },
+      "file": "D1440-elbow.png",
+      "baseline": "../DR-P1-VERIFY-02/D1440-entry.png"
+    },
+    {
+      "viewport": "D1440",
+      "case": "C07",
+      "pose": "gate",
+      "gateState": "locked",
+      "crowd": false,
+      "gray": false,
+      "play": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "zoom": 1.90625,
+      "q": 0.75,
+      "actorCentersVisible": 0,
+      "sourceMembers": 0,
+      "poseWorld": {
+        "x": 1248,
+        "y": 1760
+      },
+      "file": "D1440-gate.png",
+      "baseline": "../DR-P1-VERIFY-02/D1440-entry.png"
+    },
+    {
+      "viewport": "D1440",
+      "case": "C07",
+      "pose": "boss",
+      "gateState": "engaged",
+      "crowd": false,
+      "gray": false,
+      "play": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "zoom": 1.90625,
+      "q": 0.75,
+      "actorCentersVisible": 0,
+      "sourceMembers": 0,
+      "poseWorld": {
+        "x": 1184,
+        "y": 1896
+      },
+      "file": "D1440-boss.png",
+      "baseline": "../DR-P1-VERIFY-02/D1440-entry.png"
+    },
+    {
+      "viewport": "D1440",
+      "case": "C07",
+      "pose": "northwest",
+      "gateState": "locked",
+      "crowd": false,
+      "gray": false,
+      "play": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "zoom": 1.90625,
+      "q": 0.75,
+      "actorCentersVisible": 0,
+      "sourceMembers": 0,
+      "poseWorld": {
+        "x": 384,
+        "y": 512
+      },
+      "file": "D1440-northwest.png",
+      "baseline": "../DR-P1-VERIFY-02/D1440-entry.png"
+    },
+    {
+      "viewport": "D1440",
+      "case": "C07",
+      "pose": "northeast",
+      "gateState": "locked",
+      "crowd": false,
+      "gray": false,
+      "play": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "zoom": 1.90625,
+      "q": 0.75,
+      "actorCentersVisible": 0,
+      "sourceMembers": 0,
+      "poseWorld": {
+        "x": 1728,
+        "y": 512
+      },
+      "file": "D1440-northeast.png",
+      "baseline": "../DR-P1-VERIFY-02/D1440-entry.png"
+    },
+    {
+      "viewport": "D1440",
+      "case": "C07",
+      "pose": "southwest",
+      "gateState": "locked",
+      "crowd": false,
+      "gray": false,
+      "play": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "zoom": 1.90625,
+      "q": 0.75,
+      "actorCentersVisible": 0,
+      "sourceMembers": 0,
+      "poseWorld": {
+        "x": 544,
+        "y": 2240
+      },
+      "file": "D1440-southwest.png",
+      "baseline": "../DR-P1-VERIFY-02/D1440-entry.png"
+    },
+    {
+      "viewport": "D1440",
+      "case": "C07",
+      "pose": "southeast",
+      "gateState": "locked",
+      "crowd": false,
+      "gray": false,
+      "play": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "zoom": 1.90625,
+      "q": 0.75,
+      "actorCentersVisible": 0,
+      "sourceMembers": 0,
+      "poseWorld": {
+        "x": 1536,
+        "y": 2144
+      },
+      "file": "D1440-southeast.png",
+      "baseline": "../DR-P1-VERIFY-02/D1440-entry.png"
+    }
+  ]
+}

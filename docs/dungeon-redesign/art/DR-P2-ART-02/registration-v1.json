@@ -1,0 +1,479 @@
+{
+  "notes": "Mốc neo theo chân và đỉnh mũ trong crop nguồn production. Các pha trong một sheet dùng chung tỷ lệ theo hướng, lấy khung đứng hoặc lấy đà làm mốc.",
+  "frames": {
+    "warden/south/idle": {
+      "anchor": [
+        0.5,
+        1,
+        0,
+        80.0
+      ]
+    },
+    "warden/south/move": {
+      "anchor": [
+        0.52,
+        0.99,
+        0.01,
+        79.04526749
+      ]
+    },
+    "warden/south/hit": {
+      "anchor": [
+        0.51,
+        1,
+        0.02,
+        80.98106996
+      ]
+    },
+    "warden/south/death": {
+      "anchor": [
+        0.47,
+        0.92,
+        0,
+        52.70123457
+      ]
+    },
+    "warden/east/idle": {
+      "anchor": [
+        0.49,
+        1,
+        0,
+        80.0
+      ]
+    },
+    "warden/east/move": {
+      "anchor": [
+        0.47,
+        1,
+        0.01,
+        76.032
+      ]
+    },
+    "warden/east/hit": {
+      "anchor": [
+        0.51,
+        1,
+        0.015,
+        78.4848
+      ]
+    },
+    "warden/east/death": {
+      "anchor": [
+        0.47,
+        0.91,
+        0,
+        50.0864
+      ]
+    },
+    "warden/north/idle": {
+      "anchor": [
+        0.5,
+        1,
+        0,
+        80.0
+      ]
+    },
+    "warden/north/move": {
+      "anchor": [
+        0.5,
+        1,
+        0,
+        81.62601626
+      ]
+    },
+    "warden/north/hit": {
+      "anchor": [
+        0.5,
+        0.995,
+        0.01,
+        82.00325203
+      ]
+    },
+    "warden/north/death": {
+      "anchor": [
+        0.5,
+        1,
+        0,
+        55.6097561
+      ]
+    },
+    "warden/west/idle": {
+      "anchor": [
+        0.55,
+        1,
+        0,
+        80.0
+      ]
+    },
+    "warden/west/move": {
+      "anchor": [
+        0.53,
+        1,
+        0.01,
+        78.59076923
+      ]
+    },
+    "warden/west/hit": {
+      "anchor": [
+        0.51,
+        1,
+        0,
+        83.38461538
+      ]
+    },
+    "warden/west/death": {
+      "anchor": [
+        0.48,
+        0.91,
+        0,
+        48.72
+      ]
+    },
+    "warden/south/sweep/windup": {
+      "anchor": [
+        0.5,
+        1,
+        0.105,
+        80.0
+      ]
+    },
+    "warden/south/sweep/active": {
+      "anchor": [
+        0.39,
+        1,
+        0,
+        82.68156425
+      ]
+    },
+    "warden/south/sweep/recovery": {
+      "anchor": [
+        0.5,
+        0.93,
+        0.01,
+        81.35355148
+      ]
+    },
+    "warden/east/sweep/windup": {
+      "anchor": [
+        0.5,
+        1,
+        0.06,
+        80.0
+      ]
+    },
+    "warden/east/sweep/active": {
+      "anchor": [
+        0.33,
+        1,
+        0,
+        80.44301953
+      ]
+    },
+    "warden/east/sweep/recovery": {
+      "anchor": [
+        0.47,
+        1,
+        0,
+        80.15155931
+      ]
+    },
+    "warden/north/sweep/windup": {
+      "anchor": [
+        0.51,
+        1,
+        0.065,
+        80.0
+      ]
+    },
+    "warden/north/sweep/active": {
+      "anchor": [
+        0.36,
+        1,
+        0,
+        80.97784568
+      ]
+    },
+    "warden/north/sweep/recovery": {
+      "anchor": [
+        0.47,
+        1,
+        0,
+        81.28342246
+      ]
+    },
+    "warden/west/sweep/windup": {
+      "anchor": [
+        0.5,
+        1,
+        0.045,
+        80.0
+      ]
+    },
+    "warden/west/sweep/active": {
+      "anchor": [
+        0.66,
+        1,
+        0,
+        77.40738286
+      ]
+    },
+    "warden/west/sweep/recovery": {
+      "anchor": [
+        0.58,
+        1,
+        0,
+        77.93757042
+      ]
+    },
+    "warden/south/slam/windup": {
+      "anchor": [
+        0.5,
+        1,
+        0.13,
+        80.0
+      ]
+    },
+    "warden/south/slam/active": {
+      "anchor": [
+        0.5,
+        0.9,
+        0.02,
+        73.46279079
+      ]
+    },
+    "warden/south/slam/recovery": {
+      "anchor": [
+        0.52,
+        0.95,
+        0.01,
+        75.81656271
+      ]
+    },
+    "warden/east/slam/windup": {
+      "anchor": [
+        0.51,
+        1,
+        0.16,
+        80.0
+      ]
+    },
+    "warden/east/slam/active": {
+      "anchor": [
+        0.38,
+        0.93,
+        0.025,
+        72.22076598
+      ]
+    },
+    "warden/east/slam/recovery": {
+      "anchor": [
+        0.4,
+        0.94,
+        0.02,
+        71.54215815
+      ]
+    },
+    "warden/north/slam/windup": {
+      "anchor": [
+        0.52,
+        1,
+        0.03,
+        80.0
+      ]
+    },
+    "warden/north/slam/active": {
+      "anchor": [
+        0.43,
+        1,
+        0,
+        65.55643669
+      ]
+    },
+    "warden/north/slam/recovery": {
+      "anchor": [
+        0.42,
+        1,
+        0,
+        66.61379857
+      ]
+    },
+    "warden/west/slam/windup": {
+      "anchor": [
+        0.55,
+        1,
+        0.155,
+        80.0
+      ]
+    },
+    "warden/west/slam/active": {
+      "anchor": [
+        0.65,
+        1,
+        0,
+        72.28712554
+      ]
+    },
+    "warden/west/slam/recovery": {
+      "anchor": [
+        0.63,
+        1,
+        0,
+        71.74766938
+      ]
+    },
+    "warden/south/hook/windup": {
+      "anchor": [
+        0.55,
+        0.98,
+        0.08,
+        80
+      ],
+      "use": [
+        "hook-windup-r2.png",
+        0
+      ]
+    },
+    "warden/south/hook/active": {
+      "anchor": [
+        0.55,
+        1,
+        0.078,
+        80
+      ],
+      "use": [
+        "hook-active-r2.png",
+        0
+      ],
+      "muzzle": [
+        0.75,
+        0.8
+      ]
+    },
+    "warden/south/hook/recovery": {
+      "anchor": [
+        0.49,
+        1,
+        0,
+        80.0
+      ]
+    },
+    "warden/east/hook/windup": {
+      "anchor": [
+        0.4,
+        1,
+        0.04,
+        80
+      ],
+      "use": [
+        "hook-windup-r2.png",
+        1
+      ]
+    },
+    "warden/east/hook/active": {
+      "anchor": [
+        0.43,
+        1,
+        0.035,
+        80
+      ],
+      "use": [
+        "hook-active-r2.png",
+        1
+      ],
+      "muzzle": [
+        0.983,
+        0.386
+      ]
+    },
+    "warden/east/hook/recovery": {
+      "anchor": [
+        0.48,
+        1,
+        0,
+        80.26315789
+      ]
+    },
+    "warden/north/hook/windup": {
+      "anchor": [
+        0.5,
+        1,
+        0.25,
+        80
+      ],
+      "use": [
+        "hook-windup-r2.png",
+        2
+      ]
+    },
+    "warden/north/hook/active": {
+      "anchor": [
+        0.5,
+        1,
+        0.18,
+        80
+      ],
+      "use": [
+        "hook-active-r2.png",
+        2
+      ],
+      "muzzle": [
+        0.326,
+        0.025
+      ]
+    },
+    "warden/north/hook/recovery": {
+      "anchor": [
+        0.51,
+        1,
+        0,
+        79.72789116
+      ]
+    },
+    "warden/west/hook/windup": {
+      "anchor": [
+        0.65,
+        1,
+        0.004,
+        80
+      ],
+      "use": [
+        "hook-windup-r2.png",
+        3
+      ]
+    },
+    "warden/west/hook/active": {
+      "anchor": [
+        0.58,
+        1,
+        0.01,
+        80
+      ],
+      "use": [
+        "hook-active-r2.png",
+        3
+      ],
+      "muzzle": [
+        0.024,
+        0.37
+      ]
+    },
+    "warden/west/hook/recovery": {
+      "anchor": [
+        0.56,
+        1,
+        0,
+        79.74683544
+      ]
+    }
+  },
+  "supplements": {
+    "hook-windup-r2.png": [
+      2,
+      2
+    ],
+    "hook-active-r2.png": [
+      2,
+      2
+    ]
+  }
+}

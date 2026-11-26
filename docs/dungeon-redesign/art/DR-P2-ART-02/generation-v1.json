@@ -1,0 +1,83 @@
+{
+  "id": "DR-P2-ART-02",
+  "revision": 1,
+  "tool": "ImageGen built-in",
+  "model": null,
+  "seed": null,
+  "rights": "Ảnh đầu vào là tài sản hoặc capture của dự án. Nguồn ImageGen theo điều khoản dịch vụ. Ảnh ba trò chơi đối chiếu của WARDEN-T01 chỉ dùng để nghiên cứu và không đưa vào nguồn sản xuất.",
+  "runs": [
+    {
+      "source": "docs/dungeon-redesign/art/DR-P2-ART-02/source/body.png",
+      "imageInputs": [
+        "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/warden-v1.png",
+        "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/views-v1.png",
+        "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/poses-v1.png",
+        "docs/q7c/source/chain-warden-production-v1.png",
+        "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/M390-baseline.png"
+      ],
+      "prompt": "New isolated production sheet for original CURSEBREAK Chain Warden. Reference 1 defines identity; reference 2 defines rear and side anatomy; reference 3 defines physical actions; reference 4 is for elevated camera and game-sprite readability only; reference 5 is the actual room/HUD at play scale, for context only. Exact new identity, squat grounded two-boot silhouette, dark violet-charcoal faceted slabs, aged bronze rims, orange slit eyes behind vertical barred grille and three-prong crown, narrow amber keyhole on the chest, split apron and three short waist chains. The anatomical LEFT shoulder carries circular chain winch, left forearm carries hinged curved bronze hook launcher. RIGHT arm uses the split-ring cuff with a short heavy chain ending in just one blunt square counterweight. Never mix left hook with right counterweight. High top-down three-quarter with prominent crown/shoulder tops and foreshortened legs, crisp intentional art detail readable at 80 pixels. Face left/right properly and show nothing from the front in back view. No perspective/style drift. Keep air gap between body and extended weapons. Transparent background and generous gaps all around each complete sprite. No labels, guides, scene, shadow, motion arcs, glow, VFX, projectiles, other actors, white outline or matte.\nExactly FOUR equally spaced rows, one heading per row from top to bottom SOUTH (bottom screen), EAST (right screen), NORTH (back, towards top screen), WEST (left screen). Exactly 4 equally spaced columns, each cell contains the whole rendered figure. Columns in order IDLE feet planted, MOVE one heavy step, HIT body visibly recoils, DEATH armored body and attached equipment lowered and collapsed on ground. Idle, walk and recoil at constant scale.\nFresh art source, maintain body scale and no cropped feet or equipment."
+    },
+    {
+      "source": "docs/dungeon-redesign/art/DR-P2-ART-02/source/sweep.png",
+      "imageInputs": [
+        "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/warden-v1.png",
+        "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/views-v1.png",
+        "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/poses-v1.png",
+        "docs/q7c/source/chain-warden-production-v1.png",
+        "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/M390-baseline.png"
+      ],
+      "prompt": "New isolated production sheet for original CURSEBREAK Chain Warden. Reference 1 defines identity; reference 2 defines rear and side anatomy; reference 3 defines physical actions; reference 4 is for elevated camera and game-sprite readability only; reference 5 is the actual room/HUD at play scale, for context only. Exact new identity, squat grounded two-boot silhouette, dark violet-charcoal faceted slabs, aged bronze rims, orange slit eyes behind vertical barred grille and three-prong crown, narrow amber keyhole on the chest, split apron and three short waist chains. The anatomical LEFT shoulder carries circular chain winch, left forearm carries hinged curved bronze hook launcher. RIGHT arm uses the split-ring cuff with a short heavy chain ending in just one blunt square counterweight. Never mix left hook with right counterweight. High top-down three-quarter with prominent crown/shoulder tops and foreshortened legs, crisp intentional art detail readable at 80 pixels. Face left/right properly and show nothing from the front in back view. No perspective/style drift. Keep air gap between body and extended weapons. Transparent background and generous gaps all around each complete sprite. No labels, guides, scene, shadow, motion arcs, glow, VFX, projectiles, other actors, white outline or matte.\nExactly FOUR equally spaced rows, one heading per row from top to bottom SOUTH (bottom screen), EAST (right screen), NORTH (back, towards top screen), WEST (left screen). Exactly 3 equally spaced columns, each cell contains the whole rendered figure. Reference 3 TOP row, sweeping right cuff and cube. WINDUP right arm retracts the chained cube behind one shoulder. ACTIVE sweep the RIGHT cuff and ONE cuboid weight out in front on the straight taut horizontal chain, body twists and feet stay planted. RECOVERY right arm lowered and one cuboid weight outside with visibly drooping chain. LEFT hook remains docked.\nFresh art source, maintain body scale and no cropped feet or equipment."
+    },
+    {
+      "source": "docs/dungeon-redesign/art/DR-P2-ART-02/source/slam.png",
+      "imageInputs": [
+        "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/warden-v1.png",
+        "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/views-v1.png",
+        "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/poses-v1.png",
+        "docs/q7c/source/chain-warden-production-v1.png",
+        "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/M390-baseline.png"
+      ],
+      "prompt": "New isolated production sheet for original CURSEBREAK Chain Warden. Reference 1 defines identity; reference 2 defines rear and side anatomy; reference 3 defines physical actions; reference 4 is for elevated camera and game-sprite readability only; reference 5 is the actual room/HUD at play scale, for context only. Exact new identity, squat grounded two-boot silhouette, dark violet-charcoal faceted slabs, aged bronze rims, orange slit eyes behind vertical barred grille and three-prong crown, narrow amber keyhole on the chest, split apron and three short waist chains. The anatomical LEFT shoulder carries circular chain winch, left forearm carries hinged curved bronze hook launcher. RIGHT arm uses the split-ring cuff with a short heavy chain ending in just one blunt square counterweight. Never mix left hook with right counterweight. High top-down three-quarter with prominent crown/shoulder tops and foreshortened legs, crisp intentional art detail readable at 80 pixels. Face left/right properly and show nothing from the front in back view. No perspective/style drift. Keep air gap between body and extended weapons. Transparent background and generous gaps all around each complete sprite. No labels, guides, scene, shadow, motion arcs, glow, VFX, projectiles, other actors, white outline or matte.\nExactly FOUR equally spaced rows, one heading per row from top to bottom SOUTH (bottom screen), EAST (right screen), NORTH (back, towards top screen), WEST (left screen). Exactly 3 equally spaced columns, each cell contains the whole rendered figure. Reference 3 MIDDLE row, downward right counterweight slam with LEFT hook always docked. WINDUP lift RIGHT cuff and its ONE heavy cube clearly above the crown, feet grounded. ACTIVE crush the RIGHT cube toward the floor in front, right arm and chain extended downward, body crouches with wide stance. RECOVERY draw cube back on slack chain, body still braced. Nothing touches cell boundaries even when cube is high.\nFresh art source, maintain body scale and no cropped feet or equipment."
+    },
+    {
+      "source": "docs/dungeon-redesign/art/DR-P2-ART-02/source/hook.png",
+      "imageInputs": [
+        "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/warden-v1.png",
+        "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/views-v1.png",
+        "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/poses-v1.png",
+        "docs/q7c/source/chain-warden-production-v1.png",
+        "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/M390-baseline.png"
+      ],
+      "prompt": "New isolated production sheet for original CURSEBREAK Chain Warden. Reference 1 defines identity; reference 2 defines rear and side anatomy; reference 3 defines physical actions; reference 4 is for elevated camera and game-sprite readability only; reference 5 is the actual room/HUD at play scale, for context only. Exact new identity, squat grounded two-boot silhouette, dark violet-charcoal faceted slabs, aged bronze rims, orange slit eyes behind vertical barred grille and three-prong crown, narrow amber keyhole on the chest, split apron and three short waist chains. The anatomical LEFT shoulder carries circular chain winch, left forearm carries hinged curved bronze hook launcher. RIGHT arm uses the split-ring cuff with a short heavy chain ending in just one blunt square counterweight. Never mix left hook with right counterweight. High top-down three-quarter with prominent crown/shoulder tops and foreshortened legs, crisp intentional art detail readable at 80 pixels. Face left/right properly and show nothing from the front in back view. No perspective/style drift. Keep air gap between body and extended weapons. Transparent background and generous gaps all around each complete sprite. No labels, guides, scene, shadow, motion arcs, glow, VFX, projectiles, other actors, white outline or matte.\nExactly FOUR equally spaced rows, one heading per row from top to bottom SOUTH (bottom screen), EAST (right screen), NORTH (back, towards top screen), WEST (left screen). Exactly 3 equally spaced columns, each cell contains the whole rendered figure. Reference 3 BOTTOM row, fire the LEFT hooked launcher while the right heavy cube stays docked on its short chain. WINDUP extend LEFT forearm toward target with its single CURVED HOOK HEAD DOCKED. ACTIVE that left forearm fully extended with the hook head ALREADY FAR AWAY OFFSCREEN, just the empty non-curved rectangular launcher and a visible dark socket; do not draw the flying hook or a chain from this empty forearm. RECOVERY the left forearm pulls back with its normal hook head re-docked. The RIGHT ring-cuff and cube remain on the actor in all frames. North back view shows LEFT launcher on image left.\nFresh art source, maintain body scale and no cropped feet or equipment."
+    },
+    {
+      "source": "docs/dungeon-redesign/art/DR-P2-ART-02/source/head.png",
+      "imageInputs": [
+        "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/poses-v1.png",
+        "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/warden-v1.png",
+        "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/M390-baseline.png"
+      ],
+      "prompt": "Draw one ORIGINAL isolated production sprite of the fired curved hook HEAD for Chain Warden in CURSEBREAK, matching the exact pointed bronze hook on the LEFT arm in image 2 and the separated hook at the right end of image 1 bottom middle attack cell. Single asymmetric curved claw head, no double claws, with small dark counter-ring/socket on trailing side. Direction reference: incoming chain socket on LEFT (rear), overall head opens and travels toward RIGHT (east), its curvature sweeping upper side. A clearly clustered three-quarter top-down view for the tiny runtime asset, dark bronze root and bright restrained steel edge. Largest dimension is about 26 world pixels at playing scale. Draw ONLY the isolated solid hook head. No chain links, actor, mechanism, glow, light rays, motion streaks, shadow, floor, guide, labels, frame or text. One sprite centered with ample padding on all sides and true transparent alpha. Image 3 for scale context only."
+    },
+    {
+      "source": "docs/dungeon-redesign/art/DR-P2-ART-02/source/hook-windup-r2.png",
+      "imageInputs": [
+        "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/poses-v1.png",
+        "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/views-v1.png",
+        "docs/dungeon-redesign/art/DR-P2-ART-02/source/hook.png",
+        "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/M390-baseline.png",
+        "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/reinforcements.webp"
+      ],
+      "prompt": "Create FOUR new final CURSEBREAK Warden Hook AIM keyframes, isolated transparent RGBA game sprites, exact two by two grid. Critical change: copy the arm geometry from the FULLY EXTENDED empty left launcher in the MIDDLE column of image 3 (the FIRST column there looked like idle and is wrong). Add only the authentic hooked metal head DOCKED directly to the end of the extended launcher socket. The blade and antique bronze crown/slab identity come from image 1 bottom row and image 2. The anatomical LEFT arm should point out toward the target with locked straight elbow, hook visibly projecting along the line, exactly like an aimed arm cannon with a curved hook still attached. NOT an idle elbow bend, NOT a raised elbow or a hook flying. RIGHT arm keeps its heavy split cuff and square cube on short chain below the wrist. Left shoulder keeps its winch. Headings upper left SOUTH down screen, upper right EAST right screen, lower left NORTH back plate/no mask/aim towards top, lower right WEST left screen. High top-down three-quarter, foreshortened body, crouched or braced heavy feet at the same scale as source. Keep Warden exact in every cell, intact feet/crown/cube/hook with wide gaps all around each cell. All dark charcoal slab panels and subdued bronze. Screen context from images 4–5 only. Fresh production source, no embedded shadow, grid, effects, flame, captions, textures outside body, guide or matte."
+    },
+    {
+      "source": "docs/dungeon-redesign/art/DR-P2-ART-02/source/hook-active-r2.png",
+      "imageInputs": [
+        "docs/dungeon-redesign/art/DR-P2-ART-02/source/hook-windup-r2.png",
+        "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/warden-v1.png",
+        "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/M390-baseline.png"
+      ],
+      "prompt": "Edit image 1 to make the ACTIVE empty launcher keyframes for this same original Chain Warden character. Remove ONLY the detachable curved hook blade at the end of the EXTENDED anatomical LEFT arm in all FOUR quadrants. Preserve the straight segmented arm and bronze rectangular launcher housing as it is, but that housing ends in a clearly visible small dark socket/port. This is the instant AFTER the hook head launched: the detached blade is absent and no incoming projectile, chain, flash, flare or motion mark is drawn. Preserve the four silhouettes, high camera, weapon handedness, all positions, box sizes, legs, anatomy, crown, face, shoulder winch, body and RIGHT weighted chain cuff exactly. Top left SOUTH firing down, top right EAST firing right, bottom left NORTH firing up (back toward viewer), bottom right WEST firing left; the fully extended arm must keep pointing in those exact directions. Image 2 for exact identity, image 3 as context only; only edit image 1. Preserve transparent alpha. No shadows, grid, matte, text or background. Keep the output composition exactly two rows two columns."
+    }
+  ]
+}

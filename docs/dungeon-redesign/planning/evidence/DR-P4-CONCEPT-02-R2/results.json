@@ -1,0 +1,237 @@
+{
+ "probe": "DR-P4-CONCEPT-02 rev2 Ấn Truy dodge slack",
+ "date": "2026-11-26",
+ "world": {
+  "seed": 808,
+  "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+  "gate": "engaged"
+ },
+ "assumptions": {
+  "D": 32,
+  "playerRadius": 16,
+  "clearance": 8,
+  "reactionTicks": 12,
+  "stridePxPerTick": 4.333333333333333,
+  "gridPx": 4,
+  "samples": 1508,
+  "note": "Union hazards are treated as simultaneous (conservative for sequenced crosses/blasts); tracking disks evaluated per lock without overlap from the previous disk."
+ },
+ "results": {
+  "anTruy_r1.5D_w30": {
+   "n": 1508,
+   "unreachable": 0,
+   "min": 5,
+   "p5": 5,
+   "median": 5,
+   "belowTwo": 0
+  },
+  "anTruy_r1.5D_w26": {
+   "n": 1508,
+   "unreachable": 0,
+   "min": 1,
+   "p5": 1,
+   "median": 1,
+   "belowTwo": 1508
+  },
+  "giangAn_r1.6D_w26": {
+   "n": 1508,
+   "unreachable": 0,
+   "min": 0,
+   "p5": 0,
+   "median": 0,
+   "belowTwo": 1508
+  },
+  "vanhKep_core3.5D_delay24": {
+   "admitted": 1508,
+   "rejected": 0,
+   "layer1": {
+    "n": 1508,
+    "unreachable": 0,
+    "min": 28,
+    "p5": 29,
+    "median": 30,
+    "belowTwo": 0
+   },
+   "layer2": {
+    "n": 1508,
+    "unreachable": 0,
+    "min": -2,
+    "p5": -2,
+    "median": -2,
+    "belowTwo": 1508
+   },
+   "stayOutside": {
+    "n": 1506,
+    "unreachable": 2,
+    "min": -12,
+    "p5": 22,
+    "median": 23,
+    "belowTwo": 2
+   },
+   "bestPlan": {
+    "n": 1508,
+    "unreachable": 0,
+    "min": -2,
+    "p5": 22,
+    "median": 23,
+    "belowTwo": 4
+   }
+  },
+  "vanhKep_core3.5D_delay30": {
+   "admitted": 1508,
+   "rejected": 0,
+   "layer1": {
+    "n": 1508,
+    "unreachable": 0,
+    "min": 28,
+    "p5": 29,
+    "median": 30,
+    "belowTwo": 0
+   },
+   "layer2": {
+    "n": 1508,
+    "unreachable": 0,
+    "min": 4,
+    "p5": 4,
+    "median": 4,
+    "belowTwo": 0
+   },
+   "stayOutside": {
+    "n": 1506,
+    "unreachable": 2,
+    "min": -12,
+    "p5": 22,
+    "median": 23,
+    "belowTwo": 2
+   },
+   "bestPlan": {
+    "n": 1508,
+    "unreachable": 0,
+    "min": 4,
+    "p5": 22,
+    "median": 23,
+    "belowTwo": 0
+   }
+  },
+  "vanhKep_core3.25D_delay24": {
+   "admitted": 1508,
+   "rejected": 0,
+   "layer1": {
+    "n": 1508,
+    "unreachable": 0,
+    "min": 28,
+    "p5": 29,
+    "median": 30,
+    "belowTwo": 0
+   },
+   "layer2": {
+    "n": 1508,
+    "unreachable": 0,
+    "min": 0,
+    "p5": 0,
+    "median": 0,
+    "belowTwo": 1508
+   },
+   "stayOutside": {
+    "n": 1506,
+    "unreachable": 2,
+    "min": -12,
+    "p5": 22,
+    "median": 23,
+    "belowTwo": 2
+   },
+   "bestPlan": {
+    "n": 1508,
+    "unreachable": 0,
+    "min": 0,
+    "p5": 22,
+    "median": 23,
+    "belowTwo": 4
+   }
+  },
+  "vanhKep_core3.25D_delay28": {
+   "admitted": 1508,
+   "rejected": 0,
+   "layer1": {
+    "n": 1508,
+    "unreachable": 0,
+    "min": 28,
+    "p5": 29,
+    "median": 30,
+    "belowTwo": 0
+   },
+   "layer2": {
+    "n": 1508,
+    "unreachable": 0,
+    "min": 4,
+    "p5": 4,
+    "median": 4,
+    "belowTwo": 0
+   },
+   "stayOutside": {
+    "n": 1506,
+    "unreachable": 2,
+    "min": -12,
+    "p5": 22,
+    "median": 23,
+    "belowTwo": 2
+   },
+   "bestPlan": {
+    "n": 1508,
+    "unreachable": 0,
+    "min": 4,
+    "p5": 22,
+    "median": 23,
+    "belowTwo": 0
+   }
+  },
+  "thapTuAn_line": {
+   "n": 47141,
+   "unreachable": 0,
+   "min": 18,
+   "p5": 23,
+   "median": 28,
+   "belowTwo": 0
+  },
+  "kichAn_line": {
+   "n": 47141,
+   "unreachable": 0,
+   "min": 12,
+   "p5": 23,
+   "median": 34,
+   "belowTwo": 0
+  },
+  "thapTuAn_triangle": {
+   "n": 44568,
+   "unreachable": 0,
+   "min": 18,
+   "p5": 23,
+   "median": 28,
+   "belowTwo": 0
+  },
+  "kichAn_triangle": {
+   "n": 44568,
+   "unreachable": 0,
+   "min": 20,
+   "p5": 24,
+   "median": 33,
+   "belowTwo": 0
+  },
+  "thapTuAn_square": {
+   "n": 45175,
+   "unreachable": 0,
+   "min": 18,
+   "p5": 23,
+   "median": 28,
+   "belowTwo": 0
+  },
+  "kichAn_square": {
+   "n": 45175,
+   "unreachable": 0,
+   "min": 7,
+   "p5": 19,
+   "median": 30,
+   "belowTwo": 0
+  }
+ }
+}

@@ -1,0 +1,41 @@
+[
+  {
+    "case": "offline 320px seed UI",
+    "seed": 3633240448,
+    "newSeed": 3048448252,
+    "resetSame": true,
+    "digest": "8a596ff25254e7dc1f3c30873f99de093502a2017fa979ef7d82eb9c90b82f70"
+  },
+  {
+    "case": "offline 320px touch gate",
+    "direction": {
+      "x": 1,
+      "y": 0
+    },
+    "engaged": true
+  },
+  {
+    "case": "offline WASD gate pause/resume/blocks reverse",
+    "key": "d",
+    "seed": 1,
+    "progress": 0.22222222222222218
+  },
+  {
+    "case": "offline WASD gate pause/resume/blocks reverse",
+    "key": "w",
+    "seed": 4,
+    "progress": 0.22222222222222218
+  },
+  {
+    "case": "offline WASD gate pause/resume/blocks reverse",
+    "key": "s",
+    "seed": 6,
+    "progress": 0.22222222222222218
+  },
+  {
+    "case": "offline WASD gate pause/resume/blocks reverse",
+    "key": "a",
+    "seed": 13,
+    "progress": 0.22222222222222218
+  }
+]

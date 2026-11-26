@@ -1,0 +1,594 @@
+[
+  {
+    "name": "Seed 42",
+    "data": {
+      "catalog": {
+        "actives": [
+          "A1",
+          "A2",
+          "A5",
+          "A7"
+        ],
+        "supports": [
+          "P4",
+          "P7",
+          "P8",
+          "P9"
+        ]
+      },
+      "starter": {
+        "buildRev": 0,
+        "ownedActives": [
+          "A1",
+          "A5"
+        ],
+        "copies": [
+          {
+            "copyId": "[\"[\\\"expedition-1\\\",\\\"starter\\\"]\",\"P9\"]",
+            "supportId": "P9",
+            "location": {
+              "slotId": "main",
+              "socketIndex": 0
+            }
+          }
+        ],
+        "slots": [
+          {
+            "slotId": "main",
+            "activeId": "A1",
+            "level": 1
+          },
+          {
+            "slotId": "sub1",
+            "activeId": "A5",
+            "level": 1
+          },
+          {
+            "slotId": "sub2",
+            "activeId": null,
+            "level": 1
+          }
+        ],
+        "shards": 0
+      },
+      "mid": {
+        "runId": "expedition-1",
+        "nodeId": "n1",
+        "depth": 1,
+        "kind": "mid",
+        "claimId": "[\"expedition-1\",\"n1\",\"mid\"]",
+        "offers": [
+          "A7",
+          "P7",
+          "P4"
+        ]
+      },
+      "boss": {
+        "runId": "expedition-1",
+        "nodeId": "n1",
+        "depth": 1,
+        "kind": "boss",
+        "claimId": "[\"expedition-1\",\"n1\",\"boss\"]",
+        "offers": [
+          "P9",
+          "P7",
+          "A7"
+        ]
+      }
+    }
+  },
+  {
+    "name": "Seed 42",
+    "data": {
+      "catalog": {
+        "actives": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8"
+        ],
+        "supports": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P6",
+          "P7",
+          "P8",
+          "P9"
+        ]
+      },
+      "starter": {
+        "buildRev": 0,
+        "ownedActives": [
+          "A1",
+          "A6"
+        ],
+        "copies": [
+          {
+            "copyId": "[\"[\\\"expedition-1\\\",\\\"starter\\\"]\",\"P9\"]",
+            "supportId": "P9",
+            "location": {
+              "slotId": "main",
+              "socketIndex": 0
+            }
+          }
+        ],
+        "slots": [
+          {
+            "slotId": "main",
+            "activeId": "A1",
+            "level": 1
+          },
+          {
+            "slotId": "sub1",
+            "activeId": "A6",
+            "level": 1
+          },
+          {
+            "slotId": "sub2",
+            "activeId": null,
+            "level": 1
+          }
+        ],
+        "shards": 0
+      },
+      "mid": {
+        "runId": "expedition-1",
+        "nodeId": "n1",
+        "depth": 1,
+        "kind": "mid",
+        "claimId": "[\"expedition-1\",\"n1\",\"mid\"]",
+        "offers": [
+          "P9",
+          "P5",
+          "A8"
+        ]
+      },
+      "boss": {
+        "runId": "expedition-1",
+        "nodeId": "n1",
+        "depth": 1,
+        "kind": "boss",
+        "claimId": "[\"expedition-1\",\"n1\",\"boss\"]",
+        "offers": [
+          "A7",
+          "P4",
+          "P8"
+        ]
+      }
+    }
+  },
+  {
+    "name": "Small pool and Boss 1 priority",
+    "data": {
+      "small": [
+        "P9",
+        "P8"
+      ],
+      "firstFourBoss1Samples": [
+        [
+          "P9",
+          "A7",
+          "P4"
+        ],
+        [
+          "P9",
+          "A7",
+          "P4"
+        ],
+        [
+          "A7",
+          "P4",
+          "P9"
+        ],
+        [
+          "P4",
+          "A7",
+          "P9"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Boss 1 with auxiliary already owned",
+    "data": {
+      "offers": [
+        "P8",
+        "P7",
+        "A2"
+      ],
+      "before": {
+        "buildRev": 1,
+        "ownedActives": [
+          "A1",
+          "A5",
+          "A7"
+        ],
+        "copies": [
+          {
+            "copyId": "[\"[\\\"expedition-1\\\",\\\"starter\\\"]\",\"P9\"]",
+            "supportId": "P9",
+            "location": {
+              "slotId": "main",
+              "socketIndex": 0
+            }
+          }
+        ],
+        "slots": [
+          {
+            "slotId": "main",
+            "activeId": "A1",
+            "level": 1
+          },
+          {
+            "slotId": "sub1",
+            "activeId": "A5",
+            "level": 1
+          },
+          {
+            "slotId": "sub2",
+            "activeId": null,
+            "level": 1
+          }
+        ],
+        "shards": 0
+      },
+      "after": {
+        "buildRev": 2,
+        "ownedActives": [
+          "A1",
+          "A5",
+          "A7"
+        ],
+        "copies": [
+          {
+            "copyId": "[\"[\\\"expedition-1\\\",\\\"starter\\\"]\",\"P9\"]",
+            "supportId": "P9",
+            "location": {
+              "slotId": "main",
+              "socketIndex": 0
+            }
+          }
+        ],
+        "slots": [
+          {
+            "slotId": "main",
+            "activeId": "A1",
+            "level": 1
+          },
+          {
+            "slotId": "sub1",
+            "activeId": "A5",
+            "level": 1
+          },
+          {
+            "slotId": "sub2",
+            "activeId": "A7",
+            "level": 1
+          }
+        ],
+        "shards": 0
+      }
+    }
+  },
+  {
+    "name": "Mid claim and retry",
+    "data": {
+      "pending": {
+        "runId": "expedition-1",
+        "nodeId": "n1",
+        "depth": 1,
+        "kind": "mid",
+        "claimId": "[\"expedition-1\",\"n1\",\"mid\"]",
+        "offers": [
+          "A7",
+          "P7",
+          "P4"
+        ]
+      },
+      "newCopy": {
+        "copyId": "[\"[\\\"expedition-1\\\",\\\"n1\\\",\\\"mid\\\"]\",\"P7\"]",
+        "supportId": "P7",
+        "location": "bag"
+      },
+      "receipt": {
+        "claimId": "[\"expedition-1\",\"n1\",\"mid\"]",
+        "selectedId": "P7",
+        "resultBuildRev": 1
+      },
+      "retryBuildRev": 2
+    }
+  },
+  {
+    "name": "Mid entry reload",
+    "data": {
+      "original": {
+        "runId": "expedition-1",
+        "nodeId": "n1",
+        "depth": 1,
+        "kind": "mid",
+        "claimId": "[\"expedition-1\",\"n1\",\"mid\"]",
+        "offers": [
+          "A7",
+          "P7",
+          "P4"
+        ]
+      },
+      "replay": {
+        "runId": "expedition-1",
+        "nodeId": "n1",
+        "depth": 1,
+        "kind": "mid",
+        "claimId": "[\"expedition-1\",\"n1\",\"mid\"]",
+        "offers": [
+          "A7",
+          "P7",
+          "P4"
+        ]
+      },
+      "copyCountBeforeClaim": 1
+    }
+  },
+  {
+    "name": "Boss pending and claim checkpoint",
+    "data": {
+      "writes": 2,
+      "restored": {
+        "runId": "expedition-1",
+        "nodeId": "n1",
+        "depth": 1,
+        "build": {
+          "buildRev": 1,
+          "ownedActives": [
+            "A1",
+            "A5"
+          ],
+          "copies": [
+            {
+              "copyId": "[\"[\\\"expedition-1\\\",\\\"starter\\\"]\",\"P9\"]",
+              "supportId": "P9",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 0
+              }
+            },
+            {
+              "copyId": "[\"[\\\"expedition-1\\\",\\\"n1\\\",\\\"mid\\\"]\",\"P7\"]",
+              "supportId": "P7",
+              "location": "bag"
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": null,
+              "level": 1
+            }
+          ],
+          "shards": 0
+        },
+        "pending": {
+          "runId": "expedition-1",
+          "nodeId": "n1",
+          "depth": 1,
+          "kind": "boss",
+          "claimId": "[\"expedition-1\",\"n1\",\"boss\"]",
+          "offers": [
+            "P9",
+            "P7",
+            "A7"
+          ]
+        },
+        "receipts": {}
+      },
+      "claimed": {
+        "runId": "expedition-1",
+        "nodeId": "n1",
+        "depth": 1,
+        "build": {
+          "buildRev": 2,
+          "ownedActives": [
+            "A1",
+            "A5",
+            "A7"
+          ],
+          "copies": [
+            {
+              "copyId": "[\"[\\\"expedition-1\\\",\\\"starter\\\"]\",\"P9\"]",
+              "supportId": "P9",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 0
+              }
+            },
+            {
+              "copyId": "[\"[\\\"expedition-1\\\",\\\"n1\\\",\\\"mid\\\"]\",\"P7\"]",
+              "supportId": "P7",
+              "location": "bag"
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": null,
+              "level": 1
+            }
+          ],
+          "shards": 0
+        },
+        "pending": null,
+        "receipts": {
+          "boss": {
+            "claimId": "[\"expedition-1\",\"n1\",\"boss\"]",
+            "selectedId": "A7",
+            "resultBuildRev": 2
+          }
+        }
+      },
+      "next": {
+        "nodeId": "n2",
+        "build": {
+          "buildRev": 2,
+          "ownedActives": [
+            "A1",
+            "A5",
+            "A7"
+          ],
+          "copies": [
+            {
+              "copyId": "[\"[\\\"expedition-1\\\",\\\"starter\\\"]\",\"P9\"]",
+              "supportId": "P9",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 0
+              }
+            },
+            {
+              "copyId": "[\"[\\\"expedition-1\\\",\\\"n1\\\",\\\"mid\\\"]\",\"P7\"]",
+              "supportId": "P7",
+              "location": "bag"
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": null,
+              "level": 1
+            }
+          ],
+          "shards": 0
+        }
+      }
+    }
+  },
+  {
+    "name": "Full reward cadence",
+    "data": {
+      "claims": [
+        {
+          "claimId": "[\"expedition-1\",\"n1\",\"mid\"]",
+          "selectedId": "P7",
+          "resultBuildRev": 1
+        },
+        {
+          "claimId": "[\"expedition-1\",\"n1\",\"boss\"]",
+          "selectedId": "A7",
+          "resultBuildRev": 2
+        },
+        {
+          "claimId": "[\"expedition-1\",\"n2\",\"mid\"]",
+          "selectedId": "P7",
+          "resultBuildRev": 3
+        },
+        {
+          "claimId": "[\"expedition-1\",\"n2\",\"boss\"]",
+          "selectedId": "P9",
+          "resultBuildRev": 4
+        },
+        {
+          "claimId": "[\"expedition-1\",\"n3\",\"mid\"]",
+          "selectedId": "P4",
+          "resultBuildRev": 5
+        },
+        {
+          "claimId": "[\"expedition-1\",\"n3\",\"boss\"]",
+          "selectedId": "P9",
+          "resultBuildRev": 6
+        },
+        {
+          "claimId": "[\"expedition-1\",\"n4\",\"mid\"]",
+          "selectedId": "P8",
+          "resultBuildRev": 7
+        },
+        {
+          "claimId": "[\"expedition-1\",\"n4\",\"boss\"]",
+          "selectedId": "P9",
+          "resultBuildRev": 8
+        },
+        {
+          "claimId": "[\"expedition-1\",\"n5\",\"mid\"]",
+          "selectedId": "P9",
+          "resultBuildRev": 9
+        },
+        {
+          "claimId": "[\"expedition-1\",\"n5\",\"boss\"]",
+          "selectedId": "P8",
+          "resultBuildRev": 10
+        },
+        {
+          "claimId": "[\"expedition-1\",\"n6\",\"mid\"]",
+          "selectedId": "P7",
+          "resultBuildRev": 11
+        },
+        {
+          "claimId": "[\"expedition-1\",\"n6\",\"boss\"]",
+          "selectedId": "P4",
+          "resultBuildRev": 12
+        },
+        {
+          "claimId": "[\"expedition-1\",\"n7\",\"mid\"]",
+          "selectedId": "P7",
+          "resultBuildRev": 13
+        },
+        {
+          "claimId": "[\"expedition-1\",\"n7\",\"boss\"]",
+          "selectedId": "P4",
+          "resultBuildRev": 14
+        },
+        {
+          "claimId": "[\"expedition-1\",\"n8\",\"mid\"]",
+          "selectedId": "P7",
+          "resultBuildRev": 15
+        },
+        {
+          "claimId": "[\"expedition-1\",\"n8\",\"boss\"]",
+          "selectedId": "P4",
+          "resultBuildRev": 16
+        },
+        {
+          "claimId": "[\"expedition-1\",\"n9\",\"mid\"]",
+          "selectedId": "P8",
+          "resultBuildRev": 17
+        }
+      ],
+      "copyCount": 17,
+      "finalBuildRev": 17
+    }
+  }
+]

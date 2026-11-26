@@ -1,0 +1,711 @@
+{
+  "ticket": "DR-P2-CODE-07",
+  "date": "2026-11-23",
+  "lockRevision": 1,
+  "suite": {
+    "tests": 428,
+    "pass": 428,
+    "fail": 0,
+    "focused": 3
+  },
+  "naturalRun": {
+    "seed": 808,
+    "rewardSeed": 42,
+    "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+    "input": "ActionFrame automation; no state grants",
+    "starter": {
+      "buildRev": 0,
+      "ownedActives": [
+        "A1",
+        "A5"
+      ],
+      "copies": [
+        {
+          "copyId": "[\"[\\\"[\\\\\\\"p2\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"geometry-isolation-c00\\\\\\\",42]\\\",\\\"starter\\\"]\",\"P9\"]",
+          "supportId": "P9",
+          "location": {
+            "slotId": "main",
+            "socketIndex": 0
+          }
+        }
+      ],
+      "slots": [
+        {
+          "slotId": "main",
+          "activeId": "A1",
+          "level": 1
+        },
+        {
+          "slotId": "sub1",
+          "activeId": "A5",
+          "level": 1
+        },
+        {
+          "slotId": "sub2",
+          "activeId": null,
+          "level": 1
+        }
+      ],
+      "shards": 0
+    },
+    "events": [
+      {
+        "name": "progress",
+        "tick": 0,
+        "killed": 0,
+        "elite": 0,
+        "hp": 100,
+        "charge": 100,
+        "gate": "locked",
+        "point": {
+          "x": 1408,
+          "y": 128
+        },
+        "target": 8,
+        "near": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          null
+        ],
+        "addKills": 0
+      },
+      {
+        "name": "flask",
+        "tick": 436,
+        "killed": 35,
+        "elite": 0,
+        "hp": 97.80000000000001,
+        "charge": 60,
+        "gate": "locked"
+      },
+      {
+        "name": "progress",
+        "tick": 1000,
+        "killed": 100,
+        "elite": 20,
+        "hp": 90.4,
+        "charge": 100,
+        "gate": "locked",
+        "point": {
+          "x": 1454.8103890458747,
+          "y": 385.05729736221747
+        },
+        "target": 42,
+        "near": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": -0.4359731199114969,
+            "y": 0.8999596872719554
+          }
+        ],
+        "addKills": 0
+      },
+      {
+        "name": "flask",
+        "tick": 1492,
+        "killed": 140,
+        "elite": 20,
+        "hp": 98.4,
+        "charge": 60,
+        "gate": "locked"
+      },
+      {
+        "name": "progress",
+        "tick": 2000,
+        "killed": 193,
+        "elite": 20,
+        "hp": 94,
+        "charge": 100,
+        "gate": "locked",
+        "point": {
+          "x": 1653.9258807742856,
+          "y": 1186.3405063002426
+        },
+        "target": 203,
+        "near": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": -0.9999911609035614,
+            "y": -0.0042045350215600425
+          }
+        ],
+        "addKills": 0
+      },
+      {
+        "name": "flask",
+        "tick": 2687,
+        "killed": 229,
+        "elite": 20,
+        "hp": 100,
+        "charge": 60,
+        "gate": "locked"
+      },
+      {
+        "name": "draft",
+        "tick": 2948,
+        "killed": 240,
+        "elite": 40,
+        "hp": 72.4,
+        "charge": 96,
+        "gate": "locked",
+        "point": {
+          "x": 1317.0385218535378,
+          "y": 1586.0060275743742
+        }
+      },
+      {
+        "name": "claim-mid",
+        "tick": 2948,
+        "killed": 240,
+        "elite": 40,
+        "hp": 72.4,
+        "charge": 96,
+        "gate": "locked",
+        "offers": [
+          "P8",
+          "A2",
+          "P7"
+        ],
+        "selectedId": "P7",
+        "revision": 1
+      },
+      {
+        "name": "progress",
+        "tick": 3000,
+        "killed": 240,
+        "elite": 40,
+        "hp": 72.4,
+        "charge": 96,
+        "gate": "locked",
+        "point": {
+          "x": 1326.8829107395168,
+          "y": 1804.2522450202068
+        },
+        "target": 262,
+        "near": [
+          {
+            "x": 0.02695805036200676,
+            "y": 0.9996365657181013
+          },
+          null
+        ],
+        "addKills": 0
+      },
+      {
+        "name": "progress",
+        "tick": 4000,
+        "killed": 339,
+        "elite": 40,
+        "hp": 100,
+        "charge": 100,
+        "gate": "locked",
+        "point": {
+          "x": 1549.8020953466203,
+          "y": 2444.4386610934325
+        },
+        "target": 356,
+        "near": [
+          {
+            "x": 0.38268343236509,
+            "y": -0.9238795325112866
+          },
+          {
+            "x": -0.9975727549977746,
+            "y": 0.06963187837585397
+          }
+        ],
+        "addKills": 0
+      },
+      {
+        "name": "progress",
+        "tick": 5000,
+        "killed": 421,
+        "elite": 40,
+        "hp": 92.2,
+        "charge": 100,
+        "gate": "locked",
+        "point": {
+          "x": 1556.2766816246544,
+          "y": 3126.2831383571606
+        },
+        "target": 425,
+        "near": [
+          {
+            "x": -0.9238795325112868,
+            "y": -0.38268343236508967
+          },
+          {
+            "x": -0.6736358175190557,
+            "y": 0.7390634515083487
+          }
+        ],
+        "addKills": 0
+      },
+      {
+        "name": "progress",
+        "tick": 6000,
+        "killed": 472,
+        "elite": 50,
+        "hp": 82,
+        "charge": 28,
+        "gate": "locked",
+        "point": {
+          "x": 1382.5291380030449,
+          "y": 3504.644112770275
+        },
+        "target": 502,
+        "near": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0.9253115833774461,
+            "y": 0.37920769199414145
+          }
+        ],
+        "addKills": 0
+      },
+      {
+        "name": "progress",
+        "tick": 7000,
+        "killed": 549,
+        "elite": 80,
+        "hp": 72.7,
+        "charge": 100,
+        "gate": "open",
+        "point": {
+          "x": 1436.7774340464716,
+          "y": 4204.115728154206
+        },
+        "target": 518,
+        "near": [
+          {
+            "x": -0.12172677092343952,
+            "y": 0.9925636469469112
+          },
+          null
+        ],
+        "addKills": 0
+      },
+      {
+        "name": "enter-boss",
+        "tick": 7632,
+        "killed": 598,
+        "elite": 80,
+        "hp": 72.7,
+        "charge": 100,
+        "gate": "engaged",
+        "point": {
+          "x": 1344,
+          "y": 5184
+        }
+      },
+      {
+        "name": "progress",
+        "tick": 8000,
+        "killed": 598,
+        "elite": 80,
+        "hp": 72.7,
+        "charge": 100,
+        "gate": "engaged",
+        "point": {
+          "x": 1471.1599399122779,
+          "y": 5426.502044430144
+        },
+        "boss": 1360,
+        "near": [
+          {
+            "x": -1.8369701987210297e-16,
+            "y": -1
+          },
+          {
+            "x": -0.9428590038508023,
+            "y": 0.3331919849838413
+          }
+        ],
+        "addKills": 2
+      },
+      {
+        "name": "checkpoint",
+        "tick": 8491,
+        "killed": 598,
+        "elite": 80,
+        "hp": 100,
+        "charge": 100,
+        "gate": "cleared",
+        "clearId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"boss-clear\"]",
+        "revision": 1
+      },
+      {
+        "name": "claim-boss",
+        "tick": 8491,
+        "killed": 598,
+        "elite": 80,
+        "hp": 100,
+        "charge": 100,
+        "gate": "cleared",
+        "offers": [
+          "P9",
+          "P4",
+          "A7"
+        ],
+        "selectedId": "A7",
+        "revision": 3
+      },
+      {
+        "name": "edit-boss",
+        "tick": 8491,
+        "killed": 598,
+        "elite": 80,
+        "hp": 100,
+        "charge": 100,
+        "gate": "cleared",
+        "result": true,
+        "revision": 4
+      }
+    ],
+    "counts": {
+      "playerKills": 592,
+      "addKills": 10,
+      "flasks": 9,
+      "moves": 6565
+    },
+    "end": {
+      "status": "victory",
+      "tick": 8491,
+      "killed": 598,
+      "totalKill": 661,
+      "earnedElite": 80,
+      "totalElite": 80,
+      "checkpoint": {
+        "identity": {
+          "worldSpecVersion": 1,
+          "generatorVersion": 3,
+          "mapSeed": 808,
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "ascension": 0,
+          "modifierSnapshotId": "geometry-isolation-c00"
+        },
+        "token": "p1-session-1",
+        "bossSpawnId": 645,
+        "endedAtTick": 8491,
+        "playerAlive": true,
+        "clearId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"boss-clear\"]",
+        "schemaVersion": 1,
+        "phase": "postBoss",
+        "revision": 3,
+        "rewards": {
+          "runId": "[\"p2\",\"dr-world-808-g3\",1,0,\"geometry-isolation-c00\",42]",
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "build": {
+            "buildRev": 4,
+            "ownedActives": [
+              "A1",
+              "A5",
+              "A7"
+            ],
+            "copies": [
+              {
+                "copyId": "[\"[\\\"[\\\\\\\"p2\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"geometry-isolation-c00\\\\\\\",42]\\\",\\\"starter\\\"]\",\"P9\"]",
+                "supportId": "P9",
+                "location": {
+                  "slotId": "main",
+                  "socketIndex": 0
+                }
+              },
+              {
+                "copyId": "[\"[\\\"[\\\\\\\"p2\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"geometry-isolation-c00\\\\\\\",42]\\\",\\\"dr-world-808-g3\\\",\\\"mid\\\"]\",\"P7\"]",
+                "supportId": "P7",
+                "location": {
+                  "slotId": "main",
+                  "socketIndex": 1
+                }
+              }
+            ],
+            "slots": [
+              {
+                "slotId": "main",
+                "activeId": "A1",
+                "level": 1
+              },
+              {
+                "slotId": "sub1",
+                "activeId": "A5",
+                "level": 1
+              },
+              {
+                "slotId": "sub2",
+                "activeId": "A7",
+                "level": 1
+              }
+            ],
+            "shards": 0
+          },
+          "pending": null,
+          "receipts": {
+            "boss": {
+              "claimId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"boss\"]",
+              "selectedId": "A7",
+              "resultBuildRev": 3
+            }
+          }
+        },
+        "resources": {
+          "hp": 100,
+          "maxHP": 100,
+          "charge": 100,
+          "reuseReadyTick": 8491,
+          "hot": null,
+          "ward": null,
+          "protection": null,
+          "auxReady": [
+            8491,
+            8491
+          ],
+          "dashCharges": 2
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": "starter-pause",
+      "deck": {
+        "buildRev": 0,
+        "ownedActives": [
+          "A1",
+          "A5"
+        ],
+        "copies": [
+          {
+            "copyId": "[\"[\\\"[\\\\\\\"p2\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"geometry-isolation-c00\\\\\\\",42]\\\",\\\"starter\\\"]\",\"P9\"]",
+            "supportId": "P9",
+            "location": {
+              "slotId": "main",
+              "socketIndex": 0
+            }
+          }
+        ],
+        "slots": [
+          {
+            "slotId": "main",
+            "activeId": "A1",
+            "level": 1
+          },
+          {
+            "slotId": "sub1",
+            "activeId": "A5",
+            "level": 1
+          },
+          {
+            "slotId": "sub2",
+            "activeId": null,
+            "level": 1
+          }
+        ],
+        "shards": 0
+      },
+      "pausedTick": 0,
+      "resetTick": -1
+    },
+    {
+      "case": "settlement-retry",
+      "injected": true,
+      "preClear": {
+        "hp": 44,
+        "charge": 60,
+        "gate": "engaged"
+      },
+      "prepares": [
+        {
+          "revision": 1,
+          "offers": [
+            "P9",
+            "P4",
+            "A7"
+          ],
+          "claimId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"boss\"]"
+        },
+        {
+          "revision": 1,
+          "offers": [
+            "P9",
+            "P4",
+            "A7"
+          ],
+          "claimId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"boss\"]"
+        },
+        {
+          "revision": 1,
+          "offers": [
+            "P9",
+            "P4",
+            "A7"
+          ],
+          "claimId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"boss\"]"
+        },
+        {
+          "revision": 2
+        },
+        {
+          "revision": 2
+        },
+        {
+          "revision": 3
+        },
+        {
+          "revision": 3
+        }
+      ],
+      "rewardTriggers": 1,
+      "receipt": {
+        "claimId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"boss\"]",
+        "selectedId": "A7",
+        "resultBuildRev": 2
+      },
+      "checkpoint": {
+        "token": "p1-session-3",
+        "identity": {
+          "worldSpecVersion": 1,
+          "generatorVersion": 3,
+          "mapSeed": 808,
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "ascension": 0,
+          "modifierSnapshotId": "geometry-isolation-c00"
+        },
+        "bossSpawnId": 645,
+        "endedAtTick": 2,
+        "playerAlive": true,
+        "clearId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"boss-clear\"]",
+        "schemaVersion": 1,
+        "phase": "postBoss",
+        "revision": 3,
+        "rewards": {
+          "runId": "[\"p2\",\"dr-world-808-g3\",1,0,\"geometry-isolation-c00\",42]",
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "build": {
+            "buildRev": 3,
+            "ownedActives": [
+              "A1",
+              "A5",
+              "A7"
+            ],
+            "copies": [
+              {
+                "copyId": "[\"[\\\"[\\\\\\\"p2\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"geometry-isolation-c00\\\\\\\",42]\\\",\\\"starter\\\"]\",\"P9\"]",
+                "supportId": "P9",
+                "location": {
+                  "slotId": "main",
+                  "socketIndex": 0
+                }
+              },
+              {
+                "copyId": "[\"[\\\"[\\\\\\\"p2\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"geometry-isolation-c00\\\\\\\",42]\\\",\\\"dr-world-808-g3\\\",\\\"mid\\\"]\",\"P7\"]",
+                "supportId": "P7",
+                "location": "bag"
+              }
+            ],
+            "slots": [
+              {
+                "slotId": "main",
+                "activeId": "A1",
+                "level": 1
+              },
+              {
+                "slotId": "sub1",
+                "activeId": "A5",
+                "level": 1
+              },
+              {
+                "slotId": "sub2",
+                "activeId": "A7",
+                "level": 1
+              }
+            ],
+            "shards": 0
+          },
+          "pending": null,
+          "receipts": {
+            "boss": {
+              "claimId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"boss\"]",
+              "selectedId": "A7",
+              "resultBuildRev": 2
+            }
+          }
+        },
+        "resources": {
+          "hp": 100,
+          "maxHP": 100,
+          "charge": 100,
+          "reuseReadyTick": 2,
+          "hot": null,
+          "ward": null,
+          "protection": null,
+          "auxReady": [
+            2,
+            2
+          ],
+          "dashCharges": 2
+        }
+      }
+    },
+    {
+      "case": "trigger-and-defeat",
+      "injected": true,
+      "retryAttempts": 2,
+      "defeatTick": 44,
+      "hits": [
+        {
+          "tick": 44,
+          "fraction": 1,
+          "cast": 3,
+          "emission": 0,
+          "family": "[\"p1-session-6\",3,0,false]",
+          "projectile": null,
+          "owner": 645,
+          "source": "sweep",
+          "target": -1,
+          "echo": false,
+          "hop": 0,
+          "offered": 18,
+          "damage": 12,
+          "absorbed": 0,
+          "hpBefore": 12,
+          "hpAfter": 0
+        },
+        {
+          "tick": 44,
+          "fraction": 1,
+          "cast": 4,
+          "emission": 0,
+          "family": "[\"p1-session-6\",4,0,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A1",
+          "target": 645,
+          "echo": false,
+          "hop": 0,
+          "offered": 5000,
+          "damage": 2400,
+          "absorbed": 0,
+          "hpBefore": 2400,
+          "hpAfter": 0
+        }
+      ],
+      "gate": "engaged"
+    }
+  ]
+}

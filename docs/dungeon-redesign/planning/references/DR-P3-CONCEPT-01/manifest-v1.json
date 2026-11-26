@@ -1,0 +1,187 @@
+{
+  "ref_id": "DR-P3-SKILL-T01",
+  "task_id": "DR-P3-CONCEPT-01",
+  "type": "TARGET",
+  "status": "APPROVED",
+  "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/keyframes-v1.png",
+  "revision": 1,
+  "approval": {
+    "quote": "Duyệt visual DR-P3-SKILL-T01 rev1",
+    "date": "2026-11-19",
+    "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi trình bộ ảnh rev1.",
+    "scope": "Silhouette pose hướng đông, dấu hiệu A1–A8, thứ tự thị giác với threat và tỷ lệ trụ.",
+    "targetSha256": "e6630ff6db1181c87a4e0e54b44279906bef043ce12fbfc47e101ffc7ee9711e"
+  },
+  "source": "Built-in ImageGen cho source pose/trụ và đối chiếu bằng Chrome/Phaser fixture P1 rev2. Seed/model của ImageGen không được cung cấp.",
+  "rights": "Output ImageGen theo điều khoản dịch vụ áp dụng. Ảnh runtime/atlas từ repository của người dùng.",
+  "view_context": "Seed world 808, P1 rev2 generator v3, DPR1, 1 CSS px, các viewport 320x720, 390x844, 844x390, 1440x1000.",
+  "binding": "Silhouette pose hướng đông, dấu hiệu hình học theo family, trụ thấp, lớp cue so với threat. Actions/Resolution điều khiển hit, timing và behavior.",
+  "design": [
+    {
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P3_BUILD.md",
+      "sha256": "889236bbe0c2032048f8c9f1cf71e84f983b5accffada61d0f961a6426e9311e",
+      "normalization": "lf"
+    },
+    {
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P3_ACTIONS.md",
+      "sha256": "92ce0f81638e483eff1a5baceb285c1d9ddc5c0cd09f8ec64a419e6625f4edc5",
+      "normalization": "lf"
+    },
+    {
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P3_RESOLUTION.md",
+      "sha256": "091fd3ebcbd13e2805830f194ca341f8cd127d4ef25c65fc46381e7ce47973ba",
+      "normalization": "lf"
+    },
+    {
+      "revision": 2,
+      "path": "docs/dungeon-redesign/planning/locks/DR-P1_LOCK_R2.json",
+      "sha256": "764a734a24a6f268b9503a4aa8b8758f45c558a85e03c00c3945dca3884061a3",
+      "normalization": "lf"
+    }
+  ],
+  "inputs": [
+    {
+      "binding": "Q7C Player source v1 · pose và trụ",
+      "path": "docs/q7c/source/player-production-v1.png",
+      "sha256": "eb81ece6ee5704e6934bd6ec67ee6ebff1f0e89a65673b8bea679a9202662ca5"
+    },
+    {
+      "binding": "Q7C runtime crowd v1 · pose và trụ",
+      "path": "docs/q7c/runtime/after-charged-390.png",
+      "sha256": "0901af08d74a864a42cd7d2b6dffe54bf37ef0b1e61925a3e871d9d35fe0334b"
+    },
+    {
+      "binding": "Q7C runtime grayscale v1 · pose",
+      "path": "docs/q7c/runtime/after-grayscale-390.png",
+      "sha256": "61608a41b87ab91688035de9bca1995a212e3b95ba1761db61309a564190cd7a"
+    },
+    {
+      "binding": "P1 world rev2 mobile · pose và trụ",
+      "path": "docs/dungeon-redesign/evidence/DR-P1-REV2-REVIEW/M390-touch-hall.png",
+      "sha256": "a94312735eef27985fdc919dc5ac8ec938927dbe25420c2b651b9b1715f43a42"
+    },
+    {
+      "binding": "P1 world rev2 desktop · pose",
+      "path": "docs/dungeon-redesign/evidence/DR-P1-REV2-REVIEW/D1440-engaged.png",
+      "sha256": "99e4d3c0e27c406f71c07093aa7c45bf4b34b749dd3087de87346e52c63c2ea7"
+    },
+    {
+      "binding": "Q7C atlas · ghép frame baseline",
+      "path": "public/assets/actors/occult-actors.png",
+      "sha256": "e5c40ac0851be3f1147719c79eed3e574a6664510406a5de7eb7cb83f4542a71"
+    },
+    {
+      "binding": "Q7C atlas metadata · pivot frame baseline",
+      "path": "public/assets/actors/occult-actors.json",
+      "sha256": "473b58f57757f00e6a9a0c8a35db0a902096815a57a5807c1a09f1c742f1554c"
+    }
+  ],
+  "outputs": [
+    {
+      "role": "CONCEPT_SOURCE",
+      "context": "16 pose hướng đông theo cặp A1–A8, ImageGen",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/player-pose-source-v1.png",
+      "sha256": "ce86f64b30eff616c66b2424af40ef54517761e6565a4d80ebd8326f035f165e",
+      "width": 1263,
+      "height": 1246
+    },
+    {
+      "role": "CONCEPT_SOURCE",
+      "context": "Trụ hướng đông, ImageGen",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/turret-source-v1.png",
+      "sha256": "08213d75f034410afaeccfd00fdc3824cf7d24ff6c84e9d8fa239f49c19207d7",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "role": "CONCEPT_COMPOSITE",
+      "context": "32 ô A1–A8 trên cùng sảnh 390",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/keyframes-v1.png",
+      "sha256": "e6630ff6db1181c87a4e0e54b44279906bef043ce12fbfc47e101ffc7ee9711e",
+      "width": 1336,
+      "height": 2368
+    },
+    {
+      "role": "COMPARE",
+      "context": "A6 và quạt imminent, 320x720",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/M320-compare-v1.png",
+      "sha256": "e4d16d02782a219247cdc0a3a8c1d1197909fb628d3f12b3acea69b6d2370f1d",
+      "width": 684,
+      "height": 825
+    },
+    {
+      "role": "COMPARE",
+      "context": "A5 và quạt imminent, 390x844",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/M390-compare-v1.png",
+      "sha256": "851765909ba96f5c51a5ccb2069f01c19600e499553a6a76eca24daa855253fd",
+      "width": 824,
+      "height": 949
+    },
+    {
+      "role": "COMPARE",
+      "context": "Chuyển màu từ cùng cặp ảnh 390",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/M390-grayscale-v1.png",
+      "sha256": "34307993b6426aa4823adabb95f333d44a856c8be9887077a2434ba4f81dc0dc",
+      "width": 824,
+      "height": 949
+    },
+    {
+      "role": "COMPARE",
+      "context": "A8 và quạt imminent, 844x390",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/L844-compare-v1.png",
+      "sha256": "d5061a101737b0ccc8d76a18d7f20bc8970bc2966c9463039689e9fd6bf2f884",
+      "width": 1732,
+      "height": 495
+    },
+    {
+      "role": "COMPARE",
+      "context": "A4 và quạt imminent, 1440x1000",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/D1440-compare-v1.png",
+      "sha256": "02cbc61a179ae520c1e6a2bfdcc11ce1d66b2a77a8344b9de2a77abf5e7c43bd",
+      "width": 1472,
+      "height": 2137
+    },
+    {
+      "role": "COMPARE",
+      "context": "Chuyển màu từ cùng cặp ảnh 1440",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/D1440-grayscale-v1.png",
+      "sha256": "efb5a65904b77cb122b53ab06f0f599d24773a826f22b1b06f5152dc44a1be7f",
+      "width": 1472,
+      "height": 2137
+    },
+    {
+      "role": "COMPARE",
+      "context": "A4 hướng bắc, query cửa đóng",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/D1440-gate-v1.png",
+      "sha256": "af0aa851473d1901f28dff5cc4f878119df444335981d0856284cfc80fc73c36",
+      "width": 1472,
+      "height": 2137
+    },
+    {
+      "role": "COMPARE",
+      "context": "Shield A7 tại bốn góc 390 và 1440",
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/corners-v1.png",
+      "sha256": "e8d17117fe3f9726e7263bcfca8c18363e21b39ead658c0b5a7c576f98110759",
+      "width": 1456,
+      "height": 527
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/capture-v1.json",
+      "sha256": "f2354e1d8eb10332f9d0cec150cf7f78b7ae04f1eb9484a47dcea8c5291a13d5",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/player-prompt-v1.txt",
+      "sha256": "59c5984d0c07a11b7d62f326458f413ec6c0bea478b1216c6df4bd6a09489c5a",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/turret-prompt-v1.txt",
+      "sha256": "33320bee389dff12930b00985e00435400e858745f1c38665a779d76f1f54bf6",
+      "normalization": "lf"
+    }
+  ]
+}

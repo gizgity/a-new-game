@@ -1,0 +1,354 @@
+{
+  "task_id": "DR-P1-CONCEPT-02",
+  "revision": 7,
+  "technical": "PASS_STATIC_CAMERA_REVIEW_PACKAGE",
+  "fullTarget": "READY_FOR_USER_DESIGN_REVIEW_NOT_APPROVED",
+  "exports": 126,
+  "layouts": 8,
+  "previousComparisons": 66,
+  "rootCameraDiffs": 0,
+  "protectedFiles": 460,
+  "fixedC00Layers": 6,
+  "alphaHoles": 0,
+  "alphaLeak": 0,
+  "alphaContourMismatch": 0,
+  "crowd": [
+    {
+      "id": "M320",
+      "count": 150,
+      "fullyVisible": 146,
+      "partial": 4,
+      "cueSamples": 92,
+      "retainedUnder": 60,
+      "retainedTop": 92,
+      "roles": {
+        "grunt": {
+          "count": 80,
+          "min": 0.7881773399014779,
+          "median": 0.8366336633663366,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        },
+        "archer": {
+          "count": 38,
+          "min": 0.7362204724409449,
+          "median": 0.8192771084337349,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        },
+        "volatile": {
+          "count": 18,
+          "min": 0.7757009345794392,
+          "median": 0.8028169014084507,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        },
+        "bulwark": {
+          "count": 14,
+          "min": 0.9117147707979627,
+          "median": 0.9913194444444444,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        }
+      }
+    },
+    {
+      "id": "M390",
+      "count": 150,
+      "fullyVisible": 146,
+      "partial": 4,
+      "cueSamples": 132,
+      "retainedUnder": 96,
+      "retainedTop": 132,
+      "roles": {
+        "grunt": {
+          "count": 80,
+          "min": 0.786833855799373,
+          "median": 0.84375,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        },
+        "archer": {
+          "count": 38,
+          "min": 0.7467018469656992,
+          "median": 0.8186666666666667,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        },
+        "volatile": {
+          "count": 18,
+          "min": 0.7647058823529411,
+          "median": 0.790273556231003,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        },
+        "bulwark": {
+          "count": 14,
+          "min": 0.9137343927355278,
+          "median": 0.9920273348519362,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        }
+      }
+    },
+    {
+      "id": "L844",
+      "count": 150,
+      "fullyVisible": 138,
+      "partial": 12,
+      "cueSamples": 144,
+      "retainedUnder": 105,
+      "retainedTop": 144,
+      "roles": {
+        "grunt": {
+          "count": 80,
+          "min": 0.55,
+          "median": 0.8411910669975186,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        },
+        "archer": {
+          "count": 38,
+          "min": 0.6027397260273972,
+          "median": 0.8072289156626506,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        },
+        "volatile": {
+          "count": 18,
+          "min": 0.7532808398950132,
+          "median": 0.8014018691588785,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        },
+        "bulwark": {
+          "count": 14,
+          "min": 0.9063032367972743,
+          "median": 0.9915038232795242,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        }
+      }
+    },
+    {
+      "id": "T768",
+      "count": 150,
+      "fullyVisible": 146,
+      "partial": 4,
+      "cueSamples": 252,
+      "retainedUnder": 183,
+      "retainedTop": 252,
+      "roles": {
+        "grunt": {
+          "count": 80,
+          "min": 0.7980922098569158,
+          "median": 0.8387609213661636,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        },
+        "archer": {
+          "count": 38,
+          "min": 0.747209455022981,
+          "median": 0.8180628272251309,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        },
+        "volatile": {
+          "count": 18,
+          "min": 0.783763277693475,
+          "median": 0.8007633587786259,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        },
+        "bulwark": {
+          "count": 14,
+          "min": 0.911142061281337,
+          "median": 0.9910714285714286,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        }
+      }
+    },
+    {
+      "id": "D1440",
+      "count": 150,
+      "fullyVisible": 138,
+      "partial": 12,
+      "cueSamples": 321,
+      "retainedUnder": 231,
+      "retainedTop": 321,
+      "roles": {
+        "grunt": {
+          "count": 80,
+          "min": 0.5278154681139756,
+          "median": 0.8405865657521286,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        },
+        "archer": {
+          "count": 38,
+          "min": 0.5852372583479789,
+          "median": 0.8060344827586207,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        },
+        "volatile": {
+          "count": 18,
+          "min": 0.7720812182741117,
+          "median": 0.8012646793134598,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        },
+        "bulwark": {
+          "count": 14,
+          "min": 0.9111880046136102,
+          "median": 0.9912656558998022,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        }
+      }
+    },
+    {
+      "id": "D1920",
+      "count": 150,
+      "fullyVisible": 138,
+      "partial": 12,
+      "cueSamples": 357,
+      "retainedUnder": 252,
+      "retainedTop": 357,
+      "roles": {
+        "grunt": {
+          "count": 80,
+          "min": 0.5334063526834611,
+          "median": 0.840518885921404,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        },
+        "archer": {
+          "count": 38,
+          "min": 0.583977512297962,
+          "median": 0.8062064597846739,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        },
+        "volatile": {
+          "count": 18,
+          "min": 0.7785654712260217,
+          "median": 0.802141011443337,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        },
+        "bulwark": {
+          "count": 14,
+          "min": 0.912491559756921,
+          "median": 0.9920281043102284,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        }
+      }
+    },
+    {
+      "id": "M390-safe",
+      "count": 150,
+      "fullyVisible": 146,
+      "partial": 4,
+      "cueSamples": 132,
+      "retainedUnder": 96,
+      "retainedTop": 132,
+      "roles": {
+        "grunt": {
+          "count": 80,
+          "min": 0.786833855799373,
+          "median": 0.84375,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        },
+        "archer": {
+          "count": 38,
+          "min": 0.7467018469656992,
+          "median": 0.8186666666666667,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        },
+        "volatile": {
+          "count": 18,
+          "min": 0.7647058823529411,
+          "median": 0.790273556231003,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        },
+        "bulwark": {
+          "count": 14,
+          "min": 0.9137343927355278,
+          "median": 0.9920273348519362,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        }
+      }
+    },
+    {
+      "id": "L844-safe",
+      "count": 150,
+      "fullyVisible": 138,
+      "partial": 12,
+      "cueSamples": 136,
+      "retainedUnder": 95,
+      "retainedTop": 136,
+      "roles": {
+        "grunt": {
+          "count": 80,
+          "min": 0.5230769230769231,
+          "median": 0.8419618528610354,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        },
+        "archer": {
+          "count": 38,
+          "min": 0.5846994535519126,
+          "median": 0.8117913832199547,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        },
+        "volatile": {
+          "count": 18,
+          "min": 0.774390243902439,
+          "median": 0.806970509383378,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        },
+        "bulwark": {
+          "count": 14,
+          "min": 0.9144800777453839,
+          "median": 0.9921491658488715,
+          "fullyHidden": 0,
+          "lessThanHalf": 0
+        }
+      }
+    }
+  ],
+  "sweeps": [
+    {
+      "id": "M390",
+      "samples": 3,
+      "layerAnchors": 6,
+      "maxAllowedResidualCss": 1e-8,
+      "result": "PASS_ANALYTIC_OFFSETS_ONLY_NOT_MOTION"
+    },
+    {
+      "id": "D1440",
+      "samples": 3,
+      "layerAnchors": 6,
+      "maxAllowedResidualCss": 1e-8,
+      "result": "PASS_ANALYTIC_OFFSETS_ONLY_NOT_MOTION"
+    }
+  ],
+  "semantic": {
+    "southPaintedPlanes": "LOCALLY_CONSISTENT_QUALITATIVE in source/guide overlay; no exact pixel equality or approval claim. V4 drift retained as history.",
+    "cueProposal": "PROPOSED_ONLY: two legacy annotation fans above enemy bodies, below Player; same geometry and width. No C2 spec supersede or runtime change. Pixel measurements before debug ring/labels/grayscale.",
+    "bodyExposure": "Alpha>128 body/body ownership in playRect, not an approved readability threshold; excludes walls/cues/animation/real combat. Distant actors can still be occluded by walls.",
+    "readiness": "All design artifacts now concrete: corrected south planes, six fixed world illustrations, full storyboard matrix and under/top crowd comparison. Visual judgment/density risk remains explicitly for user review; runtime follow, full ENV production and input/device checks are later gates.",
+    "runtime": "NOT_CHECKED",
+    "visualApproval": null,
+    "playtest": null
+  }
+}

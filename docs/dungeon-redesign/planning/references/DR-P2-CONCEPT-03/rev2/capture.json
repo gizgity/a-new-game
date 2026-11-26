@@ -1,0 +1,5549 @@
+{
+  "M320-ready": {
+    "flask": {
+      "x": 264,
+      "y": 491,
+      "width": 46,
+      "height": 46,
+      "top": 491,
+      "right": 310,
+      "bottom": 537,
+      "left": 264
+    },
+    "caption": {
+      "x": 270.171875,
+      "y": 519.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 519.953125,
+      "right": 303.828125,
+      "bottom": 532.046875,
+      "left": 270.171875
+    },
+    "siblings": [
+      {
+        "x": 172,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 216,
+        "bottom": 52,
+        "left": 172
+      },
+      {
+        "x": 219,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 263,
+        "bottom": 52,
+        "left": 219
+      },
+      {
+        "x": 266,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 310,
+        "bottom": 52,
+        "left": 266
+      },
+      {
+        "x": 246,
+        "y": 596,
+        "width": 64,
+        "height": 64,
+        "top": 596,
+        "right": 310,
+        "bottom": 660,
+        "left": 246
+      },
+      {
+        "x": 204,
+        "y": 546,
+        "width": 46,
+        "height": 46,
+        "top": 546,
+        "right": 250,
+        "bottom": 592,
+        "left": 204
+      },
+      {
+        "x": 161,
+        "y": 604,
+        "width": 46,
+        "height": 46,
+        "top": 604,
+        "right": 207,
+        "bottom": 650,
+        "left": 161
+      },
+      {
+        "x": 204,
+        "y": 664,
+        "width": 46,
+        "height": 46,
+        "top": 664,
+        "right": 250,
+        "bottom": 710,
+        "left": 204
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "Cửa Boss khóa · 62%",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "actions": [
+      {
+        "role": "main",
+        "stone": false,
+        "rect": {
+          "x": 246,
+          "y": 596,
+          "width": 64,
+          "height": 64,
+          "top": 596,
+          "right": 310,
+          "bottom": 660,
+          "left": 246
+        },
+        "caption": {
+          "x": 263.828125,
+          "y": 634.5,
+          "width": 28.328125,
+          "height": 11,
+          "top": 634.5,
+          "right": 292.15625,
+          "bottom": 645.5,
+          "left": 263.828125
+        }
+      },
+      {
+        "role": "aux1",
+        "stone": false,
+        "rect": {
+          "x": 204,
+          "y": 546,
+          "width": 46,
+          "height": 46,
+          "top": 546,
+          "right": 250,
+          "bottom": 592,
+          "left": 204
+        },
+        "caption": {
+          "x": 213.375,
+          "y": 575.5,
+          "width": 27.234375,
+          "height": 11,
+          "top": 575.5,
+          "right": 240.609375,
+          "bottom": 586.5,
+          "left": 213.375
+        }
+      },
+      {
+        "role": "aux2",
+        "stone": false,
+        "rect": {
+          "x": 161,
+          "y": 604,
+          "width": 46,
+          "height": 46,
+          "top": 604,
+          "right": 207,
+          "bottom": 650,
+          "left": 161
+        },
+        "caption": {
+          "x": 170.375,
+          "y": 633.5,
+          "width": 27.234375,
+          "height": 11,
+          "top": 633.5,
+          "right": 197.609375,
+          "bottom": 644.5,
+          "left": 170.375
+        }
+      },
+      {
+        "role": "dash",
+        "stone": false,
+        "rect": {
+          "x": 204,
+          "y": 664,
+          "width": 46,
+          "height": 46,
+          "top": 664,
+          "right": 250,
+          "bottom": 710,
+          "left": 204
+        },
+        "caption": {
+          "x": 207.875,
+          "y": 693.5,
+          "width": 38.25,
+          "height": 11,
+          "top": 693.5,
+          "right": 246.125,
+          "bottom": 704.5,
+          "left": 207.875
+        }
+      },
+      {
+        "role": "flask",
+        "stone": false,
+        "rect": {
+          "x": 264,
+          "y": 491,
+          "width": 46,
+          "height": 46,
+          "top": 491,
+          "right": 310,
+          "bottom": 537,
+          "left": 264
+        },
+        "caption": {
+          "x": 270.171875,
+          "y": 519.953125,
+          "width": 33.65625,
+          "height": 12.09375,
+          "top": 519.953125,
+          "right": 303.828125,
+          "bottom": 532.046875,
+          "left": 270.171875
+        }
+      }
+    ],
+    "visible": 183
+  },
+  "M320-mixed": {
+    "flask": {
+      "x": 264,
+      "y": 491,
+      "width": 46,
+      "height": 46,
+      "top": 491,
+      "right": 310,
+      "bottom": 537,
+      "left": 264
+    },
+    "caption": {
+      "x": 270.171875,
+      "y": 519.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 519.953125,
+      "right": 303.828125,
+      "bottom": 532.046875,
+      "left": 270.171875
+    },
+    "note": {
+      "x": 212.375,
+      "y": 466.8125,
+      "width": 97.625,
+      "height": 19.1875,
+      "top": 466.8125,
+      "right": 310,
+      "bottom": 486,
+      "left": 212.375
+    },
+    "siblings": [
+      {
+        "x": 172,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 216,
+        "bottom": 52,
+        "left": 172
+      },
+      {
+        "x": 219,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 263,
+        "bottom": 52,
+        "left": 219
+      },
+      {
+        "x": 266,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 310,
+        "bottom": 52,
+        "left": 266
+      },
+      {
+        "x": 246,
+        "y": 596,
+        "width": 64,
+        "height": 64,
+        "top": 596,
+        "right": 310,
+        "bottom": 660,
+        "left": 246
+      },
+      {
+        "x": 204,
+        "y": 546,
+        "width": 46,
+        "height": 46,
+        "top": 546,
+        "right": 250,
+        "bottom": 592,
+        "left": 204
+      },
+      {
+        "x": 161,
+        "y": 604,
+        "width": 46,
+        "height": 46,
+        "top": 604,
+        "right": 207,
+        "bottom": 650,
+        "left": 161
+      },
+      {
+        "x": 204,
+        "y": 664,
+        "width": 46,
+        "height": 46,
+        "top": 664,
+        "right": 250,
+        "bottom": 710,
+        "left": 204
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "Cửa Boss khóa · 62%",
+    "charge": "39/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "actions": [
+      {
+        "role": "main",
+        "stone": false,
+        "rect": {
+          "x": 246,
+          "y": 596,
+          "width": 64,
+          "height": 64,
+          "top": 596,
+          "right": 310,
+          "bottom": 660,
+          "left": 246
+        },
+        "caption": {
+          "x": 263.828125,
+          "y": 634.5,
+          "width": 28.328125,
+          "height": 11,
+          "top": 634.5,
+          "right": 292.15625,
+          "bottom": 645.5,
+          "left": 263.828125
+        }
+      },
+      {
+        "role": "aux1",
+        "stone": true,
+        "rect": {
+          "x": 204,
+          "y": 546,
+          "width": 46,
+          "height": 46,
+          "top": 546,
+          "right": 250,
+          "bottom": 592,
+          "left": 204
+        },
+        "caption": {
+          "x": 215.875,
+          "y": 575.5,
+          "width": 22.25,
+          "height": 11,
+          "top": 575.5,
+          "right": 238.125,
+          "bottom": 586.5,
+          "left": 215.875
+        }
+      },
+      {
+        "role": "aux2",
+        "stone": true,
+        "rect": {
+          "x": 161,
+          "y": 604,
+          "width": 46,
+          "height": 46,
+          "top": 604,
+          "right": 207,
+          "bottom": 650,
+          "left": 161
+        },
+        "caption": {
+          "x": 170.375,
+          "y": 633.5,
+          "width": 27.234375,
+          "height": 11,
+          "top": 633.5,
+          "right": 197.609375,
+          "bottom": 644.5,
+          "left": 170.375
+        }
+      },
+      {
+        "role": "dash",
+        "stone": false,
+        "rect": {
+          "x": 204,
+          "y": 664,
+          "width": 46,
+          "height": 46,
+          "top": 664,
+          "right": 250,
+          "bottom": 710,
+          "left": 204
+        },
+        "caption": {
+          "x": 207.875,
+          "y": 693.5,
+          "width": 38.25,
+          "height": 11,
+          "top": 693.5,
+          "right": 246.125,
+          "bottom": 704.5,
+          "left": 207.875
+        }
+      },
+      {
+        "role": "flask",
+        "stone": true,
+        "rect": {
+          "x": 264,
+          "y": 491,
+          "width": 46,
+          "height": 46,
+          "top": 491,
+          "right": 310,
+          "bottom": 537,
+          "left": 264
+        },
+        "caption": {
+          "x": 270.171875,
+          "y": 519.953125,
+          "width": 33.65625,
+          "height": 12.09375,
+          "top": 519.953125,
+          "right": 303.828125,
+          "bottom": 532.046875,
+          "left": 270.171875
+        }
+      }
+    ],
+    "visible": 183
+  },
+  "M320-all": {
+    "flask": {
+      "x": 264,
+      "y": 491,
+      "width": 46,
+      "height": 46,
+      "top": 491,
+      "right": 310,
+      "bottom": 537,
+      "left": 264
+    },
+    "caption": {
+      "x": 270.171875,
+      "y": 519.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 519.953125,
+      "right": 303.828125,
+      "bottom": 532.046875,
+      "left": 270.171875
+    },
+    "note": {
+      "x": 228.28125,
+      "y": 466.8125,
+      "width": 81.71875,
+      "height": 19.1875,
+      "top": 466.8125,
+      "right": 310,
+      "bottom": 486,
+      "left": 228.28125
+    },
+    "siblings": [
+      {
+        "x": 172,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 216,
+        "bottom": 52,
+        "left": 172
+      },
+      {
+        "x": 219,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 263,
+        "bottom": 52,
+        "left": 219
+      },
+      {
+        "x": 266,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 310,
+        "bottom": 52,
+        "left": 266
+      },
+      {
+        "x": 246,
+        "y": 596,
+        "width": 64,
+        "height": 64,
+        "top": 596,
+        "right": 310,
+        "bottom": 660,
+        "left": 246
+      },
+      {
+        "x": 204,
+        "y": 546,
+        "width": 46,
+        "height": 46,
+        "top": 546,
+        "right": 250,
+        "bottom": 592,
+        "left": 204
+      },
+      {
+        "x": 161,
+        "y": 604,
+        "width": 46,
+        "height": 46,
+        "top": 604,
+        "right": 207,
+        "bottom": 650,
+        "left": 161
+      },
+      {
+        "x": 204,
+        "y": 664,
+        "width": 46,
+        "height": 46,
+        "top": 664,
+        "right": 250,
+        "bottom": 710,
+        "left": 204
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "Cửa Boss khóa · 62%",
+    "charge": "60/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "actions": [
+      {
+        "role": "main",
+        "stone": true,
+        "rect": {
+          "x": 246,
+          "y": 596,
+          "width": 64,
+          "height": 64,
+          "top": 596,
+          "right": 310,
+          "bottom": 660,
+          "left": 246
+        },
+        "caption": {
+          "x": 266.875,
+          "y": 634.5,
+          "width": 22.25,
+          "height": 11,
+          "top": 634.5,
+          "right": 289.125,
+          "bottom": 645.5,
+          "left": 266.875
+        }
+      },
+      {
+        "role": "aux1",
+        "stone": true,
+        "rect": {
+          "x": 204,
+          "y": 546,
+          "width": 46,
+          "height": 46,
+          "top": 546,
+          "right": 250,
+          "bottom": 592,
+          "left": 204
+        },
+        "caption": {
+          "x": 215.875,
+          "y": 575.5,
+          "width": 22.25,
+          "height": 11,
+          "top": 575.5,
+          "right": 238.125,
+          "bottom": 586.5,
+          "left": 215.875
+        }
+      },
+      {
+        "role": "aux2",
+        "stone": true,
+        "rect": {
+          "x": 161,
+          "y": 604,
+          "width": 46,
+          "height": 46,
+          "top": 604,
+          "right": 207,
+          "bottom": 650,
+          "left": 161
+        },
+        "caption": {
+          "x": 172.875,
+          "y": 633.5,
+          "width": 22.25,
+          "height": 11,
+          "top": 633.5,
+          "right": 195.125,
+          "bottom": 644.5,
+          "left": 172.875
+        }
+      },
+      {
+        "role": "dash",
+        "stone": true,
+        "rect": {
+          "x": 204,
+          "y": 664,
+          "width": 46,
+          "height": 46,
+          "top": 664,
+          "right": 250,
+          "bottom": 710,
+          "left": 204
+        },
+        "caption": {
+          "x": 207.875,
+          "y": 693.5,
+          "width": 38.25,
+          "height": 11,
+          "top": 693.5,
+          "right": 246.125,
+          "bottom": 704.5,
+          "left": 207.875
+        }
+      },
+      {
+        "role": "flask",
+        "stone": true,
+        "rect": {
+          "x": 264,
+          "y": 491,
+          "width": 46,
+          "height": 46,
+          "top": 491,
+          "right": 310,
+          "bottom": 537,
+          "left": 264
+        },
+        "caption": {
+          "x": 270.171875,
+          "y": 519.953125,
+          "width": 33.65625,
+          "height": 12.09375,
+          "top": 519.953125,
+          "right": 303.828125,
+          "bottom": 532.046875,
+          "left": 270.171875
+        }
+      }
+    ],
+    "visible": 183
+  },
+  "M320-map": [
+    "Cửa Boss\n75%",
+    "Thưởng Elite\n45%"
+  ],
+  "M390-ready": {
+    "flask": {
+      "x": 334,
+      "y": 615,
+      "width": 46,
+      "height": 46,
+      "top": 615,
+      "right": 380,
+      "bottom": 661,
+      "left": 334
+    },
+    "caption": {
+      "x": 340.171875,
+      "y": 643.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 643.953125,
+      "right": 373.828125,
+      "bottom": 656.046875,
+      "left": 340.171875
+    },
+    "siblings": [
+      {
+        "x": 242,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 286,
+        "bottom": 52,
+        "left": 242
+      },
+      {
+        "x": 289,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 333,
+        "bottom": 52,
+        "left": 289
+      },
+      {
+        "x": 336,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 380,
+        "bottom": 52,
+        "left": 336
+      },
+      {
+        "x": 316,
+        "y": 720,
+        "width": 64,
+        "height": 64,
+        "top": 720,
+        "right": 380,
+        "bottom": 784,
+        "left": 316
+      },
+      {
+        "x": 274,
+        "y": 670,
+        "width": 46,
+        "height": 46,
+        "top": 670,
+        "right": 320,
+        "bottom": 716,
+        "left": 274
+      },
+      {
+        "x": 231,
+        "y": 728,
+        "width": 46,
+        "height": 46,
+        "top": 728,
+        "right": 277,
+        "bottom": 774,
+        "left": 231
+      },
+      {
+        "x": 274,
+        "y": 788,
+        "width": 46,
+        "height": 46,
+        "top": 788,
+        "right": 320,
+        "bottom": 834,
+        "left": 274
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "Cửa Boss khóa · 62%",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "actions": [
+      {
+        "role": "main",
+        "stone": false,
+        "rect": {
+          "x": 316,
+          "y": 720,
+          "width": 64,
+          "height": 64,
+          "top": 720,
+          "right": 380,
+          "bottom": 784,
+          "left": 316
+        },
+        "caption": {
+          "x": 333.828125,
+          "y": 758.5,
+          "width": 28.328125,
+          "height": 11,
+          "top": 758.5,
+          "right": 362.15625,
+          "bottom": 769.5,
+          "left": 333.828125
+        }
+      },
+      {
+        "role": "aux1",
+        "stone": false,
+        "rect": {
+          "x": 274,
+          "y": 670,
+          "width": 46,
+          "height": 46,
+          "top": 670,
+          "right": 320,
+          "bottom": 716,
+          "left": 274
+        },
+        "caption": {
+          "x": 283.375,
+          "y": 699.5,
+          "width": 27.234375,
+          "height": 11,
+          "top": 699.5,
+          "right": 310.609375,
+          "bottom": 710.5,
+          "left": 283.375
+        }
+      },
+      {
+        "role": "aux2",
+        "stone": false,
+        "rect": {
+          "x": 231,
+          "y": 728,
+          "width": 46,
+          "height": 46,
+          "top": 728,
+          "right": 277,
+          "bottom": 774,
+          "left": 231
+        },
+        "caption": {
+          "x": 240.375,
+          "y": 757.5,
+          "width": 27.234375,
+          "height": 11,
+          "top": 757.5,
+          "right": 267.609375,
+          "bottom": 768.5,
+          "left": 240.375
+        }
+      },
+      {
+        "role": "dash",
+        "stone": false,
+        "rect": {
+          "x": 274,
+          "y": 788,
+          "width": 46,
+          "height": 46,
+          "top": 788,
+          "right": 320,
+          "bottom": 834,
+          "left": 274
+        },
+        "caption": {
+          "x": 277.875,
+          "y": 817.5,
+          "width": 38.25,
+          "height": 11,
+          "top": 817.5,
+          "right": 316.125,
+          "bottom": 828.5,
+          "left": 277.875
+        }
+      },
+      {
+        "role": "flask",
+        "stone": false,
+        "rect": {
+          "x": 334,
+          "y": 615,
+          "width": 46,
+          "height": 46,
+          "top": 615,
+          "right": 380,
+          "bottom": 661,
+          "left": 334
+        },
+        "caption": {
+          "x": 340.171875,
+          "y": 643.953125,
+          "width": 33.65625,
+          "height": 12.09375,
+          "top": 643.953125,
+          "right": 373.828125,
+          "bottom": 656.046875,
+          "left": 340.171875
+        }
+      }
+    ],
+    "visible": 180
+  },
+  "M390-mixed": {
+    "flask": {
+      "x": 334,
+      "y": 615,
+      "width": 46,
+      "height": 46,
+      "top": 615,
+      "right": 380,
+      "bottom": 661,
+      "left": 334
+    },
+    "caption": {
+      "x": 340.171875,
+      "y": 643.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 643.953125,
+      "right": 373.828125,
+      "bottom": 656.046875,
+      "left": 340.171875
+    },
+    "note": {
+      "x": 282.375,
+      "y": 590.8125,
+      "width": 97.625,
+      "height": 19.1875,
+      "top": 590.8125,
+      "right": 380,
+      "bottom": 610,
+      "left": 282.375
+    },
+    "siblings": [
+      {
+        "x": 242,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 286,
+        "bottom": 52,
+        "left": 242
+      },
+      {
+        "x": 289,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 333,
+        "bottom": 52,
+        "left": 289
+      },
+      {
+        "x": 336,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 380,
+        "bottom": 52,
+        "left": 336
+      },
+      {
+        "x": 316,
+        "y": 720,
+        "width": 64,
+        "height": 64,
+        "top": 720,
+        "right": 380,
+        "bottom": 784,
+        "left": 316
+      },
+      {
+        "x": 274,
+        "y": 670,
+        "width": 46,
+        "height": 46,
+        "top": 670,
+        "right": 320,
+        "bottom": 716,
+        "left": 274
+      },
+      {
+        "x": 231,
+        "y": 728,
+        "width": 46,
+        "height": 46,
+        "top": 728,
+        "right": 277,
+        "bottom": 774,
+        "left": 231
+      },
+      {
+        "x": 274,
+        "y": 788,
+        "width": 46,
+        "height": 46,
+        "top": 788,
+        "right": 320,
+        "bottom": 834,
+        "left": 274
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "Cửa Boss khóa · 62%",
+    "charge": "39/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "actions": [
+      {
+        "role": "main",
+        "stone": false,
+        "rect": {
+          "x": 316,
+          "y": 720,
+          "width": 64,
+          "height": 64,
+          "top": 720,
+          "right": 380,
+          "bottom": 784,
+          "left": 316
+        },
+        "caption": {
+          "x": 333.828125,
+          "y": 758.5,
+          "width": 28.328125,
+          "height": 11,
+          "top": 758.5,
+          "right": 362.15625,
+          "bottom": 769.5,
+          "left": 333.828125
+        }
+      },
+      {
+        "role": "aux1",
+        "stone": true,
+        "rect": {
+          "x": 274,
+          "y": 670,
+          "width": 46,
+          "height": 46,
+          "top": 670,
+          "right": 320,
+          "bottom": 716,
+          "left": 274
+        },
+        "caption": {
+          "x": 285.875,
+          "y": 699.5,
+          "width": 22.25,
+          "height": 11,
+          "top": 699.5,
+          "right": 308.125,
+          "bottom": 710.5,
+          "left": 285.875
+        }
+      },
+      {
+        "role": "aux2",
+        "stone": true,
+        "rect": {
+          "x": 231,
+          "y": 728,
+          "width": 46,
+          "height": 46,
+          "top": 728,
+          "right": 277,
+          "bottom": 774,
+          "left": 231
+        },
+        "caption": {
+          "x": 240.375,
+          "y": 757.5,
+          "width": 27.234375,
+          "height": 11,
+          "top": 757.5,
+          "right": 267.609375,
+          "bottom": 768.5,
+          "left": 240.375
+        }
+      },
+      {
+        "role": "dash",
+        "stone": false,
+        "rect": {
+          "x": 274,
+          "y": 788,
+          "width": 46,
+          "height": 46,
+          "top": 788,
+          "right": 320,
+          "bottom": 834,
+          "left": 274
+        },
+        "caption": {
+          "x": 277.875,
+          "y": 817.5,
+          "width": 38.25,
+          "height": 11,
+          "top": 817.5,
+          "right": 316.125,
+          "bottom": 828.5,
+          "left": 277.875
+        }
+      },
+      {
+        "role": "flask",
+        "stone": true,
+        "rect": {
+          "x": 334,
+          "y": 615,
+          "width": 46,
+          "height": 46,
+          "top": 615,
+          "right": 380,
+          "bottom": 661,
+          "left": 334
+        },
+        "caption": {
+          "x": 340.171875,
+          "y": 643.953125,
+          "width": 33.65625,
+          "height": 12.09375,
+          "top": 643.953125,
+          "right": 373.828125,
+          "bottom": 656.046875,
+          "left": 340.171875
+        }
+      }
+    ],
+    "visible": 180
+  },
+  "M390-all": {
+    "flask": {
+      "x": 334,
+      "y": 615,
+      "width": 46,
+      "height": 46,
+      "top": 615,
+      "right": 380,
+      "bottom": 661,
+      "left": 334
+    },
+    "caption": {
+      "x": 340.171875,
+      "y": 643.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 643.953125,
+      "right": 373.828125,
+      "bottom": 656.046875,
+      "left": 340.171875
+    },
+    "note": {
+      "x": 298.28125,
+      "y": 590.8125,
+      "width": 81.71875,
+      "height": 19.1875,
+      "top": 590.8125,
+      "right": 380,
+      "bottom": 610,
+      "left": 298.28125
+    },
+    "siblings": [
+      {
+        "x": 242,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 286,
+        "bottom": 52,
+        "left": 242
+      },
+      {
+        "x": 289,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 333,
+        "bottom": 52,
+        "left": 289
+      },
+      {
+        "x": 336,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 380,
+        "bottom": 52,
+        "left": 336
+      },
+      {
+        "x": 316,
+        "y": 720,
+        "width": 64,
+        "height": 64,
+        "top": 720,
+        "right": 380,
+        "bottom": 784,
+        "left": 316
+      },
+      {
+        "x": 274,
+        "y": 670,
+        "width": 46,
+        "height": 46,
+        "top": 670,
+        "right": 320,
+        "bottom": 716,
+        "left": 274
+      },
+      {
+        "x": 231,
+        "y": 728,
+        "width": 46,
+        "height": 46,
+        "top": 728,
+        "right": 277,
+        "bottom": 774,
+        "left": 231
+      },
+      {
+        "x": 274,
+        "y": 788,
+        "width": 46,
+        "height": 46,
+        "top": 788,
+        "right": 320,
+        "bottom": 834,
+        "left": 274
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "Cửa Boss khóa · 62%",
+    "charge": "60/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "actions": [
+      {
+        "role": "main",
+        "stone": true,
+        "rect": {
+          "x": 316,
+          "y": 720,
+          "width": 64,
+          "height": 64,
+          "top": 720,
+          "right": 380,
+          "bottom": 784,
+          "left": 316
+        },
+        "caption": {
+          "x": 336.875,
+          "y": 758.5,
+          "width": 22.25,
+          "height": 11,
+          "top": 758.5,
+          "right": 359.125,
+          "bottom": 769.5,
+          "left": 336.875
+        }
+      },
+      {
+        "role": "aux1",
+        "stone": true,
+        "rect": {
+          "x": 274,
+          "y": 670,
+          "width": 46,
+          "height": 46,
+          "top": 670,
+          "right": 320,
+          "bottom": 716,
+          "left": 274
+        },
+        "caption": {
+          "x": 285.875,
+          "y": 699.5,
+          "width": 22.25,
+          "height": 11,
+          "top": 699.5,
+          "right": 308.125,
+          "bottom": 710.5,
+          "left": 285.875
+        }
+      },
+      {
+        "role": "aux2",
+        "stone": true,
+        "rect": {
+          "x": 231,
+          "y": 728,
+          "width": 46,
+          "height": 46,
+          "top": 728,
+          "right": 277,
+          "bottom": 774,
+          "left": 231
+        },
+        "caption": {
+          "x": 242.875,
+          "y": 757.5,
+          "width": 22.25,
+          "height": 11,
+          "top": 757.5,
+          "right": 265.125,
+          "bottom": 768.5,
+          "left": 242.875
+        }
+      },
+      {
+        "role": "dash",
+        "stone": true,
+        "rect": {
+          "x": 274,
+          "y": 788,
+          "width": 46,
+          "height": 46,
+          "top": 788,
+          "right": 320,
+          "bottom": 834,
+          "left": 274
+        },
+        "caption": {
+          "x": 277.875,
+          "y": 817.5,
+          "width": 38.25,
+          "height": 11,
+          "top": 817.5,
+          "right": 316.125,
+          "bottom": 828.5,
+          "left": 277.875
+        }
+      },
+      {
+        "role": "flask",
+        "stone": true,
+        "rect": {
+          "x": 334,
+          "y": 615,
+          "width": 46,
+          "height": 46,
+          "top": 615,
+          "right": 380,
+          "bottom": 661,
+          "left": 334
+        },
+        "caption": {
+          "x": 340.171875,
+          "y": 643.953125,
+          "width": 33.65625,
+          "height": 12.09375,
+          "top": 643.953125,
+          "right": 373.828125,
+          "bottom": 656.046875,
+          "left": 340.171875
+        }
+      }
+    ],
+    "visible": 180
+  },
+  "M390-hot": {
+    "flask": {
+      "x": 334,
+      "y": 615,
+      "width": 46,
+      "height": 46,
+      "top": 615,
+      "right": 380,
+      "bottom": 661,
+      "left": 334
+    },
+    "caption": {
+      "x": 340.171875,
+      "y": 643.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 643.953125,
+      "right": 373.828125,
+      "bottom": 656.046875,
+      "left": 340.171875
+    },
+    "siblings": [
+      {
+        "x": 242,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 286,
+        "bottom": 52,
+        "left": 242
+      },
+      {
+        "x": 289,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 333,
+        "bottom": 52,
+        "left": 289
+      },
+      {
+        "x": 336,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 380,
+        "bottom": 52,
+        "left": 336
+      },
+      {
+        "x": 316,
+        "y": 720,
+        "width": 64,
+        "height": 64,
+        "top": 720,
+        "right": 380,
+        "bottom": 784,
+        "left": 316
+      },
+      {
+        "x": 274,
+        "y": 670,
+        "width": 46,
+        "height": 46,
+        "top": 670,
+        "right": 320,
+        "bottom": 716,
+        "left": 274
+      },
+      {
+        "x": 231,
+        "y": 728,
+        "width": 46,
+        "height": 46,
+        "top": 728,
+        "right": 277,
+        "bottom": 774,
+        "left": 231
+      },
+      {
+        "x": 274,
+        "y": 788,
+        "width": 46,
+        "height": 46,
+        "top": 788,
+        "right": 320,
+        "bottom": 834,
+        "left": 274
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "Cửa Boss khóa · 62%",
+    "charge": "60/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "actions": [
+      {
+        "role": "main",
+        "stone": false,
+        "rect": {
+          "x": 316,
+          "y": 720,
+          "width": 64,
+          "height": 64,
+          "top": 720,
+          "right": 380,
+          "bottom": 784,
+          "left": 316
+        },
+        "caption": {
+          "x": 333.828125,
+          "y": 758.5,
+          "width": 28.328125,
+          "height": 11,
+          "top": 758.5,
+          "right": 362.15625,
+          "bottom": 769.5,
+          "left": 333.828125
+        }
+      },
+      {
+        "role": "aux1",
+        "stone": false,
+        "rect": {
+          "x": 274,
+          "y": 670,
+          "width": 46,
+          "height": 46,
+          "top": 670,
+          "right": 320,
+          "bottom": 716,
+          "left": 274
+        },
+        "caption": {
+          "x": 283.375,
+          "y": 699.5,
+          "width": 27.234375,
+          "height": 11,
+          "top": 699.5,
+          "right": 310.609375,
+          "bottom": 710.5,
+          "left": 283.375
+        }
+      },
+      {
+        "role": "aux2",
+        "stone": false,
+        "rect": {
+          "x": 231,
+          "y": 728,
+          "width": 46,
+          "height": 46,
+          "top": 728,
+          "right": 277,
+          "bottom": 774,
+          "left": 231
+        },
+        "caption": {
+          "x": 240.375,
+          "y": 757.5,
+          "width": 27.234375,
+          "height": 11,
+          "top": 757.5,
+          "right": 267.609375,
+          "bottom": 768.5,
+          "left": 240.375
+        }
+      },
+      {
+        "role": "dash",
+        "stone": false,
+        "rect": {
+          "x": 274,
+          "y": 788,
+          "width": 46,
+          "height": 46,
+          "top": 788,
+          "right": 320,
+          "bottom": 834,
+          "left": 274
+        },
+        "caption": {
+          "x": 277.875,
+          "y": 817.5,
+          "width": 38.25,
+          "height": 11,
+          "top": 817.5,
+          "right": 316.125,
+          "bottom": 828.5,
+          "left": 277.875
+        }
+      },
+      {
+        "role": "flask",
+        "stone": false,
+        "rect": {
+          "x": 334,
+          "y": 615,
+          "width": 46,
+          "height": 46,
+          "top": 615,
+          "right": 380,
+          "bottom": 661,
+          "left": 334
+        },
+        "caption": {
+          "x": 340.171875,
+          "y": 643.953125,
+          "width": 33.65625,
+          "height": 12.09375,
+          "top": 643.953125,
+          "right": 373.828125,
+          "bottom": 656.046875,
+          "left": 340.171875
+        }
+      }
+    ],
+    "visible": 180
+  },
+  "M390-full": {
+    "flask": {
+      "x": 334,
+      "y": 615,
+      "width": 46,
+      "height": 46,
+      "top": 615,
+      "right": 380,
+      "bottom": 661,
+      "left": 334
+    },
+    "caption": {
+      "x": 337.109375,
+      "y": 643.953125,
+      "width": 39.765625,
+      "height": 12.09375,
+      "top": 643.953125,
+      "right": 376.875,
+      "bottom": 656.046875,
+      "left": 337.109375
+    },
+    "note": {
+      "x": 309.15625,
+      "y": 590.8125,
+      "width": 70.84375,
+      "height": 19.1875,
+      "top": 590.8125,
+      "right": 380,
+      "bottom": 610,
+      "left": 309.15625
+    },
+    "siblings": [
+      {
+        "x": 242,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 286,
+        "bottom": 52,
+        "left": 242
+      },
+      {
+        "x": 289,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 333,
+        "bottom": 52,
+        "left": 289
+      },
+      {
+        "x": 336,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 380,
+        "bottom": 52,
+        "left": 336
+      },
+      {
+        "x": 316,
+        "y": 720,
+        "width": 64,
+        "height": 64,
+        "top": 720,
+        "right": 380,
+        "bottom": 784,
+        "left": 316
+      },
+      {
+        "x": 274,
+        "y": 670,
+        "width": 46,
+        "height": 46,
+        "top": 670,
+        "right": 320,
+        "bottom": 716,
+        "left": 274
+      },
+      {
+        "x": 231,
+        "y": 728,
+        "width": 46,
+        "height": 46,
+        "top": 728,
+        "right": 277,
+        "bottom": 774,
+        "left": 231
+      },
+      {
+        "x": 274,
+        "y": 788,
+        "width": 46,
+        "height": 46,
+        "top": 788,
+        "right": 320,
+        "bottom": 834,
+        "left": 274
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "Cửa Boss khóa · 0%",
+    "charge": "100/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "actions": [
+      {
+        "role": "main",
+        "stone": false,
+        "rect": {
+          "x": 316,
+          "y": 720,
+          "width": 64,
+          "height": 64,
+          "top": 720,
+          "right": 380,
+          "bottom": 784,
+          "left": 316
+        },
+        "caption": {
+          "x": 333.828125,
+          "y": 758.5,
+          "width": 28.328125,
+          "height": 11,
+          "top": 758.5,
+          "right": 362.15625,
+          "bottom": 769.5,
+          "left": 333.828125
+        }
+      },
+      {
+        "role": "aux1",
+        "stone": false,
+        "rect": {
+          "x": 274,
+          "y": 670,
+          "width": 46,
+          "height": 46,
+          "top": 670,
+          "right": 320,
+          "bottom": 716,
+          "left": 274
+        },
+        "caption": {
+          "x": 283.375,
+          "y": 699.5,
+          "width": 27.234375,
+          "height": 11,
+          "top": 699.5,
+          "right": 310.609375,
+          "bottom": 710.5,
+          "left": 283.375
+        }
+      },
+      {
+        "role": "aux2",
+        "stone": true,
+        "rect": {
+          "x": 231,
+          "y": 728,
+          "width": 46,
+          "height": 46,
+          "top": 728,
+          "right": 277,
+          "bottom": 774,
+          "left": 231
+        },
+        "caption": {
+          "x": 240.375,
+          "y": 757.5,
+          "width": 27.234375,
+          "height": 11,
+          "top": 757.5,
+          "right": 267.609375,
+          "bottom": 768.5,
+          "left": 240.375
+        }
+      },
+      {
+        "role": "dash",
+        "stone": false,
+        "rect": {
+          "x": 274,
+          "y": 788,
+          "width": 46,
+          "height": 46,
+          "top": 788,
+          "right": 320,
+          "bottom": 834,
+          "left": 274
+        },
+        "caption": {
+          "x": 277.875,
+          "y": 817.5,
+          "width": 38.25,
+          "height": 11,
+          "top": 817.5,
+          "right": 316.125,
+          "bottom": 828.5,
+          "left": 277.875
+        }
+      },
+      {
+        "role": "flask",
+        "stone": true,
+        "rect": {
+          "x": 334,
+          "y": 615,
+          "width": 46,
+          "height": 46,
+          "top": 615,
+          "right": 380,
+          "bottom": 661,
+          "left": 334
+        },
+        "caption": {
+          "x": 337.109375,
+          "y": 643.953125,
+          "width": 39.765625,
+          "height": 12.09375,
+          "top": 643.953125,
+          "right": 376.875,
+          "bottom": 656.046875,
+          "left": 337.109375
+        }
+      }
+    ],
+    "visible": 180
+  },
+  "M390-pending": {
+    "flask": {
+      "x": 334,
+      "y": 615,
+      "width": 46,
+      "height": 46,
+      "top": 615,
+      "right": 380,
+      "bottom": 661,
+      "left": 334
+    },
+    "caption": {
+      "x": 340.171875,
+      "y": 643.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 643.953125,
+      "right": 373.828125,
+      "bottom": 656.046875,
+      "left": 340.171875
+    },
+    "siblings": [
+      {
+        "x": 276.8125,
+        "y": 57,
+        "width": 103.1875,
+        "height": 44,
+        "top": 57,
+        "right": 380,
+        "bottom": 101,
+        "left": 276.8125
+      },
+      {
+        "x": 242,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 286,
+        "bottom": 52,
+        "left": 242
+      },
+      {
+        "x": 289,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 333,
+        "bottom": 52,
+        "left": 289
+      },
+      {
+        "x": 336,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 380,
+        "bottom": 52,
+        "left": 336
+      },
+      {
+        "x": 316,
+        "y": 720,
+        "width": 64,
+        "height": 64,
+        "top": 720,
+        "right": 380,
+        "bottom": 784,
+        "left": 316
+      },
+      {
+        "x": 274,
+        "y": 670,
+        "width": 46,
+        "height": 46,
+        "top": 670,
+        "right": 320,
+        "bottom": 716,
+        "left": 274
+      },
+      {
+        "x": 231,
+        "y": 728,
+        "width": 46,
+        "height": 46,
+        "top": 728,
+        "right": 277,
+        "bottom": 774,
+        "left": 231
+      },
+      {
+        "x": 274,
+        "y": 788,
+        "width": 46,
+        "height": 46,
+        "top": 788,
+        "right": 320,
+        "bottom": 834,
+        "left": 274
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "75% · Chờ chọn thưởng",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "actions": [
+      {
+        "role": "main",
+        "stone": false,
+        "rect": {
+          "x": 316,
+          "y": 720,
+          "width": 64,
+          "height": 64,
+          "top": 720,
+          "right": 380,
+          "bottom": 784,
+          "left": 316
+        },
+        "caption": {
+          "x": 333.828125,
+          "y": 758.5,
+          "width": 28.328125,
+          "height": 11,
+          "top": 758.5,
+          "right": 362.15625,
+          "bottom": 769.5,
+          "left": 333.828125
+        }
+      },
+      {
+        "role": "aux1",
+        "stone": true,
+        "rect": {
+          "x": 274,
+          "y": 670,
+          "width": 46,
+          "height": 46,
+          "top": 670,
+          "right": 320,
+          "bottom": 716,
+          "left": 274
+        },
+        "caption": {
+          "x": 285.875,
+          "y": 699.5,
+          "width": 22.25,
+          "height": 11,
+          "top": 699.5,
+          "right": 308.125,
+          "bottom": 710.5,
+          "left": 285.875
+        }
+      },
+      {
+        "role": "aux2",
+        "stone": true,
+        "rect": {
+          "x": 231,
+          "y": 728,
+          "width": 46,
+          "height": 46,
+          "top": 728,
+          "right": 277,
+          "bottom": 774,
+          "left": 231
+        },
+        "caption": {
+          "x": 240.375,
+          "y": 757.5,
+          "width": 27.234375,
+          "height": 11,
+          "top": 757.5,
+          "right": 267.609375,
+          "bottom": 768.5,
+          "left": 240.375
+        }
+      },
+      {
+        "role": "dash",
+        "stone": false,
+        "rect": {
+          "x": 274,
+          "y": 788,
+          "width": 46,
+          "height": 46,
+          "top": 788,
+          "right": 320,
+          "bottom": 834,
+          "left": 274
+        },
+        "caption": {
+          "x": 277.875,
+          "y": 817.5,
+          "width": 38.25,
+          "height": 11,
+          "top": 817.5,
+          "right": 316.125,
+          "bottom": 828.5,
+          "left": 277.875
+        }
+      },
+      {
+        "role": "flask",
+        "stone": false,
+        "rect": {
+          "x": 334,
+          "y": 615,
+          "width": 46,
+          "height": 46,
+          "top": 615,
+          "right": 380,
+          "bottom": 661,
+          "left": 334
+        },
+        "caption": {
+          "x": 340.171875,
+          "y": 643.953125,
+          "width": 33.65625,
+          "height": 12.09375,
+          "top": 643.953125,
+          "right": 373.828125,
+          "bottom": 656.046875,
+          "left": 340.171875
+        }
+      }
+    ],
+    "visible": 180
+  },
+  "M390-NW": {
+    "flask": {
+      "x": 334,
+      "y": 615,
+      "width": 46,
+      "height": 46,
+      "top": 615,
+      "right": 380,
+      "bottom": 661,
+      "left": 334
+    },
+    "caption": {
+      "x": 340.171875,
+      "y": 643.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 643.953125,
+      "right": 373.828125,
+      "bottom": 656.046875,
+      "left": 340.171875
+    },
+    "siblings": [
+      {
+        "x": 276.8125,
+        "y": 57,
+        "width": 103.1875,
+        "height": 44,
+        "top": 57,
+        "right": 380,
+        "bottom": 101,
+        "left": 276.8125
+      },
+      {
+        "x": 242,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 286,
+        "bottom": 52,
+        "left": 242
+      },
+      {
+        "x": 289,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 333,
+        "bottom": 52,
+        "left": 289
+      },
+      {
+        "x": 336,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 380,
+        "bottom": 52,
+        "left": 336
+      },
+      {
+        "x": 316,
+        "y": 720,
+        "width": 64,
+        "height": 64,
+        "top": 720,
+        "right": 380,
+        "bottom": 784,
+        "left": 316
+      },
+      {
+        "x": 274,
+        "y": 670,
+        "width": 46,
+        "height": 46,
+        "top": 670,
+        "right": 320,
+        "bottom": 716,
+        "left": 274
+      },
+      {
+        "x": 231,
+        "y": 728,
+        "width": 46,
+        "height": 46,
+        "top": 728,
+        "right": 277,
+        "bottom": 774,
+        "left": 231
+      },
+      {
+        "x": 274,
+        "y": 788,
+        "width": 46,
+        "height": 46,
+        "top": 788,
+        "right": 320,
+        "bottom": 834,
+        "left": 274
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "75% · Chờ chọn thưởng",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "actions": [
+      {
+        "role": "main",
+        "stone": false,
+        "rect": {
+          "x": 316,
+          "y": 720,
+          "width": 64,
+          "height": 64,
+          "top": 720,
+          "right": 380,
+          "bottom": 784,
+          "left": 316
+        },
+        "caption": {
+          "x": 333.828125,
+          "y": 758.5,
+          "width": 28.328125,
+          "height": 11,
+          "top": 758.5,
+          "right": 362.15625,
+          "bottom": 769.5,
+          "left": 333.828125
+        }
+      },
+      {
+        "role": "aux1",
+        "stone": true,
+        "rect": {
+          "x": 274,
+          "y": 670,
+          "width": 46,
+          "height": 46,
+          "top": 670,
+          "right": 320,
+          "bottom": 716,
+          "left": 274
+        },
+        "caption": {
+          "x": 285.875,
+          "y": 699.5,
+          "width": 22.25,
+          "height": 11,
+          "top": 699.5,
+          "right": 308.125,
+          "bottom": 710.5,
+          "left": 285.875
+        }
+      },
+      {
+        "role": "aux2",
+        "stone": true,
+        "rect": {
+          "x": 231,
+          "y": 728,
+          "width": 46,
+          "height": 46,
+          "top": 728,
+          "right": 277,
+          "bottom": 774,
+          "left": 231
+        },
+        "caption": {
+          "x": 240.375,
+          "y": 757.5,
+          "width": 27.234375,
+          "height": 11,
+          "top": 757.5,
+          "right": 267.609375,
+          "bottom": 768.5,
+          "left": 240.375
+        }
+      },
+      {
+        "role": "dash",
+        "stone": false,
+        "rect": {
+          "x": 274,
+          "y": 788,
+          "width": 46,
+          "height": 46,
+          "top": 788,
+          "right": 320,
+          "bottom": 834,
+          "left": 274
+        },
+        "caption": {
+          "x": 277.875,
+          "y": 817.5,
+          "width": 38.25,
+          "height": 11,
+          "top": 817.5,
+          "right": 316.125,
+          "bottom": 828.5,
+          "left": 277.875
+        }
+      },
+      {
+        "role": "flask",
+        "stone": false,
+        "rect": {
+          "x": 334,
+          "y": 615,
+          "width": 46,
+          "height": 46,
+          "top": 615,
+          "right": 380,
+          "bottom": 661,
+          "left": 334
+        },
+        "caption": {
+          "x": 340.171875,
+          "y": 643.953125,
+          "width": 33.65625,
+          "height": 12.09375,
+          "top": 643.953125,
+          "right": 373.828125,
+          "bottom": 656.046875,
+          "left": 340.171875
+        }
+      }
+    ],
+    "visible": 168
+  },
+  "M390-NE": {
+    "flask": {
+      "x": 334,
+      "y": 615,
+      "width": 46,
+      "height": 46,
+      "top": 615,
+      "right": 380,
+      "bottom": 661,
+      "left": 334
+    },
+    "caption": {
+      "x": 340.171875,
+      "y": 643.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 643.953125,
+      "right": 373.828125,
+      "bottom": 656.046875,
+      "left": 340.171875
+    },
+    "siblings": [
+      {
+        "x": 276.8125,
+        "y": 57,
+        "width": 103.1875,
+        "height": 44,
+        "top": 57,
+        "right": 380,
+        "bottom": 101,
+        "left": 276.8125
+      },
+      {
+        "x": 242,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 286,
+        "bottom": 52,
+        "left": 242
+      },
+      {
+        "x": 289,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 333,
+        "bottom": 52,
+        "left": 289
+      },
+      {
+        "x": 336,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 380,
+        "bottom": 52,
+        "left": 336
+      },
+      {
+        "x": 316,
+        "y": 720,
+        "width": 64,
+        "height": 64,
+        "top": 720,
+        "right": 380,
+        "bottom": 784,
+        "left": 316
+      },
+      {
+        "x": 274,
+        "y": 670,
+        "width": 46,
+        "height": 46,
+        "top": 670,
+        "right": 320,
+        "bottom": 716,
+        "left": 274
+      },
+      {
+        "x": 231,
+        "y": 728,
+        "width": 46,
+        "height": 46,
+        "top": 728,
+        "right": 277,
+        "bottom": 774,
+        "left": 231
+      },
+      {
+        "x": 274,
+        "y": 788,
+        "width": 46,
+        "height": 46,
+        "top": 788,
+        "right": 320,
+        "bottom": 834,
+        "left": 274
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "75% · Chờ chọn thưởng",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "actions": [
+      {
+        "role": "main",
+        "stone": false,
+        "rect": {
+          "x": 316,
+          "y": 720,
+          "width": 64,
+          "height": 64,
+          "top": 720,
+          "right": 380,
+          "bottom": 784,
+          "left": 316
+        },
+        "caption": {
+          "x": 333.828125,
+          "y": 758.5,
+          "width": 28.328125,
+          "height": 11,
+          "top": 758.5,
+          "right": 362.15625,
+          "bottom": 769.5,
+          "left": 333.828125
+        }
+      },
+      {
+        "role": "aux1",
+        "stone": true,
+        "rect": {
+          "x": 274,
+          "y": 670,
+          "width": 46,
+          "height": 46,
+          "top": 670,
+          "right": 320,
+          "bottom": 716,
+          "left": 274
+        },
+        "caption": {
+          "x": 285.875,
+          "y": 699.5,
+          "width": 22.25,
+          "height": 11,
+          "top": 699.5,
+          "right": 308.125,
+          "bottom": 710.5,
+          "left": 285.875
+        }
+      },
+      {
+        "role": "aux2",
+        "stone": true,
+        "rect": {
+          "x": 231,
+          "y": 728,
+          "width": 46,
+          "height": 46,
+          "top": 728,
+          "right": 277,
+          "bottom": 774,
+          "left": 231
+        },
+        "caption": {
+          "x": 240.375,
+          "y": 757.5,
+          "width": 27.234375,
+          "height": 11,
+          "top": 757.5,
+          "right": 267.609375,
+          "bottom": 768.5,
+          "left": 240.375
+        }
+      },
+      {
+        "role": "dash",
+        "stone": false,
+        "rect": {
+          "x": 274,
+          "y": 788,
+          "width": 46,
+          "height": 46,
+          "top": 788,
+          "right": 320,
+          "bottom": 834,
+          "left": 274
+        },
+        "caption": {
+          "x": 277.875,
+          "y": 817.5,
+          "width": 38.25,
+          "height": 11,
+          "top": 817.5,
+          "right": 316.125,
+          "bottom": 828.5,
+          "left": 277.875
+        }
+      },
+      {
+        "role": "flask",
+        "stone": false,
+        "rect": {
+          "x": 334,
+          "y": 615,
+          "width": 46,
+          "height": 46,
+          "top": 615,
+          "right": 380,
+          "bottom": 661,
+          "left": 334
+        },
+        "caption": {
+          "x": 340.171875,
+          "y": 643.953125,
+          "width": 33.65625,
+          "height": 12.09375,
+          "top": 643.953125,
+          "right": 373.828125,
+          "bottom": 656.046875,
+          "left": 340.171875
+        }
+      }
+    ],
+    "visible": 207
+  },
+  "M390-SW": {
+    "flask": {
+      "x": 334,
+      "y": 615,
+      "width": 46,
+      "height": 46,
+      "top": 615,
+      "right": 380,
+      "bottom": 661,
+      "left": 334
+    },
+    "caption": {
+      "x": 340.171875,
+      "y": 643.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 643.953125,
+      "right": 373.828125,
+      "bottom": 656.046875,
+      "left": 340.171875
+    },
+    "siblings": [
+      {
+        "x": 276.8125,
+        "y": 57,
+        "width": 103.1875,
+        "height": 44,
+        "top": 57,
+        "right": 380,
+        "bottom": 101,
+        "left": 276.8125
+      },
+      {
+        "x": 242,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 286,
+        "bottom": 52,
+        "left": 242
+      },
+      {
+        "x": 289,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 333,
+        "bottom": 52,
+        "left": 289
+      },
+      {
+        "x": 336,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 380,
+        "bottom": 52,
+        "left": 336
+      },
+      {
+        "x": 316,
+        "y": 720,
+        "width": 64,
+        "height": 64,
+        "top": 720,
+        "right": 380,
+        "bottom": 784,
+        "left": 316
+      },
+      {
+        "x": 274,
+        "y": 670,
+        "width": 46,
+        "height": 46,
+        "top": 670,
+        "right": 320,
+        "bottom": 716,
+        "left": 274
+      },
+      {
+        "x": 231,
+        "y": 728,
+        "width": 46,
+        "height": 46,
+        "top": 728,
+        "right": 277,
+        "bottom": 774,
+        "left": 231
+      },
+      {
+        "x": 274,
+        "y": 788,
+        "width": 46,
+        "height": 46,
+        "top": 788,
+        "right": 320,
+        "bottom": 834,
+        "left": 274
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "75% · Chờ chọn thưởng",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "actions": [
+      {
+        "role": "main",
+        "stone": false,
+        "rect": {
+          "x": 316,
+          "y": 720,
+          "width": 64,
+          "height": 64,
+          "top": 720,
+          "right": 380,
+          "bottom": 784,
+          "left": 316
+        },
+        "caption": {
+          "x": 333.828125,
+          "y": 758.5,
+          "width": 28.328125,
+          "height": 11,
+          "top": 758.5,
+          "right": 362.15625,
+          "bottom": 769.5,
+          "left": 333.828125
+        }
+      },
+      {
+        "role": "aux1",
+        "stone": true,
+        "rect": {
+          "x": 274,
+          "y": 670,
+          "width": 46,
+          "height": 46,
+          "top": 670,
+          "right": 320,
+          "bottom": 716,
+          "left": 274
+        },
+        "caption": {
+          "x": 285.875,
+          "y": 699.5,
+          "width": 22.25,
+          "height": 11,
+          "top": 699.5,
+          "right": 308.125,
+          "bottom": 710.5,
+          "left": 285.875
+        }
+      },
+      {
+        "role": "aux2",
+        "stone": true,
+        "rect": {
+          "x": 231,
+          "y": 728,
+          "width": 46,
+          "height": 46,
+          "top": 728,
+          "right": 277,
+          "bottom": 774,
+          "left": 231
+        },
+        "caption": {
+          "x": 240.375,
+          "y": 757.5,
+          "width": 27.234375,
+          "height": 11,
+          "top": 757.5,
+          "right": 267.609375,
+          "bottom": 768.5,
+          "left": 240.375
+        }
+      },
+      {
+        "role": "dash",
+        "stone": false,
+        "rect": {
+          "x": 274,
+          "y": 788,
+          "width": 46,
+          "height": 46,
+          "top": 788,
+          "right": 320,
+          "bottom": 834,
+          "left": 274
+        },
+        "caption": {
+          "x": 277.875,
+          "y": 817.5,
+          "width": 38.25,
+          "height": 11,
+          "top": 817.5,
+          "right": 316.125,
+          "bottom": 828.5,
+          "left": 277.875
+        }
+      },
+      {
+        "role": "flask",
+        "stone": false,
+        "rect": {
+          "x": 334,
+          "y": 615,
+          "width": 46,
+          "height": 46,
+          "top": 615,
+          "right": 380,
+          "bottom": 661,
+          "left": 334
+        },
+        "caption": {
+          "x": 340.171875,
+          "y": 643.953125,
+          "width": 33.65625,
+          "height": 12.09375,
+          "top": 643.953125,
+          "right": 373.828125,
+          "bottom": 656.046875,
+          "left": 340.171875
+        }
+      }
+    ],
+    "visible": 59
+  },
+  "M390-SE": {
+    "flask": {
+      "x": 334,
+      "y": 615,
+      "width": 46,
+      "height": 46,
+      "top": 615,
+      "right": 380,
+      "bottom": 661,
+      "left": 334
+    },
+    "caption": {
+      "x": 340.171875,
+      "y": 643.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 643.953125,
+      "right": 373.828125,
+      "bottom": 656.046875,
+      "left": 340.171875
+    },
+    "siblings": [
+      {
+        "x": 276.8125,
+        "y": 57,
+        "width": 103.1875,
+        "height": 44,
+        "top": 57,
+        "right": 380,
+        "bottom": 101,
+        "left": 276.8125
+      },
+      {
+        "x": 242,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 286,
+        "bottom": 52,
+        "left": 242
+      },
+      {
+        "x": 289,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 333,
+        "bottom": 52,
+        "left": 289
+      },
+      {
+        "x": 336,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 380,
+        "bottom": 52,
+        "left": 336
+      },
+      {
+        "x": 316,
+        "y": 720,
+        "width": 64,
+        "height": 64,
+        "top": 720,
+        "right": 380,
+        "bottom": 784,
+        "left": 316
+      },
+      {
+        "x": 274,
+        "y": 670,
+        "width": 46,
+        "height": 46,
+        "top": 670,
+        "right": 320,
+        "bottom": 716,
+        "left": 274
+      },
+      {
+        "x": 231,
+        "y": 728,
+        "width": 46,
+        "height": 46,
+        "top": 728,
+        "right": 277,
+        "bottom": 774,
+        "left": 231
+      },
+      {
+        "x": 274,
+        "y": 788,
+        "width": 46,
+        "height": 46,
+        "top": 788,
+        "right": 320,
+        "bottom": 834,
+        "left": 274
+      }
+    ],
+    "gate": {
+      "x": 10,
+      "y": 67,
+      "width": 135.5,
+      "height": 46.546875,
+      "top": 67,
+      "right": 145.5,
+      "bottom": 113.546875,
+      "left": 10
+    },
+    "label": "75% · Chờ chọn thưởng",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "actions": [
+      {
+        "role": "main",
+        "stone": false,
+        "rect": {
+          "x": 316,
+          "y": 720,
+          "width": 64,
+          "height": 64,
+          "top": 720,
+          "right": 380,
+          "bottom": 784,
+          "left": 316
+        },
+        "caption": {
+          "x": 333.828125,
+          "y": 758.5,
+          "width": 28.328125,
+          "height": 11,
+          "top": 758.5,
+          "right": 362.15625,
+          "bottom": 769.5,
+          "left": 333.828125
+        }
+      },
+      {
+        "role": "aux1",
+        "stone": true,
+        "rect": {
+          "x": 274,
+          "y": 670,
+          "width": 46,
+          "height": 46,
+          "top": 670,
+          "right": 320,
+          "bottom": 716,
+          "left": 274
+        },
+        "caption": {
+          "x": 285.875,
+          "y": 699.5,
+          "width": 22.25,
+          "height": 11,
+          "top": 699.5,
+          "right": 308.125,
+          "bottom": 710.5,
+          "left": 285.875
+        }
+      },
+      {
+        "role": "aux2",
+        "stone": true,
+        "rect": {
+          "x": 231,
+          "y": 728,
+          "width": 46,
+          "height": 46,
+          "top": 728,
+          "right": 277,
+          "bottom": 774,
+          "left": 231
+        },
+        "caption": {
+          "x": 240.375,
+          "y": 757.5,
+          "width": 27.234375,
+          "height": 11,
+          "top": 757.5,
+          "right": 267.609375,
+          "bottom": 768.5,
+          "left": 240.375
+        }
+      },
+      {
+        "role": "dash",
+        "stone": false,
+        "rect": {
+          "x": 274,
+          "y": 788,
+          "width": 46,
+          "height": 46,
+          "top": 788,
+          "right": 320,
+          "bottom": 834,
+          "left": 274
+        },
+        "caption": {
+          "x": 277.875,
+          "y": 817.5,
+          "width": 38.25,
+          "height": 11,
+          "top": 817.5,
+          "right": 316.125,
+          "bottom": 828.5,
+          "left": 277.875
+        }
+      },
+      {
+        "role": "flask",
+        "stone": false,
+        "rect": {
+          "x": 334,
+          "y": 615,
+          "width": 46,
+          "height": 46,
+          "top": 615,
+          "right": 380,
+          "bottom": 661,
+          "left": 334
+        },
+        "caption": {
+          "x": 340.171875,
+          "y": 643.953125,
+          "width": 33.65625,
+          "height": 12.09375,
+          "top": 643.953125,
+          "right": 373.828125,
+          "bottom": 656.046875,
+          "left": 340.171875
+        }
+      }
+    ],
+    "visible": 56
+  },
+  "L844-ready": {
+    "flask": {
+      "x": 754,
+      "y": 139,
+      "width": 46,
+      "height": 46,
+      "top": 139,
+      "right": 800,
+      "bottom": 185,
+      "left": 754
+    },
+    "caption": {
+      "x": 760.171875,
+      "y": 167.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 167.953125,
+      "right": 793.828125,
+      "bottom": 180.046875,
+      "left": 760.171875
+    },
+    "siblings": [
+      {
+        "x": 660,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 704,
+        "bottom": 52,
+        "left": 660
+      },
+      {
+        "x": 708,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 752,
+        "bottom": 52,
+        "left": 708
+      },
+      {
+        "x": 756,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 800,
+        "bottom": 52,
+        "left": 756
+      },
+      {
+        "x": 736,
+        "y": 244,
+        "width": 64,
+        "height": 64,
+        "top": 244,
+        "right": 800,
+        "bottom": 308,
+        "left": 736
+      },
+      {
+        "x": 694,
+        "y": 194,
+        "width": 46,
+        "height": 46,
+        "top": 194,
+        "right": 740,
+        "bottom": 240,
+        "left": 694
+      },
+      {
+        "x": 651,
+        "y": 252,
+        "width": 46,
+        "height": 46,
+        "top": 252,
+        "right": 697,
+        "bottom": 298,
+        "left": 651
+      },
+      {
+        "x": 694,
+        "y": 312,
+        "width": 46,
+        "height": 46,
+        "top": 312,
+        "right": 740,
+        "bottom": 358,
+        "left": 694
+      }
+    ],
+    "gate": {
+      "x": 276,
+      "y": 8,
+      "width": 131.546875,
+      "height": 46.546875,
+      "top": 8,
+      "right": 407.546875,
+      "bottom": 54.546875,
+      "left": 276
+    },
+    "label": "Boss gate locked · 62%",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "actions": [
+      {
+        "role": "main",
+        "stone": false,
+        "rect": {
+          "x": 736,
+          "y": 244,
+          "width": 64,
+          "height": 64,
+          "top": 244,
+          "right": 800,
+          "bottom": 308,
+          "left": 736
+        },
+        "caption": {
+          "x": 756.609375,
+          "y": 282.5,
+          "width": 22.78125,
+          "height": 11,
+          "top": 282.5,
+          "right": 779.390625,
+          "bottom": 293.5,
+          "left": 756.609375
+        }
+      },
+      {
+        "role": "aux1",
+        "stone": false,
+        "rect": {
+          "x": 694,
+          "y": 194,
+          "width": 46,
+          "height": 46,
+          "top": 194,
+          "right": 740,
+          "bottom": 240,
+          "left": 694
+        },
+        "caption": {
+          "x": 703.375,
+          "y": 223.5,
+          "width": 27.234375,
+          "height": 11,
+          "top": 223.5,
+          "right": 730.609375,
+          "bottom": 234.5,
+          "left": 703.375
+        }
+      },
+      {
+        "role": "aux2",
+        "stone": false,
+        "rect": {
+          "x": 651,
+          "y": 252,
+          "width": 46,
+          "height": 46,
+          "top": 252,
+          "right": 697,
+          "bottom": 298,
+          "left": 651
+        },
+        "caption": {
+          "x": 660.375,
+          "y": 281.5,
+          "width": 27.234375,
+          "height": 11,
+          "top": 281.5,
+          "right": 687.609375,
+          "bottom": 292.5,
+          "left": 660.375
+        }
+      },
+      {
+        "role": "dash",
+        "stone": false,
+        "rect": {
+          "x": 694,
+          "y": 312,
+          "width": 46,
+          "height": 46,
+          "top": 312,
+          "right": 740,
+          "bottom": 358,
+          "left": 694
+        },
+        "caption": {
+          "x": 697.546875,
+          "y": 341.5,
+          "width": 38.90625,
+          "height": 11,
+          "top": 341.5,
+          "right": 736.453125,
+          "bottom": 352.5,
+          "left": 697.546875
+        }
+      },
+      {
+        "role": "flask",
+        "stone": false,
+        "rect": {
+          "x": 754,
+          "y": 139,
+          "width": 46,
+          "height": 46,
+          "top": 139,
+          "right": 800,
+          "bottom": 185,
+          "left": 754
+        },
+        "caption": {
+          "x": 760.171875,
+          "y": 167.953125,
+          "width": 33.65625,
+          "height": 12.09375,
+          "top": 167.953125,
+          "right": 793.828125,
+          "bottom": 180.046875,
+          "left": 760.171875
+        }
+      }
+    ],
+    "visible": 98
+  },
+  "L844-mixed": {
+    "flask": {
+      "x": 754,
+      "y": 139,
+      "width": 46,
+      "height": 46,
+      "top": 139,
+      "right": 800,
+      "bottom": 185,
+      "left": 754
+    },
+    "caption": {
+      "x": 760.171875,
+      "y": 167.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 167.953125,
+      "right": 793.828125,
+      "bottom": 180.046875,
+      "left": 760.171875
+    },
+    "note": {
+      "x": 708.984375,
+      "y": 114.8125,
+      "width": 91.015625,
+      "height": 19.1875,
+      "top": 114.8125,
+      "right": 800,
+      "bottom": 134,
+      "left": 708.984375
+    },
+    "siblings": [
+      {
+        "x": 660,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 704,
+        "bottom": 52,
+        "left": 660
+      },
+      {
+        "x": 708,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 752,
+        "bottom": 52,
+        "left": 708
+      },
+      {
+        "x": 756,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 800,
+        "bottom": 52,
+        "left": 756
+      },
+      {
+        "x": 736,
+        "y": 244,
+        "width": 64,
+        "height": 64,
+        "top": 244,
+        "right": 800,
+        "bottom": 308,
+        "left": 736
+      },
+      {
+        "x": 694,
+        "y": 194,
+        "width": 46,
+        "height": 46,
+        "top": 194,
+        "right": 740,
+        "bottom": 240,
+        "left": 694
+      },
+      {
+        "x": 651,
+        "y": 252,
+        "width": 46,
+        "height": 46,
+        "top": 252,
+        "right": 697,
+        "bottom": 298,
+        "left": 651
+      },
+      {
+        "x": 694,
+        "y": 312,
+        "width": 46,
+        "height": 46,
+        "top": 312,
+        "right": 740,
+        "bottom": 358,
+        "left": 694
+      }
+    ],
+    "gate": {
+      "x": 276,
+      "y": 8,
+      "width": 131.546875,
+      "height": 46.546875,
+      "top": 8,
+      "right": 407.546875,
+      "bottom": 54.546875,
+      "left": 276
+    },
+    "label": "Boss gate locked · 62%",
+    "charge": "39/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "actions": [
+      {
+        "role": "main",
+        "stone": false,
+        "rect": {
+          "x": 736,
+          "y": 244,
+          "width": 64,
+          "height": 64,
+          "top": 244,
+          "right": 800,
+          "bottom": 308,
+          "left": 736
+        },
+        "caption": {
+          "x": 756.609375,
+          "y": 282.5,
+          "width": 22.78125,
+          "height": 11,
+          "top": 282.5,
+          "right": 779.390625,
+          "bottom": 293.5,
+          "left": 756.609375
+        }
+      },
+      {
+        "role": "aux1",
+        "stone": true,
+        "rect": {
+          "x": 694,
+          "y": 194,
+          "width": 46,
+          "height": 46,
+          "top": 194,
+          "right": 740,
+          "bottom": 240,
+          "left": 694
+        },
+        "caption": {
+          "x": 705.875,
+          "y": 223.5,
+          "width": 22.25,
+          "height": 11,
+          "top": 223.5,
+          "right": 728.125,
+          "bottom": 234.5,
+          "left": 705.875
+        }
+      },
+      {
+        "role": "aux2",
+        "stone": true,
+        "rect": {
+          "x": 651,
+          "y": 252,
+          "width": 46,
+          "height": 46,
+          "top": 252,
+          "right": 697,
+          "bottom": 298,
+          "left": 651
+        },
+        "caption": {
+          "x": 660.375,
+          "y": 281.5,
+          "width": 27.234375,
+          "height": 11,
+          "top": 281.5,
+          "right": 687.609375,
+          "bottom": 292.5,
+          "left": 660.375
+        }
+      },
+      {
+        "role": "dash",
+        "stone": false,
+        "rect": {
+          "x": 694,
+          "y": 312,
+          "width": 46,
+          "height": 46,
+          "top": 312,
+          "right": 740,
+          "bottom": 358,
+          "left": 694
+        },
+        "caption": {
+          "x": 697.546875,
+          "y": 341.5,
+          "width": 38.90625,
+          "height": 11,
+          "top": 341.5,
+          "right": 736.453125,
+          "bottom": 352.5,
+          "left": 697.546875
+        }
+      },
+      {
+        "role": "flask",
+        "stone": true,
+        "rect": {
+          "x": 754,
+          "y": 139,
+          "width": 46,
+          "height": 46,
+          "top": 139,
+          "right": 800,
+          "bottom": 185,
+          "left": 754
+        },
+        "caption": {
+          "x": 760.171875,
+          "y": 167.953125,
+          "width": 33.65625,
+          "height": 12.09375,
+          "top": 167.953125,
+          "right": 793.828125,
+          "bottom": 180.046875,
+          "left": 760.171875
+        }
+      }
+    ],
+    "visible": 98
+  },
+  "L844-all": {
+    "flask": {
+      "x": 754,
+      "y": 139,
+      "width": 46,
+      "height": 46,
+      "top": 139,
+      "right": 800,
+      "bottom": 185,
+      "left": 754
+    },
+    "caption": {
+      "x": 760.171875,
+      "y": 167.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 167.953125,
+      "right": 793.828125,
+      "bottom": 180.046875,
+      "left": 760.171875
+    },
+    "note": {
+      "x": 695.1875,
+      "y": 114.8125,
+      "width": 104.8125,
+      "height": 19.1875,
+      "top": 114.8125,
+      "right": 800,
+      "bottom": 134,
+      "left": 695.1875
+    },
+    "siblings": [
+      {
+        "x": 660,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 704,
+        "bottom": 52,
+        "left": 660
+      },
+      {
+        "x": 708,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 752,
+        "bottom": 52,
+        "left": 708
+      },
+      {
+        "x": 756,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 800,
+        "bottom": 52,
+        "left": 756
+      },
+      {
+        "x": 736,
+        "y": 244,
+        "width": 64,
+        "height": 64,
+        "top": 244,
+        "right": 800,
+        "bottom": 308,
+        "left": 736
+      },
+      {
+        "x": 694,
+        "y": 194,
+        "width": 46,
+        "height": 46,
+        "top": 194,
+        "right": 740,
+        "bottom": 240,
+        "left": 694
+      },
+      {
+        "x": 651,
+        "y": 252,
+        "width": 46,
+        "height": 46,
+        "top": 252,
+        "right": 697,
+        "bottom": 298,
+        "left": 651
+      },
+      {
+        "x": 694,
+        "y": 312,
+        "width": 46,
+        "height": 46,
+        "top": 312,
+        "right": 740,
+        "bottom": 358,
+        "left": 694
+      }
+    ],
+    "gate": {
+      "x": 276,
+      "y": 8,
+      "width": 131.546875,
+      "height": 46.546875,
+      "top": 8,
+      "right": 407.546875,
+      "bottom": 54.546875,
+      "left": 276
+    },
+    "label": "Boss gate locked · 62%",
+    "charge": "60/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "actions": [
+      {
+        "role": "main",
+        "stone": true,
+        "rect": {
+          "x": 736,
+          "y": 244,
+          "width": 64,
+          "height": 64,
+          "top": 244,
+          "right": 800,
+          "bottom": 308,
+          "left": 736
+        },
+        "caption": {
+          "x": 756.875,
+          "y": 282.5,
+          "width": 22.25,
+          "height": 11,
+          "top": 282.5,
+          "right": 779.125,
+          "bottom": 293.5,
+          "left": 756.875
+        }
+      },
+      {
+        "role": "aux1",
+        "stone": true,
+        "rect": {
+          "x": 694,
+          "y": 194,
+          "width": 46,
+          "height": 46,
+          "top": 194,
+          "right": 740,
+          "bottom": 240,
+          "left": 694
+        },
+        "caption": {
+          "x": 705.875,
+          "y": 223.5,
+          "width": 22.25,
+          "height": 11,
+          "top": 223.5,
+          "right": 728.125,
+          "bottom": 234.5,
+          "left": 705.875
+        }
+      },
+      {
+        "role": "aux2",
+        "stone": true,
+        "rect": {
+          "x": 651,
+          "y": 252,
+          "width": 46,
+          "height": 46,
+          "top": 252,
+          "right": 697,
+          "bottom": 298,
+          "left": 651
+        },
+        "caption": {
+          "x": 662.875,
+          "y": 281.5,
+          "width": 22.25,
+          "height": 11,
+          "top": 281.5,
+          "right": 685.125,
+          "bottom": 292.5,
+          "left": 662.875
+        }
+      },
+      {
+        "role": "dash",
+        "stone": true,
+        "rect": {
+          "x": 694,
+          "y": 312,
+          "width": 46,
+          "height": 46,
+          "top": 312,
+          "right": 740,
+          "bottom": 358,
+          "left": 694
+        },
+        "caption": {
+          "x": 697.546875,
+          "y": 341.5,
+          "width": 38.90625,
+          "height": 11,
+          "top": 341.5,
+          "right": 736.453125,
+          "bottom": 352.5,
+          "left": 697.546875
+        }
+      },
+      {
+        "role": "flask",
+        "stone": true,
+        "rect": {
+          "x": 754,
+          "y": 139,
+          "width": 46,
+          "height": 46,
+          "top": 139,
+          "right": 800,
+          "bottom": 185,
+          "left": 754
+        },
+        "caption": {
+          "x": 760.171875,
+          "y": 167.953125,
+          "width": 33.65625,
+          "height": 12.09375,
+          "top": 167.953125,
+          "right": 793.828125,
+          "bottom": 180.046875,
+          "left": 760.171875
+        }
+      }
+    ],
+    "visible": 98
+  },
+  "D1440-ready": {
+    "flask": {
+      "x": 1370,
+      "y": 944,
+      "width": 46,
+      "height": 46,
+      "top": 944,
+      "right": 1416,
+      "bottom": 990,
+      "left": 1370
+    },
+    "caption": {
+      "x": 1376.171875,
+      "y": 972.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 972.953125,
+      "right": 1409.828125,
+      "bottom": 985.046875,
+      "left": 1376.171875
+    },
+    "siblings": [
+      {
+        "x": 1276,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1320,
+        "bottom": 52,
+        "left": 1276
+      },
+      {
+        "x": 1324,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1368,
+        "bottom": 52,
+        "left": 1324
+      },
+      {
+        "x": 1372,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1416,
+        "bottom": 52,
+        "left": 1372
+      },
+      {
+        "x": 1114,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1160,
+        "bottom": 990,
+        "left": 1114
+      },
+      {
+        "x": 1242,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1288,
+        "bottom": 990,
+        "left": 1242
+      },
+      {
+        "x": 1306,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1352,
+        "bottom": 990,
+        "left": 1306
+      },
+      {
+        "x": 1178,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1224,
+        "bottom": 990,
+        "left": 1178
+      }
+    ],
+    "gate": {
+      "x": 316,
+      "y": 8,
+      "width": 131.546875,
+      "height": 46.546875,
+      "top": 8,
+      "right": 447.546875,
+      "bottom": 54.546875,
+      "left": 316
+    },
+    "label": "Boss gate locked · 62%",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "actions": [
+      {
+        "role": "main",
+        "stone": false,
+        "rect": {
+          "x": 1114,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1160,
+          "bottom": 990,
+          "left": 1114
+        },
+        "caption": {
+          "x": 1126.15625,
+          "y": 973.5,
+          "width": 21.671875,
+          "height": 11,
+          "top": 973.5,
+          "right": 1147.828125,
+          "bottom": 984.5,
+          "left": 1126.15625
+        }
+      },
+      {
+        "role": "aux1",
+        "stone": false,
+        "rect": {
+          "x": 1242,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1288,
+          "bottom": 990,
+          "left": 1242
+        },
+        "caption": {
+          "x": 1261.109375,
+          "y": 973.5,
+          "width": 7.78125,
+          "height": 11,
+          "top": 973.5,
+          "right": 1268.890625,
+          "bottom": 984.5,
+          "left": 1261.109375
+        }
+      },
+      {
+        "role": "aux2",
+        "stone": false,
+        "rect": {
+          "x": 1306,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1352,
+          "bottom": 990,
+          "left": 1306
+        },
+        "caption": {
+          "x": 1325.65625,
+          "y": 973.5,
+          "width": 6.671875,
+          "height": 11,
+          "top": 973.5,
+          "right": 1332.328125,
+          "bottom": 984.5,
+          "left": 1325.65625
+        }
+      },
+      {
+        "role": "dash",
+        "stone": false,
+        "rect": {
+          "x": 1178,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1224,
+          "bottom": 990,
+          "left": 1178
+        },
+        "caption": {
+          "x": 1179.03125,
+          "y": 973.5,
+          "width": 43.921875,
+          "height": 11,
+          "top": 973.5,
+          "right": 1222.953125,
+          "bottom": 984.5,
+          "left": 1179.03125
+        }
+      },
+      {
+        "role": "flask",
+        "stone": false,
+        "rect": {
+          "x": 1370,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1416,
+          "bottom": 990,
+          "left": 1370
+        },
+        "caption": {
+          "x": 1376.171875,
+          "y": 972.953125,
+          "width": 33.65625,
+          "height": 12.09375,
+          "top": 972.953125,
+          "right": 1409.828125,
+          "bottom": 985.046875,
+          "left": 1376.171875
+        }
+      }
+    ],
+    "visible": 98
+  },
+  "D1440-mixed": {
+    "flask": {
+      "x": 1370,
+      "y": 944,
+      "width": 46,
+      "height": 46,
+      "top": 944,
+      "right": 1416,
+      "bottom": 990,
+      "left": 1370
+    },
+    "caption": {
+      "x": 1376.171875,
+      "y": 972.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 972.953125,
+      "right": 1409.828125,
+      "bottom": 985.046875,
+      "left": 1376.171875
+    },
+    "note": {
+      "x": 1324.984375,
+      "y": 919.8125,
+      "width": 91.015625,
+      "height": 19.1875,
+      "top": 919.8125,
+      "right": 1416,
+      "bottom": 939,
+      "left": 1324.984375
+    },
+    "siblings": [
+      {
+        "x": 1276,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1320,
+        "bottom": 52,
+        "left": 1276
+      },
+      {
+        "x": 1324,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1368,
+        "bottom": 52,
+        "left": 1324
+      },
+      {
+        "x": 1372,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1416,
+        "bottom": 52,
+        "left": 1372
+      },
+      {
+        "x": 1114,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1160,
+        "bottom": 990,
+        "left": 1114
+      },
+      {
+        "x": 1242,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1288,
+        "bottom": 990,
+        "left": 1242
+      },
+      {
+        "x": 1306,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1352,
+        "bottom": 990,
+        "left": 1306
+      },
+      {
+        "x": 1178,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1224,
+        "bottom": 990,
+        "left": 1178
+      }
+    ],
+    "gate": {
+      "x": 316,
+      "y": 8,
+      "width": 131.546875,
+      "height": 46.546875,
+      "top": 8,
+      "right": 447.546875,
+      "bottom": 54.546875,
+      "left": 316
+    },
+    "label": "Boss gate locked · 62%",
+    "charge": "39/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "actions": [
+      {
+        "role": "main",
+        "stone": false,
+        "rect": {
+          "x": 1114,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1160,
+          "bottom": 990,
+          "left": 1114
+        },
+        "caption": {
+          "x": 1126.15625,
+          "y": 973.5,
+          "width": 21.671875,
+          "height": 11,
+          "top": 973.5,
+          "right": 1147.828125,
+          "bottom": 984.5,
+          "left": 1126.15625
+        }
+      },
+      {
+        "role": "aux1",
+        "stone": true,
+        "rect": {
+          "x": 1242,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1288,
+          "bottom": 990,
+          "left": 1242
+        },
+        "caption": {
+          "x": 1245.546875,
+          "y": 973.5,
+          "width": 38.90625,
+          "height": 11,
+          "top": 973.5,
+          "right": 1284.453125,
+          "bottom": 984.5,
+          "left": 1245.546875
+        }
+      },
+      {
+        "role": "aux2",
+        "stone": true,
+        "rect": {
+          "x": 1306,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1352,
+          "bottom": 990,
+          "left": 1306
+        },
+        "caption": {
+          "x": 1325.65625,
+          "y": 973.5,
+          "width": 6.671875,
+          "height": 11,
+          "top": 973.5,
+          "right": 1332.328125,
+          "bottom": 984.5,
+          "left": 1325.65625
+        }
+      },
+      {
+        "role": "dash",
+        "stone": false,
+        "rect": {
+          "x": 1178,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1224,
+          "bottom": 990,
+          "left": 1178
+        },
+        "caption": {
+          "x": 1179.03125,
+          "y": 973.5,
+          "width": 43.921875,
+          "height": 11,
+          "top": 973.5,
+          "right": 1222.953125,
+          "bottom": 984.5,
+          "left": 1179.03125
+        }
+      },
+      {
+        "role": "flask",
+        "stone": true,
+        "rect": {
+          "x": 1370,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1416,
+          "bottom": 990,
+          "left": 1370
+        },
+        "caption": {
+          "x": 1376.171875,
+          "y": 972.953125,
+          "width": 33.65625,
+          "height": 12.09375,
+          "top": 972.953125,
+          "right": 1409.828125,
+          "bottom": 985.046875,
+          "left": 1376.171875
+        }
+      }
+    ],
+    "visible": 98
+  },
+  "D1440-all": {
+    "flask": {
+      "x": 1370,
+      "y": 944,
+      "width": 46,
+      "height": 46,
+      "top": 944,
+      "right": 1416,
+      "bottom": 990,
+      "left": 1370
+    },
+    "caption": {
+      "x": 1376.171875,
+      "y": 972.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 972.953125,
+      "right": 1409.828125,
+      "bottom": 985.046875,
+      "left": 1376.171875
+    },
+    "note": {
+      "x": 1311.1875,
+      "y": 919.8125,
+      "width": 104.8125,
+      "height": 19.1875,
+      "top": 919.8125,
+      "right": 1416,
+      "bottom": 939,
+      "left": 1311.1875
+    },
+    "siblings": [
+      {
+        "x": 1276,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1320,
+        "bottom": 52,
+        "left": 1276
+      },
+      {
+        "x": 1324,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1368,
+        "bottom": 52,
+        "left": 1324
+      },
+      {
+        "x": 1372,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1416,
+        "bottom": 52,
+        "left": 1372
+      },
+      {
+        "x": 1114,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1160,
+        "bottom": 990,
+        "left": 1114
+      },
+      {
+        "x": 1242,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1288,
+        "bottom": 990,
+        "left": 1242
+      },
+      {
+        "x": 1306,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1352,
+        "bottom": 990,
+        "left": 1306
+      },
+      {
+        "x": 1178,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1224,
+        "bottom": 990,
+        "left": 1178
+      }
+    ],
+    "gate": {
+      "x": 316,
+      "y": 8,
+      "width": 131.546875,
+      "height": 46.546875,
+      "top": 8,
+      "right": 447.546875,
+      "bottom": 54.546875,
+      "left": 316
+    },
+    "label": "Boss gate locked · 62%",
+    "charge": "60/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "actions": [
+      {
+        "role": "main",
+        "stone": true,
+        "rect": {
+          "x": 1114,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1160,
+          "bottom": 990,
+          "left": 1114
+        },
+        "caption": {
+          "x": 1110.609375,
+          "y": 973.5,
+          "width": 52.796875,
+          "height": 11,
+          "top": 973.5,
+          "right": 1163.40625,
+          "bottom": 984.5,
+          "left": 1110.609375
+        }
+      },
+      {
+        "role": "aux1",
+        "stone": true,
+        "rect": {
+          "x": 1242,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1288,
+          "bottom": 990,
+          "left": 1242
+        },
+        "caption": {
+          "x": 1245.546875,
+          "y": 973.5,
+          "width": 38.90625,
+          "height": 11,
+          "top": 973.5,
+          "right": 1284.453125,
+          "bottom": 984.5,
+          "left": 1245.546875
+        }
+      },
+      {
+        "role": "aux2",
+        "stone": true,
+        "rect": {
+          "x": 1306,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1352,
+          "bottom": 990,
+          "left": 1306
+        },
+        "caption": {
+          "x": 1310.09375,
+          "y": 973.5,
+          "width": 37.8125,
+          "height": 11,
+          "top": 973.5,
+          "right": 1347.90625,
+          "bottom": 984.5,
+          "left": 1310.09375
+        }
+      },
+      {
+        "role": "dash",
+        "stone": true,
+        "rect": {
+          "x": 1178,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1224,
+          "bottom": 990,
+          "left": 1178
+        },
+        "caption": {
+          "x": 1179.03125,
+          "y": 973.5,
+          "width": 43.921875,
+          "height": 11,
+          "top": 973.5,
+          "right": 1222.953125,
+          "bottom": 984.5,
+          "left": 1179.03125
+        }
+      },
+      {
+        "role": "flask",
+        "stone": true,
+        "rect": {
+          "x": 1370,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1416,
+          "bottom": 990,
+          "left": 1370
+        },
+        "caption": {
+          "x": 1376.171875,
+          "y": 972.953125,
+          "width": 33.65625,
+          "height": 12.09375,
+          "top": 972.953125,
+          "right": 1409.828125,
+          "bottom": 985.046875,
+          "left": 1376.171875
+        }
+      }
+    ],
+    "visible": 98
+  },
+  "D1440-NW": {
+    "flask": {
+      "x": 1370,
+      "y": 944,
+      "width": 46,
+      "height": 46,
+      "top": 944,
+      "right": 1416,
+      "bottom": 990,
+      "left": 1370
+    },
+    "caption": {
+      "x": 1376.171875,
+      "y": 972.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 972.953125,
+      "right": 1409.828125,
+      "bottom": 985.046875,
+      "left": 1376.171875
+    },
+    "siblings": [
+      {
+        "x": 1157.59375,
+        "y": 8,
+        "width": 114.40625,
+        "height": 44,
+        "top": 8,
+        "right": 1272,
+        "bottom": 52,
+        "left": 1157.59375
+      },
+      {
+        "x": 1276,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1320,
+        "bottom": 52,
+        "left": 1276
+      },
+      {
+        "x": 1324,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1368,
+        "bottom": 52,
+        "left": 1324
+      },
+      {
+        "x": 1372,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1416,
+        "bottom": 52,
+        "left": 1372
+      },
+      {
+        "x": 1114,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1160,
+        "bottom": 990,
+        "left": 1114
+      },
+      {
+        "x": 1242,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1288,
+        "bottom": 990,
+        "left": 1242
+      },
+      {
+        "x": 1306,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1352,
+        "bottom": 990,
+        "left": 1306
+      },
+      {
+        "x": 1178,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1224,
+        "bottom": 990,
+        "left": 1178
+      }
+    ],
+    "gate": {
+      "x": 316,
+      "y": 8,
+      "width": 135.765625,
+      "height": 46.546875,
+      "top": 8,
+      "right": 451.765625,
+      "bottom": 54.546875,
+      "left": 316
+    },
+    "label": "75% · Reward unclaimed",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "actions": [
+      {
+        "role": "main",
+        "stone": false,
+        "rect": {
+          "x": 1114,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1160,
+          "bottom": 990,
+          "left": 1114
+        },
+        "caption": {
+          "x": 1126.15625,
+          "y": 973.5,
+          "width": 21.671875,
+          "height": 11,
+          "top": 973.5,
+          "right": 1147.828125,
+          "bottom": 984.5,
+          "left": 1126.15625
+        }
+      },
+      {
+        "role": "aux1",
+        "stone": true,
+        "rect": {
+          "x": 1242,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1288,
+          "bottom": 990,
+          "left": 1242
+        },
+        "caption": {
+          "x": 1245.546875,
+          "y": 973.5,
+          "width": 38.90625,
+          "height": 11,
+          "top": 973.5,
+          "right": 1284.453125,
+          "bottom": 984.5,
+          "left": 1245.546875
+        }
+      },
+      {
+        "role": "aux2",
+        "stone": true,
+        "rect": {
+          "x": 1306,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1352,
+          "bottom": 990,
+          "left": 1306
+        },
+        "caption": {
+          "x": 1325.65625,
+          "y": 973.5,
+          "width": 6.671875,
+          "height": 11,
+          "top": 973.5,
+          "right": 1332.328125,
+          "bottom": 984.5,
+          "left": 1325.65625
+        }
+      },
+      {
+        "role": "dash",
+        "stone": false,
+        "rect": {
+          "x": 1178,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1224,
+          "bottom": 990,
+          "left": 1178
+        },
+        "caption": {
+          "x": 1179.03125,
+          "y": 973.5,
+          "width": 43.921875,
+          "height": 11,
+          "top": 973.5,
+          "right": 1222.953125,
+          "bottom": 984.5,
+          "left": 1179.03125
+        }
+      },
+      {
+        "role": "flask",
+        "stone": false,
+        "rect": {
+          "x": 1370,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1416,
+          "bottom": 990,
+          "left": 1370
+        },
+        "caption": {
+          "x": 1376.171875,
+          "y": 972.953125,
+          "width": 33.65625,
+          "height": 12.09375,
+          "top": 972.953125,
+          "right": 1409.828125,
+          "bottom": 985.046875,
+          "left": 1376.171875
+        }
+      }
+    ],
+    "visible": 76
+  },
+  "D1440-NE": {
+    "flask": {
+      "x": 1370,
+      "y": 944,
+      "width": 46,
+      "height": 46,
+      "top": 944,
+      "right": 1416,
+      "bottom": 990,
+      "left": 1370
+    },
+    "caption": {
+      "x": 1376.171875,
+      "y": 972.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 972.953125,
+      "right": 1409.828125,
+      "bottom": 985.046875,
+      "left": 1376.171875
+    },
+    "siblings": [
+      {
+        "x": 1157.59375,
+        "y": 8,
+        "width": 114.40625,
+        "height": 44,
+        "top": 8,
+        "right": 1272,
+        "bottom": 52,
+        "left": 1157.59375
+      },
+      {
+        "x": 1276,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1320,
+        "bottom": 52,
+        "left": 1276
+      },
+      {
+        "x": 1324,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1368,
+        "bottom": 52,
+        "left": 1324
+      },
+      {
+        "x": 1372,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1416,
+        "bottom": 52,
+        "left": 1372
+      },
+      {
+        "x": 1114,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1160,
+        "bottom": 990,
+        "left": 1114
+      },
+      {
+        "x": 1242,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1288,
+        "bottom": 990,
+        "left": 1242
+      },
+      {
+        "x": 1306,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1352,
+        "bottom": 990,
+        "left": 1306
+      },
+      {
+        "x": 1178,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1224,
+        "bottom": 990,
+        "left": 1178
+      }
+    ],
+    "gate": {
+      "x": 316,
+      "y": 8,
+      "width": 135.765625,
+      "height": 46.546875,
+      "top": 8,
+      "right": 451.765625,
+      "bottom": 54.546875,
+      "left": 316
+    },
+    "label": "75% · Reward unclaimed",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "actions": [
+      {
+        "role": "main",
+        "stone": false,
+        "rect": {
+          "x": 1114,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1160,
+          "bottom": 990,
+          "left": 1114
+        },
+        "caption": {
+          "x": 1126.15625,
+          "y": 973.5,
+          "width": 21.671875,
+          "height": 11,
+          "top": 973.5,
+          "right": 1147.828125,
+          "bottom": 984.5,
+          "left": 1126.15625
+        }
+      },
+      {
+        "role": "aux1",
+        "stone": true,
+        "rect": {
+          "x": 1242,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1288,
+          "bottom": 990,
+          "left": 1242
+        },
+        "caption": {
+          "x": 1245.546875,
+          "y": 973.5,
+          "width": 38.90625,
+          "height": 11,
+          "top": 973.5,
+          "right": 1284.453125,
+          "bottom": 984.5,
+          "left": 1245.546875
+        }
+      },
+      {
+        "role": "aux2",
+        "stone": true,
+        "rect": {
+          "x": 1306,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1352,
+          "bottom": 990,
+          "left": 1306
+        },
+        "caption": {
+          "x": 1325.65625,
+          "y": 973.5,
+          "width": 6.671875,
+          "height": 11,
+          "top": 973.5,
+          "right": 1332.328125,
+          "bottom": 984.5,
+          "left": 1325.65625
+        }
+      },
+      {
+        "role": "dash",
+        "stone": false,
+        "rect": {
+          "x": 1178,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1224,
+          "bottom": 990,
+          "left": 1178
+        },
+        "caption": {
+          "x": 1179.03125,
+          "y": 973.5,
+          "width": 43.921875,
+          "height": 11,
+          "top": 973.5,
+          "right": 1222.953125,
+          "bottom": 984.5,
+          "left": 1179.03125
+        }
+      },
+      {
+        "role": "flask",
+        "stone": false,
+        "rect": {
+          "x": 1370,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1416,
+          "bottom": 990,
+          "left": 1370
+        },
+        "caption": {
+          "x": 1376.171875,
+          "y": 972.953125,
+          "width": 33.65625,
+          "height": 12.09375,
+          "top": 972.953125,
+          "right": 1409.828125,
+          "bottom": 985.046875,
+          "left": 1376.171875
+        }
+      }
+    ],
+    "visible": 77
+  },
+  "D1440-SW": {
+    "flask": {
+      "x": 1370,
+      "y": 944,
+      "width": 46,
+      "height": 46,
+      "top": 944,
+      "right": 1416,
+      "bottom": 990,
+      "left": 1370
+    },
+    "caption": {
+      "x": 1376.171875,
+      "y": 972.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 972.953125,
+      "right": 1409.828125,
+      "bottom": 985.046875,
+      "left": 1376.171875
+    },
+    "siblings": [
+      {
+        "x": 1157.59375,
+        "y": 8,
+        "width": 114.40625,
+        "height": 44,
+        "top": 8,
+        "right": 1272,
+        "bottom": 52,
+        "left": 1157.59375
+      },
+      {
+        "x": 1276,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1320,
+        "bottom": 52,
+        "left": 1276
+      },
+      {
+        "x": 1324,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1368,
+        "bottom": 52,
+        "left": 1324
+      },
+      {
+        "x": 1372,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1416,
+        "bottom": 52,
+        "left": 1372
+      },
+      {
+        "x": 1114,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1160,
+        "bottom": 990,
+        "left": 1114
+      },
+      {
+        "x": 1242,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1288,
+        "bottom": 990,
+        "left": 1242
+      },
+      {
+        "x": 1306,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1352,
+        "bottom": 990,
+        "left": 1306
+      },
+      {
+        "x": 1178,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1224,
+        "bottom": 990,
+        "left": 1178
+      }
+    ],
+    "gate": {
+      "x": 316,
+      "y": 8,
+      "width": 135.765625,
+      "height": 46.546875,
+      "top": 8,
+      "right": 451.765625,
+      "bottom": 54.546875,
+      "left": 316
+    },
+    "label": "75% · Reward unclaimed",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "actions": [
+      {
+        "role": "main",
+        "stone": false,
+        "rect": {
+          "x": 1114,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1160,
+          "bottom": 990,
+          "left": 1114
+        },
+        "caption": {
+          "x": 1126.15625,
+          "y": 973.5,
+          "width": 21.671875,
+          "height": 11,
+          "top": 973.5,
+          "right": 1147.828125,
+          "bottom": 984.5,
+          "left": 1126.15625
+        }
+      },
+      {
+        "role": "aux1",
+        "stone": true,
+        "rect": {
+          "x": 1242,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1288,
+          "bottom": 990,
+          "left": 1242
+        },
+        "caption": {
+          "x": 1245.546875,
+          "y": 973.5,
+          "width": 38.90625,
+          "height": 11,
+          "top": 973.5,
+          "right": 1284.453125,
+          "bottom": 984.5,
+          "left": 1245.546875
+        }
+      },
+      {
+        "role": "aux2",
+        "stone": true,
+        "rect": {
+          "x": 1306,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1352,
+          "bottom": 990,
+          "left": 1306
+        },
+        "caption": {
+          "x": 1325.65625,
+          "y": 973.5,
+          "width": 6.671875,
+          "height": 11,
+          "top": 973.5,
+          "right": 1332.328125,
+          "bottom": 984.5,
+          "left": 1325.65625
+        }
+      },
+      {
+        "role": "dash",
+        "stone": false,
+        "rect": {
+          "x": 1178,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1224,
+          "bottom": 990,
+          "left": 1178
+        },
+        "caption": {
+          "x": 1179.03125,
+          "y": 973.5,
+          "width": 43.921875,
+          "height": 11,
+          "top": 973.5,
+          "right": 1222.953125,
+          "bottom": 984.5,
+          "left": 1179.03125
+        }
+      },
+      {
+        "role": "flask",
+        "stone": false,
+        "rect": {
+          "x": 1370,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1416,
+          "bottom": 990,
+          "left": 1370
+        },
+        "caption": {
+          "x": 1376.171875,
+          "y": 972.953125,
+          "width": 33.65625,
+          "height": 12.09375,
+          "top": 972.953125,
+          "right": 1409.828125,
+          "bottom": 985.046875,
+          "left": 1376.171875
+        }
+      }
+    ],
+    "visible": 41
+  },
+  "D1440-SE": {
+    "flask": {
+      "x": 1370,
+      "y": 944,
+      "width": 46,
+      "height": 46,
+      "top": 944,
+      "right": 1416,
+      "bottom": 990,
+      "left": 1370
+    },
+    "caption": {
+      "x": 1376.171875,
+      "y": 972.953125,
+      "width": 33.65625,
+      "height": 12.09375,
+      "top": 972.953125,
+      "right": 1409.828125,
+      "bottom": 985.046875,
+      "left": 1376.171875
+    },
+    "siblings": [
+      {
+        "x": 1157.59375,
+        "y": 8,
+        "width": 114.40625,
+        "height": 44,
+        "top": 8,
+        "right": 1272,
+        "bottom": 52,
+        "left": 1157.59375
+      },
+      {
+        "x": 1276,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1320,
+        "bottom": 52,
+        "left": 1276
+      },
+      {
+        "x": 1324,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1368,
+        "bottom": 52,
+        "left": 1324
+      },
+      {
+        "x": 1372,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "top": 8,
+        "right": 1416,
+        "bottom": 52,
+        "left": 1372
+      },
+      {
+        "x": 1114,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1160,
+        "bottom": 990,
+        "left": 1114
+      },
+      {
+        "x": 1242,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1288,
+        "bottom": 990,
+        "left": 1242
+      },
+      {
+        "x": 1306,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1352,
+        "bottom": 990,
+        "left": 1306
+      },
+      {
+        "x": 1178,
+        "y": 944,
+        "width": 46,
+        "height": 46,
+        "top": 944,
+        "right": 1224,
+        "bottom": 990,
+        "left": 1178
+      }
+    ],
+    "gate": {
+      "x": 316,
+      "y": 8,
+      "width": 135.765625,
+      "height": 46.546875,
+      "top": 8,
+      "right": 451.765625,
+      "bottom": 54.546875,
+      "left": 316
+    },
+    "label": "75% · Reward unclaimed",
+    "charge": "52/100",
+    "overlap": {
+      "flask": false,
+      "chapter": false
+    },
+    "actions": [
+      {
+        "role": "main",
+        "stone": false,
+        "rect": {
+          "x": 1114,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1160,
+          "bottom": 990,
+          "left": 1114
+        },
+        "caption": {
+          "x": 1126.15625,
+          "y": 973.5,
+          "width": 21.671875,
+          "height": 11,
+          "top": 973.5,
+          "right": 1147.828125,
+          "bottom": 984.5,
+          "left": 1126.15625
+        }
+      },
+      {
+        "role": "aux1",
+        "stone": true,
+        "rect": {
+          "x": 1242,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1288,
+          "bottom": 990,
+          "left": 1242
+        },
+        "caption": {
+          "x": 1245.546875,
+          "y": 973.5,
+          "width": 38.90625,
+          "height": 11,
+          "top": 973.5,
+          "right": 1284.453125,
+          "bottom": 984.5,
+          "left": 1245.546875
+        }
+      },
+      {
+        "role": "aux2",
+        "stone": true,
+        "rect": {
+          "x": 1306,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1352,
+          "bottom": 990,
+          "left": 1306
+        },
+        "caption": {
+          "x": 1325.65625,
+          "y": 973.5,
+          "width": 6.671875,
+          "height": 11,
+          "top": 973.5,
+          "right": 1332.328125,
+          "bottom": 984.5,
+          "left": 1325.65625
+        }
+      },
+      {
+        "role": "dash",
+        "stone": false,
+        "rect": {
+          "x": 1178,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1224,
+          "bottom": 990,
+          "left": 1178
+        },
+        "caption": {
+          "x": 1179.03125,
+          "y": 973.5,
+          "width": 43.921875,
+          "height": 11,
+          "top": 973.5,
+          "right": 1222.953125,
+          "bottom": 984.5,
+          "left": 1179.03125
+        }
+      },
+      {
+        "role": "flask",
+        "stone": false,
+        "rect": {
+          "x": 1370,
+          "y": 944,
+          "width": 46,
+          "height": 46,
+          "top": 944,
+          "right": 1416,
+          "bottom": 990,
+          "left": 1370
+        },
+        "caption": {
+          "x": 1376.171875,
+          "y": 972.953125,
+          "width": 33.65625,
+          "height": 12.09375,
+          "top": 972.953125,
+          "right": 1409.828125,
+          "bottom": 985.046875,
+          "left": 1376.171875
+        }
+      }
+    ],
+    "visible": 38
+  },
+  "D1440-map": [
+    "Boss gate\n75%",
+    "Elite reward\n45%"
+  ]
+}

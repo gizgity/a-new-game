@@ -1,0 +1,8 @@
+{
+  "prompt": "Animation correction concept for original CURSEBREAK, high top-down three-quarter, the three input sheets show the exact five equipment variants in order for Bulwark, Grunt, and the dungeon HUD scale. Draw EXACTLY THREE ROWS OF FIVE isolated actors on transparent alpha. Use identical equipment silhouette per column left-to-right as the first row of its respective reference. Row 1: five BLUE BULWARKS each taking a very exaggerated winding-up stance, clearly opening the shield away from their front, turned edge-on beside or behind the left shoulder, revealing the entire bright blue chest core to the viewer. Feet spread, torso pulled back, right fist cocked. Row 2: same BLUE BULWARKS strike toward bottom right, free right gauntlet extended well past head, weight clearly on front foot, torso low, shields stay pulled out to side, read this like a boxing hook. Row 3: five RED GRUNTS of second sheet, each in actual sweeping impact pose facing right. Wide stance, arm fully extended horizontally RIGHT projecting respective weapon well beyond body. Weapon reads almost horizontal and dominant, making this silhouette completely distinct from idle and overhead prepare. Render strong pixel clusters, no particles, labels, UI, circles, slash trails, or floor. Put one complete actor per cell, regular grid of 5 columns by 3 rows. Avoid neutral standing. Make the stance dramatically clear at 28 pixels high.",
+  "refs": [
+    "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/bulwark.png",
+    "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-01/rev2/grunt.png",
+    "docs/dungeon-redesign/evidence/DR-P3-VERIFY-01/M390-hud.png"
+  ]
+}

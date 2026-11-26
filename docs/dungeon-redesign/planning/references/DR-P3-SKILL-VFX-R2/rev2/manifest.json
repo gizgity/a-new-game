@@ -1,0 +1,95 @@
+{
+  "id": "DR-P3-SKILL-VFX-R2",
+  "revision": 2,
+  "kind": "design-motion-composite",
+  "status": "APPROVED",
+  "approval": {
+    "date": "2026-11-22",
+    "source": "Hội thoại hiện tại, lời người dùng sau bàn giao rev2.",
+    "quote": "tạm, t chưa thật sự hài lòng nhưng vẫn xem như đã có. chốt duyệt bước này luôn đi, chốt luôn của phiên làm trước mà m review",
+    "scope": "Duyệt visual mẫu chuyển động và màu VFX A1–A8, rev2."
+  },
+  "baseline": "DR-P3-SKILL-T01 rev1",
+  "supersedesApprovedTarget": true,
+  "inputs": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/keyframes-v1.png",
+      "sha256": "e6630ff6db1181c87a4e0e54b44279906bef043ce12fbfc47e101ffc7ee9711e"
+    },
+    {
+      "path": "docs/q7c/runtime/after-charged-390.png",
+      "sha256": "0901af08d74a864a42cd7d2b6dffe54bf37ef0b1e61925a3e871d9d35fe0334b"
+    },
+    {
+      "path": "public/assets/actors/occult-actors.png",
+      "sha256": "e5c40ac0851be3f1147719c79eed3e574a6664510406a5de7eb7cb83f4542a71"
+    },
+    {
+      "path": "public/assets/actors/occult-actors.json",
+      "sha256": "473b58f57757f00e6a9a0c8a35db0a902096815a57a5807c1a09f1c742f1554c"
+    },
+    {
+      "path": "public/assets/dungeon/p3/skills-v1.png",
+      "sha256": "03ab449d94bc288bbb98dac5daa4164f1ba1b48e0c5c4f377f42175334c550a1"
+    },
+    {
+      "path": "public/assets/dungeon/p3/skills-v1.json",
+      "sha256": "4a36ad790f3f7558e565603898a70811b76f0c7f83b1c7f7ad45630e7354a5a7"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-SKILL-VFX-R2/capture.json",
+      "sha256": "e135170cee88917c748dff1fd9eb903df47a56ec2904ce8cd345a6742565d248"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-SKILL-VFX-R2/scenes.js",
+      "sha256": "64887a6b100e68fb7214c4201f93efaab07006421bd3bfaada7f2b129ff438a9"
+    }
+  ],
+  "files": [
+    {
+      "name": "index.html",
+      "sha256": "726fe8e5f58b57eee65409e73375ed1d5e7b07134dc2dc19db2987c057ab4a5b"
+    },
+    {
+      "name": "review.js",
+      "sha256": "90832f211ddb596173ef2018ba170047106f49117382eacf9a3746345a62525c"
+    },
+    {
+      "name": "effects.js",
+      "sha256": "f9af0fb501921a303541607ca706a0700b742adbcb75672a8c61fb6587411877"
+    },
+    {
+      "name": "elements-study.png",
+      "sha256": "d9a216a5b692aa636c221b66c57082bcf2dd85e5eed65375e0a9dc0ba000cc3a"
+    },
+    {
+      "name": "frames.js",
+      "sha256": "132e6cfa7a5568d7b162c2da336014fd7d0949f86f0a803b654b6dad146fc1eb"
+    },
+    {
+      "name": "cast-poses.png",
+      "sha256": "993b5f73d5802e0dd12882824194969d39a1e46ac84db12da22e20aa41479853"
+    },
+    {
+      "name": "floor-patches.png",
+      "sha256": "5b1b8e823877fb18d248c85ad6ec18791a05b63d9e30b30defe6f21da318667a"
+    },
+    {
+      "name": "prompt.txt",
+      "sha256": "6c8031126d065fa809eb9df7d503699546b4d065bc8cf8402e71052e66b2c3ad"
+    },
+    {
+      "name": "tam-chieu-1x.webp",
+      "sha256": "27e57320e260df81c6833412201b651721fde74c78bd429b3bb3909768a14b43"
+    },
+    {
+      "name": "phoi-hop-1x.webp",
+      "sha256": "499aed550da1a950cfd0c24f16f8653105ded505bec749268702b0d76ce51233"
+    },
+    {
+      "name": "so-canh.png",
+      "sha256": "ef0215a79b4bb86151bc41cf9ae2c838feb2217d0084579ecd8a6dd394966fd4"
+    }
+  ],
+  "supersedesScope": "Chỉ chuyển động và màu VFX A1–A8. Rev1 của bộ R2 lưu làm đối chiếu. Các phần còn lại của SKILL-T01 và K-A giữ theo lock."
+}

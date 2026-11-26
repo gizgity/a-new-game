@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seal Binder · Concept rev1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#14151a;color:#efe7dc;font:15px/1.45 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:16px}h1{font:600 clamp(28px,5vw,42px)/1.1 Georgia,serif;margin:0}p{margin:7px 0 13px}header p{color:#c5b4a6}.layout{display:grid;grid-template-columns:minmax(240px,325px) minmax(0,1fr);gap:20px}label{display:block;margin:9px 0 4px}select,button{font:inherit;color:inherit;background:#272631;border:1px solid #655b64;border-radius:4px;padding:7px;max-width:100%}button{cursor:pointer}fieldset{display:flex;gap:12px;border:0;padding:0;margin:4px 0 0}nav{display:flex;gap:6px;align-items:center}input[type=range]{width:100%;accent-color:#e99e80}figure{margin:0;text-align:center}canvas{max-width:100%;max-height:79vh;width:auto;height:auto;vertical-align:top}a{color:#f3c39d}@media(max-width:640px){main{padding:10px}.layout{display:flex;flex-direction:column;gap:9px}canvas{max-height:67vh}.selects{display:flex;gap:8px;flex-wrap:wrap}label{display:inline-flex;gap:5px;align-items:center}p{margin-bottom:7px}}
+</style>
+<main>
+<header><h1>Seal Binder</h1><p>Concept rev1 trên ảnh phòng Boss</p></header>
+<div class="layout"><section>
+<div class="selects"><label for="pattern">Đòn <select id="pattern"><option value="seals">Tam ấn</option><option value="ring">Vành phong tỏa</option><option value="cross">Thập tự</option></select></label>
+<label for="scene">Khung <select id="scene"></select></label></div>
+<fieldset><label><input id="crowd" type="checkbox" checked> Tiếp viện</label><label><input id="gray" type="checkbox"> Thang xám</label></fieldset>
+<nav><button id="play" type="button">Chạy</button><button id="back" type="button" aria-label="Lùi một tick">−1</button><button id="forward" type="button" aria-label="Tiến một tick">+1</button><select id="jump" aria-label="Chọn mốc"></select></nav>
+<label for="tick">Tick mô phỏng</label><input id="tick" type="range" min="0" value="44">
+<p id="status"></p><p id="hint"></p>
+<a href="seal-binder-v1.png">Ba tư thế gốc</a> · <a href="../DR-P4-CONCEPT-01/layers/P2-baseline.webp">Phòng Warden P2</a>
+</section><figure><canvas id="view" aria-label="Dấu báo Seal Binder ghép trên ảnh phòng Boss"></canvas></figure></div>
+</main>
+<script src="scenes.js"></script><script src="review.js"></script>
+</html>

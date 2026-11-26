@@ -1,0 +1,278 @@
+[
+  {
+    "path": "mockups/M320-v1.png",
+    "id": "M320",
+    "source": [
+      1145,
+      1374
+    ],
+    "rect": {
+      "x": 9,
+      "y": 175,
+      "width": 302,
+      "height": 320
+    },
+    "contain": {
+      "x": 26.666666666666657,
+      "y": 175,
+      "width": 266.6666666666667,
+      "height": 320,
+      "scale": 0.2328966521106259
+    },
+    "gray": false,
+    "baselinePixelsOutsideCanvasPreserved": true
+  },
+  {
+    "path": "mockups/M320-gray-v1.png",
+    "id": "M320",
+    "source": [
+      1145,
+      1374
+    ],
+    "rect": {
+      "x": 9,
+      "y": 175,
+      "width": 302,
+      "height": 320
+    },
+    "contain": {
+      "x": 26.666666666666657,
+      "y": 175,
+      "width": 266.6666666666667,
+      "height": 320,
+      "scale": 0.2328966521106259
+    },
+    "gray": true,
+    "baselinePixelsOutsideCanvasPreserved": true
+  },
+  {
+    "path": "mockups/M390-v1.png",
+    "id": "M390",
+    "source": [
+      1145,
+      1374
+    ],
+    "rect": {
+      "x": 9,
+      "y": 175,
+      "width": 372,
+      "height": 444
+    },
+    "contain": {
+      "x": 10,
+      "y": 175.00000000000003,
+      "width": 370,
+      "height": 443.99999999999994,
+      "scale": 0.3231441048034934
+    },
+    "gray": false,
+    "baselinePixelsOutsideCanvasPreserved": true
+  },
+  {
+    "path": "mockups/M390-gray-v1.png",
+    "id": "M390",
+    "source": [
+      1145,
+      1374
+    ],
+    "rect": {
+      "x": 9,
+      "y": 175,
+      "width": 372,
+      "height": 444
+    },
+    "contain": {
+      "x": 10,
+      "y": 175.00000000000003,
+      "width": 370,
+      "height": 443.99999999999994,
+      "scale": 0.3231441048034934
+    },
+    "gray": true,
+    "baselinePixelsOutsideCanvasPreserved": true
+  },
+  {
+    "path": "mockups/L844-v1.png",
+    "id": "L844",
+    "source": [
+      1833,
+      858
+    ],
+    "rect": {
+      "x": 181,
+      "y": 119,
+      "width": 490,
+      "height": 262
+    },
+    "contain": {
+      "x": 181,
+      "y": 135.31914893617022,
+      "width": 490,
+      "height": 229.36170212765958,
+      "scale": 0.2673213311511184
+    },
+    "gray": false,
+    "baselinePixelsOutsideCanvasPreserved": true
+  },
+  {
+    "path": "mockups/L844-gray-v1.png",
+    "id": "L844",
+    "source": [
+      1833,
+      858
+    ],
+    "rect": {
+      "x": 181,
+      "y": 119,
+      "width": 490,
+      "height": 262
+    },
+    "contain": {
+      "x": 181,
+      "y": 135.31914893617022,
+      "width": 490,
+      "height": 229.36170212765958,
+      "scale": 0.2673213311511184
+    },
+    "gray": true,
+    "baselinePixelsOutsideCanvasPreserved": true
+  },
+  {
+    "path": "mockups/T768-v1.png",
+    "id": "T768",
+    "source": [
+      1145,
+      1374
+    ],
+    "rect": {
+      "x": 9,
+      "y": 175,
+      "width": 750,
+      "height": 624
+    },
+    "contain": {
+      "x": 124,
+      "y": 175,
+      "width": 520,
+      "height": 624,
+      "scale": 0.45414847161572053
+    },
+    "gray": false,
+    "baselinePixelsOutsideCanvasPreserved": true
+  },
+  {
+    "path": "mockups/T768-gray-v1.png",
+    "id": "T768",
+    "source": [
+      1145,
+      1374
+    ],
+    "rect": {
+      "x": 9,
+      "y": 175,
+      "width": 750,
+      "height": 624
+    },
+    "contain": {
+      "x": 124,
+      "y": 175,
+      "width": 520,
+      "height": 624,
+      "scale": 0.45414847161572053
+    },
+    "gray": true,
+    "baselinePixelsOutsideCanvasPreserved": true
+  },
+  {
+    "path": "mockups/D1440-v1.png",
+    "id": "D1440",
+    "source": [
+      1833,
+      858
+    ],
+    "rect": {
+      "x": 33,
+      "y": 197,
+      "width": 1374,
+      "height": 642
+    },
+    "contain": {
+      "x": 34.22727272727275,
+      "y": 197,
+      "width": 1371.5454545454545,
+      "height": 642,
+      "scale": 0.7482517482517482
+    },
+    "gray": false,
+    "baselinePixelsOutsideCanvasPreserved": true
+  },
+  {
+    "path": "mockups/D1440-gray-v1.png",
+    "id": "D1440",
+    "source": [
+      1833,
+      858
+    ],
+    "rect": {
+      "x": 33,
+      "y": 197,
+      "width": 1374,
+      "height": 642
+    },
+    "contain": {
+      "x": 34.22727272727275,
+      "y": 197,
+      "width": 1371.5454545454545,
+      "height": 642,
+      "scale": 0.7482517482517482
+    },
+    "gray": true,
+    "baselinePixelsOutsideCanvasPreserved": true
+  },
+  {
+    "path": "mockups/D1920-v1.png",
+    "id": "D1920",
+    "source": [
+      1833,
+      858
+    ],
+    "rect": {
+      "x": 33,
+      "y": 197,
+      "width": 1854,
+      "height": 722
+    },
+    "contain": {
+      "x": 188.77272727272725,
+      "y": 197,
+      "width": 1542.4545454545455,
+      "height": 722,
+      "scale": 0.8414918414918415
+    },
+    "gray": false,
+    "baselinePixelsOutsideCanvasPreserved": true
+  },
+  {
+    "path": "mockups/D1920-gray-v1.png",
+    "id": "D1920",
+    "source": [
+      1833,
+      858
+    ],
+    "rect": {
+      "x": 33,
+      "y": 197,
+      "width": 1854,
+      "height": 722
+    },
+    "contain": {
+      "x": 188.77272727272725,
+      "y": 197,
+      "width": 1542.4545454545455,
+      "height": 722,
+      "scale": 0.8414918414918415
+    },
+    "gray": true,
+    "baselinePixelsOutsideCanvasPreserved": true
+  }
+]

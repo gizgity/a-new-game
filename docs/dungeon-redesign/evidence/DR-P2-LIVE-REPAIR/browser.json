@@ -1,0 +1,1157 @@
+{
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/157.0.8103.80",
+    "revision": "@5cb0fce6746acfc926045c45b23d811d479c49b9",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "jsVersion": "15.7.112.43"
+  },
+  "seed": 808,
+  "rewardSeed": 42,
+  "entry": "dungeon-p2",
+  "replays": {
+    "M390": {
+      "width": 390,
+      "height": 844,
+      "isTouch": true,
+      "accelerated": true,
+      "checkpoints": {
+        "crowd": {
+          "tick": 239,
+          "point": {
+            "x": 1325.1448796993457,
+            "y": 595.1112084047905
+          },
+          "gate": "locked",
+          "zoom": 0.76171875,
+          "counts": {
+            "visibleSprites": 159,
+            "chunks": 21,
+            "regionalPieces": 0,
+            "chunkTextures": 29,
+            "gateCloseProgress": null
+          },
+          "hp": 77.4,
+          "charge": 100,
+          "chapter": "Độ sâu 01 / 09Cửa Boss khóa · 4%",
+          "hot": false,
+          "actor": "player/south/idle"
+        },
+        "heal": {
+          "tick": 365,
+          "point": {
+            "x": 1332.7650659154044,
+            "y": 599.2396310023091
+          },
+          "gate": "locked",
+          "zoom": 0.76171875,
+          "counts": {
+            "visibleSprites": 110,
+            "chunks": 21,
+            "regionalPieces": 0,
+            "chunkTextures": 29,
+            "gateCloseProgress": null
+          },
+          "hp": 95.48333333333333,
+          "charge": 60,
+          "chapter": "Độ sâu 01 / 09Cửa Boss khóa · 11%",
+          "hot": true,
+          "actor": "player/south/attack"
+        },
+        "crossing": {
+          "tick": 4626,
+          "point": {
+            "x": 1344,
+            "y": 5188.333333333333
+          },
+          "gate": "engaged",
+          "zoom": 0.76171875,
+          "counts": {
+            "visibleSprites": 1,
+            "chunks": 21,
+            "regionalPieces": 0,
+            "chunkTextures": 37,
+            "gateCloseProgress": 0.05555555555555556
+          },
+          "hp": 94,
+          "charge": 80,
+          "chapter": "Độ sâu 01 / 09Đang giao chiến · 2400/2400",
+          "hot": false,
+          "actor": "player/south/move"
+        },
+        "wave": {
+          "tick": 4910,
+          "point": {
+            "x": 1405.3242312523178,
+            "y": 5361.857289021892
+          },
+          "gate": "engaged",
+          "zoom": 0.76171875,
+          "counts": {
+            "visibleSprites": 1,
+            "chunks": 18,
+            "regionalPieces": 0,
+            "chunkTextures": 32,
+            "gateCloseProgress": null
+          },
+          "hp": 94.33333333333292,
+          "charge": 40,
+          "chapter": "Độ sâu 01 / 09Đang giao chiến · 1760/2400",
+          "hot": true,
+          "actor": "player/west/idle"
+        },
+        "add": {
+          "tick": 4926,
+          "point": {
+            "x": 1403.6076531184042,
+            "y": 5365.836125194436
+          },
+          "gate": "engaged",
+          "zoom": 0.76171875,
+          "counts": {
+            "visibleSprites": 6,
+            "chunks": 18,
+            "regionalPieces": 0,
+            "chunkTextures": 32,
+            "gateCloseProgress": null
+          },
+          "hp": 95.66666666666617,
+          "charge": 40,
+          "chapter": "Độ sâu 01 / 09Đang giao chiến · 1760/2400",
+          "hot": true,
+          "actor": "player/south/move"
+        }
+      },
+      "settled": {
+        "tick": 6042,
+        "gate": "cleared",
+        "hp": 100,
+        "charge": 100,
+        "checkpoint": {
+          "identity": {
+            "worldSpecVersion": 1,
+            "generatorVersion": 3,
+            "mapSeed": 808,
+            "nodeId": "dr-world-808-g3",
+            "depth": 1,
+            "ascension": 0,
+            "modifierSnapshotId": "geometry-isolation-c00"
+          },
+          "token": "p1-session-2",
+          "bossSpawnId": 645,
+          "endedAtTick": 6042,
+          "playerAlive": true,
+          "clearId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"boss-clear\"]",
+          "schemaVersion": 1,
+          "phase": "postBoss",
+          "revision": 1,
+          "rewards": {
+            "runId": "[\"p2\",\"dr-world-808-g3\",1,0,\"geometry-isolation-c00\",42]",
+            "nodeId": "dr-world-808-g3",
+            "depth": 1,
+            "build": {
+              "buildRev": 2,
+              "ownedActives": [
+                "A1",
+                "A5"
+              ],
+              "copies": [
+                {
+                  "copyId": "[\"[\\\"[\\\\\\\"p2\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"geometry-isolation-c00\\\\\\\",42]\\\",\\\"starter\\\"]\",\"P9\"]",
+                  "supportId": "P9",
+                  "location": {
+                    "slotId": "main",
+                    "socketIndex": 0
+                  }
+                },
+                {
+                  "copyId": "[\"[\\\"[\\\\\\\"p2\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"geometry-isolation-c00\\\\\\\",42]\\\",\\\"dr-world-808-g3\\\",\\\"mid\\\"]\",\"P7\"]",
+                  "supportId": "P7",
+                  "location": {
+                    "slotId": "main",
+                    "socketIndex": 1
+                  }
+                }
+              ],
+              "slots": [
+                {
+                  "slotId": "main",
+                  "activeId": "A1",
+                  "level": 1
+                },
+                {
+                  "slotId": "sub1",
+                  "activeId": "A5",
+                  "level": 1
+                },
+                {
+                  "slotId": "sub2",
+                  "activeId": null,
+                  "level": 1
+                }
+              ],
+              "shards": 0
+            },
+            "pending": {
+              "runId": "[\"p2\",\"dr-world-808-g3\",1,0,\"geometry-isolation-c00\",42]",
+              "nodeId": "dr-world-808-g3",
+              "depth": 1,
+              "kind": "boss",
+              "claimId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"boss\"]",
+              "offers": [
+                "P9",
+                "P4",
+                "A7"
+              ]
+            },
+            "receipts": {}
+          },
+          "resources": {
+            "hp": 100,
+            "maxHP": 100,
+            "charge": 100,
+            "reuseReadyTick": 6042,
+            "hot": null,
+            "ward": null,
+            "protection": null,
+            "auxReady": [
+              6042,
+              6042
+            ],
+            "dashCharges": 2
+          }
+        },
+        "guarded": true
+      },
+      "finished": {
+        "events": [
+          {
+            "tick": 364,
+            "point": {
+              "x": 1328.954972807375,
+              "y": 597.1754197035498
+            },
+            "charge": 60,
+            "killed": 79,
+            "elite": 20,
+            "hp": 95.4,
+            "entry": null,
+            "verdict": null,
+            "wave": null,
+            "flask": "used"
+          },
+          {
+            "tick": 856,
+            "point": {
+              "x": 1465.4970579749431,
+              "y": 1020.2018492927135
+            },
+            "charge": 60,
+            "killed": 138,
+            "elite": 20,
+            "hp": 93.5,
+            "entry": null,
+            "verdict": null,
+            "wave": null,
+            "flask": "used"
+          },
+          {
+            "tick": 1400,
+            "point": {
+              "x": 1328.0741053651475,
+              "y": 1883.6308297672385
+            },
+            "charge": 60,
+            "killed": 255,
+            "elite": 20,
+            "hp": 96.6,
+            "entry": null,
+            "verdict": null,
+            "wave": null,
+            "flask": "used"
+          },
+          {
+            "tick": 1766,
+            "point": {
+              "x": 1309.8396645557796,
+              "y": 1767.147398698949
+            },
+            "charge": 60,
+            "killed": 273,
+            "elite": 40,
+            "hp": 95.4,
+            "entry": null,
+            "verdict": null,
+            "wave": null,
+            "flask": "used"
+          },
+          {
+            "tick": 2358,
+            "point": {
+              "x": 1465.9696717711088,
+              "y": 2595.2907758257943
+            },
+            "charge": 60,
+            "killed": 347,
+            "elite": 40,
+            "hp": 98.5,
+            "entry": null,
+            "verdict": null,
+            "wave": null,
+            "flask": "used"
+          },
+          {
+            "tick": 2918,
+            "point": {
+              "x": 1402.1109776604649,
+              "y": 3386.8237135859
+            },
+            "charge": 60,
+            "killed": 421,
+            "elite": 40,
+            "hp": 98.2,
+            "entry": null,
+            "verdict": null,
+            "wave": null,
+            "flask": "used"
+          },
+          {
+            "tick": 3237,
+            "point": {
+              "x": 1431.818228672046,
+              "y": 3593.2243080881167
+            },
+            "charge": 60,
+            "killed": 459,
+            "elite": 40,
+            "hp": 90.6,
+            "entry": null,
+            "verdict": null,
+            "wave": null,
+            "flask": "used"
+          },
+          {
+            "tick": 3466,
+            "point": {
+              "x": 1431.818228672046,
+              "y": 3593.2243080881167
+            },
+            "charge": 20,
+            "killed": 459,
+            "elite": 40,
+            "hp": 97.7999999999989,
+            "entry": null,
+            "verdict": null,
+            "wave": null,
+            "flask": "used"
+          },
+          {
+            "tick": 3710,
+            "point": {
+              "x": 1373.6986485696098,
+              "y": 3912.784763131914
+            },
+            "charge": 60,
+            "killed": 500,
+            "elite": 70,
+            "hp": 98.89999999999999,
+            "entry": null,
+            "verdict": null,
+            "wave": null,
+            "flask": "used"
+          },
+          {
+            "tick": 4038,
+            "point": {
+              "x": 1386.031423018411,
+              "y": 4322.642881058733
+            },
+            "charge": 60,
+            "killed": 517,
+            "elite": 80,
+            "hp": 97.8,
+            "entry": null,
+            "verdict": null,
+            "wave": null,
+            "flask": "used"
+          },
+          {
+            "tick": 4329,
+            "point": {
+              "x": 1438.4650811346517,
+              "y": 4491.172073466293
+            },
+            "charge": 60,
+            "killed": 582,
+            "elite": 80,
+            "hp": 94.3,
+            "entry": null,
+            "verdict": null,
+            "wave": null,
+            "flask": "used"
+          },
+          {
+            "tick": 4625,
+            "point": {
+              "x": 1344,
+              "y": 5184
+            },
+            "charge": 80,
+            "killed": 587,
+            "elite": 80,
+            "hp": 94,
+            "entry": {
+              "position": {
+                "x": 1344,
+                "y": 5184
+              },
+              "bossSpawnId": 645
+            },
+            "verdict": null,
+            "wave": null,
+            "flask": null
+          },
+          {
+            "tick": 4822,
+            "point": {
+              "x": 1411.613461691314,
+              "y": 5355.8943458227395
+            },
+            "charge": 40,
+            "killed": 587,
+            "elite": 80,
+            "hp": 87,
+            "entry": null,
+            "verdict": null,
+            "wave": null,
+            "flask": "used"
+          },
+          {
+            "tick": 4925,
+            "point": {
+              "x": 1405.3242312523178,
+              "y": 5361.857289021892
+            },
+            "charge": 40,
+            "killed": 587,
+            "elite": 80,
+            "hp": 95.58333333333285,
+            "entry": null,
+            "verdict": null,
+            "wave": {
+              "waveId": "[\"p1-session-2\",645,75]",
+              "padId": "12/0",
+              "tick": 4925,
+              "outcome": "spawned",
+              "ids": [
+                646,
+                647,
+                648,
+                649,
+                650
+              ]
+            },
+            "flask": null
+          },
+          {
+            "tick": 5283,
+            "point": {
+              "x": 1500.249776043946,
+              "y": 5409.146452344617
+            },
+            "charge": 20,
+            "killed": 587,
+            "elite": 80,
+            "hp": 93,
+            "entry": null,
+            "verdict": null,
+            "wave": null,
+            "flask": "used"
+          },
+          {
+            "tick": 5388,
+            "point": {
+              "x": 1426.7601926283528,
+              "y": 5414.251244914377
+            },
+            "charge": 20,
+            "killed": 587,
+            "elite": 80,
+            "hp": 100,
+            "entry": null,
+            "verdict": null,
+            "wave": {
+              "waveId": "[\"p1-session-2\",645,50]",
+              "padId": "4/0",
+              "tick": 5388,
+              "outcome": "spawned",
+              "ids": [
+                651,
+                652,
+                653,
+                654,
+                655
+              ]
+            },
+            "flask": null
+          },
+          {
+            "tick": 5723,
+            "point": {
+              "x": 1425.2710238729894,
+              "y": 5429.0323365393015
+            },
+            "charge": 40,
+            "killed": 587,
+            "elite": 80,
+            "hp": 82,
+            "entry": null,
+            "verdict": null,
+            "wave": {
+              "waveId": "[\"p1-session-2\",645,25]",
+              "padId": "4/0",
+              "tick": 5723,
+              "outcome": "spawned",
+              "ids": [
+                656,
+                657,
+                658,
+                659,
+                660
+              ]
+            },
+            "flask": null
+          },
+          {
+            "tick": 6042,
+            "point": {
+              "x": 1428.1772785069459,
+              "y": 5434.608385201379
+            },
+            "charge": 60,
+            "killed": 587,
+            "elite": 80,
+            "hp": 82,
+            "entry": null,
+            "verdict": {
+              "identity": {
+                "worldSpecVersion": 1,
+                "generatorVersion": 3,
+                "mapSeed": 808,
+                "nodeId": "dr-world-808-g3",
+                "depth": 1,
+                "ascension": 0,
+                "modifierSnapshotId": "geometry-isolation-c00"
+              },
+              "token": "p1-session-2",
+              "bossSpawnId": 645,
+              "endedAtTick": 6042,
+              "playerAlive": true,
+              "clearId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"boss-clear\"]"
+            },
+            "wave": null,
+            "flask": null
+          }
+        ],
+        "phase": "victory",
+        "receipts": {
+          "boss": {
+            "claimId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"boss\"]",
+            "selectedId": "A7",
+            "resultBuildRev": 3
+          }
+        },
+        "final": [
+          {
+            "slotId": "main",
+            "activeId": "A1",
+            "level": 1
+          },
+          {
+            "slotId": "sub1",
+            "activeId": "A5",
+            "level": 1
+          },
+          {
+            "slotId": "sub2",
+            "activeId": "A7",
+            "level": 1
+          }
+        ],
+        "storageUse": []
+      }
+    },
+    "D1440": {
+      "width": 1440,
+      "height": 1000,
+      "isTouch": false,
+      "accelerated": true,
+      "checkpoints": {
+        "crowd": {
+          "tick": 239,
+          "point": {
+            "x": 1325.1448796993457,
+            "y": 595.1112084047905
+          },
+          "gate": "locked",
+          "zoom": 2.6041666666666665,
+          "counts": {
+            "visibleSprites": 70,
+            "chunks": 9,
+            "regionalPieces": 0,
+            "chunkTextures": 17,
+            "gateCloseProgress": null
+          },
+          "hp": 77.4,
+          "charge": 100,
+          "chapter": "Depth 01 / 09Boss gate locked · 4%",
+          "hot": false,
+          "actor": "player/south/idle"
+        },
+        "heal": {
+          "tick": 365,
+          "point": {
+            "x": 1332.7650659154044,
+            "y": 599.2396310023091
+          },
+          "gate": "locked",
+          "zoom": 2.6041666666666665,
+          "counts": {
+            "visibleSprites": 28,
+            "chunks": 9,
+            "regionalPieces": 0,
+            "chunkTextures": 17,
+            "gateCloseProgress": null
+          },
+          "hp": 95.48333333333333,
+          "charge": 60,
+          "chapter": "Depth 01 / 09Boss gate locked · 11%",
+          "hot": true,
+          "actor": "player/south/attack"
+        },
+        "crossing": {
+          "tick": 4626,
+          "point": {
+            "x": 1344,
+            "y": 5188.333333333333
+          },
+          "gate": "engaged",
+          "zoom": 2.6041666666666665,
+          "counts": {
+            "visibleSprites": 1,
+            "chunks": 9,
+            "regionalPieces": 0,
+            "chunkTextures": 16,
+            "gateCloseProgress": 0.05555555555555556
+          },
+          "hp": 94,
+          "charge": 80,
+          "chapter": "Depth 01 / 09Boss engaged · 2400/2400",
+          "hot": false,
+          "actor": "player/south/move"
+        },
+        "wave": {
+          "tick": 4910,
+          "point": {
+            "x": 1405.3242312523178,
+            "y": 5361.857289021892
+          },
+          "gate": "engaged",
+          "zoom": 2.6041666666666665,
+          "counts": {
+            "visibleSprites": 1,
+            "chunks": 12,
+            "regionalPieces": 0,
+            "chunkTextures": 22,
+            "gateCloseProgress": null
+          },
+          "hp": 94.33333333333292,
+          "charge": 40,
+          "chapter": "Depth 01 / 09Boss engaged · 1760/2400",
+          "hot": true,
+          "actor": "player/west/idle"
+        },
+        "add": {
+          "tick": 4926,
+          "point": {
+            "x": 1403.6076531184042,
+            "y": 5365.836125194436
+          },
+          "gate": "engaged",
+          "zoom": 2.6041666666666665,
+          "counts": {
+            "visibleSprites": 6,
+            "chunks": 12,
+            "regionalPieces": 0,
+            "chunkTextures": 22,
+            "gateCloseProgress": null
+          },
+          "hp": 95.66666666666617,
+          "charge": 40,
+          "chapter": "Depth 01 / 09Boss engaged · 1760/2400",
+          "hot": true,
+          "actor": "player/south/move"
+        }
+      },
+      "settled": {
+        "tick": 6042,
+        "gate": "cleared",
+        "hp": 100,
+        "charge": 100,
+        "checkpoint": {
+          "identity": {
+            "worldSpecVersion": 1,
+            "generatorVersion": 3,
+            "mapSeed": 808,
+            "nodeId": "dr-world-808-g3",
+            "depth": 1,
+            "ascension": 0,
+            "modifierSnapshotId": "geometry-isolation-c00"
+          },
+          "token": "p1-session-2",
+          "bossSpawnId": 645,
+          "endedAtTick": 6042,
+          "playerAlive": true,
+          "clearId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"boss-clear\"]",
+          "schemaVersion": 1,
+          "phase": "postBoss",
+          "revision": 1,
+          "rewards": {
+            "runId": "[\"p2\",\"dr-world-808-g3\",1,0,\"geometry-isolation-c00\",42]",
+            "nodeId": "dr-world-808-g3",
+            "depth": 1,
+            "build": {
+              "buildRev": 2,
+              "ownedActives": [
+                "A1",
+                "A5"
+              ],
+              "copies": [
+                {
+                  "copyId": "[\"[\\\"[\\\\\\\"p2\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"geometry-isolation-c00\\\\\\\",42]\\\",\\\"starter\\\"]\",\"P9\"]",
+                  "supportId": "P9",
+                  "location": {
+                    "slotId": "main",
+                    "socketIndex": 0
+                  }
+                },
+                {
+                  "copyId": "[\"[\\\"[\\\\\\\"p2\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"geometry-isolation-c00\\\\\\\",42]\\\",\\\"dr-world-808-g3\\\",\\\"mid\\\"]\",\"P7\"]",
+                  "supportId": "P7",
+                  "location": {
+                    "slotId": "main",
+                    "socketIndex": 1
+                  }
+                }
+              ],
+              "slots": [
+                {
+                  "slotId": "main",
+                  "activeId": "A1",
+                  "level": 1
+                },
+                {
+                  "slotId": "sub1",
+                  "activeId": "A5",
+                  "level": 1
+                },
+                {
+                  "slotId": "sub2",
+                  "activeId": null,
+                  "level": 1
+                }
+              ],
+              "shards": 0
+            },
+            "pending": {
+              "runId": "[\"p2\",\"dr-world-808-g3\",1,0,\"geometry-isolation-c00\",42]",
+              "nodeId": "dr-world-808-g3",
+              "depth": 1,
+              "kind": "boss",
+              "claimId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"boss\"]",
+              "offers": [
+                "P9",
+                "P4",
+                "A7"
+              ]
+            },
+            "receipts": {}
+          },
+          "resources": {
+            "hp": 100,
+            "maxHP": 100,
+            "charge": 100,
+            "reuseReadyTick": 6042,
+            "hot": null,
+            "ward": null,
+            "protection": null,
+            "auxReady": [
+              6042,
+              6042
+            ],
+            "dashCharges": 2
+          }
+        },
+        "guarded": true
+      },
+      "finished": {
+        "events": [
+          {
+            "tick": 364,
+            "point": {
+              "x": 1328.954972807375,
+              "y": 597.1754197035498
+            },
+            "charge": 60,
+            "killed": 79,
+            "elite": 20,
+            "hp": 95.4,
+            "entry": null,
+            "verdict": null,
+            "wave": null,
+            "flask": "used"
+          },
+          {
+            "tick": 856,
+            "point": {
+              "x": 1465.4970579749431,
+              "y": 1020.2018492927135
+            },
+            "charge": 60,
+            "killed": 138,
+            "elite": 20,
+            "hp": 93.5,
+            "entry": null,
+            "verdict": null,
+            "wave": null,
+            "flask": "used"
+          },
+          {
+            "tick": 1400,
+            "point": {
+              "x": 1328.0741053651475,
+              "y": 1883.6308297672385
+            },
+            "charge": 60,
+            "killed": 255,
+            "elite": 20,
+            "hp": 96.6,
+            "entry": null,
+            "verdict": null,
+            "wave": null,
+            "flask": "used"
+          },
+          {
+            "tick": 1766,
+            "point": {
+              "x": 1309.8396645557796,
+              "y": 1767.147398698949
+            },
+            "charge": 60,
+            "killed": 273,
+            "elite": 40,
+            "hp": 95.4,
+            "entry": null,
+            "verdict": null,
+            "wave": null,
+            "flask": "used"
+          },
+          {
+            "tick": 2358,
+            "point": {
+              "x": 1465.9696717711088,
+              "y": 2595.2907758257943
+            },
+            "charge": 60,
+            "killed": 347,
+            "elite": 40,
+            "hp": 98.5,
+            "entry": null,
+            "verdict": null,
+            "wave": null,
+            "flask": "used"
+          },
+          {
+            "tick": 2918,
+            "point": {
+              "x": 1402.1109776604649,
+              "y": 3386.8237135859
+            },
+            "charge": 60,
+            "killed": 421,
+            "elite": 40,
+            "hp": 98.2,
+            "entry": null,
+            "verdict": null,
+            "wave": null,
+            "flask": "used"
+          },
+          {
+            "tick": 3237,
+            "point": {
+              "x": 1431.818228672046,
+              "y": 3593.2243080881167
+            },
+            "charge": 60,
+            "killed": 459,
+            "elite": 40,
+            "hp": 90.6,
+            "entry": null,
+            "verdict": null,
+            "wave": null,
+            "flask": "used"
+          },
+          {
+            "tick": 3466,
+            "point": {
+              "x": 1431.818228672046,
+              "y": 3593.2243080881167
+            },
+            "charge": 20,
+            "killed": 459,
+            "elite": 40,
+            "hp": 97.7999999999989,
+            "entry": null,
+            "verdict": null,
+            "wave": null,
+            "flask": "used"
+          },
+          {
+            "tick": 3710,
+            "point": {
+              "x": 1373.6986485696098,
+              "y": 3912.784763131914
+            },
+            "charge": 60,
+            "killed": 500,
+            "elite": 70,
+            "hp": 98.89999999999999,
+            "entry": null,
+            "verdict": null,
+            "wave": null,
+            "flask": "used"
+          },
+          {
+            "tick": 4038,
+            "point": {
+              "x": 1386.031423018411,
+              "y": 4322.642881058733
+            },
+            "charge": 60,
+            "killed": 517,
+            "elite": 80,
+            "hp": 97.8,
+            "entry": null,
+            "verdict": null,
+            "wave": null,
+            "flask": "used"
+          },
+          {
+            "tick": 4329,
+            "point": {
+              "x": 1438.4650811346517,
+              "y": 4491.172073466293
+            },
+            "charge": 60,
+            "killed": 582,
+            "elite": 80,
+            "hp": 94.3,
+            "entry": null,
+            "verdict": null,
+            "wave": null,
+            "flask": "used"
+          },
+          {
+            "tick": 4625,
+            "point": {
+              "x": 1344,
+              "y": 5184
+            },
+            "charge": 80,
+            "killed": 587,
+            "elite": 80,
+            "hp": 94,
+            "entry": {
+              "position": {
+                "x": 1344,
+                "y": 5184
+              },
+              "bossSpawnId": 645
+            },
+            "verdict": null,
+            "wave": null,
+            "flask": null
+          },
+          {
+            "tick": 4822,
+            "point": {
+              "x": 1411.613461691314,
+              "y": 5355.8943458227395
+            },
+            "charge": 40,
+            "killed": 587,
+            "elite": 80,
+            "hp": 87,
+            "entry": null,
+            "verdict": null,
+            "wave": null,
+            "flask": "used"
+          },
+          {
+            "tick": 4925,
+            "point": {
+              "x": 1405.3242312523178,
+              "y": 5361.857289021892
+            },
+            "charge": 40,
+            "killed": 587,
+            "elite": 80,
+            "hp": 95.58333333333285,
+            "entry": null,
+            "verdict": null,
+            "wave": {
+              "waveId": "[\"p1-session-2\",645,75]",
+              "padId": "12/0",
+              "tick": 4925,
+              "outcome": "spawned",
+              "ids": [
+                646,
+                647,
+                648,
+                649,
+                650
+              ]
+            },
+            "flask": null
+          },
+          {
+            "tick": 5283,
+            "point": {
+              "x": 1500.249776043946,
+              "y": 5409.146452344617
+            },
+            "charge": 20,
+            "killed": 587,
+            "elite": 80,
+            "hp": 93,
+            "entry": null,
+            "verdict": null,
+            "wave": null,
+            "flask": "used"
+          },
+          {
+            "tick": 5388,
+            "point": {
+              "x": 1426.7601926283528,
+              "y": 5414.251244914377
+            },
+            "charge": 20,
+            "killed": 587,
+            "elite": 80,
+            "hp": 100,
+            "entry": null,
+            "verdict": null,
+            "wave": {
+              "waveId": "[\"p1-session-2\",645,50]",
+              "padId": "4/0",
+              "tick": 5388,
+              "outcome": "spawned",
+              "ids": [
+                651,
+                652,
+                653,
+                654,
+                655
+              ]
+            },
+            "flask": null
+          },
+          {
+            "tick": 5723,
+            "point": {
+              "x": 1425.2710238729894,
+              "y": 5429.0323365393015
+            },
+            "charge": 40,
+            "killed": 587,
+            "elite": 80,
+            "hp": 82,
+            "entry": null,
+            "verdict": null,
+            "wave": {
+              "waveId": "[\"p1-session-2\",645,25]",
+              "padId": "4/0",
+              "tick": 5723,
+              "outcome": "spawned",
+              "ids": [
+                656,
+                657,
+                658,
+                659,
+                660
+              ]
+            },
+            "flask": null
+          },
+          {
+            "tick": 6042,
+            "point": {
+              "x": 1428.1772785069459,
+              "y": 5434.608385201379
+            },
+            "charge": 60,
+            "killed": 587,
+            "elite": 80,
+            "hp": 82,
+            "entry": null,
+            "verdict": {
+              "identity": {
+                "worldSpecVersion": 1,
+                "generatorVersion": 3,
+                "mapSeed": 808,
+                "nodeId": "dr-world-808-g3",
+                "depth": 1,
+                "ascension": 0,
+                "modifierSnapshotId": "geometry-isolation-c00"
+              },
+              "token": "p1-session-2",
+              "bossSpawnId": 645,
+              "endedAtTick": 6042,
+              "playerAlive": true,
+              "clearId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"boss-clear\"]"
+            },
+            "wave": null,
+            "flask": null
+          }
+        ],
+        "phase": "victory",
+        "receipts": {
+          "boss": {
+            "claimId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"boss\"]",
+            "selectedId": "A7",
+            "resultBuildRev": 3
+          }
+        },
+        "final": [
+          {
+            "slotId": "main",
+            "activeId": "A1",
+            "level": 1
+          },
+          {
+            "slotId": "sub1",
+            "activeId": "A5",
+            "level": 1
+          },
+          {
+            "slotId": "sub2",
+            "activeId": "A7",
+            "level": 1
+          }
+        ],
+        "storageUse": []
+      }
+    }
+  },
+  "viewports": {}
+}

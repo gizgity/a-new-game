@@ -1,0 +1,35 @@
+{
+  "revision": 2,
+  "kind": "design-feasibility-segment",
+  "unit": "D",
+  "worldPixelsPerD": 32,
+  "bounds": [60, 82],
+  "walkable": {
+    "entry": [[13, 3, 19, 15]],
+    "hall": [[11, 15, 29.5, 33], [29.5, 23, 32.5, 33]],
+    "branch": [[29.5, 21, 33, 27]],
+    "crypt": [[33, 15, 51, 33], [51, 15, 55, 22]],
+    "elbow": [[20, 33, 26, 46], [26, 40, 42, 46], [36, 46, 42, 56], [34, 50, 36, 53], [42, 50, 44, 53]],
+    "boss": [[22, 56, 43, 78], [43, 56, 49, 68], [16, 63, 22, 71]]
+  },
+  "ports": {
+    "hallIn": [[13, 15], [19, 15]],
+    "hallOut": [[20, 33], [26, 33]],
+    "cryptIn": [[33, 21], [33, 27]],
+    "gate": [[36, 56], [42, 56]]
+  },
+  "poses": {
+    "entry": [16, 6],
+    "hall": [21, 24],
+    "crypt": [41.5, 24],
+    "elbow": [23, 42],
+    "gateApproach": [39, 55],
+    "gateAccepted": [39, 57],
+    "boss": [39, 65]
+  },
+  "placementWitness": {
+    "M01": "hall",
+    "O01": "crypt",
+    "method": "Translate canonical localX/localY by each room anchor, then apply the same D4 transform. No role, roster or radius changes."
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "milestone": "DR-P2",
+  "revision": 4,
+  "status": "ACCEPTED",
+  "approval": {
+    "quote": "duyệt tổng thể DR-P2",
+    "date": "2026-11-25",
+    "source": "Hội thoại hiện tại, xác nhận trực tiếp sau lời mời nghiệm thu tổng thể DR-P2 trên bản Wi-Fi cổng 4189 v=p2-vfx-r4.",
+    "scope": "DR-P2_MILESTONE_REVIEW_REVISION_4"
+  },
+  "scope": "Một lượt Hầm Ấn Vỡ từ bầy đầu, bình, thưởng giữa hầm và cửa Boss tới Warden, tiếp viện, thưởng hạ Boss và Chiến thắng trên bản P2 rev4.",
+  "lock": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P2_LOCK.json",
+    "sha256": "85657da21cdc998e492096875883b33e209a77f9010a60470008d56ec7752f51",
+    "normalization": "lf"
+  },
+  "build": {
+    "branch": "codex/dungeon-skill-rework",
+    "worktreeBase": "dc16744c959d41e146fb1c4b4d1306c8d002520f",
+    "entry": "http://192.168.1.12:4189/a-new-game/?playtest=dungeon-p2&lang=vi&v=p2-vfx-r4",
+    "mapSeed": 808,
+    "rewardSeed": 42,
+    "artifacts": [
+      {
+        "path": "dist/index.html",
+        "sha256": "9fa77628b26ca418cf75c4fca877a1d0323bed90b21f20f65b4e507964be8b4b"
+      },
+      {
+        "path": "dist/assets/dungeonFixture-lWW3SV6L.js",
+        "sha256": "efa93f89b87b96d0f0b25892e2f53dc1d0d7ca84681562df22f7e529c5881730"
+      },
+      {
+        "path": "dist/assets/dungeonActionFixture-miDNJZ-D.js",
+        "sha256": "12e732152b6c976710c7c12e4488708662429614544c7f6ec6c0fa13f8b1d87f"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P2-MILESTONE-REVIEW/README.md",
+      "sha256": "2fe55d86a29341085c033ac8f64863138fd240dd3e875b69677e98569e5f3d04",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P2-MILESTONE-REVIEW/lan.json",
+      "sha256": "4875a93b3d4010c980a80c0cbd451bf2f996f3acaf73e02bade282485dfbfd7c",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P2-MILESTONE-REVIEW/browser.json",
+      "sha256": "43a7ab1d656c9afb3f94ba732179a4482aa0db1bbdb64ef61c628325940a5329",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P2-MILESTONE-REVIEW/route-summary.json",
+      "sha256": "ee4f1e7538f4b0f5605542ec6ab168a3ee0fd659deafc3d9a785626a7154e021",
+      "normalization": "lf"
+    }
+  ],
+  "coverage": "Kiểm kỹ thuật trên Chrome desktop và cảm ứng mô phỏng theo hồ sơ. Người dùng chưa nêu thiết bị hoặc trình duyệt của lượt duyệt."
+}

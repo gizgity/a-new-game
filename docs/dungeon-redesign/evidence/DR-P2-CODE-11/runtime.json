@@ -1,0 +1,335 @@
+{
+  "baseline": {
+    "frames": 6043,
+    "sha256": "b8c008d7c4e5fc41d168a632cbd1d8d62e1bd467aea76d457a41f1cb78093376",
+    "status": "victory",
+    "gate": "cleared",
+    "cueCounts": {},
+    "boundaries": []
+  },
+  "candidate": {
+    "frames": 6043,
+    "sha256": "b8c008d7c4e5fc41d168a632cbd1d8d62e1bd467aea76d457a41f1cb78093376",
+    "status": "victory",
+    "gate": "cleared",
+    "cueCounts": {
+      "blast": 14,
+      "blade": 143,
+      "cut": 140,
+      "hurt": 67
+    },
+    "boundaries": [
+      {
+        "tick": 4625,
+        "entry": true,
+        "verdict": false,
+        "cues": []
+      },
+      {
+        "tick": 6042,
+        "entry": false,
+        "verdict": true,
+        "cues": []
+      }
+    ]
+  },
+  "cases": {
+    "beam": {
+      "pulseTick": 32,
+      "capturedTick": 37,
+      "pausedStable": true,
+      "released": true
+    },
+    "shapes": [
+      {
+        "tick": 5,
+        "shape": {
+          "kind": "disk",
+          "radius": 102.4
+        },
+        "cast": 1,
+        "field": false
+      }
+    ],
+    "fieldPulses": [
+      {
+        "tick": 57,
+        "shape": {
+          "kind": "disk",
+          "radius": 112
+        },
+        "cast": 2,
+        "field": true
+      },
+      {
+        "tick": 87,
+        "shape": {
+          "kind": "disk",
+          "radius": 112
+        },
+        "cast": 2,
+        "field": true
+      },
+      {
+        "tick": 117,
+        "shape": {
+          "kind": "disk",
+          "radius": 112
+        },
+        "cast": 2,
+        "field": true
+      },
+      {
+        "tick": 147,
+        "shape": {
+          "kind": "disk",
+          "radius": 112
+        },
+        "cast": 2,
+        "field": true
+      },
+      {
+        "tick": 177,
+        "shape": {
+          "kind": "disk",
+          "radius": 112
+        },
+        "cast": 2,
+        "field": true
+      },
+      {
+        "tick": 207,
+        "shape": {
+          "kind": "disk",
+          "radius": 112
+        },
+        "cast": 2,
+        "field": true
+      },
+      {
+        "tick": 237,
+        "shape": {
+          "kind": "disk",
+          "radius": 112
+        },
+        "cast": 2,
+        "field": true
+      },
+      {
+        "tick": 267,
+        "shape": {
+          "kind": "disk",
+          "radius": 112
+        },
+        "cast": 2,
+        "field": false
+      }
+    ],
+    "contacts": [
+      {
+        "tick": 7,
+        "point": {
+          "x": 1408,
+          "y": 153
+        },
+        "stop": {
+          "x": 1408,
+          "y": 153.60000000000002
+        }
+      },
+      {
+        "tick": 12,
+        "point": {
+          "x": 1408,
+          "y": 182
+        },
+        "stop": {
+          "x": 1408,
+          "y": 182
+        }
+      }
+    ],
+    "ends": [
+      {
+        "tick": 12,
+        "reason": "hit",
+        "targets": 3
+      },
+      {
+        "tick": 18,
+        "reason": "wall",
+        "targets": 0
+      }
+    ],
+    "totems": {
+      "0": [],
+      "3": [
+        {
+          "tick": 45,
+          "cast": 1,
+          "emission": 1,
+          "origin": {
+            "x": 1408,
+            "y": 160
+          },
+          "direction": {
+            "x": 0,
+            "y": 1
+          },
+          "active": true
+        },
+        {
+          "tick": 75,
+          "cast": 1,
+          "emission": 2,
+          "origin": {
+            "x": 1408,
+            "y": 160
+          },
+          "direction": {
+            "x": 0,
+            "y": 1
+          },
+          "active": true
+        },
+        {
+          "tick": 105,
+          "cast": 1,
+          "emission": 3,
+          "origin": {
+            "x": 1408,
+            "y": 160
+          },
+          "direction": {
+            "x": 0,
+            "y": 1
+          },
+          "active": true
+        },
+        {
+          "tick": 135,
+          "cast": 1,
+          "emission": 4,
+          "origin": {
+            "x": 1408,
+            "y": 160
+          },
+          "direction": {
+            "x": 0,
+            "y": 1
+          },
+          "active": true
+        },
+        {
+          "tick": 165,
+          "cast": 1,
+          "emission": 5,
+          "origin": {
+            "x": 1408,
+            "y": 160
+          },
+          "direction": {
+            "x": 0,
+            "y": 1
+          },
+          "active": true
+        },
+        {
+          "tick": 195,
+          "cast": 1,
+          "emission": 6,
+          "origin": {
+            "x": 1408,
+            "y": 160
+          },
+          "direction": {
+            "x": 0,
+            "y": 1
+          },
+          "active": true
+        },
+        {
+          "tick": 225,
+          "cast": 1,
+          "emission": 7,
+          "origin": {
+            "x": 1408,
+            "y": 160
+          },
+          "direction": {
+            "x": 0,
+            "y": 1
+          },
+          "active": true
+        },
+        {
+          "tick": 255,
+          "cast": 1,
+          "emission": 8,
+          "origin": {
+            "x": 1408,
+            "y": 160
+          },
+          "direction": {
+            "x": 0,
+            "y": 1
+          },
+          "active": true
+        },
+        {
+          "tick": 285,
+          "cast": 1,
+          "emission": 9,
+          "origin": {
+            "x": 1408,
+            "y": 160
+          },
+          "direction": {
+            "x": 0,
+            "y": 1
+          },
+          "active": true
+        },
+        {
+          "tick": 315,
+          "cast": 1,
+          "emission": 10,
+          "origin": {
+            "x": 1408,
+            "y": 160
+          },
+          "direction": {
+            "x": 0,
+            "y": 1
+          },
+          "active": false
+        }
+      ]
+    },
+    "wards": {
+      "depleted": {
+        "tick": 2,
+        "absorbed": [
+          30
+        ]
+      },
+      "expired": {
+        "tick": 180,
+        "absorbed": []
+      }
+    },
+    "catchupTick": 59,
+    "echo": [
+      {
+        "tick": 15,
+        "cast": 1,
+        "echo": false
+      },
+      {
+        "tick": 26,
+        "cast": 1,
+        "echo": true
+      }
+    ]
+  }
+}

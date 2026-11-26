@@ -1,0 +1,146 @@
+{
+  "clips": [
+    {
+      "id": "A1",
+      "duration": 1.433333,
+      "width": 680,
+      "height": 390,
+      "before": {
+        "sum": -186828506,
+        "red": 17312,
+        "green": 2413
+      },
+      "during": {
+        "sum": -1617858903,
+        "red": 17995,
+        "green": 2799
+      }
+    },
+    {
+      "id": "A2",
+      "duration": 1.566666,
+      "width": 680,
+      "height": 390,
+      "before": {
+        "sum": -186828506,
+        "red": 17312,
+        "green": 2413
+      },
+      "during": {
+        "sum": 1220882869,
+        "red": 18085,
+        "green": 3038
+      }
+    },
+    {
+      "id": "A3",
+      "duration": 1.4,
+      "width": 680,
+      "height": 390,
+      "before": {
+        "sum": -186828506,
+        "red": 17312,
+        "green": 2413
+      },
+      "during": {
+        "sum": -1654451636,
+        "red": 18084,
+        "green": 2713
+      }
+    },
+    {
+      "id": "A4",
+      "duration": 2.133333,
+      "width": 680,
+      "height": 390,
+      "before": {
+        "sum": -186828506,
+        "red": 17312,
+        "green": 2413
+      },
+      "during": {
+        "sum": 1090853971,
+        "red": 18192,
+        "green": 3823
+      }
+    },
+    {
+      "id": "A5",
+      "duration": 1.766666,
+      "width": 680,
+      "height": 390,
+      "before": {
+        "sum": -186828506,
+        "red": 17312,
+        "green": 2413
+      },
+      "during": {
+        "sum": 1952675773,
+        "red": 18189,
+        "green": 3373
+      }
+    },
+    {
+      "id": "A6",
+      "duration": 5.5,
+      "width": 680,
+      "height": 390,
+      "before": {
+        "sum": -186828506,
+        "red": 17312,
+        "green": 2413
+      },
+      "during": {
+        "sum": 1442408256,
+        "red": 18126,
+        "green": 3749
+      }
+    },
+    {
+      "id": "A7",
+      "duration": 4.1,
+      "width": 680,
+      "height": 390,
+      "before": {
+        "sum": -186828506,
+        "red": 17312,
+        "green": 2413
+      },
+      "during": {
+        "sum": -25830301,
+        "red": 18135,
+        "green": 3418
+      }
+    },
+    {
+      "id": "A8",
+      "duration": 6.766666,
+      "width": 680,
+      "height": 390,
+      "before": {
+        "sum": -186828506,
+        "red": 17312,
+        "green": 2413
+      },
+      "during": {
+        "sum": -997793999,
+        "red": 18083,
+        "green": 3320
+      }
+    }
+  ],
+  "controls": {
+    "speed": 0.25,
+    "position": 0.55,
+    "rateState": "true",
+    "replayed": true,
+    "nav": 1
+  },
+  "mobile": {
+    "inner": 320,
+    "body": 320,
+    "video": 294,
+    "height": 168.609375
+  },
+  "errors": []
+}

@@ -1,0 +1,864 @@
+{
+  "M320": {
+    "viewport": [
+      320,
+      720
+    ],
+    "zoom": 0.625,
+    "seed": 808,
+    "playerMeasuredPx": 25,
+    "bossIdleScalePx": 50,
+    "gruntIdleScalePx": 25,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1424,
+      "y": 5448
+    },
+    "facing": "east",
+    "key": "warden/east/sweep/windup",
+    "phase": "windup",
+    "headScreen": null,
+    "slots": [],
+    "capture": {
+      ".tmp/warden-capture/M320-floor.png": "a218d37cd4fbb154aff1873d1e69700a86598d74587ba970b29c11285fafc9d4",
+      ".tmp/warden-capture/M320-clean.png": "fad4f45c189bea79dceb08fe4a0f683c728ceae15cac28e20b3ce4427070edf8",
+      ".tmp/warden-capture/M320-hud.png": "cb150695e1858925b706a64efb59cc9843a6f88a78654fd1094d39613a8f5d1f"
+    }
+  },
+  "M390": {
+    "viewport": [
+      390,
+      844
+    ],
+    "zoom": 0.76171875,
+    "seed": 808,
+    "playerMeasuredPx": 30,
+    "bossIdleScalePx": 61,
+    "gruntIdleScalePx": 30,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1424,
+      "y": 5448
+    },
+    "facing": "east",
+    "key": "warden/east/sweep/windup",
+    "phase": "windup",
+    "headScreen": null,
+    "slots": [],
+    "capture": {
+      ".tmp/warden-capture/M390-floor.png": "6719907ead858f9dfe761ca619c991acecd4a48f286c9f4e75cbe0ae8e350895",
+      ".tmp/warden-capture/M390-clean.png": "cd506fed5d8ce461e1f0eec4d0db9ae4b8eee7919995e92eb736957d3ad1bf28",
+      ".tmp/warden-capture/M390-hud.png": "c0a59b8c6c053780082fb6ef437ec86c8f8fa8995486b3381589b45271396579"
+    }
+  },
+  "L844": {
+    "viewport": [
+      844,
+      390
+    ],
+    "zoom": 1.015625,
+    "seed": 808,
+    "playerMeasuredPx": 40,
+    "bossIdleScalePx": 81,
+    "gruntIdleScalePx": 41,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1424,
+      "y": 5448
+    },
+    "facing": "east",
+    "key": "warden/east/slam/windup",
+    "phase": "windup",
+    "headScreen": null,
+    "slots": [],
+    "capture": {
+      ".tmp/warden-capture/L844-floor.png": "5fb4e5921e9051c7806a9cb2af41bb408083d71536ea2afeb6ebd6b54d456283",
+      ".tmp/warden-capture/L844-clean.png": "182651b5a8b758d59f6f843f7ef07effd5b22dca269e84ca93c908ea14fe67b6",
+      ".tmp/warden-capture/L844-hud.png": "fc2056b7eeea0590b7e49625c78ac037e80abf3e72c873e82b8ebe32cede9477"
+    }
+  },
+  "D1440": {
+    "viewport": [
+      1440,
+      1000
+    ],
+    "zoom": 2.6041666666666665,
+    "seed": 808,
+    "playerMeasuredPx": 104,
+    "bossIdleScalePx": 208,
+    "gruntIdleScalePx": 104,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1424,
+      "y": 5448
+    },
+    "facing": "east",
+    "key": "warden/east/hook/windup",
+    "phase": "windup",
+    "headScreen": null,
+    "slots": [],
+    "capture": {
+      ".tmp/warden-capture/D1440-floor.png": "a22745a63363a5c8bd029fd30353f01c9d2527aa3637a489098eacb0d081e0db",
+      ".tmp/warden-capture/D1440-clean.png": "eab9f3d3f74e0934804e55026f39eb040111f267190221b30f237c7429c684bf",
+      ".tmp/warden-capture/D1440-hud.png": "ba5ac7a81514234aed1522588ce8ac6bca5e57cace8391caa216a666b6062a52"
+    }
+  },
+  "gate": {
+    "viewport": [
+      390,
+      844
+    ],
+    "zoom": 0.76171875,
+    "seed": 808,
+    "playerMeasuredPx": 30,
+    "bossIdleScalePx": 61,
+    "gruntIdleScalePx": 30,
+    "playerWorld": [
+      1374,
+      5216
+    ],
+    "bossWorld": [
+      1344,
+      5280
+    ],
+    "camera": {
+      "x": 1374,
+      "y": 5216
+    },
+    "facing": "north",
+    "key": "warden/north/hook/windup",
+    "phase": "windup",
+    "headScreen": null,
+    "slots": [],
+    "capture": {
+      ".tmp/warden-capture/gate-floor.png": "500db879fe597057f5a6eb6454ed4d71308d0661ae1f6d4735277bbbd116958b",
+      ".tmp/warden-capture/gate-clean.png": "7f6b75ce25084bbf6be93eb9e7fdae44af332ac1b67c1e8bb6cad8d5c057178b",
+      ".tmp/warden-capture/gate-hud.png": "de389dedb4e2ac76bf8f0e96f90b91cc59ec6ba58b60c29fda21a7194f464fd9"
+    },
+    "clippedWorldLength": 115.19
+  },
+  "idle": {
+    "viewport": [
+      390,
+      844
+    ],
+    "zoom": 0.76171875,
+    "seed": 808,
+    "playerMeasuredPx": 30,
+    "bossIdleScalePx": 61,
+    "gruntIdleScalePx": 30,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1424,
+      "y": 5448
+    },
+    "facing": "south",
+    "key": "warden/south/idle",
+    "phase": "windup",
+    "headScreen": null,
+    "slots": [],
+    "capture": {
+      ".tmp/warden-capture/M390-floor.png": "6719907ead858f9dfe761ca619c991acecd4a48f286c9f4e75cbe0ae8e350895",
+      ".tmp/warden-capture/M390-clean.png": "cd506fed5d8ce461e1f0eec4d0db9ae4b8eee7919995e92eb736957d3ad1bf28",
+      ".tmp/warden-capture/M390-hud.png": "c0a59b8c6c053780082fb6ef437ec86c8f8fa8995486b3381589b45271396579"
+    }
+  },
+  "reinforcements": {
+    "viewport": [
+      390,
+      844
+    ],
+    "zoom": 0.76171875,
+    "seed": 808,
+    "playerMeasuredPx": 30,
+    "bossIdleScalePx": 61,
+    "gruntIdleScalePx": 30,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1424,
+      "y": 5448
+    },
+    "facing": "south",
+    "key": "warden/south/idle",
+    "phase": "windup",
+    "headScreen": null,
+    "slots": [
+      [
+        1472,
+        5280
+      ],
+      [
+        1472,
+        5312
+      ],
+      [
+        1440,
+        5280
+      ],
+      [
+        1472,
+        5248
+      ],
+      [
+        1504,
+        5280
+      ]
+    ],
+    "capture": {
+      ".tmp/warden-capture/M390-floor.png": "6719907ead858f9dfe761ca619c991acecd4a48f286c9f4e75cbe0ae8e350895",
+      ".tmp/warden-capture/M390-clean.png": "cd506fed5d8ce461e1f0eec4d0db9ae4b8eee7919995e92eb736957d3ad1bf28",
+      ".tmp/warden-capture/M390-hud.png": "c0a59b8c6c053780082fb6ef437ec86c8f8fa8995486b3381589b45271396579"
+    }
+  },
+  "M390-NW": {
+    "viewport": [
+      390,
+      844
+    ],
+    "zoom": 0.76171875,
+    "seed": 808,
+    "playerMeasuredPx": 31,
+    "bossIdleScalePx": 61,
+    "gruntIdleScalePx": 30,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1616.9846153846154,
+      "y": 6102.659829059829
+    },
+    "facing": "east",
+    "key": "warden/east/slam/windup",
+    "phase": "windup",
+    "headScreen": null,
+    "slots": [],
+    "capture": {
+      ".tmp/warden-capture/M390-NW-floor.png": "8d6fceb553410b69d8b5714a5100e2b57cbe0a235af734eb729d7a3ed44336d2",
+      ".tmp/warden-capture/M390-NW-clean.png": "27cee0e3850a504b34795ada27119fb5abb54506ee0487329d113181304f8d37",
+      ".tmp/warden-capture/M390-NW-hud.png": "1e44dd19b52d24a8e1708ade74134424cdea02be4e7dfe83d214520be5dfa746"
+    }
+  },
+  "M390-NE": {
+    "viewport": [
+      390,
+      844
+    ],
+    "zoom": 0.76171875,
+    "seed": 808,
+    "playerMeasuredPx": 30,
+    "bossIdleScalePx": 61,
+    "gruntIdleScalePx": 30,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1231.0153846153846,
+      "y": 6102.659829059829
+    },
+    "facing": "east",
+    "key": "warden/east/slam/windup",
+    "phase": "windup",
+    "headScreen": null,
+    "slots": [],
+    "capture": {
+      ".tmp/warden-capture/M390-NE-floor.png": "21b3f6e20582abd5f268c2d9ca3b5d818e6fd91653ca8eb19b17a37414563b5e",
+      ".tmp/warden-capture/M390-NE-clean.png": "e99e327f4eb4880b95a5b978924c55a53ac3340abfe926f09e97a0f8a3bb2625",
+      ".tmp/warden-capture/M390-NE-hud.png": "d99eebc38b1af13f2fc04c064663f5d0bdb6a4cb377ab9f0d3a1a9513ee2c4fc"
+    }
+  },
+  "M390-SW": {
+    "viewport": [
+      390,
+      844
+    ],
+    "zoom": 0.76171875,
+    "seed": 808,
+    "playerMeasuredPx": 31,
+    "bossIdleScalePx": 61,
+    "gruntIdleScalePx": 30,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1616.9846153846154,
+      "y": 4793.340170940171
+    },
+    "facing": "east",
+    "key": "warden/east/slam/windup",
+    "phase": "windup",
+    "headScreen": null,
+    "slots": [],
+    "capture": {
+      ".tmp/warden-capture/M390-SW-floor.png": "e5cfad7b4fc19eab01819cc7b418661f4ae4a310ee4182c407e4b95dc89fe6b2",
+      ".tmp/warden-capture/M390-SW-clean.png": "dbb5c78ff1a46b21aaf035d4fbcfc6ecc41342b0e1468b50b4503e9a58e6aa0c",
+      ".tmp/warden-capture/M390-SW-hud.png": "e44a9bd14a2ce6f3e30026c2db3cd5868927349b845d93826b5d6fc964ebd0a6"
+    }
+  },
+  "M390-SE": {
+    "viewport": [
+      390,
+      844
+    ],
+    "zoom": 0.76171875,
+    "seed": 808,
+    "playerMeasuredPx": 30,
+    "bossIdleScalePx": 61,
+    "gruntIdleScalePx": 30,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1231.0153846153846,
+      "y": 4793.340170940171
+    },
+    "facing": "east",
+    "key": "warden/east/slam/windup",
+    "phase": "windup",
+    "headScreen": null,
+    "slots": [],
+    "capture": {
+      ".tmp/warden-capture/M390-SE-floor.png": "39dfbb26a08459cb6f69513c24cd3f5fb0f576a19d2b57beeebf98cbbb0de056",
+      ".tmp/warden-capture/M390-SE-clean.png": "5751eb94c23dfc675ef205b63d7b723ec4f3fa605b3ba6800892b1a51fc81124",
+      ".tmp/warden-capture/M390-SE-hud.png": "4d855c431266399b4a4964e41ac721ccf5bd427454d28188994a65a4cded3ca6"
+    }
+  },
+  "D1440-NW": {
+    "viewport": [
+      1440,
+      1000
+    ],
+    "zoom": 2.6041666666666665,
+    "seed": 808,
+    "playerMeasuredPx": 104,
+    "bossIdleScalePx": 208,
+    "gruntIdleScalePx": 104,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1667.4560000000001,
+      "y": 5659.968
+    },
+    "facing": "east",
+    "key": "warden/east/slam/windup",
+    "phase": "windup",
+    "headScreen": null,
+    "slots": [],
+    "capture": {
+      ".tmp/warden-capture/D1440-NW-floor.png": "c6f870f5add7f3811e72e13f9c8e9edb000e7719fbfdf513cb4af49be4431114",
+      ".tmp/warden-capture/D1440-NW-clean.png": "03200d32b9d33fee02600ca9276e0aaa42142238d19e83f802d5a3f7734aae74",
+      ".tmp/warden-capture/D1440-NW-hud.png": "7215b5d462e1c7f1ef6ba13c7f003b18b3881be64ec6155e0eeee4d16de515b4"
+    }
+  },
+  "D1440-NE": {
+    "viewport": [
+      1440,
+      1000
+    ],
+    "zoom": 2.6041666666666665,
+    "seed": 808,
+    "playerMeasuredPx": 104,
+    "bossIdleScalePx": 208,
+    "gruntIdleScalePx": 104,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1180.5439999999999,
+      "y": 5659.968
+    },
+    "facing": "east",
+    "key": "warden/east/slam/windup",
+    "phase": "windup",
+    "headScreen": null,
+    "slots": [],
+    "capture": {
+      ".tmp/warden-capture/D1440-NE-floor.png": "69e56ef7f09b48ea5d8fc43e1c5d86d103f7fa39b852bfb050d91ff1204d8da6",
+      ".tmp/warden-capture/D1440-NE-clean.png": "8146c8c2ae0d2dad3dbef844c81fab15558cdf68103e0b01f64e818c048dc197",
+      ".tmp/warden-capture/D1440-NE-hud.png": "e19956d3de69e6f822d593dfb8ece30910a67dbdeea2c800d3d94be94265c6ca"
+    }
+  },
+  "D1440-SW": {
+    "viewport": [
+      1440,
+      1000
+    ],
+    "zoom": 2.6041666666666665,
+    "seed": 808,
+    "playerMeasuredPx": 105,
+    "bossIdleScalePx": 208,
+    "gruntIdleScalePx": 104,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1667.4560000000001,
+      "y": 5236.032
+    },
+    "facing": "east",
+    "key": "warden/east/slam/windup",
+    "phase": "windup",
+    "headScreen": null,
+    "slots": [],
+    "capture": {
+      ".tmp/warden-capture/D1440-SW-floor.png": "da690f10487c7efc611453fdc5dadec0ff8dcc2ce3f5ec8e48caffb25eaa1eb6",
+      ".tmp/warden-capture/D1440-SW-clean.png": "fb7acbce04d9c4a450e09d763d7dd2d6d6cc8dc51f278de83721c3271b1e09e3",
+      ".tmp/warden-capture/D1440-SW-hud.png": "db5bb7bc36e9da5eb9d3ee02ba6e944bf6c6c972d59077bffa2a7e020136363d"
+    }
+  },
+  "D1440-SE": {
+    "viewport": [
+      1440,
+      1000
+    ],
+    "zoom": 2.6041666666666665,
+    "seed": 808,
+    "playerMeasuredPx": 105,
+    "bossIdleScalePx": 208,
+    "gruntIdleScalePx": 104,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1180.5439999999999,
+      "y": 5236.032
+    },
+    "facing": "east",
+    "key": "warden/east/slam/windup",
+    "phase": "windup",
+    "headScreen": null,
+    "slots": [],
+    "capture": {
+      ".tmp/warden-capture/D1440-SE-floor.png": "13445efa30505afa842267ee5e02704f512ae244bff412e11a04819b93370cec",
+      ".tmp/warden-capture/D1440-SE-clean.png": "fba58be0d478333953976fb14c7413d6544421993ac0f6e4b13bf57acb26d1e2",
+      ".tmp/warden-capture/D1440-SE-hud.png": "33eb2e1aeefe5ca1a815996e4417eaa2d0d2ab49977e31e21e2bbbd4f342e5c3"
+    }
+  },
+  "sweep-windup": {
+    "viewport": [
+      390,
+      844
+    ],
+    "zoom": 0.76171875,
+    "seed": 808,
+    "playerMeasuredPx": 30,
+    "bossIdleScalePx": 61,
+    "gruntIdleScalePx": 30,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1424,
+      "y": 5448
+    },
+    "facing": "east",
+    "key": "warden/east/sweep/windup",
+    "phase": "windup",
+    "headScreen": null,
+    "slots": [],
+    "capture": {
+      ".tmp/warden-capture/M390-floor.png": "6719907ead858f9dfe761ca619c991acecd4a48f286c9f4e75cbe0ae8e350895",
+      ".tmp/warden-capture/M390-clean.png": "cd506fed5d8ce461e1f0eec4d0db9ae4b8eee7919995e92eb736957d3ad1bf28",
+      ".tmp/warden-capture/M390-hud.png": "c0a59b8c6c053780082fb6ef437ec86c8f8fa8995486b3381589b45271396579"
+    }
+  },
+  "sweep-active": {
+    "viewport": [
+      390,
+      844
+    ],
+    "zoom": 0.76171875,
+    "seed": 808,
+    "playerMeasuredPx": 30,
+    "bossIdleScalePx": 61,
+    "gruntIdleScalePx": 30,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1424,
+      "y": 5448
+    },
+    "facing": "east",
+    "key": "warden/east/sweep/active",
+    "phase": "active",
+    "headScreen": null,
+    "slots": [],
+    "capture": {
+      ".tmp/warden-capture/M390-floor.png": "6719907ead858f9dfe761ca619c991acecd4a48f286c9f4e75cbe0ae8e350895",
+      ".tmp/warden-capture/M390-clean.png": "cd506fed5d8ce461e1f0eec4d0db9ae4b8eee7919995e92eb736957d3ad1bf28",
+      ".tmp/warden-capture/M390-hud.png": "c0a59b8c6c053780082fb6ef437ec86c8f8fa8995486b3381589b45271396579"
+    }
+  },
+  "sweep-recovery": {
+    "viewport": [
+      390,
+      844
+    ],
+    "zoom": 0.76171875,
+    "seed": 808,
+    "playerMeasuredPx": 30,
+    "bossIdleScalePx": 61,
+    "gruntIdleScalePx": 30,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1424,
+      "y": 5448
+    },
+    "facing": "east",
+    "key": "warden/east/sweep/recovery",
+    "phase": "recovery",
+    "headScreen": null,
+    "slots": [],
+    "capture": {
+      ".tmp/warden-capture/M390-floor.png": "6719907ead858f9dfe761ca619c991acecd4a48f286c9f4e75cbe0ae8e350895",
+      ".tmp/warden-capture/M390-clean.png": "cd506fed5d8ce461e1f0eec4d0db9ae4b8eee7919995e92eb736957d3ad1bf28",
+      ".tmp/warden-capture/M390-hud.png": "c0a59b8c6c053780082fb6ef437ec86c8f8fa8995486b3381589b45271396579"
+    }
+  },
+  "slam-windup": {
+    "viewport": [
+      390,
+      844
+    ],
+    "zoom": 0.76171875,
+    "seed": 808,
+    "playerMeasuredPx": 30,
+    "bossIdleScalePx": 61,
+    "gruntIdleScalePx": 30,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1424,
+      "y": 5448
+    },
+    "facing": "east",
+    "key": "warden/east/slam/windup",
+    "phase": "windup",
+    "headScreen": null,
+    "slots": [],
+    "capture": {
+      ".tmp/warden-capture/M390-floor.png": "6719907ead858f9dfe761ca619c991acecd4a48f286c9f4e75cbe0ae8e350895",
+      ".tmp/warden-capture/M390-clean.png": "cd506fed5d8ce461e1f0eec4d0db9ae4b8eee7919995e92eb736957d3ad1bf28",
+      ".tmp/warden-capture/M390-hud.png": "c0a59b8c6c053780082fb6ef437ec86c8f8fa8995486b3381589b45271396579"
+    }
+  },
+  "slam-active": {
+    "viewport": [
+      390,
+      844
+    ],
+    "zoom": 0.76171875,
+    "seed": 808,
+    "playerMeasuredPx": 30,
+    "bossIdleScalePx": 61,
+    "gruntIdleScalePx": 30,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1424,
+      "y": 5448
+    },
+    "facing": "east",
+    "key": "warden/east/slam/active",
+    "phase": "active",
+    "headScreen": null,
+    "slots": [],
+    "capture": {
+      ".tmp/warden-capture/M390-floor.png": "6719907ead858f9dfe761ca619c991acecd4a48f286c9f4e75cbe0ae8e350895",
+      ".tmp/warden-capture/M390-clean.png": "cd506fed5d8ce461e1f0eec4d0db9ae4b8eee7919995e92eb736957d3ad1bf28",
+      ".tmp/warden-capture/M390-hud.png": "c0a59b8c6c053780082fb6ef437ec86c8f8fa8995486b3381589b45271396579"
+    }
+  },
+  "slam-recovery": {
+    "viewport": [
+      390,
+      844
+    ],
+    "zoom": 0.76171875,
+    "seed": 808,
+    "playerMeasuredPx": 30,
+    "bossIdleScalePx": 61,
+    "gruntIdleScalePx": 30,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1424,
+      "y": 5448
+    },
+    "facing": "east",
+    "key": "warden/east/slam/recovery",
+    "phase": "recovery",
+    "headScreen": null,
+    "slots": [],
+    "capture": {
+      ".tmp/warden-capture/M390-floor.png": "6719907ead858f9dfe761ca619c991acecd4a48f286c9f4e75cbe0ae8e350895",
+      ".tmp/warden-capture/M390-clean.png": "cd506fed5d8ce461e1f0eec4d0db9ae4b8eee7919995e92eb736957d3ad1bf28",
+      ".tmp/warden-capture/M390-hud.png": "c0a59b8c6c053780082fb6ef437ec86c8f8fa8995486b3381589b45271396579"
+    }
+  },
+  "hook-windup": {
+    "viewport": [
+      390,
+      844
+    ],
+    "zoom": 0.76171875,
+    "seed": 808,
+    "playerMeasuredPx": 30,
+    "bossIdleScalePx": 61,
+    "gruntIdleScalePx": 30,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1424,
+      "y": 5448
+    },
+    "facing": "east",
+    "key": "warden/east/hook/windup",
+    "phase": "windup",
+    "headScreen": null,
+    "slots": [],
+    "capture": {
+      ".tmp/warden-capture/M390-floor.png": "6719907ead858f9dfe761ca619c991acecd4a48f286c9f4e75cbe0ae8e350895",
+      ".tmp/warden-capture/M390-clean.png": "cd506fed5d8ce461e1f0eec4d0db9ae4b8eee7919995e92eb736957d3ad1bf28",
+      ".tmp/warden-capture/M390-hud.png": "c0a59b8c6c053780082fb6ef437ec86c8f8fa8995486b3381589b45271396579"
+    }
+  },
+  "hook-active": {
+    "viewport": [
+      390,
+      844
+    ],
+    "zoom": 0.76171875,
+    "seed": 808,
+    "playerMeasuredPx": 30,
+    "bossIdleScalePx": 61,
+    "gruntIdleScalePx": 30,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1424,
+      "y": 5448
+    },
+    "facing": "east",
+    "key": "warden/east/hook/active",
+    "phase": "active",
+    "headScreen": [
+      244.41834337672665,
+      425.70637575325435
+    ],
+    "slots": [],
+    "capture": {
+      ".tmp/warden-capture/M390-floor.png": "6719907ead858f9dfe761ca619c991acecd4a48f286c9f4e75cbe0ae8e350895",
+      ".tmp/warden-capture/M390-clean.png": "cd506fed5d8ce461e1f0eec4d0db9ae4b8eee7919995e92eb736957d3ad1bf28",
+      ".tmp/warden-capture/M390-hud.png": "c0a59b8c6c053780082fb6ef437ec86c8f8fa8995486b3381589b45271396579"
+    }
+  },
+  "hook-recovery": {
+    "viewport": [
+      390,
+      844
+    ],
+    "zoom": 0.76171875,
+    "seed": 808,
+    "playerMeasuredPx": 30,
+    "bossIdleScalePx": 61,
+    "gruntIdleScalePx": 30,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1424,
+      "y": 5448
+    },
+    "facing": "east",
+    "key": "warden/east/hook/recovery",
+    "phase": "recovery",
+    "headScreen": null,
+    "slots": [],
+    "capture": {
+      ".tmp/warden-capture/M390-floor.png": "6719907ead858f9dfe761ca619c991acecd4a48f286c9f4e75cbe0ae8e350895",
+      ".tmp/warden-capture/M390-clean.png": "cd506fed5d8ce461e1f0eec4d0db9ae4b8eee7919995e92eb736957d3ad1bf28",
+      ".tmp/warden-capture/M390-hud.png": "c0a59b8c6c053780082fb6ef437ec86c8f8fa8995486b3381589b45271396579"
+    }
+  },
+  "gate-active": {
+    "viewport": [
+      390,
+      844
+    ],
+    "zoom": 0.76171875,
+    "seed": 808,
+    "playerMeasuredPx": 30,
+    "bossIdleScalePx": 61,
+    "gruntIdleScalePx": 30,
+    "playerWorld": [
+      1374,
+      5216
+    ],
+    "bossWorld": [
+      1344,
+      5280
+    ],
+    "camera": {
+      "x": 1374,
+      "y": 5216
+    },
+    "facing": "north",
+    "key": "warden/north/hook/active",
+    "phase": "active",
+    "headScreen": [
+      172.1484375,
+      392.7557128906252
+    ],
+    "slots": [],
+    "capture": {
+      ".tmp/warden-capture/gate-floor.png": "500db879fe597057f5a6eb6454ed4d71308d0661ae1f6d4735277bbbd116958b",
+      ".tmp/warden-capture/gate-clean.png": "7f6b75ce25084bbf6be93eb9e7fdae44af332ac1b67c1e8bb6cad8d5c057178b",
+      ".tmp/warden-capture/gate-hud.png": "de389dedb4e2ac76bf8f0e96f90b91cc59ec6ba58b60c29fda21a7194f464fd9"
+    },
+    "clippedWorldLength": 115.19
+  },
+  "size-zoom1": {
+    "measuredHeightsPx": [
+      40,
+      40,
+      80
+    ],
+    "zoom": 1
+  }
+}

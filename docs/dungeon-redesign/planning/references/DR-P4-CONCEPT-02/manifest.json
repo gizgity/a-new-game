@@ -1,0 +1,86 @@
+{
+  "id": "DR-P4-BINDER-T01",
+  "revision": 1,
+  "status": "AWAITING_USER_VISUAL_APPROVAL",
+  "kind": "CONCEPT",
+  "date": "2026-11-25",
+  "manifestRecorded": "2026-11-26",
+  "approval": null,
+  "scope": "Seal Binder silhouette (hanging three-slab stone seal), play-scale body (~82 world px closed vs Player 40), Tam ấn order, Vành phong tỏa inner/outer edges and Thập tự crossing lanes",
+  "targetUse": "Concept target for DR-P4-ART-02 and DR-P4-CODE-05 after user visual approval and P4 lock; not a runtime asset",
+  "spec": {
+    "revision": 5,
+    "path": "docs/dungeon-redesign/planning/specs/DR-P4_BOSSES.md",
+    "sha256": "5b6b7d70cfff75c7572f8520296ead385c3c352e1f9c9be3b32d720508fd7b2a",
+    "normalization": "lf",
+    "checkedRows": {
+      "tamAn": "3 disk r=1.7D at P, P+2.5DN, P-2.5DN; release 51/69/87, recovery end 129",
+      "vanhPhongToa": "centre O, band [3D,5D]; active [66,78), recovery end 126",
+      "thapTu": "two lanes on F/N through P, 7D long, 0.8D wide, one hit group; active [60,69), recovery end 117"
+    }
+  },
+  "imagegen": {
+    "asset": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/seal-binder-v1.png",
+    "sha256": "181ac38713d05ba5bac0730abfa06190a40bccf1f34c05963a4d7cb1581fbd1d",
+    "size": [2172, 724],
+    "purpose": "concept composite and review only",
+    "generator": "Built-in ImageGen (Codex image_gen.generation), transparent background",
+    "traceName": "exec-c37ae62e-ede9-4046-ba49-9b988316d484.png",
+    "generationId": "323af7d4-67d7-4616-8da3-af4d0d4167b3",
+    "prompt": {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/prompt.json",
+      "normalization": "lf",
+      "note": "exactPrompt verbatim from session log; revisedPrompt identical"
+    },
+    "imagegenInputs": [
+      { "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/warden-v1.png", "sha256": "f1e6cc45db6121960e9858c62a31e7962a65d5d0536d31f5629a264ca9acd989", "scope": "Warden rev1 approved 2026-11-22, obsidian craft only" },
+      { "path": "docs/q7c/source/player-production-v1.png", "sha256": "eb81ece6ee5704e6934bd6ec67ee6ebff1f0e89a65673b8bea679a9202662ca5", "scope": "Q7C Player approved 2026-10-26, camera/outline" },
+      { "path": "docs/dungeon-redesign/evidence/DR-P2-MILESTONE-REVIEW/M390-add.webp", "sha256": "de78e420e37e4a54e695581c1842adb3031a0d228eee58cb2ead38fcd783e09e", "scope": "P2 rev4 accepted snapshot, floor contrast" }
+    ],
+    "provenanceStatus": "VERIFIED",
+    "provenanceCheck": "Recovered 2026-11-26 from Codex session log 01a2123d with user permission; trace PNG sha256 equals seal-binder-v1.png; all three input hashes equal current repo files"
+  },
+  "baseline": {
+    "location": "Phaser Warden room capture, seed 808 / reward 42, DPR 1, K-W projection q=0.75, reused from DR-P4-CONCEPT-01",
+    "sceneSource": {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/scenes.js",
+      "sha256": "10b105d2c7975a8a6a6c08b7df6c94499d99e82b3d040c498e4798b6ae819dcc",
+      "normalization": "lf"
+    },
+    "acceptedP2Baseline": {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/P2-baseline.webp",
+      "sha256": "de78e420e37e4a54e695581c1842adb3031a0d228eee58cb2ead38fcd783e09e",
+      "scope": "Same bytes as DR-P2-MILESTONE-REVIEW/M390-add.webp, P2 rev4 accepted 2026-11-25"
+    },
+    "actorAtlas": {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/layers/approved-actors.png",
+      "sha256": "e5c40ac0851be3f1147719c79eed3e574a6664510406a5de7eb7cb83f4542a71",
+      "scope": "Same bytes as public/assets/actors/occult-actors.png, Q7C Player and Grunt approved 2026-10-26"
+    }
+  },
+  "outputs": [
+    { "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/README.md", "normalization": "lf" },
+    { "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/review.html", "sha256": "a283261747886f86fba536e83f3a72e8da1959e327b886b0b89bf8c11574f38a" },
+    { "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/review.js", "sha256": "afcaf77319b410b05cfe64e0f66f69ab46459ee8e3d29227d8db80f7b9b37f44", "normalization": "lf" },
+    { "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/scenes.js", "sha256": "d2a49134f101c51fe97d30c78f736ca38fc03c14d69f77a2e14e08b6be85718d", "normalization": "lf" },
+    { "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/prepare.mjs", "sha256": "4fdee08a4c1573e166b4f5fa4dd1b6d13840d078241201925a96fdde73cfe055", "normalization": "lf" },
+    { "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/view-check.json", "sha256": "76d4ddc5e7c70353e4dfd2028c1700f59a8a879da4e2f6d71f538f154635c2fe", "normalization": "lf" },
+    { "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/patterns.webp", "sha256": "d4c712aa2f3c3d3a353b8a3a43253c89551a8d1baf5c9c6dfc1d310e93df85b0" },
+    { "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/corners.webp", "sha256": "73929256464babccca10839c517bba9171d9e62ea78667be90299ca755ae5a00" }
+  ],
+  "coverage": {
+    "frames": 29,
+    "viewports": ["320 portrait", "390 portrait", "844 landscape", "1440 desktop"],
+    "grayscale": ["M390-seals-44-gray", "M390-ring-59-gray"],
+    "corners": "NW/NE/SW/SE at 390 touch and 1440 desktop",
+    "adds": 5,
+    "gateClip": "gate-cross-57",
+    "browser": "Chrome/157.0.8103.81 headless, concept composite"
+  },
+  "limits": [
+    "Concept composite on a Phaser capture, not runtime actual; Grunt/Player from approved atlas with diagnostic Player movement.",
+    "Three 3/4 poses only; four directions, in-between motion and hit/death need a separate production source.",
+    "Damage, D05 in actual, dynamic add pressure, mobile runtime and real-device input remain post-integration checks.",
+    "External references are research only; capture device and exact build per image are not recorded."
+  ]
+}

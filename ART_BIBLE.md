@@ -57,6 +57,12 @@ Q8C transform pose riêng front-facing có chủ đích, normalize76px/pivot134/
 
 ## HUD, VFX và readability
 
+### HUD dungeon P3 · chỉ dẫn trình bày ngày 2026-11-19
+
+Trong dungeon P3, người dùng yêu cầu HUD nằm trực tiếp trên cảnh chơi. Giữ một điểm nhìn cho sinh lực ở cả dọc, ngang và desktop. Đặt số HP hiện tại cạnh thanh máu, tách khỏi phím di chuyển/combat. Kiểm cùng một cảnh với máu thường, máu thấp, nền đông quái, dấu báo đòn và nhân vật ở bốn góc. Các kích thước lane bên dưới ghi lại HUD Q7B đã nghiệm thu. [Ứng viên rev3 với HP góc trên trái, đang chờ duyệt visual](docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/README.md).
+
+### Baseline Q7B
+
 HUD dùng asset9slice/glyph/mask, icon-only paired attacks, HP liên tục/Barrier phân đoạn,4Mutation/2Curse, badge số/timer theo resource thật. Portrait HUD134px + controls284px ngoài canvas; desktop96px, landscape78px với side lanes; kiểm4góc thay vì center-only. Không bake chữ ImageGen, không thêm center spam hoặc fake cooldown.
 
 Telegraph giữ geometry thật, prepare dashed → imminent solid/chevrons → active/recovery. Rupture3diamonds, relay thin mint, Charged local fragmented amber ring, Barrier segmented hex. Graphics hợp lệ cho **dynamic combat cues/VFX**, không thay body/floor bằng procedural drawing. Arrival4nhịp/2s, seam rạn tiết chế ở biên; không wall of fire/fill đỏ/shake lớn.

@@ -1,0 +1,80 @@
+{
+  "task_ids": [
+    "DR-P1-CONCEPT-01",
+    "DR-P1-CONCEPT-03"
+  ],
+  "ref_ids": [
+    "DR-ENV-T01",
+    "DR-MINIMAP-T01"
+  ],
+  "target_version": "PACK-V1",
+  "revision": 1,
+  "type": "TARGET",
+  "status": "APPROVED_DESIGN_VISUAL_ONLY",
+  "approval": {
+    "quote": "oki duyệt",
+    "date": "2026-11-17",
+    "source": "Hội thoại task hiện tại; user xác nhận ngay sau giải thích gallery/không gian né và scope ENV +MINIMAP PACKV1 design/visual. Không có permalink.",
+    "scope": "DESIGN_VISUAL_ONLY"
+  },
+  "context": {
+    "precedingUserQuote": "dựa trên gallery, 1 phòng có vẻ hơi nhỏ k? nhỏ và đông quái thì làm sao có đủ không gian để tránh né? nếu đây chỉ à demo và phiên bản thực tế có thể tuỳ chỉnh diện tích và hình dạng phòng thì oki r đó",
+    "clarification": "Gallery là static concept dùng geometry candidate G2 thật: pocket18D/Boss22D/corridor6D; crowd150 là readability stress, chưa chứng minh không gian tránh né. Có thể sửa thiết kế diện tích/hình dạng bằng delta/approval và revalidation; không hứa player slider, runtime resizing hoặc tự đổi baseline. World thường liền mạch cho kéo/lùi, riêng Boss room khóa cửa.",
+    "retainedConcern": "Runtime review phải kiểm đủ khoảng trống né với quái/đạn/Dash thực tế; visual approval không nghiệm thu kích thước, mật độ hoặc combat feel. Nếu cần sửa geometry, trình delta/impact và revalidation đúng scope."
+  },
+  "approvedArtifacts": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/ENV_CONTRACT.md",
+      "sha256": "c74774bcd0297b257de7db1737d223f8654af6f6c5cbbd5917404d0d82b1450f",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/MINIMAP_CONTRACT.md",
+      "sha256": "f49eed1d32ab217c33d83ca697cb99217e1a92d100f0728774b0beee6c48d0f3",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/manifest.json",
+      "sha256": "a9dfb0d8d717cfa876a94312f0e409f24bc2d1f8c442b70317fda01bb4a37e28",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/REVIEW.md",
+      "sha256": "8822265799363ea1da60adca88f3b052fe54732857406289ca089f819375f7c9",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/audit.json",
+      "sha256": "bc1fd5412bfcdbe3cba46abbb7b4e7a7df76cd09d087d311a6932cdcef9fe66a",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/index.html",
+      "sha256": "c8667f1e0c8a4360f3d41d2443107f899d6b2b2ed3af781c2de23fe51c80ec94",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/coverage.json",
+      "sha256": "025c9abf860fc1ca1df895e06080152abee575a7c6ae5a3fa8350580abc37160",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/variant-bindings.json",
+      "sha256": "85015b7c4732b1072197e050014a064385200b150cac17d0c010fe093b83586c",
+      "normalization": "lf"
+    }
+  ],
+  "binding": "ENV10families/gate4states/ba kiến trúc/registration/cut contract và MINIMAP9states×2locales/glyph/slot/bounds theo PACKV1. Manifest pin exact sources/PNGs/SVGs và contractsrev1. CameraV7/C2rev1/Addendumrev1 approval giữ nguyên.",
+  "source": "Package/manifest/card giữ snapshot pending trước approval nguyên bytes. Record này bổ sung trạng thái hiện hành, không sửa ảnh/spec/Bible/DDR hoặc xóa lịch sử.",
+  "must_not_infer": [
+    "P1 spec lock hoặc milestone acceptance",
+    "Production/integration/execution authorization",
+    "Gameplay geometry/density/room-size acceptance hoặc permission tự tune",
+    "Runtime/input/fog/LOS/motion/fade/device/FPS/playtest acceptance",
+    "Art direction/Bible/DDR changes"
+  ],
+  "productionAuthorization": false,
+  "milestoneLock": "NOT_LOCKED",
+  "playtest": "NOT_CHECKED",
+  "consumerImpact": "Các target sẵn cho hồ sơ lock P1 khi được giao. Chưa thực hiện prepare_lock/ART/CODE/VERIFY trong lượt chỉ ghi nhận approval này."
+}

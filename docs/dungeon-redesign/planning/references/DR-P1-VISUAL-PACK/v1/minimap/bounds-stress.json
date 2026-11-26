@@ -1,0 +1,84 @@
+[
+  {
+    "caseId": "C00",
+    "stats": {
+      "state": "cleared",
+      "label": "Đã hoàn thành",
+      "dictionaryKey": "bossGateCleared",
+      "knownCount": 8168,
+      "discovered": true,
+      "gateRendered": true,
+      "gateState": "cleared",
+      "player": [
+        1408,
+        128
+      ],
+      "playerMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "gateMapPoint": [
+        62.435754189944134,
+        90.05586592178771
+      ],
+      "entryMapPoint": [
+        62.435754189944134,
+        10.145251396648044
+      ],
+      "worldBounds": {
+        "width": 2048,
+        "height": 5728
+      },
+      "scale": 0.01675977653631285,
+      "offset": [
+        38.837988826815646,
+        8
+      ],
+      "northUp": true,
+      "passive": true,
+      "minCorridorPixels": 3.217877094972067,
+      "kind": "INJECTED_STATE_CONCEPT_NOT_RUNTIME_FOG_OR_LOS"
+    }
+  },
+  {
+    "caseId": "C07",
+    "stats": {
+      "state": "cleared",
+      "label": "Đã hoàn thành",
+      "dictionaryKey": "bossGateCleared",
+      "knownCount": 10940,
+      "discovered": true,
+      "gateRendered": true,
+      "gateState": "cleared",
+      "player": [
+        640,
+        7520
+      ],
+      "playerMapPoint": [
+        51.17991631799163,
+        102.39330543933055
+      ],
+      "gateMapPoint": [
+        51.17991631799163,
+        18.443514644351467
+      ],
+      "entryMapPoint": [
+        51.17991631799163,
+        102.39330543933055
+      ],
+      "worldBounds": {
+        "width": 2048,
+        "height": 7648
+      },
+      "scale": 0.012552301255230125,
+      "offset": [
+        43.14644351464435,
+        8
+      ],
+      "northUp": true,
+      "passive": true,
+      "minCorridorPixels": 2.410041841004184,
+      "kind": "INJECTED_STATE_CONCEPT_NOT_RUNTIME_FOG_OR_LOS"
+    }
+  }
+]

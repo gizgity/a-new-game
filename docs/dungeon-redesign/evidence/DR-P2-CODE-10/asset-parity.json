@@ -1,0 +1,57 @@
+[
+  {
+    "file": "blade.wav",
+    "lsbPeakDifference": 2,
+    "lsbRmsDifference": 0.4467597432158127
+  },
+  {
+    "file": "bolt.wav",
+    "lsbPeakDifference": 2,
+    "lsbRmsDifference": 0.4074381202384635
+  },
+  {
+    "file": "pulse.wav",
+    "lsbPeakDifference": 2,
+    "lsbRmsDifference": 0.4695006399534867
+  },
+  {
+    "file": "ray.wav",
+    "lsbPeakDifference": 2,
+    "lsbRmsDifference": 0.47517718419969057
+  },
+  {
+    "file": "blast.wav",
+    "lsbPeakDifference": 2,
+    "lsbRmsDifference": 0.5103995922958661
+  },
+  {
+    "file": "field.wav",
+    "lsbPeakDifference": 2,
+    "lsbRmsDifference": 0.6089983666324373
+  },
+  {
+    "file": "ward.wav",
+    "lsbPeakDifference": 2,
+    "lsbRmsDifference": 0.551394435002702
+  },
+  {
+    "file": "turret.wav",
+    "lsbPeakDifference": 2,
+    "lsbRmsDifference": 0.37927275733820254
+  },
+  {
+    "file": "hurt.wav",
+    "lsbPeakDifference": 2,
+    "lsbRmsDifference": 0.5152156078345569
+  },
+  {
+    "file": "encounter.wav",
+    "lsbPeakDifference": 2,
+    "lsbRmsDifference": 0.5310960259663919
+  },
+  {
+    "file": "blind.wav",
+    "lsbPeakDifference": 2,
+    "lsbRmsDifference": 0.4196996672860124
+  }
+]

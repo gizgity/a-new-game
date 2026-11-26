@@ -1,0 +1,55 @@
+{
+  "revision": 1,
+  "target": "DR-P3-SKILL-T01 rev1",
+  "actor": {
+    "texture": "occult-actors",
+    "namespace": "player/<east|south|north|west>/<pose>",
+    "logicalSize": [96, 96],
+    "soleLine": 60,
+    "origin": [0.5, 0.5],
+    "supplement": "dungeon-p3-skills",
+    "channelMuzzleOffset": {
+      "east": [25, -9],
+      "south": [11, 9],
+      "north": [-19, -13],
+      "west": [-26, -9]
+    },
+    "shotMuzzleOffset": {
+      "east": [24, -10],
+      "south": [24, -7],
+      "north": [-21, -11],
+      "west": [-25, -9]
+    }
+  },
+  "atlas": {
+    "texture": "dungeon-p3-skills",
+    "png": "assets/dungeon/p3/skills-v1.png",
+    "json": "assets/dungeon/p3/skills-v1.json"
+  },
+  "poses": {
+    "A1": { "prepare": "q7c/windup", "commit": "q7c/attack", "recover": "q7c/recovery" },
+    "A2": { "prepare": "q7c/shoot", "commit": "q7c/shoot", "recover": "q7c/recovery" },
+    "A3": { "prepare": "supplement/deploy", "commit": "supplement/pulse", "recover": "q7c/recovery" },
+    "A4": { "prepare": "q7c/shoot", "channel": "supplement/channel" },
+    "A5": { "prepare": "supplement/deploy", "commit": "supplement/cast", "recover": "q7c/recovery" },
+    "A6": { "prepare": "q7c/idle", "commit": "supplement/deploy", "recover": "q7c/recovery" },
+    "A7": { "commit": "q7c/recovery" },
+    "A8": { "prepare": "q7c/idle", "commit": "supplement/deploy", "recover": "q7c/recovery" }
+  },
+  "turret": {
+    "namespace": "turret/<0..15>",
+    "originPixels": [24, 28],
+    "frameSize": [48, 40],
+    "angles": "0 = east; +pi/2 = south; art only, see turretArtFrame"
+  },
+  "cues": {
+    "A1": "sweep",
+    "A2": "projectile",
+    "A3": "pulse",
+    "A4": "beam",
+    "A5": "blast",
+    "A6": "field",
+    "A7": "ward",
+    "A8": ["placement", "projectile"]
+  }
+}

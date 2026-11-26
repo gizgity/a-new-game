@@ -1,0 +1,598 @@
+{
+  "kind": "CURRENT_RUNTIME_BASELINE_CDP_NOT_DEVICE",
+  "url": "?playtest=camera-concept",
+  "sourceUnmodified": true,
+  "rows": [
+    {
+      "id": "M320",
+      "width": 320,
+      "height": 720,
+      "touch": true,
+      "inner": [
+        320,
+        720
+      ],
+      "coarse": true,
+      "canvas": {
+        "x": 9,
+        "y": 175,
+        "width": 302,
+        "height": 320
+      },
+      "shell": {
+        "x": 8,
+        "y": 40,
+        "width": 304,
+        "height": 672
+      },
+      "header": {
+        "x": 8,
+        "y": 0,
+        "width": 304,
+        "height": 40
+      },
+      "controls": {
+        "x": 17,
+        "y": 501,
+        "width": 286,
+        "height": 204
+      },
+      "buttons": [
+        {
+          "id": "locale",
+          "x": 228,
+          "y": 0,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "id": "pause",
+          "x": 272,
+          "y": 0,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "id": "charged",
+          "x": 171,
+          "y": 549,
+          "width": 48,
+          "height": 48
+        },
+        {
+          "id": "shoot",
+          "x": 234,
+          "y": 517.5,
+          "width": 72,
+          "height": 72
+        },
+        {
+          "id": "heavy",
+          "x": 165,
+          "y": 603,
+          "width": 48,
+          "height": 48
+        },
+        {
+          "id": "melee",
+          "x": 233.5,
+          "y": 601,
+          "width": 76,
+          "height": 76
+        },
+        {
+          "id": "dash",
+          "x": 186,
+          "y": 657,
+          "width": 45,
+          "height": 45
+        },
+        {
+          "id": "ultimate",
+          "x": 168,
+          "y": 501,
+          "width": 42,
+          "height": 42
+        }
+      ],
+      "hudHeight": "134px",
+      "controlsHeight": "216px",
+      "overlayHidden": true,
+      "bodyClass": ""
+    },
+    {
+      "id": "M390",
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "inner": [
+        390,
+        844
+      ],
+      "coarse": true,
+      "canvas": {
+        "x": 9,
+        "y": 175,
+        "width": 372,
+        "height": 444
+      },
+      "shell": {
+        "x": 8,
+        "y": 40,
+        "width": 374,
+        "height": 796
+      },
+      "header": {
+        "x": 8,
+        "y": 0,
+        "width": 374,
+        "height": 40
+      },
+      "controls": {
+        "x": 17,
+        "y": 625,
+        "width": 356,
+        "height": 204
+      },
+      "buttons": [
+        {
+          "id": "locale",
+          "x": 298,
+          "y": 0,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "id": "pause",
+          "x": 342,
+          "y": 0,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "id": "charged",
+          "x": 241,
+          "y": 673,
+          "width": 48,
+          "height": 48
+        },
+        {
+          "id": "shoot",
+          "x": 304,
+          "y": 641.5,
+          "width": 72,
+          "height": 72
+        },
+        {
+          "id": "heavy",
+          "x": 235,
+          "y": 727,
+          "width": 48,
+          "height": 48
+        },
+        {
+          "id": "melee",
+          "x": 303.5,
+          "y": 725,
+          "width": 76,
+          "height": 76
+        },
+        {
+          "id": "dash",
+          "x": 256,
+          "y": 781,
+          "width": 45,
+          "height": 45
+        },
+        {
+          "id": "ultimate",
+          "x": 238,
+          "y": 625,
+          "width": 42,
+          "height": 42
+        }
+      ],
+      "hudHeight": "134px",
+      "controlsHeight": "216px",
+      "overlayHidden": true,
+      "bodyClass": ""
+    },
+    {
+      "id": "L844",
+      "width": 844,
+      "height": 390,
+      "touch": true,
+      "inner": [
+        844,
+        390
+      ],
+      "coarse": true,
+      "canvas": {
+        "x": 181,
+        "y": 119,
+        "width": 490,
+        "height": 262
+      },
+      "shell": {
+        "x": 8,
+        "y": 40,
+        "width": 828,
+        "height": 342
+      },
+      "header": {
+        "x": 8,
+        "y": 0,
+        "width": 828,
+        "height": 40
+      },
+      "controls": {
+        "x": 17,
+        "y": 113,
+        "width": 810,
+        "height": 262
+      },
+      "buttons": [
+        {
+          "id": "locale",
+          "x": 752,
+          "y": 0,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "id": "pause",
+          "x": 796,
+          "y": 0,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "id": "charged",
+          "x": 695,
+          "y": 219,
+          "width": 48,
+          "height": 48
+        },
+        {
+          "id": "shoot",
+          "x": 758,
+          "y": 187.5,
+          "width": 72,
+          "height": 72
+        },
+        {
+          "id": "heavy",
+          "x": 689,
+          "y": 273,
+          "width": 48,
+          "height": 48
+        },
+        {
+          "id": "melee",
+          "x": 757.5,
+          "y": 271,
+          "width": 76,
+          "height": 76
+        },
+        {
+          "id": "dash",
+          "x": 710,
+          "y": 327,
+          "width": 45,
+          "height": 45
+        },
+        {
+          "id": "ultimate",
+          "x": 692,
+          "y": 171,
+          "width": 42,
+          "height": 42
+        }
+      ],
+      "hudHeight": "78px",
+      "controlsHeight": "0px",
+      "overlayHidden": true,
+      "bodyClass": ""
+    },
+    {
+      "id": "T768",
+      "width": 768,
+      "height": 1024,
+      "touch": true,
+      "inner": [
+        768,
+        1024
+      ],
+      "coarse": true,
+      "canvas": {
+        "x": 9,
+        "y": 175,
+        "width": 750,
+        "height": 624
+      },
+      "shell": {
+        "x": 8,
+        "y": 40,
+        "width": 752,
+        "height": 976
+      },
+      "header": {
+        "x": 8,
+        "y": 0,
+        "width": 752,
+        "height": 40
+      },
+      "controls": {
+        "x": 17,
+        "y": 805,
+        "width": 734,
+        "height": 204
+      },
+      "buttons": [
+        {
+          "id": "locale",
+          "x": 676,
+          "y": 0,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "id": "pause",
+          "x": 720,
+          "y": 0,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "id": "charged",
+          "x": 619,
+          "y": 853,
+          "width": 48,
+          "height": 48
+        },
+        {
+          "id": "shoot",
+          "x": 682,
+          "y": 821.5,
+          "width": 72,
+          "height": 72
+        },
+        {
+          "id": "heavy",
+          "x": 613,
+          "y": 907,
+          "width": 48,
+          "height": 48
+        },
+        {
+          "id": "melee",
+          "x": 681.5,
+          "y": 905,
+          "width": 76,
+          "height": 76
+        },
+        {
+          "id": "dash",
+          "x": 634,
+          "y": 961,
+          "width": 45,
+          "height": 45
+        },
+        {
+          "id": "ultimate",
+          "x": 616,
+          "y": 805,
+          "width": 42,
+          "height": 42
+        }
+      ],
+      "hudHeight": "134px",
+      "controlsHeight": "216px",
+      "overlayHidden": true,
+      "bodyClass": ""
+    },
+    {
+      "id": "D1440",
+      "width": 1440,
+      "height": 1000,
+      "touch": false,
+      "inner": [
+        1440,
+        1000
+      ],
+      "coarse": false,
+      "canvas": {
+        "x": 33,
+        "y": 197,
+        "width": 1374,
+        "height": 642
+      },
+      "shell": {
+        "x": 32,
+        "y": 100,
+        "width": 1376,
+        "height": 836
+      },
+      "header": {
+        "x": 32,
+        "y": 0,
+        "width": 1376,
+        "height": 100
+      },
+      "controls": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "buttons": [
+        {
+          "id": "locale",
+          "x": 1201,
+          "y": 28,
+          "width": 87,
+          "height": 44
+        },
+        {
+          "id": "pause",
+          "x": 1308,
+          "y": 28,
+          "width": 100,
+          "height": 44
+        },
+        {
+          "id": "charged",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "id": "shoot",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "id": "heavy",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "id": "melee",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "id": "dash",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "id": "ultimate",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "hudHeight": "96px",
+      "controlsHeight": "96px",
+      "overlayHidden": true,
+      "bodyClass": ""
+    },
+    {
+      "id": "D1920",
+      "width": 1920,
+      "height": 1080,
+      "touch": false,
+      "inner": [
+        1920,
+        1080
+      ],
+      "coarse": false,
+      "canvas": {
+        "x": 33,
+        "y": 197,
+        "width": 1854,
+        "height": 722
+      },
+      "shell": {
+        "x": 32,
+        "y": 100,
+        "width": 1856,
+        "height": 916
+      },
+      "header": {
+        "x": 32,
+        "y": 0,
+        "width": 1856,
+        "height": 100
+      },
+      "controls": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "buttons": [
+        {
+          "id": "locale",
+          "x": 1681,
+          "y": 28,
+          "width": 87,
+          "height": 44
+        },
+        {
+          "id": "pause",
+          "x": 1788,
+          "y": 28,
+          "width": 100,
+          "height": 44
+        },
+        {
+          "id": "charged",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "id": "shoot",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "id": "heavy",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "id": "melee",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "id": "dash",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "id": "ultimate",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "hudHeight": "96px",
+      "controlsHeight": "96px",
+      "overlayHidden": true,
+      "bodyClass": ""
+    }
+  ],
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/157.0.8103.51",
+    "revision": "@653674df293788cf4932c40d914e9e15b41a2d31",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "jsVersion": "15.7.112.23"
+  },
+  "captureHead": "dc16744c959d41e146fb1c4b4d1306c8d002520f",
+  "date": "2026-11-16"
+}

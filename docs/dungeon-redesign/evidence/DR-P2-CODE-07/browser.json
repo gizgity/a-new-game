@@ -1,0 +1,270 @@
+[
+  {
+    "mode": "p2-desktop",
+    "viewport": [
+      1440,
+      900
+    ],
+    "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+    "seed": 808,
+    "at": {
+      "x": 1408,
+      "y": 128
+    },
+    "moved": {
+      "x": 1408,
+      "y": 214.66666666666686
+    },
+    "pausedTick": 31,
+    "resetToken": "p1-session-2",
+    "storage": {
+      "before": [
+        null,
+        null
+      ],
+      "after": [
+        null,
+        null
+      ],
+      "calls": [],
+      "errors": []
+    }
+  },
+  {
+    "mode": "p2-touch-emulation",
+    "viewport": [
+      390,
+      844
+    ],
+    "at": {
+      "x": 1408,
+      "y": 128
+    },
+    "moved": {
+      "x": 1408,
+      "y": 175.66666666666677
+    },
+    "storage": {
+      "before": [
+        null,
+        null
+      ],
+      "after": [
+        null,
+        null
+      ],
+      "calls": [],
+      "errors": []
+    }
+  },
+  {
+    "mode": "p2-full-input-replay",
+    "viewport": [
+      1440,
+      900
+    ],
+    "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+    "inputFrames": 8492,
+    "checkpoint": {
+      "identity": {
+        "worldSpecVersion": 1,
+        "generatorVersion": 3,
+        "mapSeed": 808,
+        "nodeId": "dr-world-808-g3",
+        "depth": 1,
+        "ascension": 0,
+        "modifierSnapshotId": "geometry-isolation-c00"
+      },
+      "token": "p1-session-2",
+      "bossSpawnId": 645,
+      "endedAtTick": 8491,
+      "playerAlive": true,
+      "clearId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"boss-clear\"]",
+      "schemaVersion": 1,
+      "phase": "postBoss",
+      "revision": 1,
+      "rewards": {
+        "runId": "[\"p2\",\"dr-world-808-g3\",1,0,\"geometry-isolation-c00\",42]",
+        "nodeId": "dr-world-808-g3",
+        "depth": 1,
+        "build": {
+          "buildRev": 2,
+          "ownedActives": [
+            "A1",
+            "A5"
+          ],
+          "copies": [
+            {
+              "copyId": "[\"[\\\"[\\\\\\\"p2\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"geometry-isolation-c00\\\\\\\",42]\\\",\\\"starter\\\"]\",\"P9\"]",
+              "supportId": "P9",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 0
+              }
+            },
+            {
+              "copyId": "[\"[\\\"[\\\\\\\"p2\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"geometry-isolation-c00\\\\\\\",42]\\\",\\\"dr-world-808-g3\\\",\\\"mid\\\"]\",\"P7\"]",
+              "supportId": "P7",
+              "location": {
+                "slotId": "main",
+                "socketIndex": 1
+              }
+            }
+          ],
+          "slots": [
+            {
+              "slotId": "main",
+              "activeId": "A1",
+              "level": 1
+            },
+            {
+              "slotId": "sub1",
+              "activeId": "A5",
+              "level": 1
+            },
+            {
+              "slotId": "sub2",
+              "activeId": null,
+              "level": 1
+            }
+          ],
+          "shards": 0
+        },
+        "pending": {
+          "runId": "[\"p2\",\"dr-world-808-g3\",1,0,\"geometry-isolation-c00\",42]",
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "kind": "boss",
+          "claimId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"boss\"]",
+          "offers": [
+            "P9",
+            "P4",
+            "A7"
+          ]
+        },
+        "receipts": {}
+      },
+      "resources": {
+        "hp": 100,
+        "maxHP": 100,
+        "charge": 100,
+        "reuseReadyTick": 8491,
+        "hot": null,
+        "ward": null,
+        "protection": null,
+        "auxReady": [
+          8491,
+          8491
+        ],
+        "dashCharges": 2
+      }
+    },
+    "claim": {
+      "claimId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"boss\"]",
+      "selectedId": "A7",
+      "resultBuildRev": 3
+    },
+    "equipped": [
+      {
+        "slotId": "main",
+        "activeId": "A1",
+        "level": 1
+      },
+      {
+        "slotId": "sub1",
+        "activeId": "A5",
+        "level": 1
+      },
+      {
+        "slotId": "sub2",
+        "activeId": "A7",
+        "level": 1
+      }
+    ],
+    "victory": "victory",
+    "startToken": "p1-session-1",
+    "finalToken": "p1-session-2",
+    "storage": {
+      "before": [
+        null,
+        null
+      ],
+      "after": [
+        null,
+        null
+      ],
+      "calls": [],
+      "errors": []
+    }
+  },
+  {
+    "mode": "dungeon-p1",
+    "phase": "playing",
+    "seed": 808,
+    "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+    "fixture": null,
+    "storage": {
+      "before": [
+        null,
+        null
+      ],
+      "after": [
+        null,
+        null
+      ],
+      "calls": [],
+      "errors": []
+    }
+  },
+  {
+    "mode": "dungeon-p3",
+    "phase": "playing",
+    "seed": 808,
+    "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+    "fixture": {
+      "targets": true,
+      "build": false,
+      "modifiers": [],
+      "progress": false,
+      "bossClear": false,
+      "checkpoint": "memory"
+    },
+    "storage": {
+      "before": [
+        null,
+        null
+      ],
+      "after": [
+        null,
+        null
+      ],
+      "calls": [],
+      "errors": []
+    }
+  },
+  {
+    "mode": "default",
+    "ready": true,
+    "storage": {
+      "before": [
+        null,
+        null
+      ],
+      "after": [
+        null,
+        null
+      ],
+      "calls": [
+        [
+          "getItem",
+          "cursebreak.save.v1"
+        ],
+        [
+          "getItem",
+          "cursebreak.pending.v2"
+        ]
+      ],
+      "errors": []
+    }
+  }
+]

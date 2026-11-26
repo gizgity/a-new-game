@@ -1,0 +1,440 @@
+{
+  "milestone": "DR-P1",
+  "revision": 1,
+  "date": "2026-11-17",
+  "status": "LOCKED",
+  "readiness": "SPEC_LOCKED_BY_USER",
+  "issues": [],
+  "approval": {
+    "quote": "Duyệt khóa DR-P1 rev1",
+    "date": "2026-11-17",
+    "source": "docs/dungeon-redesign/planning/locks/DR-P1_LOCK_APPROVAL_R1.json; Hội thoại task hiện tại; user xác nhận trực tiếp đúng hồ sơ DR-P1_LOCK revision1 sau bàn giao review. Không có permalink.",
+    "scope": "DR-P1_SPEC_LOCK_REVISION_1"
+  },
+  "task": "DR-P1-LOCK-01",
+  "scope": "World/camera/minimap/biome P1 memory-only fixture, exact design set; no combat/full expedition/save integration.",
+  "artifacts": [
+    {
+      "type": "SPEC",
+      "revision": 4,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P1_WORLD.md",
+      "sha256": "02e528e5e7be84640ba4be6e7eafb684aa3b7c21e376dd83bea874e6942e14d9",
+      "normalization": "lf"
+    },
+    {
+      "type": "SPEC",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P1_ATLAS_REFERENCE.md",
+      "sha256": "dad4de7efbd476f48127c637a96c9315ddedb095506c8dc2e5751f2cbc9f9e15",
+      "normalization": "lf"
+    },
+    {
+      "type": "SPEC",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P1_PLACEMENT_INPUT.md",
+      "sha256": "79c4dce9621529082313f923a71809004193e9a691f1163bc3c22a16fff49591",
+      "normalization": "lf"
+    },
+    {
+      "type": "SPEC",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P1_GENERATION_FEASIBILITY.md",
+      "sha256": "0bc78ee1b9236ed51e8f438b627be0ad6ed54019c72004eebe392e22c7f563e5",
+      "normalization": "lf"
+    },
+    {
+      "type": "SPEC",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P1_CAMERA_PROPOSAL.md",
+      "sha256": "759d26c990984330a234f9f38188c3ae061ef29537a4a5dacf04e9771c681bf4",
+      "normalization": "lf"
+    },
+    {
+      "type": "SPEC",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v7/C2_ADDENDUM_V7.md",
+      "sha256": "baf7a1fa8de5c14cf994c00c588bdac77026740b0deeb684b3d231145525272c",
+      "normalization": "lf"
+    },
+    {
+      "type": "SPEC",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/ENV_CONTRACT.md",
+      "sha256": "c74774bcd0297b257de7db1737d223f8654af6f6c5cbbd5917404d0d82b1450f",
+      "normalization": "lf"
+    },
+    {
+      "type": "SPEC",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/MINIMAP_CONTRACT.md",
+      "sha256": "f49eed1d32ab217c33d83ca697cb99217e1a92d100f0728774b0beee6c48d0f3",
+      "normalization": "lf"
+    },
+    {
+      "type": "TARGET",
+      "id": "DR-ENV-T01",
+      "version": "PACK-V1",
+      "revision": 1,
+      "approval": {
+        "quote": "oki duyệt",
+        "date": "2026-11-17",
+        "source": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/APPROVAL_V1.json; Hội thoại task hiện tại; user xác nhận ngay sau giải thích gallery/không gian né và scope ENV +MINIMAP PACKV1 design/visual. Không có permalink.",
+        "scope": "DESIGN_VISUAL_ONLY"
+      },
+      "contract": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/ENV_CONTRACT.md",
+      "approvalRecord": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/APPROVAL_V1.json",
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/manifest.json",
+      "sha256": "a9dfb0d8d717cfa876a94312f0e409f24bc2d1f8c442b70317fda01bb4a37e28",
+      "normalization": "lf"
+    },
+    {
+      "type": "TARGET",
+      "id": "DR-CAMERA-T01",
+      "version": "V7",
+      "revision": 7,
+      "approval": {
+        "quote": "Duyệt CAMERA-T01 V7 cùng C2rev1/Addendumrev1 — chỉ design/visual",
+        "date": "2026-11-16",
+        "source": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v7/APPROVAL_V7.json; Hội thoại task hiện tại, user xác nhận trực tiếp sau review CAMERA-T01 V7; không có permalink.",
+        "scope": "DESIGN_VISUAL_ONLY"
+      },
+      "approvalRecord": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v7/APPROVAL_V7.json",
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v7/manifest-v7.json",
+      "sha256": "7c275e42f1ec531c761691a36d4e3ecd6da22df16426cd3188d2504f64cc6636",
+      "normalization": "lf"
+    },
+    {
+      "type": "TARGET",
+      "id": "DR-MINIMAP-T01",
+      "version": "PACK-V1",
+      "revision": 1,
+      "approval": {
+        "quote": "oki duyệt",
+        "date": "2026-11-17",
+        "source": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/APPROVAL_V1.json; Hội thoại task hiện tại; user xác nhận ngay sau giải thích gallery/không gian né và scope ENV +MINIMAP PACKV1 design/visual. Không có permalink.",
+        "scope": "DESIGN_VISUAL_ONLY"
+      },
+      "contract": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/MINIMAP_CONTRACT.md",
+      "approvalRecord": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/APPROVAL_V1.json",
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/manifest.json",
+      "sha256": "a9dfb0d8d717cfa876a94312f0e409f24bc2d1f8c442b70317fda01bb4a37e28",
+      "normalization": "lf"
+    },
+    {
+      "type": "APPROVAL",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/APPROVAL_V1.json",
+      "sha256": "a7716616e0e5308e490d89f1e7cfca3e6d9ab89c1be86989ebfe490a4d78f82c",
+      "normalization": "lf"
+    },
+    {
+      "type": "APPROVAL",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v7/APPROVAL_V7.json",
+      "sha256": "8f1589f64cf26ccb4344a990794565853b97a30ea93e55e6ed167d91fe30fa0d",
+      "normalization": "lf"
+    },
+    {
+      "type": "PLAN",
+      "revision": 18,
+      "path": "docs/dungeon-redesign/planning/DR-P1_PLAN_R18_LOCK_SNAPSHOT.md",
+      "sha256": "5949d38d152478c206c85d7019f43bdc91e40eacc4adf2c25b05495412a91e73",
+      "normalization": "lf"
+    },
+    {
+      "type": "REVIEW",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/locks/DR-P1_LOCK_REVIEW.md",
+      "sha256": "15fc53b3ce31f5da18b2068a58f12fbb415264bcf60287c915e93d8188285bd8",
+      "normalization": "lf"
+    },
+    {
+      "type": "BASELINE",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/REVIEW_V1.md",
+      "sha256": "a3042a3fa81d5bd32ef2b4fc222a4296d6ed3ab4b66c3bdd5b5158255f544154",
+      "normalization": "lf"
+    },
+    {
+      "type": "BASELINE",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/DR-P0_PLAN.md",
+      "sha256": "785809404d276b5753c1268506142d223d4bc875516bbec3d7e53a5525ceaf7a",
+      "normalization": "lf"
+    },
+    {
+      "type": "HISTORY",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P1_WORLD_R2_HISTORY.md",
+      "sha256": "2d58e8e1e0f40520d8877d3eb70e104aad5ae89f5c25b51daaa28285a5569740",
+      "normalization": "lf"
+    },
+    {
+      "type": "HISTORY",
+      "revision": 2,
+      "path": "docs/combat-v2/tasks/DR-P1-CONCEPT-02_R2_HISTORY.md",
+      "sha256": "28a8a4e41f4c41151f9bff744b36f8195f5f5a14b3723d534a733d8d7d59af5f",
+      "normalization": "lf"
+    },
+    {
+      "type": "EVIDENCE",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/evidence/DR-P1_SLOT_CATALOG.json",
+      "sha256": "48ea0d9ed204bdd5c632eaac34d096af7f221a7c185d620720e2697d0e56a983",
+      "normalization": "lf"
+    },
+    {
+      "type": "EVIDENCE",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/evidence/DR-P1_FEASIBILITY_LEDGER.json",
+      "sha256": "9195df59872588d91113a3fc6720b907b68977ec35c07a198dcae170bb083938",
+      "normalization": "lf"
+    },
+    {
+      "type": "EVIDENCE",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/evidence/DR-P1_MEMBER_COORDINATES.csv",
+      "sha256": "22b88001bc0ee7467e6ee4cae62a56bea5c1279c57bc7244a68be01cd1f8c639",
+      "normalization": "bytes"
+    },
+    {
+      "type": "EVIDENCE",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/evidence/DR-P1_FEASIBILITY_AUDIT.json",
+      "sha256": "f2d15c526c57eefa025b7e0267c1e30769da1e5077d35690ff1aff020f078e09",
+      "normalization": "lf"
+    },
+    {
+      "type": "AUDIT",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/locks/DR-P1_LOCK_AUDIT.json",
+      "sha256": "9856ef80a4762dfa7f719a723254572cbcbe766eb9962c0712acfbc2051e92b6",
+      "normalization": "lf"
+    }
+  ],
+  "precedence": [
+    "R01–R12 baseline unchanged; user scoped approvals and lock exact design deltas",
+    "S1rev4 remains base; G2rev1§2 supersedes specified G1 generation/placement and placementrev2 legacy construction",
+    "C2rev1 plus Addendumrev1 supersede S1 uniform camera/lane fallback within APPROVAL_V7 scope",
+    "ENV/MINIMAP contractsrev1 finalize corresponding target details within APPROVAL_V1 scope; historical pending labels do not revoke approval"
+  ],
+  "historicalEvidenceResolution": {
+    "manifest": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v2/manifest-v2.json",
+    "field": "card",
+    "originalPath": "docs/combat-v2/tasks/DR-P1-CONCEPT-02.md",
+    "expectedSha256": "28a8a4e41f4c41151f9bff744b36f8195f5f5a14b3723d534a733d8d7d59af5f",
+    "normalization": "lf",
+    "resolvedSnapshot": {
+      "path": "docs/combat-v2/tasks/DR-P1-CONCEPT-02_R2_HISTORY.md",
+      "sha256": "28a8a4e41f4c41151f9bff744b36f8195f5f5a14b3723d534a733d8d7d59af5f",
+      "normalization": "lf"
+    },
+    "reason": "Historical cardrev2 now archived; live cardrev7 intentionally differs. Preserve original approved manifests; no target/design change and no general path/hash waiver."
+  },
+  "ticketBindings": [
+    {
+      "id": "DR-P1-PLAN-01",
+      "file": "docs/dungeon-redesign/planning/tickets/DR-P1-PLAN-01.md",
+      "revision": 3,
+      "kind": "PLAN",
+      "statusAtReview": "DONE — DOCS MIGRATION C10; approval rev2 giữ lịch sử riêng",
+      "dependsOn": []
+    },
+    {
+      "id": "DR-P1-SPEC-01",
+      "file": "docs/dungeon-redesign/planning/tickets/DR-P1-SPEC-01.md",
+      "revision": 6,
+      "kind": "SPEC",
+      "statusAtReview": "DONE — PROVISIONAL PLANNING CONCLUSION",
+      "dependsOn": [
+        "DR-P1-PLAN-01"
+      ]
+    },
+    {
+      "id": "DR-P1-SPEC-02",
+      "file": "docs/dungeon-redesign/planning/tickets/DR-P1-SPEC-02.md",
+      "revision": 3,
+      "kind": "SPEC",
+      "statusAtReview": "DONE",
+      "dependsOn": [
+        "DR-P1-PLAN-01"
+      ]
+    },
+    {
+      "id": "DR-P1-SPEC-03",
+      "file": "docs/dungeon-redesign/planning/tickets/DR-P1-SPEC-03.md",
+      "revision": 3,
+      "kind": "SPEC",
+      "statusAtReview": "DONE",
+      "dependsOn": [
+        "DR-P1-SPEC-01",
+        "DR-P1-SPEC-02"
+      ]
+    },
+    {
+      "id": "DR-P1-CONCEPT-01",
+      "file": "docs/dungeon-redesign/planning/tickets/DR-P1-CONCEPT-01.md",
+      "revision": 8,
+      "kind": "CONCEPT",
+      "statusAtReview": "ACCEPTED",
+      "dependsOn": [
+        "DR-P1-SPEC-03",
+        "DR-P1-CONCEPT-02"
+      ]
+    },
+    {
+      "id": "DR-P1-CONCEPT-02",
+      "file": "docs/dungeon-redesign/planning/tickets/DR-P1-CONCEPT-02.md",
+      "revision": 13,
+      "kind": "CONCEPT",
+      "statusAtReview": "ACCEPTED",
+      "dependsOn": [
+        "DR-P1-PLAN-01"
+      ]
+    },
+    {
+      "id": "DR-P1-CONCEPT-03",
+      "file": "docs/dungeon-redesign/planning/tickets/DR-P1-CONCEPT-03.md",
+      "revision": 7,
+      "kind": "CONCEPT",
+      "statusAtReview": "ACCEPTED",
+      "dependsOn": [
+        "DR-P1-CONCEPT-02",
+        "DR-P1-SPEC-03"
+      ]
+    },
+    {
+      "id": "DR-P1-ART-01",
+      "file": "docs/dungeon-redesign/planning/tickets/DR-P1-ART-01.md",
+      "revision": 6,
+      "kind": "ART",
+      "statusAtReview": "PLANNED",
+      "dependsOn": [
+        "DR-P1-CONCEPT-01"
+      ]
+    },
+    {
+      "id": "DR-P1-CODE-01",
+      "file": "docs/dungeon-redesign/planning/tickets/DR-P1-CODE-01.md",
+      "revision": 6,
+      "kind": "CODE",
+      "statusAtReview": "PLANNED",
+      "dependsOn": [
+        "DR-P1-SPEC-03"
+      ]
+    },
+    {
+      "id": "DR-P1-CODE-02",
+      "file": "docs/dungeon-redesign/planning/tickets/DR-P1-CODE-02.md",
+      "revision": 6,
+      "kind": "CODE",
+      "statusAtReview": "PLANNED",
+      "dependsOn": [
+        "DR-P1-CODE-01"
+      ]
+    },
+    {
+      "id": "DR-P1-CODE-03",
+      "file": "docs/dungeon-redesign/planning/tickets/DR-P1-CODE-03.md",
+      "revision": 6,
+      "kind": "CODE",
+      "statusAtReview": "PLANNED",
+      "dependsOn": [
+        "DR-P1-CODE-01",
+        "DR-P1-CONCEPT-02"
+      ]
+    },
+    {
+      "id": "DR-P1-CODE-04",
+      "file": "docs/dungeon-redesign/planning/tickets/DR-P1-CODE-04.md",
+      "revision": 6,
+      "kind": "CODE",
+      "statusAtReview": "PLANNED",
+      "dependsOn": [
+        "DR-P1-CODE-01",
+        "DR-P1-CODE-02"
+      ]
+    },
+    {
+      "id": "DR-P1-CODE-05",
+      "file": "docs/dungeon-redesign/planning/tickets/DR-P1-CODE-05.md",
+      "revision": 6,
+      "kind": "CODE",
+      "statusAtReview": "PLANNED",
+      "dependsOn": [
+        "DR-P1-CODE-03",
+        "DR-P1-CODE-04",
+        "DR-P1-CONCEPT-03"
+      ]
+    },
+    {
+      "id": "DR-P1-CODE-06",
+      "file": "docs/dungeon-redesign/planning/tickets/DR-P1-CODE-06.md",
+      "revision": 6,
+      "kind": "CODE",
+      "statusAtReview": "PLANNED",
+      "dependsOn": [
+        "DR-P1-CODE-01",
+        "DR-P1-CODE-02",
+        "DR-P1-CODE-03",
+        "DR-P1-CODE-04",
+        "DR-P1-ART-01"
+      ]
+    },
+    {
+      "id": "DR-P1-CODE-07",
+      "file": "docs/dungeon-redesign/planning/tickets/DR-P1-CODE-07.md",
+      "revision": 6,
+      "kind": "CODE",
+      "statusAtReview": "PLANNED",
+      "dependsOn": [
+        "DR-P1-CODE-01",
+        "DR-P1-CODE-02",
+        "DR-P1-CODE-03",
+        "DR-P1-CODE-04",
+        "DR-P1-CODE-05",
+        "DR-P1-CODE-06"
+      ]
+    },
+    {
+      "id": "DR-P1-VERIFY-01",
+      "file": "docs/dungeon-redesign/planning/tickets/DR-P1-VERIFY-01.md",
+      "revision": 7,
+      "kind": "VERIFY",
+      "statusAtReview": "PLANNED",
+      "dependsOn": [
+        "DR-P1-CODE-07"
+      ]
+    },
+    {
+      "id": "DR-P1-VERIFY-02",
+      "file": "docs/dungeon-redesign/planning/tickets/DR-P1-VERIFY-02.md",
+      "revision": 7,
+      "kind": "VERIFY",
+      "statusAtReview": "PLANNED",
+      "dependsOn": [
+        "DR-P1-CODE-07",
+        "DR-P1-VERIFY-01",
+        "DR-P1-ART-01"
+      ]
+    }
+  ],
+  "ticketBindingPolicy": "Ticket status/results/live plan/progress/handoff remain mutable workflow metadata. Immutable plan snapshot and exact SPEC/TARGET artifacts bind design. Updating workflow metadata never authorizes contract/scope changes.",
+  "retainedReviewConcern": "Enough space to dodge must be validated in actual combat P2/P4/P6. Baseline pocket18D/corridor6D/Boss22D is for implementation, not geometry-density/combat acceptance. Changes need delta/impact/affected STALE/revalidation and user approval.",
+  "productionAuthorization": true,
+  "executionPolicy": "Only after user locks this exact revision: one next-assigned ART/CODE/VERIFY with valid lock, deps, source re-audit and A-H2 execution card. No auto child/full-milestone execution from prepare_lock.",
+  "acceptance": null,
+  "runtime": "NOT_CHECKED",
+  "source": "User $dungeon-planning next2026-11-17; selector prepare_lock. All existing visual approvals preserved, no new spec approval inferred.",
+  "approvalRecord": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P1_LOCK_APPROVAL_R1.json",
+    "sha256": "9e6cd77fbd7b56d4a22d5d54d2cdd51a91fafa817914cfd740a84abaebcf3488",
+    "normalization": "lf"
+  },
+  "reviewedDraft": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P1_LOCK_R1_DRAFT.json",
+    "sha256": "27182d18404c435a024e2b4c9472d3befc5a35864a98bfed07e984b6e51d2b15",
+    "normalization": "lf"
+  },
+  "productionAuthorizationScope": "Chỉ ART/CODE/VERIFY P1 được next giao riêng, deps đủ và A-H2/source re-audit đúng executionPolicy. Không child execution trong lượt ghi nhận approval."
+}

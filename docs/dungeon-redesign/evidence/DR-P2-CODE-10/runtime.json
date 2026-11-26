@@ -1,0 +1,1146 @@
+{
+  "baseline": {
+    "frames": 6043,
+    "sha256": "f3c20710dcb974ae801a34aaf67dcab7f2589e6f7b7ffe3a44230f78c0a4834e",
+    "status": "victory",
+    "gate": "cleared",
+    "cueCounts": {},
+    "boundaries": []
+  },
+  "candidate": {
+    "frames": 6043,
+    "sha256": "f3c20710dcb974ae801a34aaf67dcab7f2589e6f7b7ffe3a44230f78c0a4834e",
+    "status": "victory",
+    "gate": "cleared",
+    "cueCounts": {
+      "blast": 14,
+      "blade": 143,
+      "cut": 140,
+      "hurt": 67
+    },
+    "boundaries": [
+      {
+        "tick": 4625,
+        "entry": true,
+        "verdict": false,
+        "cues": []
+      },
+      {
+        "tick": 6042,
+        "entry": false,
+        "verdict": true,
+        "cues": []
+      }
+    ]
+  },
+  "cases": {
+    "A1-hut-A5-trong": [
+      {
+        "tick": 6,
+        "cues": [
+          "blade"
+        ],
+        "hits": [],
+        "endings": [],
+        "totemActive": false
+      },
+      {
+        "tick": 24,
+        "cues": [
+          "blast"
+        ],
+        "hits": [],
+        "endings": [],
+        "totemActive": false
+      }
+    ],
+    "A1-trung-A5-bay": [
+      {
+        "tick": 6,
+        "cues": [
+          "blade",
+          "cut"
+        ],
+        "hits": [
+          {
+            "source": "A1",
+            "damage": 80,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 1,
+            "emission": 0,
+            "echo": false
+          },
+          {
+            "source": "A1",
+            "damage": 80,
+            "absorbed": 0,
+            "target": 2,
+            "cast": 1,
+            "emission": 0,
+            "echo": false
+          },
+          {
+            "source": "A1",
+            "damage": 80,
+            "absorbed": 0,
+            "target": 3,
+            "cast": 1,
+            "emission": 0,
+            "echo": false
+          }
+        ],
+        "endings": [],
+        "totemActive": false
+      },
+      {
+        "tick": 24,
+        "cues": [
+          "blast"
+        ],
+        "hits": [
+          {
+            "source": "A5",
+            "damage": 240,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 2,
+            "emission": 0,
+            "echo": false
+          },
+          {
+            "source": "A5",
+            "damage": 240,
+            "absorbed": 0,
+            "target": 2,
+            "cast": 2,
+            "emission": 0,
+            "echo": false
+          },
+          {
+            "source": "A5",
+            "damage": 240,
+            "absorbed": 0,
+            "target": 3,
+            "cast": 2,
+            "emission": 0,
+            "echo": false
+          }
+        ],
+        "endings": [],
+        "totemActive": false
+      },
+      {
+        "tick": 35,
+        "cues": [],
+        "hits": [
+          {
+            "source": "A5",
+            "damage": 96,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 2,
+            "emission": 0,
+            "echo": true
+          },
+          {
+            "source": "A5",
+            "damage": 96,
+            "absorbed": 0,
+            "target": 2,
+            "cast": 2,
+            "emission": 0,
+            "echo": true
+          },
+          {
+            "source": "A5",
+            "damage": 96,
+            "absorbed": 0,
+            "target": 3,
+            "cast": 2,
+            "emission": 0,
+            "echo": true
+          }
+        ],
+        "endings": [],
+        "totemActive": false
+      }
+    ],
+    "A2-xuyen": [
+      {
+        "tick": 3,
+        "cues": [
+          "bolt"
+        ],
+        "hits": [],
+        "endings": [],
+        "totemActive": false
+      },
+      {
+        "tick": 7,
+        "cues": [
+          "stick"
+        ],
+        "hits": [
+          {
+            "source": "A2",
+            "damage": 75,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 1,
+            "emission": 0,
+            "echo": false
+          }
+        ],
+        "endings": [],
+        "totemActive": false
+      },
+      {
+        "tick": 12,
+        "cues": [],
+        "hits": [
+          {
+            "source": "A2",
+            "damage": 75,
+            "absorbed": 0,
+            "target": 2,
+            "cast": 1,
+            "emission": 0,
+            "echo": false
+          }
+        ],
+        "endings": [
+          "hit"
+        ],
+        "totemActive": false
+      }
+    ],
+    "A2-tuong-hoac-het-tam": [
+      {
+        "tick": 3,
+        "cues": [
+          "bolt"
+        ],
+        "hits": [],
+        "endings": [],
+        "totemActive": false
+      },
+      {
+        "tick": 38,
+        "cues": [],
+        "hits": [],
+        "endings": [
+          "range"
+        ],
+        "totemActive": false
+      }
+    ],
+    "A3-va-A6-nhieu-nhip": [
+      {
+        "tick": 5,
+        "cues": [
+          "pulse",
+          "stone"
+        ],
+        "hits": [
+          {
+            "source": "A3",
+            "damage": 60,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 1,
+            "emission": 0,
+            "echo": false
+          },
+          {
+            "source": "A3",
+            "damage": 60,
+            "absorbed": 0,
+            "target": 2,
+            "cast": 1,
+            "emission": 0,
+            "echo": false
+          },
+          {
+            "source": "A3",
+            "damage": 60,
+            "absorbed": 0,
+            "target": 3,
+            "cast": 1,
+            "emission": 0,
+            "echo": false
+          }
+        ],
+        "endings": [],
+        "totemActive": false
+      },
+      {
+        "tick": 29,
+        "cues": [
+          "field"
+        ],
+        "hits": [],
+        "endings": [],
+        "totemActive": false
+      },
+      {
+        "tick": 59,
+        "cues": [
+          "fieldHit"
+        ],
+        "hits": [
+          {
+            "source": "A6",
+            "damage": 8,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 2,
+            "emission": 1,
+            "echo": false
+          },
+          {
+            "source": "A6",
+            "damage": 8,
+            "absorbed": 0,
+            "target": 2,
+            "cast": 2,
+            "emission": 1,
+            "echo": false
+          },
+          {
+            "source": "A6",
+            "damage": 8,
+            "absorbed": 0,
+            "target": 3,
+            "cast": 2,
+            "emission": 1,
+            "echo": false
+          }
+        ],
+        "endings": [],
+        "totemActive": false
+      },
+      {
+        "tick": 89,
+        "cues": [],
+        "hits": [
+          {
+            "source": "A6",
+            "damage": 8,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 2,
+            "emission": 2,
+            "echo": false
+          },
+          {
+            "source": "A6",
+            "damage": 8,
+            "absorbed": 0,
+            "target": 2,
+            "cast": 2,
+            "emission": 2,
+            "echo": false
+          },
+          {
+            "source": "A6",
+            "damage": 8,
+            "absorbed": 0,
+            "target": 3,
+            "cast": 2,
+            "emission": 2,
+            "echo": false
+          }
+        ],
+        "endings": [],
+        "totemActive": false
+      },
+      {
+        "tick": 119,
+        "cues": [],
+        "hits": [
+          {
+            "source": "A6",
+            "damage": 8,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 2,
+            "emission": 3,
+            "echo": false
+          },
+          {
+            "source": "A6",
+            "damage": 8,
+            "absorbed": 0,
+            "target": 2,
+            "cast": 2,
+            "emission": 3,
+            "echo": false
+          },
+          {
+            "source": "A6",
+            "damage": 8,
+            "absorbed": 0,
+            "target": 3,
+            "cast": 2,
+            "emission": 3,
+            "echo": false
+          }
+        ],
+        "endings": [],
+        "totemActive": false
+      },
+      {
+        "tick": 149,
+        "cues": [],
+        "hits": [
+          {
+            "source": "A6",
+            "damage": 8,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 2,
+            "emission": 4,
+            "echo": false
+          },
+          {
+            "source": "A6",
+            "damage": 8,
+            "absorbed": 0,
+            "target": 2,
+            "cast": 2,
+            "emission": 4,
+            "echo": false
+          },
+          {
+            "source": "A6",
+            "damage": 8,
+            "absorbed": 0,
+            "target": 3,
+            "cast": 2,
+            "emission": 4,
+            "echo": false
+          }
+        ],
+        "endings": [],
+        "totemActive": false
+      },
+      {
+        "tick": 179,
+        "cues": [],
+        "hits": [
+          {
+            "source": "A6",
+            "damage": 8,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 2,
+            "emission": 5,
+            "echo": false
+          },
+          {
+            "source": "A6",
+            "damage": 8,
+            "absorbed": 0,
+            "target": 2,
+            "cast": 2,
+            "emission": 5,
+            "echo": false
+          },
+          {
+            "source": "A6",
+            "damage": 8,
+            "absorbed": 0,
+            "target": 3,
+            "cast": 2,
+            "emission": 5,
+            "echo": false
+          }
+        ],
+        "endings": [],
+        "totemActive": false
+      },
+      {
+        "tick": 209,
+        "cues": [],
+        "hits": [
+          {
+            "source": "A6",
+            "damage": 8,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 2,
+            "emission": 6,
+            "echo": false
+          },
+          {
+            "source": "A6",
+            "damage": 8,
+            "absorbed": 0,
+            "target": 2,
+            "cast": 2,
+            "emission": 6,
+            "echo": false
+          },
+          {
+            "source": "A6",
+            "damage": 8,
+            "absorbed": 0,
+            "target": 3,
+            "cast": 2,
+            "emission": 6,
+            "echo": false
+          }
+        ],
+        "endings": [],
+        "totemActive": false
+      },
+      {
+        "tick": 239,
+        "cues": [],
+        "hits": [
+          {
+            "source": "A6",
+            "damage": 8,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 2,
+            "emission": 7,
+            "echo": false
+          },
+          {
+            "source": "A6",
+            "damage": 8,
+            "absorbed": 0,
+            "target": 2,
+            "cast": 2,
+            "emission": 7,
+            "echo": false
+          },
+          {
+            "source": "A6",
+            "damage": 8,
+            "absorbed": 0,
+            "target": 3,
+            "cast": 2,
+            "emission": 7,
+            "echo": false
+          }
+        ],
+        "endings": [],
+        "totemActive": false
+      },
+      {
+        "tick": 269,
+        "cues": [],
+        "hits": [
+          {
+            "source": "A6",
+            "damage": 8,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 2,
+            "emission": 8,
+            "echo": false
+          },
+          {
+            "source": "A6",
+            "damage": 8,
+            "absorbed": 0,
+            "target": 2,
+            "cast": 2,
+            "emission": 8,
+            "echo": false
+          },
+          {
+            "source": "A6",
+            "damage": 8,
+            "absorbed": 0,
+            "target": 3,
+            "cast": 2,
+            "emission": 8,
+            "echo": false
+          }
+        ],
+        "endings": [],
+        "totemActive": false
+      }
+    ],
+    "A4-tha-som-va-nhieu-nhip": [
+      {
+        "tick": 22,
+        "cues": [
+          "ray"
+        ],
+        "hits": [],
+        "endings": [],
+        "totemActive": false
+      },
+      {
+        "tick": 28,
+        "cues": [
+          "spark"
+        ],
+        "hits": [
+          {
+            "source": "A4",
+            "damage": 16,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 2,
+            "emission": 28,
+            "echo": false
+          },
+          {
+            "source": "A4",
+            "damage": 16,
+            "absorbed": 0,
+            "target": 2,
+            "cast": 2,
+            "emission": 28,
+            "echo": false
+          },
+          {
+            "source": "A4",
+            "damage": 16,
+            "absorbed": 0,
+            "target": 3,
+            "cast": 2,
+            "emission": 28,
+            "echo": false
+          }
+        ],
+        "endings": [],
+        "totemActive": false
+      },
+      {
+        "tick": 34,
+        "cues": [],
+        "hits": [
+          {
+            "source": "A4",
+            "damage": 16,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 2,
+            "emission": 34,
+            "echo": false
+          },
+          {
+            "source": "A4",
+            "damage": 16,
+            "absorbed": 0,
+            "target": 2,
+            "cast": 2,
+            "emission": 34,
+            "echo": false
+          },
+          {
+            "source": "A4",
+            "damage": 16,
+            "absorbed": 0,
+            "target": 3,
+            "cast": 2,
+            "emission": 34,
+            "echo": false
+          }
+        ],
+        "endings": [],
+        "totemActive": false
+      },
+      {
+        "tick": 40,
+        "cues": [],
+        "hits": [
+          {
+            "source": "A4",
+            "damage": 16,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 2,
+            "emission": 40,
+            "echo": false
+          },
+          {
+            "source": "A4",
+            "damage": 16,
+            "absorbed": 0,
+            "target": 2,
+            "cast": 2,
+            "emission": 40,
+            "echo": false
+          },
+          {
+            "source": "A4",
+            "damage": 16,
+            "absorbed": 0,
+            "target": 3,
+            "cast": 2,
+            "emission": 40,
+            "echo": false
+          }
+        ],
+        "endings": [],
+        "totemActive": false
+      },
+      {
+        "tick": 46,
+        "cues": [],
+        "hits": [
+          {
+            "source": "A4",
+            "damage": 16,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 2,
+            "emission": 46,
+            "echo": false
+          },
+          {
+            "source": "A4",
+            "damage": 16,
+            "absorbed": 0,
+            "target": 2,
+            "cast": 2,
+            "emission": 46,
+            "echo": false
+          },
+          {
+            "source": "A4",
+            "damage": 16,
+            "absorbed": 0,
+            "target": 3,
+            "cast": 2,
+            "emission": 46,
+            "echo": false
+          }
+        ],
+        "endings": [],
+        "totemActive": false
+      },
+      {
+        "tick": 52,
+        "cues": [],
+        "hits": [
+          {
+            "source": "A4",
+            "damage": 16,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 2,
+            "emission": 52,
+            "echo": false
+          },
+          {
+            "source": "A4",
+            "damage": 16,
+            "absorbed": 0,
+            "target": 2,
+            "cast": 2,
+            "emission": 52,
+            "echo": false
+          },
+          {
+            "source": "A4",
+            "damage": 16,
+            "absorbed": 0,
+            "target": 3,
+            "cast": 2,
+            "emission": 52,
+            "echo": false
+          }
+        ],
+        "endings": [],
+        "totemActive": false
+      }
+    ],
+    "A8-het-han-cung-tick-ban": [
+      {
+        "tick": 15,
+        "cues": [
+          "plant"
+        ],
+        "hits": [],
+        "endings": [],
+        "totemActive": true
+      },
+      {
+        "tick": 45,
+        "cues": [
+          "turret"
+        ],
+        "hits": [],
+        "endings": [],
+        "totemActive": true
+      },
+      {
+        "tick": 46,
+        "cues": [
+          "turretHit"
+        ],
+        "hits": [
+          {
+            "source": "A8",
+            "damage": 35,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 1,
+            "emission": 1,
+            "echo": false
+          }
+        ],
+        "endings": [
+          "hit"
+        ],
+        "totemActive": true
+      },
+      {
+        "tick": 75,
+        "cues": [
+          "turret"
+        ],
+        "hits": [],
+        "endings": [],
+        "totemActive": true
+      },
+      {
+        "tick": 76,
+        "cues": [
+          "turretHit"
+        ],
+        "hits": [
+          {
+            "source": "A8",
+            "damage": 35,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 1,
+            "emission": 2,
+            "echo": false
+          }
+        ],
+        "endings": [
+          "hit"
+        ],
+        "totemActive": true
+      },
+      {
+        "tick": 105,
+        "cues": [
+          "turret"
+        ],
+        "hits": [],
+        "endings": [],
+        "totemActive": true
+      },
+      {
+        "tick": 106,
+        "cues": [
+          "turretHit"
+        ],
+        "hits": [
+          {
+            "source": "A8",
+            "damage": 35,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 1,
+            "emission": 3,
+            "echo": false
+          }
+        ],
+        "endings": [
+          "hit"
+        ],
+        "totemActive": true
+      },
+      {
+        "tick": 135,
+        "cues": [
+          "turret"
+        ],
+        "hits": [],
+        "endings": [],
+        "totemActive": true
+      },
+      {
+        "tick": 136,
+        "cues": [
+          "turretHit"
+        ],
+        "hits": [
+          {
+            "source": "A8",
+            "damage": 35,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 1,
+            "emission": 4,
+            "echo": false
+          }
+        ],
+        "endings": [
+          "hit"
+        ],
+        "totemActive": true
+      },
+      {
+        "tick": 165,
+        "cues": [
+          "turret"
+        ],
+        "hits": [],
+        "endings": [],
+        "totemActive": true
+      },
+      {
+        "tick": 166,
+        "cues": [
+          "turretHit"
+        ],
+        "hits": [
+          {
+            "source": "A8",
+            "damage": 35,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 1,
+            "emission": 5,
+            "echo": false
+          }
+        ],
+        "endings": [
+          "hit"
+        ],
+        "totemActive": true
+      },
+      {
+        "tick": 195,
+        "cues": [
+          "turret"
+        ],
+        "hits": [],
+        "endings": [],
+        "totemActive": true
+      },
+      {
+        "tick": 196,
+        "cues": [
+          "turretHit"
+        ],
+        "hits": [
+          {
+            "source": "A8",
+            "damage": 35,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 1,
+            "emission": 6,
+            "echo": false
+          }
+        ],
+        "endings": [
+          "hit"
+        ],
+        "totemActive": true
+      },
+      {
+        "tick": 225,
+        "cues": [
+          "turret"
+        ],
+        "hits": [],
+        "endings": [],
+        "totemActive": true
+      },
+      {
+        "tick": 226,
+        "cues": [
+          "turretHit"
+        ],
+        "hits": [
+          {
+            "source": "A8",
+            "damage": 35,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 1,
+            "emission": 7,
+            "echo": false
+          }
+        ],
+        "endings": [
+          "hit"
+        ],
+        "totemActive": true
+      },
+      {
+        "tick": 255,
+        "cues": [
+          "turret"
+        ],
+        "hits": [],
+        "endings": [],
+        "totemActive": true
+      },
+      {
+        "tick": 256,
+        "cues": [
+          "turretHit"
+        ],
+        "hits": [
+          {
+            "source": "A8",
+            "damage": 35,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 1,
+            "emission": 8,
+            "echo": false
+          }
+        ],
+        "endings": [
+          "hit"
+        ],
+        "totemActive": true
+      },
+      {
+        "tick": 285,
+        "cues": [
+          "turret"
+        ],
+        "hits": [],
+        "endings": [],
+        "totemActive": true
+      },
+      {
+        "tick": 286,
+        "cues": [
+          "turretHit"
+        ],
+        "hits": [
+          {
+            "source": "A8",
+            "damage": 35,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 1,
+            "emission": 9,
+            "echo": false
+          }
+        ],
+        "endings": [
+          "hit"
+        ],
+        "totemActive": true
+      },
+      {
+        "tick": 315,
+        "cues": [
+          "turret"
+        ],
+        "hits": [],
+        "endings": [],
+        "totemActive": false
+      },
+      {
+        "tick": 316,
+        "cues": [
+          "turretHit"
+        ],
+        "hits": [
+          {
+            "source": "A8",
+            "damage": 35,
+            "absorbed": 0,
+            "target": 1,
+            "cast": 1,
+            "emission": 10,
+            "echo": false
+          }
+        ],
+        "endings": [
+          "hit"
+        ],
+        "totemActive": false
+      }
+    ],
+    "A8-thieu-dich": [
+      {
+        "tick": 15,
+        "cues": [
+          "plant"
+        ],
+        "hits": [],
+        "endings": [],
+        "totemActive": true
+      }
+    ],
+    "A7-hap-thu-tran-giap-bao-ho-defeat": [
+      {
+        "tick": 0,
+        "cues": [
+          "ward"
+        ],
+        "hits": [],
+        "endings": [],
+        "totemActive": false
+      },
+      {
+        "tick": 1,
+        "cues": [],
+        "hits": [
+          {
+            "source": "fixture",
+            "damage": 0,
+            "absorbed": 1,
+            "target": -1,
+            "cast": 2,
+            "emission": 0,
+            "echo": false
+          }
+        ],
+        "endings": [],
+        "totemActive": false
+      },
+      {
+        "tick": 43,
+        "cues": [
+          "hurt"
+        ],
+        "hits": [
+          {
+            "source": "fixture",
+            "damage": 11,
+            "absorbed": 29,
+            "target": -1,
+            "cast": 3,
+            "emission": 0,
+            "echo": false
+          }
+        ],
+        "endings": [],
+        "totemActive": false
+      },
+      {
+        "tick": 86,
+        "cues": [
+          "hurt"
+        ],
+        "hits": [
+          {
+            "source": "fixture",
+            "damage": 89,
+            "absorbed": 0,
+            "target": -1,
+            "cast": 5,
+            "emission": 0,
+            "echo": false
+          }
+        ],
+        "endings": [],
+        "totemActive": false
+      }
+    ]
+  }
+}

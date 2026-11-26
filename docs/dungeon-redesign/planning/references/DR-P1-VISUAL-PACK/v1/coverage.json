@@ -1,0 +1,166 @@
+{
+  "scope": "All missing P1 ENV+MINIMAP design images from user batch request, not production/gameplay",
+  "revision": 1,
+  "remainingImageGaps": [],
+  "items": [
+    {
+      "id": "ENV-01",
+      "need": "3standalone floor sources",
+      "evidence": [
+        "source/floor-1.png",
+        "source/floor-2.png",
+        "source/floor-3.png"
+      ],
+      "status": "DESIGN_ARTIFACTS_COMPLETE_PENDING_USER_VISUAL_APPROVAL"
+    },
+    {
+      "id": "ENV-02",
+      "need": "4authored orientations +registered geometry",
+      "evidence": [
+        "registered/ENV-02-N.png",
+        "registered/ENV-02-E.png",
+        "registered/ENV-02-S.png",
+        "registered/ENV-02-W.png"
+      ],
+      "status": "DESIGN_ARTIFACTS_COMPLETE_PENDING_USER_VISUAL_APPROVAL"
+    },
+    {
+      "id": "ENV-03",
+      "need": "4authored orientations +registered geometry",
+      "evidence": [
+        "registered/ENV-03-N.png",
+        "registered/ENV-03-E.png",
+        "registered/ENV-03-S.png",
+        "registered/ENV-03-W.png"
+      ],
+      "status": "DESIGN_ARTIFACTS_COMPLETE_PENDING_USER_VISUAL_APPROVAL"
+    },
+    {
+      "id": "ENV-04",
+      "need": "4authored orientations +registered geometry",
+      "evidence": [
+        "registered/ENV-04-N.png",
+        "registered/ENV-04-E.png",
+        "registered/ENV-04-S.png",
+        "registered/ENV-04-W.png"
+      ],
+      "status": "DESIGN_ARTIFACTS_COMPLETE_PENDING_USER_VISUAL_APPROVAL"
+    },
+    {
+      "id": "ENV-06",
+      "need": "4authored orientations +registered geometry",
+      "evidence": [
+        "registered/ENV-06-N.png",
+        "registered/ENV-06-E.png",
+        "registered/ENV-06-S.png",
+        "registered/ENV-06-W.png"
+      ],
+      "status": "DESIGN_ARTIFACTS_COMPLETE_PENDING_USER_VISUAL_APPROVAL"
+    },
+    {
+      "id": "ENV-05",
+      "need": "T/L/X/I flat joins; ground D4 projection contract",
+      "evidence": [
+        "registered/ENV-05-T.png",
+        "registered/ENV-05-L.png",
+        "registered/ENV-05-X.png",
+        "registered/ENV-05-I.png"
+      ],
+      "status": "DESIGN_ARTIFACTS_COMPLETE_PENDING_USER_VISUAL_APPROVAL"
+    },
+    {
+      "id": "ENV-07",
+      "need": "4entry orientations",
+      "evidence": [
+        "registered/ENV-07-N.png",
+        "registered/ENV-07-E.png",
+        "registered/ENV-07-S.png",
+        "registered/ENV-07-W.png"
+      ],
+      "status": "DESIGN_ARTIFACTS_COMPLETE_PENDING_USER_VISUAL_APPROVAL"
+    },
+    {
+      "id": "ENV-08",
+      "need": "4states ×4orientations/same192opening/G2context",
+      "evidence": [
+        "registered/ENV-08-locked-N.png",
+        "registered/ENV-08-open-N.png",
+        "registered/ENV-08-engaged-N.png",
+        "registered/ENV-08-cleared-N.png",
+        "registered/ENV-08-locked-E.png",
+        "registered/ENV-08-open-E.png",
+        "registered/ENV-08-engaged-E.png",
+        "registered/ENV-08-cleared-E.png",
+        "registered/ENV-08-locked-S.png",
+        "registered/ENV-08-open-S.png",
+        "registered/ENV-08-engaged-S.png",
+        "registered/ENV-08-cleared-S.png",
+        "registered/ENV-08-locked-W.png",
+        "registered/ENV-08-open-W.png",
+        "registered/ENV-08-engaged-W.png",
+        "registered/ENV-08-cleared-W.png"
+      ],
+      "status": "DESIGN_ARTIFACTS_COMPLETE_PENDING_USER_VISUAL_APPROVAL"
+    },
+    {
+      "id": "ENV-09",
+      "need": "3variant accents +shared/ink alpha/no fake floorplate",
+      "evidence": [
+        "registered/ENV-09-V1.png",
+        "registered/ENV-09-V2.png",
+        "registered/ENV-09-V3.png",
+        "registered/ENV-09-V4.png"
+      ],
+      "status": "DESIGN_ARTIFACTS_COMPLETE_PENDING_USER_VISUAL_APPROVAL"
+    },
+    {
+      "id": "ENV-10",
+      "need": "4backdrop edges/void semantics",
+      "evidence": [
+        "registered/ENV-10-N.png",
+        "registered/ENV-10-E.png",
+        "registered/ENV-10-S.png",
+        "registered/ENV-10-W.png"
+      ],
+      "status": "DESIGN_ARTIFACTS_COMPLETE_PENDING_USER_VISUAL_APPROVAL"
+    },
+    {
+      "id": "ENV-REG-01",
+      "need": "Guide/planes/pivots/footprint/fadecontract/nativeframes",
+      "evidence": [
+        "registration.json",
+        "registered/metadata.json",
+        "ENV_CONTRACT.md",
+        "overlays/metadata.json"
+      ],
+      "status": "DESIGN_ARTIFACTS_COMPLETE_PENDING_USER_VISUAL_APPROVAL"
+    },
+    {
+      "id": "ENV-ARCH-01",
+      "need": "3architectures beyond floor skins and3primaryseed bindings",
+      "evidence": [
+        "variant-bindings.json",
+        "source/architecture-1-c01.png",
+        "source/architecture-2.png",
+        "source/architecture-3.png",
+        "exports.json",
+        "runtime-composites/metadata.json"
+      ],
+      "status": "DESIGN_ARTIFACTS_COMPLETE_PENDING_USER_VISUAL_APPROVAL"
+    },
+    {
+      "id": "MINIMAP",
+      "need": "9states/2locales/nativeglyphs/fixedbounds/fullviewports",
+      "evidence": [
+        "minimap/state-board-vi.png",
+        "minimap/state-board-en.png",
+        "minimap/glyphs-and-bounds.png",
+        "minimap/states.json",
+        "MINIMAP_CONTRACT.md",
+        "exports.json"
+      ],
+      "status": "DESIGN_ARTIFACTS_COMPLETE_PENDING_USER_VISUAL_APPROVAL"
+    }
+  ],
+  "notIncluded": "Runtime implementation, milestone lock/visual approval/playtest; those remain separate gates."
+}

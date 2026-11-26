@@ -1,0 +1,5022 @@
+{
+  "ticket": "DR-P2-VERIFY-01",
+  "date": "2026-11-23",
+  "lockRevision": 1,
+  "baseCommit": "dc16744",
+  "test": {
+    "passed": 428,
+    "failed": 0,
+    "build": "PASS",
+    "typecheck": "PASS"
+  },
+  "worldDigest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+  "build": [
+    {
+      "path": "dist/index.html",
+      "bytes": 682,
+      "sha256": "d8bb993c3cf7387dafdf45dc81fdd7ecc5f42a8bcbb5d1869d5d8bd02fdd0a72"
+    },
+    {
+      "path": "dist/assets/dungeonActionFixture-BS3F68Of.js",
+      "bytes": 116454,
+      "sha256": "52d17c186f7513f45453b0d314d80aa5a7097734bbee41a9f386c75b77f15866"
+    },
+    {
+      "path": "dist/assets/dungeonFixture-CgO4FTlq.js",
+      "bytes": 55004,
+      "sha256": "7169ebba896230b4222dc57b824a9c46e056d73c5092e46b666b37fa69509d69"
+    },
+    {
+      "path": "dist/assets/p2View-H1Oc-7Mj.js",
+      "bytes": 43046,
+      "sha256": "96989b92eb73b84ea6ac8a7eb2bde403410177b472e72ac3e93f000ef9100d45"
+    },
+    {
+      "path": "dist/assets/dungeon/p2/pack-actors-v1.png",
+      "bytes": 2676899,
+      "sha256": "a93623a0608fc3ea14083a1694bcc296edb9340f7f3b8c0a07ae1ae505014f09"
+    },
+    {
+      "path": "dist/assets/dungeon/p2/chain-warden-v1.png",
+      "bytes": 724687,
+      "sha256": "ed268a849e32e50889248713cccfdf253e904a93bf4a5cf653fee51ca23a0987"
+    },
+    {
+      "path": "dist/assets/dungeon/p2/petrified-button-v1.webp",
+      "bytes": 22278,
+      "sha256": "34684cd5e3b3539bfd3ecef306063e0637b86c66412fa49a3a3dd025193eeb00"
+    }
+  ],
+  "runs": {
+    "starter": {
+      "seed": 808,
+      "rewardSeed": 42,
+      "diagnostic": false,
+      "identity": {
+        "worldSpecVersion": 1,
+        "generatorVersion": 3,
+        "mapSeed": 808,
+        "nodeId": "dr-world-808-g3",
+        "depth": 1,
+        "ascension": 0,
+        "modifierSnapshotId": "geometry-isolation-c00"
+      },
+      "mods": [],
+      "entryBuild": {
+        "buildRev": 0,
+        "ownedActives": [
+          "A1",
+          "A5"
+        ],
+        "copies": [
+          {
+            "copyId": "[\"[\\\"[\\\\\\\"p2\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"geometry-isolation-c00\\\\\\\",42]\\\",\\\"starter\\\"]\",\"P9\"]",
+            "supportId": "P9",
+            "location": {
+              "slotId": "main",
+              "socketIndex": 0
+            }
+          }
+        ],
+        "slots": [
+          {
+            "slotId": "main",
+            "activeId": "A1",
+            "level": 1
+          },
+          {
+            "slotId": "sub1",
+            "activeId": "A5",
+            "level": 1
+          },
+          {
+            "slotId": "sub2",
+            "activeId": null,
+            "level": 1
+          }
+        ],
+        "shards": 0
+      },
+      "frames": 5049,
+      "draft": 1355,
+      "opening": 3631,
+      "maxActiveWithin240": 70,
+      "peakTick": 239,
+      "flasks": [
+        {
+          "tick": 364,
+          "hp": 95.4,
+          "charge": 60
+        },
+        {
+          "tick": 744,
+          "hp": 96.7,
+          "charge": 60
+        },
+        {
+          "tick": 1105,
+          "hp": 98.3,
+          "charge": 60
+        },
+        {
+          "tick": 1682,
+          "hp": 94.60000000000001,
+          "charge": 76
+        },
+        {
+          "tick": 2178,
+          "hp": 97.19999999999888,
+          "charge": 60
+        },
+        {
+          "tick": 2943,
+          "hp": 93.5,
+          "charge": 60
+        },
+        {
+          "tick": 3249,
+          "hp": 96,
+          "charge": 60
+        },
+        {
+          "tick": 3702,
+          "hp": 93,
+          "charge": 60
+        },
+        {
+          "tick": 4166,
+          "hp": 93,
+          "charge": 40
+        },
+        {
+          "tick": 4629,
+          "hp": 93,
+          "charge": 20
+        }
+      ],
+      "waves": [
+        {
+          "waveId": "[\"p1-session-1\",645,75]",
+          "padId": "12/0",
+          "tick": 3931,
+          "outcome": "spawned",
+          "ids": [
+            646,
+            647,
+            648,
+            649,
+            650
+          ]
+        },
+        {
+          "waveId": "[\"p1-session-1\",645,50]",
+          "padId": "4/0",
+          "tick": 4394,
+          "outcome": "spawned",
+          "ids": [
+            651,
+            652,
+            653,
+            654,
+            655
+          ]
+        },
+        {
+          "waveId": "[\"p1-session-1\",645,25]",
+          "padId": "4/0",
+          "tick": 4729,
+          "outcome": "spawned",
+          "ids": [
+            656,
+            657,
+            658,
+            659,
+            660
+          ]
+        }
+      ],
+      "cues": {
+        "archer": 256,
+        "grunt": 254,
+        "bulwark": 51,
+        "volatile": 7,
+        "snareLine": 11,
+        "spines": 16
+      },
+      "patterns": [
+        {
+          "tick": 3656,
+          "kind": "sweep",
+          "shape": {
+            "kind": "cone",
+            "radius": 128,
+            "direction": {
+              "x": 0,
+              "y": -1
+            },
+            "halfAngle": 1.3089969389957472
+          },
+          "commit": 3698,
+          "escape": {
+            "x": 1332.6862915010151,
+            "y": 5281.019624834341
+          }
+        },
+        {
+          "tick": 3767,
+          "kind": "slam",
+          "shape": {
+            "kind": "disk",
+            "radius": 80
+          },
+          "commit": 3821,
+          "escape": {
+            "x": 1434.2924348944687,
+            "y": 5335.024044625706
+          }
+        },
+        {
+          "tick": 3932,
+          "kind": "hook",
+          "shape": {
+            "kind": "hook",
+            "radius": 12.8,
+            "range": 224,
+            "speed": 192,
+            "clippedLength": 224
+          },
+          "commit": 3983,
+          "escape": {
+            "x": 1437.5487786153585,
+            "y": 5399.777250691391
+          }
+        },
+        {
+          "tick": 4119,
+          "kind": "sweep",
+          "shape": {
+            "kind": "cone",
+            "radius": 128,
+            "direction": {
+              "x": 0.9676712584634726,
+              "y": -0.2522148598788728
+            },
+            "halfAngle": 1.3089969389957472
+          },
+          "commit": 4161,
+          "escape": {
+            "x": 1489.862462729804,
+            "y": 5398.663281164802
+          }
+        },
+        {
+          "tick": 4230,
+          "kind": "slam",
+          "shape": {
+            "kind": "disk",
+            "radius": 80
+          },
+          "commit": 4284,
+          "escape": {
+            "x": 1522.5310260681417,
+            "y": 5407.645042765275
+          }
+        },
+        {
+          "tick": 4395,
+          "kind": "hook",
+          "shape": {
+            "kind": "hook",
+            "radius": 12.8,
+            "range": 224,
+            "speed": 192,
+            "clippedLength": 224
+          },
+          "commit": 4446,
+          "escape": {
+            "x": 1457.9750835120626,
+            "y": 5444.824073718442
+          }
+        },
+        {
+          "tick": 4582,
+          "kind": "sweep",
+          "shape": {
+            "kind": "cone",
+            "radius": 128,
+            "direction": {
+              "x": 0.9816086519670523,
+              "y": 0.19090430687500587
+            },
+            "halfAngle": 1.3089969389957472
+          },
+          "commit": 4624,
+          "escape": {
+            "x": 1488.8997894235242,
+            "y": 5435.733478097695
+          }
+        },
+        {
+          "tick": 4730,
+          "kind": "slam",
+          "shape": {
+            "kind": "disk",
+            "radius": 80
+          },
+          "commit": 4784,
+          "escape": {
+            "x": 1518.7993380815506,
+            "y": 5425.47304628334
+          }
+        },
+        {
+          "tick": 4858,
+          "kind": "hook",
+          "shape": {
+            "kind": "hook",
+            "radius": 12.8,
+            "range": 224,
+            "speed": 192,
+            "clippedLength": 224
+          },
+          "commit": 4909,
+          "escape": {
+            "x": 1461.3637312227295,
+            "y": 5443.094833481546
+          }
+        },
+        {
+          "tick": 5045,
+          "kind": "sweep",
+          "shape": {
+            "kind": "cone",
+            "radius": 128,
+            "direction": {
+              "x": 0.9852732220960453,
+              "y": 0.17098736158113223
+            },
+            "halfAngle": 1.3089969389957472
+          },
+          "commit": 5087,
+          "escape": {
+            "x": 1492.1772785069459,
+            "y": 5434.608385201379
+          }
+        }
+      ],
+      "chargeByBatch": [
+        {
+          "tick": 3947,
+          "earned": 20,
+          "count": 5
+        },
+        {
+          "tick": 4410,
+          "earned": 20,
+          "count": 5
+        },
+        {
+          "tick": 4792,
+          "earned": 8,
+          "count": 2
+        },
+        {
+          "tick": 4822,
+          "earned": 12,
+          "count": 3
+        }
+      ],
+      "leaderKills": [
+        {
+          "tick": 130,
+          "id": 1,
+          "rarity": "white",
+          "role": "archer"
+        },
+        {
+          "tick": 169,
+          "id": 11,
+          "rarity": "blue",
+          "role": "archer"
+        },
+        {
+          "tick": 285,
+          "id": 89,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 363,
+          "id": 70,
+          "rarity": "blue",
+          "role": "grunt"
+        },
+        {
+          "tick": 527,
+          "id": 108,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 644,
+          "id": 154,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 877,
+          "id": 168,
+          "rarity": "white",
+          "role": "bulwark"
+        },
+        {
+          "tick": 902,
+          "id": 203,
+          "rarity": "white",
+          "role": "bulwark"
+        },
+        {
+          "tick": 1337,
+          "id": 233,
+          "rarity": "blue",
+          "role": "bulwark"
+        },
+        {
+          "tick": 1337,
+          "id": 242,
+          "rarity": "white",
+          "role": "bulwark"
+        },
+        {
+          "tick": 1355,
+          "id": 222,
+          "rarity": "blue",
+          "role": "archer"
+        },
+        {
+          "tick": 1424,
+          "id": 139,
+          "rarity": "white",
+          "role": "bulwark"
+        },
+        {
+          "tick": 1514,
+          "id": 260,
+          "rarity": "white",
+          "role": "archer"
+        },
+        {
+          "tick": 1712,
+          "id": 317,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 1742,
+          "id": 332,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 1850,
+          "id": 302,
+          "rarity": "white",
+          "role": "archer"
+        },
+        {
+          "tick": 2060,
+          "id": 427,
+          "rarity": "white",
+          "role": "archer"
+        },
+        {
+          "tick": 2150,
+          "id": 384,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 2150,
+          "id": 396,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 2150,
+          "id": 446,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 2255,
+          "id": 409,
+          "rarity": "white",
+          "role": "archer"
+        },
+        {
+          "tick": 2345,
+          "id": 365,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 2642,
+          "id": 537,
+          "rarity": "white",
+          "role": "archer"
+        },
+        {
+          "tick": 2721,
+          "id": 456,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 3155,
+          "id": 612,
+          "rarity": "white",
+          "role": "archer"
+        },
+        {
+          "tick": 3245,
+          "id": 566,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 3335,
+          "id": 629,
+          "rarity": "white",
+          "role": "bulwark"
+        },
+        {
+          "tick": 3395,
+          "id": 554,
+          "rarity": "white",
+          "role": "bulwark"
+        },
+        {
+          "tick": 3455,
+          "id": 584,
+          "rarity": "white",
+          "role": "archer"
+        }
+      ],
+      "affixDashes": [
+        {
+          "tick": 971,
+          "attackId": 201,
+          "kind": "snareLine",
+          "release": 981
+        },
+        {
+          "tick": 998,
+          "attackId": 211,
+          "kind": "snareLine",
+          "release": 1008
+        },
+        {
+          "tick": 1115,
+          "attackId": 255,
+          "kind": "snareLine",
+          "release": 1125
+        },
+        {
+          "tick": 2465,
+          "attackId": 517,
+          "kind": "spines",
+          "release": 2475
+        },
+        {
+          "tick": 2494,
+          "attackId": 521,
+          "kind": "spines",
+          "release": 2504
+        },
+        {
+          "tick": 2612,
+          "attackId": 551,
+          "kind": "spines",
+          "release": 2622
+        },
+        {
+          "tick": 2730,
+          "attackId": 572,
+          "kind": "spines",
+          "release": 2740
+        }
+      ],
+      "hitsTaken": [
+        {
+          "tick": 97,
+          "source": "archer",
+          "damage": 9.599999999999994
+        },
+        {
+          "tick": 139,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 234,
+          "source": "grunt",
+          "damage": 8
+        },
+        {
+          "tick": 283,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 322,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 363,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 575,
+          "source": "bulwark",
+          "damage": 11.700000000000003
+        },
+        {
+          "tick": 618,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 659,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 698,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 743,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 785,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 824,
+          "source": "bulwark",
+          "damage": 9
+        },
+        {
+          "tick": 863,
+          "source": "bulwark",
+          "damage": 11.700000000000003
+        },
+        {
+          "tick": 1064,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 1104,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 1183,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 1225,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 1271,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 1333,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 1450,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 1681,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 1720,
+          "source": "grunt",
+          "damage": 6.5
+        },
+        {
+          "tick": 1764,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 1820,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 1939,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 2034,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 2097,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 2138,
+          "source": "grunt",
+          "damage": 6.5
+        },
+        {
+          "tick": 2177,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 2233,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 2273,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 2337,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 2519,
+          "source": "spines",
+          "damage": 3
+        },
+        {
+          "tick": 2703,
+          "source": "spines",
+          "damage": 2.5
+        },
+        {
+          "tick": 2850,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 2899,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 2942,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 3112,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 3152,
+          "source": "bulwark",
+          "damage": 11.700000000000003
+        },
+        {
+          "tick": 3207,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 3248,
+          "source": "bulwark",
+          "damage": 11.700000000000003
+        },
+        {
+          "tick": 3318,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 3359,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 3398,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 3471,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 3701,
+          "source": "sweep",
+          "damage": 18
+        },
+        {
+          "tick": 3827,
+          "source": "slam",
+          "damage": 24
+        },
+        {
+          "tick": 4165,
+          "source": "sweep",
+          "damage": 18
+        },
+        {
+          "tick": 4288,
+          "source": "slam",
+          "damage": 24
+        },
+        {
+          "tick": 4628,
+          "source": "sweep",
+          "damage": 18
+        }
+      ],
+      "addKills": [
+        {
+          "tick": 3947,
+          "id": 646,
+          "hp": 76,
+          "charge": 80
+        },
+        {
+          "tick": 3947,
+          "id": 647,
+          "hp": 76,
+          "charge": 80
+        },
+        {
+          "tick": 3947,
+          "id": 648,
+          "hp": 76,
+          "charge": 80
+        },
+        {
+          "tick": 3947,
+          "id": 649,
+          "hp": 76,
+          "charge": 80
+        },
+        {
+          "tick": 3947,
+          "id": 650,
+          "hp": 76,
+          "charge": 80
+        },
+        {
+          "tick": 4410,
+          "id": 651,
+          "hp": 76,
+          "charge": 60
+        },
+        {
+          "tick": 4410,
+          "id": 652,
+          "hp": 76,
+          "charge": 60
+        },
+        {
+          "tick": 4410,
+          "id": 653,
+          "hp": 76,
+          "charge": 60
+        },
+        {
+          "tick": 4410,
+          "id": 654,
+          "hp": 76,
+          "charge": 60
+        },
+        {
+          "tick": 4410,
+          "id": 655,
+          "hp": 76,
+          "charge": 60
+        },
+        {
+          "tick": 4792,
+          "id": 657,
+          "hp": 100,
+          "charge": 28
+        },
+        {
+          "tick": 4792,
+          "id": 660,
+          "hp": 100,
+          "charge": 28
+        },
+        {
+          "tick": 4822,
+          "id": 656,
+          "hp": 100,
+          "charge": 40
+        },
+        {
+          "tick": 4822,
+          "id": 658,
+          "hp": 100,
+          "charge": 40
+        },
+        {
+          "tick": 4822,
+          "id": 659,
+          "hp": 100,
+          "charge": 40
+        }
+      ],
+      "samples": [
+        {
+          "tick": 0,
+          "idx": 0,
+          "point": {
+            "x": 1408,
+            "y": 132.33333333333334
+          },
+          "hp": 100,
+          "charge": 100,
+          "killed": 0,
+          "elite": 0,
+          "gate": "locked",
+          "near": 0,
+          "active": 0,
+          "warden": null
+        },
+        {
+          "tick": 300,
+          "idx": 0,
+          "point": {
+            "x": 1325.1448796993457,
+            "y": 595.1112084047905
+          },
+          "hp": 71.4,
+          "charge": 100,
+          "killed": 60,
+          "elite": 10,
+          "gate": "locked",
+          "near": 40,
+          "active": 40,
+          "warden": null
+        },
+        {
+          "tick": 600,
+          "idx": 3,
+          "point": {
+            "x": 1418.3466980994838,
+            "y": 1227.788217271977
+          },
+          "hp": 88.3,
+          "charge": 100,
+          "killed": 119,
+          "elite": 20,
+          "gate": "locked",
+          "near": 57,
+          "active": 57,
+          "warden": null
+        },
+        {
+          "tick": 900,
+          "idx": 4,
+          "point": {
+            "x": 1362.3596980732923,
+            "y": 1400.449837498365
+          },
+          "hp": 73.3,
+          "charge": 100,
+          "killed": 184,
+          "elite": 20,
+          "gate": "locked",
+          "near": 6,
+          "active": 6,
+          "warden": null
+        },
+        {
+          "tick": 1200,
+          "idx": 4,
+          "point": {
+            "x": 1358.5646422649418,
+            "y": 1684.9084730098853
+          },
+          "hp": 95,
+          "charge": 100,
+          "killed": 231,
+          "elite": 20,
+          "gate": "locked",
+          "near": 40,
+          "active": 40,
+          "warden": null
+        },
+        {
+          "tick": 1355,
+          "idx": 4,
+          "point": {
+            "x": 1317.850048618367,
+            "y": 1723.841101502067
+          },
+          "hp": 75.2,
+          "charge": 100,
+          "killed": 260,
+          "elite": 40,
+          "gate": "locked",
+          "near": 15,
+          "active": 15,
+          "warden": null
+        },
+        {
+          "tick": 1500,
+          "idx": 6,
+          "point": {
+            "x": 1290.5268122867467,
+            "y": 1833.7537053448377
+          },
+          "hp": 67.4,
+          "charge": 100,
+          "killed": 267,
+          "elite": 40,
+          "gate": "locked",
+          "near": 6,
+          "active": 6,
+          "warden": null
+        },
+        {
+          "tick": 1800,
+          "idx": 9,
+          "point": {
+            "x": 1375.491891100139,
+            "y": 2306.7189700276813
+          },
+          "hp": 90.13333333333279,
+          "charge": 100,
+          "killed": 307,
+          "elite": 40,
+          "gate": "locked",
+          "near": 3,
+          "active": 3,
+          "warden": null
+        },
+        {
+          "tick": 2100,
+          "idx": 13,
+          "point": {
+            "x": 1414.7556811247982,
+            "y": 3247.4712502724537
+          },
+          "hp": 73.69999999999888,
+          "charge": 100,
+          "killed": 348,
+          "elite": 40,
+          "gate": "locked",
+          "near": 41,
+          "active": 41,
+          "warden": null
+        },
+        {
+          "tick": 2400,
+          "idx": 13,
+          "point": {
+            "x": 1470.890107919755,
+            "y": 3351.9847794403236
+          },
+          "hp": 82,
+          "charge": 100,
+          "killed": 403,
+          "elite": 40,
+          "gate": "locked",
+          "near": 2,
+          "active": 2,
+          "warden": null
+        },
+        {
+          "tick": 2700,
+          "idx": 15,
+          "point": {
+            "x": 1286.5292730103583,
+            "y": 3749.6341068646298
+          },
+          "hp": 79,
+          "charge": 100,
+          "killed": 446,
+          "elite": 40,
+          "gate": "locked",
+          "near": 37,
+          "active": 37,
+          "warden": null
+        },
+        {
+          "tick": 3000,
+          "idx": 16,
+          "point": {
+            "x": 1405.0029119490375,
+            "y": 3845.780937480391
+          },
+          "hp": 98.24999999999973,
+          "charge": 64,
+          "killed": 478,
+          "elite": 40,
+          "gate": "locked",
+          "near": 5,
+          "active": 5,
+          "warden": null
+        },
+        {
+          "tick": 3155,
+          "idx": 18,
+          "point": {
+            "x": 1393.017925991371,
+            "y": 4358.757001240423
+          },
+          "hp": 80.5,
+          "charge": 100,
+          "killed": 500,
+          "elite": 40,
+          "gate": "open",
+          "near": 38,
+          "active": 38,
+          "warden": null
+        },
+        {
+          "tick": 3300,
+          "idx": 18,
+          "point": {
+            "x": 1393.017925991371,
+            "y": 4358.757001240423
+          },
+          "hp": 100,
+          "charge": 100,
+          "killed": 545,
+          "elite": 40,
+          "gate": "open",
+          "near": 15,
+          "active": 15,
+          "warden": null
+        },
+        {
+          "tick": 3600,
+          "idx": 21,
+          "point": {
+            "x": 1385.675085137438,
+            "y": 5022.890213043232
+          },
+          "hp": 76,
+          "charge": 100,
+          "killed": 560,
+          "elite": 40,
+          "gate": "open",
+          "near": 0,
+          "active": 0,
+          "warden": null
+        },
+        {
+          "tick": 3631,
+          "idx": 22,
+          "point": {
+            "x": 1344,
+            "y": 5184
+          },
+          "hp": 76,
+          "charge": 100,
+          "killed": 560,
+          "elite": 40,
+          "gate": "engaged",
+          "near": 0,
+          "active": 0,
+          "warden": {
+            "hp": 2400,
+            "phase": "approach",
+            "adds": 0
+          }
+        },
+        {
+          "tick": 3900,
+          "idx": 22,
+          "point": {
+            "x": 1405.3242312523178,
+            "y": 5361.857289021892
+          },
+          "hp": 76,
+          "charge": 60,
+          "killed": 560,
+          "elite": 40,
+          "gate": "engaged",
+          "near": 0,
+          "active": 0,
+          "warden": {
+            "hp": 1800,
+            "phase": "adds",
+            "adds": 0
+          }
+        },
+        {
+          "tick": 4200,
+          "idx": 22,
+          "point": {
+            "x": 1426.5310260681417,
+            "y": 5407.645042765275
+          },
+          "hp": 95.83333333333317,
+          "charge": 40,
+          "killed": 560,
+          "elite": 40,
+          "gate": "engaged",
+          "near": 0,
+          "active": 0,
+          "warden": {
+            "hp": 1060,
+            "phase": "recovery",
+            "adds": 0
+          }
+        },
+        {
+          "tick": 4500,
+          "idx": 22,
+          "point": {
+            "x": 1454.675251866525,
+            "y": 5441.524242072905
+          },
+          "hp": 76,
+          "charge": 60,
+          "killed": 560,
+          "elite": 40,
+          "gate": "engaged",
+          "near": 0,
+          "active": 0,
+          "warden": {
+            "hp": 960,
+            "phase": "active",
+            "adds": 0
+          }
+        },
+        {
+          "tick": 4800,
+          "idx": 22,
+          "point": {
+            "x": 1487.5829217433552,
+            "y": 5401.331890989197
+          },
+          "hp": 100,
+          "charge": 28,
+          "killed": 560,
+          "elite": 40,
+          "gate": "engaged",
+          "near": 0,
+          "active": 0,
+          "warden": {
+            "hp": 560,
+            "phase": "recovery",
+            "adds": 3
+          }
+        },
+        {
+          "tick": 5048,
+          "idx": 22,
+          "point": {
+            "x": 1428.1772785069459,
+            "y": 5434.608385201379
+          },
+          "hp": 100,
+          "charge": 100,
+          "killed": 560,
+          "elite": 40,
+          "gate": "cleared",
+          "near": 0,
+          "active": 0,
+          "warden": {
+            "hp": 0,
+            "phase": "terminal",
+            "adds": 0
+          }
+        }
+      ],
+      "actions": [
+        {
+          "tick": 1355,
+          "kind": "mid",
+          "receipt": {
+            "claimId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"mid\"]",
+            "selectedId": "P7",
+            "resultBuildRev": 1
+          },
+          "equip": true
+        },
+        {
+          "tick": 5048,
+          "kind": "boss",
+          "receipt": {
+            "claimId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"boss\"]",
+            "selectedId": "A7",
+            "resultBuildRev": 3
+          },
+          "equip": true
+        }
+      ],
+      "status": "victory",
+      "checkpoint": {
+        "identity": {
+          "worldSpecVersion": 1,
+          "generatorVersion": 3,
+          "mapSeed": 808,
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "ascension": 0,
+          "modifierSnapshotId": "geometry-isolation-c00"
+        },
+        "token": "p1-session-1",
+        "bossSpawnId": 645,
+        "endedAtTick": 5048,
+        "playerAlive": true,
+        "clearId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"boss-clear\"]",
+        "schemaVersion": 1,
+        "phase": "postBoss",
+        "revision": 3,
+        "rewards": {
+          "runId": "[\"p2\",\"dr-world-808-g3\",1,0,\"geometry-isolation-c00\",42]",
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "build": {
+            "buildRev": 4,
+            "ownedActives": [
+              "A1",
+              "A5",
+              "A7"
+            ],
+            "copies": [
+              {
+                "copyId": "[\"[\\\"[\\\\\\\"p2\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"geometry-isolation-c00\\\\\\\",42]\\\",\\\"starter\\\"]\",\"P9\"]",
+                "supportId": "P9",
+                "location": {
+                  "slotId": "main",
+                  "socketIndex": 0
+                }
+              },
+              {
+                "copyId": "[\"[\\\"[\\\\\\\"p2\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"geometry-isolation-c00\\\\\\\",42]\\\",\\\"dr-world-808-g3\\\",\\\"mid\\\"]\",\"P7\"]",
+                "supportId": "P7",
+                "location": {
+                  "slotId": "main",
+                  "socketIndex": 1
+                }
+              }
+            ],
+            "slots": [
+              {
+                "slotId": "main",
+                "activeId": "A1",
+                "level": 1
+              },
+              {
+                "slotId": "sub1",
+                "activeId": "A5",
+                "level": 1
+              },
+              {
+                "slotId": "sub2",
+                "activeId": "A7",
+                "level": 1
+              }
+            ],
+            "shards": 0
+          },
+          "pending": null,
+          "receipts": {
+            "boss": {
+              "claimId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"boss\"]",
+              "selectedId": "A7",
+              "resultBuildRev": 3
+            }
+          }
+        },
+        "resources": {
+          "hp": 100,
+          "maxHP": 100,
+          "charge": 100,
+          "reuseReadyTick": 5048,
+          "hot": null,
+          "ward": null,
+          "protection": null,
+          "auxReady": [
+            5048,
+            5048
+          ],
+          "dashCharges": 2
+        }
+      }
+    },
+    "switch": {
+      "seed": 808,
+      "rewardSeed": 42,
+      "diagnostic": true,
+      "identity": {
+        "worldSpecVersion": 1,
+        "generatorVersion": 3,
+        "mapSeed": 808,
+        "nodeId": "dr-world-808-g3",
+        "depth": 1,
+        "ascension": 0,
+        "modifierSnapshotId": "geometry-isolation-c00"
+      },
+      "mods": [],
+      "entryBuild": {
+        "buildRev": 0,
+        "ownedActives": [
+          "A2",
+          "A7"
+        ],
+        "copies": [],
+        "slots": [
+          {
+            "slotId": "main",
+            "activeId": "A2",
+            "level": 1
+          },
+          {
+            "slotId": "sub1",
+            "activeId": "A7",
+            "level": 1
+          },
+          {
+            "slotId": "sub2",
+            "activeId": null,
+            "level": 1
+          }
+        ],
+        "shards": 0
+      },
+      "frames": 10645,
+      "draft": 3398,
+      "opening": 9200,
+      "maxActiveWithin240": 118,
+      "peakTick": 1873,
+      "flasks": [
+        {
+          "tick": 295,
+          "hp": 91.7,
+          "charge": 60
+        },
+        {
+          "tick": 741,
+          "hp": 96.69999999999887,
+          "charge": 60
+        },
+        {
+          "tick": 1261,
+          "hp": 97.3,
+          "charge": 60
+        },
+        {
+          "tick": 1722,
+          "hp": 97,
+          "charge": 60
+        },
+        {
+          "tick": 2064,
+          "hp": 98.3,
+          "charge": 60
+        },
+        {
+          "tick": 2384,
+          "hp": 94,
+          "charge": 60
+        },
+        {
+          "tick": 2972,
+          "hp": 97.99999999999886,
+          "charge": 60
+        },
+        {
+          "tick": 3283,
+          "hp": 94.2,
+          "charge": 60
+        },
+        {
+          "tick": 3822,
+          "hp": 96.99999999999886,
+          "charge": 60
+        },
+        {
+          "tick": 4227,
+          "hp": 95.2,
+          "charge": 60
+        },
+        {
+          "tick": 4776,
+          "hp": 97.39999999999887,
+          "charge": 60
+        },
+        {
+          "tick": 5342,
+          "hp": 96,
+          "charge": 60
+        },
+        {
+          "tick": 5827,
+          "hp": 96.49999999999886,
+          "charge": 60
+        },
+        {
+          "tick": 6471,
+          "hp": 98.19999999999773,
+          "charge": 60
+        },
+        {
+          "tick": 6723,
+          "hp": 93.60000000000001,
+          "charge": 44
+        },
+        {
+          "tick": 7498,
+          "hp": 86.79999999999887,
+          "charge": 60
+        },
+        {
+          "tick": 7829,
+          "hp": 87.79999999999774,
+          "charge": 24
+        },
+        {
+          "tick": 8133,
+          "hp": 88.7999999999966,
+          "charge": 4
+        },
+        {
+          "tick": 8480,
+          "hp": 86.79999999999998,
+          "charge": 8
+        }
+      ],
+      "waves": [
+        {
+          "waveId": "[\"p1-session-1\",645,75]",
+          "padId": "4/-9",
+          "tick": 9703,
+          "outcome": "spawned",
+          "ids": [
+            646,
+            647,
+            648,
+            649,
+            650
+          ]
+        },
+        {
+          "waveId": "[\"p1-session-1\",645,50]",
+          "padId": "4/0",
+          "tick": 10009,
+          "outcome": "spawned",
+          "ids": [
+            651,
+            652,
+            653,
+            654,
+            655
+          ]
+        },
+        {
+          "waveId": "[\"p1-session-1\",645,25]",
+          "padId": "12/-4",
+          "tick": 10358,
+          "outcome": "spawned",
+          "ids": [
+            656,
+            657,
+            658,
+            659,
+            660
+          ]
+        }
+      ],
+      "cues": {
+        "archer": 550,
+        "volatile": 21,
+        "grunt": 953,
+        "bulwark": 85,
+        "snareLine": 23,
+        "spines": 34
+      },
+      "patterns": [
+        {
+          "tick": 9229,
+          "kind": "sweep",
+          "shape": {
+            "kind": "cone",
+            "radius": 128,
+            "direction": {
+              "x": 0,
+              "y": -1
+            },
+            "halfAngle": 1.3089969389957472
+          },
+          "commit": 9271,
+          "escape": {
+            "x": 1332.6862915010151,
+            "y": 5268.019624834342
+          }
+        },
+        {
+          "tick": 9352,
+          "kind": "slam",
+          "shape": {
+            "kind": "disk",
+            "radius": 80
+          },
+          "commit": 9406,
+          "escape": {
+            "x": 1430.807611844575,
+            "y": 5270.140945177902
+          }
+        },
+        {
+          "tick": 9480,
+          "kind": "hook",
+          "shape": {
+            "kind": "hook",
+            "radius": 12.8,
+            "range": 224,
+            "speed": 192,
+            "clippedLength": 224
+          },
+          "commit": 9531,
+          "escape": {
+            "x": 1461.2733142589238,
+            "y": 5307.381868422251
+          }
+        },
+        {
+          "tick": 9721,
+          "kind": "sweep",
+          "shape": {
+            "kind": "cone",
+            "radius": 128,
+            "direction": {
+              "x": 0.7071067811865485,
+              "y": -0.7071067811865467
+            },
+            "halfAngle": 1.3089969389957472
+          },
+          "commit": 9763,
+          "escape": {
+            "x": 1474.5772060023628,
+            "y": 5305.629025543627
+          }
+        },
+        {
+          "tick": 9845,
+          "kind": "slam",
+          "shape": {
+            "kind": "disk",
+            "radius": 80
+          },
+          "commit": 9899,
+          "escape": {
+            "x": 1567.5772060023626,
+            "y": 5305.629025543627
+          }
+        },
+        {
+          "tick": 10010,
+          "kind": "hook",
+          "shape": {
+            "kind": "hook",
+            "radius": 12.8,
+            "range": 224,
+            "speed": 192,
+            "clippedLength": 224
+          },
+          "commit": 10061,
+          "escape": {
+            "x": 1553.3026568554997,
+            "y": 5357.993985876039
+          }
+        },
+        {
+          "tick": 10211,
+          "kind": "sweep",
+          "shape": {
+            "kind": "cone",
+            "radius": 128,
+            "direction": {
+              "x": 1,
+              "y": 0
+            },
+            "halfAngle": 1.3089969389957472
+          },
+          "commit": 10253,
+          "escape": {
+            "x": 1548.977764770648,
+            "y": 5357.948652883468
+          }
+        },
+        {
+          "tick": 10369,
+          "kind": "slam",
+          "shape": {
+            "kind": "disk",
+            "radius": 80
+          },
+          "commit": 10423,
+          "escape": {
+            "x": 1634.1455268115524,
+            "y": 5373.411527551412
+          }
+        },
+        {
+          "tick": 10497,
+          "kind": "hook",
+          "shape": {
+            "kind": "hook",
+            "radius": 12.8,
+            "range": 224,
+            "speed": 192,
+            "clippedLength": 224
+          },
+          "commit": 10548,
+          "escape": {
+            "x": 1569.4191651320868,
+            "y": 5419.506642475203
+          }
+        }
+      ],
+      "chargeByBatch": [
+        {
+          "tick": 9723,
+          "earned": 4,
+          "count": 1
+        },
+        {
+          "tick": 9727,
+          "earned": 4,
+          "count": 1
+        },
+        {
+          "tick": 9745,
+          "earned": 4,
+          "count": 1
+        },
+        {
+          "tick": 9764,
+          "earned": 4,
+          "count": 1
+        },
+        {
+          "tick": 9786,
+          "earned": 4,
+          "count": 1
+        },
+        {
+          "tick": 10053,
+          "earned": 4,
+          "count": 1
+        },
+        {
+          "tick": 10057,
+          "earned": 4,
+          "count": 1
+        },
+        {
+          "tick": 10075,
+          "earned": 4,
+          "count": 1
+        },
+        {
+          "tick": 10097,
+          "earned": 4,
+          "count": 1
+        },
+        {
+          "tick": 10118,
+          "earned": 4,
+          "count": 1
+        },
+        {
+          "tick": 10378,
+          "earned": 4,
+          "count": 1
+        },
+        {
+          "tick": 10382,
+          "earned": 4,
+          "count": 1
+        },
+        {
+          "tick": 10401,
+          "earned": 4,
+          "count": 1
+        },
+        {
+          "tick": 10430,
+          "earned": 4,
+          "count": 1
+        },
+        {
+          "tick": 10448,
+          "earned": 4,
+          "count": 1
+        }
+      ],
+      "leaderKills": [
+        {
+          "tick": 256,
+          "id": 11,
+          "rarity": "blue",
+          "role": "archer"
+        },
+        {
+          "tick": 522,
+          "id": 70,
+          "rarity": "blue",
+          "role": "grunt"
+        },
+        {
+          "tick": 760,
+          "id": 89,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 1216,
+          "id": 154,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 1240,
+          "id": 168,
+          "rarity": "white",
+          "role": "bulwark"
+        },
+        {
+          "tick": 1288,
+          "id": 108,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 3311,
+          "id": 233,
+          "rarity": "blue",
+          "role": "bulwark"
+        },
+        {
+          "tick": 3398,
+          "id": 222,
+          "rarity": "blue",
+          "role": "archer"
+        },
+        {
+          "tick": 3528,
+          "id": 139,
+          "rarity": "white",
+          "role": "bulwark"
+        },
+        {
+          "tick": 3566,
+          "id": 275,
+          "rarity": "white",
+          "role": "archer"
+        },
+        {
+          "tick": 3635,
+          "id": 292,
+          "rarity": "white",
+          "role": "archer"
+        },
+        {
+          "tick": 4087,
+          "id": 317,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 5650,
+          "id": 612,
+          "rarity": "white",
+          "role": "archer"
+        },
+        {
+          "tick": 6428,
+          "id": 566,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 6634,
+          "id": 554,
+          "rarity": "white",
+          "role": "bulwark"
+        },
+        {
+          "tick": 6658,
+          "id": 629,
+          "rarity": "white",
+          "role": "bulwark"
+        },
+        {
+          "tick": 6775,
+          "id": 518,
+          "rarity": "white",
+          "role": "bulwark"
+        },
+        {
+          "tick": 6879,
+          "id": 584,
+          "rarity": "white",
+          "role": "archer"
+        },
+        {
+          "tick": 7174,
+          "id": 456,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 7307,
+          "id": 537,
+          "rarity": "white",
+          "role": "archer"
+        },
+        {
+          "tick": 8132,
+          "id": 502,
+          "rarity": "amber",
+          "role": "bulwark"
+        },
+        {
+          "tick": 8669,
+          "id": 486,
+          "rarity": "blue",
+          "role": "bulwark"
+        },
+        {
+          "tick": 8825,
+          "id": 396,
+          "rarity": "white",
+          "role": "grunt"
+        }
+      ],
+      "affixDashes": [
+        {
+          "tick": 1477,
+          "attackId": 451,
+          "kind": "snareLine",
+          "release": 1487
+        },
+        {
+          "tick": 1526,
+          "attackId": 470,
+          "kind": "snareLine",
+          "release": 1536
+        },
+        {
+          "tick": 1656,
+          "attackId": 499,
+          "kind": "snareLine",
+          "release": 1666
+        },
+        {
+          "tick": 1825,
+          "attackId": 551,
+          "kind": "snareLine",
+          "release": 1835
+        },
+        {
+          "tick": 1874,
+          "attackId": 572,
+          "kind": "snareLine",
+          "release": 1884
+        },
+        {
+          "tick": 2006,
+          "attackId": 610,
+          "kind": "snareLine",
+          "release": 2014
+        },
+        {
+          "tick": 2173,
+          "attackId": 673,
+          "kind": "snareLine",
+          "release": 2183
+        },
+        {
+          "tick": 2477,
+          "attackId": 786,
+          "kind": "snareLine",
+          "release": 2487
+        },
+        {
+          "tick": 2555,
+          "attackId": 817,
+          "kind": "snareLine",
+          "release": 2565
+        },
+        {
+          "tick": 2729,
+          "attackId": 873,
+          "kind": "snareLine",
+          "release": 2739
+        },
+        {
+          "tick": 2903,
+          "attackId": 933,
+          "kind": "snareLine",
+          "release": 2913
+        },
+        {
+          "tick": 3503,
+          "attackId": 1085,
+          "kind": "snareLine",
+          "release": 3513
+        },
+        {
+          "tick": 4645,
+          "attackId": 1356,
+          "kind": "spines",
+          "release": 4655
+        },
+        {
+          "tick": 4694,
+          "attackId": 1371,
+          "kind": "spines",
+          "release": 4704
+        },
+        {
+          "tick": 4792,
+          "attackId": 1413,
+          "kind": "spines",
+          "release": 4802
+        },
+        {
+          "tick": 4939,
+          "attackId": 1472,
+          "kind": "spines",
+          "release": 4949
+        },
+        {
+          "tick": 5044,
+          "attackId": 1497,
+          "kind": "spines",
+          "release": 5054
+        },
+        {
+          "tick": 5449,
+          "attackId": 1616,
+          "kind": "spines",
+          "release": 5459
+        },
+        {
+          "tick": 7772,
+          "attackId": 1959,
+          "kind": "spines",
+          "release": 7782
+        }
+      ],
+      "hitsTaken": [
+        {
+          "tick": 75,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 125,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 166,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 210,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 250,
+          "source": "bulwark",
+          "damage": 11.700000000000003
+        },
+        {
+          "tick": 294,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 335,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 441,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 484,
+          "source": "grunt",
+          "damage": 8
+        },
+        {
+          "tick": 524,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 568,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 608,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 653,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 693,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 740,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 779,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 821,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 861,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 1059,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 1098,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 1138,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 1179,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 1218,
+          "source": "bulwark",
+          "damage": 11.700000000000003
+        },
+        {
+          "tick": 1260,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 1299,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 1339,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 1378,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 1506,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 1586,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 1633,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 1721,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 1760,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 1799,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 1861,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 1959,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 2000,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 2063,
+          "source": "bulwark",
+          "damage": 11.700000000000003
+        },
+        {
+          "tick": 2105,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 2144,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 2223,
+          "source": "bulwark",
+          "damage": 9
+        },
+        {
+          "tick": 2262,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 2304,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 2343,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 2383,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 2423,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 2466,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 2523,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 2624,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 2667,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 2709,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 2790,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 2834,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 2874,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 2971,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 3013,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 3063,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 3111,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 3158,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 3197,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 3239,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 3282,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 3335,
+          "source": "bulwark",
+          "damage": 9
+        },
+        {
+          "tick": 3374,
+          "source": "bulwark",
+          "damage": 11.700000000000003
+        },
+        {
+          "tick": 3418,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 3460,
+          "source": "bulwark",
+          "damage": 11.700000000000003
+        },
+        {
+          "tick": 3535,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 3821,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 3872,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 3912,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 3956,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 4018,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 4097,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 4180,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 4226,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 4265,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 4309,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 4348,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 4387,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 4426,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 4472,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 4513,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 4676,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 4730,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 4775,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 4842,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 4884,
+          "source": "grunt",
+          "damage": 6.5
+        },
+        {
+          "tick": 4924,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 5036,
+          "source": "spines",
+          "damage": 2.5
+        },
+        {
+          "tick": 5256,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 5297,
+          "source": "volatile",
+          "damage": 10
+        },
+        {
+          "tick": 5341,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 5381,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 5423,
+          "source": "bulwark",
+          "damage": 11.700000000000003
+        },
+        {
+          "tick": 5521,
+          "source": "bulwark",
+          "damage": 9
+        },
+        {
+          "tick": 5608,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 5691,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 5747,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 5786,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 5826,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 5866,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 5905,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 5953,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 5993,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 6032,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 6313,
+          "source": "grunt",
+          "damage": 6.5
+        },
+        {
+          "tick": 6352,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 6421,
+          "source": "bulwark",
+          "damage": 9
+        },
+        {
+          "tick": 6470,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 6514,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 6554,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 6598,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 6638,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 6682,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 6722,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 6766,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 6812,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 6854,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 6922,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 7003,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 7211,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 7313,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 7497,
+          "source": "bulwark",
+          "damage": 18
+        },
+        {
+          "tick": 7593,
+          "source": "bulwark",
+          "damage": 18
+        },
+        {
+          "tick": 7689,
+          "source": "bulwark",
+          "damage": 18
+        },
+        {
+          "tick": 7828,
+          "source": "bulwark",
+          "damage": 18
+        },
+        {
+          "tick": 7924,
+          "source": "bulwark",
+          "damage": 18
+        },
+        {
+          "tick": 8020,
+          "source": "bulwark",
+          "damage": 18
+        },
+        {
+          "tick": 8116,
+          "source": "bulwark",
+          "damage": 18
+        },
+        {
+          "tick": 8279,
+          "source": "bulwark",
+          "damage": 14.400000000000006
+        },
+        {
+          "tick": 8325,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 8383,
+          "source": "bulwark",
+          "damage": 14.400000000000006
+        },
+        {
+          "tick": 8479,
+          "source": "bulwark",
+          "damage": 14.399999999999999
+        },
+        {
+          "tick": 8575,
+          "source": "bulwark",
+          "damage": 14.400000000000006
+        },
+        {
+          "tick": 9903,
+          "source": "slam",
+          "damage": 24
+        }
+      ],
+      "addKills": [
+        {
+          "tick": 9723,
+          "id": 648,
+          "hp": 92.39999999999884,
+          "charge": 64
+        },
+        {
+          "tick": 9727,
+          "id": 646,
+          "hp": 92.39999999999884,
+          "charge": 68
+        },
+        {
+          "tick": 9745,
+          "id": 647,
+          "hp": 92.39999999999884,
+          "charge": 72
+        },
+        {
+          "tick": 9764,
+          "id": 649,
+          "hp": 92.39999999999884,
+          "charge": 76
+        },
+        {
+          "tick": 9786,
+          "id": 650,
+          "hp": 92.39999999999884,
+          "charge": 80
+        },
+        {
+          "tick": 10053,
+          "id": 655,
+          "hp": 68.39999999999884,
+          "charge": 84
+        },
+        {
+          "tick": 10057,
+          "id": 651,
+          "hp": 68.39999999999884,
+          "charge": 88
+        },
+        {
+          "tick": 10075,
+          "id": 652,
+          "hp": 68.39999999999884,
+          "charge": 92
+        },
+        {
+          "tick": 10097,
+          "id": 654,
+          "hp": 68.39999999999884,
+          "charge": 96
+        },
+        {
+          "tick": 10118,
+          "id": 653,
+          "hp": 68.39999999999884,
+          "charge": 100
+        },
+        {
+          "tick": 10378,
+          "id": 659,
+          "hp": 68.39999999999884,
+          "charge": 100
+        },
+        {
+          "tick": 10382,
+          "id": 656,
+          "hp": 68.39999999999884,
+          "charge": 100
+        },
+        {
+          "tick": 10401,
+          "id": 660,
+          "hp": 68.39999999999884,
+          "charge": 100
+        },
+        {
+          "tick": 10430,
+          "id": 658,
+          "hp": 68.39999999999884,
+          "charge": 100
+        },
+        {
+          "tick": 10448,
+          "id": 657,
+          "hp": 68.39999999999884,
+          "charge": 100
+        }
+      ],
+      "samples": [
+        {
+          "tick": 0,
+          "idx": 0,
+          "point": {
+            "x": 1408,
+            "y": 132.33333333333334
+          },
+          "hp": 100,
+          "charge": 100,
+          "killed": 0,
+          "elite": 0,
+          "gate": "locked",
+          "near": 0,
+          "active": 0,
+          "warden": null
+        },
+        {
+          "tick": 300,
+          "idx": 0,
+          "point": {
+            "x": 1375.5820874639926,
+            "y": 340.550137693878
+          },
+          "hp": 92.11666666666665,
+          "charge": 60,
+          "killed": 17,
+          "elite": 10,
+          "gate": "locked",
+          "near": 26,
+          "active": 26,
+          "warden": null
+        },
+        {
+          "tick": 600,
+          "idx": 0,
+          "point": {
+            "x": 1347.11375552948,
+            "y": 527.1913687716236
+          },
+          "hp": 81.69999999999887,
+          "charge": 100,
+          "killed": 39,
+          "elite": 20,
+          "gate": "locked",
+          "near": 63,
+          "active": 63,
+          "warden": null
+        },
+        {
+          "tick": 900,
+          "idx": 1,
+          "point": {
+            "x": 1412.2548993437792,
+            "y": 689.7954807846463
+          },
+          "hp": 94.94999999999811,
+          "charge": 100,
+          "killed": 60,
+          "elite": 20,
+          "gate": "locked",
+          "near": 39,
+          "active": 39,
+          "warden": null
+        },
+        {
+          "tick": 1200,
+          "idx": 4,
+          "point": {
+            "x": 1404.0424865015673,
+            "y": 1287.5943467611783
+          },
+          "hp": 79,
+          "charge": 100,
+          "killed": 77,
+          "elite": 20,
+          "gate": "locked",
+          "near": 90,
+          "active": 90,
+          "warden": null
+        },
+        {
+          "tick": 1500,
+          "idx": 4,
+          "point": {
+            "x": 1441.574442153814,
+            "y": 1726.1220543062
+          },
+          "hp": 83,
+          "charge": 100,
+          "killed": 97,
+          "elite": 20,
+          "gate": "locked",
+          "near": 36,
+          "active": 36,
+          "warden": null
+        },
+        {
+          "tick": 1800,
+          "idx": 4,
+          "point": {
+            "x": 1552.2454147479136,
+            "y": 1868.032316013019
+          },
+          "hp": 90,
+          "charge": 88,
+          "killed": 113,
+          "elite": 20,
+          "gate": "locked",
+          "near": 99,
+          "active": 99,
+          "warden": null
+        },
+        {
+          "tick": 2100,
+          "idx": 4,
+          "point": {
+            "x": 1249.7226124580625,
+            "y": 1732.65276162255
+          },
+          "hp": 100,
+          "charge": 68,
+          "killed": 130,
+          "elite": 20,
+          "gate": "locked",
+          "near": 110,
+          "active": 110,
+          "warden": null
+        },
+        {
+          "tick": 2400,
+          "idx": 4,
+          "point": {
+            "x": 1339.6133128343592,
+            "y": 1620.7156387906234
+          },
+          "hp": 95.33333333333326,
+          "charge": 60,
+          "killed": 154,
+          "elite": 20,
+          "gate": "locked",
+          "near": 87,
+          "active": 87,
+          "warden": null
+        },
+        {
+          "tick": 2700,
+          "idx": 4,
+          "point": {
+            "x": 1485.3126985492881,
+            "y": 1516.4194020062528
+          },
+          "hp": 88.99999999999886,
+          "charge": 100,
+          "killed": 180,
+          "elite": 20,
+          "gate": "locked",
+          "near": 61,
+          "active": 61,
+          "warden": null
+        },
+        {
+          "tick": 3000,
+          "idx": 4,
+          "point": {
+            "x": 1558.6275349970042,
+            "y": 1392.679816517321
+          },
+          "hp": 100,
+          "charge": 76,
+          "killed": 204,
+          "elite": 20,
+          "gate": "locked",
+          "near": 35,
+          "active": 35,
+          "warden": null
+        },
+        {
+          "tick": 3300,
+          "idx": 4,
+          "point": {
+            "x": 1558.6275349970042,
+            "y": 1392.679816517321
+          },
+          "hp": 95.61666666666659,
+          "charge": 60,
+          "killed": 214,
+          "elite": 20,
+          "gate": "locked",
+          "near": 34,
+          "active": 34,
+          "warden": null
+        },
+        {
+          "tick": 3398,
+          "idx": 4,
+          "point": {
+            "x": 1507.738627858225,
+            "y": 1403.3654156877415
+          },
+          "hp": 83.08333333333279,
+          "charge": 88,
+          "killed": 223,
+          "elite": 40,
+          "gate": "locked",
+          "near": 29,
+          "active": 29,
+          "warden": null
+        },
+        {
+          "tick": 3600,
+          "idx": 6,
+          "point": {
+            "x": 1306.2620790480216,
+            "y": 1705.8364216396296
+          },
+          "hp": 67.99999999999886,
+          "charge": 100,
+          "killed": 232,
+          "elite": 40,
+          "gate": "locked",
+          "near": 11,
+          "active": 11,
+          "warden": null
+        },
+        {
+          "tick": 3900,
+          "idx": 7,
+          "point": {
+            "x": 1362.818930691825,
+            "y": 2140.226657222344
+          },
+          "hp": 95,
+          "charge": 92,
+          "killed": 252,
+          "elite": 40,
+          "gate": "locked",
+          "near": 28,
+          "active": 28,
+          "warden": null
+        },
+        {
+          "tick": 4200,
+          "idx": 11,
+          "point": {
+            "x": 1439.8379339533265,
+            "y": 2914.1788550467827
+          },
+          "hp": 65.2,
+          "charge": 100,
+          "killed": 266,
+          "elite": 40,
+          "gate": "locked",
+          "near": 51,
+          "active": 51,
+          "warden": null
+        },
+        {
+          "tick": 4500,
+          "idx": 11,
+          "point": {
+            "x": 1439.8614835464962,
+            "y": 2918.512124389258
+          },
+          "hp": 85.19999999999887,
+          "charge": 100,
+          "killed": 292,
+          "elite": 40,
+          "gate": "locked",
+          "near": 44,
+          "active": 44,
+          "warden": null
+        },
+        {
+          "tick": 4800,
+          "idx": 14,
+          "point": {
+            "x": 1488.3399564632657,
+            "y": 3347.770621213833
+          },
+          "hp": 99.39999999999876,
+          "charge": 68,
+          "killed": 311,
+          "elite": 40,
+          "gate": "locked",
+          "near": 90,
+          "active": 90,
+          "warden": null
+        },
+        {
+          "tick": 5100,
+          "idx": 15,
+          "point": {
+            "x": 1432.7312031296044,
+            "y": 3636.249464086956
+          },
+          "hp": 81,
+          "charge": 100,
+          "killed": 332,
+          "elite": 40,
+          "gate": "locked",
+          "near": 40,
+          "active": 40,
+          "warden": null
+        },
+        {
+          "tick": 5400,
+          "idx": 16,
+          "point": {
+            "x": 1380.2440108875128,
+            "y": 4062.0258587689577
+          },
+          "hp": 95.83333333333306,
+          "charge": 80,
+          "killed": 357,
+          "elite": 40,
+          "gate": "locked",
+          "near": 76,
+          "active": 76,
+          "warden": null
+        },
+        {
+          "tick": 5700,
+          "idx": 19,
+          "point": {
+            "x": 1425.3312821328525,
+            "y": 4618.629908741943
+          },
+          "hp": 76.49999999999886,
+          "charge": 100,
+          "killed": 379,
+          "elite": 40,
+          "gate": "locked",
+          "near": 46,
+          "active": 46,
+          "warden": null
+        },
+        {
+          "tick": 6000,
+          "idx": 19,
+          "point": {
+            "x": 1435.5417320353679,
+            "y": 4700.327671811481
+          },
+          "hp": 90.91666666666471,
+          "charge": 100,
+          "killed": 406,
+          "elite": 40,
+          "gate": "locked",
+          "near": 39,
+          "active": 39,
+          "warden": null
+        },
+        {
+          "tick": 6300,
+          "idx": 23,
+          "point": {
+            "x": 1364.489829157879,
+            "y": 5026.3183391073735
+          },
+          "hp": 91.49999999999773,
+          "charge": 100,
+          "killed": 424,
+          "elite": 40,
+          "gate": "locked",
+          "near": 18,
+          "active": 18,
+          "warden": null
+        },
+        {
+          "tick": 6600,
+          "idx": 23,
+          "point": {
+            "x": 1364.489829157879,
+            "y": 5026.3183391073735
+          },
+          "hp": 80.2,
+          "charge": 68,
+          "killed": 434,
+          "elite": 40,
+          "gate": "locked",
+          "near": 13,
+          "active": 13,
+          "warden": null
+        },
+        {
+          "tick": 6900,
+          "idx": 23,
+          "point": {
+            "x": 1383.0324904565834,
+            "y": 4982.584594585345
+          },
+          "hp": 90.34999999999917,
+          "charge": 76,
+          "killed": 446,
+          "elite": 40,
+          "gate": "locked",
+          "near": 3,
+          "active": 3,
+          "warden": null
+        },
+        {
+          "tick": 7200,
+          "idx": 23,
+          "point": {
+            "x": 1434.4736155834833,
+            "y": 4360.720990871394
+          },
+          "hp": 83.59999999999887,
+          "charge": 100,
+          "killed": 452,
+          "elite": 40,
+          "gate": "locked",
+          "near": 1,
+          "active": 1,
+          "warden": null
+        },
+        {
+          "tick": 7500,
+          "idx": 23,
+          "point": {
+            "x": 1428.2342709647435,
+            "y": 4215.583171229785
+          },
+          "hp": 86.96666666666553,
+          "charge": 60,
+          "killed": 467,
+          "elite": 40,
+          "gate": "locked",
+          "near": 2,
+          "active": 2,
+          "warden": null
+        },
+        {
+          "tick": 7800,
+          "idx": 23,
+          "point": {
+            "x": 1372.0071136001588,
+            "y": 4059.8209589486937
+          },
+          "hp": 70.79999999999774,
+          "charge": 64,
+          "killed": 468,
+          "elite": 40,
+          "gate": "locked",
+          "near": 1,
+          "active": 1,
+          "warden": null
+        },
+        {
+          "tick": 8100,
+          "idx": 23,
+          "point": {
+            "x": 1372.0071136001588,
+            "y": 4059.8209589486937
+          },
+          "hp": 71.7999999999966,
+          "charge": 24,
+          "killed": 468,
+          "elite": 40,
+          "gate": "locked",
+          "near": 1,
+          "active": 1,
+          "warden": null
+        },
+        {
+          "tick": 8400,
+          "idx": 23,
+          "point": {
+            "x": 1346.5596928211203,
+            "y": 3950.0657469837383
+          },
+          "hp": 66.19999999999999,
+          "charge": 48,
+          "killed": 487,
+          "elite": 70,
+          "gate": "locked",
+          "near": 1,
+          "active": 1,
+          "warden": null
+        },
+        {
+          "tick": 8700,
+          "idx": 23,
+          "point": {
+            "x": 1362.5714080453029,
+            "y": 3816.6900767135403
+          },
+          "hp": 90.73333333333227,
+          "charge": 16,
+          "killed": 490,
+          "elite": 80,
+          "gate": "locked",
+          "near": 0,
+          "active": 0,
+          "warden": null
+        },
+        {
+          "tick": 8847,
+          "idx": 23,
+          "point": {
+            "x": 1385.2977135247913,
+            "y": 3627.3826737493882
+          },
+          "hp": 92.39999999999884,
+          "charge": 40,
+          "killed": 496,
+          "elite": 80,
+          "gate": "open",
+          "near": 13,
+          "active": 13,
+          "warden": null
+        },
+        {
+          "tick": 9000,
+          "idx": 23,
+          "point": {
+            "x": 1393.0296023872293,
+            "y": 4290.337587672393
+          },
+          "hp": 92.39999999999884,
+          "charge": 60,
+          "killed": 501,
+          "elite": 80,
+          "gate": "open",
+          "near": 0,
+          "active": 0,
+          "warden": null
+        },
+        {
+          "tick": 9200,
+          "idx": 23,
+          "point": {
+            "x": 1344,
+            "y": 5184
+          },
+          "hp": 92.39999999999884,
+          "charge": 60,
+          "killed": 501,
+          "elite": 80,
+          "gate": "engaged",
+          "near": 0,
+          "active": 0,
+          "warden": {
+            "hp": 2400,
+            "phase": "approach",
+            "adds": 0
+          }
+        },
+        {
+          "tick": 9300,
+          "idx": 23,
+          "point": {
+            "x": 1334.807611844575,
+            "y": 5270.140945177902
+          },
+          "hp": 92.39999999999884,
+          "charge": 60,
+          "killed": 501,
+          "elite": 80,
+          "gate": "engaged",
+          "near": 0,
+          "active": 0,
+          "warden": {
+            "hp": 2100,
+            "phase": "recovery",
+            "adds": 0
+          }
+        },
+        {
+          "tick": 9600,
+          "idx": 23,
+          "point": {
+            "x": 1457.973482613386,
+            "y": 5304.082036776713
+          },
+          "hp": 92.39999999999884,
+          "charge": 60,
+          "killed": 501,
+          "elite": 80,
+          "gate": "engaged",
+          "near": 0,
+          "active": 0,
+          "warden": {
+            "hp": 1500,
+            "phase": "active",
+            "adds": 0
+          }
+        },
+        {
+          "tick": 9900,
+          "idx": 23,
+          "point": {
+            "x": 1562.9644643264905,
+            "y": 5307.4196315303025
+          },
+          "hp": 92.39999999999884,
+          "charge": 80,
+          "killed": 501,
+          "elite": 80,
+          "gate": "engaged",
+          "near": 0,
+          "active": 0,
+          "warden": {
+            "hp": 1200,
+            "phase": "active",
+            "adds": 0
+          }
+        },
+        {
+          "tick": 10200,
+          "idx": 23,
+          "point": {
+            "x": 1532.977764770648,
+            "y": 5357.948652883468
+          },
+          "hp": 68.39999999999884,
+          "charge": 100,
+          "killed": 501,
+          "elite": 80,
+          "gate": "engaged",
+          "near": 0,
+          "active": 0,
+          "warden": {
+            "hp": 900,
+            "phase": "approach",
+            "adds": 0
+          }
+        },
+        {
+          "tick": 10500,
+          "idx": 23,
+          "point": {
+            "x": 1569.4191651320868,
+            "y": 5371.506642475203
+          },
+          "hp": 68.39999999999884,
+          "charge": 100,
+          "killed": 501,
+          "elite": 80,
+          "gate": "engaged",
+          "near": 0,
+          "active": 0,
+          "warden": {
+            "hp": 450,
+            "phase": "windup",
+            "adds": 0
+          }
+        },
+        {
+          "tick": 10644,
+          "idx": 23,
+          "point": {
+            "x": 1561.319033867125,
+            "y": 5411.757933530839
+          },
+          "hp": 100,
+          "charge": 100,
+          "killed": 501,
+          "elite": 80,
+          "gate": "cleared",
+          "near": 0,
+          "active": 0,
+          "warden": {
+            "hp": 0,
+            "phase": "terminal",
+            "adds": 0
+          }
+        }
+      ],
+      "actions": [
+        {
+          "tick": 3398,
+          "kind": "mid",
+          "receipt": {
+            "claimId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"mid\"]",
+            "selectedId": "A1",
+            "resultBuildRev": 1
+          },
+          "equip": false
+        },
+        {
+          "tick": 10644,
+          "kind": "boss",
+          "receipt": {
+            "claimId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"boss\"]",
+            "selectedId": "P4",
+            "resultBuildRev": 2
+          },
+          "equip": false
+        }
+      ],
+      "status": "victory",
+      "checkpoint": {
+        "identity": {
+          "worldSpecVersion": 1,
+          "generatorVersion": 3,
+          "mapSeed": 808,
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "ascension": 0,
+          "modifierSnapshotId": "geometry-isolation-c00"
+        },
+        "token": "p1-session-1",
+        "bossSpawnId": 645,
+        "endedAtTick": 10644,
+        "playerAlive": true,
+        "clearId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"boss-clear\"]",
+        "schemaVersion": 1,
+        "phase": "postBoss",
+        "revision": 2,
+        "rewards": {
+          "runId": "[\"p2\",\"dr-world-808-g3\",1,0,\"geometry-isolation-c00\",42]",
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "build": {
+            "buildRev": 2,
+            "ownedActives": [
+              "A2",
+              "A7",
+              "A1"
+            ],
+            "copies": [
+              {
+                "copyId": "[\"[\\\"[\\\\\\\"p2\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"geometry-isolation-c00\\\\\\\",42]\\\",\\\"dr-world-808-g3\\\",\\\"boss\\\"]\",\"P4\"]",
+                "supportId": "P4",
+                "location": "bag"
+              }
+            ],
+            "slots": [
+              {
+                "slotId": "main",
+                "activeId": "A2",
+                "level": 1
+              },
+              {
+                "slotId": "sub1",
+                "activeId": "A7",
+                "level": 1
+              },
+              {
+                "slotId": "sub2",
+                "activeId": null,
+                "level": 1
+              }
+            ],
+            "shards": 0
+          },
+          "pending": null,
+          "receipts": {
+            "boss": {
+              "claimId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"geometry-isolation-c00\\\",42]\",\"dr-world-808-g3\",\"boss\"]",
+              "selectedId": "P4",
+              "resultBuildRev": 2
+            }
+          }
+        },
+        "resources": {
+          "hp": 100,
+          "maxHP": 100,
+          "charge": 100,
+          "reuseReadyTick": 10644,
+          "hot": null,
+          "ward": null,
+          "protection": null,
+          "auxReady": [
+            10644,
+            10644
+          ],
+          "dashCharges": 2
+        }
+      }
+    },
+    "d05": {
+      "seed": 808,
+      "rewardSeed": 42,
+      "diagnostic": true,
+      "identity": {
+        "worldSpecVersion": 1,
+        "generatorVersion": 3,
+        "mapSeed": 808,
+        "nodeId": "dr-world-808-g3",
+        "depth": 1,
+        "ascension": 0,
+        "modifierSnapshotId": "p2-warden-d05-035"
+      },
+      "mods": [
+        {
+          "id": "D05",
+          "depth": 1,
+          "numerator": 7,
+          "denominator": 2
+        }
+      ],
+      "entryBuild": {
+        "buildRev": 0,
+        "ownedActives": [
+          "A1",
+          "A5"
+        ],
+        "copies": [
+          {
+            "copyId": "[\"[\\\"[\\\\\\\"p2\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"p2-warden-d05-035\\\\\\\",42]\\\",\\\"starter\\\"]\",\"P9\"]",
+            "supportId": "P9",
+            "location": {
+              "slotId": "main",
+              "socketIndex": 0
+            }
+          }
+        ],
+        "slots": [
+          {
+            "slotId": "main",
+            "activeId": "A1",
+            "level": 1
+          },
+          {
+            "slotId": "sub1",
+            "activeId": "A5",
+            "level": 1
+          },
+          {
+            "slotId": "sub2",
+            "activeId": null,
+            "level": 1
+          }
+        ],
+        "shards": 0
+      },
+      "frames": 4916,
+      "draft": 1357,
+      "opening": 3534,
+      "maxActiveWithin240": 78,
+      "peakTick": 504,
+      "flasks": [
+        {
+          "tick": 372,
+          "hp": 95.4,
+          "charge": 60
+        },
+        {
+          "tick": 796,
+          "hp": 96.2,
+          "charge": 100
+        },
+        {
+          "tick": 1471,
+          "hp": 94.8,
+          "charge": 60
+        },
+        {
+          "tick": 2031,
+          "hp": 93.60000000000001,
+          "charge": 60
+        },
+        {
+          "tick": 2522,
+          "hp": 98.99999999999888,
+          "charge": 60
+        },
+        {
+          "tick": 2883,
+          "hp": 95.2,
+          "charge": 60
+        },
+        {
+          "tick": 3237,
+          "hp": 98,
+          "charge": 60
+        },
+        {
+          "tick": 3729,
+          "hp": 75.3,
+          "charge": 44
+        },
+        {
+          "tick": 4190,
+          "hp": 88.29999999999886,
+          "charge": 24
+        },
+        {
+          "tick": 4692,
+          "hp": 93,
+          "charge": 4
+        }
+      ],
+      "waves": [
+        {
+          "waveId": "[\"p1-session-1\",645,75]",
+          "padId": "12/0",
+          "tick": 3833,
+          "outcome": "spawned",
+          "ids": [
+            646,
+            647,
+            648,
+            649,
+            650
+          ]
+        },
+        {
+          "waveId": "[\"p1-session-1\",645,50]",
+          "padId": "4/0",
+          "tick": 4296,
+          "outcome": "spawned",
+          "ids": [
+            651,
+            652,
+            653,
+            654,
+            655
+          ]
+        },
+        {
+          "waveId": "[\"p1-session-1\",645,25]",
+          "padId": "4/0",
+          "tick": 4631,
+          "outcome": "spawned",
+          "ids": [
+            656,
+            657,
+            658,
+            659,
+            660
+          ]
+        }
+      ],
+      "cues": {
+        "archer": 248,
+        "grunt": 287,
+        "bulwark": 44,
+        "volatile": 10,
+        "spines": 7,
+        "snareLine": 5
+      },
+      "patterns": [
+        {
+          "tick": 3558,
+          "kind": "sweep",
+          "shape": {
+            "kind": "cone",
+            "radius": 132.48,
+            "direction": {
+              "x": 0,
+              "y": -1
+            },
+            "halfAngle": 1.3089969389957472
+          },
+          "commit": 3600,
+          "escape": {
+            "x": 1332.6862915010151,
+            "y": 5276.686291501008
+          }
+        },
+        {
+          "tick": 3669,
+          "kind": "slam",
+          "shape": {
+            "kind": "disk",
+            "radius": 82.8
+          },
+          "commit": 3723,
+          "escape": {
+            "x": 1434.4674682017524,
+            "y": 5335.021932937052
+          }
+        },
+        {
+          "tick": 3834,
+          "kind": "hook",
+          "shape": {
+            "kind": "hook",
+            "radius": 12.8,
+            "range": 224,
+            "speed": 192,
+            "clippedLength": 224
+          },
+          "commit": 3885,
+          "escape": {
+            "x": 1437.6947992351243,
+            "y": 5399.7465185756855
+          }
+        },
+        {
+          "tick": 4021,
+          "kind": "sweep",
+          "shape": {
+            "kind": "cone",
+            "radius": 132.48,
+            "direction": {
+              "x": 0.967690398595613,
+              "y": -0.25214141362708253
+            },
+            "halfAngle": 1.3089969389957472
+          },
+          "commit": 4063,
+          "escape": {
+            "x": 1490.0083174684246,
+            "y": 5398.631912514916
+          }
+        },
+        {
+          "tick": 4132,
+          "kind": "slam",
+          "shape": {
+            "kind": "disk",
+            "radius": 82.8
+          },
+          "commit": 4186,
+          "escape": {
+            "x": 1522.6774679688738,
+            "y": 5407.617595478884
+          }
+        },
+        {
+          "tick": 4297,
+          "kind": "hook",
+          "shape": {
+            "kind": "hook",
+            "radius": 12.8,
+            "range": 224,
+            "speed": 192,
+            "clippedLength": 224
+          },
+          "commit": 4348,
+          "escape": {
+            "x": 1458.1189455074539,
+            "y": 5444.808418813542
+          }
+        },
+        {
+          "tick": 4484,
+          "kind": "sweep",
+          "shape": {
+            "kind": "cone",
+            "radius": 132.48,
+            "direction": {
+              "x": 0.981681012948127,
+              "y": 0.19053185774861814
+            },
+            "halfAngle": 1.3089969389957472
+          },
+          "commit": 4526,
+          "escape": {
+            "x": 1489.041456469157,
+            "y": 5435.729120816293
+          }
+        },
+        {
+          "tick": 4632,
+          "kind": "slam",
+          "shape": {
+            "kind": "disk",
+            "radius": 82.8
+          },
+          "commit": 4686,
+          "escape": {
+            "x": 1518.9372399529689,
+            "y": 5425.4791026810935
+          }
+        },
+        {
+          "tick": 4760,
+          "kind": "hook",
+          "shape": {
+            "kind": "hook",
+            "radius": 12.8,
+            "range": 224,
+            "speed": 192,
+            "clippedLength": 224
+          },
+          "commit": 4811,
+          "escape": {
+            "x": 1461.4917136324573,
+            "y": 5443.097269989266
+          }
+        }
+      ],
+      "chargeByBatch": [
+        {
+          "tick": 3860,
+          "earned": 4,
+          "count": 1
+        },
+        {
+          "tick": 3890,
+          "earned": 16,
+          "count": 4
+        },
+        {
+          "tick": 4344,
+          "earned": 8,
+          "count": 2
+        },
+        {
+          "tick": 4374,
+          "earned": 12,
+          "count": 3
+        },
+        {
+          "tick": 4694,
+          "earned": 8,
+          "count": 2
+        },
+        {
+          "tick": 4724,
+          "earned": 12,
+          "count": 3
+        }
+      ],
+      "leaderKills": [
+        {
+          "tick": 130,
+          "id": 1,
+          "rarity": "white",
+          "role": "archer"
+        },
+        {
+          "tick": 169,
+          "id": 11,
+          "rarity": "blue",
+          "role": "archer"
+        },
+        {
+          "tick": 285,
+          "id": 89,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 324,
+          "id": 70,
+          "rarity": "blue",
+          "role": "grunt"
+        },
+        {
+          "tick": 680,
+          "id": 168,
+          "rarity": "white",
+          "role": "bulwark"
+        },
+        {
+          "tick": 718,
+          "id": 154,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 796,
+          "id": 108,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 902,
+          "id": 185,
+          "rarity": "white",
+          "role": "archer"
+        },
+        {
+          "tick": 1163,
+          "id": 222,
+          "rarity": "blue",
+          "role": "archer"
+        },
+        {
+          "tick": 1279,
+          "id": 139,
+          "rarity": "white",
+          "role": "bulwark"
+        },
+        {
+          "tick": 1279,
+          "id": 203,
+          "rarity": "white",
+          "role": "bulwark"
+        },
+        {
+          "tick": 1337,
+          "id": 242,
+          "rarity": "white",
+          "role": "bulwark"
+        },
+        {
+          "tick": 1357,
+          "id": 233,
+          "rarity": "blue",
+          "role": "bulwark"
+        },
+        {
+          "tick": 1694,
+          "id": 317,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 1694,
+          "id": 332,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 1822,
+          "id": 302,
+          "rarity": "white",
+          "role": "archer"
+        },
+        {
+          "tick": 2152,
+          "id": 384,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 2152,
+          "id": 396,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 2207,
+          "id": 409,
+          "rarity": "white",
+          "role": "archer"
+        },
+        {
+          "tick": 2207,
+          "id": 446,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 2345,
+          "id": 365,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 2405,
+          "id": 427,
+          "rarity": "white",
+          "role": "archer"
+        },
+        {
+          "tick": 2559,
+          "id": 456,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 2642,
+          "id": 518,
+          "rarity": "white",
+          "role": "bulwark"
+        },
+        {
+          "tick": 3077,
+          "id": 612,
+          "rarity": "white",
+          "role": "archer"
+        },
+        {
+          "tick": 3215,
+          "id": 566,
+          "rarity": "white",
+          "role": "grunt"
+        },
+        {
+          "tick": 3275,
+          "id": 554,
+          "rarity": "white",
+          "role": "bulwark"
+        },
+        {
+          "tick": 3335,
+          "id": 629,
+          "rarity": "white",
+          "role": "bulwark"
+        },
+        {
+          "tick": 3395,
+          "id": 584,
+          "rarity": "white",
+          "role": "archer"
+        }
+      ],
+      "affixDashes": [
+        {
+          "tick": 937,
+          "attackId": 221,
+          "kind": "spines",
+          "release": 947
+        },
+        {
+          "tick": 986,
+          "attackId": 230,
+          "kind": "spines",
+          "release": 996
+        },
+        {
+          "tick": 1084,
+          "attackId": 257,
+          "kind": "spines",
+          "release": 1094
+        },
+        {
+          "tick": 1203,
+          "attackId": 303,
+          "kind": "snareLine",
+          "release": 1213
+        }
+      ],
+      "hitsTaken": [
+        {
+          "tick": 96,
+          "source": "archer",
+          "damage": 9.599999999999994
+        },
+        {
+          "tick": 138,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 235,
+          "source": "grunt",
+          "damage": 8
+        },
+        {
+          "tick": 275,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 317,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 371,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 538,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 580,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 619,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 665,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 707,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 755,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 795,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 837,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 970,
+          "source": "spines",
+          "damage": 2.5
+        },
+        {
+          "tick": 1076,
+          "source": "bulwark",
+          "damage": 11.700000000000003
+        },
+        {
+          "tick": 1151,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 1331,
+          "source": "spines",
+          "damage": 7.200000000000003
+        },
+        {
+          "tick": 1382,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 1470,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 1660,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 1710,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 1757,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 1802,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 1925,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 2030,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 2098,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 2148,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 2203,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 2250,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 2317,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 2362,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 2409,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 2521,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 2622,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 2689,
+          "source": "bulwark",
+          "damage": 9
+        },
+        {
+          "tick": 2734,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 2782,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 2841,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 2882,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 2921,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 3039,
+          "source": "archer",
+          "damage": 7.799999999999997
+        },
+        {
+          "tick": 3097,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 3149,
+          "source": "grunt",
+          "damage": 5
+        },
+        {
+          "tick": 3197,
+          "source": "grunt",
+          "damage": 6.5
+        },
+        {
+          "tick": 3236,
+          "source": "bulwark",
+          "damage": 11.700000000000003
+        },
+        {
+          "tick": 3328,
+          "source": "bulwark",
+          "damage": 11.700000000000003
+        },
+        {
+          "tick": 3403,
+          "source": "archer",
+          "damage": 6
+        },
+        {
+          "tick": 3603,
+          "source": "sweep",
+          "damage": 18
+        },
+        {
+          "tick": 3728,
+          "source": "slam",
+          "damage": 24
+        },
+        {
+          "tick": 4066,
+          "source": "sweep",
+          "damage": 18
+        },
+        {
+          "tick": 4189,
+          "source": "slam",
+          "damage": 24
+        },
+        {
+          "tick": 4529,
+          "source": "sweep",
+          "damage": 18
+        },
+        {
+          "tick": 4691,
+          "source": "slam",
+          "damage": 24
+        }
+      ],
+      "addKills": [
+        {
+          "tick": 3860,
+          "id": 649,
+          "hp": 86.21666666666604,
+          "charge": 48
+        },
+        {
+          "tick": 3890,
+          "id": 646,
+          "hp": 88.7166666666659,
+          "charge": 64
+        },
+        {
+          "tick": 3890,
+          "id": 647,
+          "hp": 88.7166666666659,
+          "charge": 64
+        },
+        {
+          "tick": 3890,
+          "id": 648,
+          "hp": 88.7166666666659,
+          "charge": 64
+        },
+        {
+          "tick": 3890,
+          "id": 650,
+          "hp": 88.7166666666659,
+          "charge": 64
+        },
+        {
+          "tick": 4344,
+          "id": 652,
+          "hp": 100,
+          "charge": 32
+        },
+        {
+          "tick": 4344,
+          "id": 655,
+          "hp": 100,
+          "charge": 32
+        },
+        {
+          "tick": 4374,
+          "id": 651,
+          "hp": 100,
+          "charge": 44
+        },
+        {
+          "tick": 4374,
+          "id": 653,
+          "hp": 100,
+          "charge": 44
+        },
+        {
+          "tick": 4374,
+          "id": 654,
+          "hp": 100,
+          "charge": 44
+        },
+        {
+          "tick": 4694,
+          "id": 657,
+          "hp": 93.16666666666666,
+          "charge": 12
+        },
+        {
+          "tick": 4694,
+          "id": 660,
+          "hp": 93.16666666666666,
+          "charge": 12
+        },
+        {
+          "tick": 4724,
+          "id": 656,
+          "hp": 95.66666666666652,
+          "charge": 24
+        },
+        {
+          "tick": 4724,
+          "id": 658,
+          "hp": 95.66666666666652,
+          "charge": 24
+        },
+        {
+          "tick": 4724,
+          "id": 659,
+          "hp": 95.66666666666652,
+          "charge": 24
+        }
+      ],
+      "samples": [
+        {
+          "tick": 0,
+          "idx": 0,
+          "point": {
+            "x": 1408,
+            "y": 132.33333333333334
+          },
+          "hp": 100,
+          "charge": 100,
+          "killed": 0,
+          "elite": 0,
+          "gate": "locked",
+          "near": 0,
+          "active": 0,
+          "warden": null
+        },
+        {
+          "tick": 300,
+          "idx": 0,
+          "point": {
+            "x": 1325.4531026662514,
+            "y": 595.1820978028416
+          },
+          "hp": 72.4,
+          "charge": 100,
+          "killed": 65,
+          "elite": 10,
+          "gate": "locked",
+          "near": 35,
+          "active": 35,
+          "warden": null
+        },
+        {
+          "tick": 600,
+          "idx": 4,
+          "point": {
+            "x": 1391.9432960247077,
+            "y": 1320.441406913443
+          },
+          "hp": 90,
+          "charge": 100,
+          "killed": 123,
+          "elite": 20,
+          "gate": "locked",
+          "near": 50,
+          "active": 50,
+          "warden": null
+        },
+        {
+          "tick": 900,
+          "idx": 4,
+          "point": {
+            "x": 1328.8556133326204,
+            "y": 1487.9027963572846
+          },
+          "hp": 98.86666666666618,
+          "charge": 100,
+          "killed": 180,
+          "elite": 20,
+          "gate": "locked",
+          "near": 10,
+          "active": 10,
+          "warden": null
+        },
+        {
+          "tick": 1200,
+          "idx": 4,
+          "point": {
+            "x": 1313.39093067367,
+            "y": 1796.5107685245925
+          },
+          "hp": 80.8,
+          "charge": 100,
+          "killed": 237,
+          "elite": 30,
+          "gate": "locked",
+          "near": 30,
+          "active": 30,
+          "warden": null
+        },
+        {
+          "tick": 1357,
+          "idx": 4,
+          "point": {
+            "x": 1445.9876462053633,
+            "y": 1712.3435144499015
+          },
+          "hp": 73.6,
+          "charge": 100,
+          "killed": 261,
+          "elite": 40,
+          "gate": "locked",
+          "near": 11,
+          "active": 11,
+          "warden": null
+        },
+        {
+          "tick": 1500,
+          "idx": 6,
+          "point": {
+            "x": 1281.162952874379,
+            "y": 1910.6133224998998
+          },
+          "hp": 97.21666666666653,
+          "charge": 72,
+          "killed": 268,
+          "elite": 40,
+          "gate": "locked",
+          "near": 4,
+          "active": 4,
+          "warden": null
+        },
+        {
+          "tick": 1800,
+          "idx": 9,
+          "point": {
+            "x": 1386.272951688007,
+            "y": 2360.631568413038
+          },
+          "hp": 80.2,
+          "charge": 100,
+          "killed": 307,
+          "elite": 40,
+          "gate": "locked",
+          "near": 3,
+          "active": 3,
+          "warden": null
+        },
+        {
+          "tick": 2100,
+          "idx": 13,
+          "point": {
+            "x": 1416.9258873644358,
+            "y": 3263.310410387073
+          },
+          "hp": 94.34999999999968,
+          "charge": 100,
+          "killed": 351,
+          "elite": 40,
+          "gate": "locked",
+          "near": 39,
+          "active": 39,
+          "warden": null
+        },
+        {
+          "tick": 2400,
+          "idx": 13,
+          "point": {
+            "x": 1419.5921817621809,
+            "y": 3145.4531213971027
+          },
+          "hp": 75.99999999999888,
+          "charge": 100,
+          "killed": 401,
+          "elite": 40,
+          "gate": "locked",
+          "near": 12,
+          "active": 12,
+          "warden": null
+        },
+        {
+          "tick": 2700,
+          "idx": 16,
+          "point": {
+            "x": 1385.8315176887304,
+            "y": 3913.826523084108
+          },
+          "hp": 86,
+          "charge": 100,
+          "killed": 471,
+          "elite": 40,
+          "gate": "locked",
+          "near": 11,
+          "active": 11,
+          "warden": null
+        },
+        {
+          "tick": 3000,
+          "idx": 17,
+          "point": {
+            "x": 1376.089230915784,
+            "y": 4165.04989458888
+          },
+          "hp": 98.94999999999945,
+          "charge": 76,
+          "killed": 480,
+          "elite": 40,
+          "gate": "locked",
+          "near": 22,
+          "active": 22,
+          "warden": null
+        },
+        {
+          "tick": 3077,
+          "idx": 19,
+          "point": {
+            "x": 1410.0956940601138,
+            "y": 4496.64642507413
+          },
+          "hp": 92.2,
+          "charge": 100,
+          "killed": 503,
+          "elite": 40,
+          "gate": "open",
+          "near": 54,
+          "active": 54,
+          "warden": null
+        },
+        {
+          "tick": 3300,
+          "idx": 19,
+          "point": {
+            "x": 1438.8050166976825,
+            "y": 4608.669709678351
+          },
+          "hp": 100,
+          "charge": 76,
+          "killed": 555,
+          "elite": 40,
+          "gate": "open",
+          "near": 5,
+          "active": 5,
+          "warden": null
+        },
+        {
+          "tick": 3534,
+          "idx": 22,
+          "point": {
+            "x": 1344,
+            "y": 5184
+          },
+          "hp": 82.3,
+          "charge": 84,
+          "killed": 557,
+          "elite": 40,
+          "gate": "engaged",
+          "near": 0,
+          "active": 0,
+          "warden": {
+            "hp": 2400,
+            "phase": "approach",
+            "adds": 0
+          }
+        },
+        {
+          "tick": 3600,
+          "idx": 22,
+          "point": {
+            "x": 1334.807611844575,
+            "y": 5278.807611844568
+          },
+          "hp": 82.3,
+          "charge": 84,
+          "killed": 557,
+          "elite": 40,
+          "gate": "engaged",
+          "near": 0,
+          "active": 0,
+          "warden": {
+            "hp": 2160,
+            "phase": "active",
+            "adds": 0
+          }
+        },
+        {
+          "tick": 3900,
+          "idx": 22,
+          "point": {
+            "x": 1434.3949675895865,
+            "y": 5396.446686930148
+          },
+          "hp": 89.54999999999919,
+          "charge": 64,
+          "killed": 557,
+          "elite": 40,
+          "gate": "engaged",
+          "near": 0,
+          "active": 0,
+          "warden": {
+            "hp": 1560,
+            "phase": "active",
+            "adds": 0
+          }
+        },
+        {
+          "tick": 4200,
+          "idx": 22,
+          "point": {
+            "x": 1461.4903741927578,
+            "y": 5411.82738727117
+          },
+          "hp": 89.13333333333215,
+          "charge": 24,
+          "killed": 557,
+          "elite": 40,
+          "gate": "engaged",
+          "near": 0,
+          "active": 0,
+          "warden": {
+            "hp": 820,
+            "phase": "recovery",
+            "adds": 0
+          }
+        },
+        {
+          "tick": 4500,
+          "idx": 22,
+          "point": {
+            "x": 1446.7081231358234,
+            "y": 5435.729120816293
+          },
+          "hp": 100,
+          "charge": 44,
+          "killed": 557,
+          "elite": 40,
+          "gate": "engaged",
+          "near": 0,
+          "active": 0,
+          "warden": {
+            "hp": 380,
+            "phase": "windup",
+            "adds": 0
+          }
+        },
+        {
+          "tick": 4800,
+          "idx": 22,
+          "point": {
+            "x": 1458.1918819869197,
+            "y": 5439.797438343729
+          },
+          "hp": 100,
+          "charge": 24,
+          "killed": 557,
+          "elite": 40,
+          "gate": "engaged",
+          "near": 0,
+          "active": 0,
+          "warden": {
+            "hp": 280,
+            "phase": "windup",
+            "adds": 0
+          }
+        },
+        {
+          "tick": 4915,
+          "idx": 22,
+          "point": {
+            "x": 1428.3043894353268,
+            "y": 5434.615845915762
+          },
+          "hp": 100,
+          "charge": 100,
+          "killed": 557,
+          "elite": 40,
+          "gate": "cleared",
+          "near": 0,
+          "active": 0,
+          "warden": {
+            "hp": 0,
+            "phase": "terminal",
+            "adds": 0
+          }
+        }
+      ],
+      "actions": [
+        {
+          "tick": 1357,
+          "kind": "mid",
+          "receipt": {
+            "claimId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"p2-warden-d05-035\\\",42]\",\"dr-world-808-g3\",\"mid\"]",
+            "selectedId": "P7",
+            "resultBuildRev": 1
+          },
+          "equip": true
+        },
+        {
+          "tick": 4915,
+          "kind": "boss",
+          "receipt": {
+            "claimId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"p2-warden-d05-035\\\",42]\",\"dr-world-808-g3\",\"boss\"]",
+            "selectedId": "A7",
+            "resultBuildRev": 3
+          },
+          "equip": true
+        }
+      ],
+      "status": "victory",
+      "checkpoint": {
+        "identity": {
+          "worldSpecVersion": 1,
+          "generatorVersion": 3,
+          "mapSeed": 808,
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "ascension": 0,
+          "modifierSnapshotId": "p2-warden-d05-035"
+        },
+        "token": "p1-session-1",
+        "bossSpawnId": 645,
+        "endedAtTick": 4915,
+        "playerAlive": true,
+        "clearId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"p2-warden-d05-035\\\",42]\",\"dr-world-808-g3\",\"boss-clear\"]",
+        "schemaVersion": 1,
+        "phase": "postBoss",
+        "revision": 3,
+        "rewards": {
+          "runId": "[\"p2\",\"dr-world-808-g3\",1,0,\"p2-warden-d05-035\",42]",
+          "nodeId": "dr-world-808-g3",
+          "depth": 1,
+          "build": {
+            "buildRev": 4,
+            "ownedActives": [
+              "A1",
+              "A5",
+              "A7"
+            ],
+            "copies": [
+              {
+                "copyId": "[\"[\\\"[\\\\\\\"p2\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"p2-warden-d05-035\\\\\\\",42]\\\",\\\"starter\\\"]\",\"P9\"]",
+                "supportId": "P9",
+                "location": {
+                  "slotId": "main",
+                  "socketIndex": 0
+                }
+              },
+              {
+                "copyId": "[\"[\\\"[\\\\\\\"p2\\\\\\\",\\\\\\\"dr-world-808-g3\\\\\\\",1,0,\\\\\\\"p2-warden-d05-035\\\\\\\",42]\\\",\\\"dr-world-808-g3\\\",\\\"mid\\\"]\",\"P7\"]",
+                "supportId": "P7",
+                "location": {
+                  "slotId": "main",
+                  "socketIndex": 1
+                }
+              }
+            ],
+            "slots": [
+              {
+                "slotId": "main",
+                "activeId": "A1",
+                "level": 1
+              },
+              {
+                "slotId": "sub1",
+                "activeId": "A5",
+                "level": 1
+              },
+              {
+                "slotId": "sub2",
+                "activeId": "A7",
+                "level": 1
+              }
+            ],
+            "shards": 0
+          },
+          "pending": null,
+          "receipts": {
+            "boss": {
+              "claimId": "[\"[\\\"p2\\\",\\\"dr-world-808-g3\\\",1,0,\\\"p2-warden-d05-035\\\",42]\",\"dr-world-808-g3\",\"boss\"]",
+              "selectedId": "A7",
+              "resultBuildRev": 3
+            }
+          }
+        },
+        "resources": {
+          "hp": 100,
+          "maxHP": 100,
+          "charge": 100,
+          "reuseReadyTick": 4915,
+          "hot": null,
+          "ward": null,
+          "protection": null,
+          "auxReady": [
+            4915,
+            4915
+          ],
+          "dashCharges": 2
+        }
+      }
+    }
+  }
+}

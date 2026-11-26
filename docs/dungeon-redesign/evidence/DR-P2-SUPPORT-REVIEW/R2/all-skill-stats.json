@@ -1,0 +1,10 @@
+{
+  "A1": "Chu kỳ\n0,65 giây\nBán kính\n3,2 D\nSát thương\n108\nTầm\n3,2 D\nLấy đà\n0,1 giây\nHồi thế\n0,12 giây",
+  "A2": "Chu kỳ\n0,4 giây\nSố đạn\n1\nXuyên\n0\nNảy\n0\nSát thương mỗi viên\n75\nTầm\n7 D\nLấy đà\n0,05 giây\nHồi thế\n0,08 giây\nTốc độ đạn\n12 D/s",
+  "A3": "Chu kỳ\n0,8 giây\nBán kính\n3,2 D\nSát thương\n60\nTầm\n3,2 D\nLấy đà\n0,08 giây\nHồi thế\n0,1 giây",
+  "A4": "Chu kỳ\n0,1 giây\nSát thương mỗi nhịp\n16\nTầm\n6,5 D\nLấy đà\n0,12 giây\nBề rộng tia\n0,7 D",
+  "A5": "Hồi chiêu\n7 giây\nBán kính\n3 D\nSát thương\n240\nTầm\n6 D\nLấy đà\n0,25 giây\nHồi thế\n0,2 giây",
+  "A6": "Chu kỳ\n0,5 giây\nHồi chiêu\n10 giây\nBán kính\n3,5 D\nThời lượng\n4 giây\nLàm chậm\n35%\nSát thương mỗi nhịp\n8\nTầm\n5 D\nLấy đà\n0,2 giây\nHồi thế\n0,15 giây\nLàm chậm Boss\n12,25%",
+  "A7": "Hồi chiêu\n12 giây\nThời lượng\n3 giây\nKhiên\n30",
+  "A8": "Chu kỳ\n0,5 giây\nHồi chiêu\n12 giây\nThời lượng\n5 giây\nSố đạn\n1\nXuyên\n0\nNảy\n0\nSát thương mỗi viên\n35\nTầm\n5 D\nLấy đà\n0,25 giây\nHồi thế\n0,15 giây\nTốc độ đạn\n12 D/s"
+}

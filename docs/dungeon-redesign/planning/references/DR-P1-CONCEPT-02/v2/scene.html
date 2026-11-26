@@ -1,0 +1,50 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Camera V2 — static projection study</title><style>html,body{margin:0;overflow:hidden;background:#080c15}canvas{display:block}</style><canvas></canvas>
+<script type="module">
+// Static design worksheet only. No Phaser, gameplay, generation RNG, input or persistence.
+const params=new URLSearchParams(location.search),data=await(await fetch('./worksheet-v2.json')).json();
+const r=data.rows.find(r=>r.id===(params.get('id')||'M390')),model=data.models.find(m=>m.id===(params.get('case')||'C00')),pose=params.get('pose')||'center';
+const aim=params.get('offset')==='1'?[24,0]:[0,0],state=r.scenarios.find(s=>s.caseId===model.id&&s.pose===pose&&s.aim.every((v,i)=>v===aim[i])),p=r.rect,z=r.z,q=r.q;
+const load=src=>new Promise((resolve,reject)=>{const i=new Image;i.onload=()=>resolve(i);i.onerror=reject;i.src=src});
+const asset='/a-new-game/assets/';
+const [baseline,floor,atlas,frames,frame]=await Promise.all([load('../baseline/'+r.id.replace('-safe','')+'.png'),load(asset+'arena/broken-seal-v2.webp'),load(asset+'actors/occult-actors.png'),fetch(asset+'actors/occult-actors.json').then(r=>r.json()),load(asset+'ui/hud-frame.svg')]);
+const c=document.querySelector('canvas');c.width=r.W;c.height=r.H;const ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;
+ctx.drawImage(baseline,0,0);ctx.fillStyle='#080c15';ctx.fillRect(0,0,c.width,c.height);
+const dictionary={vi:{fixture:'DUNGEON · G2',study:'COMPOSITE KỸ THUẬT V2',move:'Di chuyển',aim:'Ngắm',reset:'Đặt lại',pause:'Dừng',map:'Bản đồ',slot:'Slot chờ CONCEPT-03',phase:'Fixture P1 · không combat',keys:'WASD di chuyển · Chuột ngắm · Esc tạm dừng',note:'G2 geometry · atlas gốc · không runtime'},en:{fixture:'DUNGEON · G2',study:'TECHNICAL COMPOSITE V2',move:'Move',aim:'Aim',reset:'Reset',pause:'Pause',map:'Map',slot:'Slot for CONCEPT-03',phase:'P1 fixture · no combat',keys:'WASD move · Mouse aim · Esc pause',note:'G2 geometry · original atlas · not runtime'}};
+const t=key=>dictionary[params.get('lang')||'vi'][key];
+const text=(s,x,y,size=11,color='#d9e9e8')=>{ctx.font=size+'px Segoe UI';ctx.fillStyle=color;ctx.fillText(s,x,y)};
+const box=(b)=>{ctx.fillStyle='#0c1722';ctx.fillRect(b.x,b.y,b.width,b.height);ctx.strokeStyle='#38535e';ctx.lineWidth=1;ctx.strokeRect(b.x+.5,b.y+.5,b.width-1,b.height-1)};
+const label=(s,b)=>{box(b);text(s,b.x+8,b.y+27,10)};
+text(t('fixture'),r.header.x+2,r.header.y+27,12,'#9dffe2');r.buttons.forEach(b=>label(b.id==='reset'?t('reset'):b.id==='pause'?t('pause'):(params.get('lang')==='en'?'EN':'VI'),b));
+// Reflow study: preserve original nine-slice corners; never stretch the authored whole frame.
+for(let iy=0;iy<3;iy++)for(let ix=0;ix<3;ix++){const src=[0,20,108],size=[20,88,20],dx=[r.hud.x,r.hud.x+16,r.hud.x+r.hud.width-16],dy=[r.hud.y,r.hud.y+16,r.hud.y+r.hud.height-16],dw=[16,r.hud.width-32,16],dh=[16,r.hud.height-32,16];ctx.drawImage(frame,src[ix],src[iy],size[ix],size[iy],dx[ix],dy[iy],dw[ix],dh[iy])}
+text(t('phase'),r.hud.x+10,r.hud.y+29,10);text(t('study'),r.hud.x+10,r.hud.y+50,9,'#ffe599');if(!r.id.startsWith('L'))text(t('note'),r.hud.x+10,r.hud.y+74,9,'#8b9cae');
+box(r.slot);text(t('map'),r.slot.x+12,r.slot.y+30);text(t('slot'),r.slot.x+7,r.slot.y+57,8,'#8b9cae');
+r.controls.forEach(b=>{box(b);text(t(b.id),b.x+10,b.y+26,11);ctx.strokeStyle='#507a77';ctx.lineWidth=1;ctx.beginPath();ctx.arc(b.x+b.width/2,b.y+b.height*.62,Math.min(34,b.width/3,b.height/4),0,Math.PI*2);ctx.stroke()});
+if(!r.touch)text(t('keys'),p.x,p.y+p.height+32,12,'#9bafb7');
+ctx.save();ctx.beginPath();ctx.rect(p.x,p.y,p.width,p.height);ctx.clip();ctx.fillStyle='#050810';ctx.fillRect(p.x,p.y,p.width,p.height);
+const center=[p.x+p.width/2,p.y+p.height/2],screen=([x,y])=>[center[0]+(x-state.cam[0])*z,center[1]+(y-state.cam[1])*z*q];
+ctx.save();ctx.translate(...center);ctx.scale(z,z*q);ctx.translate(-state.cam[0],-state.cam[1]);const mask=new Path2D;for(const [x,y]of model.cells)mask.rect(x,y,16,16);ctx.clip(mask);ctx.fillStyle=ctx.createPattern(floor,'repeat');ctx.fillRect(0,0,model.layout.worldBounds.width,model.layout.worldBounds.height);ctx.fillStyle='#080e1955';ctx.fillRect(0,0,model.layout.worldBounds.width,model.layout.worldBounds.height);ctx.restore();
+const members=model.members.filter(m=>m.region==='M01'),count=params.has('count')?Number(params.get('count')):members.length;
+const selected=members.slice().sort((a,b)=>Math.hypot(a.x-state.player[0],a.y-state.player[1])-Math.hypot(b.x-state.player[0],b.y-state.player[1])||a.id.localeCompare(b.id)).slice(0,count);
+const foot={player:12,grunt:18,archer:19,volatile:18,bulwark:25},bodies=[];let partial=0,fullyVisible=0,centersVisible=0;
+function sprite(kind,x,y,facing='south',id='player'){
+ const f=frames.frames[kind+'/'+facing+'/idle'],a=f.frame,b=f.spriteSourceSize,o=f.sourceSize,pt=screen([x,y]);
+ const px=pt[0]+(b.x-o.w/2)*z,py=pt[1]+(b.y-o.h/2-(1-q)*foot[kind])*z,w=a.w*z,h=a.h*z;
+ const intersects=px<p.x+p.width&&px+w>p.x&&py<p.y+p.height&&py+h>p.y,full=px>=p.x&&py>=p.y&&px+w<=p.x+p.width&&py+h<=p.y+p.height;
+ if(id!=='player'){if(intersects&&!full)partial++;if(full)fullyVisible++;if(pt[0]>=p.x&&pt[0]<=p.x+p.width&&pt[1]>=p.y&&pt[1]<=p.y+p.height)centersVisible++}
+ bodies.push({id,kind,frame:kind+'/'+facing+'/idle',screenRect:{x:px,y:py,width:w,height:h},root:pt,groundFoot:screen([x,y+foot[kind]]),full,intersects});ctx.drawImage(atlas,a.x,a.y,a.w,a.h,px,py,w,h);
+}
+// Two injected legacy cue outlines, solely to inspect projection/readability; no enemy simulation.
+ctx.save();ctx.translate(...center);ctx.scale(z,z*q);ctx.translate(-state.cam[0],-state.cam[1]);
+const cueActors=selected.filter(m=>m.role==='grunt').slice(0,2);for(let i=0;i<cueActors.length;i++){const m=cueActors[i],a=Math.atan2(state.player[1]-m.y,state.player[0]-m.x);ctx.strokeStyle=i?'#ffe599':'#ff6f87';ctx.lineWidth=(i?2:1.5)/z;ctx.setLineDash(i?[]:[6/z,5/z]);ctx.beginPath();ctx.moveTo(m.x,m.y);ctx.arc(m.x,m.y,70,a-.85,a+.85);ctx.closePath();ctx.stroke()}ctx.restore();
+for(const m of selected.slice().sort((a,b)=>a.y+foot[a.role]-b.y-foot[b.role]||a.id.localeCompare(b.id)))sprite(m.role,m.x,m.y,'south',m.id);
+sprite('player',...state.player,params.get('facing')||'south');
+const playerBody=bodies.at(-1);ctx.strokeStyle='#9dffe2';ctx.lineWidth=1;ctx.setLineDash([4,5]);const pp=screen(state.player);ctx.beginPath();ctx.ellipse(pp[0],pp[1],224*z,224*z*q,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+const gateA=screen([model.layout.gate[0]-96,model.layout.gate[1]]),gateB=screen([model.layout.gate[0]+96,model.layout.gate[1]]);ctx.strokeStyle='#ffcc80';ctx.beginPath();ctx.moveTo(...gateA);ctx.lineTo(...gateB);ctx.stroke();
+// Diagnostic AABB only, never environment artwork. Actor/cue priority is specified in proposal.
+if(params.has('occlusion')){const b=playerBody.screenRect;ctx.strokeStyle='#ffe599';ctx.setLineDash([3,3]);ctx.strokeRect(b.x-6,b.y+b.height*.55,b.width+12,b.height*.45);ctx.setLineDash([]);text('OCCLUDER AABB · diagnostic only',p.x+10,p.y+p.height-34,9,'#ffe599')}
+text(model.id+' / '+pose+' · static '+selected.length+' · q=.75',p.x+8,p.y+16,10,'#ffe599');ctx.restore();
+ctx.strokeStyle='#6bf3d0';ctx.lineWidth=1;ctx.strokeRect(p.x+.5,p.y+.5,p.width-1,p.height-1);
+if(params.has('gray')){ctx.save();ctx.globalCompositeOperation='saturation';ctx.fillStyle='#808080';ctx.fillRect(p.x,p.y,p.width,p.height);ctx.restore()}
+window.reviewResult={id:r.id,caseId:model.id,pose,count:selected.length,q,z,rect:p,slot:r.slot,centersVisible,fullyVisible,partial,playerBody,bodies,cues:cueActors.map(m=>({id:m.id,kind:'INJECTED_LEGACY_OUTLINE_NOT_G2_COMBAT',range:70,arc:1.7})),baselineKind:'REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE',runtime:false};window.reviewReady=true;
+</script></html>

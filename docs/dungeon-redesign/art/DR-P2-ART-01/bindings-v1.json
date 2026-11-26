@@ -1,0 +1,8038 @@
+{
+  "revision": 1,
+  "atlas": "pack-actors-v1",
+  "pivotPx": [
+    72,
+    96
+  ],
+  "pivotNormalized": [
+    0.5,
+    0.6666666666666666
+  ],
+  "variants": [
+    {
+      "id": "grunt/escort-white",
+      "role": "grunt",
+      "variant": "escort-white",
+      "idleHeight": 36,
+      "soleOffset": 13.5,
+      "directions": {
+        "south": {
+          "idle": "grunt/escort-white/south/idle",
+          "move": "grunt/escort-white/south/move",
+          "windup": "grunt/escort-white/south/windup",
+          "attack": "grunt/escort-white/south/attack",
+          "recovery": "grunt/escort-white/south/recovery",
+          "hit": "grunt/escort-white/south/hit",
+          "death": "grunt/escort-white/south/death"
+        },
+        "east": {
+          "idle": "grunt/escort-white/east/idle",
+          "move": "grunt/escort-white/east/move",
+          "windup": "grunt/escort-white/east/windup",
+          "attack": "grunt/escort-white/east/attack",
+          "recovery": "grunt/escort-white/east/recovery",
+          "hit": "grunt/escort-white/east/hit",
+          "death": "grunt/escort-white/east/death"
+        },
+        "north": {
+          "idle": "grunt/escort-white/north/idle",
+          "move": "grunt/escort-white/north/move",
+          "windup": "grunt/escort-white/north/windup",
+          "attack": "grunt/escort-white/north/attack",
+          "recovery": "grunt/escort-white/north/recovery",
+          "hit": "grunt/escort-white/north/hit",
+          "death": "grunt/escort-white/north/death"
+        },
+        "west": {
+          "idle": "grunt/escort-white/west/idle",
+          "move": "grunt/escort-white/west/move",
+          "windup": "grunt/escort-white/west/windup",
+          "attack": "grunt/escort-white/west/attack",
+          "recovery": "grunt/escort-white/west/recovery",
+          "hit": "grunt/escort-white/west/hit",
+          "death": "grunt/escort-white/west/death"
+        }
+      },
+      "reinforcementScale": 1.1111111111111112
+    },
+    {
+      "id": "grunt/escort-blue",
+      "role": "grunt",
+      "variant": "escort-blue",
+      "idleHeight": 36,
+      "soleOffset": 13.5,
+      "directions": {
+        "south": {
+          "idle": "grunt/escort-blue/south/idle",
+          "move": "grunt/escort-blue/south/move",
+          "windup": "grunt/escort-blue/south/windup",
+          "attack": "grunt/escort-blue/south/attack",
+          "recovery": "grunt/escort-blue/south/recovery",
+          "hit": "grunt/escort-blue/south/hit",
+          "death": "grunt/escort-blue/south/death"
+        },
+        "east": {
+          "idle": "grunt/escort-blue/east/idle",
+          "move": "grunt/escort-blue/east/move",
+          "windup": "grunt/escort-blue/east/windup",
+          "attack": "grunt/escort-blue/east/attack",
+          "recovery": "grunt/escort-blue/east/recovery",
+          "hit": "grunt/escort-blue/east/hit",
+          "death": "grunt/escort-blue/east/death"
+        },
+        "north": {
+          "idle": "grunt/escort-blue/north/idle",
+          "move": "grunt/escort-blue/north/move",
+          "windup": "grunt/escort-blue/north/windup",
+          "attack": "grunt/escort-blue/north/attack",
+          "recovery": "grunt/escort-blue/north/recovery",
+          "hit": "grunt/escort-blue/north/hit",
+          "death": "grunt/escort-blue/north/death"
+        },
+        "west": {
+          "idle": "grunt/escort-blue/west/idle",
+          "move": "grunt/escort-blue/west/move",
+          "windup": "grunt/escort-blue/west/windup",
+          "attack": "grunt/escort-blue/west/attack",
+          "recovery": "grunt/escort-blue/west/recovery",
+          "hit": "grunt/escort-blue/west/hit",
+          "death": "grunt/escort-blue/west/death"
+        }
+      }
+    },
+    {
+      "id": "grunt/leader-white",
+      "role": "grunt",
+      "variant": "leader-white",
+      "idleHeight": 40.32000000000001,
+      "soleOffset": 13.5,
+      "directions": {
+        "south": {
+          "idle": "grunt/leader-white/south/idle",
+          "move": "grunt/leader-white/south/move",
+          "windup": "grunt/leader-white/south/windup",
+          "attack": "grunt/leader-white/south/attack",
+          "recovery": "grunt/leader-white/south/recovery",
+          "hit": "grunt/leader-white/south/hit",
+          "death": "grunt/leader-white/south/death"
+        },
+        "east": {
+          "idle": "grunt/leader-white/east/idle",
+          "move": "grunt/leader-white/east/move",
+          "windup": "grunt/leader-white/east/windup",
+          "attack": "grunt/leader-white/east/attack",
+          "recovery": "grunt/leader-white/east/recovery",
+          "hit": "grunt/leader-white/east/hit",
+          "death": "grunt/leader-white/east/death"
+        },
+        "north": {
+          "idle": "grunt/leader-white/north/idle",
+          "move": "grunt/leader-white/north/move",
+          "windup": "grunt/leader-white/north/windup",
+          "attack": "grunt/leader-white/north/attack",
+          "recovery": "grunt/leader-white/north/recovery",
+          "hit": "grunt/leader-white/north/hit",
+          "death": "grunt/leader-white/north/death"
+        },
+        "west": {
+          "idle": "grunt/leader-white/west/idle",
+          "move": "grunt/leader-white/west/move",
+          "windup": "grunt/leader-white/west/windup",
+          "attack": "grunt/leader-white/west/attack",
+          "recovery": "grunt/leader-white/west/recovery",
+          "hit": "grunt/leader-white/west/hit",
+          "death": "grunt/leader-white/west/death"
+        }
+      }
+    },
+    {
+      "id": "grunt/leader-blue",
+      "role": "grunt",
+      "variant": "leader-blue",
+      "idleHeight": 43.92,
+      "soleOffset": 13.5,
+      "directions": {
+        "south": {
+          "idle": "grunt/leader-blue/south/idle",
+          "move": "grunt/leader-blue/south/move",
+          "windup": "grunt/leader-blue/south/windup",
+          "attack": "grunt/leader-blue/south/attack",
+          "recovery": "grunt/leader-blue/south/recovery",
+          "hit": "grunt/leader-blue/south/hit",
+          "death": "grunt/leader-blue/south/death",
+          "activeAffix": {
+            "spines": {
+              "windup": "grunt/leader-blue/south/affixWindup",
+              "commit": "grunt/leader-blue/south/affixWindup"
+            },
+            "delayedMarks": {
+              "windup": "grunt/leader-blue/south/affixWindup",
+              "commit": "grunt/leader-blue/south/affixWindup"
+            },
+            "snareLine": {
+              "windup": "grunt/leader-blue/south/affixWindup",
+              "commit": "grunt/leader-blue/south/affixWindup"
+            }
+          }
+        },
+        "east": {
+          "idle": "grunt/leader-blue/east/idle",
+          "move": "grunt/leader-blue/east/move",
+          "windup": "grunt/leader-blue/east/windup",
+          "attack": "grunt/leader-blue/east/attack",
+          "recovery": "grunt/leader-blue/east/recovery",
+          "hit": "grunt/leader-blue/east/hit",
+          "death": "grunt/leader-blue/east/death",
+          "activeAffix": {
+            "spines": {
+              "windup": "grunt/leader-blue/east/affixWindup",
+              "commit": "grunt/leader-blue/east/affixWindup"
+            },
+            "delayedMarks": {
+              "windup": "grunt/leader-blue/east/affixWindup",
+              "commit": "grunt/leader-blue/east/affixWindup"
+            },
+            "snareLine": {
+              "windup": "grunt/leader-blue/east/affixWindup",
+              "commit": "grunt/leader-blue/east/affixWindup"
+            }
+          }
+        },
+        "north": {
+          "idle": "grunt/leader-blue/north/idle",
+          "move": "grunt/leader-blue/north/move",
+          "windup": "grunt/leader-blue/north/windup",
+          "attack": "grunt/leader-blue/north/attack",
+          "recovery": "grunt/leader-blue/north/recovery",
+          "hit": "grunt/leader-blue/north/hit",
+          "death": "grunt/leader-blue/north/death",
+          "activeAffix": {
+            "spines": {
+              "windup": "grunt/leader-blue/north/affixWindup",
+              "commit": "grunt/leader-blue/north/affixWindup"
+            },
+            "delayedMarks": {
+              "windup": "grunt/leader-blue/north/affixWindup",
+              "commit": "grunt/leader-blue/north/affixWindup"
+            },
+            "snareLine": {
+              "windup": "grunt/leader-blue/north/affixWindup",
+              "commit": "grunt/leader-blue/north/affixWindup"
+            }
+          }
+        },
+        "west": {
+          "idle": "grunt/leader-blue/west/idle",
+          "move": "grunt/leader-blue/west/move",
+          "windup": "grunt/leader-blue/west/windup",
+          "attack": "grunt/leader-blue/west/attack",
+          "recovery": "grunt/leader-blue/west/recovery",
+          "hit": "grunt/leader-blue/west/hit",
+          "death": "grunt/leader-blue/west/death",
+          "activeAffix": {
+            "spines": {
+              "windup": "grunt/leader-blue/west/affixWindup",
+              "commit": "grunt/leader-blue/west/affixWindup"
+            },
+            "delayedMarks": {
+              "windup": "grunt/leader-blue/west/affixWindup",
+              "commit": "grunt/leader-blue/west/affixWindup"
+            },
+            "snareLine": {
+              "windup": "grunt/leader-blue/west/affixWindup",
+              "commit": "grunt/leader-blue/west/affixWindup"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "grunt/leader-amber",
+      "role": "grunt",
+      "variant": "leader-amber",
+      "idleHeight": 48.24,
+      "soleOffset": 13.5,
+      "directions": {
+        "south": {
+          "idle": "grunt/leader-amber/south/idle",
+          "move": "grunt/leader-amber/south/move",
+          "windup": "grunt/leader-amber/south/windup",
+          "attack": "grunt/leader-amber/south/attack",
+          "recovery": "grunt/leader-amber/south/recovery",
+          "hit": "grunt/leader-amber/south/hit",
+          "death": "grunt/leader-amber/south/death",
+          "activeAffix": {
+            "spines": {
+              "windup": "grunt/leader-amber/south/affixWindup",
+              "commit": "grunt/leader-amber/south/affixWindup"
+            },
+            "delayedMarks": {
+              "windup": "grunt/leader-amber/south/affixWindup",
+              "commit": "grunt/leader-amber/south/affixWindup"
+            },
+            "snareLine": {
+              "windup": "grunt/leader-amber/south/affixWindup",
+              "commit": "grunt/leader-amber/south/affixWindup"
+            }
+          }
+        },
+        "east": {
+          "idle": "grunt/leader-amber/east/idle",
+          "move": "grunt/leader-amber/east/move",
+          "windup": "grunt/leader-amber/east/windup",
+          "attack": "grunt/leader-amber/east/attack",
+          "recovery": "grunt/leader-amber/east/recovery",
+          "hit": "grunt/leader-amber/east/hit",
+          "death": "grunt/leader-amber/east/death",
+          "activeAffix": {
+            "spines": {
+              "windup": "grunt/leader-amber/east/affixWindup",
+              "commit": "grunt/leader-amber/east/affixWindup"
+            },
+            "delayedMarks": {
+              "windup": "grunt/leader-amber/east/affixWindup",
+              "commit": "grunt/leader-amber/east/affixWindup"
+            },
+            "snareLine": {
+              "windup": "grunt/leader-amber/east/affixWindup",
+              "commit": "grunt/leader-amber/east/affixWindup"
+            }
+          }
+        },
+        "north": {
+          "idle": "grunt/leader-amber/north/idle",
+          "move": "grunt/leader-amber/north/move",
+          "windup": "grunt/leader-amber/north/windup",
+          "attack": "grunt/leader-amber/north/attack",
+          "recovery": "grunt/leader-amber/north/recovery",
+          "hit": "grunt/leader-amber/north/hit",
+          "death": "grunt/leader-amber/north/death",
+          "activeAffix": {
+            "spines": {
+              "windup": "grunt/leader-amber/north/affixWindup",
+              "commit": "grunt/leader-amber/north/affixWindup"
+            },
+            "delayedMarks": {
+              "windup": "grunt/leader-amber/north/affixWindup",
+              "commit": "grunt/leader-amber/north/affixWindup"
+            },
+            "snareLine": {
+              "windup": "grunt/leader-amber/north/affixWindup",
+              "commit": "grunt/leader-amber/north/affixWindup"
+            }
+          }
+        },
+        "west": {
+          "idle": "grunt/leader-amber/west/idle",
+          "move": "grunt/leader-amber/west/move",
+          "windup": "grunt/leader-amber/west/windup",
+          "attack": "grunt/leader-amber/west/attack",
+          "recovery": "grunt/leader-amber/west/recovery",
+          "hit": "grunt/leader-amber/west/hit",
+          "death": "grunt/leader-amber/west/death",
+          "activeAffix": {
+            "spines": {
+              "windup": "grunt/leader-amber/west/affixWindup",
+              "commit": "grunt/leader-amber/west/affixWindup"
+            },
+            "delayedMarks": {
+              "windup": "grunt/leader-amber/west/affixWindup",
+              "commit": "grunt/leader-amber/west/affixWindup"
+            },
+            "snareLine": {
+              "windup": "grunt/leader-amber/west/affixWindup",
+              "commit": "grunt/leader-amber/west/affixWindup"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "archer/escort-white",
+      "role": "archer",
+      "variant": "escort-white",
+      "idleHeight": 38,
+      "soleOffset": 14.25,
+      "directions": {
+        "south": {
+          "idle": "archer/escort-white/south/idle",
+          "move": "archer/escort-white/south/move",
+          "windup": "archer/escort-white/south/windup",
+          "attack": "archer/escort-white/south/attack",
+          "recovery": "archer/escort-white/south/recovery",
+          "hit": "archer/escort-white/south/hit",
+          "death": "archer/escort-white/south/death"
+        },
+        "east": {
+          "idle": "archer/escort-white/east/idle",
+          "move": "archer/escort-white/east/move",
+          "windup": "archer/escort-white/east/windup",
+          "attack": "archer/escort-white/east/attack",
+          "recovery": "archer/escort-white/east/recovery",
+          "hit": "archer/escort-white/east/hit",
+          "death": "archer/escort-white/east/death"
+        },
+        "north": {
+          "idle": "archer/escort-white/north/idle",
+          "move": "archer/escort-white/north/move",
+          "windup": "archer/escort-white/north/windup",
+          "attack": "archer/escort-white/north/attack",
+          "recovery": "archer/escort-white/north/recovery",
+          "hit": "archer/escort-white/north/hit",
+          "death": "archer/escort-white/north/death"
+        },
+        "west": {
+          "idle": "archer/escort-white/west/idle",
+          "move": "archer/escort-white/west/move",
+          "windup": "archer/escort-white/west/windup",
+          "attack": "archer/escort-white/west/attack",
+          "recovery": "archer/escort-white/west/recovery",
+          "hit": "archer/escort-white/west/hit",
+          "death": "archer/escort-white/west/death"
+        }
+      }
+    },
+    {
+      "id": "archer/escort-blue",
+      "role": "archer",
+      "variant": "escort-blue",
+      "idleHeight": 38,
+      "soleOffset": 14.25,
+      "directions": {
+        "south": {
+          "idle": "archer/escort-blue/south/idle",
+          "move": "archer/escort-blue/south/move",
+          "windup": "archer/escort-blue/south/windup",
+          "attack": "archer/escort-blue/south/attack",
+          "recovery": "archer/escort-blue/south/recovery",
+          "hit": "archer/escort-blue/south/hit",
+          "death": "archer/escort-blue/south/death"
+        },
+        "east": {
+          "idle": "archer/escort-blue/east/idle",
+          "move": "archer/escort-blue/east/move",
+          "windup": "archer/escort-blue/east/windup",
+          "attack": "archer/escort-blue/east/attack",
+          "recovery": "archer/escort-blue/east/recovery",
+          "hit": "archer/escort-blue/east/hit",
+          "death": "archer/escort-blue/east/death"
+        },
+        "north": {
+          "idle": "archer/escort-blue/north/idle",
+          "move": "archer/escort-blue/north/move",
+          "windup": "archer/escort-blue/north/windup",
+          "attack": "archer/escort-blue/north/attack",
+          "recovery": "archer/escort-blue/north/recovery",
+          "hit": "archer/escort-blue/north/hit",
+          "death": "archer/escort-blue/north/death"
+        },
+        "west": {
+          "idle": "archer/escort-blue/west/idle",
+          "move": "archer/escort-blue/west/move",
+          "windup": "archer/escort-blue/west/windup",
+          "attack": "archer/escort-blue/west/attack",
+          "recovery": "archer/escort-blue/west/recovery",
+          "hit": "archer/escort-blue/west/hit",
+          "death": "archer/escort-blue/west/death"
+        }
+      }
+    },
+    {
+      "id": "archer/leader-white",
+      "role": "archer",
+      "variant": "leader-white",
+      "idleHeight": 42.56,
+      "soleOffset": 14.25,
+      "directions": {
+        "south": {
+          "idle": "archer/leader-white/south/idle",
+          "move": "archer/leader-white/south/move",
+          "windup": "archer/leader-white/south/windup",
+          "attack": "archer/leader-white/south/attack",
+          "recovery": "archer/leader-white/south/recovery",
+          "hit": "archer/leader-white/south/hit",
+          "death": "archer/leader-white/south/death"
+        },
+        "east": {
+          "idle": "archer/leader-white/east/idle",
+          "move": "archer/leader-white/east/move",
+          "windup": "archer/leader-white/east/windup",
+          "attack": "archer/leader-white/east/attack",
+          "recovery": "archer/leader-white/east/recovery",
+          "hit": "archer/leader-white/east/hit",
+          "death": "archer/leader-white/east/death"
+        },
+        "north": {
+          "idle": "archer/leader-white/north/idle",
+          "move": "archer/leader-white/north/move",
+          "windup": "archer/leader-white/north/windup",
+          "attack": "archer/leader-white/north/attack",
+          "recovery": "archer/leader-white/north/recovery",
+          "hit": "archer/leader-white/north/hit",
+          "death": "archer/leader-white/north/death"
+        },
+        "west": {
+          "idle": "archer/leader-white/west/idle",
+          "move": "archer/leader-white/west/move",
+          "windup": "archer/leader-white/west/windup",
+          "attack": "archer/leader-white/west/attack",
+          "recovery": "archer/leader-white/west/recovery",
+          "hit": "archer/leader-white/west/hit",
+          "death": "archer/leader-white/west/death"
+        }
+      }
+    },
+    {
+      "id": "archer/leader-blue",
+      "role": "archer",
+      "variant": "leader-blue",
+      "idleHeight": 46.36,
+      "soleOffset": 14.25,
+      "directions": {
+        "south": {
+          "idle": "archer/leader-blue/south/idle",
+          "move": "archer/leader-blue/south/move",
+          "windup": "archer/leader-blue/south/windup",
+          "attack": "archer/leader-blue/south/attack",
+          "recovery": "archer/leader-blue/south/recovery",
+          "hit": "archer/leader-blue/south/hit",
+          "death": "archer/leader-blue/south/death",
+          "activeAffix": {
+            "spines": {
+              "windup": "archer/leader-blue/south/affixWindup",
+              "commit": "archer/leader-blue/south/affixWindup"
+            },
+            "delayedMarks": {
+              "windup": "archer/leader-blue/south/affixWindup",
+              "commit": "archer/leader-blue/south/affixWindup"
+            },
+            "snareLine": {
+              "windup": "archer/leader-blue/south/affixWindup",
+              "commit": "archer/leader-blue/south/affixWindup"
+            }
+          }
+        },
+        "east": {
+          "idle": "archer/leader-blue/east/idle",
+          "move": "archer/leader-blue/east/move",
+          "windup": "archer/leader-blue/east/windup",
+          "attack": "archer/leader-blue/east/attack",
+          "recovery": "archer/leader-blue/east/recovery",
+          "hit": "archer/leader-blue/east/hit",
+          "death": "archer/leader-blue/east/death",
+          "activeAffix": {
+            "spines": {
+              "windup": "archer/leader-blue/east/affixWindup",
+              "commit": "archer/leader-blue/east/affixWindup"
+            },
+            "delayedMarks": {
+              "windup": "archer/leader-blue/east/affixWindup",
+              "commit": "archer/leader-blue/east/affixWindup"
+            },
+            "snareLine": {
+              "windup": "archer/leader-blue/east/affixWindup",
+              "commit": "archer/leader-blue/east/affixWindup"
+            }
+          }
+        },
+        "north": {
+          "idle": "archer/leader-blue/north/idle",
+          "move": "archer/leader-blue/north/move",
+          "windup": "archer/leader-blue/north/windup",
+          "attack": "archer/leader-blue/north/attack",
+          "recovery": "archer/leader-blue/north/recovery",
+          "hit": "archer/leader-blue/north/hit",
+          "death": "archer/leader-blue/north/death",
+          "activeAffix": {
+            "spines": {
+              "windup": "archer/leader-blue/north/affixWindup",
+              "commit": "archer/leader-blue/north/affixWindup"
+            },
+            "delayedMarks": {
+              "windup": "archer/leader-blue/north/affixWindup",
+              "commit": "archer/leader-blue/north/affixWindup"
+            },
+            "snareLine": {
+              "windup": "archer/leader-blue/north/affixWindup",
+              "commit": "archer/leader-blue/north/affixWindup"
+            }
+          }
+        },
+        "west": {
+          "idle": "archer/leader-blue/west/idle",
+          "move": "archer/leader-blue/west/move",
+          "windup": "archer/leader-blue/west/windup",
+          "attack": "archer/leader-blue/west/attack",
+          "recovery": "archer/leader-blue/west/recovery",
+          "hit": "archer/leader-blue/west/hit",
+          "death": "archer/leader-blue/west/death",
+          "activeAffix": {
+            "spines": {
+              "windup": "archer/leader-blue/west/affixWindup",
+              "commit": "archer/leader-blue/west/affixWindup"
+            },
+            "delayedMarks": {
+              "windup": "archer/leader-blue/west/affixWindup",
+              "commit": "archer/leader-blue/west/affixWindup"
+            },
+            "snareLine": {
+              "windup": "archer/leader-blue/west/affixWindup",
+              "commit": "archer/leader-blue/west/affixWindup"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "archer/leader-amber",
+      "role": "archer",
+      "variant": "leader-amber",
+      "idleHeight": 50.92,
+      "soleOffset": 14.25,
+      "directions": {
+        "south": {
+          "idle": "archer/leader-amber/south/idle",
+          "move": "archer/leader-amber/south/move",
+          "windup": "archer/leader-amber/south/windup",
+          "attack": "archer/leader-amber/south/attack",
+          "recovery": "archer/leader-amber/south/recovery",
+          "hit": "archer/leader-amber/south/hit",
+          "death": "archer/leader-amber/south/death",
+          "activeAffix": {
+            "spines": {
+              "windup": "archer/leader-amber/south/affixWindup",
+              "commit": "archer/leader-amber/south/affixWindup"
+            },
+            "delayedMarks": {
+              "windup": "archer/leader-amber/south/affixWindup",
+              "commit": "archer/leader-amber/south/affixWindup"
+            },
+            "snareLine": {
+              "windup": "archer/leader-amber/south/affixWindup",
+              "commit": "archer/leader-amber/south/affixWindup"
+            }
+          }
+        },
+        "east": {
+          "idle": "archer/leader-amber/east/idle",
+          "move": "archer/leader-amber/east/move",
+          "windup": "archer/leader-amber/east/windup",
+          "attack": "archer/leader-amber/east/attack",
+          "recovery": "archer/leader-amber/east/recovery",
+          "hit": "archer/leader-amber/east/hit",
+          "death": "archer/leader-amber/east/death",
+          "activeAffix": {
+            "spines": {
+              "windup": "archer/leader-amber/east/affixWindup",
+              "commit": "archer/leader-amber/east/affixWindup"
+            },
+            "delayedMarks": {
+              "windup": "archer/leader-amber/east/affixWindup",
+              "commit": "archer/leader-amber/east/affixWindup"
+            },
+            "snareLine": {
+              "windup": "archer/leader-amber/east/affixWindup",
+              "commit": "archer/leader-amber/east/affixWindup"
+            }
+          }
+        },
+        "north": {
+          "idle": "archer/leader-amber/north/idle",
+          "move": "archer/leader-amber/north/move",
+          "windup": "archer/leader-amber/north/windup",
+          "attack": "archer/leader-amber/north/attack",
+          "recovery": "archer/leader-amber/north/recovery",
+          "hit": "archer/leader-amber/north/hit",
+          "death": "archer/leader-amber/north/death",
+          "activeAffix": {
+            "spines": {
+              "windup": "archer/leader-amber/north/affixWindup",
+              "commit": "archer/leader-amber/north/affixWindup"
+            },
+            "delayedMarks": {
+              "windup": "archer/leader-amber/north/affixWindup",
+              "commit": "archer/leader-amber/north/affixWindup"
+            },
+            "snareLine": {
+              "windup": "archer/leader-amber/north/affixWindup",
+              "commit": "archer/leader-amber/north/affixWindup"
+            }
+          }
+        },
+        "west": {
+          "idle": "archer/leader-amber/west/idle",
+          "move": "archer/leader-amber/west/move",
+          "windup": "archer/leader-amber/west/windup",
+          "attack": "archer/leader-amber/west/attack",
+          "recovery": "archer/leader-amber/west/recovery",
+          "hit": "archer/leader-amber/west/hit",
+          "death": "archer/leader-amber/west/death",
+          "activeAffix": {
+            "spines": {
+              "windup": "archer/leader-amber/west/affixWindup",
+              "commit": "archer/leader-amber/west/affixWindup"
+            },
+            "delayedMarks": {
+              "windup": "archer/leader-amber/west/affixWindup",
+              "commit": "archer/leader-amber/west/affixWindup"
+            },
+            "snareLine": {
+              "windup": "archer/leader-amber/west/affixWindup",
+              "commit": "archer/leader-amber/west/affixWindup"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "bulwark/escort-white",
+      "role": "bulwark",
+      "variant": "escort-white",
+      "idleHeight": 50,
+      "soleOffset": 18.75,
+      "directions": {
+        "south": {
+          "idle": "bulwark/escort-white/south/idle",
+          "move": "bulwark/escort-white/south/move",
+          "windup": "bulwark/escort-white/south/windup",
+          "attack": "bulwark/escort-white/south/attack",
+          "recovery": "bulwark/escort-white/south/recovery",
+          "hit": "bulwark/escort-white/south/hit",
+          "death": "bulwark/escort-white/south/death"
+        },
+        "east": {
+          "idle": "bulwark/escort-white/east/idle",
+          "move": "bulwark/escort-white/east/move",
+          "windup": "bulwark/escort-white/east/windup",
+          "attack": "bulwark/escort-white/east/attack",
+          "recovery": "bulwark/escort-white/east/recovery",
+          "hit": "bulwark/escort-white/east/hit",
+          "death": "bulwark/escort-white/east/death"
+        },
+        "north": {
+          "idle": "bulwark/escort-white/north/idle",
+          "move": "bulwark/escort-white/north/move",
+          "windup": "bulwark/escort-white/north/windup",
+          "attack": "bulwark/escort-white/north/attack",
+          "recovery": "bulwark/escort-white/north/recovery",
+          "hit": "bulwark/escort-white/north/hit",
+          "death": "bulwark/escort-white/north/death"
+        },
+        "west": {
+          "idle": "bulwark/escort-white/west/idle",
+          "move": "bulwark/escort-white/west/move",
+          "windup": "bulwark/escort-white/west/windup",
+          "attack": "bulwark/escort-white/west/attack",
+          "recovery": "bulwark/escort-white/west/recovery",
+          "hit": "bulwark/escort-white/west/hit",
+          "death": "bulwark/escort-white/west/death"
+        }
+      }
+    },
+    {
+      "id": "bulwark/escort-blue",
+      "role": "bulwark",
+      "variant": "escort-blue",
+      "idleHeight": 50,
+      "soleOffset": 18.75,
+      "directions": {
+        "south": {
+          "idle": "bulwark/escort-blue/south/idle",
+          "move": "bulwark/escort-blue/south/move",
+          "windup": "bulwark/escort-blue/south/windup",
+          "attack": "bulwark/escort-blue/south/attack",
+          "recovery": "bulwark/escort-blue/south/recovery",
+          "hit": "bulwark/escort-blue/south/hit",
+          "death": "bulwark/escort-blue/south/death"
+        },
+        "east": {
+          "idle": "bulwark/escort-blue/east/idle",
+          "move": "bulwark/escort-blue/east/move",
+          "windup": "bulwark/escort-blue/east/windup",
+          "attack": "bulwark/escort-blue/east/attack",
+          "recovery": "bulwark/escort-blue/east/recovery",
+          "hit": "bulwark/escort-blue/east/hit",
+          "death": "bulwark/escort-blue/east/death"
+        },
+        "north": {
+          "idle": "bulwark/escort-blue/north/idle",
+          "move": "bulwark/escort-blue/north/move",
+          "windup": "bulwark/escort-blue/north/windup",
+          "attack": "bulwark/escort-blue/north/attack",
+          "recovery": "bulwark/escort-blue/north/recovery",
+          "hit": "bulwark/escort-blue/north/hit",
+          "death": "bulwark/escort-blue/north/death"
+        },
+        "west": {
+          "idle": "bulwark/escort-blue/west/idle",
+          "move": "bulwark/escort-blue/west/move",
+          "windup": "bulwark/escort-blue/west/windup",
+          "attack": "bulwark/escort-blue/west/attack",
+          "recovery": "bulwark/escort-blue/west/recovery",
+          "hit": "bulwark/escort-blue/west/hit",
+          "death": "bulwark/escort-blue/west/death"
+        }
+      }
+    },
+    {
+      "id": "bulwark/leader-white",
+      "role": "bulwark",
+      "variant": "leader-white",
+      "idleHeight": 56.00000000000001,
+      "soleOffset": 18.75,
+      "directions": {
+        "south": {
+          "idle": "bulwark/leader-white/south/idle",
+          "move": "bulwark/leader-white/south/move",
+          "windup": "bulwark/leader-white/south/windup",
+          "attack": "bulwark/leader-white/south/attack",
+          "recovery": "bulwark/leader-white/south/recovery",
+          "hit": "bulwark/leader-white/south/hit",
+          "death": "bulwark/leader-white/south/death"
+        },
+        "east": {
+          "idle": "bulwark/leader-white/east/idle",
+          "move": "bulwark/leader-white/east/move",
+          "windup": "bulwark/leader-white/east/windup",
+          "attack": "bulwark/leader-white/east/attack",
+          "recovery": "bulwark/leader-white/east/recovery",
+          "hit": "bulwark/leader-white/east/hit",
+          "death": "bulwark/leader-white/east/death"
+        },
+        "north": {
+          "idle": "bulwark/leader-white/north/idle",
+          "move": "bulwark/leader-white/north/move",
+          "windup": "bulwark/leader-white/north/windup",
+          "attack": "bulwark/leader-white/north/attack",
+          "recovery": "bulwark/leader-white/north/recovery",
+          "hit": "bulwark/leader-white/north/hit",
+          "death": "bulwark/leader-white/north/death"
+        },
+        "west": {
+          "idle": "bulwark/leader-white/west/idle",
+          "move": "bulwark/leader-white/west/move",
+          "windup": "bulwark/leader-white/west/windup",
+          "attack": "bulwark/leader-white/west/attack",
+          "recovery": "bulwark/leader-white/west/recovery",
+          "hit": "bulwark/leader-white/west/hit",
+          "death": "bulwark/leader-white/west/death"
+        }
+      }
+    },
+    {
+      "id": "bulwark/leader-blue",
+      "role": "bulwark",
+      "variant": "leader-blue",
+      "idleHeight": 61.0,
+      "soleOffset": 18.75,
+      "directions": {
+        "south": {
+          "idle": "bulwark/leader-blue/south/idle",
+          "move": "bulwark/leader-blue/south/move",
+          "windup": "bulwark/leader-blue/south/windup",
+          "attack": "bulwark/leader-blue/south/attack",
+          "recovery": "bulwark/leader-blue/south/recovery",
+          "hit": "bulwark/leader-blue/south/hit",
+          "death": "bulwark/leader-blue/south/death",
+          "activeAffix": {
+            "spines": {
+              "windup": "bulwark/leader-blue/south/affixWindup",
+              "commit": "bulwark/leader-blue/south/affixWindup"
+            },
+            "delayedMarks": {
+              "windup": "bulwark/leader-blue/south/affixWindup",
+              "commit": "bulwark/leader-blue/south/affixWindup"
+            },
+            "snareLine": {
+              "windup": "bulwark/leader-blue/south/affixWindup",
+              "commit": "bulwark/leader-blue/south/affixWindup"
+            }
+          }
+        },
+        "east": {
+          "idle": "bulwark/leader-blue/east/idle",
+          "move": "bulwark/leader-blue/east/move",
+          "windup": "bulwark/leader-blue/east/windup",
+          "attack": "bulwark/leader-blue/east/attack",
+          "recovery": "bulwark/leader-blue/east/recovery",
+          "hit": "bulwark/leader-blue/east/hit",
+          "death": "bulwark/leader-blue/east/death",
+          "activeAffix": {
+            "spines": {
+              "windup": "bulwark/leader-blue/east/affixWindup",
+              "commit": "bulwark/leader-blue/east/affixWindup"
+            },
+            "delayedMarks": {
+              "windup": "bulwark/leader-blue/east/affixWindup",
+              "commit": "bulwark/leader-blue/east/affixWindup"
+            },
+            "snareLine": {
+              "windup": "bulwark/leader-blue/east/affixWindup",
+              "commit": "bulwark/leader-blue/east/affixWindup"
+            }
+          }
+        },
+        "north": {
+          "idle": "bulwark/leader-blue/north/idle",
+          "move": "bulwark/leader-blue/north/move",
+          "windup": "bulwark/leader-blue/north/windup",
+          "attack": "bulwark/leader-blue/north/attack",
+          "recovery": "bulwark/leader-blue/north/recovery",
+          "hit": "bulwark/leader-blue/north/hit",
+          "death": "bulwark/leader-blue/north/death",
+          "activeAffix": {
+            "spines": {
+              "windup": "bulwark/leader-blue/north/affixWindup",
+              "commit": "bulwark/leader-blue/north/affixWindup"
+            },
+            "delayedMarks": {
+              "windup": "bulwark/leader-blue/north/affixWindup",
+              "commit": "bulwark/leader-blue/north/affixWindup"
+            },
+            "snareLine": {
+              "windup": "bulwark/leader-blue/north/affixWindup",
+              "commit": "bulwark/leader-blue/north/affixWindup"
+            }
+          }
+        },
+        "west": {
+          "idle": "bulwark/leader-blue/west/idle",
+          "move": "bulwark/leader-blue/west/move",
+          "windup": "bulwark/leader-blue/west/windup",
+          "attack": "bulwark/leader-blue/west/attack",
+          "recovery": "bulwark/leader-blue/west/recovery",
+          "hit": "bulwark/leader-blue/west/hit",
+          "death": "bulwark/leader-blue/west/death",
+          "activeAffix": {
+            "spines": {
+              "windup": "bulwark/leader-blue/west/affixWindup",
+              "commit": "bulwark/leader-blue/west/affixWindup"
+            },
+            "delayedMarks": {
+              "windup": "bulwark/leader-blue/west/affixWindup",
+              "commit": "bulwark/leader-blue/west/affixWindup"
+            },
+            "snareLine": {
+              "windup": "bulwark/leader-blue/west/affixWindup",
+              "commit": "bulwark/leader-blue/west/affixWindup"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "bulwark/leader-amber",
+      "role": "bulwark",
+      "variant": "leader-amber",
+      "idleHeight": 67.0,
+      "soleOffset": 18.75,
+      "directions": {
+        "south": {
+          "idle": "bulwark/leader-amber/south/idle",
+          "move": "bulwark/leader-amber/south/move",
+          "windup": "bulwark/leader-amber/south/windup",
+          "attack": "bulwark/leader-amber/south/attack",
+          "recovery": "bulwark/leader-amber/south/recovery",
+          "hit": "bulwark/leader-amber/south/hit",
+          "death": "bulwark/leader-amber/south/death",
+          "activeAffix": {
+            "spines": {
+              "windup": "bulwark/leader-amber/south/affixWindup",
+              "commit": "bulwark/leader-amber/south/affixWindup"
+            },
+            "delayedMarks": {
+              "windup": "bulwark/leader-amber/south/affixWindup",
+              "commit": "bulwark/leader-amber/south/affixWindup"
+            },
+            "snareLine": {
+              "windup": "bulwark/leader-amber/south/affixWindup",
+              "commit": "bulwark/leader-amber/south/affixWindup"
+            }
+          }
+        },
+        "east": {
+          "idle": "bulwark/leader-amber/east/idle",
+          "move": "bulwark/leader-amber/east/move",
+          "windup": "bulwark/leader-amber/east/windup",
+          "attack": "bulwark/leader-amber/east/attack",
+          "recovery": "bulwark/leader-amber/east/recovery",
+          "hit": "bulwark/leader-amber/east/hit",
+          "death": "bulwark/leader-amber/east/death",
+          "activeAffix": {
+            "spines": {
+              "windup": "bulwark/leader-amber/east/affixWindup",
+              "commit": "bulwark/leader-amber/east/affixWindup"
+            },
+            "delayedMarks": {
+              "windup": "bulwark/leader-amber/east/affixWindup",
+              "commit": "bulwark/leader-amber/east/affixWindup"
+            },
+            "snareLine": {
+              "windup": "bulwark/leader-amber/east/affixWindup",
+              "commit": "bulwark/leader-amber/east/affixWindup"
+            }
+          }
+        },
+        "north": {
+          "idle": "bulwark/leader-amber/north/idle",
+          "move": "bulwark/leader-amber/north/move",
+          "windup": "bulwark/leader-amber/north/windup",
+          "attack": "bulwark/leader-amber/north/attack",
+          "recovery": "bulwark/leader-amber/north/recovery",
+          "hit": "bulwark/leader-amber/north/hit",
+          "death": "bulwark/leader-amber/north/death",
+          "activeAffix": {
+            "spines": {
+              "windup": "bulwark/leader-amber/north/affixWindup",
+              "commit": "bulwark/leader-amber/north/affixWindup"
+            },
+            "delayedMarks": {
+              "windup": "bulwark/leader-amber/north/affixWindup",
+              "commit": "bulwark/leader-amber/north/affixWindup"
+            },
+            "snareLine": {
+              "windup": "bulwark/leader-amber/north/affixWindup",
+              "commit": "bulwark/leader-amber/north/affixWindup"
+            }
+          }
+        },
+        "west": {
+          "idle": "bulwark/leader-amber/west/idle",
+          "move": "bulwark/leader-amber/west/move",
+          "windup": "bulwark/leader-amber/west/windup",
+          "attack": "bulwark/leader-amber/west/attack",
+          "recovery": "bulwark/leader-amber/west/recovery",
+          "hit": "bulwark/leader-amber/west/hit",
+          "death": "bulwark/leader-amber/west/death",
+          "activeAffix": {
+            "spines": {
+              "windup": "bulwark/leader-amber/west/affixWindup",
+              "commit": "bulwark/leader-amber/west/affixWindup"
+            },
+            "delayedMarks": {
+              "windup": "bulwark/leader-amber/west/affixWindup",
+              "commit": "bulwark/leader-amber/west/affixWindup"
+            },
+            "snareLine": {
+              "windup": "bulwark/leader-amber/west/affixWindup",
+              "commit": "bulwark/leader-amber/west/affixWindup"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "volatile/escort-white",
+      "role": "volatile",
+      "variant": "escort-white",
+      "idleHeight": 36,
+      "soleOffset": 13.5,
+      "directions": {
+        "south": {
+          "idle": "volatile/escort-white/south/idle",
+          "move": "volatile/escort-white/south/move",
+          "windup": "volatile/escort-white/south/windup",
+          "attack": "volatile/escort-white/south/attack",
+          "hit": "volatile/escort-white/south/hit",
+          "death": "volatile/escort-white/south/death",
+          "recovery": null,
+          "terminal": {
+            "selfDetonated": "volatile/escort-white/south/attack",
+            "killed": "volatile/escort-white/south/death"
+          }
+        },
+        "east": {
+          "idle": "volatile/escort-white/east/idle",
+          "move": "volatile/escort-white/east/move",
+          "windup": "volatile/escort-white/east/windup",
+          "attack": "volatile/escort-white/east/attack",
+          "hit": "volatile/escort-white/east/hit",
+          "death": "volatile/escort-white/east/death",
+          "recovery": null,
+          "terminal": {
+            "selfDetonated": "volatile/escort-white/east/attack",
+            "killed": "volatile/escort-white/east/death"
+          }
+        },
+        "north": {
+          "idle": "volatile/escort-white/north/idle",
+          "move": "volatile/escort-white/north/move",
+          "windup": "volatile/escort-white/north/windup",
+          "attack": "volatile/escort-white/north/attack",
+          "hit": "volatile/escort-white/north/hit",
+          "death": "volatile/escort-white/north/death",
+          "recovery": null,
+          "terminal": {
+            "selfDetonated": "volatile/escort-white/north/attack",
+            "killed": "volatile/escort-white/north/death"
+          }
+        },
+        "west": {
+          "idle": "volatile/escort-white/west/idle",
+          "move": "volatile/escort-white/west/move",
+          "windup": "volatile/escort-white/west/windup",
+          "attack": "volatile/escort-white/west/attack",
+          "hit": "volatile/escort-white/west/hit",
+          "death": "volatile/escort-white/west/death",
+          "recovery": null,
+          "terminal": {
+            "selfDetonated": "volatile/escort-white/west/attack",
+            "killed": "volatile/escort-white/west/death"
+          }
+        }
+      }
+    },
+    {
+      "id": "volatile/escort-blue",
+      "role": "volatile",
+      "variant": "escort-blue",
+      "idleHeight": 36,
+      "soleOffset": 13.5,
+      "directions": {
+        "south": {
+          "idle": "volatile/escort-blue/south/idle",
+          "move": "volatile/escort-blue/south/move",
+          "windup": "volatile/escort-blue/south/windup",
+          "attack": "volatile/escort-blue/south/attack",
+          "hit": "volatile/escort-blue/south/hit",
+          "death": "volatile/escort-blue/south/death",
+          "recovery": null,
+          "terminal": {
+            "selfDetonated": "volatile/escort-blue/south/attack",
+            "killed": "volatile/escort-blue/south/death"
+          }
+        },
+        "east": {
+          "idle": "volatile/escort-blue/east/idle",
+          "move": "volatile/escort-blue/east/move",
+          "windup": "volatile/escort-blue/east/windup",
+          "attack": "volatile/escort-blue/east/attack",
+          "hit": "volatile/escort-blue/east/hit",
+          "death": "volatile/escort-blue/east/death",
+          "recovery": null,
+          "terminal": {
+            "selfDetonated": "volatile/escort-blue/east/attack",
+            "killed": "volatile/escort-blue/east/death"
+          }
+        },
+        "north": {
+          "idle": "volatile/escort-blue/north/idle",
+          "move": "volatile/escort-blue/north/move",
+          "windup": "volatile/escort-blue/north/windup",
+          "attack": "volatile/escort-blue/north/attack",
+          "hit": "volatile/escort-blue/north/hit",
+          "death": "volatile/escort-blue/north/death",
+          "recovery": null,
+          "terminal": {
+            "selfDetonated": "volatile/escort-blue/north/attack",
+            "killed": "volatile/escort-blue/north/death"
+          }
+        },
+        "west": {
+          "idle": "volatile/escort-blue/west/idle",
+          "move": "volatile/escort-blue/west/move",
+          "windup": "volatile/escort-blue/west/windup",
+          "attack": "volatile/escort-blue/west/attack",
+          "hit": "volatile/escort-blue/west/hit",
+          "death": "volatile/escort-blue/west/death",
+          "recovery": null,
+          "terminal": {
+            "selfDetonated": "volatile/escort-blue/west/attack",
+            "killed": "volatile/escort-blue/west/death"
+          }
+        }
+      }
+    }
+  ],
+  "registrations": {
+    "grunt/escort-white/south/idle": {
+      "source": "grunt-escort-white.png",
+      "crop": [
+        92,
+        59,
+        246,
+        204
+      ],
+      "sourcePivot": [
+        160.55,
+        200
+      ],
+      "sourceScale": 0.24827586
+    },
+    "grunt/escort-white/south/move": {
+      "source": "grunt-escort-white.png",
+      "crop": [
+        348,
+        53,
+        501,
+        209
+      ],
+      "sourcePivot": [
+        400.0,
+        205
+      ],
+      "sourceScale": 0.24827586
+    },
+    "grunt/escort-white/south/windup": {
+      "source": "grunt-escort-white.png",
+      "crop": [
+        580,
+        19,
+        732,
+        207
+      ],
+      "sourcePivot": [
+        651.0,
+        202
+      ],
+      "sourceScale": 0.24827586
+    },
+    "grunt/escort-white/south/attack": {
+      "source": "grunt-escort-white-commit.png",
+      "crop": [
+        58,
+        148,
+        508,
+        432
+      ],
+      "sourcePivot": [
+        325.5,
+        424
+      ],
+      "sourceScale": 0.13113162
+    },
+    "grunt/escort-white/south/recovery": {
+      "source": "grunt-escort-white.png",
+      "crop": [
+        1061,
+        59,
+        1215,
+        209
+      ],
+      "sourcePivot": [
+        1113.0,
+        206
+      ],
+      "sourceScale": 0.24827586
+    },
+    "grunt/escort-white/south/hit": {
+      "source": "grunt-escort-white.png",
+      "crop": [
+        1303,
+        58,
+        1444,
+        209
+      ],
+      "sourcePivot": [
+        1363.0,
+        206
+      ],
+      "sourceScale": 0.24827586
+    },
+    "grunt/escort-white/south/death": {
+      "source": "grunt-escort-white.png",
+      "crop": [
+        1511,
+        113,
+        1693,
+        216
+      ],
+      "sourcePivot": [
+        1602.0,
+        216
+      ],
+      "sourceScale": 0.24827586
+    },
+    "grunt/escort-white/east/idle": {
+      "source": "grunt-escort-white.png",
+      "crop": [
+        92,
+        264,
+        230,
+        421
+      ],
+      "sourcePivot": [
+        136.5,
+        418
+      ],
+      "sourceScale": 0.22929936
+    },
+    "grunt/escort-white/east/move": {
+      "source": "grunt-escort-white.png",
+      "crop": [
+        329,
+        262,
+        484,
+        418
+      ],
+      "sourcePivot": [
+        421.0,
+        414
+      ],
+      "sourceScale": 0.22929936
+    },
+    "grunt/escort-white/east/windup": {
+      "source": "grunt-escort-white.png",
+      "crop": [
+        586,
+        236,
+        714,
+        419
+      ],
+      "sourcePivot": [
+        639.0,
+        415
+      ],
+      "sourceScale": 0.22929936
+    },
+    "grunt/escort-white/east/attack": {
+      "source": "grunt-escort-white-commit.png",
+      "crop": [
+        709,
+        154,
+        1207,
+        432
+      ],
+      "sourcePivot": [
+        853.5,
+        425
+      ],
+      "sourceScale": 0.12702195
+    },
+    "grunt/escort-white/east/recovery": {
+      "source": "grunt-escort-white.png",
+      "crop": [
+        1061,
+        265,
+        1205,
+        421
+      ],
+      "sourcePivot": [
+        1112.0,
+        418
+      ],
+      "sourceScale": 0.22929936
+    },
+    "grunt/escort-white/east/hit": {
+      "source": "grunt-escort-white.png",
+      "crop": [
+        1294,
+        274,
+        1445,
+        421
+      ],
+      "sourcePivot": [
+        1352.5,
+        417
+      ],
+      "sourceScale": 0.22929936
+    },
+    "grunt/escort-white/east/death": {
+      "source": "grunt-escort-white.png",
+      "crop": [
+        1503,
+        327,
+        1699,
+        426
+      ],
+      "sourcePivot": [
+        1602.0,
+        426
+      ],
+      "sourceScale": 0.22929936
+    },
+    "grunt/escort-white/north/idle": {
+      "source": "grunt-escort-white.png",
+      "crop": [
+        79,
+        473,
+        243,
+        633
+      ],
+      "sourcePivot": [
+        167.0,
+        628
+      ],
+      "sourceScale": 0.225
+    },
+    "grunt/escort-white/north/move": {
+      "source": "grunt-escort-white.png",
+      "crop": [
+        333,
+        474,
+        492,
+        633
+      ],
+      "sourcePivot": [
+        413.0,
+        629
+      ],
+      "sourceScale": 0.225
+    },
+    "grunt/escort-white/north/windup": {
+      "source": "grunt-escort-white.png",
+      "crop": [
+        568,
+        435,
+        715,
+        638
+      ],
+      "sourcePivot": [
+        634.5,
+        634
+      ],
+      "sourceScale": 0.225
+    },
+    "grunt/escort-white/north/attack": {
+      "source": "grunt-escort-white-commit.png",
+      "crop": [
+        114,
+        772,
+        530,
+        1076
+      ],
+      "sourcePivot": [
+        284.5,
+        1066
+      ],
+      "sourceScale": 0.11175987
+    },
+    "grunt/escort-white/north/recovery": {
+      "source": "grunt-escort-white.png",
+      "crop": [
+        1057,
+        475,
+        1219,
+        636
+      ],
+      "sourcePivot": [
+        1128.0,
+        632
+      ],
+      "sourceScale": 0.225
+    },
+    "grunt/escort-white/north/hit": {
+      "source": "grunt-escort-white.png",
+      "crop": [
+        1301,
+        486,
+        1436,
+        638
+      ],
+      "sourcePivot": [
+        1363.0,
+        634
+      ],
+      "sourceScale": 0.225
+    },
+    "grunt/escort-white/north/death": {
+      "source": "grunt-escort-white.png",
+      "crop": [
+        1509,
+        535,
+        1704,
+        644
+      ],
+      "sourcePivot": [
+        1613.0,
+        644
+      ],
+      "sourceScale": 0.225
+    },
+    "grunt/escort-white/west/idle": {
+      "source": "grunt-escort-white.png",
+      "crop": [
+        91,
+        690,
+        233,
+        844
+      ],
+      "sourcePivot": [
+        172.0,
+        840
+      ],
+      "sourceScale": 0.23376623
+    },
+    "grunt/escort-white/west/move": {
+      "source": "grunt-escort-white.png",
+      "crop": [
+        336,
+        688,
+        492,
+        842
+      ],
+      "sourcePivot": [
+        398.5,
+        839
+      ],
+      "sourceScale": 0.23376623
+    },
+    "grunt/escort-white/west/windup": {
+      "source": "grunt-escort-white.png",
+      "crop": [
+        564,
+        657,
+        703,
+        851
+      ],
+      "sourcePivot": [
+        635.0,
+        847
+      ],
+      "sourceScale": 0.23376623
+    },
+    "grunt/escort-white/west/attack": {
+      "source": "grunt-escort-white-commit.png",
+      "crop": [
+        677,
+        788,
+        1167,
+        1076
+      ],
+      "sourcePivot": [
+        997.0,
+        1068
+      ],
+      "sourceScale": 0.12337662
+    },
+    "grunt/escort-white/west/recovery": {
+      "source": "grunt-escort-white.png",
+      "crop": [
+        1055,
+        691,
+        1219,
+        852
+      ],
+      "sourcePivot": [
+        1130.0,
+        847
+      ],
+      "sourceScale": 0.23376623
+    },
+    "grunt/escort-white/west/hit": {
+      "source": "grunt-escort-white.png",
+      "crop": [
+        1310,
+        689,
+        1440,
+        849
+      ],
+      "sourcePivot": [
+        1372.0,
+        844
+      ],
+      "sourceScale": 0.23376623
+    },
+    "grunt/escort-white/west/death": {
+      "source": "grunt-escort-white.png",
+      "crop": [
+        1498,
+        752,
+        1697,
+        858
+      ],
+      "sourcePivot": [
+        1597.0,
+        858
+      ],
+      "sourceScale": 0.23376623
+    },
+    "grunt/escort-blue/south/idle": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        55,
+        45,
+        224,
+        197
+      ],
+      "sourcePivot": [
+        118.5,
+        194
+      ],
+      "sourceScale": 0.23684211
+    },
+    "grunt/escort-blue/south/move": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        323,
+        47,
+        480,
+        200
+      ],
+      "sourcePivot": [
+        372.5,
+        196
+      ],
+      "sourceScale": 0.23684211
+    },
+    "grunt/escort-blue/south/windup": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        572,
+        12,
+        718,
+        200
+      ],
+      "sourcePivot": [
+        640.0,
+        196
+      ],
+      "sourceScale": 0.23684211
+    },
+    "grunt/escort-blue/south/attack": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        821,
+        62,
+        995,
+        204
+      ],
+      "sourcePivot": [
+        894.67,
+        201
+      ],
+      "sourceScale": 0.23684211
+    },
+    "grunt/escort-blue/south/recovery": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        1067,
+        50,
+        1228,
+        201
+      ],
+      "sourcePivot": [
+        1122.0,
+        197
+      ],
+      "sourceScale": 0.23684211
+    },
+    "grunt/escort-blue/south/hit": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        1319,
+        60,
+        1460,
+        202
+      ],
+      "sourcePivot": [
+        1392.0,
+        197
+      ],
+      "sourceScale": 0.23684211
+    },
+    "grunt/escort-blue/south/death": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        1542,
+        105,
+        1724,
+        210
+      ],
+      "sourcePivot": [
+        1632.0,
+        210
+      ],
+      "sourceScale": 0.23684211
+    },
+    "grunt/escort-blue/east/idle": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        61,
+        260,
+        203,
+        411
+      ],
+      "sourcePivot": [
+        109.5,
+        408
+      ],
+      "sourceScale": 0.2384106
+    },
+    "grunt/escort-blue/east/move": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        319,
+        258,
+        467,
+        412
+      ],
+      "sourcePivot": [
+        412.93,
+        408
+      ],
+      "sourceScale": 0.2384106
+    },
+    "grunt/escort-blue/east/windup": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        567,
+        222,
+        707,
+        412
+      ],
+      "sourcePivot": [
+        633.5,
+        406
+      ],
+      "sourceScale": 0.2384106
+    },
+    "grunt/escort-blue/east/attack": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        799,
+        269,
+        1016,
+        412
+      ],
+      "sourcePivot": [
+        895.5,
+        408
+      ],
+      "sourceScale": 0.2384106
+    },
+    "grunt/escort-blue/east/recovery": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        1075,
+        261,
+        1203,
+        412
+      ],
+      "sourcePivot": [
+        1136.0,
+        409
+      ],
+      "sourceScale": 0.2384106
+    },
+    "grunt/escort-blue/east/hit": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        1308,
+        268,
+        1458,
+        412
+      ],
+      "sourcePivot": [
+        1373.5,
+        409
+      ],
+      "sourceScale": 0.2384106
+    },
+    "grunt/escort-blue/east/death": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        1532,
+        315,
+        1738,
+        419
+      ],
+      "sourcePivot": [
+        1633.0,
+        419
+      ],
+      "sourceScale": 0.2384106
+    },
+    "grunt/escort-blue/north/idle": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        68,
+        468,
+        231,
+        632
+      ],
+      "sourcePivot": [
+        145.5,
+        628
+      ],
+      "sourceScale": 0.2195122
+    },
+    "grunt/escort-blue/north/move": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        321,
+        470,
+        484,
+        630
+      ],
+      "sourcePivot": [
+        401.5,
+        626
+      ],
+      "sourceScale": 0.2195122
+    },
+    "grunt/escort-blue/north/windup": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        560,
+        440,
+        710,
+        636
+      ],
+      "sourcePivot": [
+        635.0,
+        632
+      ],
+      "sourceScale": 0.2195122
+    },
+    "grunt/escort-blue/north/attack": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        805,
+        494,
+        1012,
+        627
+      ],
+      "sourcePivot": [
+        886.5,
+        622
+      ],
+      "sourceScale": 0.2195122
+    },
+    "grunt/escort-blue/north/recovery": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        1067,
+        471,
+        1228,
+        631
+      ],
+      "sourcePivot": [
+        1147.5,
+        627
+      ],
+      "sourceScale": 0.2195122
+    },
+    "grunt/escort-blue/north/hit": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        1316,
+        488,
+        1459,
+        628
+      ],
+      "sourcePivot": [
+        1386.0,
+        624
+      ],
+      "sourceScale": 0.2195122
+    },
+    "grunt/escort-blue/north/death": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        1542,
+        521,
+        1735,
+        634
+      ],
+      "sourcePivot": [
+        1645.0,
+        634
+      ],
+      "sourceScale": 0.2195122
+    },
+    "grunt/escort-blue/west/idle": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        75,
+        697,
+        217,
+        852
+      ],
+      "sourcePivot": [
+        154.0,
+        848
+      ],
+      "sourceScale": 0.23225806
+    },
+    "grunt/escort-blue/west/move": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        330,
+        699,
+        483,
+        851
+      ],
+      "sourcePivot": [
+        386.45,
+        846
+      ],
+      "sourceScale": 0.23225806
+    },
+    "grunt/escort-blue/west/windup": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        559,
+        659,
+        689,
+        851
+      ],
+      "sourcePivot": [
+        631.0,
+        846
+      ],
+      "sourceScale": 0.23225806
+    },
+    "grunt/escort-blue/west/attack": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        743,
+        710,
+        952,
+        853
+      ],
+      "sourcePivot": [
+        857.0,
+        849
+      ],
+      "sourceScale": 0.23225806
+    },
+    "grunt/escort-blue/west/recovery": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        1060,
+        699,
+        1226,
+        849
+      ],
+      "sourcePivot": [
+        1158.5,
+        845
+      ],
+      "sourceScale": 0.23225806
+    },
+    "grunt/escort-blue/west/hit": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        1313,
+        699,
+        1450,
+        848
+      ],
+      "sourcePivot": [
+        1384.5,
+        843
+      ],
+      "sourceScale": 0.23225806
+    },
+    "grunt/escort-blue/west/death": {
+      "source": "grunt-escort-blue.png",
+      "crop": [
+        1523,
+        753,
+        1738,
+        858
+      ],
+      "sourcePivot": [
+        1632.0,
+        858
+      ],
+      "sourceScale": 0.23225806
+    },
+    "grunt/leader-white/south/idle": {
+      "source": "grunt-leader-white.png",
+      "crop": [
+        53,
+        61,
+        213,
+        231
+      ],
+      "sourcePivot": [
+        129.77,
+        221
+      ],
+      "sourceScale": 0.23717647
+    },
+    "grunt/leader-white/south/move": {
+      "source": "grunt-leader-white.png",
+      "crop": [
+        275,
+        61,
+        443,
+        230
+      ],
+      "sourcePivot": [
+        337.1,
+        222
+      ],
+      "sourceScale": 0.23717647
+    },
+    "grunt/leader-white/south/windup": {
+      "source": "grunt-leader-white.png",
+      "crop": [
+        493,
+        10,
+        662,
+        225
+      ],
+      "sourcePivot": [
+        580.5,
+        219
+      ],
+      "sourceScale": 0.23717647
+    },
+    "grunt/leader-white/south/attack": {
+      "source": "grunt-leader-white.png",
+      "crop": [
+        696,
+        65,
+        920,
+        221
+      ],
+      "sourcePivot": [
+        824.5,
+        214
+      ],
+      "sourceScale": 0.23717647
+    },
+    "grunt/leader-white/south/recovery": {
+      "source": "grunt-leader-white.png",
+      "crop": [
+        984,
+        59,
+        1158,
+        233
+      ],
+      "sourcePivot": [
+        1060.25,
+        222
+      ],
+      "sourceScale": 0.23717647
+    },
+    "grunt/leader-white/south/hit": {
+      "source": "grunt-leader-white.png",
+      "crop": [
+        1213,
+        54,
+        1382,
+        221
+      ],
+      "sourcePivot": [
+        1301.5,
+        214
+      ],
+      "sourceScale": 0.23717647
+    },
+    "grunt/leader-white/south/death": {
+      "source": "grunt-leader-white.png",
+      "crop": [
+        1421,
+        97,
+        1633,
+        233
+      ],
+      "sourcePivot": [
+        1523.0,
+        233
+      ],
+      "sourceScale": 0.23717647
+    },
+    "grunt/leader-white/east/idle": {
+      "source": "grunt-leader-white.png",
+      "crop": [
+        54,
+        296,
+        196,
+        456
+      ],
+      "sourcePivot": [
+        128.0,
+        448
+      ],
+      "sourceScale": 0.252
+    },
+    "grunt/leader-white/east/move": {
+      "source": "grunt-leader-white.png",
+      "crop": [
+        264,
+        299,
+        428,
+        451
+      ],
+      "sourcePivot": [
+        354.5,
+        447
+      ],
+      "sourceScale": 0.252
+    },
+    "grunt/leader-white/east/windup": {
+      "source": "grunt-leader-white-pose-r2.png",
+      "crop": [
+        160,
+        104,
+        508,
+        455
+      ],
+      "sourcePivot": [
+        316.5,
+        442
+      ],
+      "sourceScale": 0.16153846
+    },
+    "grunt/leader-white/east/attack": {
+      "source": "grunt-leader-white.png",
+      "crop": [
+        715,
+        299,
+        954,
+        450
+      ],
+      "sourcePivot": [
+        778.0,
+        444
+      ],
+      "sourceScale": 0.252
+    },
+    "grunt/leader-white/east/recovery": {
+      "source": "grunt-leader-white.png",
+      "crop": [
+        991,
+        294,
+        1135,
+        454
+      ],
+      "sourcePivot": [
+        1060.5,
+        447
+      ],
+      "sourceScale": 0.252
+    },
+    "grunt/leader-white/east/hit": {
+      "source": "grunt-leader-white.png",
+      "crop": [
+        1216,
+        296,
+        1375,
+        453
+      ],
+      "sourcePivot": [
+        1297.0,
+        446
+      ],
+      "sourceScale": 0.252
+    },
+    "grunt/leader-white/east/death": {
+      "source": "grunt-leader-white.png",
+      "crop": [
+        1417,
+        338,
+        1645,
+        460
+      ],
+      "sourcePivot": [
+        1535.0,
+        460
+      ],
+      "sourceScale": 0.252
+    },
+    "grunt/leader-white/north/idle": {
+      "source": "grunt-leader-white.png",
+      "crop": [
+        42,
+        522,
+        226,
+        675
+      ],
+      "sourcePivot": [
+        140.0,
+        669
+      ],
+      "sourceScale": 0.26352941
+    },
+    "grunt/leader-white/north/move": {
+      "source": "grunt-leader-white.png",
+      "crop": [
+        278,
+        519,
+        442,
+        678
+      ],
+      "sourcePivot": [
+        354.5,
+        673
+      ],
+      "sourceScale": 0.26352941
+    },
+    "grunt/leader-white/north/windup": {
+      "source": "grunt-leader-white-pose-r2.png",
+      "crop": [
+        710,
+        94,
+        1225,
+        463
+      ],
+      "sourcePivot": [
+        941.78,
+        450
+      ],
+      "sourceScale": 0.15426112
+    },
+    "grunt/leader-white/north/attack": {
+      "source": "grunt-leader-white.png",
+      "crop": [
+        716,
+        523,
+        957,
+        678
+      ],
+      "sourcePivot": [
+        804.5,
+        672
+      ],
+      "sourceScale": 0.26352941
+    },
+    "grunt/leader-white/north/recovery": {
+      "source": "grunt-leader-white.png",
+      "crop": [
+        980,
+        521,
+        1168,
+        678
+      ],
+      "sourcePivot": [
+        1071.5,
+        673
+      ],
+      "sourceScale": 0.26352941
+    },
+    "grunt/leader-white/north/hit": {
+      "source": "grunt-leader-white.png",
+      "crop": [
+        1219,
+        518,
+        1384,
+        669
+      ],
+      "sourcePivot": [
+        1287.5,
+        664
+      ],
+      "sourceScale": 0.26352941
+    },
+    "grunt/leader-white/north/death": {
+      "source": "grunt-leader-white.png",
+      "crop": [
+        1417,
+        557,
+        1634,
+        670
+      ],
+      "sourcePivot": [
+        1535.0,
+        670
+      ],
+      "sourceScale": 0.26352941
+    },
+    "grunt/leader-white/west/idle": {
+      "source": "grunt-leader-white.png",
+      "crop": [
+        40,
+        751,
+        200,
+        911
+      ],
+      "sourcePivot": [
+        121.5,
+        906
+      ],
+      "sourceScale": 0.252
+    },
+    "grunt/leader-white/west/move": {
+      "source": "grunt-leader-white.png",
+      "crop": [
+        269,
+        749,
+        435,
+        906
+      ],
+      "sourcePivot": [
+        337.0,
+        901
+      ],
+      "sourceScale": 0.252
+    },
+    "grunt/leader-white/west/windup": {
+      "source": "grunt-leader-white-pose-r2.png",
+      "crop": [
+        144,
+        578,
+        503,
+        1040
+      ],
+      "sourcePivot": [
+        318.5,
+        1027
+      ],
+      "sourceScale": 0.12436364
+    },
+    "grunt/leader-white/west/attack": {
+      "source": "grunt-leader-white-pose-r2.png",
+      "crop": [
+        588,
+        713,
+        1199,
+        1034
+      ],
+      "sourcePivot": [
+        993.5,
+        1022
+      ],
+      "sourceScale": 0.12246729
+    },
+    "grunt/leader-white/west/recovery": {
+      "source": "grunt-leader-white.png",
+      "crop": [
+        975,
+        749,
+        1144,
+        910
+      ],
+      "sourcePivot": [
+        1044.0,
+        905
+      ],
+      "sourceScale": 0.252
+    },
+    "grunt/leader-white/west/hit": {
+      "source": "grunt-leader-white.png",
+      "crop": [
+        1206,
+        751,
+        1365,
+        910
+      ],
+      "sourcePivot": [
+        1275.5,
+        905
+      ],
+      "sourceScale": 0.252
+    },
+    "grunt/leader-white/west/death": {
+      "source": "grunt-leader-white.png",
+      "crop": [
+        1412,
+        786,
+        1639,
+        911
+      ],
+      "sourcePivot": [
+        1528.0,
+        911
+      ],
+      "sourceScale": 0.252
+    },
+    "grunt/leader-blue/south/idle": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        93,
+        42,
+        255,
+        211
+      ],
+      "sourcePivot": [
+        169.52,
+        208
+      ],
+      "sourceScale": 0.25988166
+    },
+    "grunt/leader-blue/south/move": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        344,
+        42,
+        506,
+        217
+      ],
+      "sourcePivot": [
+        398.5,
+        212
+      ],
+      "sourceScale": 0.25988166
+    },
+    "grunt/leader-blue/south/windup": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        584,
+        8,
+        733,
+        209
+      ],
+      "sourcePivot": [
+        643.5,
+        205
+      ],
+      "sourceScale": 0.25988166
+    },
+    "grunt/leader-blue/south/attack": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        833,
+        51,
+        1019,
+        211
+      ],
+      "sourcePivot": [
+        919.5,
+        206
+      ],
+      "sourceScale": 0.25988166
+    },
+    "grunt/leader-blue/south/recovery": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        1049,
+        37,
+        1216,
+        214
+      ],
+      "sourcePivot": [
+        1126.5,
+        211
+      ],
+      "sourceScale": 0.25988166
+    },
+    "grunt/leader-blue/south/hit": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        1295,
+        42,
+        1448,
+        211
+      ],
+      "sourcePivot": [
+        1366.5,
+        205
+      ],
+      "sourceScale": 0.25988166
+    },
+    "grunt/leader-blue/south/death": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        1505,
+        90,
+        1703,
+        217
+      ],
+      "sourcePivot": [
+        1601.0,
+        217
+      ],
+      "sourceScale": 0.25988166
+    },
+    "grunt/leader-blue/south/affixWindup": {
+      "source": "grunt-affix.png",
+      "crop": [
+        60,
+        45,
+        419,
+        392
+      ],
+      "sourcePivot": [
+        209.5,
+        386
+      ],
+      "sourceScale": 0.12657061
+    },
+    "grunt/leader-blue/east/idle": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        94,
+        263,
+        234,
+        428
+      ],
+      "sourcePivot": [
+        161.0,
+        425
+      ],
+      "sourceScale": 0.26618182
+    },
+    "grunt/leader-blue/east/move": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        329,
+        262,
+        500,
+        428
+      ],
+      "sourcePivot": [
+        419.0,
+        421
+      ],
+      "sourceScale": 0.26618182
+    },
+    "grunt/leader-blue/east/windup": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        583,
+        229,
+        725,
+        422
+      ],
+      "sourcePivot": [
+        652.0,
+        418
+      ],
+      "sourceScale": 0.26618182
+    },
+    "grunt/leader-blue/east/attack": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        804,
+        272,
+        1030,
+        429
+      ],
+      "sourcePivot": [
+        906.0,
+        427
+      ],
+      "sourceScale": 0.26618182
+    },
+    "grunt/leader-blue/east/recovery": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        1059,
+        268,
+        1214,
+        428
+      ],
+      "sourcePivot": [
+        1114.5,
+        424
+      ],
+      "sourceScale": 0.26618182
+    },
+    "grunt/leader-blue/east/hit": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        1294,
+        269,
+        1434,
+        428
+      ],
+      "sourcePivot": [
+        1347.0,
+        424
+      ],
+      "sourceScale": 0.26618182
+    },
+    "grunt/leader-blue/east/death": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        1494,
+        321,
+        1724,
+        435
+      ],
+      "sourcePivot": [
+        1612.0,
+        435
+      ],
+      "sourceScale": 0.26618182
+    },
+    "grunt/leader-blue/east/affixWindup": {
+      "source": "grunt-affix.png",
+      "crop": [
+        492,
+        45,
+        847,
+        389
+      ],
+      "sourcePivot": [
+        635.0,
+        383
+      ],
+      "sourceScale": 0.12767442
+    },
+    "grunt/leader-blue/north/idle": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        83,
+        481,
+        257,
+        646
+      ],
+      "sourcePivot": [
+        180.0,
+        640
+      ],
+      "sourceScale": 0.26618182
+    },
+    "grunt/leader-blue/north/move": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        334,
+        480,
+        504,
+        649
+      ],
+      "sourcePivot": [
+        434.0,
+        631
+      ],
+      "sourceScale": 0.26618182
+    },
+    "grunt/leader-blue/north/windup": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        564,
+        444,
+        719,
+        649
+      ],
+      "sourcePivot": [
+        640.0,
+        642
+      ],
+      "sourceScale": 0.26618182
+    },
+    "grunt/leader-blue/north/attack": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        789,
+        487,
+        1031,
+        648
+      ],
+      "sourcePivot": [
+        872.5,
+        641
+      ],
+      "sourceScale": 0.26618182
+    },
+    "grunt/leader-blue/north/recovery": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        1055,
+        481,
+        1225,
+        647
+      ],
+      "sourcePivot": [
+        1146.0,
+        641
+      ],
+      "sourceScale": 0.26618182
+    },
+    "grunt/leader-blue/north/hit": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        1287,
+        481,
+        1437,
+        648
+      ],
+      "sourcePivot": [
+        1364.5,
+        642
+      ],
+      "sourceScale": 0.26618182
+    },
+    "grunt/leader-blue/north/death": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        1498,
+        536,
+        1716,
+        649
+      ],
+      "sourcePivot": [
+        1621.0,
+        649
+      ],
+      "sourceScale": 0.26618182
+    },
+    "grunt/leader-blue/north/affixWindup": {
+      "source": "grunt-affix.png",
+      "crop": [
+        919,
+        42,
+        1280,
+        388
+      ],
+      "sourcePivot": [
+        1133.0,
+        381
+      ],
+      "sourceScale": 0.12693642
+    },
+    "grunt/leader-blue/west/idle": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        97,
+        697,
+        247,
+        870
+      ],
+      "sourcePivot": [
+        170.5,
+        864
+      ],
+      "sourceScale": 0.25387283
+    },
+    "grunt/leader-blue/west/move": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        334,
+        698,
+        495,
+        864
+      ],
+      "sourcePivot": [
+        398.5,
+        857
+      ],
+      "sourceScale": 0.25387283
+    },
+    "grunt/leader-blue/west/windup": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        550,
+        662,
+        705,
+        870
+      ],
+      "sourcePivot": [
+        622.0,
+        864
+      ],
+      "sourceScale": 0.25387283
+    },
+    "grunt/leader-blue/west/attack": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        750,
+        702,
+        975,
+        864
+      ],
+      "sourcePivot": [
+        859.5,
+        854
+      ],
+      "sourceScale": 0.25387283
+    },
+    "grunt/leader-blue/west/recovery": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        1052,
+        703,
+        1209,
+        869
+      ],
+      "sourcePivot": [
+        1132.0,
+        865
+      ],
+      "sourceScale": 0.25387283
+    },
+    "grunt/leader-blue/west/hit": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        1281,
+        700,
+        1432,
+        864
+      ],
+      "sourcePivot": [
+        1355.0,
+        859
+      ],
+      "sourceScale": 0.25387283
+    },
+    "grunt/leader-blue/west/death": {
+      "source": "grunt-leader-blue.png",
+      "crop": [
+        1493,
+        752,
+        1713,
+        870
+      ],
+      "sourcePivot": [
+        1600.0,
+        870
+      ],
+      "sourceScale": 0.25387283
+    },
+    "grunt/leader-blue/west/affixWindup": {
+      "source": "grunt-affix.png",
+      "crop": [
+        1353,
+        42,
+        1715,
+        392
+      ],
+      "sourcePivot": [
+        1571.0,
+        386
+      ],
+      "sourceScale": 0.12548571
+    },
+    "grunt/leader-amber/south/idle": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        61,
+        59,
+        242,
+        219
+      ],
+      "sourcePivot": [
+        146.6,
+        216
+      ],
+      "sourceScale": 0.3015
+    },
+    "grunt/leader-amber/south/move": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        297,
+        61,
+        475,
+        219
+      ],
+      "sourcePivot": [
+        365.4,
+        216
+      ],
+      "sourceScale": 0.3015
+    },
+    "grunt/leader-amber/south/windup": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        515,
+        10,
+        694,
+        224
+      ],
+      "sourcePivot": [
+        599.0,
+        219
+      ],
+      "sourceScale": 0.3015
+    },
+    "grunt/leader-amber/south/attack": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        752,
+        66,
+        948,
+        218
+      ],
+      "sourcePivot": [
+        841.9,
+        214
+      ],
+      "sourceScale": 0.3015
+    },
+    "grunt/leader-amber/south/recovery": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        992,
+        61,
+        1166,
+        219
+      ],
+      "sourcePivot": [
+        1075.0,
+        216
+      ],
+      "sourceScale": 0.3015
+    },
+    "grunt/leader-amber/south/hit": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        1223,
+        61,
+        1396,
+        219
+      ],
+      "sourcePivot": [
+        1301.5,
+        215
+      ],
+      "sourceScale": 0.3015
+    },
+    "grunt/leader-amber/south/death": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        1434,
+        102,
+        1633,
+        230
+      ],
+      "sourcePivot": [
+        1529.0,
+        230
+      ],
+      "sourceScale": 0.3015
+    },
+    "grunt/leader-amber/south/affixWindup": {
+      "source": "grunt-affix.png",
+      "crop": [
+        53,
+        493,
+        419,
+        831
+      ],
+      "sourcePivot": [
+        202.5,
+        824
+      ],
+      "sourceScale": 0.14272189
+    },
+    "grunt/leader-amber/east/idle": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        58,
+        270,
+        225,
+        443
+      ],
+      "sourcePivot": [
+        138.0,
+        439
+      ],
+      "sourceScale": 0.27884393
+    },
+    "grunt/leader-amber/east/move": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        281,
+        270,
+        460,
+        440
+      ],
+      "sourcePivot": [
+        375.5,
+        437
+      ],
+      "sourceScale": 0.27884393
+    },
+    "grunt/leader-amber/east/windup": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        514,
+        232,
+        678,
+        440
+      ],
+      "sourcePivot": [
+        591.5,
+        435
+      ],
+      "sourceScale": 0.27884393
+    },
+    "grunt/leader-amber/east/attack": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        718,
+        281,
+        983,
+        438
+      ],
+      "sourcePivot": [
+        840.5,
+        434
+      ],
+      "sourceScale": 0.27884393
+    },
+    "grunt/leader-amber/east/recovery": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        992,
+        280,
+        1152,
+        443
+      ],
+      "sourcePivot": [
+        1077.0,
+        439
+      ],
+      "sourceScale": 0.27884393
+    },
+    "grunt/leader-amber/east/hit": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        1209,
+        285,
+        1374,
+        443
+      ],
+      "sourcePivot": [
+        1293.0,
+        439
+      ],
+      "sourceScale": 0.27884393
+    },
+    "grunt/leader-amber/east/death": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        1416,
+        329,
+        1634,
+        445
+      ],
+      "sourcePivot": [
+        1526.0,
+        445
+      ],
+      "sourceScale": 0.27884393
+    },
+    "grunt/leader-amber/east/affixWindup": {
+      "source": "grunt-affix.png",
+      "crop": [
+        484,
+        493,
+        846,
+        831
+      ],
+      "sourcePivot": [
+        634.0,
+        824
+      ],
+      "sourceScale": 0.14272189
+    },
+    "grunt/leader-amber/north/idle": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        60,
+        503,
+        250,
+        667
+      ],
+      "sourcePivot": [
+        151.5,
+        662
+      ],
+      "sourceScale": 0.29414634
+    },
+    "grunt/leader-amber/north/move": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        285,
+        506,
+        468,
+        668
+      ],
+      "sourcePivot": [
+        368.5,
+        663
+      ],
+      "sourceScale": 0.29414634
+    },
+    "grunt/leader-amber/north/windup": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        504,
+        459,
+        668,
+        668
+      ],
+      "sourcePivot": [
+        589.5,
+        663
+      ],
+      "sourceScale": 0.29414634
+    },
+    "grunt/leader-amber/north/attack": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        707,
+        513,
+        968,
+        661
+      ],
+      "sourcePivot": [
+        781.0,
+        657
+      ],
+      "sourceScale": 0.29414634
+    },
+    "grunt/leader-amber/north/recovery": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        974,
+        506,
+        1163,
+        668
+      ],
+      "sourcePivot": [
+        1058.5,
+        664
+      ],
+      "sourceScale": 0.29414634
+    },
+    "grunt/leader-amber/north/hit": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        1212,
+        514,
+        1365,
+        665
+      ],
+      "sourcePivot": [
+        1294.5,
+        661
+      ],
+      "sourceScale": 0.29414634
+    },
+    "grunt/leader-amber/north/death": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        1405,
+        548,
+        1633,
+        665
+      ],
+      "sourcePivot": [
+        1522.0,
+        665
+      ],
+      "sourceScale": 0.29414634
+    },
+    "grunt/leader-amber/north/affixWindup": {
+      "source": "grunt-affix.png",
+      "crop": [
+        918,
+        496,
+        1289,
+        832
+      ],
+      "sourcePivot": [
+        1136.5,
+        824
+      ],
+      "sourceScale": 0.14357143
+    },
+    "grunt/leader-amber/west/idle": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        70,
+        737,
+        229,
+        892
+      ],
+      "sourcePivot": [
+        154.5,
+        887
+      ],
+      "sourceScale": 0.31122581
+    },
+    "grunt/leader-amber/west/move": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        300,
+        735,
+        475,
+        893
+      ],
+      "sourcePivot": [
+        369.0,
+        888
+      ],
+      "sourceScale": 0.31122581
+    },
+    "grunt/leader-amber/west/windup": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        509,
+        683,
+        661,
+        899
+      ],
+      "sourcePivot": [
+        584.0,
+        893
+      ],
+      "sourceScale": 0.31122581
+    },
+    "grunt/leader-amber/west/attack": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        685,
+        744,
+        918,
+        893
+      ],
+      "sourcePivot": [
+        837.62,
+        888
+      ],
+      "sourceScale": 0.31122581
+    },
+    "grunt/leader-amber/west/recovery": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        991,
+        740,
+        1161,
+        894
+      ],
+      "sourcePivot": [
+        1077.25,
+        891
+      ],
+      "sourceScale": 0.31122581
+    },
+    "grunt/leader-amber/west/hit": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        1222,
+        740,
+        1361,
+        893
+      ],
+      "sourcePivot": [
+        1288.0,
+        889
+      ],
+      "sourceScale": 0.31122581
+    },
+    "grunt/leader-amber/west/death": {
+      "source": "grunt-leader-amber.png",
+      "crop": [
+        1405,
+        776,
+        1630,
+        897
+      ],
+      "sourcePivot": [
+        1518.0,
+        897
+      ],
+      "sourceScale": 0.31122581
+    },
+    "grunt/leader-amber/west/affixWindup": {
+      "source": "grunt-affix.png",
+      "crop": [
+        1353,
+        496,
+        1710,
+        836
+      ],
+      "sourcePivot": [
+        1575.0,
+        827
+      ],
+      "sourceScale": 0.14188235
+    },
+    "archer/escort-white/south/idle": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        71,
+        27,
+        225,
+        198
+      ],
+      "sourcePivot": [
+        136.25,
+        193
+      ],
+      "sourceScale": 0.22222222
+    },
+    "archer/escort-white/south/move": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        318,
+        25,
+        476,
+        201
+      ],
+      "sourcePivot": [
+        383.5,
+        197
+      ],
+      "sourceScale": 0.22222222
+    },
+    "archer/escort-white/south/windup": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        562,
+        23,
+        724,
+        196
+      ],
+      "sourcePivot": [
+        639.0,
+        191
+      ],
+      "sourceScale": 0.22222222
+    },
+    "archer/escort-white/south/attack": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        797,
+        23,
+        982,
+        196
+      ],
+      "sourcePivot": [
+        893.0,
+        190
+      ],
+      "sourceScale": 0.22222222
+    },
+    "archer/escort-white/south/recovery": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        1064,
+        24,
+        1226,
+        194
+      ],
+      "sourcePivot": [
+        1139.5,
+        189
+      ],
+      "sourceScale": 0.22222222
+    },
+    "archer/escort-white/south/hit": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        1311,
+        29,
+        1471,
+        196
+      ],
+      "sourcePivot": [
+        1383.0,
+        191
+      ],
+      "sourceScale": 0.22222222
+    },
+    "archer/escort-white/south/death": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        1538,
+        91,
+        1749,
+        197
+      ],
+      "sourcePivot": [
+        1642.0,
+        197
+      ],
+      "sourceScale": 0.22222222
+    },
+    "archer/escort-white/east/idle": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        60,
+        245,
+        219,
+        420
+      ],
+      "sourcePivot": [
+        131.62,
+        415
+      ],
+      "sourceScale": 0.21714286
+    },
+    "archer/escort-white/east/move": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        308,
+        246,
+        472,
+        420
+      ],
+      "sourcePivot": [
+        390.5,
+        416
+      ],
+      "sourceScale": 0.21714286
+    },
+    "archer/escort-white/east/windup": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        552,
+        242,
+        723,
+        414
+      ],
+      "sourcePivot": [
+        630.0,
+        408
+      ],
+      "sourceScale": 0.21714286
+    },
+    "archer/escort-white/east/attack": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        796,
+        236,
+        984,
+        416
+      ],
+      "sourcePivot": [
+        881.0,
+        411
+      ],
+      "sourceScale": 0.21714286
+    },
+    "archer/escort-white/east/recovery": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        1059,
+        246,
+        1224,
+        416
+      ],
+      "sourcePivot": [
+        1137.5,
+        411
+      ],
+      "sourceScale": 0.21714286
+    },
+    "archer/escort-white/east/hit": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        1309,
+        252,
+        1477,
+        419
+      ],
+      "sourcePivot": [
+        1386.0,
+        414
+      ],
+      "sourceScale": 0.21714286
+    },
+    "archer/escort-white/east/death": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        1539,
+        311,
+        1753,
+        419
+      ],
+      "sourcePivot": [
+        1647.0,
+        419
+      ],
+      "sourceScale": 0.21714286
+    },
+    "archer/escort-white/north/idle": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        64,
+        466,
+        214,
+        635
+      ],
+      "sourcePivot": [
+        152.5,
+        629
+      ],
+      "sourceScale": 0.22485207
+    },
+    "archer/escort-white/north/move": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        312,
+        467,
+        468,
+        639
+      ],
+      "sourcePivot": [
+        390.5,
+        635
+      ],
+      "sourceScale": 0.22485207
+    },
+    "archer/escort-white/north/windup": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        563,
+        457,
+        713,
+        640
+      ],
+      "sourcePivot": [
+        645.5,
+        635
+      ],
+      "sourceScale": 0.22485207
+    },
+    "archer/escort-white/north/attack": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        799,
+        457,
+        971,
+        638
+      ],
+      "sourcePivot": [
+        901.0,
+        633
+      ],
+      "sourceScale": 0.22485207
+    },
+    "archer/escort-white/north/recovery": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        1061,
+        467,
+        1215,
+        633
+      ],
+      "sourcePivot": [
+        1150.5,
+        629
+      ],
+      "sourceScale": 0.22485207
+    },
+    "archer/escort-white/north/hit": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        1315,
+        469,
+        1466,
+        638
+      ],
+      "sourcePivot": [
+        1398.5,
+        633
+      ],
+      "sourceScale": 0.22485207
+    },
+    "archer/escort-white/north/death": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        1525,
+        529,
+        1752,
+        637
+      ],
+      "sourcePivot": [
+        1640.0,
+        637
+      ],
+      "sourceScale": 0.22485207
+    },
+    "archer/escort-white/west/idle": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        55,
+        695,
+        217,
+        869
+      ],
+      "sourcePivot": [
+        139.6,
+        865
+      ],
+      "sourceScale": 0.2183908
+    },
+    "archer/escort-white/west/move": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        301,
+        693,
+        472,
+        869
+      ],
+      "sourcePivot": [
+        385.5,
+        864
+      ],
+      "sourceScale": 0.2183908
+    },
+    "archer/escort-white/west/windup": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        546,
+        692,
+        714,
+        869
+      ],
+      "sourcePivot": [
+        647.0,
+        864
+      ],
+      "sourceScale": 0.2183908
+    },
+    "archer/escort-white/west/attack": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        792,
+        680,
+        984,
+        863
+      ],
+      "sourcePivot": [
+        903.0,
+        858
+      ],
+      "sourceScale": 0.2183908
+    },
+    "archer/escort-white/west/recovery": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        1048,
+        695,
+        1221,
+        870
+      ],
+      "sourcePivot": [
+        1140.0,
+        865
+      ],
+      "sourceScale": 0.2183908
+    },
+    "archer/escort-white/west/hit": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        1296,
+        703,
+        1466,
+        869
+      ],
+      "sourcePivot": [
+        1388.5,
+        864
+      ],
+      "sourceScale": 0.2183908
+    },
+    "archer/escort-white/west/death": {
+      "source": "archer-escort-white.png",
+      "crop": [
+        1525,
+        756,
+        1742,
+        861
+      ],
+      "sourcePivot": [
+        1638.0,
+        861
+      ],
+      "sourceScale": 0.2183908
+    },
+    "archer/escort-blue/south/idle": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        81,
+        27,
+        236,
+        207
+      ],
+      "sourcePivot": [
+        147.0,
+        202
+      ],
+      "sourceScale": 0.21111111
+    },
+    "archer/escort-blue/south/move": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        333,
+        24,
+        490,
+        211
+      ],
+      "sourcePivot": [
+        411.5,
+        206
+      ],
+      "sourceScale": 0.21111111
+    },
+    "archer/escort-blue/south/windup": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        575,
+        28,
+        721,
+        209
+      ],
+      "sourcePivot": [
+        640.5,
+        204
+      ],
+      "sourceScale": 0.21111111
+    },
+    "archer/escort-blue/south/attack": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        817,
+        27,
+        982,
+        210
+      ],
+      "sourcePivot": [
+        890.5,
+        205
+      ],
+      "sourceScale": 0.21111111
+    },
+    "archer/escort-blue/south/recovery": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        1074,
+        28,
+        1218,
+        206
+      ],
+      "sourcePivot": [
+        1140.5,
+        201
+      ],
+      "sourceScale": 0.21111111
+    },
+    "archer/escort-blue/south/hit": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        1302,
+        42,
+        1460,
+        200
+      ],
+      "sourcePivot": [
+        1372.0,
+        196
+      ],
+      "sourceScale": 0.21111111
+    },
+    "archer/escort-blue/south/death": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        1523,
+        94,
+        1719,
+        206
+      ],
+      "sourcePivot": [
+        1615.0,
+        206
+      ],
+      "sourceScale": 0.21111111
+    },
+    "archer/escort-blue/east/idle": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        75,
+        251,
+        221,
+        428
+      ],
+      "sourcePivot": [
+        145.5,
+        424
+      ],
+      "sourceScale": 0.21468927
+    },
+    "archer/escort-blue/east/move": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        320,
+        248,
+        481,
+        428
+      ],
+      "sourcePivot": [
+        399.0,
+        424
+      ],
+      "sourceScale": 0.21468927
+    },
+    "archer/escort-blue/east/windup": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        569,
+        250,
+        721,
+        425
+      ],
+      "sourcePivot": [
+        637.0,
+        421
+      ],
+      "sourceScale": 0.21468927
+    },
+    "archer/escort-blue/east/attack": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        802,
+        250,
+        983,
+        425
+      ],
+      "sourcePivot": [
+        883.0,
+        421
+      ],
+      "sourceScale": 0.21468927
+    },
+    "archer/escort-blue/east/recovery": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        1066,
+        250,
+        1211,
+        426
+      ],
+      "sourcePivot": [
+        1133.5,
+        422
+      ],
+      "sourceScale": 0.21468927
+    },
+    "archer/escort-blue/east/hit": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        1299,
+        264,
+        1453,
+        421
+      ],
+      "sourcePivot": [
+        1366.5,
+        417
+      ],
+      "sourceScale": 0.21468927
+    },
+    "archer/escort-blue/east/death": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        1517,
+        314,
+        1726,
+        425
+      ],
+      "sourcePivot": [
+        1620.0,
+        425
+      ],
+      "sourceScale": 0.21468927
+    },
+    "archer/escort-blue/north/idle": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        81,
+        469,
+        223,
+        642
+      ],
+      "sourcePivot": [
+        155.5,
+        638
+      ],
+      "sourceScale": 0.21965318
+    },
+    "archer/escort-blue/north/move": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        325,
+        466,
+        469,
+        647
+      ],
+      "sourcePivot": [
+        398.0,
+        642
+      ],
+      "sourceScale": 0.21965318
+    },
+    "archer/escort-blue/north/windup": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        571,
+        472,
+        720,
+        643
+      ],
+      "sourcePivot": [
+        647.0,
+        638
+      ],
+      "sourceScale": 0.21965318
+    },
+    "archer/escort-blue/north/attack": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        803,
+        470,
+        975,
+        642
+      ],
+      "sourcePivot": [
+        898.5,
+        636
+      ],
+      "sourceScale": 0.21965318
+    },
+    "archer/escort-blue/north/recovery": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        1064,
+        468,
+        1206,
+        642
+      ],
+      "sourcePivot": [
+        1141.0,
+        637
+      ],
+      "sourceScale": 0.21965318
+    },
+    "archer/escort-blue/north/hit": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        1301,
+        469,
+        1448,
+        637
+      ],
+      "sourcePivot": [
+        1383.0,
+        632
+      ],
+      "sourceScale": 0.21965318
+    },
+    "archer/escort-blue/north/death": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        1528,
+        525,
+        1737,
+        639
+      ],
+      "sourcePivot": [
+        1638.0,
+        639
+      ],
+      "sourceScale": 0.21965318
+    },
+    "archer/escort-blue/west/idle": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        77,
+        685,
+        222,
+        865
+      ],
+      "sourcePivot": [
+        153.5,
+        861
+      ],
+      "sourceScale": 0.21111111
+    },
+    "archer/escort-blue/west/move": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        318,
+        683,
+        477,
+        863
+      ],
+      "sourcePivot": [
+        391.0,
+        860
+      ],
+      "sourceScale": 0.21111111
+    },
+    "archer/escort-blue/west/windup": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        548,
+        683,
+        712,
+        860
+      ],
+      "sourcePivot": [
+        643.5,
+        856
+      ],
+      "sourceScale": 0.21111111
+    },
+    "archer/escort-blue/west/attack": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        793,
+        688,
+        974,
+        864
+      ],
+      "sourcePivot": [
+        899.5,
+        859
+      ],
+      "sourceScale": 0.21111111
+    },
+    "archer/escort-blue/west/recovery": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        1057,
+        684,
+        1206,
+        865
+      ],
+      "sourcePivot": [
+        1136.22,
+        860
+      ],
+      "sourceScale": 0.21111111
+    },
+    "archer/escort-blue/west/hit": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        1301,
+        696,
+        1451,
+        859
+      ],
+      "sourcePivot": [
+        1375.5,
+        854
+      ],
+      "sourceScale": 0.21111111
+    },
+    "archer/escort-blue/west/death": {
+      "source": "archer-escort-blue.png",
+      "crop": [
+        1513,
+        751,
+        1731,
+        865
+      ],
+      "sourcePivot": [
+        1625.0,
+        865
+      ],
+      "sourceScale": 0.21111111
+    },
+    "archer/leader-white/south/idle": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        47,
+        33,
+        223,
+        212
+      ],
+      "sourcePivot": [
+        132.5,
+        206
+      ],
+      "sourceScale": 0.23776536
+    },
+    "archer/leader-white/south/move": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        298,
+        26,
+        466,
+        216
+      ],
+      "sourcePivot": [
+        383.0,
+        211
+      ],
+      "sourceScale": 0.23776536
+    },
+    "archer/leader-white/south/windup": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        541,
+        25,
+        720,
+        211
+      ],
+      "sourcePivot": [
+        623.5,
+        205
+      ],
+      "sourceScale": 0.23776536
+    },
+    "archer/leader-white/south/attack": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        777,
+        17,
+        961,
+        211
+      ],
+      "sourcePivot": [
+        863.0,
+        206
+      ],
+      "sourceScale": 0.23776536
+    },
+    "archer/leader-white/south/recovery": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        1006,
+        46,
+        1173,
+        211
+      ],
+      "sourcePivot": [
+        1083.5,
+        206
+      ],
+      "sourceScale": 0.23776536
+    },
+    "archer/leader-white/south/hit": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        1222,
+        51,
+        1395,
+        211
+      ],
+      "sourcePivot": [
+        1301.0,
+        206
+      ],
+      "sourceScale": 0.23776536
+    },
+    "archer/leader-white/south/death": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        1430,
+        107,
+        1628,
+        211
+      ],
+      "sourcePivot": [
+        1531.0,
+        211
+      ],
+      "sourceScale": 0.23776536
+    },
+    "archer/leader-white/east/idle": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        45,
+        271,
+        208,
+        444
+      ],
+      "sourcePivot": [
+        119.5,
+        439
+      ],
+      "sourceScale": 0.24601156
+    },
+    "archer/leader-white/east/move": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        278,
+        268,
+        452,
+        444
+      ],
+      "sourcePivot": [
+        359.0,
+        439
+      ],
+      "sourceScale": 0.24601156
+    },
+    "archer/leader-white/east/windup": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        518,
+        257,
+        701,
+        443
+      ],
+      "sourcePivot": [
+        598.0,
+        437
+      ],
+      "sourceScale": 0.24601156
+    },
+    "archer/leader-white/east/attack": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        754,
+        248,
+        961,
+        444
+      ],
+      "sourcePivot": [
+        841.5,
+        438
+      ],
+      "sourceScale": 0.24601156
+    },
+    "archer/leader-white/east/recovery": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        998,
+        271,
+        1171,
+        443
+      ],
+      "sourcePivot": [
+        1074.5,
+        438
+      ],
+      "sourceScale": 0.24601156
+    },
+    "archer/leader-white/east/hit": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        1215,
+        279,
+        1385,
+        444
+      ],
+      "sourcePivot": [
+        1290.5,
+        439
+      ],
+      "sourceScale": 0.24601156
+    },
+    "archer/leader-white/east/death": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        1425,
+        319,
+        1644,
+        427
+      ],
+      "sourcePivot": [
+        1534.0,
+        427
+      ],
+      "sourceScale": 0.24601156
+    },
+    "archer/leader-white/north/idle": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        57,
+        490,
+        219,
+        662
+      ],
+      "sourcePivot": [
+        150.5,
+        657
+      ],
+      "sourceScale": 0.24744186
+    },
+    "archer/leader-white/north/move": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        301,
+        488,
+        457,
+        666
+      ],
+      "sourcePivot": [
+        381.5,
+        661
+      ],
+      "sourceScale": 0.24744186
+    },
+    "archer/leader-white/north/windup": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        535,
+        471,
+        695,
+        665
+      ],
+      "sourcePivot": [
+        620.0,
+        660
+      ],
+      "sourceScale": 0.24744186
+    },
+    "archer/leader-white/north/attack": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        763,
+        471,
+        942,
+        666
+      ],
+      "sourcePivot": [
+        866.0,
+        659
+      ],
+      "sourceScale": 0.24744186
+    },
+    "archer/leader-white/north/recovery": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        1006,
+        492,
+        1169,
+        664
+      ],
+      "sourcePivot": [
+        1099.5,
+        659
+      ],
+      "sourceScale": 0.24744186
+    },
+    "archer/leader-white/north/hit": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        1230,
+        496,
+        1383,
+        663
+      ],
+      "sourcePivot": [
+        1306.5,
+        658
+      ],
+      "sourceScale": 0.24744186
+    },
+    "archer/leader-white/north/death": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        1424,
+        543,
+        1632,
+        662
+      ],
+      "sourcePivot": [
+        1533.0,
+        662
+      ],
+      "sourceScale": 0.24744186
+    },
+    "archer/leader-white/west/idle": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        50,
+        717,
+        217,
+        890
+      ],
+      "sourcePivot": [
+        129.5,
+        885
+      ],
+      "sourceScale": 0.24601156
+    },
+    "archer/leader-white/west/move": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        288,
+        718,
+        454,
+        894
+      ],
+      "sourcePivot": [
+        361.5,
+        889
+      ],
+      "sourceScale": 0.24601156
+    },
+    "archer/leader-white/west/windup": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        513,
+        704,
+        689,
+        892
+      ],
+      "sourcePivot": [
+        608.2,
+        886
+      ],
+      "sourceScale": 0.24601156
+    },
+    "archer/leader-white/west/attack": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        741,
+        706,
+        930,
+        893
+      ],
+      "sourcePivot": [
+        843.5,
+        887
+      ],
+      "sourceScale": 0.24601156
+    },
+    "archer/leader-white/west/recovery": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        991,
+        720,
+        1157,
+        892
+      ],
+      "sourcePivot": [
+        1067.0,
+        888
+      ],
+      "sourceScale": 0.24601156
+    },
+    "archer/leader-white/west/hit": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        1211,
+        727,
+        1375,
+        892
+      ],
+      "sourcePivot": [
+        1291.5,
+        887
+      ],
+      "sourceScale": 0.24601156
+    },
+    "archer/leader-white/west/death": {
+      "source": "archer-leader-white.png",
+      "crop": [
+        1418,
+        776,
+        1633,
+        891
+      ],
+      "sourcePivot": [
+        1527.0,
+        891
+      ],
+      "sourceScale": 0.24601156
+    },
+    "archer/leader-blue/south/idle": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        89,
+        28,
+        245,
+        192
+      ],
+      "sourcePivot": [
+        163.5,
+        187
+      ],
+      "sourceScale": 0.28268293
+    },
+    "archer/leader-blue/south/move": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        336,
+        26,
+        491,
+        195
+      ],
+      "sourcePivot": [
+        416.0,
+        191
+      ],
+      "sourceScale": 0.28268293
+    },
+    "archer/leader-blue/south/windup": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        575,
+        20,
+        744,
+        190
+      ],
+      "sourcePivot": [
+        657.5,
+        185
+      ],
+      "sourceScale": 0.28268293
+    },
+    "archer/leader-blue/south/attack": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        808,
+        21,
+        991,
+        190
+      ],
+      "sourcePivot": [
+        895.5,
+        184
+      ],
+      "sourceScale": 0.28268293
+    },
+    "archer/leader-blue/south/recovery": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        1061,
+        27,
+        1223,
+        191
+      ],
+      "sourcePivot": [
+        1135.5,
+        186
+      ],
+      "sourceScale": 0.28268293
+    },
+    "archer/leader-blue/south/hit": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        1283,
+        39,
+        1459,
+        190
+      ],
+      "sourcePivot": [
+        1368.5,
+        185
+      ],
+      "sourceScale": 0.28268293
+    },
+    "archer/leader-blue/south/death": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        1504,
+        95,
+        1717,
+        186
+      ],
+      "sourcePivot": [
+        1605.0,
+        186
+      ],
+      "sourceScale": 0.28268293
+    },
+    "archer/leader-blue/south/affixWindup": {
+      "source": "archer-affix.png",
+      "crop": [
+        65,
+        76,
+        400,
+        393
+      ],
+      "sourcePivot": [
+        222.0,
+        384
+      ],
+      "sourceScale": 0.14624606
+    },
+    "archer/leader-blue/east/idle": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        79,
+        243,
+        240,
+        420
+      ],
+      "sourcePivot": [
+        144.0,
+        415
+      ],
+      "sourceScale": 0.2619209
+    },
+    "archer/leader-blue/east/move": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        335,
+        240,
+        494,
+        420
+      ],
+      "sourcePivot": [
+        410.5,
+        417
+      ],
+      "sourceScale": 0.2619209
+    },
+    "archer/leader-blue/east/windup": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        572,
+        240,
+        738,
+        414
+      ],
+      "sourcePivot": [
+        648.0,
+        409
+      ],
+      "sourceScale": 0.2619209
+    },
+    "archer/leader-blue/east/attack": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        802,
+        240,
+        991,
+        413
+      ],
+      "sourcePivot": [
+        879.5,
+        407
+      ],
+      "sourceScale": 0.2619209
+    },
+    "archer/leader-blue/east/recovery": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        1057,
+        245,
+        1221,
+        414
+      ],
+      "sourcePivot": [
+        1132.0,
+        409
+      ],
+      "sourceScale": 0.2619209
+    },
+    "archer/leader-blue/east/hit": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        1286,
+        252,
+        1459,
+        416
+      ],
+      "sourcePivot": [
+        1367.0,
+        411
+      ],
+      "sourceScale": 0.2619209
+    },
+    "archer/leader-blue/east/death": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        1506,
+        311,
+        1721,
+        411
+      ],
+      "sourcePivot": [
+        1611.0,
+        411
+      ],
+      "sourceScale": 0.2619209
+    },
+    "archer/leader-blue/east/affixWindup": {
+      "source": "archer-affix.png",
+      "crop": [
+        463,
+        75,
+        827,
+        393
+      ],
+      "sourcePivot": [
+        620.0,
+        385
+      ],
+      "sourceScale": 0.14578616
+    },
+    "archer/leader-blue/north/idle": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        83,
+        464,
+        242,
+        642
+      ],
+      "sourcePivot": [
+        171.0,
+        637
+      ],
+      "sourceScale": 0.26044944
+    },
+    "archer/leader-blue/north/move": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        333,
+        467,
+        492,
+        644
+      ],
+      "sourcePivot": [
+        424.0,
+        639
+      ],
+      "sourceScale": 0.26044944
+    },
+    "archer/leader-blue/north/windup": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        582,
+        464,
+        734,
+        642
+      ],
+      "sourcePivot": [
+        670.5,
+        637
+      ],
+      "sourceScale": 0.26044944
+    },
+    "archer/leader-blue/north/attack": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        805,
+        466,
+        982,
+        639
+      ],
+      "sourcePivot": [
+        907.0,
+        634
+      ],
+      "sourceScale": 0.26044944
+    },
+    "archer/leader-blue/north/recovery": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        1050,
+        470,
+        1220,
+        639
+      ],
+      "sourcePivot": [
+        1143.5,
+        634
+      ],
+      "sourceScale": 0.26044944
+    },
+    "archer/leader-blue/north/hit": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        1280,
+        474,
+        1458,
+        642
+      ],
+      "sourcePivot": [
+        1373.83,
+        638
+      ],
+      "sourceScale": 0.26044944
+    },
+    "archer/leader-blue/north/death": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        1503,
+        541,
+        1727,
+        638
+      ],
+      "sourcePivot": [
+        1613.0,
+        638
+      ],
+      "sourceScale": 0.26044944
+    },
+    "archer/leader-blue/north/affixWindup": {
+      "source": "archer-affix.png",
+      "crop": [
+        936,
+        76,
+        1249,
+        393
+      ],
+      "sourcePivot": [
+        1089.0,
+        386
+      ],
+      "sourceScale": 0.14624606
+    },
+    "archer/leader-blue/west/idle": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        74,
+        690,
+        236,
+        865
+      ],
+      "sourcePivot": [
+        166.0,
+        860
+      ],
+      "sourceScale": 0.26491429
+    },
+    "archer/leader-blue/west/move": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        329,
+        687,
+        492,
+        865
+      ],
+      "sourcePivot": [
+        408.0,
+        862
+      ],
+      "sourceScale": 0.26491429
+    },
+    "archer/leader-blue/west/windup": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        568,
+        686,
+        739,
+        856
+      ],
+      "sourcePivot": [
+        665.0,
+        852
+      ],
+      "sourceScale": 0.26491429
+    },
+    "archer/leader-blue/west/attack": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        799,
+        686,
+        977,
+        856
+      ],
+      "sourcePivot": [
+        905.5,
+        852
+      ],
+      "sourceScale": 0.26491429
+    },
+    "archer/leader-blue/west/recovery": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        1051,
+        691,
+        1214,
+        865
+      ],
+      "sourcePivot": [
+        1146.0,
+        860
+      ],
+      "sourceScale": 0.26491429
+    },
+    "archer/leader-blue/west/hit": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        1280,
+        700,
+        1451,
+        861
+      ],
+      "sourcePivot": [
+        1379.5,
+        856
+      ],
+      "sourceScale": 0.26491429
+    },
+    "archer/leader-blue/west/death": {
+      "source": "archer-leader-blue.png",
+      "crop": [
+        1504,
+        763,
+        1719,
+        860
+      ],
+      "sourcePivot": [
+        1616.0,
+        860
+      ],
+      "sourceScale": 0.26491429
+    },
+    "archer/leader-blue/west/affixWindup": {
+      "source": "archer-affix.png",
+      "crop": [
+        1381,
+        75,
+        1714,
+        387
+      ],
+      "sourcePivot": [
+        1568.42,
+        380
+      ],
+      "sourceScale": 0.14858974
+    },
+    "archer/leader-amber/south/idle": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        56,
+        16,
+        225,
+        195
+      ],
+      "sourcePivot": [
+        130.0,
+        190
+      ],
+      "sourceScale": 0.28446927
+    },
+    "archer/leader-amber/south/move": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        309,
+        18,
+        472,
+        195
+      ],
+      "sourcePivot": [
+        384.0,
+        190
+      ],
+      "sourceScale": 0.28446927
+    },
+    "archer/leader-amber/south/windup": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        547,
+        12,
+        717,
+        195
+      ],
+      "sourcePivot": [
+        625.5,
+        190
+      ],
+      "sourceScale": 0.28446927
+    },
+    "archer/leader-amber/south/attack": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        783,
+        12,
+        975,
+        195
+      ],
+      "sourcePivot": [
+        884.0,
+        190
+      ],
+      "sourceScale": 0.28446927
+    },
+    "archer/leader-amber/south/recovery": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        1054,
+        21,
+        1219,
+        195
+      ],
+      "sourcePivot": [
+        1132.78,
+        190
+      ],
+      "sourceScale": 0.28446927
+    },
+    "archer/leader-amber/south/hit": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        1294,
+        26,
+        1476,
+        193
+      ],
+      "sourcePivot": [
+        1383.5,
+        188
+      ],
+      "sourceScale": 0.28446927
+    },
+    "archer/leader-amber/south/death": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        1540,
+        84,
+        1743,
+        180
+      ],
+      "sourcePivot": [
+        1639.0,
+        180
+      ],
+      "sourceScale": 0.28446927
+    },
+    "archer/leader-amber/south/affixWindup": {
+      "source": "archer-affix.png",
+      "crop": [
+        62,
+        481,
+        400,
+        827
+      ],
+      "sourcePivot": [
+        220.5,
+        817
+      ],
+      "sourceScale": 0.14716763
+    },
+    "archer/leader-amber/east/idle": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        47,
+        235,
+        211,
+        413
+      ],
+      "sourcePivot": [
+        118.0,
+        407
+      ],
+      "sourceScale": 0.28606742
+    },
+    "archer/leader-amber/east/move": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        297,
+        229,
+        470,
+        411
+      ],
+      "sourcePivot": [
+        378.0,
+        405
+      ],
+      "sourceScale": 0.28606742
+    },
+    "archer/leader-amber/east/windup": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        538,
+        223,
+        720,
+        413
+      ],
+      "sourcePivot": [
+        619.5,
+        407
+      ],
+      "sourceScale": 0.28606742
+    },
+    "archer/leader-amber/east/attack": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        781,
+        224,
+        976,
+        413
+      ],
+      "sourcePivot": [
+        870.0,
+        407
+      ],
+      "sourceScale": 0.28606742
+    },
+    "archer/leader-amber/east/recovery": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        1047,
+        240,
+        1222,
+        413
+      ],
+      "sourcePivot": [
+        1127.0,
+        408
+      ],
+      "sourceScale": 0.28606742
+    },
+    "archer/leader-amber/east/hit": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        1294,
+        244,
+        1477,
+        407
+      ],
+      "sourcePivot": [
+        1378.5,
+        402
+      ],
+      "sourceScale": 0.28606742
+    },
+    "archer/leader-amber/east/death": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        1539,
+        305,
+        1753,
+        404
+      ],
+      "sourcePivot": [
+        1644.0,
+        404
+      ],
+      "sourceScale": 0.28606742
+    },
+    "archer/leader-amber/east/affixWindup": {
+      "source": "archer-affix.png",
+      "crop": [
+        467,
+        479,
+        836,
+        830
+      ],
+      "sourcePivot": [
+        629.5,
+        821
+      ],
+      "sourceScale": 0.14507123
+    },
+    "archer/leader-amber/north/idle": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        54,
+        462,
+        223,
+        632
+      ],
+      "sourcePivot": [
+        145.5,
+        628
+      ],
+      "sourceScale": 0.29952941
+    },
+    "archer/leader-amber/north/move": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        304,
+        461,
+        465,
+        623
+      ],
+      "sourcePivot": [
+        385.0,
+        619
+      ],
+      "sourceScale": 0.29952941
+    },
+    "archer/leader-amber/north/windup": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        557,
+        456,
+        718,
+        632
+      ],
+      "sourcePivot": [
+        644.48,
+        627
+      ],
+      "sourceScale": 0.29952941
+    },
+    "archer/leader-amber/north/attack": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        799,
+        455,
+        972,
+        632
+      ],
+      "sourcePivot": [
+        884.0,
+        627
+      ],
+      "sourceScale": 0.29952941
+    },
+    "archer/leader-amber/north/recovery": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        1058,
+        461,
+        1224,
+        631
+      ],
+      "sourcePivot": [
+        1143.0,
+        625
+      ],
+      "sourceScale": 0.29952941
+    },
+    "archer/leader-amber/north/hit": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        1302,
+        467,
+        1477,
+        625
+      ],
+      "sourcePivot": [
+        1389.5,
+        621
+      ],
+      "sourceScale": 0.29952941
+    },
+    "archer/leader-amber/north/death": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        1538,
+        514,
+        1742,
+        624
+      ],
+      "sourcePivot": [
+        1638.0,
+        624
+      ],
+      "sourceScale": 0.29952941
+    },
+    "archer/leader-amber/north/affixWindup": {
+      "source": "archer-affix.png",
+      "crop": [
+        932,
+        481,
+        1255,
+        830
+      ],
+      "sourcePivot": [
+        1094.5,
+        821
+      ],
+      "sourceScale": 0.14590258
+    },
+    "archer/leader-amber/west/idle": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        55,
+        681,
+        211,
+        855
+      ],
+      "sourcePivot": [
+        135.5,
+        850
+      ],
+      "sourceScale": 0.29264368
+    },
+    "archer/leader-amber/west/move": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        304,
+        679,
+        471,
+        855
+      ],
+      "sourcePivot": [
+        392.5,
+        850
+      ],
+      "sourceScale": 0.29264368
+    },
+    "archer/leader-amber/west/windup": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        550,
+        672,
+        719,
+        855
+      ],
+      "sourcePivot": [
+        643.0,
+        851
+      ],
+      "sourceScale": 0.29264368
+    },
+    "archer/leader-amber/west/attack": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        793,
+        672,
+        978,
+        856
+      ],
+      "sourcePivot": [
+        888.5,
+        850
+      ],
+      "sourceScale": 0.29264368
+    },
+    "archer/leader-amber/west/recovery": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        1054,
+        685,
+        1222,
+        855
+      ],
+      "sourcePivot": [
+        1145.0,
+        850
+      ],
+      "sourceScale": 0.29264368
+    },
+    "archer/leader-amber/west/hit": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        1301,
+        688,
+        1474,
+        852
+      ],
+      "sourcePivot": [
+        1392.5,
+        847
+      ],
+      "sourceScale": 0.29264368
+    },
+    "archer/leader-amber/west/death": {
+      "source": "archer-leader-amber.png",
+      "crop": [
+        1537,
+        754,
+        1747,
+        851
+      ],
+      "sourcePivot": [
+        1641.0,
+        851
+      ],
+      "sourceScale": 0.29264368
+    },
+    "archer/leader-amber/west/affixWindup": {
+      "source": "archer-affix.png",
+      "crop": [
+        1371,
+        477,
+        1721,
+        824
+      ],
+      "sourcePivot": [
+        1569.03,
+        817
+      ],
+      "sourceScale": 0.14674352
+    },
+    "bulwark/escort-white/south/idle": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        57,
+        43,
+        222,
+        213
+      ],
+      "sourcePivot": [
+        141.5,
+        209
+      ],
+      "sourceScale": 0.29411765
+    },
+    "bulwark/escort-white/south/move": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        289,
+        42,
+        457,
+        224
+      ],
+      "sourcePivot": [
+        371.88,
+        220
+      ],
+      "sourceScale": 0.29411765
+    },
+    "bulwark/escort-white/south/windup": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        519,
+        40,
+        685,
+        212
+      ],
+      "sourcePivot": [
+        597.5,
+        208
+      ],
+      "sourceScale": 0.29411765
+    },
+    "bulwark/escort-white/south/attack": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        733,
+        44,
+        920,
+        212
+      ],
+      "sourcePivot": [
+        822.5,
+        208
+      ],
+      "sourceScale": 0.29411765
+    },
+    "bulwark/escort-white/south/recovery": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        971,
+        40,
+        1146,
+        212
+      ],
+      "sourcePivot": [
+        1059.0,
+        208
+      ],
+      "sourceScale": 0.29411765
+    },
+    "bulwark/escort-white/south/hit": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        1203,
+        52,
+        1378,
+        212
+      ],
+      "sourcePivot": [
+        1287.0,
+        208
+      ],
+      "sourceScale": 0.29411765
+    },
+    "bulwark/escort-white/south/death": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        1413,
+        106,
+        1633,
+        214
+      ],
+      "sourcePivot": [
+        1523.0,
+        214
+      ],
+      "sourceScale": 0.29411765
+    },
+    "bulwark/escort-white/east/idle": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        65,
+        271,
+        207,
+        443
+      ],
+      "sourcePivot": [
+        139.5,
+        440
+      ],
+      "sourceScale": 0.29069767
+    },
+    "bulwark/escort-white/east/move": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        286,
+        271,
+        442,
+        448
+      ],
+      "sourcePivot": [
+        362.5,
+        445
+      ],
+      "sourceScale": 0.29069767
+    },
+    "bulwark/escort-white/east/windup": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        511,
+        272,
+        678,
+        443
+      ],
+      "sourcePivot": [
+        591.0,
+        439
+      ],
+      "sourceScale": 0.29069767
+    },
+    "bulwark/escort-white/east/attack": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        739,
+        277,
+        920,
+        442
+      ],
+      "sourcePivot": [
+        817.5,
+        438
+      ],
+      "sourceScale": 0.29069767
+    },
+    "bulwark/escort-white/east/recovery": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        976,
+        271,
+        1145,
+        444
+      ],
+      "sourcePivot": [
+        1058.5,
+        440
+      ],
+      "sourceScale": 0.29069767
+    },
+    "bulwark/escort-white/east/hit": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        1203,
+        279,
+        1383,
+        446
+      ],
+      "sourcePivot": [
+        1297.0,
+        441
+      ],
+      "sourceScale": 0.29069767
+    },
+    "bulwark/escort-white/east/death": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        1413,
+        330,
+        1633,
+        445
+      ],
+      "sourcePivot": [
+        1528.0,
+        445
+      ],
+      "sourceScale": 0.29069767
+    },
+    "bulwark/escort-white/north/idle": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        56,
+        494,
+        216,
+        664
+      ],
+      "sourcePivot": [
+        134.5,
+        660
+      ],
+      "sourceScale": 0.29411765
+    },
+    "bulwark/escort-white/north/move": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        285,
+        494,
+        447,
+        672
+      ],
+      "sourcePivot": [
+        384.0,
+        669
+      ],
+      "sourceScale": 0.29411765
+    },
+    "bulwark/escort-white/north/windup": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        509,
+        489,
+        678,
+        663
+      ],
+      "sourcePivot": [
+        594.0,
+        660
+      ],
+      "sourceScale": 0.29411765
+    },
+    "bulwark/escort-white/north/attack": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        738,
+        497,
+        918,
+        672
+      ],
+      "sourcePivot": [
+        848.0,
+        668
+      ],
+      "sourceScale": 0.29411765
+    },
+    "bulwark/escort-white/north/recovery": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        980,
+        494,
+        1148,
+        663
+      ],
+      "sourcePivot": [
+        1063.5,
+        660
+      ],
+      "sourceScale": 0.29411765
+    },
+    "bulwark/escort-white/north/hit": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        1207,
+        510,
+        1377,
+        663
+      ],
+      "sourcePivot": [
+        1293.0,
+        660
+      ],
+      "sourceScale": 0.29411765
+    },
+    "bulwark/escort-white/north/death": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        1411,
+        567,
+        1634,
+        671
+      ],
+      "sourcePivot": [
+        1521.0,
+        671
+      ],
+      "sourceScale": 0.29411765
+    },
+    "bulwark/escort-white/west/idle": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        65,
+        720,
+        209,
+        894
+      ],
+      "sourcePivot": [
+        142.5,
+        891
+      ],
+      "sourceScale": 0.28735632
+    },
+    "bulwark/escort-white/west/move": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        290,
+        718,
+        445,
+        898
+      ],
+      "sourcePivot": [
+        374.0,
+        895
+      ],
+      "sourceScale": 0.28735632
+    },
+    "bulwark/escort-white/west/windup": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        515,
+        709,
+        678,
+        894
+      ],
+      "sourcePivot": [
+        605.5,
+        891
+      ],
+      "sourceScale": 0.28735632
+    },
+    "bulwark/escort-white/west/attack": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        731,
+        729,
+        917,
+        894
+      ],
+      "sourcePivot": [
+        841.5,
+        890
+      ],
+      "sourceScale": 0.28735632
+    },
+    "bulwark/escort-white/west/recovery": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        979,
+        720,
+        1148,
+        894
+      ],
+      "sourcePivot": [
+        1069.5,
+        890
+      ],
+      "sourceScale": 0.28735632
+    },
+    "bulwark/escort-white/west/hit": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        1202,
+        728,
+        1378,
+        892
+      ],
+      "sourcePivot": [
+        1293.0,
+        887
+      ],
+      "sourceScale": 0.28735632
+    },
+    "bulwark/escort-white/west/death": {
+      "source": "bulwark-escort-white.png",
+      "crop": [
+        1417,
+        776,
+        1630,
+        893
+      ],
+      "sourcePivot": [
+        1524.0,
+        893
+      ],
+      "sourceScale": 0.28735632
+    },
+    "bulwark/escort-blue/south/idle": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        51,
+        32,
+        207,
+        208
+      ],
+      "sourcePivot": [
+        133.0,
+        206
+      ],
+      "sourceScale": 0.28409091
+    },
+    "bulwark/escort-blue/south/move": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        287,
+        36,
+        441,
+        218
+      ],
+      "sourcePivot": [
+        367.45,
+        213
+      ],
+      "sourceScale": 0.28409091
+    },
+    "bulwark/escort-blue/south/windup": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        510,
+        32,
+        692,
+        209
+      ],
+      "sourcePivot": [
+        597.5,
+        206
+      ],
+      "sourceScale": 0.28409091
+    },
+    "bulwark/escort-blue/south/attack": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        744,
+        35,
+        930,
+        214
+      ],
+      "sourcePivot": [
+        811.0,
+        209
+      ],
+      "sourceScale": 0.28409091
+    },
+    "bulwark/escort-blue/south/recovery": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        974,
+        37,
+        1147,
+        209
+      ],
+      "sourcePivot": [
+        1062.5,
+        206
+      ],
+      "sourceScale": 0.28409091
+    },
+    "bulwark/escort-blue/south/hit": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        1199,
+        37,
+        1375,
+        209
+      ],
+      "sourcePivot": [
+        1275.5,
+        206
+      ],
+      "sourceScale": 0.28409091
+    },
+    "bulwark/escort-blue/south/death": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        1414,
+        91,
+        1629,
+        213
+      ],
+      "sourcePivot": [
+        1523.0,
+        213
+      ],
+      "sourceScale": 0.28409091
+    },
+    "bulwark/escort-blue/east/idle": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        54,
+        264,
+        212,
+        439
+      ],
+      "sourcePivot": [
+        132.5,
+        436
+      ],
+      "sourceScale": 0.28571429
+    },
+    "bulwark/escort-blue/east/move": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        289,
+        263,
+        447,
+        443
+      ],
+      "sourcePivot": [
+        354.0,
+        440
+      ],
+      "sourceScale": 0.28571429
+    },
+    "bulwark/escort-blue/east/windup": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        502,
+        263,
+        673,
+        438
+      ],
+      "sourcePivot": [
+        583.5,
+        435
+      ],
+      "sourceScale": 0.28571429
+    },
+    "bulwark/escort-blue/east/attack": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        730,
+        267,
+        921,
+        438
+      ],
+      "sourcePivot": [
+        807.5,
+        435
+      ],
+      "sourceScale": 0.28571429
+    },
+    "bulwark/escort-blue/east/recovery": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        971,
+        265,
+        1147,
+        437
+      ],
+      "sourcePivot": [
+        1054.5,
+        434
+      ],
+      "sourceScale": 0.28571429
+    },
+    "bulwark/escort-blue/east/hit": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        1199,
+        265,
+        1377,
+        436
+      ],
+      "sourcePivot": [
+        1276.0,
+        432
+      ],
+      "sourceScale": 0.28571429
+    },
+    "bulwark/escort-blue/east/death": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        1414,
+        325,
+        1638,
+        440
+      ],
+      "sourcePivot": [
+        1530.0,
+        440
+      ],
+      "sourceScale": 0.28571429
+    },
+    "bulwark/escort-blue/north/idle": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        56,
+        482,
+        214,
+        660
+      ],
+      "sourcePivot": [
+        132.5,
+        656
+      ],
+      "sourceScale": 0.28089888
+    },
+    "bulwark/escort-blue/north/move": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        279,
+        483,
+        440,
+        664
+      ],
+      "sourcePivot": [
+        357.0,
+        659
+      ],
+      "sourceScale": 0.28089888
+    },
+    "bulwark/escort-blue/north/windup": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        506,
+        484,
+        683,
+        656
+      ],
+      "sourcePivot": [
+        589.5,
+        652
+      ],
+      "sourceScale": 0.28089888
+    },
+    "bulwark/escort-blue/north/attack": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        724,
+        484,
+        919,
+        660
+      ],
+      "sourcePivot": [
+        831.5,
+        656
+      ],
+      "sourceScale": 0.28089888
+    },
+    "bulwark/escort-blue/north/recovery": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        974,
+        484,
+        1139,
+        661
+      ],
+      "sourcePivot": [
+        1058.5,
+        657
+      ],
+      "sourceScale": 0.28089888
+    },
+    "bulwark/escort-blue/north/hit": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        1200,
+        491,
+        1377,
+        660
+      ],
+      "sourcePivot": [
+        1293.5,
+        656
+      ],
+      "sourceScale": 0.28089888
+    },
+    "bulwark/escort-blue/north/death": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        1417,
+        545,
+        1638,
+        662
+      ],
+      "sourcePivot": [
+        1523.0,
+        662
+      ],
+      "sourceScale": 0.28089888
+    },
+    "bulwark/escort-blue/west/idle": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        57,
+        713,
+        201,
+        904
+      ],
+      "sourcePivot": [
+        134.5,
+        900
+      ],
+      "sourceScale": 0.2617801
+    },
+    "bulwark/escort-blue/west/move": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        276,
+        716,
+        437,
+        904
+      ],
+      "sourcePivot": [
+        362.0,
+        901
+      ],
+      "sourceScale": 0.2617801
+    },
+    "bulwark/escort-blue/west/windup": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        496,
+        713,
+        675,
+        897
+      ],
+      "sourcePivot": [
+        598.5,
+        893
+      ],
+      "sourceScale": 0.2617801
+    },
+    "bulwark/escort-blue/west/attack": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        715,
+        715,
+        924,
+        903
+      ],
+      "sourcePivot": [
+        889.0,
+        899
+      ],
+      "sourceScale": 0.2617801
+    },
+    "bulwark/escort-blue/west/recovery": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        972,
+        715,
+        1158,
+        904
+      ],
+      "sourcePivot": [
+        1066.97,
+        899
+      ],
+      "sourceScale": 0.2617801
+    },
+    "bulwark/escort-blue/west/hit": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        1198,
+        716,
+        1377,
+        903
+      ],
+      "sourcePivot": [
+        1296.5,
+        899
+      ],
+      "sourceScale": 0.2617801
+    },
+    "bulwark/escort-blue/west/death": {
+      "source": "bulwark-escort-blue.png",
+      "crop": [
+        1413,
+        771,
+        1633,
+        902
+      ],
+      "sourcePivot": [
+        1515.0,
+        902
+      ],
+      "sourceScale": 0.2617801
+    },
+    "bulwark/leader-white/south/idle": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        41,
+        39,
+        221,
+        222
+      ],
+      "sourcePivot": [
+        136.0,
+        218
+      ],
+      "sourceScale": 0.30601093
+    },
+    "bulwark/leader-white/south/move": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        264,
+        39,
+        450,
+        227
+      ],
+      "sourcePivot": [
+        365.0,
+        222
+      ],
+      "sourceScale": 0.30601093
+    },
+    "bulwark/leader-white/south/windup": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        480,
+        40,
+        683,
+        219
+      ],
+      "sourcePivot": [
+        576.77,
+        214
+      ],
+      "sourceScale": 0.30601093
+    },
+    "bulwark/leader-white/south/attack": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        730,
+        40,
+        921,
+        220
+      ],
+      "sourcePivot": [
+        814.5,
+        215
+      ],
+      "sourceScale": 0.30601093
+    },
+    "bulwark/leader-white/south/recovery": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        950,
+        40,
+        1138,
+        222
+      ],
+      "sourcePivot": [
+        1049.05,
+        217
+      ],
+      "sourceScale": 0.30601093
+    },
+    "bulwark/leader-white/south/hit": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        1180,
+        50,
+        1368,
+        223
+      ],
+      "sourcePivot": [
+        1269.0,
+        219
+      ],
+      "sourceScale": 0.30601093
+    },
+    "bulwark/leader-white/south/death": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        1396,
+        107,
+        1631,
+        223
+      ],
+      "sourcePivot": [
+        1510.0,
+        223
+      ],
+      "sourceScale": 0.30601093
+    },
+    "bulwark/leader-white/east/idle": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        40,
+        268,
+        208,
+        447
+      ],
+      "sourcePivot": [
+        119.0,
+        443
+      ],
+      "sourceScale": 0.31284916
+    },
+    "bulwark/leader-white/east/move": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        262,
+        268,
+        437,
+        451
+      ],
+      "sourcePivot": [
+        357.0,
+        446
+      ],
+      "sourceScale": 0.31284916
+    },
+    "bulwark/leader-white/east/windup": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        484,
+        268,
+        668,
+        447
+      ],
+      "sourcePivot": [
+        556.5,
+        443
+      ],
+      "sourceScale": 0.31284916
+    },
+    "bulwark/leader-white/east/attack": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        712,
+        268,
+        917,
+        445
+      ],
+      "sourcePivot": [
+        785.0,
+        440
+      ],
+      "sourceScale": 0.31284916
+    },
+    "bulwark/leader-white/east/recovery": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        957,
+        271,
+        1132,
+        448
+      ],
+      "sourcePivot": [
+        1039.0,
+        444
+      ],
+      "sourceScale": 0.31284916
+    },
+    "bulwark/leader-white/east/hit": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        1190,
+        273,
+        1365,
+        444
+      ],
+      "sourcePivot": [
+        1276.0,
+        440
+      ],
+      "sourceScale": 0.31284916
+    },
+    "bulwark/leader-white/east/death": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        1399,
+        330,
+        1631,
+        441
+      ],
+      "sourcePivot": [
+        1515.0,
+        441
+      ],
+      "sourceScale": 0.31284916
+    },
+    "bulwark/leader-white/north/idle": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        32,
+        491,
+        215,
+        669
+      ],
+      "sourcePivot": [
+        120.0,
+        665
+      ],
+      "sourceScale": 0.31460674
+    },
+    "bulwark/leader-white/north/move": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        259,
+        491,
+        447,
+        675
+      ],
+      "sourcePivot": [
+        355.5,
+        671
+      ],
+      "sourceScale": 0.31460674
+    },
+    "bulwark/leader-white/north/windup": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        478,
+        495,
+        675,
+        664
+      ],
+      "sourcePivot": [
+        574.5,
+        661
+      ],
+      "sourceScale": 0.31460674
+    },
+    "bulwark/leader-white/north/attack": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        705,
+        496,
+        923,
+        675
+      ],
+      "sourcePivot": [
+        818.5,
+        671
+      ],
+      "sourceScale": 0.31460674
+    },
+    "bulwark/leader-white/north/recovery": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        957,
+        494,
+        1145,
+        666
+      ],
+      "sourcePivot": [
+        1045.5,
+        663
+      ],
+      "sourceScale": 0.31460674
+    },
+    "bulwark/leader-white/north/hit": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        1177,
+        499,
+        1371,
+        665
+      ],
+      "sourcePivot": [
+        1272.9,
+        662
+      ],
+      "sourceScale": 0.31460674
+    },
+    "bulwark/leader-white/north/death": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        1387,
+        563,
+        1631,
+        676
+      ],
+      "sourcePivot": [
+        1507.0,
+        676
+      ],
+      "sourceScale": 0.31460674
+    },
+    "bulwark/leader-white/west/idle": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        47,
+        711,
+        211,
+        900
+      ],
+      "sourcePivot": [
+        127.33,
+        896
+      ],
+      "sourceScale": 0.2962963
+    },
+    "bulwark/leader-white/west/move": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        266,
+        713,
+        435,
+        901
+      ],
+      "sourcePivot": [
+        349.0,
+        897
+      ],
+      "sourceScale": 0.2962963
+    },
+    "bulwark/leader-white/west/windup": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        485,
+        714,
+        666,
+        895
+      ],
+      "sourcePivot": [
+        589.0,
+        891
+      ],
+      "sourceScale": 0.2962963
+    },
+    "bulwark/leader-white/west/attack": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        708,
+        717,
+        908,
+        897
+      ],
+      "sourcePivot": [
+        851.0,
+        893
+      ],
+      "sourceScale": 0.2962963
+    },
+    "bulwark/leader-white/west/recovery": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        969,
+        717,
+        1149,
+        898
+      ],
+      "sourcePivot": [
+        1062.0,
+        893
+      ],
+      "sourceScale": 0.2962963
+    },
+    "bulwark/leader-white/west/hit": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        1190,
+        718,
+        1368,
+        898
+      ],
+      "sourcePivot": [
+        1285.0,
+        894
+      ],
+      "sourceScale": 0.2962963
+    },
+    "bulwark/leader-white/west/death": {
+      "source": "bulwark-leader-white.png",
+      "crop": [
+        1395,
+        780,
+        1629,
+        895
+      ],
+      "sourcePivot": [
+        1511.0,
+        895
+      ],
+      "sourceScale": 0.2962963
+    },
+    "bulwark/leader-blue/south/idle": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        72,
+        18,
+        226,
+        178
+      ],
+      "sourcePivot": [
+        152.0,
+        176
+      ],
+      "sourceScale": 0.38125
+    },
+    "bulwark/leader-blue/south/move": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        307,
+        18,
+        471,
+        192
+      ],
+      "sourcePivot": [
+        389.0,
+        187
+      ],
+      "sourceScale": 0.38125
+    },
+    "bulwark/leader-blue/south/windup": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        544,
+        19,
+        728,
+        181
+      ],
+      "sourcePivot": [
+        641.5,
+        177
+      ],
+      "sourceScale": 0.38125
+    },
+    "bulwark/leader-blue/south/attack": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        794,
+        27,
+        979,
+        184
+      ],
+      "sourcePivot": [
+        884.5,
+        180
+      ],
+      "sourceScale": 0.38125
+    },
+    "bulwark/leader-blue/south/recovery": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        1045,
+        19,
+        1208,
+        181
+      ],
+      "sourcePivot": [
+        1131.78,
+        178
+      ],
+      "sourceScale": 0.38125
+    },
+    "bulwark/leader-blue/south/hit": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        1280,
+        34,
+        1448,
+        180
+      ],
+      "sourcePivot": [
+        1368.5,
+        176
+      ],
+      "sourceScale": 0.38125
+    },
+    "bulwark/leader-blue/south/death": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        1505,
+        62,
+        1732,
+        185
+      ],
+      "sourcePivot": [
+        1613.0,
+        185
+      ],
+      "sourceScale": 0.38125
+    },
+    "bulwark/leader-blue/south/affixWindup": {
+      "source": "bulwark-blue-affix-r2.png",
+      "crop": [
+        121,
+        64,
+        602,
+        507
+      ],
+      "sourcePivot": [
+        334.0,
+        497
+      ],
+      "sourceScale": 0.13769752
+    },
+    "bulwark/leader-blue/east/idle": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        68,
+        233,
+        215,
+        405
+      ],
+      "sourcePivot": [
+        137.0,
+        401
+      ],
+      "sourceScale": 0.35465116
+    },
+    "bulwark/leader-blue/east/move": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        298,
+        233,
+        463,
+        409
+      ],
+      "sourcePivot": [
+        377.5,
+        405
+      ],
+      "sourceScale": 0.35465116
+    },
+    "bulwark/leader-blue/east/windup": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        539,
+        233,
+        712,
+        402
+      ],
+      "sourcePivot": [
+        616.67,
+        398
+      ],
+      "sourceScale": 0.35465116
+    },
+    "bulwark/leader-blue/east/attack": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        767,
+        236,
+        969,
+        403
+      ],
+      "sourcePivot": [
+        857.0,
+        399
+      ],
+      "sourceScale": 0.35465116
+    },
+    "bulwark/leader-blue/east/recovery": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        1039,
+        233,
+        1210,
+        403
+      ],
+      "sourcePivot": [
+        1122.0,
+        399
+      ],
+      "sourceScale": 0.35465116
+    },
+    "bulwark/leader-blue/east/hit": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        1279,
+        244,
+        1449,
+        404
+      ],
+      "sourcePivot": [
+        1366.5,
+        399
+      ],
+      "sourceScale": 0.35465116
+    },
+    "bulwark/leader-blue/east/death": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        1505,
+        279,
+        1739,
+        401
+      ],
+      "sourcePivot": [
+        1616.0,
+        401
+      ],
+      "sourceScale": 0.35465116
+    },
+    "bulwark/leader-blue/east/affixWindup": {
+      "source": "bulwark-blue-affix-r2.png",
+      "crop": [
+        734,
+        68,
+        1150,
+        508
+      ],
+      "sourcePivot": [
+        908.5,
+        500
+      ],
+      "sourceScale": 0.13863636
+    },
+    "bulwark/leader-blue/north/idle": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        64,
+        452,
+        228,
+        616
+      ],
+      "sourcePivot": [
+        145.0,
+        612
+      ],
+      "sourceScale": 0.37195122
+    },
+    "bulwark/leader-blue/north/move": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        300,
+        452,
+        467,
+        629
+      ],
+      "sourcePivot": [
+        410.0,
+        625
+      ],
+      "sourceScale": 0.37195122
+    },
+    "bulwark/leader-blue/north/windup": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        533,
+        453,
+        711,
+        612
+      ],
+      "sourcePivot": [
+        624.0,
+        609
+      ],
+      "sourceScale": 0.37195122
+    },
+    "bulwark/leader-blue/north/attack": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        775,
+        457,
+        966,
+        623
+      ],
+      "sourcePivot": [
+        883.5,
+        619
+      ],
+      "sourceScale": 0.37195122
+    },
+    "bulwark/leader-blue/north/recovery": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        1040,
+        455,
+        1211,
+        607
+      ],
+      "sourcePivot": [
+        1119.9,
+        604
+      ],
+      "sourceScale": 0.37195122
+    },
+    "bulwark/leader-blue/north/hit": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        1278,
+        470,
+        1448,
+        616
+      ],
+      "sourcePivot": [
+        1369.5,
+        612
+      ],
+      "sourceScale": 0.37195122
+    },
+    "bulwark/leader-blue/north/death": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        1504,
+        518,
+        1736,
+        615
+      ],
+      "sourcePivot": [
+        1620.0,
+        615
+      ],
+      "sourceScale": 0.37195122
+    },
+    "bulwark/leader-blue/north/affixWindup": {
+      "source": "bulwark-blue-affix-r2.png",
+      "crop": [
+        118,
+        635,
+        618,
+        1077
+      ],
+      "sourcePivot": [
+        349.0,
+        1069
+      ],
+      "sourceScale": 0.13800905
+    },
+    "bulwark/leader-blue/west/idle": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        69,
+        674,
+        226,
+        854
+      ],
+      "sourcePivot": [
+        149.0,
+        851
+      ],
+      "sourceScale": 0.33888889
+    },
+    "bulwark/leader-blue/west/move": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        302,
+        676,
+        456,
+        854
+      ],
+      "sourcePivot": [
+        371.0,
+        850
+      ],
+      "sourceScale": 0.33888889
+    },
+    "bulwark/leader-blue/west/windup": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        539,
+        672,
+        702,
+        854
+      ],
+      "sourcePivot": [
+        638.5,
+        851
+      ],
+      "sourceScale": 0.33888889
+    },
+    "bulwark/leader-blue/west/attack": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        754,
+        679,
+        976,
+        842
+      ],
+      "sourcePivot": [
+        893.5,
+        838
+      ],
+      "sourceScale": 0.33888889
+    },
+    "bulwark/leader-blue/west/recovery": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        1046,
+        675,
+        1205,
+        853
+      ],
+      "sourcePivot": [
+        1135.5,
+        848
+      ],
+      "sourceScale": 0.33888889
+    },
+    "bulwark/leader-blue/west/hit": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        1278,
+        687,
+        1448,
+        850
+      ],
+      "sourcePivot": [
+        1369.0,
+        845
+      ],
+      "sourceScale": 0.33888889
+    },
+    "bulwark/leader-blue/west/death": {
+      "source": "bulwark-leader-blue.png",
+      "crop": [
+        1509,
+        729,
+        1731,
+        851
+      ],
+      "sourcePivot": [
+        1624.0,
+        851
+      ],
+      "sourceScale": 0.33888889
+    },
+    "bulwark/leader-blue/west/affixWindup": {
+      "source": "bulwark-blue-affix-r2.png",
+      "crop": [
+        739,
+        634,
+        1225,
+        1088
+      ],
+      "sourcePivot": [
+        1035.73,
+        1079
+      ],
+      "sourceScale": 0.13436123
+    },
+    "bulwark/leader-amber/south/idle": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        45,
+        38,
+        227,
+        215
+      ],
+      "sourcePivot": [
+        136.5,
+        211
+      ],
+      "sourceScale": 0.37853107
+    },
+    "bulwark/leader-amber/south/move": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        285,
+        37,
+        467,
+        215
+      ],
+      "sourcePivot": [
+        380.0,
+        210
+      ],
+      "sourceScale": 0.37853107
+    },
+    "bulwark/leader-amber/south/windup": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        507,
+        35,
+        694,
+        213
+      ],
+      "sourcePivot": [
+        596.5,
+        209
+      ],
+      "sourceScale": 0.37853107
+    },
+    "bulwark/leader-amber/south/attack": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        739,
+        36,
+        921,
+        212
+      ],
+      "sourcePivot": [
+        830.0,
+        208
+      ],
+      "sourceScale": 0.37853107
+    },
+    "bulwark/leader-amber/south/recovery": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        970,
+        37,
+        1157,
+        213
+      ],
+      "sourcePivot": [
+        1062.5,
+        209
+      ],
+      "sourceScale": 0.37853107
+    },
+    "bulwark/leader-amber/south/hit": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        1200,
+        36,
+        1383,
+        209
+      ],
+      "sourcePivot": [
+        1283.92,
+        205
+      ],
+      "sourceScale": 0.37853107
+    },
+    "bulwark/leader-amber/south/death": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        1412,
+        89,
+        1635,
+        214
+      ],
+      "sourcePivot": [
+        1523.0,
+        214
+      ],
+      "sourceScale": 0.37853107
+    },
+    "bulwark/leader-amber/south/affixWindup": {
+      "source": "bulwark-affix.png",
+      "crop": [
+        98,
+        499,
+        392,
+        797
+      ],
+      "sourcePivot": [
+        218.5,
+        790
+      ],
+      "sourceScale": 0.22483221
+    },
+    "bulwark/leader-amber/east/idle": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        48,
+        262,
+        219,
+        439
+      ],
+      "sourcePivot": [
+        127.5,
+        435
+      ],
+      "sourceScale": 0.37853107
+    },
+    "bulwark/leader-amber/east/move": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        285,
+        261,
+        462,
+        442
+      ],
+      "sourcePivot": [
+        373.0,
+        437
+      ],
+      "sourceScale": 0.37853107
+    },
+    "bulwark/leader-amber/east/windup": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        510,
+        256,
+        683,
+        437
+      ],
+      "sourcePivot": [
+        587.5,
+        433
+      ],
+      "sourceScale": 0.37853107
+    },
+    "bulwark/leader-amber/east/attack": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        732,
+        258,
+        907,
+        437
+      ],
+      "sourcePivot": [
+        797.95,
+        434
+      ],
+      "sourceScale": 0.37853107
+    },
+    "bulwark/leader-amber/east/recovery": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        968,
+        262,
+        1151,
+        437
+      ],
+      "sourcePivot": [
+        1053.0,
+        433
+      ],
+      "sourceScale": 0.37853107
+    },
+    "bulwark/leader-amber/east/hit": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        1203,
+        261,
+        1376,
+        435
+      ],
+      "sourcePivot": [
+        1277.5,
+        431
+      ],
+      "sourceScale": 0.37853107
+    },
+    "bulwark/leader-amber/east/death": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        1405,
+        312,
+        1645,
+        434
+      ],
+      "sourcePivot": [
+        1525.0,
+        434
+      ],
+      "sourceScale": 0.37853107
+    },
+    "bulwark/leader-amber/east/affixWindup": {
+      "source": "bulwark-affix.png",
+      "crop": [
+        536,
+        502,
+        789,
+        795
+      ],
+      "sourcePivot": [
+        612.0,
+        789
+      ],
+      "sourceScale": 0.22866894
+    },
+    "bulwark/leader-amber/north/idle": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        31,
+        490,
+        224,
+        663
+      ],
+      "sourcePivot": [
+        130.5,
+        660
+      ],
+      "sourceScale": 0.38728324
+    },
+    "bulwark/leader-amber/north/move": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        272,
+        490,
+        458,
+        669
+      ],
+      "sourcePivot": [
+        372.0,
+        665
+      ],
+      "sourceScale": 0.38728324
+    },
+    "bulwark/leader-amber/north/windup": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        491,
+        493,
+        684,
+        662
+      ],
+      "sourcePivot": [
+        602.5,
+        658
+      ],
+      "sourceScale": 0.38728324
+    },
+    "bulwark/leader-amber/north/attack": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        712,
+        494,
+        927,
+        666
+      ],
+      "sourcePivot": [
+        832.5,
+        662
+      ],
+      "sourceScale": 0.38728324
+    },
+    "bulwark/leader-amber/north/recovery": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        960,
+        492,
+        1149,
+        663
+      ],
+      "sourcePivot": [
+        1063.0,
+        659
+      ],
+      "sourceScale": 0.38728324
+    },
+    "bulwark/leader-amber/north/hit": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        1191,
+        494,
+        1381,
+        660
+      ],
+      "sourcePivot": [
+        1300.5,
+        657
+      ],
+      "sourceScale": 0.38728324
+    },
+    "bulwark/leader-amber/north/death": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        1404,
+        541,
+        1637,
+        661
+      ],
+      "sourcePivot": [
+        1524.0,
+        661
+      ],
+      "sourceScale": 0.38728324
+    },
+    "bulwark/leader-amber/north/affixWindup": {
+      "source": "bulwark-affix.png",
+      "crop": [
+        945,
+        502,
+        1278,
+        795
+      ],
+      "sourcePivot": [
+        1093.5,
+        788
+      ],
+      "sourceScale": 0.22866894
+    },
+    "bulwark/leader-amber/west/idle": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        47,
+        715,
+        207,
+        895
+      ],
+      "sourcePivot": [
+        130.5,
+        891
+      ],
+      "sourceScale": 0.37222222
+    },
+    "bulwark/leader-amber/west/move": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        283,
+        715,
+        444,
+        894
+      ],
+      "sourcePivot": [
+        356.5,
+        889
+      ],
+      "sourceScale": 0.37222222
+    },
+    "bulwark/leader-amber/west/windup": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        509,
+        711,
+        674,
+        894
+      ],
+      "sourcePivot": [
+        603.0,
+        890
+      ],
+      "sourceScale": 0.37222222
+    },
+    "bulwark/leader-amber/west/attack": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        717,
+        715,
+        911,
+        893
+      ],
+      "sourcePivot": [
+        855.0,
+        890
+      ],
+      "sourceScale": 0.37222222
+    },
+    "bulwark/leader-amber/west/recovery": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        971,
+        715,
+        1136,
+        892
+      ],
+      "sourcePivot": [
+        1057.0,
+        888
+      ],
+      "sourceScale": 0.37222222
+    },
+    "bulwark/leader-amber/west/hit": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        1192,
+        714,
+        1364,
+        888
+      ],
+      "sourcePivot": [
+        1285.5,
+        885
+      ],
+      "sourceScale": 0.37222222
+    },
+    "bulwark/leader-amber/west/death": {
+      "source": "bulwark-leader-amber-r2.png",
+      "crop": [
+        1400,
+        768,
+        1636,
+        894
+      ],
+      "sourcePivot": [
+        1516.0,
+        894
+      ],
+      "sourceScale": 0.37222222
+    },
+    "bulwark/leader-amber/west/affixWindup": {
+      "source": "bulwark-affix.png",
+      "crop": [
+        1390,
+        506,
+        1689,
+        799
+      ],
+      "sourcePivot": [
+        1578.5,
+        793
+      ],
+      "sourceScale": 0.22866894
+    },
+    "volatile/escort-white/south/idle": {
+      "source": "volatile-escort-white.png",
+      "crop": [
+        120,
+        41,
+        243,
+        251
+      ],
+      "sourcePivot": [
+        182.0,
+        251
+      ],
+      "sourceScale": 0.17142857
+    },
+    "volatile/escort-white/south/move": {
+      "source": "volatile-escort-white.png",
+      "crop": [
+        367,
+        55,
+        494,
+        247
+      ],
+      "sourcePivot": [
+        432.0,
+        247
+      ],
+      "sourceScale": 0.17142857
+    },
+    "volatile/escort-white/south/windup": {
+      "source": "volatile-escort-white.png",
+      "crop": [
+        591,
+        27,
+        755,
+        252
+      ],
+      "sourcePivot": [
+        673.0,
+        252
+      ],
+      "sourceScale": 0.17142857
+    },
+    "volatile/escort-white/south/attack": {
+      "source": "volatile-escort-white.png",
+      "crop": [
+        815,
+        21,
+        1011,
+        255
+      ],
+      "sourcePivot": [
+        915.0,
+        255
+      ],
+      "sourceScale": 0.17142857
+    },
+    "volatile/escort-white/south/hit": {
+      "source": "volatile-escort-white.png",
+      "crop": [
+        1081,
+        47,
+        1221,
+        246
+      ],
+      "sourcePivot": [
+        1151.0,
+        246
+      ],
+      "sourceScale": 0.17142857
+    },
+    "volatile/escort-white/south/death": {
+      "source": "volatile-escort-white.png",
+      "crop": [
+        1306,
+        139,
+        1473,
+        234
+      ],
+      "sourcePivot": [
+        1389.0,
+        234
+      ],
+      "sourceScale": 0.17142857
+    },
+    "volatile/escort-white/east/idle": {
+      "source": "volatile-escort-white.png",
+      "crop": [
+        129,
+        292,
+        240,
+        495
+      ],
+      "sourcePivot": [
+        184.0,
+        495
+      ],
+      "sourceScale": 0.1773399
+    },
+    "volatile/escort-white/east/move": {
+      "source": "volatile-escort-white.png",
+      "crop": [
+        370,
+        315,
+        496,
+        489
+      ],
+      "sourcePivot": [
+        432.0,
+        489
+      ],
+      "sourceScale": 0.1773399
+    },
+    "volatile/escort-white/east/windup": {
+      "source": "volatile-escort-white.png",
+      "crop": [
+        595,
+        285,
+        742,
+        491
+      ],
+      "sourcePivot": [
+        671.0,
+        491
+      ],
+      "sourceScale": 0.1773399
+    },
+    "volatile/escort-white/east/attack": {
+      "source": "volatile-escort-white.png",
+      "crop": [
+        819,
+        283,
+        1000,
+        494
+      ],
+      "sourcePivot": [
+        915.0,
+        494
+      ],
+      "sourceScale": 0.1773399
+    },
+    "volatile/escort-white/east/hit": {
+      "source": "volatile-escort-white.png",
+      "crop": [
+        1083,
+        300,
+        1222,
+        483
+      ],
+      "sourcePivot": [
+        1152.0,
+        483
+      ],
+      "sourceScale": 0.1773399
+    },
+    "volatile/escort-white/east/death": {
+      "source": "volatile-escort-white.png",
+      "crop": [
+        1306,
+        390,
+        1483,
+        483
+      ],
+      "sourcePivot": [
+        1390.5,
+        483
+      ],
+      "sourceScale": 0.1773399
+    },
+    "volatile/escort-white/north/idle": {
+      "source": "volatile-escort-white.png",
+      "crop": [
+        123,
+        532,
+        244,
+        732
+      ],
+      "sourcePivot": [
+        183.0,
+        732
+      ],
+      "sourceScale": 0.18
+    },
+    "volatile/escort-white/north/move": {
+      "source": "volatile-escort-white.png",
+      "crop": [
+        368,
+        554,
+        492,
+        725
+      ],
+      "sourcePivot": [
+        429.0,
+        725
+      ],
+      "sourceScale": 0.18
+    },
+    "volatile/escort-white/north/windup": {
+      "source": "volatile-escort-white.png",
+      "crop": [
+        591,
+        527,
+        752,
+        733
+      ],
+      "sourcePivot": [
+        670.0,
+        733
+      ],
+      "sourceScale": 0.18
+    },
+    "volatile/escort-white/north/attack": {
+      "source": "volatile-escort-white.png",
+      "crop": [
+        818,
+        529,
+        1006,
+        733
+      ],
+      "sourcePivot": [
+        909.0,
+        733
+      ],
+      "sourceScale": 0.18
+    },
+    "volatile/escort-white/north/hit": {
+      "source": "volatile-escort-white.png",
+      "crop": [
+        1083,
+        545,
+        1227,
+        727
+      ],
+      "sourcePivot": [
+        1153.0,
+        727
+      ],
+      "sourceScale": 0.18
+    },
+    "volatile/escort-white/north/death": {
+      "source": "volatile-escort-white.png",
+      "crop": [
+        1310,
+        635,
+        1479,
+        722
+      ],
+      "sourcePivot": [
+        1395.0,
+        722
+      ],
+      "sourceScale": 0.18
+    },
+    "volatile/escort-white/west/idle": {
+      "source": "volatile-escort-white.png",
+      "crop": [
+        117,
+        779,
+        234,
+        984
+      ],
+      "sourcePivot": [
+        173.0,
+        984
+      ],
+      "sourceScale": 0.17560976
+    },
+    "volatile/escort-white/west/move": {
+      "source": "volatile-escort-white.png",
+      "crop": [
+        370,
+        801,
+        495,
+        975
+      ],
+      "sourcePivot": [
+        430.0,
+        975
+      ],
+      "sourceScale": 0.17560976
+    },
+    "volatile/escort-white/west/windup": {
+      "source": "volatile-escort-white.png",
+      "crop": [
+        591,
+        766,
+        743,
+        982
+      ],
+      "sourcePivot": [
+        663.0,
+        982
+      ],
+      "sourceScale": 0.17560976
+    },
+    "volatile/escort-white/west/attack": {
+      "source": "volatile-escort-white.png",
+      "crop": [
+        815,
+        767,
+        997,
+        982
+      ],
+      "sourcePivot": [
+        900.0,
+        982
+      ],
+      "sourceScale": 0.17560976
+    },
+    "volatile/escort-white/west/hit": {
+      "source": "volatile-escort-white.png",
+      "crop": [
+        1083,
+        791,
+        1223,
+        979
+      ],
+      "sourcePivot": [
+        1153.0,
+        979
+      ],
+      "sourceScale": 0.17560976
+    },
+    "volatile/escort-white/west/death": {
+      "source": "volatile-escort-white.png",
+      "crop": [
+        1305,
+        885,
+        1477,
+        975
+      ],
+      "sourcePivot": [
+        1391.0,
+        975
+      ],
+      "sourceScale": 0.17560976
+    },
+    "volatile/escort-blue/south/idle": {
+      "source": "volatile-escort-blue.png",
+      "crop": [
+        59,
+        71,
+        238,
+        249
+      ],
+      "sourcePivot": [
+        148.0,
+        249
+      ],
+      "sourceScale": 0.20224719
+    },
+    "volatile/escort-blue/south/move": {
+      "source": "volatile-escort-blue.png",
+      "crop": [
+        310,
+        83,
+        493,
+        249
+      ],
+      "sourcePivot": [
+        402.0,
+        249
+      ],
+      "sourceScale": 0.20224719
+    },
+    "volatile/escort-blue/south/windup": {
+      "source": "volatile-escort-blue.png",
+      "crop": [
+        561,
+        55,
+        733,
+        250
+      ],
+      "sourcePivot": [
+        647.0,
+        250
+      ],
+      "sourceScale": 0.20224719
+    },
+    "volatile/escort-blue/south/attack": {
+      "source": "volatile-escort-blue.png",
+      "crop": [
+        797,
+        56,
+        991,
+        251
+      ],
+      "sourcePivot": [
+        893.0,
+        251
+      ],
+      "sourceScale": 0.20224719
+    },
+    "volatile/escort-blue/south/hit": {
+      "source": "volatile-escort-blue.png",
+      "crop": [
+        1056,
+        67,
+        1229,
+        249
+      ],
+      "sourcePivot": [
+        1142.0,
+        249
+      ],
+      "sourceScale": 0.20224719
+    },
+    "volatile/escort-blue/south/death": {
+      "source": "volatile-escort-blue.png",
+      "crop": [
+        1297,
+        123,
+        1492,
+        245
+      ],
+      "sourcePivot": [
+        1392.0,
+        245
+      ],
+      "sourceScale": 0.20224719
+    },
+    "volatile/escort-blue/east/idle": {
+      "source": "volatile-escort-blue.png",
+      "crop": [
+        60,
+        315,
+        235,
+        489
+      ],
+      "sourcePivot": [
+        148.0,
+        489
+      ],
+      "sourceScale": 0.20689655
+    },
+    "volatile/escort-blue/east/move": {
+      "source": "volatile-escort-blue.png",
+      "crop": [
+        315,
+        328,
+        493,
+        491
+      ],
+      "sourcePivot": [
+        402.0,
+        491
+      ],
+      "sourceScale": 0.20689655
+    },
+    "volatile/escort-blue/east/windup": {
+      "source": "volatile-escort-blue.png",
+      "crop": [
+        562,
+        299,
+        730,
+        493
+      ],
+      "sourcePivot": [
+        645.0,
+        493
+      ],
+      "sourceScale": 0.20689655
+    },
+    "volatile/escort-blue/east/attack": {
+      "source": "volatile-escort-blue.png",
+      "crop": [
+        796,
+        301,
+        990,
+        495
+      ],
+      "sourcePivot": [
+        881.0,
+        495
+      ],
+      "sourceScale": 0.20689655
+    },
+    "volatile/escort-blue/east/hit": {
+      "source": "volatile-escort-blue.png",
+      "crop": [
+        1056,
+        311,
+        1234,
+        490
+      ],
+      "sourcePivot": [
+        1144.0,
+        490
+      ],
+      "sourceScale": 0.20689655
+    },
+    "volatile/escort-blue/east/death": {
+      "source": "volatile-escort-blue.png",
+      "crop": [
+        1297,
+        370,
+        1492,
+        484
+      ],
+      "sourcePivot": [
+        1396.0,
+        484
+      ],
+      "sourceScale": 0.20689655
+    },
+    "volatile/escort-blue/north/idle": {
+      "source": "volatile-escort-blue.png",
+      "crop": [
+        58,
+        558,
+        238,
+        735
+      ],
+      "sourcePivot": [
+        147.0,
+        735
+      ],
+      "sourceScale": 0.20338983
+    },
+    "volatile/escort-blue/north/move": {
+      "source": "volatile-escort-blue.png",
+      "crop": [
+        310,
+        576,
+        490,
+        735
+      ],
+      "sourcePivot": [
+        402.0,
+        735
+      ],
+      "sourceScale": 0.20338983
+    },
+    "volatile/escort-blue/north/windup": {
+      "source": "volatile-escort-blue.png",
+      "crop": [
+        562,
+        545,
+        733,
+        740
+      ],
+      "sourcePivot": [
+        648.0,
+        740
+      ],
+      "sourceScale": 0.20338983
+    },
+    "volatile/escort-blue/north/attack": {
+      "source": "volatile-escort-blue.png",
+      "crop": [
+        790,
+        551,
+        990,
+        740
+      ],
+      "sourcePivot": [
+        890.0,
+        740
+      ],
+      "sourceScale": 0.20338983
+    },
+    "volatile/escort-blue/north/hit": {
+      "source": "volatile-escort-blue.png",
+      "crop": [
+        1052,
+        561,
+        1230,
+        735
+      ],
+      "sourcePivot": [
+        1142.0,
+        735
+      ],
+      "sourceScale": 0.20338983
+    },
+    "volatile/escort-blue/north/death": {
+      "source": "volatile-escort-blue.png",
+      "crop": [
+        1298,
+        630,
+        1491,
+        735
+      ],
+      "sourcePivot": [
+        1395.0,
+        735
+      ],
+      "sourceScale": 0.20338983
+    },
+    "volatile/escort-blue/west/idle": {
+      "source": "volatile-escort-blue.png",
+      "crop": [
+        59,
+        801,
+        236,
+        976
+      ],
+      "sourcePivot": [
+        147.0,
+        976
+      ],
+      "sourceScale": 0.20571429
+    },
+    "volatile/escort-blue/west/move": {
+      "source": "volatile-escort-blue.png",
+      "crop": [
+        310,
+        818,
+        489,
+        979
+      ],
+      "sourcePivot": [
+        400.0,
+        979
+      ],
+      "sourceScale": 0.20571429
+    },
+    "volatile/escort-blue/west/windup": {
+      "source": "volatile-escort-blue.png",
+      "crop": [
+        562,
+        789,
+        733,
+        982
+      ],
+      "sourcePivot": [
+        646.0,
+        982
+      ],
+      "sourceScale": 0.20571429
+    },
+    "volatile/escort-blue/west/attack": {
+      "source": "volatile-escort-blue.png",
+      "crop": [
+        792,
+        789,
+        987,
+        981
+      ],
+      "sourcePivot": [
+        900.0,
+        981
+      ],
+      "sourceScale": 0.20571429
+    },
+    "volatile/escort-blue/west/hit": {
+      "source": "volatile-escort-blue.png",
+      "crop": [
+        1044,
+        802,
+        1230,
+        979
+      ],
+      "sourcePivot": [
+        1137.0,
+        979
+      ],
+      "sourceScale": 0.20571429
+    },
+    "volatile/escort-blue/west/death": {
+      "source": "volatile-escort-blue.png",
+      "crop": [
+        1299,
+        865,
+        1492,
+        978
+      ],
+      "sourcePivot": [
+        1393.0,
+        978
+      ],
+      "sourceScale": 0.20571429
+    }
+  }
+}

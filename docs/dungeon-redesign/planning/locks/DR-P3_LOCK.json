@@ -1,0 +1,206 @@
+{
+  "milestone": "DR-P3",
+  "revision": 1,
+  "date": "2026-11-20",
+  "status": "LOCKED",
+  "readiness": "SPEC_LOCKED_BY_USER",
+  "task": "DR-P3-LOCK-01",
+  "issues": [],
+  "approval": {
+    "quote": "Duyệt khóa DR-P3 rev1",
+    "date": "2026-11-20",
+    "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi trình manifest DRAFT DR-P3 rev1.",
+    "scope": "DR-P3_SPEC_LOCK_REVISION_1"
+  },
+  "scope": "K-A trên world P1 rev2. Tám active, chín support, action/hit/build/reward chạy trong entry P3, HUD touch/desktop và panel vi/en theo bốn target đã duyệt. Target chiến đấu, mod, mốc tiến độ/Boss và checkpoint bộ nhớ dùng fixture theo từng ca.",
+  "precedence": [
+    "R01–R12 V1 và K-W rev2 là baseline. Plan P3 rev2 xác định ticket, coverage và binding hiện hành.",
+    "Actions, Resolution và Rewards cụ thể hóa các contract tương ứng của S3.",
+    "Delta HUD/input rev1 bổ sung Actions §2–3 và thay playRect trừ lane của K-W ở entry P3. Hình học world, LOS và collider theo K-W.",
+    "HUD touch đang chơi lấy DR-P3-BUILD-T01 rev4. HUD desktop và foreground panel lấy DR-P3-DESKTOP-PANEL-T01 rev1. Pose/cue và glyph lấy hai target rev1 theo phạm vi approval."
+  ],
+  "artifacts": [
+    {
+      "type": "SPEC",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P3_BUILD.md",
+      "sha256": "889236bbe0c2032048f8c9f1cf71e84f983b5accffada61d0f961a6426e9311e",
+      "normalization": "lf"
+    },
+    {
+      "type": "SPEC",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P3_ACTIONS.md",
+      "sha256": "92ce0f81638e483eff1a5baceb285c1d9ddc5c0cd09f8ec64a419e6625f4edc5",
+      "normalization": "lf"
+    },
+    {
+      "type": "SPEC",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P3_RESOLUTION.md",
+      "sha256": "091fd3ebcbd13e2805830f194ca341f8cd127d4ef25c65fc46381e7ce47973ba",
+      "normalization": "lf"
+    },
+    {
+      "type": "SPEC",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P3_REWARDS.md",
+      "sha256": "7472a7f10e9f9aa814623579419242f34db1eb3fa8084e063403f883ee603710",
+      "normalization": "lf"
+    },
+    {
+      "type": "SPEC",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P3_HUD_INPUT_DELTA.md",
+      "sha256": "df435785f68a9c558ae352c55b65b48dad522dcd0b8df15792e27533f0f7199e",
+      "normalization": "lf"
+    },
+    {
+      "type": "TARGET",
+      "id": "DR-P3-SKILL-T01",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/keyframes-v1.png",
+      "sha256": "e6630ff6db1181c87a4e0e54b44279906bef043ce12fbfc47e101ffc7ee9711e",
+      "manifest": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/manifest-v1.json",
+      "approval": {
+        "quote": "Duyệt visual DR-P3-SKILL-T01 rev1",
+        "date": "2026-11-19",
+        "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi trình bộ ảnh rev1.",
+        "scope": "Silhouette pose hướng đông, dấu hiệu A1–A8, thứ tự thị giác với threat và tỷ lệ trụ.",
+        "targetSha256": "e6630ff6db1181c87a4e0e54b44279906bef043ce12fbfc47e101ffc7ee9711e"
+      }
+    },
+    {
+      "type": "REFERENCE_MANIFEST",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/manifest-v1.json",
+      "sha256": "d4500b7dbe6dd0c3fc51d8e87fe7ef5d34cdb64baf62a68df55d0d1d60647789",
+      "normalization": "lf",
+      "id": "DR-P3-SKILL-T01"
+    },
+    {
+      "type": "TARGET",
+      "id": "DR-P3-GLYPH-T01",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-02/inventory-v1.png",
+      "sha256": "530122fea1323c1756fd14bb8a61b1a988c8a845dc54c8e20c05e7889eb75a0c",
+      "manifest": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-02/manifest-v1.json",
+      "approval": {
+        "quote": "Duyệt visual DR-P3-GLYPH-T01 rev1",
+        "date": "2026-11-19",
+        "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi trình bộ ảnh rev1.",
+        "scope": "Hình, nghĩa và độ dễ đọc của 20 glyph ở 24/18 CSS px, cùng dấu hiệu sẵn sàng, hồi chiêu, không tương thích và bản trùng.",
+        "targetSha256": "530122fea1323c1756fd14bb8a61b1a988c8a845dc54c8e20c05e7889eb75a0c"
+      }
+    },
+    {
+      "type": "REFERENCE_MANIFEST",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-02/manifest-v1.json",
+      "sha256": "3c159edfdc363b6c8067275ee5f177ae1950372e619e4c0bc9bc853b3c4b1469",
+      "normalization": "lf",
+      "id": "DR-P3-GLYPH-T01"
+    },
+    {
+      "type": "TARGET",
+      "id": "DR-P3-BUILD-T01",
+      "revision": 4,
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev4/images/M390-combat-v4.png",
+      "sha256": "cff98b3c322b496474d49193e35105725bbe53b0a2f6f8591fef498053b17915",
+      "manifest": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev4/manifest-v4.json",
+      "approval": {
+        "quote": "duyetj",
+        "date": "2026-11-20",
+        "source": "Hội thoại hiện tại, phản hồi trực tiếp cho bản thử HUD mobile rev4.",
+        "scope": "Visual HUD rev4 và bố cục cụm phím mobile, viền Auto và joystick đổi tâm trong bản thử P1.",
+        "targetSha256": "cff98b3c322b496474d49193e35105725bbe53b0a2f6f8591fef498053b17915"
+      }
+    },
+    {
+      "type": "REFERENCE_MANIFEST",
+      "revision": 4,
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev4/manifest-v4.json",
+      "sha256": "b5ab96fa8379b309912e540d51f89fe18b7826d779056a8aebbec2fb32634f87",
+      "normalization": "lf",
+      "id": "DR-P3-BUILD-T01"
+    },
+    {
+      "type": "TARGET",
+      "id": "DR-P3-DESKTOP-PANEL-T01",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/images/D1440-hud-v3.png",
+      "sha256": "d369979badaf386b48294960ee07f88b967e114e82fff91f4dc2677c250b0887",
+      "manifest": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-04/manifest-v1.json",
+      "approval": {
+        "quote": "duyệt",
+        "date": "2026-11-20",
+        "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi trình hồ sơ visual DR-P3-DESKTOP-PANEL-T01 rev1.",
+        "scope": "Bố cục HUD desktop và phần foreground của panel draft, build, pause, bản đồ trong bộ 11 ảnh rev1, gồm hình thức header, chân dung HP và mặt ấn.",
+        "targetSha256": "d369979badaf386b48294960ee07f88b967e114e82fff91f4dc2677c250b0887",
+        "reviewSha256": "ed76af3a1002b461fa55de9d19d386a5e92be7596fd456f24dbc259aa59d3f88"
+      }
+    },
+    {
+      "type": "REFERENCE_MANIFEST",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-04/manifest-v1.json",
+      "sha256": "40510f330db995cc8b6ff60815b964a96c8559d0c955e37bd6d5eb81b4b706ab",
+      "normalization": "lf",
+      "id": "DR-P3-DESKTOP-PANEL-T01"
+    },
+    {
+      "type": "PLAN",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/planning/DR-P3_PLAN_R2.md",
+      "sha256": "280a4f5f69dc698dcddeb0c1e999a530b298c85387cf5f69a4200c2f31fb055d",
+      "normalization": "lf"
+    },
+    {
+      "type": "BASELINE",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/DR-P0_PLAN.md",
+      "sha256": "785809404d276b5753c1268506142d223d4bc875516bbec3d7e53a5525ceaf7a",
+      "normalization": "lf"
+    },
+    {
+      "type": "BASELINE",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/REVIEW_V1.md",
+      "sha256": "a3042a3fa81d5bd32ef2b4fc222a4296d6ed3ab4b66c3bdd5b5158255f544154",
+      "normalization": "lf"
+    },
+    {
+      "type": "BASELINE",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/planning/locks/DR-P1_LOCK_R2.json",
+      "sha256": "764a734a24a6f268b9503a4aa8b8758f45c558a85e03c00c3945dca3884061a3",
+      "normalization": "lf"
+    },
+    {
+      "type": "APPROVAL",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/evidence/DR-P1-REV2-REVIEW/ACCEPTANCE.json",
+      "sha256": "d2b6fc4c31b0d6d546fe75810138b5858c8ba936146cde8c8ffe3bd983b395c3",
+      "normalization": "lf"
+    },
+    {
+      "type": "REFERENCE",
+      "revision": 1,
+      "path": "docs/combat-v2/tasks/DR-P3-CONCEPT-04.md",
+      "sha256": "ea2f5c23a8dfc8b929abf4b012e801b128665c86ff25765e0a4807359d29c9c5",
+      "normalization": "lf"
+    },
+    {
+      "type": "REVIEW",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/locks/DR-P3_LOCK_REVIEW.md",
+      "sha256": "24c8b7dcf806e837ab67cb2d9023998527cc65ceea55cfcda91a47f7fb969008",
+      "normalization": "lf"
+    }
+  ],
+  "approvalRecord": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P3_LOCK_APPROVAL_R1.json",
+    "sha256": "f569807467e557fc416f6f0e2959a23a972a1aec07e6ca7b779375a63127b453",
+    "normalization": "lf"
+  }
+}

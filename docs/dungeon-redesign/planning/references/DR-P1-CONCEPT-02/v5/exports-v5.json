@@ -1,0 +1,7494 @@
+[
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-M320_case-C00_pose-entry_count-0_wall-uncut.png",
+    "job": {
+      "id": "M320",
+      "case": "C00",
+      "pose": "entry",
+      "count": 0,
+      "wall": "uncut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "uncut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 4978,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 234,
+      "playerWouldOverlap": 0,
+      "cueOpaque": 230,
+      "cueWouldOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1408,
+      128
+    ],
+    "cameraWorld": [
+      1408,
+      128
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 500,
+      "innerHeight": 569
+    },
+    "id": "M320",
+    "caseId": "C00",
+    "pose": "entry",
+    "count": 0,
+    "q": 0.75,
+    "z": 0.59375,
+    "rect": {
+      "x": 8,
+      "y": 196,
+      "width": 304,
+      "height": 364
+    },
+    "slot": {
+      "x": 192,
+      "y": 68,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 154.65625,
+        "y": 359.59375,
+        "width": 17.8125,
+        "height": 23.75
+      },
+      "root": [
+        160,
+        378
+      ],
+      "groundFoot": [
+        160,
+        383.34375
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 154.65625,
+          "y": 359.59375,
+          "width": 17.8125,
+          "height": 23.75
+        },
+        "root": [
+          160,
+          378
+        ],
+        "groundFoot": [
+          160,
+          383.34375
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-M320_case-C00_pose-entry_count-0_wall-cut.png",
+    "job": {
+      "id": "M320",
+      "case": "C00",
+      "pose": "entry",
+      "count": 0,
+      "wall": "cut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "cut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 4978,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 234,
+      "playerWouldOverlap": 0,
+      "cueOpaque": 230,
+      "cueWouldOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1408,
+      128
+    ],
+    "cameraWorld": [
+      1408,
+      128
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 500,
+      "innerHeight": 569
+    },
+    "id": "M320",
+    "caseId": "C00",
+    "pose": "entry",
+    "count": 0,
+    "q": 0.75,
+    "z": 0.59375,
+    "rect": {
+      "x": 8,
+      "y": 196,
+      "width": 304,
+      "height": 364
+    },
+    "slot": {
+      "x": 192,
+      "y": 68,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 154.65625,
+        "y": 359.59375,
+        "width": 17.8125,
+        "height": 23.75
+      },
+      "root": [
+        160,
+        378
+      ],
+      "groundFoot": [
+        160,
+        383.34375
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 154.65625,
+          "y": 359.59375,
+          "width": 17.8125,
+          "height": 23.75
+        },
+        "root": [
+          160,
+          378
+        ],
+        "groundFoot": [
+          160,
+          383.34375
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-M320_case-C00_pose-NE_count-0_wall-uncut.png",
+    "job": {
+      "id": "M320",
+      "case": "C00",
+      "pose": "NE",
+      "count": 0,
+      "wall": "uncut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "uncut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 4919,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 234,
+      "playerWouldOverlap": 14,
+      "cueOpaque": 230,
+      "cueWouldOverlap": 22,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1480,
+      152
+    ],
+    "cameraWorld": [
+      1480,
+      152
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 500,
+      "innerHeight": 569
+    },
+    "id": "M320",
+    "caseId": "C00",
+    "pose": "NE",
+    "count": 0,
+    "q": 0.75,
+    "z": 0.59375,
+    "rect": {
+      "x": 8,
+      "y": 196,
+      "width": 304,
+      "height": 364
+    },
+    "slot": {
+      "x": 192,
+      "y": 68,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 154.65625,
+        "y": 359.59375,
+        "width": 17.8125,
+        "height": 23.75
+      },
+      "root": [
+        160,
+        378
+      ],
+      "groundFoot": [
+        160,
+        383.34375
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 154.65625,
+          "y": 359.59375,
+          "width": 17.8125,
+          "height": 23.75
+        },
+        "root": [
+          160,
+          378
+        ],
+        "groundFoot": [
+          160,
+          383.34375
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-M320_case-C00_pose-NE_count-0_wall-cut.png",
+    "job": {
+      "id": "M320",
+      "case": "C00",
+      "pose": "NE",
+      "count": 0,
+      "wall": "cut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "cut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 4919,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 234,
+      "playerWouldOverlap": 14,
+      "cueOpaque": 230,
+      "cueWouldOverlap": 22,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1480,
+      152
+    ],
+    "cameraWorld": [
+      1480,
+      152
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 500,
+      "innerHeight": 569
+    },
+    "id": "M320",
+    "caseId": "C00",
+    "pose": "NE",
+    "count": 0,
+    "q": 0.75,
+    "z": 0.59375,
+    "rect": {
+      "x": 8,
+      "y": 196,
+      "width": 304,
+      "height": 364
+    },
+    "slot": {
+      "x": 192,
+      "y": 68,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 154.65625,
+        "y": 359.59375,
+        "width": 17.8125,
+        "height": 23.75
+      },
+      "root": [
+        160,
+        378
+      ],
+      "groundFoot": [
+        160,
+        383.34375
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 154.65625,
+          "y": 359.59375,
+          "width": 17.8125,
+          "height": 23.75
+        },
+        "root": [
+          160,
+          378
+        ],
+        "groundFoot": [
+          160,
+          383.34375
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-M390_case-C00_pose-entry_count-0_wall-uncut.png",
+    "job": {
+      "id": "M390",
+      "case": "C00",
+      "pose": "entry",
+      "count": 0,
+      "wall": "uncut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "uncut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 7588,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 351,
+      "playerWouldOverlap": 0,
+      "cueOpaque": 282,
+      "cueWouldOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1408,
+      128
+    ],
+    "cameraWorld": [
+      1408,
+      128
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 500,
+      "innerHeight": 693
+    },
+    "id": "M390",
+    "caseId": "C00",
+    "pose": "entry",
+    "count": 0,
+    "q": 0.75,
+    "z": 0.73046875,
+    "rect": {
+      "x": 8,
+      "y": 196,
+      "width": 374,
+      "height": 488
+    },
+    "slot": {
+      "x": 262,
+      "y": 68,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 188.42578125,
+        "y": 417.35546875,
+        "width": 21.9140625,
+        "height": 29.21875
+      },
+      "root": [
+        195,
+        440
+      ],
+      "groundFoot": [
+        195,
+        446.57421875
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 188.42578125,
+          "y": 417.35546875,
+          "width": 21.9140625,
+          "height": 29.21875
+        },
+        "root": [
+          195,
+          440
+        ],
+        "groundFoot": [
+          195,
+          446.57421875
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-M390_case-C00_pose-entry_count-0_wall-cut.png",
+    "job": {
+      "id": "M390",
+      "case": "C00",
+      "pose": "entry",
+      "count": 0,
+      "wall": "cut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "cut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 7588,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 351,
+      "playerWouldOverlap": 0,
+      "cueOpaque": 282,
+      "cueWouldOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1408,
+      128
+    ],
+    "cameraWorld": [
+      1408,
+      128
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 500,
+      "innerHeight": 693
+    },
+    "id": "M390",
+    "caseId": "C00",
+    "pose": "entry",
+    "count": 0,
+    "q": 0.75,
+    "z": 0.73046875,
+    "rect": {
+      "x": 8,
+      "y": 196,
+      "width": 374,
+      "height": 488
+    },
+    "slot": {
+      "x": 262,
+      "y": 68,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 188.42578125,
+        "y": 417.35546875,
+        "width": 21.9140625,
+        "height": 29.21875
+      },
+      "root": [
+        195,
+        440
+      ],
+      "groundFoot": [
+        195,
+        446.57421875
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 188.42578125,
+          "y": 417.35546875,
+          "width": 21.9140625,
+          "height": 29.21875
+        },
+        "root": [
+          195,
+          440
+        ],
+        "groundFoot": [
+          195,
+          446.57421875
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-M390_case-C00_pose-NE_count-0_wall-uncut.png",
+    "job": {
+      "id": "M390",
+      "case": "C00",
+      "pose": "NE",
+      "count": 0,
+      "wall": "uncut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "uncut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 7513,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 351,
+      "playerWouldOverlap": 25,
+      "cueOpaque": 282,
+      "cueWouldOverlap": 26,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1480,
+      152
+    ],
+    "cameraWorld": [
+      1480,
+      152
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 500,
+      "innerHeight": 693
+    },
+    "id": "M390",
+    "caseId": "C00",
+    "pose": "NE",
+    "count": 0,
+    "q": 0.75,
+    "z": 0.73046875,
+    "rect": {
+      "x": 8,
+      "y": 196,
+      "width": 374,
+      "height": 488
+    },
+    "slot": {
+      "x": 262,
+      "y": 68,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 188.42578125,
+        "y": 417.35546875,
+        "width": 21.9140625,
+        "height": 29.21875
+      },
+      "root": [
+        195,
+        440
+      ],
+      "groundFoot": [
+        195,
+        446.57421875
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 188.42578125,
+          "y": 417.35546875,
+          "width": 21.9140625,
+          "height": 29.21875
+        },
+        "root": [
+          195,
+          440
+        ],
+        "groundFoot": [
+          195,
+          446.57421875
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-M390_case-C00_pose-NE_count-0_wall-cut.png",
+    "job": {
+      "id": "M390",
+      "case": "C00",
+      "pose": "NE",
+      "count": 0,
+      "wall": "cut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "cut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 7513,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 351,
+      "playerWouldOverlap": 25,
+      "cueOpaque": 282,
+      "cueWouldOverlap": 26,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1480,
+      152
+    ],
+    "cameraWorld": [
+      1480,
+      152
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 500,
+      "innerHeight": 693
+    },
+    "id": "M390",
+    "caseId": "C00",
+    "pose": "NE",
+    "count": 0,
+    "q": 0.75,
+    "z": 0.73046875,
+    "rect": {
+      "x": 8,
+      "y": 196,
+      "width": 374,
+      "height": 488
+    },
+    "slot": {
+      "x": 262,
+      "y": 68,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 188.42578125,
+        "y": 417.35546875,
+        "width": 21.9140625,
+        "height": 29.21875
+      },
+      "root": [
+        195,
+        440
+      ],
+      "groundFoot": [
+        195,
+        446.57421875
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 188.42578125,
+          "y": 417.35546875,
+          "width": 21.9140625,
+          "height": 29.21875
+        },
+        "root": [
+          195,
+          440
+        ],
+        "groundFoot": [
+          195,
+          446.57421875
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-L844_case-C00_pose-entry_count-0_wall-uncut.png",
+    "job": {
+      "id": "L844",
+      "case": "C00",
+      "pose": "entry",
+      "count": 0,
+      "wall": "uncut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "uncut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 9980,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 476,
+      "playerWouldOverlap": 0,
+      "cueOpaque": 328,
+      "cueWouldOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1408,
+      128
+    ],
+    "cameraWorld": [
+      1408,
+      128
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 828,
+      "innerHeight": 239
+    },
+    "id": "L844",
+    "caseId": "C00",
+    "pose": "entry",
+    "count": 0,
+    "q": 0.75,
+    "z": 0.8385416666666666,
+    "rect": {
+      "x": 144,
+      "y": 60,
+      "width": 556,
+      "height": 322
+    },
+    "slot": {
+      "x": 716,
+      "y": 60,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 414.453125,
+        "y": 195.00520833333334,
+        "width": 25.15625,
+        "height": 33.541666666666664
+      },
+      "root": [
+        422,
+        221
+      ],
+      "groundFoot": [
+        422,
+        228.546875
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 414.453125,
+          "y": 195.00520833333334,
+          "width": 25.15625,
+          "height": 33.541666666666664
+        },
+        "root": [
+          422,
+          221
+        ],
+        "groundFoot": [
+          422,
+          228.546875
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-L844_case-C00_pose-entry_count-0_wall-cut.png",
+    "job": {
+      "id": "L844",
+      "case": "C00",
+      "pose": "entry",
+      "count": 0,
+      "wall": "cut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "cut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 9980,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 476,
+      "playerWouldOverlap": 0,
+      "cueOpaque": 328,
+      "cueWouldOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1408,
+      128
+    ],
+    "cameraWorld": [
+      1408,
+      128
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 828,
+      "innerHeight": 239
+    },
+    "id": "L844",
+    "caseId": "C00",
+    "pose": "entry",
+    "count": 0,
+    "q": 0.75,
+    "z": 0.8385416666666666,
+    "rect": {
+      "x": 144,
+      "y": 60,
+      "width": 556,
+      "height": 322
+    },
+    "slot": {
+      "x": 716,
+      "y": 60,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 414.453125,
+        "y": 195.00520833333334,
+        "width": 25.15625,
+        "height": 33.541666666666664
+      },
+      "root": [
+        422,
+        221
+      ],
+      "groundFoot": [
+        422,
+        228.546875
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 414.453125,
+          "y": 195.00520833333334,
+          "width": 25.15625,
+          "height": 33.541666666666664
+        },
+        "root": [
+          422,
+          221
+        ],
+        "groundFoot": [
+          422,
+          228.546875
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-L844_case-C00_pose-NE_count-0_wall-uncut.png",
+    "job": {
+      "id": "L844",
+      "case": "C00",
+      "pose": "NE",
+      "count": 0,
+      "wall": "uncut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "uncut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 9979,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 476,
+      "playerWouldOverlap": 34,
+      "cueOpaque": 328,
+      "cueWouldOverlap": 31,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1480,
+      152
+    ],
+    "cameraWorld": [
+      1480,
+      152
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 828,
+      "innerHeight": 239
+    },
+    "id": "L844",
+    "caseId": "C00",
+    "pose": "NE",
+    "count": 0,
+    "q": 0.75,
+    "z": 0.8385416666666666,
+    "rect": {
+      "x": 144,
+      "y": 60,
+      "width": 556,
+      "height": 322
+    },
+    "slot": {
+      "x": 716,
+      "y": 60,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 414.453125,
+        "y": 195.00520833333334,
+        "width": 25.15625,
+        "height": 33.541666666666664
+      },
+      "root": [
+        422,
+        221
+      ],
+      "groundFoot": [
+        422,
+        228.546875
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 414.453125,
+          "y": 195.00520833333334,
+          "width": 25.15625,
+          "height": 33.541666666666664
+        },
+        "root": [
+          422,
+          221
+        ],
+        "groundFoot": [
+          422,
+          228.546875
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-L844_case-C00_pose-NE_count-0_wall-cut.png",
+    "job": {
+      "id": "L844",
+      "case": "C00",
+      "pose": "NE",
+      "count": 0,
+      "wall": "cut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "cut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 9979,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 476,
+      "playerWouldOverlap": 34,
+      "cueOpaque": 328,
+      "cueWouldOverlap": 31,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1480,
+      152
+    ],
+    "cameraWorld": [
+      1480,
+      152
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 828,
+      "innerHeight": 239
+    },
+    "id": "L844",
+    "caseId": "C00",
+    "pose": "NE",
+    "count": 0,
+    "q": 0.75,
+    "z": 0.8385416666666666,
+    "rect": {
+      "x": 144,
+      "y": 60,
+      "width": 556,
+      "height": 322
+    },
+    "slot": {
+      "x": 716,
+      "y": 60,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 414.453125,
+        "y": 195.00520833333334,
+        "width": 25.15625,
+        "height": 33.541666666666664
+      },
+      "root": [
+        422,
+        221
+      ],
+      "groundFoot": [
+        422,
+        228.546875
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 414.453125,
+          "y": 195.00520833333334,
+          "width": 25.15625,
+          "height": 33.541666666666664
+        },
+        "root": [
+          422,
+          221
+        ],
+        "groundFoot": [
+          422,
+          228.546875
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-T768_case-C00_pose-entry_count-0_wall-uncut.png",
+    "job": {
+      "id": "T768",
+      "case": "C00",
+      "pose": "entry",
+      "count": 0,
+      "wall": "uncut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "uncut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 31162,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 1443,
+      "playerWouldOverlap": 0,
+      "cueOpaque": 583,
+      "cueWouldOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1408,
+      128
+    ],
+    "cameraWorld": [
+      1408,
+      128
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 752,
+      "innerHeight": 873
+    },
+    "id": "T768",
+    "caseId": "C00",
+    "pose": "entry",
+    "count": 0,
+    "q": 0.75,
+    "z": 1.46875,
+    "rect": {
+      "x": 8,
+      "y": 196,
+      "width": 752,
+      "height": 668
+    },
+    "slot": {
+      "x": 640,
+      "y": 68,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 370.78125,
+        "y": 484.46875,
+        "width": 44.0625,
+        "height": 58.75
+      },
+      "root": [
+        384,
+        530
+      ],
+      "groundFoot": [
+        384,
+        543.21875
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 370.78125,
+          "y": 484.46875,
+          "width": 44.0625,
+          "height": 58.75
+        },
+        "root": [
+          384,
+          530
+        ],
+        "groundFoot": [
+          384,
+          543.21875
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-T768_case-C00_pose-entry_count-0_wall-cut.png",
+    "job": {
+      "id": "T768",
+      "case": "C00",
+      "pose": "entry",
+      "count": 0,
+      "wall": "cut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "cut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 31162,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 1443,
+      "playerWouldOverlap": 0,
+      "cueOpaque": 583,
+      "cueWouldOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1408,
+      128
+    ],
+    "cameraWorld": [
+      1408,
+      128
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 752,
+      "innerHeight": 873
+    },
+    "id": "T768",
+    "caseId": "C00",
+    "pose": "entry",
+    "count": 0,
+    "q": 0.75,
+    "z": 1.46875,
+    "rect": {
+      "x": 8,
+      "y": 196,
+      "width": 752,
+      "height": 668
+    },
+    "slot": {
+      "x": 640,
+      "y": 68,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 370.78125,
+        "y": 484.46875,
+        "width": 44.0625,
+        "height": 58.75
+      },
+      "root": [
+        384,
+        530
+      ],
+      "groundFoot": [
+        384,
+        543.21875
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 370.78125,
+          "y": 484.46875,
+          "width": 44.0625,
+          "height": 58.75
+        },
+        "root": [
+          384,
+          530
+        ],
+        "groundFoot": [
+          384,
+          543.21875
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-T768_case-C00_pose-NE_count-0_wall-uncut.png",
+    "job": {
+      "id": "T768",
+      "case": "C00",
+      "pose": "NE",
+      "count": 0,
+      "wall": "uncut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "uncut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 31015,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 1443,
+      "playerWouldOverlap": 98,
+      "cueOpaque": 583,
+      "cueWouldOverlap": 53,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1480,
+      152
+    ],
+    "cameraWorld": [
+      1480,
+      152
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 752,
+      "innerHeight": 873
+    },
+    "id": "T768",
+    "caseId": "C00",
+    "pose": "NE",
+    "count": 0,
+    "q": 0.75,
+    "z": 1.46875,
+    "rect": {
+      "x": 8,
+      "y": 196,
+      "width": 752,
+      "height": 668
+    },
+    "slot": {
+      "x": 640,
+      "y": 68,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 370.78125,
+        "y": 484.46875,
+        "width": 44.0625,
+        "height": 58.75
+      },
+      "root": [
+        384,
+        530
+      ],
+      "groundFoot": [
+        384,
+        543.21875
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 370.78125,
+          "y": 484.46875,
+          "width": 44.0625,
+          "height": 58.75
+        },
+        "root": [
+          384,
+          530
+        ],
+        "groundFoot": [
+          384,
+          543.21875
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-T768_case-C00_pose-NE_count-0_wall-cut.png",
+    "job": {
+      "id": "T768",
+      "case": "C00",
+      "pose": "NE",
+      "count": 0,
+      "wall": "cut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "cut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 31015,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 1443,
+      "playerWouldOverlap": 98,
+      "cueOpaque": 583,
+      "cueWouldOverlap": 53,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1480,
+      152
+    ],
+    "cameraWorld": [
+      1480,
+      152
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 752,
+      "innerHeight": 873
+    },
+    "id": "T768",
+    "caseId": "C00",
+    "pose": "NE",
+    "count": 0,
+    "q": 0.75,
+    "z": 1.46875,
+    "rect": {
+      "x": 8,
+      "y": 196,
+      "width": 752,
+      "height": 668
+    },
+    "slot": {
+      "x": 640,
+      "y": 68,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 370.78125,
+        "y": 484.46875,
+        "width": 44.0625,
+        "height": 58.75
+      },
+      "root": [
+        384,
+        530
+      ],
+      "groundFoot": [
+        384,
+        543.21875
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 370.78125,
+          "y": 484.46875,
+          "width": 44.0625,
+          "height": 58.75
+        },
+        "root": [
+          384,
+          530
+        ],
+        "groundFoot": [
+          384,
+          543.21875
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-D1440_case-C00_pose-entry_count-0_wall-uncut.png",
+    "job": {
+      "id": "D1440",
+      "case": "C00",
+      "pose": "entry",
+      "count": 0,
+      "wall": "uncut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "uncut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 52520,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 2426,
+      "playerWouldOverlap": 0,
+      "cueOpaque": 735,
+      "cueWouldOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1408,
+      128
+    ],
+    "cameraWorld": [
+      1408,
+      128
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 1424,
+      "innerHeight": 849
+    },
+    "id": "D1440",
+    "caseId": "C00",
+    "pose": "entry",
+    "count": 0,
+    "q": 0.75,
+    "z": 1.90625,
+    "rect": {
+      "x": 24,
+      "y": 196,
+      "width": 1392,
+      "height": 732
+    },
+    "slot": {
+      "x": 1296,
+      "y": 68,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 702.84375,
+        "y": 502.90625,
+        "width": 57.1875,
+        "height": 76.25
+      },
+      "root": [
+        720,
+        562
+      ],
+      "groundFoot": [
+        720,
+        579.15625
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 702.84375,
+          "y": 502.90625,
+          "width": 57.1875,
+          "height": 76.25
+        },
+        "root": [
+          720,
+          562
+        ],
+        "groundFoot": [
+          720,
+          579.15625
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-D1440_case-C00_pose-entry_count-0_wall-cut.png",
+    "job": {
+      "id": "D1440",
+      "case": "C00",
+      "pose": "entry",
+      "count": 0,
+      "wall": "cut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "cut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 52520,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 2426,
+      "playerWouldOverlap": 0,
+      "cueOpaque": 735,
+      "cueWouldOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1408,
+      128
+    ],
+    "cameraWorld": [
+      1408,
+      128
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 1424,
+      "innerHeight": 849
+    },
+    "id": "D1440",
+    "caseId": "C00",
+    "pose": "entry",
+    "count": 0,
+    "q": 0.75,
+    "z": 1.90625,
+    "rect": {
+      "x": 24,
+      "y": 196,
+      "width": 1392,
+      "height": 732
+    },
+    "slot": {
+      "x": 1296,
+      "y": 68,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 702.84375,
+        "y": 502.90625,
+        "width": 57.1875,
+        "height": 76.25
+      },
+      "root": [
+        720,
+        562
+      ],
+      "groundFoot": [
+        720,
+        579.15625
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 702.84375,
+          "y": 502.90625,
+          "width": 57.1875,
+          "height": 76.25
+        },
+        "root": [
+          720,
+          562
+        ],
+        "groundFoot": [
+          720,
+          579.15625
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-D1440_case-C00_pose-NE_count-0_wall-uncut.png",
+    "job": {
+      "id": "D1440",
+      "case": "C00",
+      "pose": "NE",
+      "count": 0,
+      "wall": "uncut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "uncut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 52332,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 2426,
+      "playerWouldOverlap": 186,
+      "cueOpaque": 735,
+      "cueWouldOverlap": 70,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1480,
+      152
+    ],
+    "cameraWorld": [
+      1480,
+      152
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 1424,
+      "innerHeight": 849
+    },
+    "id": "D1440",
+    "caseId": "C00",
+    "pose": "NE",
+    "count": 0,
+    "q": 0.75,
+    "z": 1.90625,
+    "rect": {
+      "x": 24,
+      "y": 196,
+      "width": 1392,
+      "height": 732
+    },
+    "slot": {
+      "x": 1296,
+      "y": 68,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 702.84375,
+        "y": 502.90625,
+        "width": 57.1875,
+        "height": 76.25
+      },
+      "root": [
+        720,
+        562
+      ],
+      "groundFoot": [
+        720,
+        579.15625
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 702.84375,
+          "y": 502.90625,
+          "width": 57.1875,
+          "height": 76.25
+        },
+        "root": [
+          720,
+          562
+        ],
+        "groundFoot": [
+          720,
+          579.15625
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-D1440_case-C00_pose-NE_count-0_wall-cut.png",
+    "job": {
+      "id": "D1440",
+      "case": "C00",
+      "pose": "NE",
+      "count": 0,
+      "wall": "cut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "cut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 52332,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 2426,
+      "playerWouldOverlap": 186,
+      "cueOpaque": 735,
+      "cueWouldOverlap": 70,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1480,
+      152
+    ],
+    "cameraWorld": [
+      1480,
+      152
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 1424,
+      "innerHeight": 849
+    },
+    "id": "D1440",
+    "caseId": "C00",
+    "pose": "NE",
+    "count": 0,
+    "q": 0.75,
+    "z": 1.90625,
+    "rect": {
+      "x": 24,
+      "y": 196,
+      "width": 1392,
+      "height": 732
+    },
+    "slot": {
+      "x": 1296,
+      "y": 68,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 702.84375,
+        "y": 502.90625,
+        "width": 57.1875,
+        "height": 76.25
+      },
+      "root": [
+        720,
+        562
+      ],
+      "groundFoot": [
+        720,
+        579.15625
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 702.84375,
+          "y": 502.90625,
+          "width": 57.1875,
+          "height": 76.25
+        },
+        "root": [
+          720,
+          562
+        ],
+        "groundFoot": [
+          720,
+          579.15625
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-D1920_case-C00_pose-entry_count-0_wall-uncut.png",
+    "job": {
+      "id": "D1920",
+      "case": "C00",
+      "pose": "entry",
+      "count": 0,
+      "wall": "uncut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "uncut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 64706,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 2971,
+      "playerWouldOverlap": 0,
+      "cueOpaque": 815,
+      "cueWouldOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1408,
+      128
+    ],
+    "cameraWorld": [
+      1408,
+      128
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 1904,
+      "innerHeight": 929
+    },
+    "id": "D1920",
+    "caseId": "C00",
+    "pose": "entry",
+    "count": 0,
+    "q": 0.75,
+    "z": 2.1145833333333335,
+    "rect": {
+      "x": 24,
+      "y": 196,
+      "width": 1872,
+      "height": 812
+    },
+    "slot": {
+      "x": 1776,
+      "y": 68,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 940.96875,
+        "y": 536.4479166666666,
+        "width": 63.43750000000001,
+        "height": 84.58333333333334
+      },
+      "root": [
+        960,
+        602
+      ],
+      "groundFoot": [
+        960,
+        621.03125
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 940.96875,
+          "y": 536.4479166666666,
+          "width": 63.43750000000001,
+          "height": 84.58333333333334
+        },
+        "root": [
+          960,
+          602
+        ],
+        "groundFoot": [
+          960,
+          621.03125
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-D1920_case-C00_pose-entry_count-0_wall-cut.png",
+    "job": {
+      "id": "D1920",
+      "case": "C00",
+      "pose": "entry",
+      "count": 0,
+      "wall": "cut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "cut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 64706,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 2971,
+      "playerWouldOverlap": 0,
+      "cueOpaque": 815,
+      "cueWouldOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1408,
+      128
+    ],
+    "cameraWorld": [
+      1408,
+      128
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 1904,
+      "innerHeight": 929
+    },
+    "id": "D1920",
+    "caseId": "C00",
+    "pose": "entry",
+    "count": 0,
+    "q": 0.75,
+    "z": 2.1145833333333335,
+    "rect": {
+      "x": 24,
+      "y": 196,
+      "width": 1872,
+      "height": 812
+    },
+    "slot": {
+      "x": 1776,
+      "y": 68,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 940.96875,
+        "y": 536.4479166666666,
+        "width": 63.43750000000001,
+        "height": 84.58333333333334
+      },
+      "root": [
+        960,
+        602
+      ],
+      "groundFoot": [
+        960,
+        621.03125
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 940.96875,
+          "y": 536.4479166666666,
+          "width": 63.43750000000001,
+          "height": 84.58333333333334
+        },
+        "root": [
+          960,
+          602
+        ],
+        "groundFoot": [
+          960,
+          621.03125
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-D1920_case-C00_pose-NE_count-0_wall-uncut.png",
+    "job": {
+      "id": "D1920",
+      "case": "C00",
+      "pose": "NE",
+      "count": 0,
+      "wall": "uncut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "uncut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 64547,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 2971,
+      "playerWouldOverlap": 215,
+      "cueOpaque": 815,
+      "cueWouldOverlap": 77,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1480,
+      152
+    ],
+    "cameraWorld": [
+      1480,
+      152
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 1904,
+      "innerHeight": 929
+    },
+    "id": "D1920",
+    "caseId": "C00",
+    "pose": "NE",
+    "count": 0,
+    "q": 0.75,
+    "z": 2.1145833333333335,
+    "rect": {
+      "x": 24,
+      "y": 196,
+      "width": 1872,
+      "height": 812
+    },
+    "slot": {
+      "x": 1776,
+      "y": 68,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 940.96875,
+        "y": 536.4479166666666,
+        "width": 63.43750000000001,
+        "height": 84.58333333333334
+      },
+      "root": [
+        960,
+        602
+      ],
+      "groundFoot": [
+        960,
+        621.03125
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 940.96875,
+          "y": 536.4479166666666,
+          "width": 63.43750000000001,
+          "height": 84.58333333333334
+        },
+        "root": [
+          960,
+          602
+        ],
+        "groundFoot": [
+          960,
+          621.03125
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-D1920_case-C00_pose-NE_count-0_wall-cut.png",
+    "job": {
+      "id": "D1920",
+      "case": "C00",
+      "pose": "NE",
+      "count": 0,
+      "wall": "cut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "cut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 64547,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 2971,
+      "playerWouldOverlap": 215,
+      "cueOpaque": 815,
+      "cueWouldOverlap": 77,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1480,
+      152
+    ],
+    "cameraWorld": [
+      1480,
+      152
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 1904,
+      "innerHeight": 929
+    },
+    "id": "D1920",
+    "caseId": "C00",
+    "pose": "NE",
+    "count": 0,
+    "q": 0.75,
+    "z": 2.1145833333333335,
+    "rect": {
+      "x": 24,
+      "y": 196,
+      "width": 1872,
+      "height": 812
+    },
+    "slot": {
+      "x": 1776,
+      "y": 68,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 940.96875,
+        "y": 536.4479166666666,
+        "width": 63.43750000000001,
+        "height": 84.58333333333334
+      },
+      "root": [
+        960,
+        602
+      ],
+      "groundFoot": [
+        960,
+        621.03125
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 940.96875,
+          "y": 536.4479166666666,
+          "width": 63.43750000000001,
+          "height": 84.58333333333334
+        },
+        "root": [
+          960,
+          602
+        ],
+        "groundFoot": [
+          960,
+          621.03125
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-M390-safe_case-C00_pose-entry_count-0_wall-uncut.png",
+    "job": {
+      "id": "M390-safe",
+      "case": "C00",
+      "pose": "entry",
+      "count": 0,
+      "wall": "uncut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "uncut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 7588,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 351,
+      "playerWouldOverlap": 0,
+      "cueOpaque": 282,
+      "cueWouldOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1408,
+      128
+    ],
+    "cameraWorld": [
+      1408,
+      128
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 500,
+      "innerHeight": 693
+    },
+    "id": "M390-safe",
+    "caseId": "C00",
+    "pose": "entry",
+    "count": 0,
+    "q": 0.75,
+    "z": 0.73046875,
+    "rect": {
+      "x": 8,
+      "y": 220,
+      "width": 374,
+      "height": 448
+    },
+    "slot": {
+      "x": 262,
+      "y": 92,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 188.42578125,
+        "y": 421.35546875,
+        "width": 21.9140625,
+        "height": 29.21875
+      },
+      "root": [
+        195,
+        444
+      ],
+      "groundFoot": [
+        195,
+        450.57421875
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 188.42578125,
+          "y": 421.35546875,
+          "width": 21.9140625,
+          "height": 29.21875
+        },
+        "root": [
+          195,
+          444
+        ],
+        "groundFoot": [
+          195,
+          450.57421875
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-M390-safe_case-C00_pose-entry_count-0_wall-cut.png",
+    "job": {
+      "id": "M390-safe",
+      "case": "C00",
+      "pose": "entry",
+      "count": 0,
+      "wall": "cut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "cut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 7588,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 351,
+      "playerWouldOverlap": 0,
+      "cueOpaque": 282,
+      "cueWouldOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1408,
+      128
+    ],
+    "cameraWorld": [
+      1408,
+      128
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 500,
+      "innerHeight": 693
+    },
+    "id": "M390-safe",
+    "caseId": "C00",
+    "pose": "entry",
+    "count": 0,
+    "q": 0.75,
+    "z": 0.73046875,
+    "rect": {
+      "x": 8,
+      "y": 220,
+      "width": 374,
+      "height": 448
+    },
+    "slot": {
+      "x": 262,
+      "y": 92,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 188.42578125,
+        "y": 421.35546875,
+        "width": 21.9140625,
+        "height": 29.21875
+      },
+      "root": [
+        195,
+        444
+      ],
+      "groundFoot": [
+        195,
+        450.57421875
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 188.42578125,
+          "y": 421.35546875,
+          "width": 21.9140625,
+          "height": 29.21875
+        },
+        "root": [
+          195,
+          444
+        ],
+        "groundFoot": [
+          195,
+          450.57421875
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-M390-safe_case-C00_pose-NE_count-0_wall-uncut.png",
+    "job": {
+      "id": "M390-safe",
+      "case": "C00",
+      "pose": "NE",
+      "count": 0,
+      "wall": "uncut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "uncut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 7513,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 351,
+      "playerWouldOverlap": 25,
+      "cueOpaque": 282,
+      "cueWouldOverlap": 26,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1480,
+      152
+    ],
+    "cameraWorld": [
+      1480,
+      152
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 500,
+      "innerHeight": 693
+    },
+    "id": "M390-safe",
+    "caseId": "C00",
+    "pose": "NE",
+    "count": 0,
+    "q": 0.75,
+    "z": 0.73046875,
+    "rect": {
+      "x": 8,
+      "y": 220,
+      "width": 374,
+      "height": 448
+    },
+    "slot": {
+      "x": 262,
+      "y": 92,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 188.42578125,
+        "y": 421.35546875,
+        "width": 21.9140625,
+        "height": 29.21875
+      },
+      "root": [
+        195,
+        444
+      ],
+      "groundFoot": [
+        195,
+        450.57421875
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 188.42578125,
+          "y": 421.35546875,
+          "width": 21.9140625,
+          "height": 29.21875
+        },
+        "root": [
+          195,
+          444
+        ],
+        "groundFoot": [
+          195,
+          450.57421875
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-M390-safe_case-C00_pose-NE_count-0_wall-cut.png",
+    "job": {
+      "id": "M390-safe",
+      "case": "C00",
+      "pose": "NE",
+      "count": 0,
+      "wall": "cut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "cut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 7513,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 351,
+      "playerWouldOverlap": 25,
+      "cueOpaque": 282,
+      "cueWouldOverlap": 26,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1480,
+      152
+    ],
+    "cameraWorld": [
+      1480,
+      152
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 500,
+      "innerHeight": 693
+    },
+    "id": "M390-safe",
+    "caseId": "C00",
+    "pose": "NE",
+    "count": 0,
+    "q": 0.75,
+    "z": 0.73046875,
+    "rect": {
+      "x": 8,
+      "y": 220,
+      "width": 374,
+      "height": 448
+    },
+    "slot": {
+      "x": 262,
+      "y": 92,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 188.42578125,
+        "y": 421.35546875,
+        "width": 21.9140625,
+        "height": 29.21875
+      },
+      "root": [
+        195,
+        444
+      ],
+      "groundFoot": [
+        195,
+        450.57421875
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 188.42578125,
+          "y": 421.35546875,
+          "width": 21.9140625,
+          "height": 29.21875
+        },
+        "root": [
+          195,
+          444
+        ],
+        "groundFoot": [
+          195,
+          450.57421875
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-L844-safe_case-C00_pose-entry_count-0_wall-uncut.png",
+    "job": {
+      "id": "L844-safe",
+      "case": "C00",
+      "pose": "entry",
+      "count": 0,
+      "wall": "uncut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "uncut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 8756,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 417,
+      "playerWouldOverlap": 0,
+      "cueOpaque": 302,
+      "cueWouldOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1408,
+      128
+    ],
+    "cameraWorld": [
+      1408,
+      128
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 828,
+      "innerHeight": 239
+    },
+    "id": "L844-safe",
+    "caseId": "C00",
+    "pose": "entry",
+    "count": 0,
+    "q": 0.75,
+    "z": 0.7838541666666666,
+    "rect": {
+      "x": 188,
+      "y": 60,
+      "width": 468,
+      "height": 301
+    },
+    "slot": {
+      "x": 672,
+      "y": 60,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 414.9453125,
+        "y": 186.20052083333334,
+        "width": 23.515625,
+        "height": 31.354166666666664
+      },
+      "root": [
+        422,
+        210.5
+      ],
+      "groundFoot": [
+        422,
+        217.5546875
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 414.9453125,
+          "y": 186.20052083333334,
+          "width": 23.515625,
+          "height": 31.354166666666664
+        },
+        "root": [
+          422,
+          210.5
+        ],
+        "groundFoot": [
+          422,
+          217.5546875
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-L844-safe_case-C00_pose-entry_count-0_wall-cut.png",
+    "job": {
+      "id": "L844-safe",
+      "case": "C00",
+      "pose": "entry",
+      "count": 0,
+      "wall": "cut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "cut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 8756,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 417,
+      "playerWouldOverlap": 0,
+      "cueOpaque": 302,
+      "cueWouldOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1408,
+      128
+    ],
+    "cameraWorld": [
+      1408,
+      128
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 828,
+      "innerHeight": 239
+    },
+    "id": "L844-safe",
+    "caseId": "C00",
+    "pose": "entry",
+    "count": 0,
+    "q": 0.75,
+    "z": 0.7838541666666666,
+    "rect": {
+      "x": 188,
+      "y": 60,
+      "width": 468,
+      "height": 301
+    },
+    "slot": {
+      "x": 672,
+      "y": 60,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 414.9453125,
+        "y": 186.20052083333334,
+        "width": 23.515625,
+        "height": 31.354166666666664
+      },
+      "root": [
+        422,
+        210.5
+      ],
+      "groundFoot": [
+        422,
+        217.5546875
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 414.9453125,
+          "y": 186.20052083333334,
+          "width": 23.515625,
+          "height": 31.354166666666664
+        },
+        "root": [
+          422,
+          210.5
+        ],
+        "groundFoot": [
+          422,
+          217.5546875
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-L844-safe_case-C00_pose-NE_count-0_wall-uncut.png",
+    "job": {
+      "id": "L844-safe",
+      "case": "C00",
+      "pose": "NE",
+      "count": 0,
+      "wall": "uncut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "uncut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 8673,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 417,
+      "playerWouldOverlap": 31,
+      "cueOpaque": 302,
+      "cueWouldOverlap": 27,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1480,
+      152
+    ],
+    "cameraWorld": [
+      1480,
+      152
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 828,
+      "innerHeight": 239
+    },
+    "id": "L844-safe",
+    "caseId": "C00",
+    "pose": "NE",
+    "count": 0,
+    "q": 0.75,
+    "z": 0.7838541666666666,
+    "rect": {
+      "x": 188,
+      "y": 60,
+      "width": 468,
+      "height": 301
+    },
+    "slot": {
+      "x": 672,
+      "y": 60,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 414.9453125,
+        "y": 186.20052083333334,
+        "width": 23.515625,
+        "height": 31.354166666666664
+      },
+      "root": [
+        422,
+        210.5
+      ],
+      "groundFoot": [
+        422,
+        217.5546875
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 414.9453125,
+          "y": 186.20052083333334,
+          "width": 23.515625,
+          "height": 31.354166666666664
+        },
+        "root": [
+          422,
+          210.5
+        ],
+        "groundFoot": [
+          422,
+          217.5546875
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-L844-safe_case-C00_pose-NE_count-0_wall-cut.png",
+    "job": {
+      "id": "L844-safe",
+      "case": "C00",
+      "pose": "NE",
+      "count": 0,
+      "wall": "cut"
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "cut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 8673,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 417,
+      "playerWouldOverlap": 31,
+      "cueOpaque": 302,
+      "cueWouldOverlap": 27,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1480,
+      152
+    ],
+    "cameraWorld": [
+      1480,
+      152
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 828,
+      "innerHeight": 239
+    },
+    "id": "L844-safe",
+    "caseId": "C00",
+    "pose": "NE",
+    "count": 0,
+    "q": 0.75,
+    "z": 0.7838541666666666,
+    "rect": {
+      "x": 188,
+      "y": 60,
+      "width": 468,
+      "height": 301
+    },
+    "slot": {
+      "x": 672,
+      "y": 60,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 414.9453125,
+        "y": 186.20052083333334,
+        "width": 23.515625,
+        "height": 31.354166666666664
+      },
+      "root": [
+        422,
+        210.5
+      ],
+      "groundFoot": [
+        422,
+        217.5546875
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 414.9453125,
+          "y": 186.20052083333334,
+          "width": 23.515625,
+          "height": 31.354166666666664
+        },
+        "root": [
+          422,
+          210.5
+        ],
+        "groundFoot": [
+          422,
+          217.5546875
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-M390_case-C00_pose-entry_count-0_wall-uncut_gray-true.png",
+    "job": {
+      "id": "M390",
+      "case": "C00",
+      "pose": "entry",
+      "count": 0,
+      "wall": "uncut",
+      "gray": true
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "uncut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 7588,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 351,
+      "playerWouldOverlap": 0,
+      "cueOpaque": 282,
+      "cueWouldOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1408,
+      128
+    ],
+    "cameraWorld": [
+      1408,
+      128
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 500,
+      "innerHeight": 693
+    },
+    "id": "M390",
+    "caseId": "C00",
+    "pose": "entry",
+    "count": 0,
+    "q": 0.75,
+    "z": 0.73046875,
+    "rect": {
+      "x": 8,
+      "y": 196,
+      "width": 374,
+      "height": 488
+    },
+    "slot": {
+      "x": 262,
+      "y": 68,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 188.42578125,
+        "y": 417.35546875,
+        "width": 21.9140625,
+        "height": 29.21875
+      },
+      "root": [
+        195,
+        440
+      ],
+      "groundFoot": [
+        195,
+        446.57421875
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 188.42578125,
+          "y": 417.35546875,
+          "width": 21.9140625,
+          "height": 29.21875
+        },
+        "root": [
+          195,
+          440
+        ],
+        "groundFoot": [
+          195,
+          446.57421875
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-M390_case-C00_pose-NE_count-0_wall-uncut_gray-true.png",
+    "job": {
+      "id": "M390",
+      "case": "C00",
+      "pose": "NE",
+      "count": 0,
+      "wall": "uncut",
+      "gray": true
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "uncut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 7513,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 351,
+      "playerWouldOverlap": 25,
+      "cueOpaque": 282,
+      "cueWouldOverlap": 26,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1480,
+      152
+    ],
+    "cameraWorld": [
+      1480,
+      152
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 500,
+      "innerHeight": 693
+    },
+    "id": "M390",
+    "caseId": "C00",
+    "pose": "NE",
+    "count": 0,
+    "q": 0.75,
+    "z": 0.73046875,
+    "rect": {
+      "x": 8,
+      "y": 196,
+      "width": 374,
+      "height": 488
+    },
+    "slot": {
+      "x": 262,
+      "y": 68,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 188.42578125,
+        "y": 417.35546875,
+        "width": 21.9140625,
+        "height": 29.21875
+      },
+      "root": [
+        195,
+        440
+      ],
+      "groundFoot": [
+        195,
+        446.57421875
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 188.42578125,
+          "y": 417.35546875,
+          "width": 21.9140625,
+          "height": 29.21875
+        },
+        "root": [
+          195,
+          440
+        ],
+        "groundFoot": [
+          195,
+          446.57421875
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-D1440_case-C00_pose-entry_count-0_wall-uncut_gray-true.png",
+    "job": {
+      "id": "D1440",
+      "case": "C00",
+      "pose": "entry",
+      "count": 0,
+      "wall": "uncut",
+      "gray": true
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "uncut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 52520,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 2426,
+      "playerWouldOverlap": 0,
+      "cueOpaque": 735,
+      "cueWouldOverlap": 0,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1408,
+      128
+    ],
+    "cameraWorld": [
+      1408,
+      128
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 1424,
+      "innerHeight": 849
+    },
+    "id": "D1440",
+    "caseId": "C00",
+    "pose": "entry",
+    "count": 0,
+    "q": 0.75,
+    "z": 1.90625,
+    "rect": {
+      "x": 24,
+      "y": 196,
+      "width": 1392,
+      "height": 732
+    },
+    "slot": {
+      "x": 1296,
+      "y": 68,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 702.84375,
+        "y": 502.90625,
+        "width": 57.1875,
+        "height": 76.25
+      },
+      "root": [
+        720,
+        562
+      ],
+      "groundFoot": [
+        720,
+        579.15625
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 702.84375,
+          "y": 502.90625,
+          "width": 57.1875,
+          "height": 76.25
+        },
+        "root": [
+          720,
+          562
+        ],
+        "groundFoot": [
+          720,
+          579.15625
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  },
+  {
+    "file": "docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5/mockups/id-D1440_case-C00_pose-NE_count-0_wall-uncut_gray-true.png",
+    "job": {
+      "id": "D1440",
+      "case": "C00",
+      "pose": "NE",
+      "count": 0,
+      "wall": "uncut",
+      "gray": true
+    },
+    "exportKind": "STATIC_CANVAS_COMPOSITE_NOT_RUNTIME",
+    "wallAudit": {
+      "worldAnchor": [
+        1312,
+        48
+      ],
+      "guideOrigin": [
+        32,
+        336
+      ],
+      "guideSize": [
+        832,
+        608
+      ],
+      "sameSourceForBothPoses": true,
+      "mode": "uncut",
+      "sourceSize": [
+        1467,
+        1072
+      ],
+      "uniformSourceToGuideScale": 0.5671641791044776,
+      "frameCrop": [
+        -0.014925373134303754,
+        0
+      ],
+      "maskOpaque": 52332,
+      "holes": 0,
+      "leak": 0,
+      "edgeAlphaMismatch": 0,
+      "registrationMethod": "ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP",
+      "paintedBevelGeometry": "NOT_CERTIFIED_BY_ALPHA",
+      "playerOpaque": 2426,
+      "playerWouldOverlap": 186,
+      "cueOpaque": 735,
+      "cueWouldOverlap": 70,
+      "playerPriorityMismatch": 0,
+      "cuePriorityMismatch": 0,
+      "worldGroundPolyline": [
+        [
+          1312,
+          128
+        ],
+        [
+          1328,
+          128
+        ],
+        [
+          1328,
+          80
+        ],
+        [
+          1344,
+          80
+        ],
+        [
+          1344,
+          64
+        ],
+        [
+          1360,
+          64
+        ],
+        [
+          1360,
+          48
+        ],
+        [
+          1376,
+          48
+        ],
+        [
+          1392,
+          48
+        ],
+        [
+          1408,
+          48
+        ],
+        [
+          1424,
+          48
+        ],
+        [
+          1440,
+          48
+        ],
+        [
+          1456,
+          48
+        ],
+        [
+          1456,
+          64
+        ],
+        [
+          1472,
+          64
+        ],
+        [
+          1472,
+          80
+        ],
+        [
+          1488,
+          80
+        ],
+        [
+          1488,
+          128
+        ],
+        [
+          1504,
+          128
+        ]
+      ],
+      "localStudyOnly": true
+    },
+    "playerWorld": [
+      1480,
+      152
+    ],
+    "cameraWorld": [
+      1480,
+      152
+    ],
+    "windowInfo": {
+      "scrollY": 0,
+      "innerWidth": 1424,
+      "innerHeight": 849
+    },
+    "id": "D1440",
+    "caseId": "C00",
+    "pose": "NE",
+    "count": 0,
+    "q": 0.75,
+    "z": 1.90625,
+    "rect": {
+      "x": 24,
+      "y": 196,
+      "width": 1392,
+      "height": 732
+    },
+    "slot": {
+      "x": 1296,
+      "y": 68,
+      "width": 112,
+      "height": 112
+    },
+    "centersVisible": 0,
+    "fullyVisible": 0,
+    "partial": 0,
+    "playerBody": {
+      "id": "player",
+      "kind": "player",
+      "frame": "player/south/idle",
+      "screenRect": {
+        "x": 702.84375,
+        "y": 502.90625,
+        "width": 57.1875,
+        "height": 76.25
+      },
+      "root": [
+        720,
+        562
+      ],
+      "groundFoot": [
+        720,
+        579.15625
+      ],
+      "full": true,
+      "intersects": true
+    },
+    "bodies": [
+      {
+        "id": "player",
+        "kind": "player",
+        "frame": "player/south/idle",
+        "screenRect": {
+          "x": 702.84375,
+          "y": 502.90625,
+          "width": 57.1875,
+          "height": 76.25
+        },
+        "root": [
+          720,
+          562
+        ],
+        "groundFoot": [
+          720,
+          579.15625
+        ],
+        "full": true,
+        "intersects": true
+      }
+    ],
+    "cues": [],
+    "baselineKind": "REFLOW_WORKSHEET_BASED_ON_MEASURED_RUNTIME_VIEWPORTS_NOT_PIXEL_PRESERVING_COMPOSITE",
+    "runtime": false
+  }
+]

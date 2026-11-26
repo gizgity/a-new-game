@@ -1,0 +1,1664 @@
+{
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/157.0.8103.80",
+    "revision": "@5cb0fce6746acfc926045c45b23d811d479c49b9",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "jsVersion": "15.7.112.43"
+  },
+  "baseline": "dc16744",
+  "sourceMode": "Vite local + injected pose diagnostics",
+  "layouts": [
+    {
+      "id": "M320",
+      "touch": true,
+      "canvas": {
+        "x": 8,
+        "y": 196,
+        "width": 304,
+        "height": 364,
+        "top": 196,
+        "right": 312,
+        "bottom": 560,
+        "left": 8
+      },
+      "play": {
+        "x": 8,
+        "y": 196,
+        "width": 304,
+        "height": 364,
+        "top": 196,
+        "right": 312,
+        "bottom": 560,
+        "left": 8
+      },
+      "map": {
+        "x": 192,
+        "y": 68,
+        "width": 112,
+        "height": 112,
+        "top": 68,
+        "right": 304,
+        "bottom": 180,
+        "left": 192
+      },
+      "hud": {
+        "x": 8,
+        "y": 60,
+        "width": 304,
+        "height": 128,
+        "top": 60,
+        "right": 312,
+        "bottom": 188,
+        "left": 8
+      },
+      "controls": 5,
+      "labels": [
+        "Fixture P1 · không combat",
+        "Seed 808",
+        "Mô phỏng đang chờ chọn nâng cấp",
+        "Cửa Boss khóa"
+      ],
+      "fits": true,
+      "pointer": "none",
+      "width": 320,
+      "height": 720,
+      "locale": "VI",
+      "zoom": 0.59375,
+      "known": 257,
+      "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b"
+    },
+    {
+      "id": "M320",
+      "touch": true,
+      "canvas": {
+        "x": 8,
+        "y": 196,
+        "width": 304,
+        "height": 364,
+        "top": 196,
+        "right": 312,
+        "bottom": 560,
+        "left": 8
+      },
+      "play": {
+        "x": 8,
+        "y": 196,
+        "width": 304,
+        "height": 364,
+        "top": 196,
+        "right": 312,
+        "bottom": 560,
+        "left": 8
+      },
+      "map": {
+        "x": 192,
+        "y": 68,
+        "width": 112,
+        "height": 112,
+        "top": 68,
+        "right": 304,
+        "bottom": 180,
+        "left": 192
+      },
+      "hud": {
+        "x": 8,
+        "y": 60,
+        "width": 304,
+        "height": 128,
+        "top": 60,
+        "right": 312,
+        "bottom": 188,
+        "left": 8
+      },
+      "controls": 5,
+      "labels": [
+        "P1 fixture · no combat",
+        "Seed 808",
+        "Simulated pending draft",
+        "Boss gate locked"
+      ],
+      "fits": true,
+      "pointer": "none",
+      "width": 320,
+      "height": 720,
+      "locale": "EN",
+      "zoom": 0.59375,
+      "known": 257,
+      "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b"
+    },
+    {
+      "id": "M390",
+      "touch": true,
+      "canvas": {
+        "x": 8,
+        "y": 196,
+        "width": 374,
+        "height": 488,
+        "top": 196,
+        "right": 382,
+        "bottom": 684,
+        "left": 8
+      },
+      "play": {
+        "x": 8,
+        "y": 196,
+        "width": 374,
+        "height": 488,
+        "top": 196,
+        "right": 382,
+        "bottom": 684,
+        "left": 8
+      },
+      "map": {
+        "x": 262,
+        "y": 68,
+        "width": 112,
+        "height": 112,
+        "top": 68,
+        "right": 374,
+        "bottom": 180,
+        "left": 262
+      },
+      "hud": {
+        "x": 8,
+        "y": 60,
+        "width": 374,
+        "height": 128,
+        "top": 60,
+        "right": 382,
+        "bottom": 188,
+        "left": 8
+      },
+      "controls": 5,
+      "labels": [
+        "Fixture P1 · không combat",
+        "Seed 808",
+        "Mô phỏng đang chờ chọn nâng cấp",
+        "Cửa Boss khóa"
+      ],
+      "fits": true,
+      "pointer": "none",
+      "width": 390,
+      "height": 844,
+      "locale": "VI",
+      "zoom": 0.73046875,
+      "known": 257,
+      "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b"
+    },
+    {
+      "id": "M390",
+      "touch": true,
+      "canvas": {
+        "x": 8,
+        "y": 196,
+        "width": 374,
+        "height": 488,
+        "top": 196,
+        "right": 382,
+        "bottom": 684,
+        "left": 8
+      },
+      "play": {
+        "x": 8,
+        "y": 196,
+        "width": 374,
+        "height": 488,
+        "top": 196,
+        "right": 382,
+        "bottom": 684,
+        "left": 8
+      },
+      "map": {
+        "x": 262,
+        "y": 68,
+        "width": 112,
+        "height": 112,
+        "top": 68,
+        "right": 374,
+        "bottom": 180,
+        "left": 262
+      },
+      "hud": {
+        "x": 8,
+        "y": 60,
+        "width": 374,
+        "height": 128,
+        "top": 60,
+        "right": 382,
+        "bottom": 188,
+        "left": 8
+      },
+      "controls": 5,
+      "labels": [
+        "P1 fixture · no combat",
+        "Seed 808",
+        "Simulated pending draft",
+        "Boss gate locked"
+      ],
+      "fits": true,
+      "pointer": "none",
+      "width": 390,
+      "height": 844,
+      "locale": "EN",
+      "zoom": 0.73046875,
+      "known": 257,
+      "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b"
+    },
+    {
+      "id": "L844",
+      "touch": true,
+      "canvas": {
+        "x": 144,
+        "y": 60,
+        "width": 556,
+        "height": 322,
+        "top": 60,
+        "right": 700,
+        "bottom": 382,
+        "left": 144
+      },
+      "play": {
+        "x": 144,
+        "y": 60,
+        "width": 556,
+        "height": 322,
+        "top": 60,
+        "right": 700,
+        "bottom": 382,
+        "left": 144
+      },
+      "map": {
+        "x": 716,
+        "y": 60,
+        "width": 112,
+        "height": 112,
+        "top": 60,
+        "right": 828,
+        "bottom": 172,
+        "left": 716
+      },
+      "hud": {
+        "x": 8,
+        "y": 60,
+        "width": 128,
+        "height": 80,
+        "top": 60,
+        "right": 136,
+        "bottom": 140,
+        "left": 8
+      },
+      "controls": 5,
+      "labels": [
+        "Fixture P1 · không combat",
+        "Seed 808",
+        "Mô phỏng đang chờ chọn nâng cấp",
+        "Cửa Boss khóa"
+      ],
+      "fits": true,
+      "pointer": "none",
+      "width": 844,
+      "height": 390,
+      "locale": "VI",
+      "zoom": 0.8385416666666666,
+      "known": 257,
+      "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b"
+    },
+    {
+      "id": "L844",
+      "touch": true,
+      "canvas": {
+        "x": 144,
+        "y": 60,
+        "width": 556,
+        "height": 322,
+        "top": 60,
+        "right": 700,
+        "bottom": 382,
+        "left": 144
+      },
+      "play": {
+        "x": 144,
+        "y": 60,
+        "width": 556,
+        "height": 322,
+        "top": 60,
+        "right": 700,
+        "bottom": 382,
+        "left": 144
+      },
+      "map": {
+        "x": 716,
+        "y": 60,
+        "width": 112,
+        "height": 112,
+        "top": 60,
+        "right": 828,
+        "bottom": 172,
+        "left": 716
+      },
+      "hud": {
+        "x": 8,
+        "y": 60,
+        "width": 128,
+        "height": 80,
+        "top": 60,
+        "right": 136,
+        "bottom": 140,
+        "left": 8
+      },
+      "controls": 5,
+      "labels": [
+        "P1 fixture · no combat",
+        "Seed 808",
+        "Simulated pending draft",
+        "Boss gate locked"
+      ],
+      "fits": true,
+      "pointer": "none",
+      "width": 844,
+      "height": 390,
+      "locale": "EN",
+      "zoom": 0.8385416666666666,
+      "known": 257,
+      "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b"
+    },
+    {
+      "id": "T768",
+      "touch": true,
+      "canvas": {
+        "x": 8,
+        "y": 196,
+        "width": 752,
+        "height": 668,
+        "top": 196,
+        "right": 760,
+        "bottom": 864,
+        "left": 8
+      },
+      "play": {
+        "x": 8,
+        "y": 196,
+        "width": 752,
+        "height": 668,
+        "top": 196,
+        "right": 760,
+        "bottom": 864,
+        "left": 8
+      },
+      "map": {
+        "x": 640,
+        "y": 68,
+        "width": 112,
+        "height": 112,
+        "top": 68,
+        "right": 752,
+        "bottom": 180,
+        "left": 640
+      },
+      "hud": {
+        "x": 8,
+        "y": 60,
+        "width": 752,
+        "height": 128,
+        "top": 60,
+        "right": 760,
+        "bottom": 188,
+        "left": 8
+      },
+      "controls": 5,
+      "labels": [
+        "Fixture P1 · không combat",
+        "Seed 808",
+        "Mô phỏng đang chờ chọn nâng cấp",
+        "Cửa Boss khóa"
+      ],
+      "fits": true,
+      "pointer": "none",
+      "width": 768,
+      "height": 1024,
+      "locale": "VI",
+      "zoom": 1.46875,
+      "known": 257,
+      "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b"
+    },
+    {
+      "id": "T768",
+      "touch": true,
+      "canvas": {
+        "x": 8,
+        "y": 196,
+        "width": 752,
+        "height": 668,
+        "top": 196,
+        "right": 760,
+        "bottom": 864,
+        "left": 8
+      },
+      "play": {
+        "x": 8,
+        "y": 196,
+        "width": 752,
+        "height": 668,
+        "top": 196,
+        "right": 760,
+        "bottom": 864,
+        "left": 8
+      },
+      "map": {
+        "x": 640,
+        "y": 68,
+        "width": 112,
+        "height": 112,
+        "top": 68,
+        "right": 752,
+        "bottom": 180,
+        "left": 640
+      },
+      "hud": {
+        "x": 8,
+        "y": 60,
+        "width": 752,
+        "height": 128,
+        "top": 60,
+        "right": 760,
+        "bottom": 188,
+        "left": 8
+      },
+      "controls": 5,
+      "labels": [
+        "P1 fixture · no combat",
+        "Seed 808",
+        "Simulated pending draft",
+        "Boss gate locked"
+      ],
+      "fits": true,
+      "pointer": "none",
+      "width": 768,
+      "height": 1024,
+      "locale": "EN",
+      "zoom": 1.46875,
+      "known": 257,
+      "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b"
+    },
+    {
+      "id": "D1440",
+      "touch": false,
+      "canvas": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732,
+        "top": 196,
+        "right": 1416,
+        "bottom": 928,
+        "left": 24
+      },
+      "play": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732,
+        "top": 196,
+        "right": 1416,
+        "bottom": 928,
+        "left": 24
+      },
+      "map": {
+        "x": 1296,
+        "y": 68,
+        "width": 112,
+        "height": 112,
+        "top": 68,
+        "right": 1408,
+        "bottom": 180,
+        "left": 1296
+      },
+      "hud": {
+        "x": 24,
+        "y": 60,
+        "width": 1392,
+        "height": 128,
+        "top": 60,
+        "right": 1416,
+        "bottom": 188,
+        "left": 24
+      },
+      "controls": 5,
+      "labels": [
+        "Fixture P1 · không combat",
+        "Seed 808",
+        "Mô phỏng đang chờ chọn nâng cấp",
+        "Cửa Boss khóa"
+      ],
+      "fits": true,
+      "pointer": "none",
+      "width": 1440,
+      "height": 1000,
+      "locale": "VI",
+      "zoom": 1.90625,
+      "known": 257,
+      "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b"
+    },
+    {
+      "id": "D1440",
+      "touch": false,
+      "canvas": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732,
+        "top": 196,
+        "right": 1416,
+        "bottom": 928,
+        "left": 24
+      },
+      "play": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732,
+        "top": 196,
+        "right": 1416,
+        "bottom": 928,
+        "left": 24
+      },
+      "map": {
+        "x": 1296,
+        "y": 68,
+        "width": 112,
+        "height": 112,
+        "top": 68,
+        "right": 1408,
+        "bottom": 180,
+        "left": 1296
+      },
+      "hud": {
+        "x": 24,
+        "y": 60,
+        "width": 1392,
+        "height": 128,
+        "top": 60,
+        "right": 1416,
+        "bottom": 188,
+        "left": 24
+      },
+      "controls": 5,
+      "labels": [
+        "P1 fixture · no combat",
+        "Seed 808",
+        "Simulated pending draft",
+        "Boss gate locked"
+      ],
+      "fits": true,
+      "pointer": "none",
+      "width": 1440,
+      "height": 1000,
+      "locale": "EN",
+      "zoom": 1.90625,
+      "known": 257,
+      "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b"
+    },
+    {
+      "id": "D1920",
+      "touch": false,
+      "canvas": {
+        "x": 24,
+        "y": 196,
+        "width": 1872,
+        "height": 812,
+        "top": 196,
+        "right": 1896,
+        "bottom": 1008,
+        "left": 24
+      },
+      "play": {
+        "x": 24,
+        "y": 196,
+        "width": 1872,
+        "height": 812,
+        "top": 196,
+        "right": 1896,
+        "bottom": 1008,
+        "left": 24
+      },
+      "map": {
+        "x": 1776,
+        "y": 68,
+        "width": 112,
+        "height": 112,
+        "top": 68,
+        "right": 1888,
+        "bottom": 180,
+        "left": 1776
+      },
+      "hud": {
+        "x": 24,
+        "y": 60,
+        "width": 1872,
+        "height": 128,
+        "top": 60,
+        "right": 1896,
+        "bottom": 188,
+        "left": 24
+      },
+      "controls": 5,
+      "labels": [
+        "Fixture P1 · không combat",
+        "Seed 808",
+        "Mô phỏng đang chờ chọn nâng cấp",
+        "Cửa Boss khóa"
+      ],
+      "fits": true,
+      "pointer": "none",
+      "width": 1920,
+      "height": 1080,
+      "locale": "VI",
+      "zoom": 2.1145833333333335,
+      "known": 257,
+      "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b"
+    },
+    {
+      "id": "D1920",
+      "touch": false,
+      "canvas": {
+        "x": 24,
+        "y": 196,
+        "width": 1872,
+        "height": 812,
+        "top": 196,
+        "right": 1896,
+        "bottom": 1008,
+        "left": 24
+      },
+      "play": {
+        "x": 24,
+        "y": 196,
+        "width": 1872,
+        "height": 812,
+        "top": 196,
+        "right": 1896,
+        "bottom": 1008,
+        "left": 24
+      },
+      "map": {
+        "x": 1776,
+        "y": 68,
+        "width": 112,
+        "height": 112,
+        "top": 68,
+        "right": 1888,
+        "bottom": 180,
+        "left": 1776
+      },
+      "hud": {
+        "x": 24,
+        "y": 60,
+        "width": 1872,
+        "height": 128,
+        "top": 60,
+        "right": 1896,
+        "bottom": 188,
+        "left": 24
+      },
+      "controls": 5,
+      "labels": [
+        "P1 fixture · no combat",
+        "Seed 808",
+        "Simulated pending draft",
+        "Boss gate locked"
+      ],
+      "fits": true,
+      "pointer": "none",
+      "width": 1920,
+      "height": 1080,
+      "locale": "EN",
+      "zoom": 2.1145833333333335,
+      "known": 257,
+      "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b"
+    },
+    {
+      "id": "M390-safe",
+      "safe": [
+        20,
+        0,
+        20,
+        0
+      ],
+      "touch": true,
+      "canvas": {
+        "x": 8,
+        "y": 216,
+        "width": 374,
+        "height": 448,
+        "top": 216,
+        "right": 382,
+        "bottom": 664,
+        "left": 8
+      },
+      "play": {
+        "x": 8,
+        "y": 216,
+        "width": 374,
+        "height": 448,
+        "top": 216,
+        "right": 382,
+        "bottom": 664,
+        "left": 8
+      },
+      "map": {
+        "x": 262,
+        "y": 88,
+        "width": 112,
+        "height": 112,
+        "top": 88,
+        "right": 374,
+        "bottom": 200,
+        "left": 262
+      },
+      "hud": {
+        "x": 8,
+        "y": 80,
+        "width": 374,
+        "height": 128,
+        "top": 80,
+        "right": 382,
+        "bottom": 208,
+        "left": 8
+      },
+      "controls": 5,
+      "labels": [
+        "Fixture P1 · không combat",
+        "Seed 808",
+        "Mô phỏng đang chờ chọn nâng cấp",
+        "Cửa Boss khóa"
+      ],
+      "fits": true,
+      "pointer": "none",
+      "width": 390,
+      "height": 844,
+      "locale": "VI",
+      "zoom": 0.73046875,
+      "known": 257,
+      "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b"
+    },
+    {
+      "id": "M390-safe",
+      "safe": [
+        20,
+        0,
+        20,
+        0
+      ],
+      "touch": true,
+      "canvas": {
+        "x": 8,
+        "y": 216,
+        "width": 374,
+        "height": 448,
+        "top": 216,
+        "right": 382,
+        "bottom": 664,
+        "left": 8
+      },
+      "play": {
+        "x": 8,
+        "y": 216,
+        "width": 374,
+        "height": 448,
+        "top": 216,
+        "right": 382,
+        "bottom": 664,
+        "left": 8
+      },
+      "map": {
+        "x": 262,
+        "y": 88,
+        "width": 112,
+        "height": 112,
+        "top": 88,
+        "right": 374,
+        "bottom": 200,
+        "left": 262
+      },
+      "hud": {
+        "x": 8,
+        "y": 80,
+        "width": 374,
+        "height": 128,
+        "top": 80,
+        "right": 382,
+        "bottom": 208,
+        "left": 8
+      },
+      "controls": 5,
+      "labels": [
+        "P1 fixture · no combat",
+        "Seed 808",
+        "Simulated pending draft",
+        "Boss gate locked"
+      ],
+      "fits": true,
+      "pointer": "none",
+      "width": 390,
+      "height": 844,
+      "locale": "EN",
+      "zoom": 0.73046875,
+      "known": 257,
+      "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b"
+    },
+    {
+      "id": "L844-safe",
+      "safe": [
+        0,
+        24,
+        10,
+        24
+      ],
+      "touch": true,
+      "canvas": {
+        "x": 168,
+        "y": 60,
+        "width": 508,
+        "height": 312,
+        "top": 60,
+        "right": 676,
+        "bottom": 372,
+        "left": 168
+      },
+      "play": {
+        "x": 168,
+        "y": 60,
+        "width": 508,
+        "height": 312,
+        "top": 60,
+        "right": 676,
+        "bottom": 372,
+        "left": 168
+      },
+      "map": {
+        "x": 692,
+        "y": 60,
+        "width": 112,
+        "height": 112,
+        "top": 60,
+        "right": 804,
+        "bottom": 172,
+        "left": 692
+      },
+      "hud": {
+        "x": 32,
+        "y": 60,
+        "width": 128,
+        "height": 80,
+        "top": 60,
+        "right": 160,
+        "bottom": 140,
+        "left": 32
+      },
+      "controls": 5,
+      "labels": [
+        "Fixture P1 · không combat",
+        "Seed 808",
+        "Mô phỏng đang chờ chọn nâng cấp",
+        "Cửa Boss khóa"
+      ],
+      "fits": true,
+      "pointer": "none",
+      "width": 844,
+      "height": 390,
+      "locale": "VI",
+      "zoom": 0.8125,
+      "known": 257,
+      "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b"
+    },
+    {
+      "id": "L844-safe",
+      "safe": [
+        0,
+        24,
+        10,
+        24
+      ],
+      "touch": true,
+      "canvas": {
+        "x": 168,
+        "y": 60,
+        "width": 508,
+        "height": 312,
+        "top": 60,
+        "right": 676,
+        "bottom": 372,
+        "left": 168
+      },
+      "play": {
+        "x": 168,
+        "y": 60,
+        "width": 508,
+        "height": 312,
+        "top": 60,
+        "right": 676,
+        "bottom": 372,
+        "left": 168
+      },
+      "map": {
+        "x": 692,
+        "y": 60,
+        "width": 112,
+        "height": 112,
+        "top": 60,
+        "right": 804,
+        "bottom": 172,
+        "left": 692
+      },
+      "hud": {
+        "x": 32,
+        "y": 60,
+        "width": 128,
+        "height": 80,
+        "top": 60,
+        "right": 160,
+        "bottom": 140,
+        "left": 32
+      },
+      "controls": 5,
+      "labels": [
+        "P1 fixture · no combat",
+        "Seed 808",
+        "Simulated pending draft",
+        "Boss gate locked"
+      ],
+      "fits": true,
+      "pointer": "none",
+      "width": 844,
+      "height": 390,
+      "locale": "EN",
+      "zoom": 0.8125,
+      "known": 257,
+      "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b"
+    }
+  ],
+  "corners": [
+    {
+      "id": "M390",
+      "name": "NW",
+      "point": {
+        "x": 1144,
+        "y": 376
+      },
+      "projected": {
+        "x": 44.5234375,
+        "y": 232.5234375
+      },
+      "playerRect": {
+        "x": 37.94921875,
+        "y": 209.87890625,
+        "width": 21.9140625,
+        "height": 29.21875
+      },
+      "playRect": {
+        "x": 8,
+        "y": 196,
+        "width": 374,
+        "height": 488
+      },
+      "zoom": 0.73046875,
+      "walls": [
+        0.18,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gateAlpha": 1,
+      "guard": {
+        "wallDepth": 200,
+        "playerDepth": 400
+      },
+      "visibleSprites": 140
+    },
+    {
+      "id": "M390",
+      "name": "NE",
+      "point": {
+        "x": 1672,
+        "y": 376
+      },
+      "projected": {
+        "x": 345.4765625,
+        "y": 232.5234375
+      },
+      "playerRect": {
+        "x": 338.90234375,
+        "y": 209.87890625,
+        "width": 21.9140625,
+        "height": 29.21875
+      },
+      "playRect": {
+        "x": 8,
+        "y": 196,
+        "width": 374,
+        "height": 488
+      },
+      "zoom": 0.73046875,
+      "walls": [
+        1,
+        1,
+        0.18,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gateAlpha": 1,
+      "guard": {
+        "wallDepth": 200,
+        "playerDepth": 400
+      },
+      "visibleSprites": 140
+    },
+    {
+      "id": "M390",
+      "name": "SW",
+      "point": {
+        "x": 1144,
+        "y": 904
+      },
+      "projected": {
+        "x": 44.5234375,
+        "y": 647.4765625
+      },
+      "playerRect": {
+        "x": 37.94921875,
+        "y": 624.83203125,
+        "width": 21.9140625,
+        "height": 29.21875
+      },
+      "playRect": {
+        "x": 8,
+        "y": 196,
+        "width": 374,
+        "height": 488
+      },
+      "zoom": 0.73046875,
+      "walls": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.18,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gateAlpha": 1,
+      "guard": {
+        "wallDepth": 200,
+        "playerDepth": 400
+      },
+      "visibleSprites": 101
+    },
+    {
+      "id": "M390",
+      "name": "SE",
+      "point": {
+        "x": 1672,
+        "y": 904
+      },
+      "projected": {
+        "x": 345.4765625,
+        "y": 647.4765625
+      },
+      "playerRect": {
+        "x": 338.90234375,
+        "y": 624.83203125,
+        "width": 21.9140625,
+        "height": 29.21875
+      },
+      "playRect": {
+        "x": 8,
+        "y": 196,
+        "width": 374,
+        "height": 488
+      },
+      "zoom": 0.73046875,
+      "walls": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.18,
+        1,
+        1,
+        1
+      ],
+      "gateAlpha": 1,
+      "guard": {
+        "wallDepth": 200,
+        "playerDepth": 400
+      },
+      "visibleSprites": 101
+    },
+    {
+      "id": "D1440",
+      "name": "NW",
+      "point": {
+        "x": 1144,
+        "y": 376
+      },
+      "projected": {
+        "x": 119.3125,
+        "y": 291.31249999999994
+      },
+      "playerRect": {
+        "x": 102.15625,
+        "y": 232.21874999999994,
+        "width": 57.1875,
+        "height": 76.25
+      },
+      "playRect": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "zoom": 1.90625,
+      "walls": [
+        0.18,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gateAlpha": 1,
+      "guard": {
+        "wallDepth": 200,
+        "playerDepth": 400
+      },
+      "visibleSprites": 98
+    },
+    {
+      "id": "D1440",
+      "name": "NE",
+      "point": {
+        "x": 1672,
+        "y": 376
+      },
+      "projected": {
+        "x": 1320.6875,
+        "y": 291.31249999999994
+      },
+      "playerRect": {
+        "x": 1303.53125,
+        "y": 232.21874999999994,
+        "width": 57.1875,
+        "height": 76.25
+      },
+      "playRect": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "zoom": 1.90625,
+      "walls": [
+        1,
+        1,
+        0.18,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gateAlpha": 1,
+      "guard": {
+        "wallDepth": 200,
+        "playerDepth": 400
+      },
+      "visibleSprites": 98
+    },
+    {
+      "id": "D1440",
+      "name": "SW",
+      "point": {
+        "x": 1144,
+        "y": 904
+      },
+      "projected": {
+        "x": 119.3125,
+        "y": 832.6875
+      },
+      "playerRect": {
+        "x": 102.15625,
+        "y": 773.59375,
+        "width": 57.1875,
+        "height": 76.25
+      },
+      "playRect": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "zoom": 1.90625,
+      "walls": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.18,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gateAlpha": 1,
+      "guard": {
+        "wallDepth": 200,
+        "playerDepth": 400
+      },
+      "visibleSprites": 101
+    },
+    {
+      "id": "D1440",
+      "name": "SE",
+      "point": {
+        "x": 1672,
+        "y": 904
+      },
+      "projected": {
+        "x": 1320.6875,
+        "y": 832.6875
+      },
+      "playerRect": {
+        "x": 1303.53125,
+        "y": 773.59375,
+        "width": 57.1875,
+        "height": 76.25
+      },
+      "playRect": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "zoom": 1.90625,
+      "walls": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.18,
+        1,
+        1
+      ],
+      "gateAlpha": 1,
+      "guard": {
+        "wallDepth": 200,
+        "playerDepth": 400
+      },
+      "visibleSprites": 101
+    }
+  ],
+  "smoke": [
+    {
+      "test": "seed 0 reject / retry",
+      "error": "INVALID_IDENTITY",
+      "canvas": 0
+    },
+    {
+      "test": "touch entry to hall",
+      "start": {
+        "x": 1408,
+        "y": 128
+      },
+      "finish": {
+        "x": 1408,
+        "y": 617.6666666666667
+      },
+      "knownBefore": 236,
+      "knownAfter": 996,
+      "visibleSprites": 114
+    },
+    {
+      "test": "desktop open / engaged / reverse blocked",
+      "before": {
+        "phase": "playing",
+        "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+        "seed": 808,
+        "generatorVersion": 3,
+        "scenario": "gate",
+        "token": "p1-session-1",
+        "gate": "open",
+        "known": 395,
+        "bossDiscovered": true,
+        "maskVersion": 1,
+        "player": {
+          "x": 1344,
+          "y": 5088
+        },
+        "angle": 1.5707963267948966,
+        "aim": null,
+        "playRect": {
+          "x": 24,
+          "y": 196,
+          "width": 1392,
+          "height": 732
+        },
+        "zoom": 1.90625,
+        "center": {
+          "x": 1344,
+          "y": 5088
+        },
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 16,
+          "regionalPieces": 0,
+          "chunkTextures": 26,
+          "gateCloseProgress": null
+        },
+        "gatePoint": {
+          "x": 1344,
+          "y": 5152
+        },
+        "heading": {
+          "x": 0,
+          "y": 1
+        },
+        "lastError": ""
+      },
+      "after": {
+        "phase": "playing",
+        "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+        "seed": 808,
+        "generatorVersion": 3,
+        "scenario": "gate",
+        "token": "p1-session-1",
+        "gate": "engaged",
+        "known": 589,
+        "bossDiscovered": true,
+        "maskVersion": 2,
+        "player": {
+          "x": 1344,
+          "y": 5168.02
+        },
+        "angle": -1.5707963267948966,
+        "aim": null,
+        "playRect": {
+          "x": 24,
+          "y": 196,
+          "width": 1392,
+          "height": 732
+        },
+        "zoom": 1.90625,
+        "center": {
+          "x": 1344,
+          "y": 5168.983069179315
+        },
+        "counts": {
+          "visibleSprites": 0,
+          "chunks": 12,
+          "regionalPieces": 0,
+          "chunkTextures": 20,
+          "gateCloseProgress": null
+        },
+        "gatePoint": {
+          "x": 1344,
+          "y": 5152
+        },
+        "heading": {
+          "x": 0,
+          "y": 1
+        },
+        "lastError": ""
+      }
+    }
+  ],
+  "errors": [],
+  "revision": {
+    "lock": 2,
+    "offlineSha256": "a3dcdd9edf169d942631f9940b0db8de9e2a598662da57362cf68aa18ba61c07"
+  },
+  "sourceFiles": {
+    "src/dungeonFixture.ts": "2ca9573bb97427e76cefeddeef8321b6aadd32f5f5aec863b21b40f9fd31e072",
+    "src/game/dungeon/asymmetricLayout.ts": "9db21a0fc80d3b3f753920acd3feeb40d85ce50aa5e0fc312e1ec7d9afa1ebe3",
+    "src/game/dungeon/world.ts": "17d9776d9a11501a3fd28198a520e003f7730fb280b50b6ae8c9637bc9319ef6",
+    "src/game/dungeon/queries.ts": "432c52f6430421bc9b4f2c6275280c61390bb76a6a8e7782c9eabd7637372ad6",
+    "src/game/dungeon/session.ts": "092a240d92cfaa3bd5a98f47f8f603c2cb25b6958d6414e88330291355eaeea2",
+    "src/game/dungeon/view.ts": "0b32eb7e825d2b6d7b9c2b30c06ea166be9941e00f67402dc99b3d4722fbdf63",
+    "src/game/dungeon/camera.ts": "bfe347c2e706f765c6d5c1ccd2ae9f3c8d899ac24262cb4a62ebca1dc2404980",
+    "src/game/dungeon/environment.ts": "54e0294f3915e9182655467efe7a9a88e8cdb6a311a10a0557c482740f5054e7",
+    "src/game/dungeon/gateClosing.ts": "a13b69ccd1ec51f5e728e468fc70ecb722f19c6a96af633c8e45a23d7c836bc0",
+    "src/ui/DungeonMinimap.ts": "b5bdac751d5238101c6419669701ed886c79887e826033274cf9c9ce07b62597",
+    "src/ui/dungeon.css": "8df4f25c26e6d00f82e6f370ac1e494ce5d90d872d61b6691d9165b026d6b15e",
+    "src/i18n.ts": "4c0b0f3b5e30235ddb06724d76b230706bd7ee68d021ac3e797c31d54cd81a0e",
+    "public/assets/dungeon/metadata.json": "8e1aec7a162fd6fb932e02558e7f6fdb54b071070d7dc5192f94b0237489bb57"
+  },
+  "world": {
+    "identity": {
+      "worldSpecVersion": 1,
+      "generatorVersion": 3,
+      "mapSeed": 808,
+      "nodeId": "dr-world-808-g3",
+      "depth": 1,
+      "ascension": 0,
+      "modifierSnapshotId": "geometry-isolation-c00"
+    },
+    "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+    "routeD": 159.18021144710323,
+    "branchQuery": "O01",
+    "budget": {
+      "totalKill": 661,
+      "totalElite": 80,
+      "mainKill": 598,
+      "mainElite": 80
+    },
+    "rejects": [
+      {
+        "stage": "identity",
+        "reason": "INVALID_IDENTITY",
+        "attempt": null
+      },
+      {
+        "stage": "identity",
+        "reason": "INVALID_MODIFIER_SNAPSHOT",
+        "attempt": null
+      },
+      {
+        "stage": "connectivity",
+        "reason": "NO_PATH",
+        "attempt": null
+      },
+      {
+        "stage": "connectivity",
+        "reason": "NO_MAIN_ROUTE",
+        "attempt": null
+      },
+      {
+        "stage": "budget",
+        "reason": "INVALID_DENOMINATOR",
+        "attempt": null
+      },
+      {
+        "stage": "placement",
+        "reason": "ATTEMPTS_EXHAUSTED",
+        "attempt": 15,
+        "attempts": [
+          {
+            "attempt": 0,
+            "anchorSeed": 3675215166,
+            "reason": "MEMBER_CLEARANCE"
+          },
+          {
+            "attempt": 1,
+            "anchorSeed": 3691992785,
+            "reason": "MEMBER_CLEARANCE"
+          },
+          {
+            "attempt": 2,
+            "anchorSeed": 3641659928,
+            "reason": "MEMBER_CLEARANCE"
+          },
+          {
+            "attempt": 3,
+            "anchorSeed": 3658437547,
+            "reason": "MEMBER_CLEARANCE"
+          },
+          {
+            "attempt": 4,
+            "anchorSeed": 3742325642,
+            "reason": "MEMBER_CLEARANCE"
+          },
+          {
+            "attempt": 5,
+            "anchorSeed": 3759103261,
+            "reason": "MEMBER_CLEARANCE"
+          },
+          {
+            "attempt": 6,
+            "anchorSeed": 3708770404,
+            "reason": "MEMBER_CLEARANCE"
+          },
+          {
+            "attempt": 7,
+            "anchorSeed": 3725548023,
+            "reason": "MEMBER_CLEARANCE"
+          },
+          {
+            "attempt": 8,
+            "anchorSeed": 3540994214,
+            "reason": "MEMBER_CLEARANCE"
+          },
+          {
+            "attempt": 9,
+            "anchorSeed": 3557771833,
+            "reason": "MEMBER_CLEARANCE"
+          },
+          {
+            "attempt": 10,
+            "anchorSeed": 1294320691,
+            "reason": "MEMBER_CLEARANCE"
+          },
+          {
+            "attempt": 11,
+            "anchorSeed": 1277543072,
+            "reason": "MEMBER_CLEARANCE"
+          },
+          {
+            "attempt": 12,
+            "anchorSeed": 1327875929,
+            "reason": "MEMBER_CLEARANCE"
+          },
+          {
+            "attempt": 13,
+            "anchorSeed": 1311098310,
+            "reason": "MEMBER_CLEARANCE"
+          },
+          {
+            "attempt": 14,
+            "anchorSeed": 1361431167,
+            "reason": "MEMBER_CLEARANCE"
+          },
+          {
+            "attempt": 15,
+            "anchorSeed": 1344653548,
+            "reason": "MEMBER_CLEARANCE"
+          }
+        ]
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "D1440-engaged.png",
+      "sha256": "99e4d3c0e27c406f71c07093aa7c45bf4b34b749dd3087de87346e52c63c2ea7"
+    },
+    {
+      "file": "D1440-NE.png",
+      "sha256": "877b27a0bfade9abc1937da404e5a14220559a29c86f33ab56405ade660c9dd2"
+    },
+    {
+      "file": "D1440-NW.png",
+      "sha256": "891ccaa464f56656275f56efc73a01c341eecfc85474d80a6c7596c37f277fa4"
+    },
+    {
+      "file": "D1440-open.png",
+      "sha256": "316667804529b44a6fcf5bf7ea868f882e129fb3ea34ecbe86af6412d6aad762"
+    },
+    {
+      "file": "D1440-pending-en.png",
+      "sha256": "fdf68a7f8b6d09d690f4e5b5757ae5fd5ba138c7508c72d24d63b2d88fc62379"
+    },
+    {
+      "file": "D1440-SE.png",
+      "sha256": "ed26af5a3e7c2577b03347b4bf381cc2a60361e8945a5239180b190e51b412ba"
+    },
+    {
+      "file": "D1440-SW.png",
+      "sha256": "a847d76a3a8622060efd5435895edaf1d70fec631e3e9c2a544643068fa6de46"
+    },
+    {
+      "file": "L844-safe-pending-en.png",
+      "sha256": "9d1639407daa9186fd9bf32b0b637042c13e80f5b2e76066428a5b95b8e3b583"
+    },
+    {
+      "file": "M320-pending-en.png",
+      "sha256": "f24fae8e765aa508ccb306f95d406737ab33fffc5ee6b992e9175be8b017a62c"
+    },
+    {
+      "file": "M390-NE.png",
+      "sha256": "bc0d82a7a55b6217e4bcb8e9b0ba9a69489ed1db266a8d97d4d2768a6ba6a81d"
+    },
+    {
+      "file": "M390-NW.png",
+      "sha256": "0258c4268ed2aee519661c6c6edae2ab414da5c7e79bce85bd9ee0bd23ba48dd"
+    },
+    {
+      "file": "M390-SE.png",
+      "sha256": "22f37e5fa89382690589f92ec826b2bf9d93bda3e2dfbd47abff71aa2c47facb"
+    },
+    {
+      "file": "M390-SW.png",
+      "sha256": "781478928d82d86b0d84c433db2f4488924ebd7b9b6517fc222864c605be415c"
+    },
+    {
+      "file": "M390-touch-hall-gray.png",
+      "sha256": "b9601d19719962b69d2c847539705a7d103e595392fa51f6f0521252ff7ffe8d"
+    },
+    {
+      "file": "M390-touch-hall.png",
+      "sha256": "a94312735eef27985fdc919dc5ac8ec938927dbe25420c2b651b9b1715f43a42"
+    }
+  ]
+}

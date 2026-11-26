@@ -1,0 +1,119 @@
+{
+  "ref_id": "DR-P3-DESKTOP-PANEL-T01",
+  "task_id": "DR-P3-CONCEPT-04",
+  "type": "CONCEPT",
+  "status": "PROPOSED",
+  "revision": 1,
+  "approval": null,
+  "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/images/D1440-hud-v3.png",
+  "sha256": "d369979badaf386b48294960ee07f88b967e114e82fff91f4dc2677c250b0887",
+  "scope": {
+    "desktop": "HUD",
+    "modal": "foreground",
+    "touchCombat": "DR-P3-BUILD-T01 rev4"
+  },
+  "source": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/manifest-v3.json",
+      "sha256": "5b141052fb276e48b84ed05730aabbd1949e469b7418739606dac65b130bc7c3",
+      "normalization": "lf",
+      "revision": 3
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev4/manifest-v4.json",
+      "sha256": "b5ab96fa8379b309912e540d51f89fe18b7826d779056a8aebbec2fb32634f87",
+      "normalization": "lf",
+      "revision": 4
+    }
+  ],
+  "design": [
+    {
+      "path": "docs/dungeon-redesign/planning/specs/DR-P3_HUD_INPUT_DELTA.md",
+      "sha256": "df435785f68a9c558ae352c55b65b48dad522dcd0b8df15792e27533f0f7199e",
+      "normalization": "lf",
+      "revision": 1
+    }
+  ],
+  "review": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/images/D1440-hud-v3.png",
+      "sha256": "d369979badaf386b48294960ee07f88b967e114e82fff91f4dc2677c250b0887"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/images/D1440-aim-en-v3.png",
+      "sha256": "5f0949d1db0428285e57dc3573506231fa268982439aaa4946b4aa7756b39163"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/images/D1440-gate-v3.png",
+      "sha256": "6d43b953928ba5803b612988537894b4ac5b93f607fb5254de5eedca3ca0c148"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/images/M320-draft-v3.png",
+      "sha256": "5f92e173d197036e8894542578379a7aa92645285bdeac828ce604aeeae7ce17"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/images/L844safe-draft-en-v3.png",
+      "sha256": "048cde9f8cbcbe3bc15266b6839ea69335dda049e46f06dfbef0c64737890882"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/images/M320-build-scroll-en-v3.png",
+      "sha256": "1d06ddc00fa4d65cb02b106e5dfa32e0185fabf6a14cd8c150f28d9674fb0d56"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/images/L844safe-build-scroll-en-v3.png",
+      "sha256": "0f87921cda4afab9dd093f70baf71a161b11c127955dd2f3509e5a942e4a49f2"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/images/D1440-reject-en-v3.png",
+      "sha256": "eeb53422577e1fb64ba50bcc471c34e18ffd595bec70ea4bc60ca89d9498bcf2"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/images/M390-salvage-v3.png",
+      "sha256": "b3c9bd00937bd589ee0887d284998dad9b86ccae55ee68b443ac4505f5944024"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/images/M320-pause-v3.png",
+      "sha256": "0c86bdf20a0c419e9a4360ce4e3b25748e924124df6687930059888db58b63b3"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/images/M390-map-v3.png",
+      "sha256": "82d2f81dfacc5a5597169f980b539b63106f569bccb173cd9199fc3168115426"
+    }
+  ],
+  "context": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/images/D1440-compare-v3.png",
+      "sha256": "07a50390f008d9de74c1c7682e074cca5d758d1b0010d5248a8efe7fa47d0787"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/images/L844-crowd-v3.png",
+      "sha256": "4c2c376e8208ad60beb5c9556c9e6a05bc54b4d8d25f1c814a3af128ce47f8d1"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/images/D1440-gray-v3.png",
+      "sha256": "51ba6ee20f6c781831d856cf91c2fd71d37ff3296079e76988c5902ad8bd2609"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/images/corners-v3.png",
+      "sha256": "fb276f0899311bd046c1de5fc8eab3d0e538095b7707f32faaea57e166dde101"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/capture-v3.json",
+      "sha256": "83809ad585530a3fea7ee8054987181359c0c11937c445db2b375a41d65a4f3b",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/art/PROMPTS.md",
+      "sha256": "52e64fdc304292366357ae09264a69146dbb4cbb1626b84888ef7eaeda8ecadc",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/art/descent.png",
+      "sha256": "ba5708fe1bc4f7d3a81d670e7501f8e6484625ed35e916e9800b3dcb3102e359"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/art/seal.png",
+      "sha256": "e4f20d2a928b400ad879207d95593df389ce3429ec7671a927f5676db7181ceb"
+    }
+  ]
+}

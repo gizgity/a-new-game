@@ -1,0 +1,204 @@
+{
+  "ticket": "DR-P2-CODE-05",
+  "revision": 1,
+  "seed": 808,
+  "browser": "Chrome/157.0.8103.80",
+  "mode": "CDP Chrome headless",
+  "fixture": "compiled DungeonActionInput + DungeonEncounterProgress + DungeonPackCombat; diagnostic button",
+  "desktop": {
+    "viewport": [
+      1440,
+      1000
+    ],
+    "press": {
+      "tick": 0,
+      "hp": 55,
+      "charge": 60,
+      "reuse": 30,
+      "flaskPressed": true,
+      "outcome": "used",
+      "advanced": true
+    },
+    "repeat": {
+      "tick": 1,
+      "hp": 55.083333333333336,
+      "charge": 60,
+      "reuse": 30,
+      "flaskPressed": false,
+      "outcome": null,
+      "advanced": true
+    },
+    "holdPastReuse": {
+      "tick": 31,
+      "hp": 57.58333333333341,
+      "charge": 60,
+      "reuse": 30,
+      "flaskPressed": false,
+      "outcome": null,
+      "advanced": true
+    },
+    "release": {
+      "tick": 32,
+      "hp": 57.66666666666674,
+      "charge": 60,
+      "reuse": 30,
+      "flaskPressed": false,
+      "outcome": null,
+      "advanced": true
+    },
+    "fresh": {
+      "tick": 33,
+      "hp": 92.66666666666674,
+      "charge": 20,
+      "reuse": 63,
+      "flaskPressed": true,
+      "outcome": "used",
+      "advanced": true
+    },
+    "paused": {
+      "tick": 33,
+      "hp": 92.66666666666674,
+      "charge": 20,
+      "reuse": 63,
+      "flaskPressed": false,
+      "outcome": null,
+      "advanced": false
+    },
+    "resumeRelease": {
+      "tick": 34,
+      "hp": 92.75000000000007,
+      "charge": 20,
+      "reuse": 63,
+      "flaskPressed": false,
+      "outcome": null,
+      "advanced": true
+    },
+    "events": [
+      {
+        "type": "keydown",
+        "trusted": true,
+        "code": "KeyF",
+        "repeat": false
+      },
+      {
+        "type": "keydown",
+        "trusted": true,
+        "code": "KeyF",
+        "repeat": true
+      },
+      {
+        "type": "keyup",
+        "trusted": true,
+        "code": "KeyF",
+        "repeat": false
+      },
+      {
+        "type": "keydown",
+        "trusted": true,
+        "code": "KeyF",
+        "repeat": false
+      },
+      {
+        "type": "keyup",
+        "trusted": true,
+        "code": "KeyF",
+        "repeat": false
+      },
+      {
+        "type": "keydown",
+        "trusted": true,
+        "code": "KeyF",
+        "repeat": false
+      },
+      {
+        "type": "keyup",
+        "trusted": true,
+        "code": "KeyF",
+        "repeat": false
+      }
+    ]
+  },
+  "touch": {
+    "viewport": [
+      390,
+      844
+    ],
+    "cancel": {
+      "tick": 0,
+      "hp": 20,
+      "charge": 100,
+      "reuse": 0,
+      "flaskPressed": false,
+      "outcome": null,
+      "advanced": true
+    },
+    "fresh": {
+      "tick": 1,
+      "hp": 55,
+      "charge": 60,
+      "reuse": 31,
+      "flaskPressed": true,
+      "outcome": "used",
+      "advanced": true
+    },
+    "holdPastReuse": {
+      "tick": 32,
+      "hp": 57.58333333333341,
+      "charge": 60,
+      "reuse": 31,
+      "flaskPressed": false,
+      "outcome": null,
+      "advanced": true
+    },
+    "release": {
+      "tick": 33,
+      "hp": 57.66666666666674,
+      "charge": 60,
+      "reuse": 31,
+      "flaskPressed": false,
+      "outcome": null,
+      "advanced": true
+    },
+    "tapBeforeSample": {
+      "tick": 34,
+      "hp": 92.66666666666674,
+      "charge": 20,
+      "reuse": 64,
+      "flaskPressed": true,
+      "outcome": "used",
+      "advanced": true
+    },
+    "events": [
+      {
+        "type": "pointerdown",
+        "trusted": true,
+        "pointer": "touch"
+      },
+      {
+        "type": "pointercancel",
+        "trusted": true,
+        "pointer": "touch"
+      },
+      {
+        "type": "pointerdown",
+        "trusted": true,
+        "pointer": "touch"
+      },
+      {
+        "type": "pointerup",
+        "trusted": true,
+        "pointer": "touch"
+      },
+      {
+        "type": "pointerdown",
+        "trusted": true,
+        "pointer": "touch"
+      },
+      {
+        "type": "pointerup",
+        "trusted": true,
+        "pointer": "touch"
+      }
+    ]
+  }
+}

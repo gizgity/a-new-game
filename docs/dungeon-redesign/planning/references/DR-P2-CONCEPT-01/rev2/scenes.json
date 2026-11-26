@@ -1,0 +1,374 @@
+{
+  "M320.webp": {
+    "seed": 808,
+    "zoom": 0.625,
+    "q": 0.75,
+    "viewport": [
+      320,
+      720
+    ],
+    "player": [
+      1408,
+      640
+    ],
+    "camera": {
+      "x": 1408,
+      "y": 640
+    },
+    "total": 30,
+    "atlasRosterCount": 26,
+    "phase": "imminent",
+    "cueActors": [
+      {
+        "role": "grunt",
+        "rarity": "white",
+        "leader": true,
+        "x": 1360,
+        "y": 656,
+        "cue": "grunt"
+      },
+      {
+        "role": "archer",
+        "rarity": "blue",
+        "leader": true,
+        "x": 1300,
+        "y": 544,
+        "cue": "archer"
+      },
+      {
+        "role": "volatile",
+        "rarity": "white",
+        "leader": false,
+        "x": 1448,
+        "y": 600,
+        "cue": "volatile"
+      },
+      {
+        "role": "bulwark",
+        "rarity": "amber",
+        "leader": true,
+        "x": 1448,
+        "y": 704,
+        "cue": "bulwark"
+      }
+    ],
+    "roles": {
+      "archer": 4,
+      "grunt": 23,
+      "bulwark": 2,
+      "volatile": 1
+    }
+  },
+  "M390.webp": {
+    "seed": 808,
+    "zoom": 0.76171875,
+    "q": 0.75,
+    "viewport": [
+      390,
+      844
+    ],
+    "player": [
+      1408,
+      640
+    ],
+    "camera": {
+      "x": 1408,
+      "y": 640
+    },
+    "total": 45,
+    "atlasRosterCount": 41,
+    "phase": "imminent",
+    "cueActors": [
+      {
+        "role": "grunt",
+        "rarity": "white",
+        "leader": true,
+        "x": 1360,
+        "y": 656,
+        "cue": "grunt"
+      },
+      {
+        "role": "archer",
+        "rarity": "blue",
+        "leader": true,
+        "x": 1300,
+        "y": 544,
+        "cue": "archer"
+      },
+      {
+        "role": "volatile",
+        "rarity": "white",
+        "leader": false,
+        "x": 1448,
+        "y": 600,
+        "cue": "volatile"
+      },
+      {
+        "role": "bulwark",
+        "rarity": "amber",
+        "leader": true,
+        "x": 1448,
+        "y": 704,
+        "cue": "bulwark"
+      }
+    ],
+    "roles": {
+      "archer": 6,
+      "grunt": 34,
+      "bulwark": 2,
+      "volatile": 3
+    }
+  },
+  "L844.webp": {
+    "seed": 808,
+    "zoom": 1.015625,
+    "q": 0.75,
+    "viewport": [
+      844,
+      390
+    ],
+    "player": [
+      1408,
+      640
+    ],
+    "camera": {
+      "x": 1408,
+      "y": 640
+    },
+    "total": 50,
+    "atlasRosterCount": 46,
+    "phase": "imminent",
+    "cueActors": [
+      {
+        "role": "grunt",
+        "rarity": "white",
+        "leader": true,
+        "x": 1360,
+        "y": 656,
+        "cue": "grunt"
+      },
+      {
+        "role": "archer",
+        "rarity": "blue",
+        "leader": true,
+        "x": 1300,
+        "y": 544,
+        "cue": "archer"
+      },
+      {
+        "role": "volatile",
+        "rarity": "white",
+        "leader": false,
+        "x": 1448,
+        "y": 600,
+        "cue": "volatile"
+      },
+      {
+        "role": "bulwark",
+        "rarity": "amber",
+        "leader": true,
+        "x": 1448,
+        "y": 704,
+        "cue": "bulwark"
+      }
+    ],
+    "roles": {
+      "archer": 6,
+      "grunt": 39,
+      "bulwark": 2,
+      "volatile": 3
+    }
+  },
+  "D1440.webp": {
+    "seed": 808,
+    "zoom": 2.6041666666666665,
+    "q": 0.75,
+    "viewport": [
+      1440,
+      1000
+    ],
+    "player": [
+      1408,
+      640
+    ],
+    "camera": {
+      "x": 1408,
+      "y": 640
+    },
+    "total": 60,
+    "atlasRosterCount": 56,
+    "phase": "imminent",
+    "cueActors": [
+      {
+        "role": "grunt",
+        "rarity": "white",
+        "leader": true,
+        "x": 1360,
+        "y": 656,
+        "cue": "grunt"
+      },
+      {
+        "role": "archer",
+        "rarity": "blue",
+        "leader": true,
+        "x": 1300,
+        "y": 544,
+        "cue": "archer"
+      },
+      {
+        "role": "volatile",
+        "rarity": "white",
+        "leader": false,
+        "x": 1448,
+        "y": 600,
+        "cue": "volatile"
+      },
+      {
+        "role": "bulwark",
+        "rarity": "amber",
+        "leader": true,
+        "x": 1448,
+        "y": 704,
+        "cue": "bulwark"
+      }
+    ],
+    "roles": {
+      "archer": 8,
+      "grunt": 46,
+      "bulwark": 2,
+      "volatile": 4
+    }
+  },
+  "crowd-80.webp": {
+    "seed": 808,
+    "zoom": 0.76171875,
+    "q": 0.75,
+    "viewport": [
+      390,
+      844
+    ],
+    "player": [
+      1408,
+      640
+    ],
+    "camera": {
+      "x": 1408,
+      "y": 640
+    },
+    "total": 80,
+    "atlasRosterCount": 78,
+    "phase": "imminent",
+    "cueActors": [
+      {
+        "role": "archer",
+        "rarity": "blue",
+        "leader": true,
+        "x": 1276,
+        "y": 556,
+        "cue": "spines"
+      },
+      {
+        "role": "grunt",
+        "rarity": "amber",
+        "leader": true,
+        "x": 1496,
+        "y": 688,
+        "cue": "snareLine"
+      }
+    ],
+    "roles": {
+      "archer": 12,
+      "grunt": 62,
+      "volatile": 4,
+      "bulwark": 2
+    }
+  },
+  "crowd-120.webp": {
+    "seed": 808,
+    "zoom": 0.76171875,
+    "q": 0.75,
+    "viewport": [
+      390,
+      844
+    ],
+    "player": [
+      1408,
+      640
+    ],
+    "camera": {
+      "x": 1408,
+      "y": 640
+    },
+    "total": 120,
+    "atlasRosterCount": 118,
+    "phase": "imminent",
+    "cueActors": [
+      {
+        "role": "archer",
+        "rarity": "blue",
+        "leader": true,
+        "x": 1276,
+        "y": 556,
+        "cue": "spines"
+      },
+      {
+        "role": "grunt",
+        "rarity": "amber",
+        "leader": true,
+        "x": 1496,
+        "y": 688,
+        "cue": "snareLine"
+      }
+    ],
+    "roles": {
+      "archer": 14,
+      "grunt": 96,
+      "volatile": 8,
+      "bulwark": 2
+    }
+  },
+  "escort.webp": {
+    "seed": 1,
+    "zoom": 0.76171875,
+    "q": 0.75,
+    "viewport": [
+      390,
+      844
+    ],
+    "player": [
+      1280,
+      1408
+    ],
+    "camera": {
+      "x": 1280,
+      "y": 1408
+    },
+    "total": 30,
+    "atlasRosterCount": 28,
+    "phase": "imminent",
+    "cueActors": [
+      {
+        "role": "archer",
+        "rarity": "blue",
+        "leader": true,
+        "x": 1188,
+        "y": 1312,
+        "cue": "delayedMarks"
+      },
+      {
+        "role": "grunt",
+        "rarity": "blue",
+        "leader": false,
+        "x": 1232,
+        "y": 1424,
+        "cue": "grunt"
+      }
+    ],
+    "roles": {
+      "bulwark": 4,
+      "volatile": 1,
+      "grunt": 21,
+      "archer": 4
+    }
+  }
+}

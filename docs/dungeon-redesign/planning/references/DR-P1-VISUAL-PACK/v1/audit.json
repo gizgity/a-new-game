@@ -1,0 +1,72 @@
+{
+  "task": "DR-P1-VISUAL-PACK",
+  "revision": 1,
+  "date": "2026-11-17",
+  "technical": "PASS_STATIC_VISUAL_PACKAGE",
+  "reviewReady": true,
+  "selectedImageGenSources": 10,
+  "rejectedSources": 1,
+  "sheetIllustrations": 48,
+  "registeredConceptFragments": 56,
+  "G2C2StaticPNGs": 195,
+  "layouts": [
+    "M320",
+    "M390",
+    "L844",
+    "T768",
+    "D1440",
+    "D1920",
+    "M390-safe",
+    "L844-safe"
+  ],
+  "actualBaselineWallComposites": 16,
+  "sourceBodyRootChecks": 6205,
+  "matchingV7GeometryComparisons": 142,
+  "protectedByteProofs": 735,
+  "cameraApprovalProofs": 5,
+  "primaryBindings": [
+    {
+      "caseId": "C01",
+      "variant": 1,
+      "seed": 200,
+      "mode": "branch",
+      "transform": 3
+    },
+    {
+      "caseId": "C08",
+      "variant": 2,
+      "seed": 904,
+      "mode": "loop",
+      "transform": 5
+    },
+    {
+      "caseId": "C00",
+      "variant": 3,
+      "seed": 808,
+      "mode": "loop",
+      "transform": 1
+    }
+  ],
+  "minimapStates": 9,
+  "minimapLocales": 2,
+  "minimapGlyphSources": 6,
+  "unknownGateLeaks": 0,
+  "protectedHUDOrCombatMismatch": 0,
+  "failures": [],
+  "approval": {
+    "camera": "USER_APPROVED_V7",
+    "ENV_V1_direction": "APPROVED_FOR_FURTHER_GENERATION",
+    "newENV": null,
+    "newMinimap": null,
+    "milestoneLock": null,
+    "playtest": null
+  },
+  "runtime": "NOT_CHECKED",
+  "productionAuthorization": false,
+  "limitations": [
+    "Static bitmap/SVG design evidence, not actual runtime input/motion/fade/FPS/device testing",
+    "Guide clipping exactness is not pixel-perfect raw painted plane validation; source overlays inspected qualitatively",
+    "Baseline wall composites retain oldfloor/conservative foreground guard, not simulation per-sprite alpha or synchronizednewG2runtime",
+    "C01/C08 are explicit worked synthetic SPEC03fixtures, C00 geometryisolation; no natural-run/RNGacceptance claim"
+  ]
+}

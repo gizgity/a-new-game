@@ -1,0 +1,234 @@
+import type Phaser from 'phaser';
+import { atlas as packTexture, pivotNormalized as packPivot, variants } from '../../../docs/dungeon-redesign/art/DR-P2-ART-01/bindings-v1.json';
+import { atlas as bossTexture, bodyPivotNormalized as bossPivot, soleOffsetScreenPxAtZoom1 as bossSole,
+  facings as bossFrames, projectile } from '../../../docs/dungeon-redesign/art/DR-P2-ART-02/bindings-v1.json';
+import { DUNGEON_ROLE_ATTACKS } from '../config/dungeonEncounters';
+import { artDirection, type ArtDirection } from '../ActorPose';
+import type { Rect, WorldCamera } from './camera';
+import type { DungeonPackActor } from './encounters';
+import type { Point } from './geometry';
+import type { DungeonP2Run } from './p2Run';
+import { DungeonP2HitView } from './p2HitView';
+import { DungeonP2ThreatView } from './p2ThreatView';
+import type { PackWindup } from './packAttacks';
+import type { WorldQueries } from './queries';
+
+type Frame = NonNullable<ReturnType<DungeonP2Run['step']>>;
+type Boss = NonNullable<Frame['boss']>;
+type Add = Boss['adds'][number];
+type PackArt = typeof variants[number];
+type PackPose = 'idle' | 'move' | 'windup' | 'attack' | 'recovery' | 'hit' | 'death';
+type End = { tick: number; point: Point; facing: ArtDirection; art: PackArt; add: boolean; detonation: boolean };
+type VisibleActor = { sprite: Phaser.GameObjects.Image; point: Point; facing: ArtDirection; stride: number; moving: boolean; tick: number };
+
+const packArt = new Map(variants.map(variant => [variant.id, variant]));
+const reinforcement = packArt.get('grunt/escort-white')!;
+const hitTicks = 6, releaseTicks = 4, terminalTicks = 16;
+const face = (point: Point) => artDirection(Math.atan2(point.y, point.x));
+
+export function queueDungeonP2Art(scene: Phaser.Scene, assetUrl: (path: string) => string) {
+  for (const key of [packTexture, bossTexture]) scene.load.atlas(key,
+    assetUrl(`assets/dungeon/p2/${key}.png`), assetUrl(`assets/dungeon/p2/${key}.json`));
+}
+
+function artFor(actor: DungeonPackActor) {
+  return packArt.get(`${actor.role}/${actor.leader ? 'leader' : 'escort'}-${actor.rarity}`)!;
+}
+
+function packFrame(art: PackArt, facing: ArtDirection, pose: PackPose, cue?: PackWindup, detonation = false) {
+  const frames = art.directions[facing];
+  if (cue?.slot === 'special' && 'activeAffix' in frames && frames.activeAffix && cue.key in frames.activeAffix) {
+    const affix = frames.activeAffix[cue.key as keyof typeof frames.activeAffix];
+    return pose === 'windup' ? affix.windup : affix.commit;
+  }
+  if (detonation && 'terminal' in frames && frames.terminal) return frames.terminal.selfDetonated;
+  return frames[pose] ?? frames.idle;
+}
+
+function near({ x, y, width, height }: Rect, point: Point, xMargin: number, yMargin = xMargin) {
+  return point.x >= x - xMargin && point.x <= x + width + xMargin &&
+    point.y >= y - yMargin && point.y <= y + height + yMargin;
+}
+
+export class DungeonP2View {
+  private readonly sprites = new Map<number, VisibleActor>();
+  private readonly impacts = new Map<number, number>();
+  private readonly releases = new Map<number, { tick: number; cue?: PackWindup }>();
+  private readonly ended = new Map<number, End>();
+  private adds = new Map<number, Add>();
+  private readonly threats: DungeonP2ThreatView;
+  private readonly hits: DungeonP2HitView;
+  private hook: Phaser.GameObjects.Image | null = null;
+  private tick = 0;
+  private batch: Frame['batch'] | null = null;
+  private boss: Boss | null = null;
+
+  constructor(private readonly scene: Phaser.Scene, private readonly worldHeight: number) {
+    for (const key of [packTexture, bossTexture]) if (!scene.textures.exists(key)) throw Error(`Missing P2 atlas ${key}`);
+    this.threats = new DungeonP2ThreatView(scene);
+    this.hits = new DungeonP2HitView(scene);
+  }
+
+  advance(live: DungeonP2Run, frame: Frame, camera: WorldCamera) {
+    const { batch, boss } = frame;
+    if (batch.tick <= this.tick) return;
+    this.tick = batch.tick;
+    this.boss = boss;
+    this.batch = frame.entry || !batch.playerAlive || boss?.terminal ? null : batch;
+    if (frame.entry) {
+      this.impacts.clear(); this.releases.clear(); this.ended.clear();
+      this.adds.clear();
+      this.hits.clear();
+      return;
+    }
+    const pointFor = (id: number) => id === live.player.id ? live.player.point
+      : boss?.bossSpawnId === id ? boss.point : this.adds.get(id)?.point ?? live.encounter.actors.get(id)?.point;
+    for (const hit of batch.hits) {
+      if (hit.damage <= 0) continue;
+      const player = hit.target === live.player.id;
+      if (!player) this.impacts.set(hit.target, this.tick);
+      const point = boss?.adds.find(add => add.id === hit.target)?.point ?? pointFor(hit.target);
+      if (!point) continue;
+      const path = hit.projectile === null ? undefined
+        : batch.paths.find(path => path.family === hit.family && path.projectile === hit.projectile);
+      const origin = path?.from ?? batch.areas.find(area => area.family === hit.family)?.origin ?? pointFor(hit.owner);
+      this.hits.record(hit.target, this.tick, hit.damage, Math.sign(point.x - (origin?.x ?? point.x)) || 1,
+        point, hit.hpAfter === 0, player, camera);
+    }
+    for (const cue of batch.cues.committed) this.releases.set(cue.actorId, { tick: this.tick, cue });
+    for (const add of boss?.adds ?? []) {
+      if (add.recoveryUntil === this.tick + DUNGEON_ROLE_ATTACKS.grunt.recovery) {
+        this.releases.set(add.id, { tick: this.tick, cue: this.adds.get(add.id)?.windup ?? undefined });
+      }
+    }
+    const end = (id: number, detonation: boolean) => {
+      const actor = live.encounter.actors.get(id), add = this.adds.get(id), body = actor ?? add;
+      if (!body) return;
+      const aim = this.releases.get(id)?.cue?.direction ?? (actor ? live.combat.ai.stateFor(id)?.facing : add?.facing);
+      this.ended.set(id, { tick: this.tick, point: body.point, facing: aim ? face(aim) : 'south',
+        art: actor ? artFor(actor) : reinforcement, add: !!add, detonation });
+    };
+    for (const kill of batch.kills) end(kill.target, false);
+    for (const removal of batch.selfDetonations) end(removal.target, true);
+    this.adds = new Map((boss?.adds ?? []).map(add => [add.id, add]));
+    for (const [id, at] of this.impacts) if (this.tick - at >= hitTicks) this.impacts.delete(id);
+    for (const [id, at] of this.releases) if (this.tick - at.tick >= releaseTicks) this.releases.delete(id);
+    for (const [id, at] of this.ended) if (this.tick - at.tick >= terminalTicks) this.ended.delete(id);
+  }
+
+  render(live: DungeonP2Run, camera: WorldCamera, queries: WorldQueries) {
+    const inBoss = live.player.zone === 'boss';
+    const viewport = camera.visibleRect;
+    const seen = new Set<number>();
+    this.threats.begin();
+    this.hook?.setVisible(false);
+    if (inBoss) {
+      const boss = this.boss;
+      if (boss) {
+        this.drawBoss(boss, camera, seen);
+        if (!boss.terminal && live.player.hp > 0) this.threats.boss(boss, this.tick, queries, camera);
+        for (const add of boss.adds) {
+          if (add.windup && near(viewport, add.windup.origin, 320)) this.threats.pack(add.windup, this.tick, live.combat, queries, camera);
+          if (!near(viewport, add.point, 84, 140)) continue;
+          this.drawPack(add.id, add.point, face(add.windup?.direction ?? add.facing), reinforcement, add.windup,
+            this.tick < add.recoveryUntil, true, camera, seen);
+        }
+      }
+    } else {
+      for (const actor of live.encounter.actors.values()) {
+        if (actor.hp <= 0 || !near(viewport, actor.point, 320)) continue;
+        const state = live.combat.ai.stateFor(actor.id)!;
+        const cue = state.windup;
+        if (cue && live.player.hp > 0) this.threats.pack(cue, this.tick, live.combat, queries, camera);
+        if (!near(viewport, actor.point, 84, 140)) continue;
+        this.drawPack(actor.id, actor.point, face(cue?.direction ?? state.facing), artFor(actor), cue,
+          state.phase === 'recovery', false, camera, seen);
+      }
+    }
+    for (const [id, end] of this.ended) if (end.add === inBoss && near(viewport, end.point, 84, 140)) {
+      const body = this.body(id, end.point, end.facing, packTexture, packPivot, camera, seen);
+      this.setPack(body, end.art, end.detonation ? 'attack' : 'death', end.add, undefined, end.detonation);
+      const remaining = (terminalTicks - this.tick + end.tick) / terminalTicks;
+      body.sprite.setAlpha(Math.min(1, remaining * 1.6));
+    }
+    if (this.batch) this.threats.batch(this.batch, live.player.zone, queries, camera);
+    this.threats.finish();
+    for (const [id, body] of this.sprites) if (!seen.has(id)) {
+      body.sprite.destroy(); this.sprites.delete(id);
+    }
+  }
+
+  private body(id: number, point: Point, facing: ArtDirection, texture: string, pivot: number[], camera: WorldCamera, seen: Set<number>) {
+    seen.add(id);
+    let body = this.sprites.get(id);
+    if (!body) {
+      const sprite = this.scene.add.image(point.x, point.y * camera.q, texture).setOrigin(pivot[0], pivot[1]);
+      body = { sprite, point, facing, stride: 0, moving: false, tick: this.tick };
+      this.sprites.set(id, body);
+    }
+    if (this.tick !== body.tick) {
+      const advance = Math.hypot(point.x - body.point.x, point.y - body.point.y);
+      body.moving = advance > 1e-6;
+      body.stride += advance;
+      body.tick = this.tick;
+    }
+    body.point = point;
+    body.facing = facing;
+    body.sprite.setPosition(point.x, point.y * camera.q).setAngle(0);
+    const depth = 230 + 55 * point.y / this.worldHeight;
+    if (body.sprite.depth !== depth) body.sprite.setDepth(depth);
+    return body;
+  }
+
+  private setPack(body: VisibleActor, art: PackArt, pose: PackPose, add: boolean, cue?: PackWindup, detonation = false) {
+    const frame = packFrame(art, body.facing, pose, cue, detonation);
+    const scale = add ? reinforcement.reinforcementScale! : 1;
+    if (body.sprite.frame.name !== frame) body.sprite.setFrame(frame, true, false);
+    body.sprite.setScale(scale).setY(body.sprite.y + art.soleOffset * scale).setAlpha(1);
+  }
+
+  private drawPack(id: number, point: Point, facing: ArtDirection, art: PackArt, windup: PackWindup | null,
+    recovering: boolean, add: boolean, camera: WorldCamera, seen: Set<number>) {
+    const release = this.releases.get(id);
+    const cue = windup ?? release?.cue;
+    const body = this.body(id, point, cue ? face(cue.direction) : facing, packTexture, packPivot, camera, seen);
+    const pose = windup ? 'windup' : release ? 'attack' : recovering ? 'recovery' : this.impacts.has(id) ? 'hit' :
+      body.moving && Math.floor(body.stride / 9) % 2 === 0 ? 'move' : 'idle';
+    this.setPack(body, art, pose, add, cue ?? undefined);
+  }
+
+  private drawBoss(boss: Boss, camera: WorldCamera, seen: Set<number>) {
+    const { point, phase, attack } = boss;
+    const facing = face(attack?.aim ?? boss.facing);
+    const frames = bossFrames[facing];
+    const body = this.body(boss.bossSpawnId, point, facing, bossTexture, bossPivot, camera, seen);
+    const frame = boss.hp <= 0 ? frames.death : attack && (phase === 'windup' || phase === 'active' || phase === 'recovery')
+      ? frames.actions[attack.pattern][phase] : this.impacts.has(boss.bossSpawnId) ? frames.hit :
+        body.moving && Math.floor(body.stride / 12) % 2 === 0 ? frames.move : frames.idle;
+    if (body.sprite.frame.name !== frame) body.sprite.setFrame(frame, true, false);
+    body.sprite.setY(body.sprite.y + bossSole).setScale(1);
+    if (attack?.shape.kind !== 'hook') return;
+    // A clipped hook can enter recovery on the same tick as its last path segment.
+    const head = phase === 'active' ? boss.head : phase === 'recovery' && boss.phaseStart === this.tick
+      ? this.batch?.paths.find(path => path.source === 'hook')?.to : null;
+    if (!head) return;
+    const [x, y] = projectile.tetherBodyOffsetsPx[facing];
+    this.threats.tether({ x: point.x + x, y: body.sprite.y + y }, head, camera);
+    this.hook ??= this.scene.add.image(0, 0, bossTexture, projectile.frame).setDepth(299)
+      .setOrigin(projectile.pivotNormalized[0], projectile.pivotNormalized[1]);
+    this.hook.setPosition(head.x, head.y * camera.q).setRotation(Math.atan2(attack.aim.y * camera.q, attack.aim.x)).setVisible(true);
+  }
+
+  get count() { return this.sprites.size; }
+
+  renderHits(playerId: number, player: Phaser.GameObjects.Image, camera: WorldCamera) {
+    this.hits.render(this.tick, playerId, player, camera, id => this.sprites.get(id)?.sprite);
+  }
+
+  destroy() {
+    this.hits.destroy();
+    for (const body of this.sprites.values()) body.sprite.destroy();
+    this.threats.destroy();
+    this.hook?.destroy();
+  }
+}

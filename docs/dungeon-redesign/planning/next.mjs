@@ -16,6 +16,8 @@ const approvalValid = a => Boolean(a && explicit(a.quote) && explicit(a.source)
 /** Read-only selector. The skill, not this script, executes the returned action. */
 export function inspectProgress(root) {
   root = fs.realpathSync(root);
+  let planningOrder = null;
+  let orderSource = null;
   function local(relative) {
     if (typeof relative !== 'string' || !relative || path.isAbsolute(relative)) throw Error(`Path không hợp lệ: ${relative}`);
     const full = path.resolve(root, relative);
@@ -43,7 +45,7 @@ export function inspectProgress(root) {
     const id = task?.id ?? ms?.id ?? 'PROGRESS';
     return {
       schemaVersion: 1, milestone: ms?.id ?? null, task: task?.id ?? null,
-      action, canExecute: !needsUser, reasons,
+      action, canExecute: !needsUser, planningOrder, orderSource, reasons,
       suggestedPrompt: `$dungeon-planning ${instruction}\nPhạm vi: ${id}. ${reasons.length ? `Cần xử lý: ${reasons.join('; ')}. ` : ''}`
         + 'Giữ baseline đã duyệt, ghi artifact/evidence thật, cập nhật PROGRESS.json và handoff. '
         + (needsUser ? 'Chỉ xin duyệt đúng revision/artifact đã đủ; không tự ghi approval.' : 'Làm đúng một bước này rồi kiểm lại; chưa chạy bước tiếp trong cùng lượt.'),
@@ -58,7 +60,49 @@ export function inspectProgress(root) {
     const ids = data.milestones.map(m => m.id);
     if (new Set(ids).size !== ids.length || ids.some(id => !/^DR-P[1-6]$/.test(id))) throw Error('Milestone ID trùng hoặc không hợp lệ');
 
-    for (const ms of data.milestones) {
+    // P0 is the approved source; array order in the progress registry is not authority.
+    const source = data.orderSource;
+    if (!source || !approvalValid(source.approval)) throw Error('Thiếu orderSource/approval của thứ tự P0; không fallback sang thứ tự số');
+    orderSource = source.path;
+    const sourceGaps = proofs([source], 'Nguồn thứ tự P0');
+    if (sourceGaps.length) throw Error(`${sourceGaps.join('; ')}. Dùng đúng bản P0 approved hoặc review delta, không tự đổi hash để bỏ lỗi`);
+    if (!Number.isInteger(source.revision) || source.revision < 1) throw Error('orderSource thiếu revision P0 hợp lệ');
+    const p0 = read(source.path).replace(/\r\n/g, '\n');
+    function section(number) {
+      if (!Number.isInteger(number) || number < 1) throw Error('orderSource thiếu section P0 hợp lệ');
+      const heading = new RegExp(`^## ${number}\\. .+$`, 'm').exec(p0);
+      if (!heading) throw Error(`${source.path}: thiếu section ${number}`);
+      return p0.slice(heading.index + heading[0].length).split(/^## /m)[0];
+    }
+    const rows = [...section(source.orderSection).matchAll(/^\|\s*(\d+)\s*\|\s*Planning\s+(DR-P[1-6])\s*\|/gm)]
+      .map(m => ({ step: Number(m[1]), id: m[2] })).sort((a, b) => a.step - b.step);
+    const orderedIds = rows.map(r => r.id);
+    if (new Set(rows.map(r => r.step)).size !== rows.length || new Set(orderedIds).size !== rows.length
+      || orderedIds.length !== ids.length || ids.some(id => !orderedIds.includes(id))) {
+      throw Error(`${source.path}: bảng thứ tự P0 trùng/thiếu/thừa milestone so với PROGRESS.json`);
+    }
+    const contractRows = [...section(source.dependencySection).matchAll(/^\|\s*(K-[A-Z]+)\s*\/\s*(P[1-6])\s*\|\s*([^|]+)\|/gm)];
+    const owners = new Map();
+    for (const row of contractRows) {
+      if (owners.has(row[1])) throw Error(`${source.path}: contract trùng ${row[1]}`);
+      owners.set(row[1], `DR-${row[2]}`);
+    }
+    if (ids.some(id => ![...owners.values()].includes(id)) || [...owners.values()].some(id => !ids.includes(id))) {
+      throw Error(`${source.path}: dependency contracts thiếu/thừa owner milestone`);
+    }
+    for (const row of contractRows) {
+      const consumer = owners.get(row[1]);
+      for (const dependency of row[3].match(/\bK-[A-Z]+\b/g) ?? []) {
+        const producer = owners.get(dependency);
+        if (!producer) throw Error(`${source.path}: dependency ${dependency} chưa có producer`);
+        if (producer !== consumer && orderedIds.indexOf(producer) >= orderedIds.indexOf(consumer)) {
+          throw Error(`${source.path}: thứ tự P0 trái dependency ${producer} → ${consumer} (${dependency}); không tự đổi thứ tự đã duyệt`);
+        }
+      }
+    }
+    planningOrder = orderedIds;
+    const byId = new Map(data.milestones.map(ms => [ms.id, ms]));
+    for (const ms of planningOrder.map(id => byId.get(id))) {
       if (!exists(ms.plan)) {
         if (ms.acceptance) return repair(ms, [`Đã ghi acceptance nhưng plan ${ms.plan} không tồn tại`]);
         return result(ms, 'plan_milestone', [`Chưa có detailed plan ${ms.plan}`],
@@ -180,6 +224,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   } else {
     const report = inspectProgress(fileURLToPath(new URL('../../../', import.meta.url)));
     if (process.argv.includes('--json')) console.log(JSON.stringify(report, null, 2));
-    else console.log(`${report.milestone ?? 'REWORK'} / ${report.task ?? '-'}: ${report.action}\n${report.reasons.map(r => `- ${r}`).join('\n')}\n\nPrompt:\n${report.suggestedPrompt}`);
+    else console.log(`${report.planningOrder ? `P0: ${report.planningOrder.join(' → ')}\n` : ''}${report.milestone ?? 'REWORK'} / ${report.task ?? '-'}: ${report.action}\n${report.reasons.map(r => `- ${r}`).join('\n')}\n\nPrompt:\n${report.suggestedPrompt}`);
   }
 }

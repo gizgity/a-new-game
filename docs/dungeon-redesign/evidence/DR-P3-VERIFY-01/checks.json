@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-21",
+  "branch": "codex/dungeon-skill-rework",
+  "baseline": "dc16744c959d41e146fb1c4b4d1306c8d002520f",
+  "candidate": "worktree",
+  "specLock": {
+    "milestone": "DR-P3",
+    "revision": 1
+  },
+  "commands": [
+    {
+      "command": "npm.cmd test",
+      "exitCode": 0,
+      "total": 378,
+      "passed": 378,
+      "failed": 0,
+      "keyCases": [
+        "✔ T01 Dash wins before or on the commit tick and preserves a prior commit (8.2691ms)",
+        "✔ Fixture Boss encounter exposes a fixed in-memory checkpoint and retries a failed claim once (2.6701ms)",
+        "✔ S3 compatibility checks all 72 cells, 35 allowed and 37 rejected (5.0211ms)",
+        "✔ Dungeon rewards match both locked seed 42 vectors independently of world RNG and catalog order (4.9115ms)",
+        "✔ Dungeon mid reload rolls back to entry and replays exact offers under a new token (0.7315ms)",
+        "✔ Dungeon Boss checkpoint round-trips pending and claim, preserving state on a failed write and rejecting late callbacks (17.0622ms)",
+        "✔ Dungeon reward cadence produces 17 choices over nine depths with no final or simultaneous-defeat Boss offer (1.9431ms)"
+      ]
+    },
+    {
+      "command": "npm.cmd run build",
+      "exitCode": 0,
+      "typecheck": "PASS",
+      "warning": "Vite warns about chunks over 500 kB after minification."
+    }
+  ],
+  "dist": [
+    {
+      "path": "dist/assets/dungeonActionFixture-B3yCng43.js",
+      "sha256": "34a8cf02757d240308be8ba745fea93f0cd37700318a00a4d93edce48670eb33"
+    },
+    {
+      "path": "dist/assets/dungeonActionFixture-BKyHuypT.css",
+      "sha256": "ebc0ac6b7210762422cfaf0d6bd531b8c584bf1d7b593910792d80009bdf9dc9"
+    },
+    {
+      "path": "dist/assets/dungeonFixture-BLBUzVIA.js",
+      "sha256": "b192982c6a452fc8a363da23facce231d2851a49b9fb4f0f28779f338531d9e1"
+    },
+    {
+      "path": "dist/assets/dungeonFixture-DND9rrTC.css",
+      "sha256": "ae285ed928a886963c18b609f35af0c8e3f46d48c5fc9b99099e646e87f882f9"
+    }
+  ]
+}

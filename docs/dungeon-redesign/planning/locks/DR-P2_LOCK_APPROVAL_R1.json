@@ -1,0 +1,21 @@
+{
+  "milestone": "DR-P2",
+  "revision": 1,
+  "type": "SPEC_LOCK_APPROVAL",
+  "status": "APPROVED",
+  "approval": {
+    "quote": "Duyệt khóa DR-P2 rev1",
+    "date": "2026-11-23",
+    "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi trình manifest DRAFT DR-P2 rev1.",
+    "scope": "Khóa thiết kế DR-P2 rev1: Encounters/Slice rev3, bốn target đã duyệt, K-W rev2/K-A rev1 và phạm vi lát cắt một map."
+  },
+  "reviewedDraft": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P2_LOCK_R1_DRAFT.json",
+    "sha256": "2ba7014569a99458bf238d2885d0521d1834a4a433841b4c11c56d37e1b9264d",
+    "normalization": "lf"
+  },
+  "approvedArtifactSetSha256": "7c20e73f7cb53480b58916724e4bcd9906bc3c08d1e2fc856d5dc06ff6acce2a",
+  "artifactSetNormalization": "UTF-8 JSON.stringify reviewedDraft.artifacts, giữ thứ tự mảng và khóa",
+  "scope": "Một lượt combat Hầm Ấn Vỡ nấc 1/A0 trên K-W/K-A, từ starter thật qua bầy, bình, mốc thưởng/cửa, một Chain Warden và thưởng an toàn với checkpoint trong bộ nhớ. Entry P2 riêng, mobile-first và desktop-equivalent.",
+  "milestoneAcceptance": null
+}

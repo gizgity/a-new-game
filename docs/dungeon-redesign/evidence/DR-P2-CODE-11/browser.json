@@ -1,0 +1,2725 @@
+{
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/157.0.8103.81",
+    "revision": "@889506582cb857405853ea070cac2e36fcf16534",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "jsVersion": "15.7.112.43"
+  },
+  "renderer": "WebGL",
+  "runs": {
+    "M320-route": {
+      "device": "M320",
+      "w": 320,
+      "h": 720,
+      "touch": true,
+      "mode": "route",
+      "images": {
+        "A5": "M320-A5.webp",
+        "A1": "M320-A1.webp"
+      },
+      "matches": {
+        "A5": {
+          "tick": 46,
+          "sprites": [
+            {
+              "name": "a5-split",
+              "x": 1408,
+              "y": 293.99249999999995,
+              "w": 150,
+              "h": 130.79999999999998,
+              "depth": 228,
+              "alpha": 0.95,
+              "origin": [
+                0.49548,
+                0.98982
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": false,
+            "totem": false,
+            "ward": false,
+            "beam": false
+          },
+          "flights": [],
+          "effects": [
+            {
+              "age": 0.3684210526315789,
+              "kind": "area",
+              "source": "A5"
+            }
+          ],
+          "zoom": 0.625,
+          "visible": {
+            "x": 1126.949064227336,
+            "y": -457.613598383487,
+            "width": 512,
+            "height": 1536
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 4,
+          "enemies": 140
+        },
+        "A1": {
+          "tick": 52,
+          "sprites": [
+            {
+              "name": "a5-split",
+              "x": 1408,
+              "y": 293.99249999999995,
+              "w": 150,
+              "h": 130.79999999999998,
+              "depth": 228,
+              "alpha": 0.95,
+              "origin": [
+                0.49548,
+                0.98982
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a1-blade",
+              "x": 1359.7987861495333,
+              "y": 303.45156985762753,
+              "w": 102.432,
+              "h": 68.904,
+              "depth": 228,
+              "alpha": 1,
+              "origin": [
+                0.48371,
+                0.5
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": false,
+            "totem": false,
+            "ward": false,
+            "beam": false
+          },
+          "flights": [],
+          "effects": [
+            {
+              "age": 0.5263157894736842,
+              "kind": "area",
+              "source": "A5"
+            },
+            {
+              "age": 0,
+              "kind": "area",
+              "source": "A1"
+            }
+          ],
+          "zoom": 0.625,
+          "visible": {
+            "x": 1113.4180007670016,
+            "y": -415.14735160306793,
+            "width": 512,
+            "height": 1536
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 3,
+          "enemies": 124
+        }
+      },
+      "corners": {},
+      "trace": []
+    },
+    "M390-route": {
+      "device": "M390",
+      "w": 390,
+      "h": 844,
+      "touch": true,
+      "mode": "route",
+      "images": {
+        "A5start": "M390-A5start.webp",
+        "A5flare": "M390-A5flare.webp",
+        "A5": "M390-A5.webp",
+        "A1": "M390-A1.webp",
+        "A5smoke": "M390-A5smoke.webp"
+      },
+      "matches": {
+        "A5start": {
+          "tick": 32,
+          "sprites": [
+            {
+              "name": "a5-fissure",
+              "x": 1408,
+              "y": 293.99249999999995,
+              "w": 68.39999999999999,
+              "h": 40.8,
+              "depth": 228,
+              "alpha": 0.95,
+              "origin": [
+                0.50417,
+                0.98
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": false,
+            "totem": false,
+            "ward": false,
+            "beam": false
+          },
+          "flights": [],
+          "effects": [
+            {
+              "age": 0,
+              "kind": "area",
+              "source": "A5"
+            }
+          ],
+          "zoom": 0.76171875,
+          "visible": {
+            "x": 1144.6616924585694,
+            "y": -483.5992710740103,
+            "width": 512,
+            "height": 1477.3606837606837
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 1,
+          "enemies": 120
+        },
+        "A5flare": {
+          "tick": 37,
+          "sprites": [
+            {
+              "name": "a5-tongue",
+              "x": 1408,
+              "y": 293.99249999999995,
+              "w": 103.2,
+              "h": 129.6,
+              "depth": 228,
+              "alpha": 0.95,
+              "origin": [
+                0.63609,
+                0.9887
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": false,
+            "totem": false,
+            "ward": false,
+            "beam": false
+          },
+          "flights": [],
+          "effects": [
+            {
+              "age": 0.13157894736842105,
+              "kind": "area",
+              "source": "A5"
+            }
+          ],
+          "zoom": 0.76171875,
+          "visible": {
+            "x": 1137.590923860425,
+            "y": -463.16169031388745,
+            "width": 512,
+            "height": 1477.3606837606837
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 1,
+          "enemies": 121
+        },
+        "A5": {
+          "tick": 46,
+          "sprites": [
+            {
+              "name": "a5-split",
+              "x": 1408,
+              "y": 293.99249999999995,
+              "w": 150,
+              "h": 130.79999999999998,
+              "depth": 228,
+              "alpha": 0.95,
+              "origin": [
+                0.49548,
+                0.98982
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": false,
+            "totem": false,
+            "ward": false,
+            "beam": false
+          },
+          "flights": [],
+          "effects": [
+            {
+              "age": 0.3684210526315789,
+              "kind": "area",
+              "source": "A5"
+            }
+          ],
+          "zoom": 0.76171875,
+          "visible": {
+            "x": 1126.5506300068696,
+            "y": -427.31867233865006,
+            "width": 512,
+            "height": 1477.3606837606837
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 4,
+          "enemies": 129
+        },
+        "A1": {
+          "tick": 52,
+          "sprites": [
+            {
+              "name": "a5-split",
+              "x": 1408,
+              "y": 293.99249999999995,
+              "w": 150,
+              "h": 130.79999999999998,
+              "depth": 228,
+              "alpha": 0.95,
+              "origin": [
+                0.49548,
+                0.98982
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a1-blade",
+              "x": 1359.7987861495333,
+              "y": 303.45156985762753,
+              "w": 102.432,
+              "h": 68.904,
+              "depth": 228,
+              "alpha": 1,
+              "origin": [
+                0.48371,
+                0.5
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": false,
+            "totem": false,
+            "ward": false,
+            "beam": false
+          },
+          "flights": [],
+          "effects": [
+            {
+              "age": 0.5263157894736842,
+              "kind": "area",
+              "source": "A5"
+            },
+            {
+              "age": 0,
+              "kind": "area",
+              "source": "A1"
+            }
+          ],
+          "zoom": 0.76171875,
+          "visible": {
+            "x": 1113.9281353497033,
+            "y": -387.4067016689366,
+            "width": 512,
+            "height": 1477.3606837606837
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 3,
+          "enemies": 124
+        },
+        "A5smoke": {
+          "tick": 57,
+          "sprites": [
+            {
+              "name": "a5-smoke",
+              "x": 1408,
+              "y": 293.99249999999995,
+              "w": 129.6,
+              "h": 117.6,
+              "depth": 228,
+              "alpha": 0.6499999999999999,
+              "origin": [
+                0.44,
+                0.98942
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": false,
+            "totem": false,
+            "ward": false,
+            "beam": false
+          },
+          "flights": [],
+          "effects": [
+            {
+              "age": 0.6578947368421053,
+              "kind": "area",
+              "source": "A5"
+            },
+            {
+              "age": 0.2777777777777778,
+              "kind": "area",
+              "source": "A1"
+            }
+          ],
+          "zoom": 0.76171875,
+          "visible": {
+            "x": 1116.8154948430386,
+            "y": -376.3396134649672,
+            "width": 512,
+            "height": 1477.3606837606837
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 4,
+          "enemies": 124
+        }
+      },
+      "corners": {},
+      "pause": 46,
+      "reset": {
+        "vfx": {
+          "sprites": 0,
+          "pool": 0,
+          "materialDepth": 228,
+          "detailDepth": 291
+        },
+        "phase": "playing"
+      },
+      "trace": []
+    },
+    "L844-route": {
+      "device": "L844",
+      "w": 844,
+      "h": 390,
+      "touch": true,
+      "mode": "route",
+      "images": {
+        "A5": "L844-A5.webp",
+        "A1": "L844-A1.webp"
+      },
+      "matches": {
+        "A5": {
+          "tick": 46,
+          "sprites": [
+            {
+              "name": "a5-split",
+              "x": 1408,
+              "y": 293.99249999999995,
+              "w": 150,
+              "h": 130.79999999999998,
+              "depth": 228,
+              "alpha": 0.95,
+              "origin": [
+                0.49548,
+                0.98982
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": false,
+            "totem": false,
+            "ward": false,
+            "beam": false
+          },
+          "flights": [],
+          "effects": [
+            {
+              "age": 0.3684210526315789,
+              "kind": "area",
+              "source": "A5"
+            }
+          ],
+          "zoom": 1.015625,
+          "visible": {
+            "x": 967.7939438793659,
+            "y": 53.10812459387461,
+            "width": 831.0153846153846,
+            "height": 512
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 4,
+          "enemies": 43
+        },
+        "A1": {
+          "tick": 52,
+          "sprites": [
+            {
+              "name": "a5-split",
+              "x": 1408,
+              "y": 293.99249999999995,
+              "w": 150,
+              "h": 130.79999999999998,
+              "depth": 228,
+              "alpha": 0.95,
+              "origin": [
+                0.49548,
+                0.98982
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a1-blade",
+              "x": 1359.7987861495333,
+              "y": 303.45156985762753,
+              "w": 102.432,
+              "h": 68.904,
+              "depth": 228,
+              "alpha": 1,
+              "origin": [
+                0.48371,
+                0.5
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": false,
+            "totem": false,
+            "ward": false,
+            "beam": false
+          },
+          "flights": [],
+          "effects": [
+            {
+              "age": 0.5263157894736842,
+              "kind": "area",
+              "source": "A5"
+            },
+            {
+              "age": 0,
+              "kind": "area",
+              "source": "A1"
+            }
+          ],
+          "zoom": 1.015625,
+          "visible": {
+            "x": 954.479539908655,
+            "y": 95.32560053511088,
+            "width": 831.0153846153846,
+            "height": 512
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 3,
+          "enemies": 40
+        }
+      },
+      "corners": {},
+      "trace": []
+    },
+    "D1440-route": {
+      "device": "D1440",
+      "w": 1440,
+      "h": 1000,
+      "touch": false,
+      "mode": "route",
+      "images": {
+        "A5": "D1440-A5.webp",
+        "A1": "D1440-A1.webp"
+      },
+      "matches": {
+        "A5": {
+          "tick": 46,
+          "sprites": [
+            {
+              "name": "a5-split",
+              "x": 1408,
+              "y": 293.99249999999995,
+              "w": 150,
+              "h": 130.79999999999998,
+              "depth": 228,
+              "alpha": 0.95,
+              "origin": [
+                0.49548,
+                0.98982
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": false,
+            "totem": false,
+            "ward": false,
+            "beam": false
+          },
+          "flights": [],
+          "effects": [
+            {
+              "age": 0.3684210526315789,
+              "kind": "area",
+              "source": "A5"
+            }
+          ],
+          "zoom": 2.6041666666666665,
+          "visible": {
+            "x": 1106.471607698997,
+            "y": 54.38294623748243,
+            "width": 552.96,
+            "height": 512
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 4,
+          "enemies": 43
+        },
+        "A1": {
+          "tick": 52,
+          "sprites": [
+            {
+              "name": "a5-split",
+              "x": 1408,
+              "y": 293.99249999999995,
+              "w": 150,
+              "h": 130.79999999999998,
+              "depth": 228,
+              "alpha": 0.95,
+              "origin": [
+                0.49548,
+                0.98982
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a1-blade",
+              "x": 1359.7987861495333,
+              "y": 303.45156985762753,
+              "w": 102.432,
+              "h": 68.904,
+              "depth": 228,
+              "alpha": 1,
+              "origin": [
+                0.48371,
+                0.5
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": false,
+            "totem": false,
+            "ward": false,
+            "beam": false
+          },
+          "flights": [],
+          "effects": [
+            {
+              "age": 0.5263157894736842,
+              "kind": "area",
+              "source": "A5"
+            },
+            {
+              "age": 0,
+              "kind": "area",
+              "source": "A1"
+            }
+          ],
+          "zoom": 2.6041666666666665,
+          "visible": {
+            "x": 1093.4021873266943,
+            "y": 96.3579976590654,
+            "width": 552.96,
+            "height": 512
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 3,
+          "enemies": 40
+        }
+      },
+      "corners": {},
+      "trace": []
+    },
+    "M320-bolt": {
+      "device": "M320",
+      "w": 320,
+      "h": 720,
+      "touch": true,
+      "mode": "bolt",
+      "images": {
+        "A2dart": "M320-A2dart.webp",
+        "A2": "M320-A2.webp",
+        "A7": "M320-A7.webp",
+        "A2wall": "M320-A2wall.webp"
+      },
+      "matches": {
+        "A2dart": {
+          "tick": 5,
+          "sprites": [
+            {
+              "name": "a2-dart",
+              "x": 1432,
+              "y": 92.75,
+              "w": 13.2,
+              "h": 8.8,
+              "depth": 291,
+              "alpha": 0.8,
+              "origin": [
+                0.98615,
+                0.46032
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a2-dart",
+              "x": 1408,
+              "y": 100.80000000000001,
+              "w": 4.800000000000011,
+              "h": 13.44,
+              "depth": 291,
+              "alpha": 0.95,
+              "origin": [
+                0.98615,
+                0.46032
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": false,
+            "totem": false,
+            "ward": false,
+            "beam": false
+          },
+          "flights": [
+            {
+              "family": "[\"p1-session-2\",1,0,false]",
+              "source": "A2",
+              "projectile": 0,
+              "from": {
+                "x": 1408,
+                "y": 128
+              },
+              "to": {
+                "x": 1408,
+                "y": 134.4
+              },
+              "trail": {
+                "x": 1408,
+                "y": 128
+              },
+              "ended": false
+            }
+          ],
+          "effects": [
+            {
+              "age": 0.2,
+              "kind": "shot"
+            }
+          ],
+          "zoom": 0.625,
+          "visible": {
+            "x": 1152,
+            "y": -621.8772883878457,
+            "width": 512,
+            "height": 1536
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 0,
+          "enemies": 3
+        },
+        "A2": {
+          "tick": 8,
+          "sprites": [
+            {
+              "name": "a2-dart",
+              "x": 1432,
+              "y": 92.75,
+              "w": 13.2,
+              "h": 8.8,
+              "depth": 291,
+              "alpha": 0.19999999999999996,
+              "origin": [
+                0.98615,
+                0.46032
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a2-contact",
+              "x": 1408,
+              "y": 114.75,
+              "w": 16.72,
+              "h": 13.65,
+              "depth": 291,
+              "alpha": 1,
+              "origin": [
+                0.46626,
+                0.53271
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a2-dart",
+              "x": 1408,
+              "y": 115.20000000000002,
+              "w": 19.200000000000017,
+              "h": 13.44,
+              "depth": 291,
+              "alpha": 0.95,
+              "origin": [
+                0.98615,
+                0.46032
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": false,
+            "totem": false,
+            "ward": false,
+            "beam": false
+          },
+          "flights": [
+            {
+              "family": "[\"p1-session-2\",1,0,false]",
+              "source": "A2",
+              "projectile": 0,
+              "from": {
+                "x": 1408,
+                "y": 147.20000000000002
+              },
+              "to": {
+                "x": 1408,
+                "y": 153.60000000000002
+              },
+              "trail": {
+                "x": 1408,
+                "y": 128
+              },
+              "ended": false
+            }
+          ],
+          "effects": [
+            {
+              "age": 0.8,
+              "kind": "shot"
+            },
+            {
+              "age": 0,
+              "kind": "contact"
+            }
+          ],
+          "zoom": 0.625,
+          "visible": {
+            "x": 1152,
+            "y": -636.9167890071253,
+            "width": 512,
+            "height": 1536
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 0,
+          "enemies": 3
+        },
+        "A7": {
+          "tick": 35,
+          "sprites": [
+            {
+              "name": "a7-plate",
+              "x": 1427.918584287042,
+              "y": 92.28,
+              "w": 21.84,
+              "h": 18.72,
+              "depth": 228,
+              "alpha": 0.83,
+              "origin": [
+                0.50251,
+                0.49286
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a7-plate",
+              "x": 1408,
+              "y": 100.56,
+              "w": 21.84,
+              "h": 18.72,
+              "depth": 228,
+              "alpha": 0.83,
+              "origin": [
+                0.50251,
+                0.49286
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a7-plate",
+              "x": 1388.081415712958,
+              "y": 92.28,
+              "w": 21.84,
+              "h": 18.72,
+              "depth": 228,
+              "alpha": 0.83,
+              "origin": [
+                0.50251,
+                0.49286
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a7-plate",
+              "x": 1388.081415712958,
+              "y": 75.72,
+              "w": 21.84,
+              "h": 18.72,
+              "depth": 228,
+              "alpha": 0.83,
+              "origin": [
+                0.50251,
+                0.49286
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a7-plate",
+              "x": 1408,
+              "y": 67.44,
+              "w": 21.84,
+              "h": 18.72,
+              "depth": 228,
+              "alpha": 0.83,
+              "origin": [
+                0.50251,
+                0.49286
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a7-plate",
+              "x": 1428.8928628662995,
+              "y": 75.315,
+              "w": 21.84,
+              "h": 18.72,
+              "depth": 228,
+              "alpha": 0.83,
+              "origin": [
+                0.50251,
+                0.49286
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": false,
+            "totem": false,
+            "ward": true,
+            "beam": false
+          },
+          "flights": [],
+          "effects": [],
+          "zoom": 0.625,
+          "visible": {
+            "x": 1152,
+            "y": -639.9949070773358,
+            "width": 512,
+            "height": 1536
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 0,
+          "enemies": 3
+        },
+        "A2wall": {
+          "tick": 81,
+          "sprites": [
+            {
+              "name": "a7-plate",
+              "x": 1427.918584287042,
+              "y": 92.28,
+              "w": 21.84,
+              "h": 18.72,
+              "depth": 228,
+              "alpha": 0.83,
+              "origin": [
+                0.50251,
+                0.49286
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a7-plate",
+              "x": 1408,
+              "y": 100.56,
+              "w": 21.84,
+              "h": 18.72,
+              "depth": 228,
+              "alpha": 0.83,
+              "origin": [
+                0.50251,
+                0.49286
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a7-plate",
+              "x": 1388.081415712958,
+              "y": 92.28,
+              "w": 21.84,
+              "h": 18.72,
+              "depth": 228,
+              "alpha": 0.83,
+              "origin": [
+                0.50251,
+                0.49286
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a7-plate",
+              "x": 1388.081415712958,
+              "y": 75.72,
+              "w": 21.84,
+              "h": 18.72,
+              "depth": 228,
+              "alpha": 0.83,
+              "origin": [
+                0.50251,
+                0.49286
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a7-plate",
+              "x": 1408,
+              "y": 67.44,
+              "w": 21.84,
+              "h": 18.72,
+              "depth": 228,
+              "alpha": 0.83,
+              "origin": [
+                0.50251,
+                0.49286
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a7-plate",
+              "x": 1427.918584287042,
+              "y": 75.72,
+              "w": 21.84,
+              "h": 18.72,
+              "depth": 228,
+              "alpha": 0.83,
+              "origin": [
+                0.50251,
+                0.49286
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a2-dart",
+              "x": 1408,
+              "y": 24.0075,
+              "w": 32.99999999999999,
+              "h": 13.44,
+              "depth": 291,
+              "alpha": 0.95,
+              "origin": [
+                0.98615,
+                0.46032
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": false,
+            "totem": false,
+            "ward": true,
+            "beam": false
+          },
+          "flights": [
+            {
+              "family": "[\"p1-session-2\",3,0,false]",
+              "source": "A2",
+              "projectile": 0,
+              "from": {
+                "x": 1408,
+                "y": 38.399999999999956
+              },
+              "to": {
+                "x": 1408,
+                "y": 32.01
+              },
+              "trail": {
+                "x": 1408,
+                "y": 76.00999999999999
+              },
+              "ended": true
+            }
+          ],
+          "effects": [],
+          "zoom": 0.625,
+          "visible": {
+            "x": 1152,
+            "y": -641.6371770395249,
+            "width": 512,
+            "height": 1536
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 0,
+          "enemies": 3
+        }
+      },
+      "corners": {},
+      "trace": [
+        {
+          "tick": 81,
+          "areas": [],
+          "families": [],
+          "endings": [
+            {
+              "family": "[\"p1-session-2\",3,0,false]",
+              "projectile": 0,
+              "fraction": 0.9984374999999934,
+              "reason": "wall"
+            }
+          ],
+          "entry": false,
+          "totem": false
+        }
+      ]
+    },
+    "D1440-bolt": {
+      "device": "D1440",
+      "w": 1440,
+      "h": 1000,
+      "touch": false,
+      "mode": "bolt",
+      "images": {
+        "A2": "D1440-A2.webp",
+        "A7": "D1440-A7.webp"
+      },
+      "matches": {
+        "A2": {
+          "tick": 8,
+          "sprites": [
+            {
+              "name": "a2-dart",
+              "x": 1432,
+              "y": 92.75,
+              "w": 13.2,
+              "h": 8.8,
+              "depth": 291,
+              "alpha": 0.19999999999999996,
+              "origin": [
+                0.98615,
+                0.46032
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a2-contact",
+              "x": 1408,
+              "y": 114.75,
+              "w": 16.72,
+              "h": 13.65,
+              "depth": 291,
+              "alpha": 1,
+              "origin": [
+                0.46626,
+                0.53271
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a2-dart",
+              "x": 1408,
+              "y": 115.20000000000002,
+              "w": 19.200000000000017,
+              "h": 13.44,
+              "depth": 291,
+              "alpha": 0.95,
+              "origin": [
+                0.98615,
+                0.46032
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": false,
+            "totem": false,
+            "ward": false,
+            "beam": false
+          },
+          "flights": [
+            {
+              "family": "[\"p1-session-2\",1,0,false]",
+              "source": "A2",
+              "projectile": 0,
+              "from": {
+                "x": 1408,
+                "y": 147.20000000000002
+              },
+              "to": {
+                "x": 1408,
+                "y": 153.60000000000002
+              },
+              "trail": {
+                "x": 1408,
+                "y": 128
+              },
+              "ended": false
+            }
+          ],
+          "effects": [
+            {
+              "age": 0.8,
+              "kind": "shot"
+            },
+            {
+              "age": 0,
+              "kind": "contact"
+            }
+          ],
+          "zoom": 2.6041666666666665,
+          "visible": {
+            "x": 1131.52,
+            "y": -115.98244195104999,
+            "width": 552.96,
+            "height": 512
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 0,
+          "enemies": 3
+        },
+        "A7": {
+          "tick": 35,
+          "sprites": [
+            {
+              "name": "a7-plate",
+              "x": 1427.918584287042,
+              "y": 92.28,
+              "w": 21.84,
+              "h": 18.72,
+              "depth": 228,
+              "alpha": 0.83,
+              "origin": [
+                0.50251,
+                0.49286
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a7-plate",
+              "x": 1408,
+              "y": 100.56,
+              "w": 21.84,
+              "h": 18.72,
+              "depth": 228,
+              "alpha": 0.83,
+              "origin": [
+                0.50251,
+                0.49286
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a7-plate",
+              "x": 1388.081415712958,
+              "y": 92.28,
+              "w": 21.84,
+              "h": 18.72,
+              "depth": 228,
+              "alpha": 0.83,
+              "origin": [
+                0.50251,
+                0.49286
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a7-plate",
+              "x": 1388.081415712958,
+              "y": 75.72,
+              "w": 21.84,
+              "h": 18.72,
+              "depth": 228,
+              "alpha": 0.83,
+              "origin": [
+                0.50251,
+                0.49286
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a7-plate",
+              "x": 1408,
+              "y": 67.44,
+              "w": 21.84,
+              "h": 18.72,
+              "depth": 228,
+              "alpha": 0.83,
+              "origin": [
+                0.50251,
+                0.49286
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a7-plate",
+              "x": 1428.8928628662995,
+              "y": 75.315,
+              "w": 21.84,
+              "h": 18.72,
+              "depth": 228,
+              "alpha": 0.83,
+              "origin": [
+                0.50251,
+                0.49286
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": false,
+            "totem": false,
+            "ward": true,
+            "beam": false
+          },
+          "flights": [],
+          "effects": [],
+          "zoom": 2.6041666666666665,
+          "visible": {
+            "x": 1131.52,
+            "y": -127.99453767769387,
+            "width": 552.96,
+            "height": 512
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 0,
+          "enemies": 3
+        }
+      },
+      "corners": {},
+      "trace": []
+    },
+    "M390-pulse": {
+      "device": "M390",
+      "w": 390,
+      "h": 844,
+      "touch": true,
+      "mode": "pulse",
+      "images": {
+        "A3": "M390-A3.webp",
+        "A6": "M390-A6.webp",
+        "A6form": "M390-A6form.webp"
+      },
+      "matches": {
+        "A3": {
+          "tick": 39,
+          "sprites": [
+            {
+              "name": "a6-wind-2",
+              "x": 1440,
+              "y": 480,
+              "w": 115.19999999999999,
+              "h": 127.19999999999999,
+              "depth": 228,
+              "alpha": 0.72,
+              "origin": [
+                0.456,
+                0.99425
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1478.5175231128837,
+              "y": 478.1299787116754,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.5454545454545454,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1439.05797274789,
+              "y": 514.8171142361788,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.5454545454545454,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1376.211135436548,
+              "y": 514.5531300255772,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.5454545454545454,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1337.3019615161484,
+              "y": 477.5368115747501,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.5454545454545454,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1351.6298525512564,
+              "y": 431.64220167245975,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.5454545454545454,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1408.4056143567223,
+              "y": 411.4288776545612,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.5454545454545454,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1464.8759402785513,
+              "y": 432.11788478319954,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.5454545454545454,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": true,
+            "totem": false,
+            "ward": false,
+            "beam": false
+          },
+          "flights": [],
+          "effects": [
+            {
+              "age": 0.45454545454545453,
+              "kind": "area",
+              "source": "A3"
+            }
+          ],
+          "zoom": 0.76171875,
+          "visible": {
+            "x": 1153.357351037807,
+            "y": -98.7953924273146,
+            "width": 512,
+            "height": 1477.3606837606837
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 1,
+          "enemies": 67
+        },
+        "A6": {
+          "tick": 45,
+          "sprites": [
+            {
+              "name": "a6-wind-2",
+              "x": 1440,
+              "y": 480,
+              "w": 100.224,
+              "h": 127.19999999999999,
+              "depth": 228,
+              "alpha": 0.89,
+              "origin": [
+                0.456,
+                0.99425
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1486.1312402613187,
+              "y": 482.83763960390513,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.2727272727272727,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1442.4112757180992,
+              "y": 523.4858540282264,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.2727272727272727,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1372.7789186970492,
+              "y": 523.1933676663516,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.2727272727272727,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1329.6687542762465,
+              "y": 482.18042871440696,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.2727272727272727,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1345.5436155516493,
+              "y": 431.33061671469704,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.2727272727272727,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1408.4494081947232,
+              "y": 408.93487725013597,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.2727272727272727,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1471.016787300914,
+              "y": 431.85765892736765,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.2727272727272727,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": true,
+            "totem": false,
+            "ward": false,
+            "beam": false
+          },
+          "flights": [],
+          "effects": [
+            {
+              "age": 0.7272727272727273,
+              "kind": "area",
+              "source": "A3"
+            },
+            {
+              "age": 0,
+              "kind": "area",
+              "source": "A6"
+            }
+          ],
+          "zoom": 0.76171875,
+          "visible": {
+            "x": 1152.135831522556,
+            "y": -98.69185510759905,
+            "width": 512,
+            "height": 1477.3606837606837
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 1,
+          "enemies": 67
+        },
+        "A6form": {
+          "tick": 52,
+          "sprites": [
+            {
+              "name": "a6-wind-1",
+              "x": 1440,
+              "y": 480,
+              "w": 115.19999999999999,
+              "h": 127.19999999999999,
+              "depth": 228,
+              "alpha": 0.72,
+              "origin": [
+                0.48209,
+                0.9942
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": true,
+            "totem": false,
+            "ward": false,
+            "beam": false
+          },
+          "flights": [],
+          "effects": [],
+          "zoom": 0.76171875,
+          "visible": {
+            "x": 1146.0883272396406,
+            "y": -223.4856908513267,
+            "width": 512,
+            "height": 1477.3606837606837
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 1,
+          "enemies": 67
+        }
+      },
+      "corners": {
+        "TL": {
+          "color": "M390-TL.webp",
+          "gray": "M390-TL-gray.webp"
+        },
+        "TR": {
+          "color": "M390-TR.webp",
+          "gray": "M390-TR-gray.webp"
+        },
+        "BL": {
+          "color": "M390-BL.webp",
+          "gray": "M390-BL-gray.webp"
+        },
+        "BR": {
+          "color": "M390-BR.webp",
+          "gray": "M390-BR-gray.webp"
+        }
+      },
+      "trace": [
+        {
+          "tick": 45,
+          "areas": [
+            {
+              "family": "[\"p1-session-2\",2,1,false]",
+              "source": "A6",
+              "origin": {
+                "x": 1440,
+                "y": 640
+              },
+              "shape": {
+                "kind": "disk",
+                "radius": 112
+              }
+            }
+          ],
+          "families": [
+            {
+              "id": "[\"p1-session-2\",2,1,false]",
+              "cast": 2,
+              "emission": 1,
+              "echo": false,
+              "source": "A6",
+              "owner": -1
+            }
+          ],
+          "endings": [],
+          "entry": false,
+          "totem": false
+        }
+      ]
+    },
+    "D1440-pulse": {
+      "device": "D1440",
+      "w": 1440,
+      "h": 1000,
+      "touch": false,
+      "mode": "pulse",
+      "images": {
+        "A3": "D1440-A3.webp",
+        "A6": "D1440-A6.webp"
+      },
+      "matches": {
+        "A3": {
+          "tick": 39,
+          "sprites": [
+            {
+              "name": "a6-wind-2",
+              "x": 1440,
+              "y": 480,
+              "w": 115.19999999999999,
+              "h": 127.19999999999999,
+              "depth": 228,
+              "alpha": 0.72,
+              "origin": [
+                0.456,
+                0.99425
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1478.5175231128837,
+              "y": 478.1299787116754,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.5454545454545454,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1439.05797274789,
+              "y": 514.8171142361788,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.5454545454545454,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1376.211135436548,
+              "y": 514.5531300255772,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.5454545454545454,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1337.3019615161484,
+              "y": 477.5368115747501,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.5454545454545454,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1351.6298525512564,
+              "y": 431.64220167245975,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.5454545454545454,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1408.4056143567223,
+              "y": 411.4288776545612,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.5454545454545454,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1464.8759402785513,
+              "y": 432.11788478319954,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.5454545454545454,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": true,
+            "totem": false,
+            "ward": false,
+            "beam": false
+          },
+          "flights": [],
+          "effects": [
+            {
+              "age": 0.45454545454545453,
+              "kind": "area",
+              "source": "A3"
+            }
+          ],
+          "zoom": 2.6041666666666665,
+          "visible": {
+            "x": 1132.8562998490409,
+            "y": 383.99374623232984,
+            "width": 552.96,
+            "height": 512
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 1,
+          "enemies": 67
+        },
+        "A6": {
+          "tick": 45,
+          "sprites": [
+            {
+              "name": "a6-wind-2",
+              "x": 1440,
+              "y": 480,
+              "w": 100.224,
+              "h": 127.19999999999999,
+              "depth": 228,
+              "alpha": 0.89,
+              "origin": [
+                0.456,
+                0.99425
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1486.1312402613187,
+              "y": 482.83763960390513,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.2727272727272727,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1442.4112757180992,
+              "y": 523.4858540282264,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.2727272727272727,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1372.7789186970492,
+              "y": 523.1933676663516,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.2727272727272727,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1329.6687542762465,
+              "y": 482.18042871440696,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.2727272727272727,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1345.5436155516493,
+              "y": 431.33061671469704,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.2727272727272727,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1408.4494081947232,
+              "y": 408.93487725013597,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.2727272727272727,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a3-crest",
+              "x": 1471.016787300914,
+              "y": 431.85765892736765,
+              "w": 38.4,
+              "h": 25.919999999999998,
+              "depth": 228,
+              "alpha": 0.2727272727272727,
+              "origin": [
+                0.47215,
+                0.93578
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": true,
+            "totem": false,
+            "ward": false,
+            "beam": false
+          },
+          "flights": [],
+          "effects": [
+            {
+              "age": 0.7272727272727273,
+              "kind": "area",
+              "source": "A3"
+            },
+            {
+              "age": 0,
+              "kind": "area",
+              "source": "A6"
+            }
+          ],
+          "zoom": 2.6041666666666665,
+          "visible": {
+            "x": 1131.5655659062456,
+            "y": 383.9997867555014,
+            "width": 552.96,
+            "height": 512
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 1,
+          "enemies": 67
+        }
+      },
+      "corners": {
+        "TL": {
+          "color": "D1440-TL.webp",
+          "gray": "D1440-TL-gray.webp"
+        },
+        "TR": {
+          "color": "D1440-TR.webp",
+          "gray": "D1440-TR-gray.webp"
+        },
+        "BL": {
+          "color": "D1440-BL.webp",
+          "gray": "D1440-BL-gray.webp"
+        },
+        "BR": {
+          "color": "D1440-BR.webp",
+          "gray": "D1440-BR-gray.webp"
+        }
+      },
+      "trace": [
+        {
+          "tick": 45,
+          "areas": [
+            {
+              "family": "[\"p1-session-2\",2,1,false]",
+              "source": "A6",
+              "origin": {
+                "x": 1440,
+                "y": 640
+              },
+              "shape": {
+                "kind": "disk",
+                "radius": 112
+              }
+            }
+          ],
+          "families": [
+            {
+              "id": "[\"p1-session-2\",2,1,false]",
+              "cast": 2,
+              "emission": 1,
+              "echo": false,
+              "source": "A6",
+              "owner": -1
+            }
+          ],
+          "endings": [],
+          "entry": false,
+          "totem": false
+        }
+      ]
+    },
+    "M320-beam": {
+      "device": "M320",
+      "w": 320,
+      "h": 720,
+      "touch": true,
+      "mode": "beam",
+      "images": {
+        "A8land": "M320-A8land.webp",
+        "A4": "M320-A4.webp",
+        "A8": "M320-A8.webp",
+        "A8last": "M320-A8last.webp"
+      },
+      "matches": {
+        "A8land": {
+          "tick": 24,
+          "sprites": [
+            {
+              "name": "a8-shards",
+              "x": 1408,
+              "y": 120,
+              "w": 41.189473684210526,
+              "h": 28,
+              "depth": 228,
+              "alpha": 0.6842105263157895,
+              "origin": [
+                0.47857,
+                0.93706
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": false,
+            "totem": true,
+            "ward": false,
+            "beam": false
+          },
+          "flights": [],
+          "effects": [
+            {
+              "age": 0.3157894736842105,
+              "kind": "turretLand"
+            }
+          ],
+          "zoom": 0.625,
+          "visible": {
+            "x": 1152,
+            "y": -637.716098032863,
+            "width": 512,
+            "height": 1536
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 0,
+          "enemies": 3
+        },
+        "A4": {
+          "tick": 41,
+          "sprites": [
+            {
+              "name": "a4-arc",
+              "x": 1408,
+              "y": 174,
+              "w": 146.64,
+              "h": 16.799999999999997,
+              "depth": 291,
+              "alpha": 0.96,
+              "origin": [
+                0.50129,
+                0.44218
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": false,
+            "totem": true,
+            "ward": false,
+            "beam": true
+          },
+          "flights": [],
+          "effects": [],
+          "zoom": 0.625,
+          "visible": {
+            "x": 1152,
+            "y": -616.6669828322688,
+            "width": 512,
+            "height": 1536
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 0,
+          "enemies": 3
+        },
+        "A8": {
+          "tick": 48,
+          "sprites": [
+            {
+              "name": "a8-amber",
+              "x": 1408,
+              "y": 123.75,
+              "w": 19.76,
+              "h": 10.8,
+              "depth": 291,
+              "alpha": 1,
+              "origin": [
+                0.12367,
+                0.49107
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a4-arc",
+              "x": 1408,
+              "y": 174,
+              "w": 146.64,
+              "h": 16.799999999999997,
+              "depth": 291,
+              "alpha": 0.96,
+              "origin": [
+                0.50129,
+                0.44218
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": false,
+            "totem": true,
+            "ward": false,
+            "beam": true
+          },
+          "flights": [],
+          "effects": [
+            {
+              "age": 0,
+              "kind": "turretShot"
+            }
+          ],
+          "zoom": 0.625,
+          "visible": {
+            "x": 1152,
+            "y": -619.3224541071161,
+            "width": 512,
+            "height": 1536
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 0,
+          "enemies": 3
+        },
+        "A8last": {
+          "tick": 318,
+          "sprites": [
+            {
+              "name": "a8-amber",
+              "x": 1408,
+              "y": 123.75,
+              "w": 19.76,
+              "h": 10.8,
+              "depth": 291,
+              "alpha": 1,
+              "origin": [
+                0.12367,
+                0.49107
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": false,
+            "totem": false,
+            "ward": false,
+            "beam": false
+          },
+          "flights": [],
+          "effects": [
+            {
+              "age": 0,
+              "kind": "turretShot"
+            }
+          ],
+          "zoom": 0.625,
+          "visible": {
+            "x": 1152,
+            "y": -639.9999999999999,
+            "width": 512,
+            "height": 1536
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 0,
+          "enemies": 3
+        }
+      },
+      "corners": {},
+      "trace": [
+        {
+          "tick": 48,
+          "areas": [],
+          "families": [
+            {
+              "id": "[\"p1-session-2\",1,1,false]",
+              "cast": 1,
+              "emission": 1,
+              "echo": false,
+              "source": "A8",
+              "owner": -1,
+              "volley": {
+                "origin": {
+                  "x": 1408,
+                  "y": 160
+                },
+                "direction": {
+                  "x": 0,
+                  "y": 1
+                }
+              }
+            }
+          ],
+          "endings": [],
+          "entry": false,
+          "totem": true
+        },
+        {
+          "tick": 78,
+          "areas": [],
+          "families": [
+            {
+              "id": "[\"p1-session-2\",1,2,false]",
+              "cast": 1,
+              "emission": 2,
+              "echo": false,
+              "source": "A8",
+              "owner": -1,
+              "volley": {
+                "origin": {
+                  "x": 1408,
+                  "y": 160
+                },
+                "direction": {
+                  "x": 0,
+                  "y": 1
+                }
+              }
+            }
+          ],
+          "endings": [],
+          "entry": false,
+          "totem": true
+        },
+        {
+          "tick": 108,
+          "areas": [],
+          "families": [
+            {
+              "id": "[\"p1-session-2\",1,3,false]",
+              "cast": 1,
+              "emission": 3,
+              "echo": false,
+              "source": "A8",
+              "owner": -1,
+              "volley": {
+                "origin": {
+                  "x": 1408,
+                  "y": 160
+                },
+                "direction": {
+                  "x": 0,
+                  "y": 1
+                }
+              }
+            }
+          ],
+          "endings": [],
+          "entry": false,
+          "totem": true
+        },
+        {
+          "tick": 138,
+          "areas": [],
+          "families": [
+            {
+              "id": "[\"p1-session-2\",1,4,false]",
+              "cast": 1,
+              "emission": 4,
+              "echo": false,
+              "source": "A8",
+              "owner": -1,
+              "volley": {
+                "origin": {
+                  "x": 1408,
+                  "y": 160
+                },
+                "direction": {
+                  "x": 0,
+                  "y": 1
+                }
+              }
+            }
+          ],
+          "endings": [],
+          "entry": false,
+          "totem": true
+        },
+        {
+          "tick": 168,
+          "areas": [],
+          "families": [
+            {
+              "id": "[\"p1-session-2\",1,5,false]",
+              "cast": 1,
+              "emission": 5,
+              "echo": false,
+              "source": "A8",
+              "owner": -1,
+              "volley": {
+                "origin": {
+                  "x": 1408,
+                  "y": 160
+                },
+                "direction": {
+                  "x": 0,
+                  "y": 1
+                }
+              }
+            }
+          ],
+          "endings": [],
+          "entry": false,
+          "totem": true
+        },
+        {
+          "tick": 198,
+          "areas": [],
+          "families": [
+            {
+              "id": "[\"p1-session-2\",1,6,false]",
+              "cast": 1,
+              "emission": 6,
+              "echo": false,
+              "source": "A8",
+              "owner": -1,
+              "volley": {
+                "origin": {
+                  "x": 1408,
+                  "y": 160
+                },
+                "direction": {
+                  "x": 0,
+                  "y": 1
+                }
+              }
+            }
+          ],
+          "endings": [],
+          "entry": false,
+          "totem": true
+        },
+        {
+          "tick": 228,
+          "areas": [],
+          "families": [
+            {
+              "id": "[\"p1-session-2\",1,7,false]",
+              "cast": 1,
+              "emission": 7,
+              "echo": false,
+              "source": "A8",
+              "owner": -1,
+              "volley": {
+                "origin": {
+                  "x": 1408,
+                  "y": 160
+                },
+                "direction": {
+                  "x": 0,
+                  "y": 1
+                }
+              }
+            }
+          ],
+          "endings": [],
+          "entry": false,
+          "totem": true
+        },
+        {
+          "tick": 258,
+          "areas": [],
+          "families": [
+            {
+              "id": "[\"p1-session-2\",1,8,false]",
+              "cast": 1,
+              "emission": 8,
+              "echo": false,
+              "source": "A8",
+              "owner": -1,
+              "volley": {
+                "origin": {
+                  "x": 1408,
+                  "y": 160
+                },
+                "direction": {
+                  "x": 0,
+                  "y": 1
+                }
+              }
+            }
+          ],
+          "endings": [],
+          "entry": false,
+          "totem": true
+        },
+        {
+          "tick": 288,
+          "areas": [],
+          "families": [
+            {
+              "id": "[\"p1-session-2\",1,9,false]",
+              "cast": 1,
+              "emission": 9,
+              "echo": false,
+              "source": "A8",
+              "owner": -1,
+              "volley": {
+                "origin": {
+                  "x": 1408,
+                  "y": 160
+                },
+                "direction": {
+                  "x": 0,
+                  "y": 1
+                }
+              }
+            }
+          ],
+          "endings": [],
+          "entry": false,
+          "totem": true
+        },
+        {
+          "tick": 318,
+          "areas": [],
+          "families": [
+            {
+              "id": "[\"p1-session-2\",1,10,false]",
+              "cast": 1,
+              "emission": 10,
+              "echo": false,
+              "source": "A8",
+              "owner": -1,
+              "volley": {
+                "origin": {
+                  "x": 1408,
+                  "y": 160
+                },
+                "direction": {
+                  "x": 0,
+                  "y": 1
+                }
+              }
+            }
+          ],
+          "endings": [],
+          "entry": false,
+          "totem": false
+        }
+      ]
+    },
+    "D1440-beam": {
+      "device": "D1440",
+      "w": 1440,
+      "h": 1000,
+      "touch": false,
+      "mode": "beam",
+      "images": {
+        "A4": "D1440-A4.webp",
+        "A8": "D1440-A8.webp"
+      },
+      "matches": {
+        "A4": {
+          "tick": 41,
+          "sprites": [
+            {
+              "name": "a4-arc",
+              "x": 1408,
+              "y": 174,
+              "w": 146.64,
+              "h": 16.799999999999997,
+              "depth": 291,
+              "alpha": 0.96,
+              "origin": [
+                0.50129,
+                0.44218
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": false,
+            "totem": true,
+            "ward": false,
+            "beam": true
+          },
+          "flights": [],
+          "effects": [],
+          "zoom": 2.6041666666666665,
+          "visible": {
+            "x": 1131.52,
+            "y": -104.59395829670464,
+            "width": 552.96,
+            "height": 512
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 0,
+          "enemies": 3
+        },
+        "A8": {
+          "tick": 48,
+          "sprites": [
+            {
+              "name": "a8-amber",
+              "x": 1408,
+              "y": 123.75,
+              "w": 19.76,
+              "h": 10.8,
+              "depth": 291,
+              "alpha": 1,
+              "origin": [
+                0.12367,
+                0.49107
+              ],
+              "texture": "skill-vfx-r2-v1"
+            },
+            {
+              "name": "a4-arc",
+              "x": 1408,
+              "y": 174,
+              "w": 146.64,
+              "h": 16.799999999999997,
+              "depth": 291,
+              "alpha": 0.96,
+              "origin": [
+                0.50129,
+                0.44218
+              ],
+              "texture": "skill-vfx-r2-v1"
+            }
+          ],
+          "active": {
+            "field": false,
+            "totem": true,
+            "ward": false,
+            "beam": true
+          },
+          "flights": [],
+          "effects": [
+            {
+              "age": 0,
+              "kind": "turretShot"
+            }
+          ],
+          "zoom": 2.6041666666666665,
+          "visible": {
+            "x": 1131.52,
+            "y": -109.57789159060152,
+            "width": 552.96,
+            "height": 512
+          },
+          "renderer": 2,
+          "threats": 296,
+          "hud": "auto",
+          "playerDepth": 400,
+          "threatCount": 0,
+          "enemies": 3
+        }
+      },
+      "corners": {},
+      "trace": [
+        {
+          "tick": 48,
+          "areas": [],
+          "families": [
+            {
+              "id": "[\"p1-session-2\",1,1,false]",
+              "cast": 1,
+              "emission": 1,
+              "echo": false,
+              "source": "A8",
+              "owner": -1,
+              "volley": {
+                "origin": {
+                  "x": 1408,
+                  "y": 160
+                },
+                "direction": {
+                  "x": 0,
+                  "y": 1
+                }
+              }
+            }
+          ],
+          "endings": [],
+          "entry": false,
+          "totem": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,3045 @@
+{
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/157.0.8103.80",
+    "revision": "@5cb0fce6746acfc926045c45b23d811d479c49b9",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "jsVersion": "15.7.112.43"
+  },
+  "seed": 808,
+  "cases": {
+    "M390-blast": {
+      "event": {
+        "name": "blast",
+        "tick": 32,
+        "hits": [
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 8,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 14,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 15,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 17,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 45,
+            "absorbed": 0,
+            "hpBefore": 45,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 23,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 24,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 26,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 29,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 30,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 31,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 32,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 35,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 36,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 38,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 45,
+            "absorbed": 0,
+            "hpBefore": 45,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 40,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 41,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          }
+        ],
+        "paths": [],
+        "areas": [
+          {
+            "family": "[\"p1-session-2\",1,0,false]",
+            "source": "A5",
+            "origin": {
+              "x": 1408,
+              "y": 391.9899999999999
+            },
+            "shape": {
+              "kind": "disk",
+              "radius": 96
+            }
+          }
+        ],
+        "point": {
+          "x": 1394.9405969236127,
+          "y": 269.175505072992
+        }
+      },
+      "sample": {
+        "renderer": 2,
+        "tick": 32,
+        "flashes": [],
+        "overlays": [
+          {
+            "x": 1406.8975255111952,
+            "y": 287.52911425697005,
+            "depth": 233.32266442242798,
+            "alpha": 0.78
+          },
+          {
+            "x": 1449.9722033260068,
+            "y": 311.36832665925095,
+            "depth": 233.61172012836394,
+            "alpha": 0.78
+          },
+          {
+            "x": 1493.684176649154,
+            "y": 291.2675584286547,
+            "depth": 233.36799388218165,
+            "alpha": 0.78
+          },
+          {
+            "x": 1430.966931815703,
+            "y": 340.76732120308884,
+            "depth": 233.95909550312388,
+            "alpha": 0.78
+          },
+          {
+            "x": 1362.5726603734763,
+            "y": 355.43360309293655,
+            "depth": 234.14602131968948,
+            "alpha": 0.78
+          },
+          {
+            "x": 1473.3590099111968,
+            "y": 322.9619373438927,
+            "depth": 233.75229521382585,
+            "alpha": 0.78
+          },
+          {
+            "x": 1428.4444084041297,
+            "y": 299.2059937571274,
+            "depth": 233.46424916063535,
+            "alpha": 0.78
+          },
+          {
+            "x": 1449.614501795785,
+            "y": 288.6420806755002,
+            "depth": 233.33615938561564,
+            "alpha": 0.78
+          },
+          {
+            "x": 1363.7307332975706,
+            "y": 310.60650208401023,
+            "depth": 233.6024828374384,
+            "alpha": 0.78
+          },
+          {
+            "x": 1471.613893812797,
+            "y": 301.03766414043116,
+            "depth": 233.48645856784032,
+            "alpha": 0.78
+          },
+          {
+            "x": 1407.52708491995,
+            "y": 354.9991665714196,
+            "depth": 234.14075368109084,
+            "alpha": 0.78
+          },
+          {
+            "x": 1343.885888464497,
+            "y": 323.66209172384424,
+            "depth": 233.7607847400378,
+            "alpha": 0.78
+          },
+          {
+            "x": 1407.584861503922,
+            "y": 377.4976177823296,
+            "depth": 234.41355236199914,
+            "alpha": 0.78
+          },
+          {
+            "x": 1385.844368340481,
+            "y": 319.37266097787915,
+            "depth": 233.70877444660127,
+            "alpha": 0.78
+          },
+          {
+            "x": 1405.4620136105784,
+            "y": 332.8957849458316,
+            "depth": 233.87274530600104,
+            "alpha": 0.78
+          },
+          {
+            "x": 1407.6557163916098,
+            "y": 310.0061523166952,
+            "depth": 233.59520346415746,
+            "alpha": 0.78
+          }
+        ],
+        "numbers": [
+          {
+            "id": 36,
+            "text": "−60",
+            "visible": true,
+            "x": 1406.584861503922,
+            "y": 348.5591562438681,
+            "start": 533.3333333333334
+          },
+          {
+            "id": 23,
+            "text": "−60",
+            "visible": true,
+            "x": 1361.5726603734763,
+            "y": 297.6130902724238,
+            "start": 533.3333333333334
+          },
+          {
+            "id": 32,
+            "text": "−60",
+            "visible": true,
+            "x": 1422.2809310737962,
+            "y": 298.49147426372735,
+            "start": 533.3333333333334
+          },
+          {
+            "id": 17,
+            "text": "−45",
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "start": 873.3333333333334
+          },
+          {
+            "id": 40,
+            "text": "−60",
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "start": 1213.3333333333335
+          },
+          {
+            "id": 35,
+            "text": "−60",
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "start": 873.3333333333334
+          },
+          {
+            "id": 24,
+            "text": "−60",
+            "visible": true,
+            "x": 1488.112856065043,
+            "y": 280.89527067722605,
+            "start": 533.3333333333334
+          },
+          {
+            "id": 38,
+            "text": "−45",
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "start": 1553.3333333333335
+          },
+          {
+            "id": 14,
+            "text": "−60",
+            "visible": true,
+            "x": 1433.2183571721607,
+            "y": 168.63034675346194,
+            "start": 533.3333333333334
+          },
+          {
+            "id": 30,
+            "text": "−60",
+            "visible": true,
+            "x": 1362.7307332975706,
+            "y": 168.63034675346194,
+            "start": 533.3333333333334
+          },
+          {
+            "id": 41,
+            "text": "−60",
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "start": 873.3333333333334
+          },
+          {
+            "id": 31,
+            "text": "−60",
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "start": 533.3333333333334
+          },
+          {
+            "id": 26,
+            "text": "−60",
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "start": 873.3333333333334
+          },
+          {
+            "id": 15,
+            "text": "−60",
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "start": 873.3333333333334
+          },
+          {
+            "id": 29,
+            "text": "−60",
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "start": 1213.3333333333335
+          },
+          {
+            "id": 8,
+            "text": "−60",
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "start": 1213.3333333333335
+          }
+        ],
+        "camera": {
+          "x": 1144.3195097231614,
+          "y": -479.42843794389523,
+          "width": 512,
+          "height": 1477.3606837606837
+        },
+        "player": {
+          "x": 1394.9405969236127,
+          "y": 198.881628804744,
+          "angle": 0
+        },
+        "impacts": [
+          8,
+          14,
+          15,
+          17,
+          23,
+          24,
+          26,
+          29,
+          30,
+          31,
+          32,
+          35,
+          36,
+          38,
+          40,
+          41
+        ],
+        "sprites": 120
+      }
+    },
+    "M390-slice": {
+      "event": {
+        "name": "slice",
+        "tick": 91,
+        "hits": [
+          {
+            "tick": 91,
+            "fraction": 1,
+            "cast": 13,
+            "emission": 0,
+            "family": "[\"p1-session-2\",13,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 1,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 108,
+            "absorbed": 0,
+            "hpBefore": 135,
+            "hpAfter": 27
+          },
+          {
+            "tick": 91,
+            "fraction": 1,
+            "cast": 13,
+            "emission": 0,
+            "family": "[\"p1-session-2\",13,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 2,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 91,
+            "fraction": 1,
+            "cast": 13,
+            "emission": 0,
+            "family": "[\"p1-session-2\",13,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 3,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 91,
+            "fraction": 1,
+            "cast": 13,
+            "emission": 0,
+            "family": "[\"p1-session-2\",13,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 4,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 91,
+            "fraction": 1,
+            "cast": 13,
+            "emission": 0,
+            "family": "[\"p1-session-2\",13,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 11,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 108,
+            "absorbed": 0,
+            "hpBefore": 315,
+            "hpAfter": 207
+          },
+          {
+            "tick": 91,
+            "fraction": 1,
+            "cast": 13,
+            "emission": 0,
+            "family": "[\"p1-session-2\",13,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 34,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          }
+        ],
+        "paths": [
+          {
+            "family": "[\"p1-session-2\",4,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1509.5570088382003,
+              "y": 428.2237930857035
+            },
+            "to": {
+              "x": 1506.9950545611605,
+              "y": 425.50825113976794
+            }
+          },
+          {
+            "family": "[\"p1-session-2\",5,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1401.8230969614206,
+              "y": 481.79048516636686
+            },
+            "to": {
+              "x": 1401.4965988004017,
+              "y": 478.07145616289984
+            }
+          },
+          {
+            "family": "[\"p1-session-2\",6,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1340.4710521819281,
+              "y": 483.96419209872954
+            },
+            "to": {
+              "x": 1341.3824532013198,
+              "y": 480.343815604547
+            }
+          }
+        ],
+        "areas": [
+          {
+            "family": "[\"p1-session-2\",13,0,false]",
+            "source": "A1",
+            "origin": {
+              "x": 1351.193898656872,
+              "y": 441.36961462664465
+            },
+            "shape": {
+              "kind": "cone",
+              "direction": {
+                "x": -0.24412527305133522,
+                "y": 0.9697437037989012
+              },
+              "radius": 102.4,
+              "halfAngle": 1.3089969389957472
+            }
+          }
+        ],
+        "point": {
+          "x": 1351.193898656872,
+          "y": 441.36961462664465
+        }
+      },
+      "sample": {
+        "renderer": 2,
+        "tick": 91,
+        "flashes": [],
+        "overlays": [
+          {
+            "x": 1405.4145767326283,
+            "y": 406.2748531533782,
+            "depth": 234.75338876971688,
+            "alpha": 0.78
+          },
+          {
+            "x": 1287.8966907706276,
+            "y": 366.6399173569739,
+            "depth": 234.28190035066876,
+            "alpha": 0.78
+          },
+          {
+            "x": 1305.3778395480317,
+            "y": 369.490501379355,
+            "depth": 234.31646431037578,
+            "alpha": 0.78
+          },
+          {
+            "x": 1365.4661250260438,
+            "y": 368.3987955113064,
+            "depth": 234.3032271360498,
+            "alpha": 0.78
+          },
+          {
+            "x": 1331.3570419880118,
+            "y": 404.3759677804163,
+            "depth": 234.7303643659442,
+            "alpha": 0.78
+          },
+          {
+            "x": 1294.446448562062,
+            "y": 350.6194340557006,
+            "depth": 234.08764845878827,
+            "alpha": 0.78
+          }
+        ],
+        "numbers": [
+          {
+            "id": 40,
+            "text": "−60",
+            "visible": true,
+            "x": 1404.4620136105784,
+            "y": 280.60138338430204,
+            "start": 1213.3333333333335
+          },
+          {
+            "id": 38,
+            "text": "−45",
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "start": 1553.3333333333335
+          },
+          {
+            "id": 29,
+            "text": "−60",
+            "visible": true,
+            "x": 1448.614501795785,
+            "y": 236.34767911397063,
+            "start": 1213.3333333333335
+          },
+          {
+            "id": 8,
+            "text": "−60",
+            "visible": true,
+            "x": 1405.8975255111952,
+            "y": 145.27440673039388,
+            "start": 1213.3333333333335
+          },
+          {
+            "id": 16,
+            "text": "−60",
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "start": 2166.666666666667
+          },
+          {
+            "id": 39,
+            "text": "−60",
+            "visible": true,
+            "x": 1323.3050460980098,
+            "y": 230.59092113442642,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 13,
+            "text": "−60",
+            "visible": true,
+            "x": 1304.788246022839,
+            "y": 276.6157552614388,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 1,
+            "text": "−108",
+            "visible": false,
+            "x": 1299.016883875956,
+            "y": 266.26276148594553,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 11,
+            "text": "−108",
+            "visible": false,
+            "x": 1430.466931815703,
+            "y": 289.234431486116,
+            "start": 2536.666666666667
+          },
+          {
+            "id": 3,
+            "text": "−60",
+            "visible": false,
+            "x": 1342.885888464497,
+            "y": 271.12920200687154,
+            "start": 2196.666666666667
+          },
+          {
+            "id": 4,
+            "text": "−60",
+            "visible": false,
+            "x": 1406.6557163916098,
+            "y": 145.03591857495067,
+            "start": 2536.666666666667
+          },
+          {
+            "id": 2,
+            "text": "−60",
+            "visible": false,
+            "x": 1443.1982545579758,
+            "y": 233.5448989119495,
+            "start": 2536.666666666667
+          },
+          {
+            "id": 34,
+            "text": "−60",
+            "visible": false,
+            "x": 1492.684176649154,
+            "y": 238.73466871168193,
+            "start": 2196.666666666667
+          }
+        ],
+        "camera": {
+          "x": 1089.5455659344998,
+          "y": -274.48190966167687,
+          "width": 512,
+          "height": 1477.3606837606837
+        },
+        "player": {
+          "x": 1351.193898656872,
+          "y": 328.02721096998346,
+          "angle": 0
+        },
+        "impacts": [
+          1,
+          2,
+          3,
+          4,
+          11,
+          34
+        ],
+        "sprites": 120
+      }
+    },
+    "M390-playerHit": {
+      "event": {
+        "name": "playerHit",
+        "tick": 97,
+        "hits": [
+          {
+            "tick": 97,
+            "fraction": 0.6223770919050519,
+            "cast": 6,
+            "emission": 0,
+            "family": "[\"p1-session-2\",6,0,false]",
+            "projectile": 0,
+            "owner": 11,
+            "source": "archer",
+            "target": -1,
+            "echo": false,
+            "hop": 0,
+            "offered": 9.600000000000001,
+            "damage": 9.599999999999994,
+            "absorbed": 0,
+            "hpBefore": 100,
+            "hpAfter": 90.4
+          }
+        ],
+        "paths": [
+          {
+            "family": "[\"p1-session-2\",4,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1494.1852831759613,
+              "y": 411.9305414100901
+            },
+            "to": {
+              "x": 1491.6233288989215,
+              "y": 409.2149994641545
+            }
+          },
+          {
+            "family": "[\"p1-session-2\",5,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1399.8641079953072,
+              "y": 459.4763111455647
+            },
+            "to": {
+              "x": 1399.5376098342883,
+              "y": 455.75728214209767
+            }
+          },
+          {
+            "family": "[\"p1-session-2\",6,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1345.939458298278,
+              "y": 462.24193313363423
+            },
+            "to": {
+              "x": 1346.5066934142862,
+              "y": 459.9886937395835
+            }
+          },
+          {
+            "family": "[\"p1-session-2\",8,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1545.4362241133447,
+              "y": 461.471639810513
+            },
+            "to": {
+              "x": 1542.2373299239346,
+              "y": 459.5468401474998
+            }
+          }
+        ],
+        "areas": [],
+        "point": {
+          "x": 1351.193898656872,
+          "y": 441.36961462664465
+        }
+      },
+      "sample": {
+        "renderer": 2,
+        "tick": 97,
+        "flashes": [],
+        "overlays": [
+          {
+            "x": 1407.5877909226608,
+            "y": 406.2748531533782,
+            "depth": 234.75338876971688,
+            "alpha": 0.11898305084745767
+          },
+          {
+            "x": 1285.7234765805952,
+            "y": 366.6399173569739,
+            "depth": 234.28190035066876,
+            "alpha": 0.11898305084745767
+          },
+          {
+            "x": 1303.2046253579992,
+            "y": 369.490501379355,
+            "depth": 234.31646431037578,
+            "alpha": 0.11898305084745767
+          },
+          {
+            "x": 1367.6393392160762,
+            "y": 368.3987955113064,
+            "depth": 234.3032271360498,
+            "alpha": 0.11898305084745767
+          },
+          {
+            "x": 1329.1838277979793,
+            "y": 404.3759677804163,
+            "depth": 234.7303643659442,
+            "alpha": 0.11898305084745767
+          },
+          {
+            "x": 1292.2732343720295,
+            "y": 350.6194340557006,
+            "depth": 234.08764845878827,
+            "alpha": 0.11898305084745767
+          },
+          {
+            "x": 1353.819539682513,
+            "y": 328.02721096998346,
+            "depth": 399.999999,
+            "alpha": 1
+          },
+          {
+            "x": 1348.568257631231,
+            "y": 328.02721096998346,
+            "depth": 399.999999,
+            "alpha": 1
+          },
+          {
+            "x": 1351.193898656872,
+            "y": 330.6528519956245,
+            "depth": 399.999999,
+            "alpha": 1
+          },
+          {
+            "x": 1351.193898656872,
+            "y": 325.40156994434244,
+            "depth": 399.999999,
+            "alpha": 1
+          },
+          {
+            "x": 1351.193898656872,
+            "y": 328.02721096998346,
+            "depth": 400.000001,
+            "alpha": 0.94
+          }
+        ],
+        "numbers": [
+          {
+            "id": 38,
+            "text": "−45",
+            "visible": true,
+            "x": 1385.844368340481,
+            "y": 291.45052452148667,
+            "start": 1553.3333333333335
+          },
+          {
+            "id": 16,
+            "text": "−60",
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "start": 2166.666666666667
+          },
+          {
+            "id": 39,
+            "text": "−60",
+            "visible": true,
+            "x": 1323.3050460980098,
+            "y": 223.8792233647405,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 13,
+            "text": "−60",
+            "visible": true,
+            "x": 1304.788246022839,
+            "y": 269.9040574917529,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 1,
+            "text": "−108",
+            "visible": false,
+            "x": 1299.016883875956,
+            "y": 266.26276148594553,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 11,
+            "text": "−108",
+            "visible": false,
+            "x": 1430.466931815703,
+            "y": 289.234431486116,
+            "start": 2536.666666666667
+          },
+          {
+            "id": 3,
+            "text": "−60",
+            "visible": false,
+            "x": 1342.885888464497,
+            "y": 271.12920200687154,
+            "start": 2196.666666666667
+          },
+          {
+            "id": 4,
+            "text": "−60",
+            "visible": false,
+            "x": 1406.6557163916098,
+            "y": 145.03591857495067,
+            "start": 2536.666666666667
+          },
+          {
+            "id": 2,
+            "text": "−60",
+            "visible": false,
+            "x": 1443.1982545579758,
+            "y": 233.5448989119495,
+            "start": 2536.666666666667
+          },
+          {
+            "id": 34,
+            "text": "−60",
+            "visible": false,
+            "x": 1492.684176649154,
+            "y": 238.73466871168193,
+            "start": 2196.666666666667
+          }
+        ],
+        "camera": {
+          "x": 1089.3952511667542,
+          "y": -274.1643819644839,
+          "width": 512,
+          "height": 1477.3606837606837
+        },
+        "player": {
+          "x": 1351.193898656872,
+          "y": 328.02721096998346,
+          "angle": 0
+        },
+        "impacts": [
+          1,
+          2,
+          3,
+          4,
+          11,
+          34,
+          -1
+        ],
+        "sprites": 120
+      }
+    },
+    "M320-slice": {
+      "event": {
+        "name": "slice",
+        "tick": 91,
+        "hits": [
+          {
+            "tick": 91,
+            "fraction": 1,
+            "cast": 13,
+            "emission": 0,
+            "family": "[\"p1-session-2\",13,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 1,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 108,
+            "absorbed": 0,
+            "hpBefore": 135,
+            "hpAfter": 27
+          },
+          {
+            "tick": 91,
+            "fraction": 1,
+            "cast": 13,
+            "emission": 0,
+            "family": "[\"p1-session-2\",13,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 2,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 91,
+            "fraction": 1,
+            "cast": 13,
+            "emission": 0,
+            "family": "[\"p1-session-2\",13,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 3,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 91,
+            "fraction": 1,
+            "cast": 13,
+            "emission": 0,
+            "family": "[\"p1-session-2\",13,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 4,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 91,
+            "fraction": 1,
+            "cast": 13,
+            "emission": 0,
+            "family": "[\"p1-session-2\",13,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 11,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 108,
+            "absorbed": 0,
+            "hpBefore": 315,
+            "hpAfter": 207
+          },
+          {
+            "tick": 91,
+            "fraction": 1,
+            "cast": 13,
+            "emission": 0,
+            "family": "[\"p1-session-2\",13,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 34,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          }
+        ],
+        "paths": [
+          {
+            "family": "[\"p1-session-2\",4,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1509.5570088382003,
+              "y": 428.2237930857035
+            },
+            "to": {
+              "x": 1506.9950545611605,
+              "y": 425.50825113976794
+            }
+          },
+          {
+            "family": "[\"p1-session-2\",5,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1401.8230969614206,
+              "y": 481.79048516636686
+            },
+            "to": {
+              "x": 1401.4965988004017,
+              "y": 478.07145616289984
+            }
+          },
+          {
+            "family": "[\"p1-session-2\",6,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1340.4710521819281,
+              "y": 483.96419209872954
+            },
+            "to": {
+              "x": 1341.3824532013198,
+              "y": 480.343815604547
+            }
+          }
+        ],
+        "areas": [
+          {
+            "family": "[\"p1-session-2\",13,0,false]",
+            "source": "A1",
+            "origin": {
+              "x": 1351.193898656872,
+              "y": 441.36961462664465
+            },
+            "shape": {
+              "kind": "cone",
+              "direction": {
+                "x": -0.24412527305133522,
+                "y": 0.9697437037989012
+              },
+              "radius": 102.4,
+              "halfAngle": 1.3089969389957472
+            }
+          }
+        ],
+        "point": {
+          "x": 1351.193898656872,
+          "y": 441.36961462664465
+        }
+      },
+      "sample": {
+        "renderer": 2,
+        "tick": 91,
+        "flashes": [],
+        "overlays": [
+          {
+            "x": 1405.4145767326283,
+            "y": 406.2748531533782,
+            "depth": 234.75338876971688,
+            "alpha": 0.78
+          },
+          {
+            "x": 1287.8966907706276,
+            "y": 366.6399173569739,
+            "depth": 234.28190035066876,
+            "alpha": 0.78
+          },
+          {
+            "x": 1305.3778395480317,
+            "y": 369.490501379355,
+            "depth": 234.31646431037578,
+            "alpha": 0.78
+          },
+          {
+            "x": 1365.4661250260438,
+            "y": 368.3987955113064,
+            "depth": 234.3032271360498,
+            "alpha": 0.78
+          },
+          {
+            "x": 1331.3570419880118,
+            "y": 404.3759677804163,
+            "depth": 234.7303643659442,
+            "alpha": 0.78
+          },
+          {
+            "x": 1294.446448562062,
+            "y": 350.6194340557006,
+            "depth": 234.08764845878827,
+            "alpha": 0.78
+          }
+        ],
+        "numbers": [
+          {
+            "id": 41,
+            "text": "−60",
+            "visible": true,
+            "x": 1406.6557163916098,
+            "y": 139.01657690162983,
+            "start": 1213.3333333333335
+          },
+          {
+            "id": 31,
+            "text": "−60",
+            "visible": true,
+            "x": 1470.613893812797,
+            "y": 242.772612237317,
+            "start": 1213.3333333333335
+          },
+          {
+            "id": 26,
+            "text": "−60",
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "start": 1553.3333333333335
+          },
+          {
+            "id": 29,
+            "text": "−60",
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "start": 1553.3333333333335
+          },
+          {
+            "id": 8,
+            "text": "−60",
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "start": 1553.3333333333335
+          },
+          {
+            "id": 16,
+            "text": "−60",
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "start": 2166.666666666667
+          },
+          {
+            "id": 39,
+            "text": "−60",
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "start": 2816.666666666667
+          },
+          {
+            "id": 13,
+            "text": "−60",
+            "visible": true,
+            "x": 1304.788246022839,
+            "y": 229.4422031857086,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 1,
+            "text": "−108",
+            "visible": false,
+            "x": 1295.570730029802,
+            "y": 257.3635959571941,
+            "start": 2196.666666666667
+          },
+          {
+            "id": 11,
+            "text": "−108",
+            "visible": false,
+            "x": 1406.52708491995,
+            "y": 296.44345722885896,
+            "start": 2536.666666666667
+          },
+          {
+            "id": 3,
+            "text": "−60",
+            "visible": false,
+            "x": 1342.885888464497,
+            "y": 265.10638238128365,
+            "start": 2196.666666666667
+          },
+          {
+            "id": 4,
+            "text": "−60",
+            "visible": false,
+            "x": 1385.844368340481,
+            "y": 138.7259194621834,
+            "start": 2536.666666666667
+          },
+          {
+            "id": 2,
+            "text": "−60",
+            "visible": false,
+            "x": 1448.9722033260068,
+            "y": 252.81261731669036,
+            "start": 2536.666666666667
+          },
+          {
+            "id": 34,
+            "text": "−60",
+            "visible": false,
+            "x": 1511.8841766491541,
+            "y": 216.7118490860941,
+            "start": 2196.666666666667
+          }
+        ],
+        "camera": {
+          "x": 1089.5455659344998,
+          "y": -218.46823444755717,
+          "width": 512,
+          "height": 1365.3333333333333
+        },
+        "player": {
+          "x": 1351.193898656872,
+          "y": 328.02721096998346,
+          "angle": 0
+        },
+        "impacts": [
+          1,
+          2,
+          3,
+          4,
+          11,
+          34
+        ],
+        "sprites": 120
+      }
+    },
+    "M320-playerHit": {
+      "event": {
+        "name": "playerHit",
+        "tick": 97,
+        "hits": [
+          {
+            "tick": 97,
+            "fraction": 0.6223770919050519,
+            "cast": 6,
+            "emission": 0,
+            "family": "[\"p1-session-2\",6,0,false]",
+            "projectile": 0,
+            "owner": 11,
+            "source": "archer",
+            "target": -1,
+            "echo": false,
+            "hop": 0,
+            "offered": 9.600000000000001,
+            "damage": 9.599999999999994,
+            "absorbed": 0,
+            "hpBefore": 100,
+            "hpAfter": 90.4
+          }
+        ],
+        "paths": [
+          {
+            "family": "[\"p1-session-2\",4,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1494.1852831759613,
+              "y": 411.9305414100901
+            },
+            "to": {
+              "x": 1491.6233288989215,
+              "y": 409.2149994641545
+            }
+          },
+          {
+            "family": "[\"p1-session-2\",5,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1399.8641079953072,
+              "y": 459.4763111455647
+            },
+            "to": {
+              "x": 1399.5376098342883,
+              "y": 455.75728214209767
+            }
+          },
+          {
+            "family": "[\"p1-session-2\",6,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1345.939458298278,
+              "y": 462.24193313363423
+            },
+            "to": {
+              "x": 1346.5066934142862,
+              "y": 459.9886937395835
+            }
+          },
+          {
+            "family": "[\"p1-session-2\",8,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1545.4362241133447,
+              "y": 461.471639810513
+            },
+            "to": {
+              "x": 1542.2373299239346,
+              "y": 459.5468401474998
+            }
+          }
+        ],
+        "areas": [],
+        "point": {
+          "x": 1351.193898656872,
+          "y": 441.36961462664465
+        }
+      },
+      "sample": {
+        "renderer": 2,
+        "tick": 97,
+        "flashes": [],
+        "overlays": [
+          {
+            "x": 1408.0631815267304,
+            "y": 406.2748531533782,
+            "depth": 234.75338876971688,
+            "alpha": 0.11898305084745767
+          },
+          {
+            "x": 1285.2480859765255,
+            "y": 366.6399173569739,
+            "depth": 234.28190035066876,
+            "alpha": 0.11898305084745767
+          },
+          {
+            "x": 1302.7292347539296,
+            "y": 369.490501379355,
+            "depth": 234.31646431037578,
+            "alpha": 0.11898305084745767
+          },
+          {
+            "x": 1368.1147298201458,
+            "y": 368.3987955113064,
+            "depth": 234.3032271360498,
+            "alpha": 0.11898305084745767
+          },
+          {
+            "x": 1328.7084371939097,
+            "y": 404.3759677804163,
+            "depth": 234.7303643659442,
+            "alpha": 0.11898305084745767
+          },
+          {
+            "x": 1291.7978437679599,
+            "y": 350.6194340557006,
+            "depth": 234.08764845878827,
+            "alpha": 0.11898305084745767
+          },
+          {
+            "x": 1354.3938986568721,
+            "y": 328.02721096998346,
+            "depth": 399.999999,
+            "alpha": 1
+          },
+          {
+            "x": 1347.993898656872,
+            "y": 328.02721096998346,
+            "depth": 399.999999,
+            "alpha": 1
+          },
+          {
+            "x": 1351.193898656872,
+            "y": 331.22721096998345,
+            "depth": 399.999999,
+            "alpha": 1
+          },
+          {
+            "x": 1351.193898656872,
+            "y": 324.82721096998347,
+            "depth": 399.999999,
+            "alpha": 1
+          },
+          {
+            "x": 1351.193898656872,
+            "y": 328.02721096998346,
+            "depth": 400.000001,
+            "alpha": 0.94
+          }
+        ],
+        "numbers": [
+          {
+            "id": 26,
+            "text": "−60",
+            "visible": true,
+            "x": 1427.4444084041297,
+            "y": 157.75152499851566,
+            "start": 1553.3333333333335
+          },
+          {
+            "id": 29,
+            "text": "−60",
+            "visible": true,
+            "x": 1448.614501795785,
+            "y": 249.11197686927187,
+            "start": 1553.3333333333335
+          },
+          {
+            "id": 8,
+            "text": "−60",
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "start": 1553.3333333333335
+          },
+          {
+            "id": 16,
+            "text": "−60",
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "start": 2166.666666666667
+          },
+          {
+            "id": 39,
+            "text": "−60",
+            "visible": false,
+            "x": 0,
+            "y": 0,
+            "start": 2816.666666666667
+          },
+          {
+            "id": 13,
+            "text": "−60",
+            "visible": true,
+            "x": 1304.788246022839,
+            "y": 221.26232152890387,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 1,
+            "text": "−108",
+            "visible": false,
+            "x": 1295.570730029802,
+            "y": 257.3635959571941,
+            "start": 2196.666666666667
+          },
+          {
+            "id": 11,
+            "text": "−108",
+            "visible": false,
+            "x": 1406.52708491995,
+            "y": 296.44345722885896,
+            "start": 2536.666666666667
+          },
+          {
+            "id": 3,
+            "text": "−60",
+            "visible": false,
+            "x": 1342.885888464497,
+            "y": 265.10638238128365,
+            "start": 2196.666666666667
+          },
+          {
+            "id": 4,
+            "text": "−60",
+            "visible": false,
+            "x": 1385.844368340481,
+            "y": 138.7259194621834,
+            "start": 2536.666666666667
+          },
+          {
+            "id": 2,
+            "text": "−60",
+            "visible": false,
+            "x": 1448.9722033260068,
+            "y": 252.81261731669036,
+            "start": 2536.666666666667
+          },
+          {
+            "id": 34,
+            "text": "−60",
+            "visible": false,
+            "x": 1511.8841766491541,
+            "y": 216.7118490860941,
+            "start": 2196.666666666667
+          }
+        ],
+        "camera": {
+          "x": 1089.3952511667542,
+          "y": -218.15070675068137,
+          "width": 512,
+          "height": 1365.3333333333333
+        },
+        "player": {
+          "x": 1351.193898656872,
+          "y": 328.02721096998346,
+          "angle": 0
+        },
+        "impacts": [
+          1,
+          2,
+          3,
+          4,
+          11,
+          34,
+          -1
+        ],
+        "sprites": 120
+      }
+    },
+    "L844-slice": {
+      "event": {
+        "name": "slice",
+        "tick": 91,
+        "hits": [
+          {
+            "tick": 91,
+            "fraction": 1,
+            "cast": 13,
+            "emission": 0,
+            "family": "[\"p1-session-2\",13,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 1,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 108,
+            "absorbed": 0,
+            "hpBefore": 135,
+            "hpAfter": 27
+          },
+          {
+            "tick": 91,
+            "fraction": 1,
+            "cast": 13,
+            "emission": 0,
+            "family": "[\"p1-session-2\",13,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 2,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 91,
+            "fraction": 1,
+            "cast": 13,
+            "emission": 0,
+            "family": "[\"p1-session-2\",13,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 3,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 91,
+            "fraction": 1,
+            "cast": 13,
+            "emission": 0,
+            "family": "[\"p1-session-2\",13,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 4,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 91,
+            "fraction": 1,
+            "cast": 13,
+            "emission": 0,
+            "family": "[\"p1-session-2\",13,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 11,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 108,
+            "absorbed": 0,
+            "hpBefore": 315,
+            "hpAfter": 207
+          },
+          {
+            "tick": 91,
+            "fraction": 1,
+            "cast": 13,
+            "emission": 0,
+            "family": "[\"p1-session-2\",13,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 34,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          }
+        ],
+        "paths": [
+          {
+            "family": "[\"p1-session-2\",4,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1509.5570088382003,
+              "y": 428.2237930857035
+            },
+            "to": {
+              "x": 1506.9950545611605,
+              "y": 425.50825113976794
+            }
+          },
+          {
+            "family": "[\"p1-session-2\",5,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1401.8230969614206,
+              "y": 481.79048516636686
+            },
+            "to": {
+              "x": 1401.4965988004017,
+              "y": 478.07145616289984
+            }
+          },
+          {
+            "family": "[\"p1-session-2\",6,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1340.4710521819281,
+              "y": 483.96419209872954
+            },
+            "to": {
+              "x": 1341.3824532013198,
+              "y": 480.343815604547
+            }
+          }
+        ],
+        "areas": [
+          {
+            "family": "[\"p1-session-2\",13,0,false]",
+            "source": "A1",
+            "origin": {
+              "x": 1351.193898656872,
+              "y": 441.36961462664465
+            },
+            "shape": {
+              "kind": "cone",
+              "direction": {
+                "x": -0.24412527305133522,
+                "y": 0.9697437037989012
+              },
+              "radius": 102.4,
+              "halfAngle": 1.3089969389957472
+            }
+          }
+        ],
+        "point": {
+          "x": 1351.193898656872,
+          "y": 441.36961462664465
+        }
+      },
+      "sample": {
+        "renderer": 2,
+        "tick": 91,
+        "flashes": [],
+        "overlays": [
+          {
+            "x": 1405.4145767326283,
+            "y": 406.2748531533782,
+            "depth": 234.75338876971688,
+            "alpha": 0.78
+          },
+          {
+            "x": 1287.8966907706276,
+            "y": 366.6399173569739,
+            "depth": 234.28190035066876,
+            "alpha": 0.78
+          },
+          {
+            "x": 1305.3778395480317,
+            "y": 369.490501379355,
+            "depth": 234.31646431037578,
+            "alpha": 0.78
+          },
+          {
+            "x": 1365.4661250260438,
+            "y": 368.3987955113064,
+            "depth": 234.3032271360498,
+            "alpha": 0.78
+          },
+          {
+            "x": 1331.3570419880118,
+            "y": 404.3759677804163,
+            "depth": 234.7303643659442,
+            "alpha": 0.78
+          },
+          {
+            "x": 1294.446448562062,
+            "y": 350.6194340557006,
+            "depth": 234.08764845878827,
+            "alpha": 0.78
+          }
+        ],
+        "numbers": [
+          {
+            "id": 41,
+            "text": "−60",
+            "visible": true,
+            "x": 1406.6557163916098,
+            "y": 264.535351145548,
+            "start": 1213.3333333333335
+          },
+          {
+            "id": 16,
+            "text": "−60",
+            "visible": true,
+            "x": 1364.9836806021963,
+            "y": 231.90374164724696,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 39,
+            "text": "−60",
+            "visible": true,
+            "x": 1315.4281230210868,
+            "y": 222.05758780109312,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 1,
+            "text": "−108",
+            "visible": true,
+            "x": 1402.4145767326283,
+            "y": 298.08874943152193,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 11,
+            "text": "−108",
+            "visible": true,
+            "x": 1317.5416573726272,
+            "y": 348.5759677804163,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 3,
+            "text": "−60",
+            "visible": false,
+            "x": 1430.466931815703,
+            "y": 296.11765391535926,
+            "start": 1856.6666666666667
+          },
+          {
+            "id": 4,
+            "text": "−60",
+            "visible": false,
+            "x": 1392.6466289951939,
+            "y": 277.39996381194817,
+            "start": 2196.666666666667
+          },
+          {
+            "id": 2,
+            "text": "−60",
+            "visible": false,
+            "x": 1448.9722033260068,
+            "y": 265.71865937152137,
+            "start": 2196.666666666667
+          },
+          {
+            "id": 34,
+            "text": "−60",
+            "visible": false,
+            "x": 1350.915348682186,
+            "y": 255.11068095012678,
+            "start": 2196.666666666667
+          }
+        ],
+        "camera": {
+          "x": 930.0378736268075,
+          "y": 208.1984322190844,
+          "width": 831.0153846153846,
+          "height": 512
+        },
+        "player": {
+          "x": 1351.193898656872,
+          "y": 328.02721096998346,
+          "angle": 0
+        },
+        "impacts": [
+          1,
+          2,
+          3,
+          4,
+          11,
+          34
+        ],
+        "sprites": 67
+      }
+    },
+    "L844-playerHit": {
+      "event": {
+        "name": "playerHit",
+        "tick": 97,
+        "hits": [
+          {
+            "tick": 97,
+            "fraction": 0.6223770919050519,
+            "cast": 6,
+            "emission": 0,
+            "family": "[\"p1-session-2\",6,0,false]",
+            "projectile": 0,
+            "owner": 11,
+            "source": "archer",
+            "target": -1,
+            "echo": false,
+            "hop": 0,
+            "offered": 9.600000000000001,
+            "damage": 9.599999999999994,
+            "absorbed": 0,
+            "hpBefore": 100,
+            "hpAfter": 90.4
+          }
+        ],
+        "paths": [
+          {
+            "family": "[\"p1-session-2\",4,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1494.1852831759613,
+              "y": 411.9305414100901
+            },
+            "to": {
+              "x": 1491.6233288989215,
+              "y": 409.2149994641545
+            }
+          },
+          {
+            "family": "[\"p1-session-2\",5,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1399.8641079953072,
+              "y": 459.4763111455647
+            },
+            "to": {
+              "x": 1399.5376098342883,
+              "y": 455.75728214209767
+            }
+          },
+          {
+            "family": "[\"p1-session-2\",6,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1345.939458298278,
+              "y": 462.24193313363423
+            },
+            "to": {
+              "x": 1346.5066934142862,
+              "y": 459.9886937395835
+            }
+          },
+          {
+            "family": "[\"p1-session-2\",8,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1545.4362241133447,
+              "y": 461.471639810513
+            },
+            "to": {
+              "x": 1542.2373299239346,
+              "y": 459.5468401474998
+            }
+          }
+        ],
+        "areas": [],
+        "point": {
+          "x": 1351.193898656872,
+          "y": 441.36961462664465
+        }
+      },
+      "sample": {
+        "renderer": 2,
+        "tick": 97,
+        "flashes": [],
+        "overlays": [
+          {
+            "x": 1407.0444873751526,
+            "y": 406.2748531533782,
+            "depth": 234.75338876971688,
+            "alpha": 0.11898305084745767
+          },
+          {
+            "x": 1286.2667801281034,
+            "y": 366.6399173569739,
+            "depth": 234.28190035066876,
+            "alpha": 0.11898305084745767
+          },
+          {
+            "x": 1303.7479289055075,
+            "y": 369.490501379355,
+            "depth": 234.31646431037578,
+            "alpha": 0.11898305084745767
+          },
+          {
+            "x": 1367.096035668568,
+            "y": 368.3987955113064,
+            "depth": 234.3032271360498,
+            "alpha": 0.11898305084745767
+          },
+          {
+            "x": 1329.7271313454876,
+            "y": 404.3759677804163,
+            "depth": 234.7303643659442,
+            "alpha": 0.11898305084745767
+          },
+          {
+            "x": 1292.8165379195377,
+            "y": 350.6194340557006,
+            "depth": 234.08764845878827,
+            "alpha": 0.11898305084745767
+          },
+          {
+            "x": 1353.1631294261028,
+            "y": 328.02721096998346,
+            "depth": 399.999999,
+            "alpha": 1
+          },
+          {
+            "x": 1349.2246678876413,
+            "y": 328.02721096998346,
+            "depth": 399.999999,
+            "alpha": 1
+          },
+          {
+            "x": 1351.193898656872,
+            "y": 329.9964417392142,
+            "depth": 399.999999,
+            "alpha": 1
+          },
+          {
+            "x": 1351.193898656872,
+            "y": 326.0579802007527,
+            "depth": 399.999999,
+            "alpha": 1
+          },
+          {
+            "x": 1351.193898656872,
+            "y": 328.02721096998346,
+            "depth": 400.000001,
+            "alpha": 0.94
+          }
+        ],
+        "numbers": [
+          {
+            "id": 16,
+            "text": "−60",
+            "visible": true,
+            "x": 1364.9836806021963,
+            "y": 226.8699683199825,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 39,
+            "text": "−60",
+            "visible": true,
+            "x": 1327.2435076364713,
+            "y": 226.86996831998255,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 1,
+            "text": "−108",
+            "visible": true,
+            "x": 1402.4145767326283,
+            "y": 289.1965482071407,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 11,
+            "text": "−108",
+            "visible": true,
+            "x": 1317.5416573726272,
+            "y": 297.08874943152193,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 3,
+            "text": "−60",
+            "visible": false,
+            "x": 1430.466931815703,
+            "y": 296.11765391535926,
+            "start": 1856.6666666666667
+          },
+          {
+            "id": 4,
+            "text": "−60",
+            "visible": false,
+            "x": 1392.6466289951939,
+            "y": 277.39996381194817,
+            "start": 2196.666666666667
+          },
+          {
+            "id": 2,
+            "text": "−60",
+            "visible": false,
+            "x": 1448.9722033260068,
+            "y": 265.71865937152137,
+            "start": 2196.666666666667
+          },
+          {
+            "id": 34,
+            "text": "−60",
+            "visible": false,
+            "x": 1350.915348682186,
+            "y": 255.11068095012678,
+            "start": 2196.666666666667
+          }
+        ],
+        "camera": {
+          "x": 929.8875588590619,
+          "y": 208.51595991597816,
+          "width": 831.0153846153846,
+          "height": 512
+        },
+        "player": {
+          "x": 1351.193898656872,
+          "y": 328.02721096998346,
+          "angle": 0
+        },
+        "impacts": [
+          1,
+          2,
+          3,
+          4,
+          11,
+          34,
+          -1
+        ],
+        "sprites": 67
+      }
+    },
+    "D1440-slice": {
+      "event": {
+        "name": "slice",
+        "tick": 91,
+        "hits": [
+          {
+            "tick": 91,
+            "fraction": 1,
+            "cast": 13,
+            "emission": 0,
+            "family": "[\"p1-session-2\",13,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 1,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 108,
+            "absorbed": 0,
+            "hpBefore": 135,
+            "hpAfter": 27
+          },
+          {
+            "tick": 91,
+            "fraction": 1,
+            "cast": 13,
+            "emission": 0,
+            "family": "[\"p1-session-2\",13,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 2,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 91,
+            "fraction": 1,
+            "cast": 13,
+            "emission": 0,
+            "family": "[\"p1-session-2\",13,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 3,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 91,
+            "fraction": 1,
+            "cast": 13,
+            "emission": 0,
+            "family": "[\"p1-session-2\",13,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 4,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 91,
+            "fraction": 1,
+            "cast": 13,
+            "emission": 0,
+            "family": "[\"p1-session-2\",13,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 11,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 108,
+            "absorbed": 0,
+            "hpBefore": 315,
+            "hpAfter": 207
+          },
+          {
+            "tick": 91,
+            "fraction": 1,
+            "cast": 13,
+            "emission": 0,
+            "family": "[\"p1-session-2\",13,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 34,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          }
+        ],
+        "paths": [
+          {
+            "family": "[\"p1-session-2\",4,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1509.5570088382003,
+              "y": 428.2237930857035
+            },
+            "to": {
+              "x": 1506.9950545611605,
+              "y": 425.50825113976794
+            }
+          },
+          {
+            "family": "[\"p1-session-2\",5,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1401.8230969614206,
+              "y": 481.79048516636686
+            },
+            "to": {
+              "x": 1401.4965988004017,
+              "y": 478.07145616289984
+            }
+          },
+          {
+            "family": "[\"p1-session-2\",6,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1340.4710521819281,
+              "y": 483.96419209872954
+            },
+            "to": {
+              "x": 1341.3824532013198,
+              "y": 480.343815604547
+            }
+          }
+        ],
+        "areas": [
+          {
+            "family": "[\"p1-session-2\",13,0,false]",
+            "source": "A1",
+            "origin": {
+              "x": 1351.193898656872,
+              "y": 441.36961462664465
+            },
+            "shape": {
+              "kind": "cone",
+              "direction": {
+                "x": -0.24412527305133522,
+                "y": 0.9697437037989012
+              },
+              "radius": 102.4,
+              "halfAngle": 1.3089969389957472
+            }
+          }
+        ],
+        "point": {
+          "x": 1351.193898656872,
+          "y": 441.36961462664465
+        }
+      },
+      "sample": {
+        "renderer": 2,
+        "tick": 91,
+        "flashes": [],
+        "overlays": [
+          {
+            "x": 1405.4145767326283,
+            "y": 406.2748531533782,
+            "depth": 234.75338876971688,
+            "alpha": 0.78
+          },
+          {
+            "x": 1287.8966907706276,
+            "y": 366.6399173569739,
+            "depth": 234.28190035066876,
+            "alpha": 0.78
+          },
+          {
+            "x": 1305.3778395480317,
+            "y": 369.490501379355,
+            "depth": 234.31646431037578,
+            "alpha": 0.78
+          },
+          {
+            "x": 1365.4661250260438,
+            "y": 368.3987955113064,
+            "depth": 234.3032271360498,
+            "alpha": 0.78
+          },
+          {
+            "x": 1331.3570419880118,
+            "y": 404.3759677804163,
+            "depth": 234.7303643659442,
+            "alpha": 0.78
+          },
+          {
+            "x": 1294.446448562062,
+            "y": 350.6194340557006,
+            "depth": 234.08764845878827,
+            "alpha": 0.78
+          }
+        ],
+        "numbers": [
+          {
+            "id": 16,
+            "text": "−60",
+            "visible": true,
+            "x": 1364.9836806021963,
+            "y": 300.49121096998346,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 1,
+            "text": "−108",
+            "visible": true,
+            "x": 1402.4145767326283,
+            "y": 364.1228531533782,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 11,
+            "text": "−108",
+            "visible": true,
+            "x": 1329.3570419880118,
+            "y": 360.2239677804163,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 3,
+            "text": "−60",
+            "visible": true,
+            "x": 1304.8778395480317,
+            "y": 345.338501379355,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 4,
+            "text": "−60",
+            "visible": false,
+            "x": 1406.584861503922,
+            "y": 344.436275221776,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 2,
+            "text": "−60",
+            "visible": true,
+            "x": 1282.7886907706277,
+            "y": 338.64791735697395,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 34,
+            "text": "−60",
+            "visible": true,
+            "x": 1293.946448562062,
+            "y": 322.2434340557006,
+            "start": 1516.6666666666667
+          }
+        ],
+        "camera": {
+          "x": 1069.0655659344998,
+          "y": 208.1984322192763,
+          "width": 552.96,
+          "height": 512
+        },
+        "player": {
+          "x": 1351.193898656872,
+          "y": 328.02721096998346,
+          "angle": 0
+        },
+        "impacts": [
+          1,
+          2,
+          3,
+          4,
+          11,
+          34
+        ],
+        "sprites": 67
+      }
+    },
+    "D1440-playerHit": {
+      "event": {
+        "name": "playerHit",
+        "tick": 97,
+        "hits": [
+          {
+            "tick": 97,
+            "fraction": 0.6223770919050519,
+            "cast": 6,
+            "emission": 0,
+            "family": "[\"p1-session-2\",6,0,false]",
+            "projectile": 0,
+            "owner": 11,
+            "source": "archer",
+            "target": -1,
+            "echo": false,
+            "hop": 0,
+            "offered": 9.600000000000001,
+            "damage": 9.599999999999994,
+            "absorbed": 0,
+            "hpBefore": 100,
+            "hpAfter": 90.4
+          }
+        ],
+        "paths": [
+          {
+            "family": "[\"p1-session-2\",4,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1494.1852831759613,
+              "y": 411.9305414100901
+            },
+            "to": {
+              "x": 1491.6233288989215,
+              "y": 409.2149994641545
+            }
+          },
+          {
+            "family": "[\"p1-session-2\",5,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1399.8641079953072,
+              "y": 459.4763111455647
+            },
+            "to": {
+              "x": 1399.5376098342883,
+              "y": 455.75728214209767
+            }
+          },
+          {
+            "family": "[\"p1-session-2\",6,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1345.939458298278,
+              "y": 462.24193313363423
+            },
+            "to": {
+              "x": 1346.5066934142862,
+              "y": 459.9886937395835
+            }
+          },
+          {
+            "family": "[\"p1-session-2\",8,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1545.4362241133447,
+              "y": 461.471639810513
+            },
+            "to": {
+              "x": 1542.2373299239346,
+              "y": 459.5468401474998
+            }
+          }
+        ],
+        "areas": [],
+        "point": {
+          "x": 1351.193898656872,
+          "y": 441.36961462664465
+        }
+      },
+      "sample": {
+        "renderer": 2,
+        "tick": 97,
+        "flashes": [],
+        "overlays": [
+          {
+            "x": 1406.050241883213,
+            "y": 406.2748531533782,
+            "depth": 234.75338876971688,
+            "alpha": 0.11898305084745767
+          },
+          {
+            "x": 1287.261025620043,
+            "y": 366.6399173569739,
+            "depth": 234.28190035066876,
+            "alpha": 0.11898305084745767
+          },
+          {
+            "x": 1304.7421743974471,
+            "y": 369.490501379355,
+            "depth": 234.31646431037578,
+            "alpha": 0.11898305084745767
+          },
+          {
+            "x": 1366.1017901766284,
+            "y": 368.3987955113064,
+            "depth": 234.3032271360498,
+            "alpha": 0.11898305084745767
+          },
+          {
+            "x": 1330.7213768374272,
+            "y": 404.3759677804163,
+            "depth": 234.7303643659442,
+            "alpha": 0.11898305084745767
+          },
+          {
+            "x": 1293.8107834114774,
+            "y": 350.6194340557006,
+            "depth": 234.08764845878827,
+            "alpha": 0.11898305084745767
+          },
+          {
+            "x": 1351.961898656872,
+            "y": 328.02721096998346,
+            "depth": 399.999999,
+            "alpha": 1
+          },
+          {
+            "x": 1350.425898656872,
+            "y": 328.02721096998346,
+            "depth": 399.999999,
+            "alpha": 1
+          },
+          {
+            "x": 1351.193898656872,
+            "y": 328.79521096998343,
+            "depth": 399.999999,
+            "alpha": 1
+          },
+          {
+            "x": 1351.193898656872,
+            "y": 327.2592109699835,
+            "depth": 399.999999,
+            "alpha": 1
+          },
+          {
+            "x": 1351.193898656872,
+            "y": 328.02721096998346,
+            "depth": 400.000001,
+            "alpha": 0.94
+          }
+        ],
+        "numbers": [
+          {
+            "id": 16,
+            "text": "−60",
+            "visible": true,
+            "x": 1364.9836806021963,
+            "y": 299.49121096998346,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 1,
+            "text": "−108",
+            "visible": true,
+            "x": 1402.4145767326283,
+            "y": 360.6548946758695,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 11,
+            "text": "−108",
+            "visible": true,
+            "x": 1329.3570419880118,
+            "y": 356.75600930290767,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 3,
+            "text": "−60",
+            "visible": true,
+            "x": 1304.8778395480317,
+            "y": 341.8705429018464,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 4,
+            "text": "−60",
+            "visible": false,
+            "x": 1406.584861503922,
+            "y": 344.436275221776,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 2,
+            "text": "−60",
+            "visible": true,
+            "x": 1287.3966907706276,
+            "y": 339.01995887946526,
+            "start": 1516.6666666666667
+          },
+          {
+            "id": 34,
+            "text": "−60",
+            "visible": true,
+            "x": 1293.946448562062,
+            "y": 322.99947557819195,
+            "start": 1516.6666666666667
+          }
+        ],
+        "camera": {
+          "x": 1068.9152511667542,
+          "y": 208.51595991603307,
+          "width": 552.96,
+          "height": 512
+        },
+        "player": {
+          "x": 1351.193898656872,
+          "y": 328.02721096998346,
+          "angle": 0
+        },
+        "impacts": [
+          1,
+          2,
+          3,
+          4,
+          11,
+          34,
+          -1
+        ],
+        "sprites": 67
+      }
+    }
+  },
+  "blastVisibleIds": [
+    36,
+    23,
+    32,
+    24,
+    14,
+    30,
+    31,
+    17,
+    35,
+    41,
+    26,
+    15,
+    40,
+    29,
+    8,
+    38
+  ],
+  "activeFeedbackMs": [
+    9.799999997019768,
+    0.19999998807907104,
+    0.20000000298023224,
+    0.19999998807907104,
+    0.09999999403953552,
+    0.10000000894069672,
+    0.10000000894069672,
+    0.10000000894069672,
+    0,
+    0.09999999403953552,
+    0.09999999403953552,
+    0.09999999403953552,
+    0,
+    0.10000000894069672,
+    0.10000000894069672,
+    0.29999999701976776,
+    0.09999999403953552,
+    0.09999999403953552,
+    0,
+    0.09999999403953552,
+    1.5999999940395355,
+    0.20000000298023224,
+    0.10000000894069672,
+    0.20000000298023224,
+    0.10000000894069672,
+    0.09999999403953552,
+    0,
+    0.09999999403953552,
+    0.10000000894069672,
+    0.10000000894069672,
+    0.09999999403953552,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.09999999403953552,
+    0.09999999403953552,
+    0,
+    0,
+    0,
+    0,
+    0.10000000894069672,
+    0,
+    0,
+    0.10000000894069672,
+    0,
+    0.10000000894069672,
+    0,
+    0.10000000894069672,
+    0,
+    0.09999999403953552,
+    0,
+    0.10000000894069672,
+    0,
+    0,
+    0,
+    0.10000000894069672,
+    1.2999999970197678,
+    0,
+    0,
+    0.09999999403953552,
+    0.09999999403953552,
+    0.10000000894069672,
+    0.20000000298023224,
+    0.10000000894069672,
+    0,
+    0,
+    0.09999999403953552,
+    0,
+    0.10000000894069672,
+    0,
+    0,
+    0,
+    0.09999999403953552,
+    0.09999999403953552,
+    0.10000000894069672,
+    0,
+    0,
+    0,
+    0,
+    0.10000000894069672,
+    0.09999999403953552,
+    0.09999999403953552,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

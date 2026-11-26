@@ -1,0 +1,344 @@
+{
+  "kind": "ANALYTIC_AND_STATIC_EXPORT_ONLY_NOT_RUNTIME",
+  "revision": 2,
+  "layoutFixtures": 8,
+  "models": [
+    {
+      "id": "C00",
+      "members": 644,
+      "transform": 1,
+      "validPlayerPoses": true
+    },
+    {
+      "id": "C07",
+      "members": 1750,
+      "transform": 3,
+      "validPlayerPoses": true
+    }
+  ],
+  "cameraCases": 400,
+  "roundtrips": 32400,
+  "maxRoundtripErrorCSS": 1.4622978900653275e-12,
+  "minOuterGuardMarginCSS": 0,
+  "exports": 50,
+  "fullPlayerBillboards": 50,
+  "layoutNoOverlap": true,
+  "targetsMin44": true,
+  "standingHeights": [
+    {
+      "file": "mockups/id-M320_case-C00_pose-center_count-60.png",
+      "bodyHeight": 23.75,
+      "expected": 23.75
+    },
+    {
+      "file": "mockups/id-M320_case-C07_pose-center_count-150_gray-true.png",
+      "bodyHeight": 23.75,
+      "expected": 23.75
+    },
+    {
+      "file": "mockups/id-M390_case-C00_pose-center_count-60.png",
+      "bodyHeight": 29.21875,
+      "expected": 29.21875
+    },
+    {
+      "file": "mockups/id-M390_case-C07_pose-center_count-150_gray-true.png",
+      "bodyHeight": 29.21875,
+      "expected": 29.21875
+    },
+    {
+      "file": "mockups/id-L844_case-C00_pose-center_count-60.png",
+      "bodyHeight": 33.541666666666664,
+      "expected": 33.541666666666664
+    },
+    {
+      "file": "mockups/id-L844_case-C07_pose-center_count-150_gray-true.png",
+      "bodyHeight": 33.541666666666664,
+      "expected": 33.541666666666664
+    },
+    {
+      "file": "mockups/id-T768_case-C00_pose-center_count-60.png",
+      "bodyHeight": 58.75,
+      "expected": 58.75
+    },
+    {
+      "file": "mockups/id-T768_case-C07_pose-center_count-150_gray-true.png",
+      "bodyHeight": 58.75,
+      "expected": 58.75
+    },
+    {
+      "file": "mockups/id-D1440_case-C00_pose-center_count-60.png",
+      "bodyHeight": 76.25,
+      "expected": 76.25
+    },
+    {
+      "file": "mockups/id-D1440_case-C07_pose-center_count-150_gray-true.png",
+      "bodyHeight": 76.25,
+      "expected": 76.25
+    },
+    {
+      "file": "mockups/id-D1920_case-C00_pose-center_count-60.png",
+      "bodyHeight": 84.58333333333334,
+      "expected": 84.58333333333334
+    },
+    {
+      "file": "mockups/id-D1920_case-C07_pose-center_count-150_gray-true.png",
+      "bodyHeight": 84.58333333333334,
+      "expected": 84.58333333333334
+    },
+    {
+      "file": "mockups/id-M390-safe_case-C00_pose-center_count-60.png",
+      "bodyHeight": 29.21875,
+      "expected": 29.21875
+    },
+    {
+      "file": "mockups/id-M390-safe_case-C07_pose-center_count-150_gray-true.png",
+      "bodyHeight": 29.21875,
+      "expected": 29.21875
+    },
+    {
+      "file": "mockups/id-L844-safe_case-C00_pose-center_count-60.png",
+      "bodyHeight": 31.354166666666664,
+      "expected": 31.354166666666664
+    },
+    {
+      "file": "mockups/id-L844-safe_case-C07_pose-center_count-150_gray-true.png",
+      "bodyHeight": 31.354166666666664,
+      "expected": 31.354166666666664
+    },
+    {
+      "file": "mockups/id-M390_case-C00_pose-entry_count-0.png",
+      "bodyHeight": 29.21875,
+      "expected": 29.21875
+    },
+    {
+      "file": "mockups/id-M390_case-C00_pose-turn_count-0.png",
+      "bodyHeight": 29.21875,
+      "expected": 29.21875
+    },
+    {
+      "file": "mockups/id-M390_case-C00_pose-wall_count-0.png",
+      "bodyHeight": 29.21875,
+      "expected": 29.21875
+    },
+    {
+      "file": "mockups/id-M390_case-C00_pose-gate_count-0.png",
+      "bodyHeight": 29.21875,
+      "expected": 29.21875
+    },
+    {
+      "file": "mockups/id-M390_case-C00_pose-NW_count-0.png",
+      "bodyHeight": 29.21875,
+      "expected": 29.21875
+    },
+    {
+      "file": "mockups/id-M390_case-C00_pose-NE_count-0.png",
+      "bodyHeight": 29.21875,
+      "expected": 29.21875
+    },
+    {
+      "file": "mockups/id-M390_case-C00_pose-SW_count-0.png",
+      "bodyHeight": 29.21875,
+      "expected": 29.21875
+    },
+    {
+      "file": "mockups/id-M390_case-C00_pose-SE_count-0.png",
+      "bodyHeight": 29.21875,
+      "expected": 29.21875
+    },
+    {
+      "file": "mockups/id-M390_case-C07_pose-center_count-30.png",
+      "bodyHeight": 29.21875,
+      "expected": 29.21875
+    },
+    {
+      "file": "mockups/id-M390_case-C07_pose-center_count-80.png",
+      "bodyHeight": 29.21875,
+      "expected": 29.21875
+    },
+    {
+      "file": "mockups/id-M390_case-C07_pose-center_count-120.png",
+      "bodyHeight": 29.21875,
+      "expected": 29.21875
+    },
+    {
+      "file": "mockups/id-M390_case-C07_pose-center_count-150.png",
+      "bodyHeight": 29.21875,
+      "expected": 29.21875
+    },
+    {
+      "file": "mockups/id-M390_case-C00_pose-center_count-0_facing-east.png",
+      "bodyHeight": 29.21875,
+      "expected": 29.21875
+    },
+    {
+      "file": "mockups/id-M390_case-C00_pose-center_count-0_facing-north.png",
+      "bodyHeight": 29.21875,
+      "expected": 29.21875
+    },
+    {
+      "file": "mockups/id-M390_case-C00_pose-center_count-0_facing-west.png",
+      "bodyHeight": 29.21875,
+      "expected": 29.21875
+    },
+    {
+      "file": "mockups/id-M390_case-C00_pose-wall_count-0_occlusion-true.png",
+      "bodyHeight": 29.21875,
+      "expected": 29.21875
+    },
+    {
+      "file": "mockups/id-M390_case-C00_pose-center_count-60_offset-1_lang-en.png",
+      "bodyHeight": 29.21875,
+      "expected": 29.21875
+    },
+    {
+      "file": "mockups/id-D1440_case-C00_pose-entry_count-0.png",
+      "bodyHeight": 76.25,
+      "expected": 76.25
+    },
+    {
+      "file": "mockups/id-D1440_case-C00_pose-turn_count-0.png",
+      "bodyHeight": 76.25,
+      "expected": 76.25
+    },
+    {
+      "file": "mockups/id-D1440_case-C00_pose-wall_count-0.png",
+      "bodyHeight": 76.25,
+      "expected": 76.25
+    },
+    {
+      "file": "mockups/id-D1440_case-C00_pose-gate_count-0.png",
+      "bodyHeight": 76.25,
+      "expected": 76.25
+    },
+    {
+      "file": "mockups/id-D1440_case-C00_pose-NW_count-0.png",
+      "bodyHeight": 76.25,
+      "expected": 76.25
+    },
+    {
+      "file": "mockups/id-D1440_case-C00_pose-NE_count-0.png",
+      "bodyHeight": 76.25,
+      "expected": 76.25
+    },
+    {
+      "file": "mockups/id-D1440_case-C00_pose-SW_count-0.png",
+      "bodyHeight": 76.25,
+      "expected": 76.25
+    },
+    {
+      "file": "mockups/id-D1440_case-C00_pose-SE_count-0.png",
+      "bodyHeight": 76.25,
+      "expected": 76.25
+    },
+    {
+      "file": "mockups/id-D1440_case-C07_pose-center_count-30.png",
+      "bodyHeight": 76.25,
+      "expected": 76.25
+    },
+    {
+      "file": "mockups/id-D1440_case-C07_pose-center_count-80.png",
+      "bodyHeight": 76.25,
+      "expected": 76.25
+    },
+    {
+      "file": "mockups/id-D1440_case-C07_pose-center_count-120.png",
+      "bodyHeight": 76.25,
+      "expected": 76.25
+    },
+    {
+      "file": "mockups/id-D1440_case-C07_pose-center_count-150.png",
+      "bodyHeight": 76.25,
+      "expected": 76.25
+    },
+    {
+      "file": "mockups/id-D1440_case-C00_pose-center_count-0_facing-east.png",
+      "bodyHeight": 76.25,
+      "expected": 76.25
+    },
+    {
+      "file": "mockups/id-D1440_case-C00_pose-center_count-0_facing-north.png",
+      "bodyHeight": 76.25,
+      "expected": 76.25
+    },
+    {
+      "file": "mockups/id-D1440_case-C00_pose-center_count-0_facing-west.png",
+      "bodyHeight": 76.25,
+      "expected": 76.25
+    },
+    {
+      "file": "mockups/id-D1440_case-C00_pose-wall_count-0_occlusion-true.png",
+      "bodyHeight": 76.25,
+      "expected": 76.25
+    },
+    {
+      "file": "mockups/id-D1440_case-C00_pose-center_count-60_offset-1_lang-en.png",
+      "bodyHeight": 76.25,
+      "expected": 76.25
+    }
+  ],
+  "maxCrowd": [
+    {
+      "id": "M320",
+      "fullyVisible": 146,
+      "partial": 4,
+      "centersVisible": 150
+    },
+    {
+      "id": "M390",
+      "fullyVisible": 146,
+      "partial": 4,
+      "centersVisible": 150
+    },
+    {
+      "id": "L844",
+      "fullyVisible": 138,
+      "partial": 12,
+      "centersVisible": 150
+    },
+    {
+      "id": "T768",
+      "fullyVisible": 146,
+      "partial": 4,
+      "centersVisible": 150
+    },
+    {
+      "id": "D1440",
+      "fullyVisible": 138,
+      "partial": 12,
+      "centersVisible": 150
+    },
+    {
+      "id": "D1920",
+      "fullyVisible": 138,
+      "partial": 12,
+      "centersVisible": 150
+    },
+    {
+      "id": "M390-safe",
+      "fullyVisible": 146,
+      "partial": 4,
+      "centersVisible": 150
+    },
+    {
+      "id": "L844-safe",
+      "fullyVisible": 138,
+      "partial": 12,
+      "centersVisible": 150
+    },
+    {
+      "id": "M390",
+      "fullyVisible": 146,
+      "partial": 4,
+      "centersVisible": 150
+    },
+    {
+      "id": "D1440",
+      "fullyVisible": 138,
+      "partial": 12,
+      "centersVisible": 150
+    }
+  ],
+  "visualApproval": null,
+  "wallArtOcclusion": "NOT_VERIFIED",
+  "motionInputDeviceFPS": "NOT_CHECKED"
+}

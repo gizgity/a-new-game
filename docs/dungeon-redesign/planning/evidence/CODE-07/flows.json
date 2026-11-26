@@ -1,0 +1,610 @@
+[
+  {
+    "width": 1440,
+    "height": 1000,
+    "mobile": false,
+    "at": {
+      "phase": "playing",
+      "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+      "token": "p1-session-1",
+      "gate": "locked",
+      "known": 208,
+      "bossDiscovered": false,
+      "maskVersion": 0,
+      "player": {
+        "x": 1408,
+        "y": 128
+      },
+      "angle": 1.5707963267948966,
+      "aim": null,
+      "playRect": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "zoom": 1.90625,
+      "center": {
+        "x": 1408,
+        "y": 128
+      },
+      "counts": {
+        "visibleSprites": 17,
+        "chunks": 9,
+        "regionalPieces": 25,
+        "chunkTextures": 8
+      },
+      "lastError": ""
+    },
+    "moved": {
+      "phase": "playing",
+      "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+      "token": "p1-session-1",
+      "gate": "locked",
+      "known": 270,
+      "bossDiscovered": false,
+      "maskVersion": 0,
+      "player": {
+        "x": 1408,
+        "y": 214.66666666666686
+      },
+      "angle": 1.5707963267948966,
+      "aim": null,
+      "playRect": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "zoom": 1.90625,
+      "center": {
+        "x": 1408,
+        "y": 196.21799538915263
+      },
+      "counts": {
+        "visibleSprites": 29,
+        "chunks": 12,
+        "regionalPieces": 25,
+        "chunkTextures": 13
+      },
+      "lastError": ""
+    },
+    "paused": {
+      "phase": "paused",
+      "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+      "token": "p1-session-1",
+      "gate": "locked",
+      "known": 270,
+      "bossDiscovered": false,
+      "maskVersion": 0,
+      "player": {
+        "x": 1408,
+        "y": 214.66666666666686
+      },
+      "angle": 1.5707963267948966,
+      "aim": null,
+      "playRect": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "zoom": 1.90625,
+      "center": {
+        "x": 1408,
+        "y": 196.21799538915263
+      },
+      "counts": {
+        "visibleSprites": 29,
+        "chunks": 12,
+        "regionalPieces": 25,
+        "chunkTextures": 13
+      },
+      "lastError": ""
+    },
+    "rotated": {
+      "phase": "playing",
+      "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+      "token": "p1-session-1",
+      "gate": "locked",
+      "known": 298,
+      "bossDiscovered": false,
+      "maskVersion": 0,
+      "player": {
+        "x": 1408,
+        "y": 240.6666666666669
+      },
+      "angle": 1.5707963267948966,
+      "aim": null,
+      "playRect": {
+        "x": 24,
+        "y": 196,
+        "width": 952,
+        "height": 1172
+      },
+      "zoom": 1.859375,
+      "center": {
+        "x": 1408,
+        "y": 240.6666666666669
+      },
+      "counts": {
+        "visibleSprites": 52,
+        "chunks": 12,
+        "regionalPieces": 25,
+        "chunkTextures": 13
+      },
+      "lastError": ""
+    },
+    "reset": {
+      "phase": "playing",
+      "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+      "token": "p1-session-2",
+      "gate": "locked",
+      "known": 208,
+      "bossDiscovered": false,
+      "maskVersion": 0,
+      "player": {
+        "x": 1408,
+        "y": 128
+      },
+      "angle": 1.5707963267948966,
+      "aim": null,
+      "playRect": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "zoom": 1.90625,
+      "center": {
+        "x": 1408,
+        "y": 128
+      },
+      "counts": {
+        "visibleSprites": 17,
+        "chunks": 9,
+        "regionalPieces": 25,
+        "chunkTextures": 8
+      },
+      "lastError": ""
+    },
+    "storage": {
+      "calls": [],
+      "before": [
+        null,
+        null
+      ],
+      "after": [
+        null,
+        null
+      ],
+      "errors": []
+    }
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "mobile": true,
+    "at": {
+      "phase": "playing",
+      "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+      "token": "p1-session-1",
+      "gate": "locked",
+      "known": 208,
+      "bossDiscovered": false,
+      "maskVersion": 0,
+      "player": {
+        "x": 1408,
+        "y": 128
+      },
+      "angle": 1.5707963267948966,
+      "aim": null,
+      "playRect": {
+        "x": 8,
+        "y": 196,
+        "width": 374,
+        "height": 488
+      },
+      "zoom": 0.73046875,
+      "center": {
+        "x": 1408,
+        "y": 128
+      },
+      "counts": {
+        "visibleSprites": 41,
+        "chunks": 12,
+        "regionalPieces": 25,
+        "chunkTextures": 13
+      },
+      "lastError": ""
+    },
+    "moved": {
+      "phase": "playing",
+      "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+      "token": "p1-session-1",
+      "gate": "locked",
+      "known": 270,
+      "bossDiscovered": false,
+      "maskVersion": 0,
+      "player": {
+        "x": 1408,
+        "y": 219.0000000000002
+      },
+      "angle": 1.5707963267948966,
+      "aim": null,
+      "playRect": {
+        "x": 8,
+        "y": 196,
+        "width": 374,
+        "height": 488
+      },
+      "zoom": 0.73046875,
+      "center": {
+        "x": 1408,
+        "y": 200.50010263750855
+      },
+      "counts": {
+        "visibleSprites": 52,
+        "chunks": 12,
+        "regionalPieces": 25,
+        "chunkTextures": 13
+      },
+      "lastError": ""
+    },
+    "paused": {
+      "phase": "paused",
+      "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+      "token": "p1-session-1",
+      "gate": "locked",
+      "known": 270,
+      "bossDiscovered": false,
+      "maskVersion": 0,
+      "player": {
+        "x": 1408,
+        "y": 219.0000000000002
+      },
+      "angle": 1.5707963267948966,
+      "aim": null,
+      "playRect": {
+        "x": 8,
+        "y": 196,
+        "width": 374,
+        "height": 488
+      },
+      "zoom": 0.73046875,
+      "center": {
+        "x": 1408,
+        "y": 200.50010263750855
+      },
+      "counts": {
+        "visibleSprites": 52,
+        "chunks": 12,
+        "regionalPieces": 25,
+        "chunkTextures": 13
+      },
+      "lastError": ""
+    },
+    "rotated": {
+      "phase": "playing",
+      "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+      "token": "p1-session-1",
+      "gate": "locked",
+      "known": 298,
+      "bossDiscovered": false,
+      "maskVersion": 0,
+      "player": {
+        "x": 1408,
+        "y": 249.3333333333336
+      },
+      "angle": 1.5707963267948966,
+      "aim": null,
+      "playRect": {
+        "x": 144,
+        "y": 60,
+        "width": 556,
+        "height": 322
+      },
+      "zoom": 0.8385416666666666,
+      "center": {
+        "x": 1408,
+        "y": 249.3333333333336
+      },
+      "counts": {
+        "visibleSprites": 41,
+        "chunks": 12,
+        "regionalPieces": 25,
+        "chunkTextures": 13
+      },
+      "lastError": ""
+    },
+    "reset": {
+      "phase": "playing",
+      "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+      "token": "p1-session-2",
+      "gate": "locked",
+      "known": 208,
+      "bossDiscovered": false,
+      "maskVersion": 0,
+      "player": {
+        "x": 1408,
+        "y": 128
+      },
+      "angle": 1.5707963267948966,
+      "aim": null,
+      "playRect": {
+        "x": 8,
+        "y": 196,
+        "width": 374,
+        "height": 488
+      },
+      "zoom": 0.73046875,
+      "center": {
+        "x": 1408,
+        "y": 128
+      },
+      "counts": {
+        "visibleSprites": 41,
+        "chunks": 12,
+        "regionalPieces": 25,
+        "chunkTextures": 13
+      },
+      "lastError": ""
+    },
+    "storage": {
+      "calls": [],
+      "before": [
+        null,
+        null
+      ],
+      "after": [
+        null,
+        null
+      ],
+      "errors": []
+    }
+  },
+  {
+    "scenario": "gate",
+    "before": {
+      "phase": "playing",
+      "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+      "token": "p1-session-1",
+      "gate": "open",
+      "known": 372,
+      "bossDiscovered": true,
+      "maskVersion": 1,
+      "player": {
+        "x": 1408,
+        "y": 4832
+      },
+      "angle": 1.5707963267948966,
+      "aim": null,
+      "playRect": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "zoom": 1.90625,
+      "center": {
+        "x": 1408,
+        "y": 4832
+      },
+      "counts": {
+        "visibleSprites": 49,
+        "chunks": 12,
+        "regionalPieces": 25,
+        "chunkTextures": 22
+      },
+      "lastError": ""
+    },
+    "after": {
+      "phase": "playing",
+      "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+      "token": "p1-session-1",
+      "gate": "engaged",
+      "known": 718,
+      "bossDiscovered": true,
+      "maskVersion": 2,
+      "player": {
+        "x": 1408,
+        "y": 5031.999999999993
+      },
+      "angle": 1.5707963267948966,
+      "aim": null,
+      "playRect": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "zoom": 1.90625,
+      "center": {
+        "x": 1408,
+        "y": 5016.887588114041
+      },
+      "counts": {
+        "visibleSprites": 11,
+        "chunks": 9,
+        "regionalPieces": 25,
+        "chunkTextures": 17
+      },
+      "lastError": ""
+    }
+  },
+  {
+    "scenario": "pending",
+    "before": {
+      "phase": "playing",
+      "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+      "token": "p1-session-1",
+      "gate": "locked",
+      "known": 234,
+      "bossDiscovered": true,
+      "maskVersion": 0,
+      "player": {
+        "x": 1408,
+        "y": 4832
+      },
+      "angle": 1.5707963267948966,
+      "aim": null,
+      "playRect": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "zoom": 1.90625,
+      "center": {
+        "x": 1408,
+        "y": 4832
+      },
+      "counts": {
+        "visibleSprites": 49,
+        "chunks": 12,
+        "regionalPieces": 25,
+        "chunkTextures": 22
+      },
+      "lastError": ""
+    },
+    "after": {
+      "phase": "playing",
+      "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+      "token": "p1-session-1",
+      "gate": "locked",
+      "known": 234,
+      "bossDiscovered": true,
+      "maskVersion": 0,
+      "player": {
+        "x": 1408,
+        "y": 4879.98
+      },
+      "angle": 1.5707963267948966,
+      "aim": null,
+      "playRect": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "zoom": 1.90625,
+      "center": {
+        "x": 1408,
+        "y": 4879.946545592832
+      },
+      "counts": {
+        "visibleSprites": 49,
+        "chunks": 9,
+        "regionalPieces": 25,
+        "chunkTextures": 17
+      },
+      "lastError": ""
+    }
+  },
+  {
+    "scenario": "clear",
+    "before": {
+      "phase": "playing",
+      "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+      "token": "p1-session-1",
+      "gate": "open",
+      "known": 372,
+      "bossDiscovered": true,
+      "maskVersion": 1,
+      "player": {
+        "x": 1408,
+        "y": 4832
+      },
+      "angle": 1.5707963267948966,
+      "aim": null,
+      "playRect": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "zoom": 1.90625,
+      "center": {
+        "x": 1408,
+        "y": 4832
+      },
+      "counts": {
+        "visibleSprites": 49,
+        "chunks": 12,
+        "regionalPieces": 25,
+        "chunkTextures": 22
+      },
+      "lastError": ""
+    },
+    "after": {
+      "phase": "playing",
+      "digest": "13774462e5fa21b09a26bdf68fa934772cc4a42021e6e1df0397d5de56f613d3",
+      "token": "p1-session-1",
+      "gate": "cleared",
+      "known": 718,
+      "bossDiscovered": true,
+      "maskVersion": 3,
+      "player": {
+        "x": 1408,
+        "y": 5036.333333333326
+      },
+      "angle": 1.5707963267948966,
+      "aim": null,
+      "playRect": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "zoom": 1.90625,
+      "center": {
+        "x": 1408,
+        "y": 5021.192261467538
+      },
+      "counts": {
+        "visibleSprites": 11,
+        "chunks": 9,
+        "regionalPieces": 25,
+        "chunkTextures": 17
+      },
+      "lastError": ""
+    }
+  },
+  {
+    "invalid": {
+      "phase": "error",
+      "digest": "",
+      "player": {
+        "x": 0,
+        "y": 0
+      },
+      "angle": 1.5707963267948966,
+      "aim": null,
+      "playRect": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "lastError": "INVALID_IDENTITY"
+    },
+    "retry": {
+      "phase": "error",
+      "digest": "",
+      "player": {
+        "x": 0,
+        "y": 0
+      },
+      "angle": 1.5707963267948966,
+      "aim": null,
+      "playRect": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "lastError": "INVALID_IDENTITY"
+    },
+    "storage": []
+  }
+]

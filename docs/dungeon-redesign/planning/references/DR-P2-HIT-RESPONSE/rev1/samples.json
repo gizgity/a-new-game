@@ -1,0 +1,549 @@
+{
+  "M390-blast": {
+    "rows": [
+      {
+        "id": 8,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 198.86801983854136,
+          "y": 473.8655774096384
+        },
+        "player": false
+      },
+      {
+        "id": 14,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 231.67880958029238,
+          "y": 492.0243524816883
+        },
+        "player": false
+      },
+      {
+        "id": 15,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 264.97503926003344,
+          "y": 476.71322043103885
+        },
+        "player": false
+      },
+      {
+        "id": 17,
+        "damage": 45,
+        "hpBefore": 45,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 217.58299729705314,
+          "y": 515.1798366068773
+        },
+        "player": false
+      },
+      {
+        "id": 23,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 165.10493897191952,
+          "y": 525.5896997651597
+        },
+        "player": false
+      },
+      {
+        "id": 24,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 249.49297865885507,
+          "y": 500.85542312038024
+        },
+        "player": false
+      },
+      {
+        "id": 26,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 215.2806845421438,
+          "y": 482.76007546639886
+        },
+        "player": false
+      },
+      {
+        "id": 29,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 231.40634161781867,
+          "y": 474.71334479875316
+        },
+        "player": false
+      },
+      {
+        "id": 30,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 165.9870648320695,
+          "y": 491.44405641851665
+        },
+        "player": false
+      },
+      {
+        "id": 31,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 248.16369100577705,
+          "y": 484.15529314118106
+        },
+        "player": false
+      },
+      {
+        "id": 32,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 199.34756704442884,
+          "y": 525.2587813210355
+        },
+        "player": false
+      },
+      {
+        "id": 35,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 150.87087443187664,
+          "y": 501.38874383948394
+        },
+        "player": false
+      },
+      {
+        "id": 36,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 199.39157655175117,
+          "y": 542.3962734543459
+        },
+        "player": false
+      },
+      {
+        "id": 38,
+        "damage": 45,
+        "hpBefore": 45,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 183.59315402491137,
+          "y": 504.97687276345584
+        },
+        "player": false
+      },
+      {
+        "id": 40,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 197.7745635079934,
+          "y": 508.42222109841964
+        },
+        "player": false
+      },
+      {
+        "id": 41,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 199.44554804823213,
+          "y": 490.9867587441946
+        },
+        "player": false
+      }
+    ],
+    "labelCount": 16,
+    "tick": 32,
+    "last": 1020
+  },
+  "M390-slice": {
+    "rows": [
+      {
+        "id": 1,
+        "damage": 108,
+        "hpBefore": 135,
+        "hpAfter": 27,
+        "anchor": {
+          "x": 237.937332443887,
+          "y": 435.04521739428054
+        },
+        "player": false
+      },
+      {
+        "id": 2,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 150.32605212126924,
+          "y": 418.56548114311323
+        },
+        "player": false
+      },
+      {
+        "id": 3,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 163.6417709165575,
+          "y": 420.73682444141133
+        },
+        "player": false
+      },
+      {
+        "id": 4,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 209.031285245512,
+          "y": 418.38181411223366
+        },
+        "player": false
+      },
+      {
+        "id": 11,
+        "damage": 108,
+        "hpBefore": 315,
+        "hpAfter": 207,
+        "anchor": {
+          "x": 182.28803840013612,
+          "y": 432.07536330159473
+        },
+        "player": false
+      },
+      {
+        "id": 34,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 155.31512543896338,
+          "y": 406.36237862847145
+        },
+        "player": false
+      }
+    ],
+    "labelCount": 6,
+    "tick": 91,
+    "last": 680
+  },
+  "M390-playerHit": {
+    "rows": [
+      {
+        "id": -1,
+        "damage": 9.599999999999994,
+        "hpBefore": 100,
+        "hpAfter": 90.4,
+        "anchor": {
+          "x": 202.08295414286326,
+          "y": 385.92518359943165
+        },
+        "player": true
+      }
+    ],
+    "labelCount": 0,
+    "tick": 97,
+    "last": 650
+  },
+  "L844-slice": {
+    "rows": [
+      {
+        "id": 1,
+        "damage": 108,
+        "hpBefore": 135,
+        "hpAfter": 27,
+        "anchor": {
+          "x": 479.2497765918493,
+          "y": 212.39362319182962
+        },
+        "player": false
+      },
+      {
+        "id": 2,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 362.43473616169234,
+          "y": 190.42064152360652
+        },
+        "player": false
+      },
+      {
+        "id": 3,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 380.18902788874334,
+          "y": 193.31576592133732
+        },
+        "player": false
+      },
+      {
+        "id": 4,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 440.70838032734935,
+          "y": 190.17575214910042
+        },
+        "player": false
+      },
+      {
+        "id": 11,
+        "damage": 108,
+        "hpBefore": 315,
+        "hpAfter": 207,
+        "anchor": {
+          "x": 405.0507178668482,
+          "y": 208.43381773491518
+        },
+        "player": false
+      },
+      {
+        "id": 34,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 369.0868339186178,
+          "y": 174.1498381707508
+        },
+        "player": false
+      }
+    ],
+    "labelCount": 6,
+    "tick": 91,
+    "last": 680
+  },
+  "L844-playerHit": {
+    "rows": [
+      {
+        "id": -1,
+        "damage": 9.599999999999994,
+        "hpBefore": 100,
+        "hpAfter": 90.4,
+        "anchor": {
+          "x": 431.443938857151,
+          "y": 146.90024479908624
+        },
+        "player": true
+      }
+    ],
+    "labelCount": 0,
+    "tick": 97,
+    "last": 650
+  },
+  "D1440-slice": {
+    "rows": [
+      {
+        "id": 1,
+        "damage": 108,
+        "hpBefore": 135,
+        "hpAfter": 27,
+        "anchor": {
+          "x": 866.7942989534598,
+          "y": 544.5990338255693
+        },
+        "player": false
+      },
+      {
+        "id": 2,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 567.2685542607496,
+          "y": 488.2580551890998
+        },
+        "player": false
+      },
+      {
+        "id": 3,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 612.7923792019061,
+          "y": 495.68145108071724
+        },
+        "player": false
+      },
+      {
+        "id": 4,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 767.9702059675624,
+          "y": 487.63013371600726
+        },
+        "player": false
+      },
+      {
+        "id": 11,
+        "damage": 108,
+        "hpBefore": 315,
+        "hpAfter": 207,
+        "anchor": {
+          "x": 676.5403022226876,
+          "y": 534.4456865001476
+        },
+        "player": false
+      },
+      {
+        "id": 34,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 584.3252151759432,
+          "y": 446.5380465920339
+        },
+        "player": false
+      }
+    ],
+    "labelCount": 6,
+    "tick": 91,
+    "last": 650
+  },
+  "D1440-playerHit": {
+    "rows": [
+      {
+        "id": -1,
+        "damage": 9.599999999999994,
+        "hpBefore": 100,
+        "hpAfter": 90.4,
+        "anchor": {
+          "x": 744.2152278388487,
+          "y": 376.66729435673585
+        },
+        "player": true
+      }
+    ],
+    "labelCount": 0,
+    "tick": 97,
+    "last": 650
+  },
+  "M320-slice": {
+    "rows": [
+      {
+        "id": 1,
+        "damage": 108,
+        "hpBefore": 135,
+        "hpAfter": 27,
+        "anchor": {
+          "x": 195.23063174883035,
+          "y": 330.70376811825895
+        },
+        "player": false
+      },
+      {
+        "id": 2,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 123.3444530225799,
+          "y": 317.1819332455063
+        },
+        "player": false
+      },
+      {
+        "id": 3,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 134.27017100845745,
+          "y": 318.9635482594945
+        },
+        "player": false
+      },
+      {
+        "id": 4,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 171.51284943221498,
+          "y": 317.03123209196406
+        },
+        "player": false
+      },
+      {
+        "id": 11,
+        "damage": 108,
+        "hpBefore": 315,
+        "hpAfter": 207,
+        "anchor": {
+          "x": 149.56967253344502,
+          "y": 328.26696476015775
+        },
+        "player": false
+      },
+      {
+        "id": 34,
+        "damage": 60,
+        "hpBefore": 60,
+        "hpAfter": 0,
+        "anchor": {
+          "x": 127.43805164222636,
+          "y": 307.16913118221044
+        },
+        "player": false
+      }
+    ],
+    "labelCount": 6,
+    "tick": 91,
+    "last": 1020
+  },
+  "M320-playerHit": {
+    "rows": [
+      {
+        "id": -1,
+        "damage": 9.599999999999994,
+        "hpBefore": 100,
+        "hpAfter": 90.4,
+        "anchor": {
+          "x": 165.8116546813237,
+          "y": 290.40015064565165
+        },
+        "player": true
+      }
+    ],
+    "labelCount": 0,
+    "tick": 97,
+    "last": 650
+  }
+}

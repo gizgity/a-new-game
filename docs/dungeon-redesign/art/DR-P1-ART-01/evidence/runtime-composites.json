@@ -1,0 +1,556 @@
+[
+  {
+    "file": "evidence/runtime-composites/variant-1_id-M390.png",
+    "job": {
+      "variant": 1,
+      "id": "M390"
+    },
+    "id": "M390",
+    "variant": 1,
+    "corner": null,
+    "baselineFile": "after-crowd-390.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "arenaRect": [
+      9,
+      194,
+      372,
+      356
+    ],
+    "baselineZoom": 0.775,
+    "architectureAnchor": [
+      195,
+      372
+    ],
+    "worldUnitsPerSourcePixel": 0.6666666666666666,
+    "protectedPixels": 79431,
+    "changedBackground": 13816,
+    "protectedMismatch": 0,
+    "HUDOutsidePlayRectMismatch": 0,
+    "comparison": "ORIGINAL_COLOR",
+    "kind": "WALL_COMPOSITE_OVER_ACTUAL_Q7C_SCREENSHOT_CONSERVATIVE_FOREGROUND_GUARD_NOT_RUNTIME",
+    "limitation": "Only new walls overlaid; original floor, combat pixels and nearby floor retained using a conservative guard, not simulation per-sprite alpha or synchronized G2 gameplay. Full new floor/C2-scale geometry evidence is supplied separately."
+  },
+  {
+    "file": "evidence/runtime-composites/variant-1_id-D1440.png",
+    "job": {
+      "variant": 1,
+      "id": "D1440"
+    },
+    "id": "D1440",
+    "variant": 1,
+    "corner": null,
+    "baselineFile": "after-crowd-1440.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "arenaRect": [
+      33,
+      197,
+      1374,
+      542
+    ],
+    "baselineZoom": 0.85875,
+    "architectureAnchor": [
+      720,
+      468
+    ],
+    "worldUnitsPerSourcePixel": 0.6666666666666666,
+    "protectedPixels": 91000,
+    "changedBackground": 40098,
+    "protectedMismatch": 0,
+    "HUDOutsidePlayRectMismatch": 0,
+    "comparison": "ORIGINAL_COLOR",
+    "kind": "WALL_COMPOSITE_OVER_ACTUAL_Q7C_SCREENSHOT_CONSERVATIVE_FOREGROUND_GUARD_NOT_RUNTIME",
+    "limitation": "Only new walls overlaid; original floor, combat pixels and nearby floor retained using a conservative guard, not simulation per-sprite alpha or synchronized G2 gameplay. Full new floor/C2-scale geometry evidence is supplied separately."
+  },
+  {
+    "file": "evidence/runtime-composites/variant-2_id-M390.png",
+    "job": {
+      "variant": 2,
+      "id": "M390"
+    },
+    "id": "M390",
+    "variant": 2,
+    "corner": null,
+    "baselineFile": "after-crowd-390.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "arenaRect": [
+      9,
+      194,
+      372,
+      356
+    ],
+    "baselineZoom": 0.775,
+    "architectureAnchor": [
+      195,
+      372
+    ],
+    "worldUnitsPerSourcePixel": 0.6666666666666666,
+    "protectedPixels": 79431,
+    "changedBackground": 14055,
+    "protectedMismatch": 0,
+    "HUDOutsidePlayRectMismatch": 0,
+    "comparison": "ORIGINAL_COLOR",
+    "kind": "WALL_COMPOSITE_OVER_ACTUAL_Q7C_SCREENSHOT_CONSERVATIVE_FOREGROUND_GUARD_NOT_RUNTIME",
+    "limitation": "Only new walls overlaid; original floor, combat pixels and nearby floor retained using a conservative guard, not simulation per-sprite alpha or synchronized G2 gameplay. Full new floor/C2-scale geometry evidence is supplied separately."
+  },
+  {
+    "file": "evidence/runtime-composites/variant-2_id-D1440.png",
+    "job": {
+      "variant": 2,
+      "id": "D1440"
+    },
+    "id": "D1440",
+    "variant": 2,
+    "corner": null,
+    "baselineFile": "after-crowd-1440.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "arenaRect": [
+      33,
+      197,
+      1374,
+      542
+    ],
+    "baselineZoom": 0.85875,
+    "architectureAnchor": [
+      720,
+      468
+    ],
+    "worldUnitsPerSourcePixel": 0.6666666666666666,
+    "protectedPixels": 91000,
+    "changedBackground": 48983,
+    "protectedMismatch": 0,
+    "HUDOutsidePlayRectMismatch": 0,
+    "comparison": "ORIGINAL_COLOR",
+    "kind": "WALL_COMPOSITE_OVER_ACTUAL_Q7C_SCREENSHOT_CONSERVATIVE_FOREGROUND_GUARD_NOT_RUNTIME",
+    "limitation": "Only new walls overlaid; original floor, combat pixels and nearby floor retained using a conservative guard, not simulation per-sprite alpha or synchronized G2 gameplay. Full new floor/C2-scale geometry evidence is supplied separately."
+  },
+  {
+    "file": "evidence/runtime-composites/variant-3_id-M390.png",
+    "job": {
+      "variant": 3,
+      "id": "M390"
+    },
+    "id": "M390",
+    "variant": 3,
+    "corner": null,
+    "baselineFile": "after-crowd-390.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "arenaRect": [
+      9,
+      194,
+      372,
+      356
+    ],
+    "baselineZoom": 0.775,
+    "architectureAnchor": [
+      195,
+      372
+    ],
+    "worldUnitsPerSourcePixel": 0.6666666666666666,
+    "protectedPixels": 79431,
+    "changedBackground": 14057,
+    "protectedMismatch": 0,
+    "HUDOutsidePlayRectMismatch": 0,
+    "comparison": "ORIGINAL_COLOR",
+    "kind": "WALL_COMPOSITE_OVER_ACTUAL_Q7C_SCREENSHOT_CONSERVATIVE_FOREGROUND_GUARD_NOT_RUNTIME",
+    "limitation": "Only new walls overlaid; original floor, combat pixels and nearby floor retained using a conservative guard, not simulation per-sprite alpha or synchronized G2 gameplay. Full new floor/C2-scale geometry evidence is supplied separately."
+  },
+  {
+    "file": "evidence/runtime-composites/variant-3_id-D1440.png",
+    "job": {
+      "variant": 3,
+      "id": "D1440"
+    },
+    "id": "D1440",
+    "variant": 3,
+    "corner": null,
+    "baselineFile": "after-crowd-1440.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "arenaRect": [
+      33,
+      197,
+      1374,
+      542
+    ],
+    "baselineZoom": 0.85875,
+    "architectureAnchor": [
+      720,
+      468
+    ],
+    "worldUnitsPerSourcePixel": 0.6666666666666666,
+    "protectedPixels": 91000,
+    "changedBackground": 48987,
+    "protectedMismatch": 0,
+    "HUDOutsidePlayRectMismatch": 0,
+    "comparison": "ORIGINAL_COLOR",
+    "kind": "WALL_COMPOSITE_OVER_ACTUAL_Q7C_SCREENSHOT_CONSERVATIVE_FOREGROUND_GUARD_NOT_RUNTIME",
+    "limitation": "Only new walls overlaid; original floor, combat pixels and nearby floor retained using a conservative guard, not simulation per-sprite alpha or synchronized G2 gameplay. Full new floor/C2-scale geometry evidence is supplied separately."
+  },
+  {
+    "file": "evidence/runtime-composites/variant-3_id-M390_gray-true.png",
+    "job": {
+      "variant": 3,
+      "id": "M390",
+      "gray": true
+    },
+    "id": "M390",
+    "variant": 3,
+    "corner": null,
+    "baselineFile": "after-crowd-390.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "arenaRect": [
+      9,
+      194,
+      372,
+      356
+    ],
+    "baselineZoom": 0.775,
+    "architectureAnchor": [
+      195,
+      372
+    ],
+    "worldUnitsPerSourcePixel": 0.6666666666666666,
+    "protectedPixels": 79431,
+    "changedBackground": 14057,
+    "protectedMismatch": 0,
+    "HUDOutsidePlayRectMismatch": 0,
+    "comparison": "SAME_GRAYSCALE_ON_BOTH_SIDES",
+    "kind": "WALL_COMPOSITE_OVER_ACTUAL_Q7C_SCREENSHOT_CONSERVATIVE_FOREGROUND_GUARD_NOT_RUNTIME",
+    "limitation": "Only new walls overlaid; original floor, combat pixels and nearby floor retained using a conservative guard, not simulation per-sprite alpha or synchronized G2 gameplay. Full new floor/C2-scale geometry evidence is supplied separately."
+  },
+  {
+    "file": "evidence/runtime-composites/variant-3_id-M390_corner-nw.png",
+    "job": {
+      "variant": 3,
+      "id": "M390",
+      "corner": "nw"
+    },
+    "id": "M390",
+    "variant": 3,
+    "corner": "nw",
+    "baselineFile": "corner-nw-390.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "arenaRect": [
+      9,
+      194,
+      372,
+      356
+    ],
+    "baselineZoom": 0.775,
+    "architectureAnchor": [
+      195,
+      372
+    ],
+    "worldUnitsPerSourcePixel": 0.6666666666666666,
+    "protectedPixels": 6439,
+    "changedBackground": 22772,
+    "protectedMismatch": 0,
+    "HUDOutsidePlayRectMismatch": 0,
+    "comparison": "ORIGINAL_COLOR",
+    "kind": "WALL_COMPOSITE_OVER_ACTUAL_Q7C_SCREENSHOT_CONSERVATIVE_FOREGROUND_GUARD_NOT_RUNTIME",
+    "limitation": "Only new walls overlaid; original floor, combat pixels and nearby floor retained using a conservative guard, not simulation per-sprite alpha or synchronized G2 gameplay. Full new floor/C2-scale geometry evidence is supplied separately."
+  },
+  {
+    "file": "evidence/runtime-composites/variant-3_id-M390_corner-ne.png",
+    "job": {
+      "variant": 3,
+      "id": "M390",
+      "corner": "ne"
+    },
+    "id": "M390",
+    "variant": 3,
+    "corner": "ne",
+    "baselineFile": "corner-ne-390.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "arenaRect": [
+      9,
+      194,
+      372,
+      356
+    ],
+    "baselineZoom": 0.775,
+    "architectureAnchor": [
+      195,
+      372
+    ],
+    "worldUnitsPerSourcePixel": 0.6666666666666666,
+    "protectedPixels": 8099,
+    "changedBackground": 22662,
+    "protectedMismatch": 0,
+    "HUDOutsidePlayRectMismatch": 0,
+    "comparison": "ORIGINAL_COLOR",
+    "kind": "WALL_COMPOSITE_OVER_ACTUAL_Q7C_SCREENSHOT_CONSERVATIVE_FOREGROUND_GUARD_NOT_RUNTIME",
+    "limitation": "Only new walls overlaid; original floor, combat pixels and nearby floor retained using a conservative guard, not simulation per-sprite alpha or synchronized G2 gameplay. Full new floor/C2-scale geometry evidence is supplied separately."
+  },
+  {
+    "file": "evidence/runtime-composites/variant-3_id-M390_corner-sw.png",
+    "job": {
+      "variant": 3,
+      "id": "M390",
+      "corner": "sw"
+    },
+    "id": "M390",
+    "variant": 3,
+    "corner": "sw",
+    "baselineFile": "corner-sw-390.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "arenaRect": [
+      9,
+      194,
+      372,
+      356
+    ],
+    "baselineZoom": 0.775,
+    "architectureAnchor": [
+      195,
+      372
+    ],
+    "worldUnitsPerSourcePixel": 0.6666666666666666,
+    "protectedPixels": 6806,
+    "changedBackground": 21503,
+    "protectedMismatch": 0,
+    "HUDOutsidePlayRectMismatch": 0,
+    "comparison": "ORIGINAL_COLOR",
+    "kind": "WALL_COMPOSITE_OVER_ACTUAL_Q7C_SCREENSHOT_CONSERVATIVE_FOREGROUND_GUARD_NOT_RUNTIME",
+    "limitation": "Only new walls overlaid; original floor, combat pixels and nearby floor retained using a conservative guard, not simulation per-sprite alpha or synchronized G2 gameplay. Full new floor/C2-scale geometry evidence is supplied separately."
+  },
+  {
+    "file": "evidence/runtime-composites/variant-3_id-M390_corner-se.png",
+    "job": {
+      "variant": 3,
+      "id": "M390",
+      "corner": "se"
+    },
+    "id": "M390",
+    "variant": 3,
+    "corner": "se",
+    "baselineFile": "corner-se-390.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "arenaRect": [
+      9,
+      194,
+      372,
+      356
+    ],
+    "baselineZoom": 0.775,
+    "architectureAnchor": [
+      195,
+      372
+    ],
+    "worldUnitsPerSourcePixel": 0.6666666666666666,
+    "protectedPixels": 7295,
+    "changedBackground": 20811,
+    "protectedMismatch": 0,
+    "HUDOutsidePlayRectMismatch": 0,
+    "comparison": "ORIGINAL_COLOR",
+    "kind": "WALL_COMPOSITE_OVER_ACTUAL_Q7C_SCREENSHOT_CONSERVATIVE_FOREGROUND_GUARD_NOT_RUNTIME",
+    "limitation": "Only new walls overlaid; original floor, combat pixels and nearby floor retained using a conservative guard, not simulation per-sprite alpha or synchronized G2 gameplay. Full new floor/C2-scale geometry evidence is supplied separately."
+  },
+  {
+    "file": "evidence/runtime-composites/variant-3_id-D1440_gray-true.png",
+    "job": {
+      "variant": 3,
+      "id": "D1440",
+      "gray": true
+    },
+    "id": "D1440",
+    "variant": 3,
+    "corner": null,
+    "baselineFile": "after-crowd-1440.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "arenaRect": [
+      33,
+      197,
+      1374,
+      542
+    ],
+    "baselineZoom": 0.85875,
+    "architectureAnchor": [
+      720,
+      468
+    ],
+    "worldUnitsPerSourcePixel": 0.6666666666666666,
+    "protectedPixels": 91000,
+    "changedBackground": 48987,
+    "protectedMismatch": 0,
+    "HUDOutsidePlayRectMismatch": 0,
+    "comparison": "SAME_GRAYSCALE_ON_BOTH_SIDES",
+    "kind": "WALL_COMPOSITE_OVER_ACTUAL_Q7C_SCREENSHOT_CONSERVATIVE_FOREGROUND_GUARD_NOT_RUNTIME",
+    "limitation": "Only new walls overlaid; original floor, combat pixels and nearby floor retained using a conservative guard, not simulation per-sprite alpha or synchronized G2 gameplay. Full new floor/C2-scale geometry evidence is supplied separately."
+  },
+  {
+    "file": "evidence/runtime-composites/variant-3_id-D1440_corner-nw.png",
+    "job": {
+      "variant": 3,
+      "id": "D1440",
+      "corner": "nw"
+    },
+    "id": "D1440",
+    "variant": 3,
+    "corner": "nw",
+    "baselineFile": "corner-nw-1440.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "arenaRect": [
+      33,
+      197,
+      1374,
+      542
+    ],
+    "baselineZoom": 0.85875,
+    "architectureAnchor": [
+      720,
+      468
+    ],
+    "worldUnitsPerSourcePixel": 0.6666666666666666,
+    "protectedPixels": 11049,
+    "changedBackground": 59405,
+    "protectedMismatch": 0,
+    "HUDOutsidePlayRectMismatch": 0,
+    "comparison": "ORIGINAL_COLOR",
+    "kind": "WALL_COMPOSITE_OVER_ACTUAL_Q7C_SCREENSHOT_CONSERVATIVE_FOREGROUND_GUARD_NOT_RUNTIME",
+    "limitation": "Only new walls overlaid; original floor, combat pixels and nearby floor retained using a conservative guard, not simulation per-sprite alpha or synchronized G2 gameplay. Full new floor/C2-scale geometry evidence is supplied separately."
+  },
+  {
+    "file": "evidence/runtime-composites/variant-3_id-D1440_corner-ne.png",
+    "job": {
+      "variant": 3,
+      "id": "D1440",
+      "corner": "ne"
+    },
+    "id": "D1440",
+    "variant": 3,
+    "corner": "ne",
+    "baselineFile": "corner-ne-1440.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "arenaRect": [
+      33,
+      197,
+      1374,
+      542
+    ],
+    "baselineZoom": 0.85875,
+    "architectureAnchor": [
+      720,
+      468
+    ],
+    "worldUnitsPerSourcePixel": 0.6666666666666666,
+    "protectedPixels": 11041,
+    "changedBackground": 59405,
+    "protectedMismatch": 0,
+    "HUDOutsidePlayRectMismatch": 0,
+    "comparison": "ORIGINAL_COLOR",
+    "kind": "WALL_COMPOSITE_OVER_ACTUAL_Q7C_SCREENSHOT_CONSERVATIVE_FOREGROUND_GUARD_NOT_RUNTIME",
+    "limitation": "Only new walls overlaid; original floor, combat pixels and nearby floor retained using a conservative guard, not simulation per-sprite alpha or synchronized G2 gameplay. Full new floor/C2-scale geometry evidence is supplied separately."
+  },
+  {
+    "file": "evidence/runtime-composites/variant-3_id-D1440_corner-sw.png",
+    "job": {
+      "variant": 3,
+      "id": "D1440",
+      "corner": "sw"
+    },
+    "id": "D1440",
+    "variant": 3,
+    "corner": "sw",
+    "baselineFile": "corner-sw-1440.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "arenaRect": [
+      33,
+      197,
+      1374,
+      542
+    ],
+    "baselineZoom": 0.85875,
+    "architectureAnchor": [
+      720,
+      468
+    ],
+    "worldUnitsPerSourcePixel": 0.6666666666666666,
+    "protectedPixels": 16380,
+    "changedBackground": 56272,
+    "protectedMismatch": 0,
+    "HUDOutsidePlayRectMismatch": 0,
+    "comparison": "ORIGINAL_COLOR",
+    "kind": "WALL_COMPOSITE_OVER_ACTUAL_Q7C_SCREENSHOT_CONSERVATIVE_FOREGROUND_GUARD_NOT_RUNTIME",
+    "limitation": "Only new walls overlaid; original floor, combat pixels and nearby floor retained using a conservative guard, not simulation per-sprite alpha or synchronized G2 gameplay. Full new floor/C2-scale geometry evidence is supplied separately."
+  },
+  {
+    "file": "evidence/runtime-composites/variant-3_id-D1440_corner-se.png",
+    "job": {
+      "variant": 3,
+      "id": "D1440",
+      "corner": "se"
+    },
+    "id": "D1440",
+    "variant": 3,
+    "corner": "se",
+    "baselineFile": "corner-se-1440.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "arenaRect": [
+      33,
+      197,
+      1374,
+      542
+    ],
+    "baselineZoom": 0.85875,
+    "architectureAnchor": [
+      720,
+      468
+    ],
+    "worldUnitsPerSourcePixel": 0.6666666666666666,
+    "protectedPixels": 16372,
+    "changedBackground": 56272,
+    "protectedMismatch": 0,
+    "HUDOutsidePlayRectMismatch": 0,
+    "comparison": "ORIGINAL_COLOR",
+    "kind": "WALL_COMPOSITE_OVER_ACTUAL_Q7C_SCREENSHOT_CONSERVATIVE_FOREGROUND_GUARD_NOT_RUNTIME",
+    "limitation": "Only new walls overlaid; original floor, combat pixels and nearby floor retained using a conservative guard, not simulation per-sprite alpha or synchronized G2 gameplay. Full new floor/C2-scale geometry evidence is supplied separately."
+  }
+]

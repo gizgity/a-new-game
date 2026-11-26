@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>CURSEBREAK · Pose và VFX</title>
+  <style>
+    :root { color: #eaf1ef; background: #0b0f12; font: 15px/1.5 system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1080px; margin: auto; padding: clamp(16px, 4vw, 40px); }
+    h1 { margin: 0; font-size: clamp(26px, 4vw, 42px); line-height: 1.12; letter-spacing: -.04em; }
+    p { margin: 0; }
+    header p { margin-top: 8px; color: #a6b7b6; }
+    .review { display: grid; grid-template-columns: minmax(0, 680px) minmax(185px, 1fr); gap: 22px; margin-top: 25px; align-items: start; }
+    .stage { border: 1px solid #3a494b; border-radius: 12px; overflow: hidden; background: #111a20; }
+    video { display: block; width: 100%; height: auto; aspect-ratio: 680 / 390; background: #060910; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px; }
+    button { font: inherit; color: inherit; min-height: 44px; padding: 6px 12px; cursor: pointer; border: 1px solid #405558; border-radius: 7px; background: #152229; }
+    button:hover { background: #20383b; }
+    button[aria-pressed="true"] { color: #b7ffe9; border-color: #69cdb3; background: #193631; }
+    button:focus-visible, input:focus-visible { outline: 2px solid #9dffe2; outline-offset: 3px; }
+    .seek { display: flex; align-items: center; flex: 1 1 170px; gap: 8px; color: #b9caca; min-height: 44px; }
+    .seek input { min-width: 75px; flex: 1; accent-color: #77e2c7; padding: 0; }
+    .seek output { font: 13px ui-monospace, monospace; white-space: nowrap; }
+    nav { display: grid; gap: 6px; }
+    nav button { display: flex; align-items: center; text-align: left; gap: 10px; }
+    nav span { color: #92c9be; font: 13px ui-monospace, monospace; }
+    .notes { margin-top: 12px; min-height: 3em; color: #ccd8d9; }
+    .error { min-height: 0; color: #ffc4ca; }
+    @media (max-width: 780px) {
+      .review { grid-template-columns: 1fr; gap: 12px; }
+      nav { grid-row: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      nav button { padding-inline: 8px; font-size: 14px; }
+    }
+    @media (max-width: 340px) {
+      main { padding-inline: 12px; }
+      .controls { gap: 6px; padding: 8px; }
+      .controls button { padding-inline: 8px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Pose và VFX trong dungeon</h1>
+    <p>Cảnh quay trong bản thử CURSEBREAK P3 · Seed 808 · Quái đứng yên</p>
+  </header>
+  <div class="review">
+    <section aria-label="Cảnh quay kỹ năng">
+      <div class="stage">
+        <video id="clip" muted playsinline loop preload="auto" width="680" height="390" aria-label="Cảnh quay kỹ năng"></video>
+        <div class="controls">
+          <button id="toggle" type="button">Phát</button>
+          <button id="replay" type="button">Xem lại</button>
+          <button type="button" data-rate="1" aria-pressed="true" aria-label="Tốc độ thường">1×</button>
+          <button type="button" data-rate="0.25" aria-pressed="false" aria-label="Tốc độ một phần tư">¼×</button>
+          <label class="seek">
+            <input id="position" type="range" min="0" max="1" step="0.01" value="0" aria-label="Vị trí trong cảnh quay">
+            <output id="time" for="position">0,0 / 0,0 s</output>
+          </label>
+        </div>
+      </div>
+      <p class="notes" id="notes" aria-live="polite"></p>
+      <p class="error" id="error" role="status"></p>
+    </section>
+    <nav id="skills" aria-label="Chọn kỹ năng"></nav>
+  </div>
+</main>
+<script>
+  const clips = [
+    ['A1', 'Liềm quét', 'Kiếm lấy đà rồi quét một cung mint. Cung xuất hiện khi đòn phát.'],
+    ['A2', 'Đạn xuyên', 'Nòng lóe khi bắn. Vệt đạn ngắn tiếp tục di chuyển trong lúc Player đã hạ súng.'],
+    ['A3', 'Sóng xung', 'Player mở hai tay. Vòng có răng bung từ vị trí Player lúc phát.'],
+    ['A4', 'Tia hội tụ', 'Player hạ thấp người để giữ tia. Lõi sáng theo nhịp đánh và tắt khi thả.'],
+    ['A5', 'Chấn nổ', 'Vòng đứt đánh dấu điểm ngắm. Vòng liền lóe khi nổ đúng điểm đó.'],
+    ['A6', 'Vùng trì hãm', 'Viền cyan đứt và các dấu hướng vào trong báo vùng đang hoạt động. Viền nhấn sáng theo từng nhịp.'],
+    ['A7', 'Giáp hộ thân', 'Sáu đoạn cyan bám quanh chân Player trong thời gian còn khiên.'],
+    ['A8', 'Trụ xuyên kích', 'Player hạ tay đặt trụ thấp. Nòng xoay theo đích của trụ và đạn vẫn bay sau khi Player về tư thế chờ.'],
+  ];
+  const clip = document.getElementById('clip');
+  const toggle = document.getElementById('toggle');
+  const notes = document.getElementById('notes');
+  const error = document.getElementById('error');
+  const position = document.getElementById('position');
+  const time = document.getElementById('time');
+  const nav = document.getElementById('skills');
+  const rates = document.querySelectorAll('[data-rate]');
+  const format = value => value.toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  let rate = 1;
+  const play = () => clip.play().catch(() => {});
+  function refreshTime() {
+    const length = Number.isFinite(clip.duration) ? clip.duration : 0;
+    position.disabled = !length;
+    position.max = length || 1;
+    position.value = clip.currentTime;
+    time.value = format(clip.currentTime) + ' / ' + format(length) + ' s';
+  }
+  function select(index, playNow) {
+    const [id, title, detail] = clips[index];
+    Array.from(nav.children).forEach((item, i) => item.setAttribute('aria-pressed', String(index === i)));
+    clip.setAttribute('aria-label', 'Cảnh quay ' + title);
+    error.textContent = '';
+    notes.textContent = detail;
+    clip.src = id + '.webm';
+    clip.playbackRate = rate;
+    refreshTime();
+    if (playNow) play();
+  }
+  clips.forEach(([id, title], index) => {
+    const button = nav.appendChild(document.createElement('button'));
+    button.type = 'button';
+    const code = button.appendChild(document.createElement('span'));
+    code.textContent = id;
+    button.append(document.createTextNode(title));
+    button.addEventListener('click', () => select(index, true));
+  });
+  rates.forEach(button => button.addEventListener('click', () => {
+    rate = Number(button.dataset.rate);
+    clip.playbackRate = rate;
+    rates.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  }));
+  toggle.addEventListener('click', () => { if (clip.paused) play(); else clip.pause(); });
+  document.getElementById('replay').addEventListener('click', () => { clip.currentTime = 0; play(); });
+  position.addEventListener('input', () => { clip.currentTime = Number(position.value); });
+  clip.addEventListener('loadedmetadata', () => { clip.playbackRate = rate; refreshTime(); });
+  clip.addEventListener('timeupdate', refreshTime);
+  clip.addEventListener('play', () => { toggle.textContent = 'Tạm dừng'; });
+  clip.addEventListener('pause', () => { toggle.textContent = 'Phát'; });
+  clip.addEventListener('click', () => toggle.click());
+  clip.addEventListener('error', () => { error.textContent = 'Không mở được cảnh quay. Kiểm tra các file WebM trong thư mục này.'; });
+  select(0, !matchMedia('(prefers-reduced-motion: reduce)').matches);
+</script>
+</body>
+</html>

@@ -1,9 +1,16 @@
 # DR-P1 — Planning world/camera/minimap
 
-Revision: **2 · 2026-11-15 · APPROVED — PLANNING ONLY**. Milestone **PLANNING**, chưa SPEC_READY/LOCKED.
-Task được giao: [DR-P1-PLAN-01](tickets/DR-P1-PLAN-01.md). Spec một nguồn: [S1 / DR-P1_WORLD rev2](specs/DR-P1_WORLD.md). Approval: user “y”,2026-11-15, hội thoại hiện tại không permalink; duyệt hồ sơ planning/S1 rev2, không target/global lock hoặc child execution.
+Revision: **23 · 2026-11-19 · DR-P1 rev2 ACCEPTED**. Người dùng xác nhận “Nghiệm thu DR-P1 rev2” cho world fixture đã khóa và tái kiểm. [Bản ghi nghiệm thu](../evidence/DR-P1-REV2-REVIEW/ACCEPTANCE.json) · [Báo cáo](../evidence/DR-P1-REV2-REVIEW/REPORT.md) · [Manifest rev2](locks/DR-P1_LOCK_R2.json).
 
-**Binding trước ghi nhận approval:** plan SHA256 `E2EF3900B1BD3C534D912E9C013B0A87D296BB988A23D69F4C9FACFFF13DC561`; S1 `638860443625EFE4CF7DD97B6C278FF95B97C8FA8884B4C7309AFAC2445CC146`; PLAN-01 `198AC41178101D2EFE8820FEC5A03325D0224D5F4F802DBE8B999343861D44BB`. Chỉ cập nhật status/approval/next action; nội dung planning revision2 giữ nguyên. Nhãn PROPOSED trong snapshot giữ ý nghĩa proposal planning; mọi mục OPEN/target thiếu vẫn chưa đóng, chưa SPEC_READY.
+S1 rev4 và bộ spec đã khóa rev1 là nền. Delta rev2 có ưu tiên cho generator v3 và các binding phụ thuộc mask. Các mục planning/closure bên dưới ghi lịch sử tới lock rev1. [S1 rev4](specs/DR-P1_WORLD.md) · [Delta phòng và seed](specs/DR-P1_ASYMMETRIC_RUN_DELTA.md).
+
+Approval user “y”,2026-11-15 chỉ cho plan/S1 rev2: giữ nguyên bytes tại [plan rev2](DR-P1_PLAN_R2_HISTORY.md), [S1 rev2](specs/DR-P1_WORLD_R2_HISTORY.md), [PLAN-01 rev2](tickets/DR-P1-PLAN-01_R2_HISTORY.md). C10 supersede quy trình global lock; không suy approval cũ cho interface, targets hoặc lock mới. Hash snapshot và delta tại report.
+
+## Approval khóa baseline rev1
+
+User ngày2026-11-17 **“Duyệt khóa DR-P1 rev1”** theo [recordrev1](locks/DR-P1_LOCK_APPROVAL_R1.json). [Manifestrev1](locks/DR-P1_LOCK.json) LOCKED;24artifacts giữ exact hashes,8specs/3targets đủ binding. [Planrev18 snapshot](DR-P1_PLAN_R18_LOCK_SNAPSHOT.md) và [draftreview](locks/DR-P1_LOCK_R1_DRAFT.json) giữbytes. Các trạng thái DRAFT/NONE/chưa lock trong body và ticket/spec cũ là snapshot trước approval; trạng thái hiện hành theo manifest +record này. Không hỏi lại spec lock hoặc ba visual targets.
+
+Approval chỉ khóa spec P1; không runtime/playtest acceptance, tự tune/đổi geometry/Bible/DDR, hoặc giao chạy child/cả milestone/main/deploy. Mỗi next tiếp theo thực hiện một ticket đủdeps với A-H2 và source re-audit; concern đủ khoảng né phải kiểm runtime theo owner đã chốt.
 
 ## 1. Goal, scope và acceptance lượt này
 
@@ -13,8 +20,9 @@ Một outcome: hồ sơ P1 có source audit thật, candidate K-W đủ cụ th�
 
 - IN: world units/seed/layout/route budgets/collision/navigation/LOS, camera transforms/bounds, exploration/minimap, biome inventory/target contracts, tickets và verify scenarios đúng P1.
 - OUT: CODE/ART execution, tạo ảnh/concept/source, chọn combat slice P2, skill/AI/Boss/economy/tuning, UI toàn game, DDR/Bible/approval lịch sử, main/production/save, build/test game/deploy/commit/push/shutdown. Không chạy sibling planning P3.
-- AC bàn giao: mỗi requirement P1 map tới spec+tickets; source paths có evidence; seed/route/queries/gate/camera/fog/error/lifecycle cụ thể; art có source/target/rights plan; contract deps tách artifact deps không vòng; missing không giấu; handoff một next action review.
-- AC milestone tương lai giữ R12: một dungeon seed cố định đúng route/collision/camera/minimap, target visual đúng scale được user duyệt; technical/visual/playtest riêng. **Chưa đạt runtime/target**, không dùng docs PASS làm P1 ACCEPTED.
+- AC bàn giao C10: plan/S1/tickets/index thống nhất lock P1, design gaps có owner/output/dependency thật, không chờ planning P2–P6; readiness phân rã PASS khác spec readiness/lock.
+- AC bàn giao rev2 (lịch sử): mỗi requirement P1 map tới spec+tickets; source paths có evidence; seed/route/queries/gate/camera/fog/error/lifecycle cụ thể; art có source/target/rights plan; contract deps tách artifact deps không vòng; missing không giấu; handoff một next action review.
+- AC milestone tương lai giữ R12: một dungeon seed cố định đúng route/collision/camera/minimap, target visual đúng scale được user duyệt; technical/visual/playtest riêng. **Ba visual targets đã approved; runtime chưa đạt**, không dùng docs PASS làm P1 ACCEPTED.
 
 ## 2. Audit source/assets
 
@@ -57,99 +65,121 @@ SHA256: movement `4EAE84A6BFEF01F2610D3606D97D6AEA3B98BFD974B53442488E96E7B5839D
 
 ## 3. S1 được bổ sung và giới hạn readiness
 
-- §2–4: schema identity/world/region/anchors/session/budgets, seed streams/version/retry/errors; constructive world và fixture808 có đường chính193D đến cửa/204D tới tâm Boss, loop optional và envelope. **Một topology×8đối xứng** chỉ là fixture world P1. Contract release giữ ba biến thể kiến trúc cùng biome và random đường/phân bố bầy R06; thuật toán/target còn OPEN theo S1§3/9, không coi đối xứng là đủ đa dạng.
-- §5–6: swept collision/sliding/pathfinding/LOS/wall-first, main budgets riêng kill/elite, gate request/accept không refill/bank; P2 giữ composition/kill owner.
-- §7–8: playRect CSS↔world, follow0.08s/aim offset/7D ring guard/ngoài biên, minimap fog/state/lifecycle/reload/vi-en; P6 chốt lane cuối.
+- §2–4: S1rev4 giữ schema/query/session, generationrev1§2 thay G1 bằng G2 count→layout/graph+mask/budgetDP/slot82; fixture C00seed808/t1, main-to-gate149.792156D,8canonical graph hashes trong9workedcases. Placementrev2 giữ roster/radii/weights/encounters order, không circular-sampler G1. [Lock reviewrev1](locks/DR-P1_LOCK_REVIEW.md) chỉ rõ precedence và evidence limits.
+- §5–6: swept collision/sliding/pathfinding/LOS/wall-first, main budgets riêng kill/elite, gate request/accept không refill/bank; SPEC-02 chốt lát cắt K-E placement ngay trong P1; P2 giữ AI/combat/kill owner.
+- §7–8: playRect CSS↔world, follow0.08s/aim offset/7D ring guard/ngoài biên, minimap fog/state/lifecycle/reload/vi-en; CONCEPT-02/03 chốt lane world P1; P6 đối chiếu shell cuối.
 - §9–11: inventory source/target/binding, consumer handshakes, scenarios với expected failures và actual evidence tương lai.
 
 **Proposed file boundaries sau lock**, chưa tạo runtime file: world definition/generation/config nhỏ trong `src/game/` và `src/game/config/`; geometry query module riêng cùng navigation thực sự cần; camera bridge tách input transform khỏi render; minimap view trong `src/ui/`; renderer environment nhận placements readonly. Chỉ đặt tên/file khi execution re-audit, không khóa một framework/class giả. Existing touch/actor art/i18n là API đã audit; state ở S1 là proposal mới. P1 không sửa toàn combat.ts/main.ts để tiện tích hợp.
 
-Một P1 world fixture sau lock có entry memory-only, geometry/render/camera/minimap và di chuyển thật; không có combat/draft/rewards giả. Đây là outcome P1 R12, **không được làm trước global lock dưới nhãn prototype**. Dùng bridge scene hiện có khi hợp lý; không tạo preview app mới. P2 tích hợp combat thực riêng; Dash thật cần core K-A của P3, không bật CombatWorld legacy đầy đủ để lách catalog mới. Production default tiếp tục giữ ngoài entry rework cho tới task tích hợp được giao.
+Một P1 world fixture sau lock có entry memory-only, geometry/render/camera/minimap và di chuyển thật; không có combat/draft/rewards giả. Đây là outcome P1 R12, **không được làm trước lock P1 dưới nhãn prototype**. Dùng bridge scene hiện có khi hợp lý; không tạo preview app mới. P2 tích hợp combat thực riêng; Dash thật cần core K-A của P3, không bật CombatWorld legacy đầy đủ để lách catalog mới. Production default tiếp tục giữ ngoài entry rework cho tới task tích hợp được giao.
 
 ## 4. Atlas/reference audit và protocol đóng G01
 
 Đã truy cập lại ngày2026-11-15: [trang GGG Atlas of Worlds](https://www.pathofexile.com/atlasofworlds) hỗ trợ ý tưởng cấu trúc map/Boss/modifier; không có thống kê mật độ theo gameplay sample. Trang trỏ trailer [YouTube embed 92SpXUJEIVs](https://www.youtube.com/embed/92SpXUJEIVs?rel=0&showinfo=0), công cụ fetch báo **Cache miss**. Không đã xem/đếm clip; không dùng trailer montage thay mapping liên tục. [PoEDB Maps](https://poedb.tw/us/Maps) mở được nhưng là nguồn phụ, không dùng làm footage hoặc chứng cứ số bầy/scale; không thêm số từ trang vào S1. Không lấy asset PoE.
 
-**DR-P1-SPEC-01** đóng gap bằng một memo reference có thật, không chỉ tiếp tục search:
+**Amendment hiệu lực2026-11-16:** user “cho phép kết luận với con số tương đối, sẽ cập nhật lại vào lúc nghiệm thu” (hội thoại hiện tại không permalink). Riêng Atlas reference được kết luận gần đúng để đi tiếp planning; yêu cầu continuous≥90s/6unique transitions exact của protocol trước không còn blocking SPEC-01. Chưa có ledger6transitions exact vẫn ghi đúng như vậy, không dựng số/footage. Protocol strict/history giữ trong memo rev1 và plan rev2 snapshot.
 
-1. Chọn PoE1 continuous mapping một đoạn ≥90s có entry→di chuyển→ít nhất6cluster/pocket transitions; nếu clip cắt/thiếu sample thì chọn clip khác hoặc ghi sample không đủ. Nguồn creator/official có quyền xem công khai; lưu URL/title/uploader/date/access date, patch/league/map/tier/mods/build/speed setup nếu thấy, không thấy ghi UNKNOWN. Không khẳng định official trailer là representative map.
-2. Pin đúng start/end timestamps, liệt kê từng khoảng traverse/combat/cut/occlusion. Đếm pack/cluster/rare quan sát **chỉ khi phân biệt được**, kèm lower bound/UNKNOWN khi bị VFX che. Không suy tất cả enemies toàn map từ một frame.
-3. Ghi spacing theo screen fraction/player body scale quan sát; **không quy đổi pixel video sang D/world px** khi thiếu camera calibration. Ghi clear cadence là elapsed time của sample/build đó, không áp timer game mình.
-4. Bảng observed→R06 candidate→inference/limitation: cluster2–3, liên kết pocket/chuyển đoạn, kéo bầy, rarity visibility; tách pack count/escorts/active visible. Báo mâu thuẫn nếu có, đề xuất delta để review, không tự tune R06.
-5. P2 nhận memo và chốt actual placement/roster/density spec; sau implementation playtest cảm giác mới có evidence, **không đòi runtime PASS trước lock**. Trước lock phải có comparison/spec/ref đầy đủ; human feel vẫn checkpoint execution.
+Protocol hiện hành: pin source/context/checkpoints thật → ghi observations/lower bounds/UNKNOWN và inference tương đối có khoảng/độ chắc chắn → so R06 ở mức baseline thử, không gọi số PoE đã đo → cập nhật actual placements/geometry/nhịp clear/active-visible/feel lúc nghiệm thu đúng scope P1/P2. Feasibility SPEC-02/03, route budgets, approved targets và lock P1 **vẫn cần trước production**, không được dời cùng waiver Atlas.
 
-Hiện **G01 OPEN — chưa có footage đủ điều kiện/timestamps/counts**. Ticket SPEC-01 chưa được giao; tool fetch hạn chế không chặn việc bàn giao planning độc lập hôm nay.
+**G01 CLOSED FOR PLANNING — PROVISIONAL:** [memo rev2](specs/DR-P1_ATLAS_REFERENCE.md), SPEC-01 rev6 DONE theo amended AC1. Khoảng3–5vùng giao chiến lớn trong122s ở source B là inference độ tin cậy thấp, không pack count; giữ số R06 làm baseline thử. ATLAS-SAMPLE-01 chuyển revalidation khi nghiệm thu, không khóa bước design tiếp. Không user visual/spec-lock/milestone acceptance mới.
 
 ## 5. Task inventory và dependencies
 
-Tất cả revision2. Chỉ PLAN-01 được giao ở lượt này; các ticket còn lại **PLANNED / execution assignment NONE**, không READY. KIND là loại việc cần làm, không quyền làm. Mọi CODE/ART cần global lock+spec/ref+session assignment; CONCEPT/SPEC design-only có thể giao trước lock.
+Hiện **17 tickets**: PLAN/SPEC design DONE, ba CONCEPT ACCEPTED design/visual;10ART/CODE/VERIFY giữ PLANNED. Lượt prepare_lock đồng bộ bindings của10ticket (ART/CODErev6, VERIFYrev7); [lock reviewrev1](locks/DR-P1_LOCK_REVIEW.md) pin scope/deps và phân biệt live workflow metadata với spec/target bất biến. Chưa thực hiện child hoặc khóa P1 từ next.
 
-| Ticket | Một outcome | Spec dependency | Artifact/task dependency khi execution |
+| Ticket | Một outcome | Spec dependency | Artifact/task dependency khi execution (khớp index) |
 | --- | --- | --- | --- |
-| [PLAN-01](tickets/DR-P1-PLAN-01.md) | Hồ sơ P1 review | R06/R11/R12/P0 | Source audit; lượt này |
-| [SPEC-01](tickets/DR-P1-SPEC-01.md) | Atlas comparison/density closure | S1 §1/3/4 + R06 | Footage phù hợp; K-E density closure sau P2 |
-| [CONCEPT-01](tickets/DR-P1-CONCEPT-01.md) | Biome/module+gate target | S1 §2/4/5/9 | Baseline refs; camera geometry candidate §7; không chờ renderer mới |
-| [CONCEPT-02](tickets/DR-P1-CONCEPT-02.md) | Camera/playRect target | S1 §7 + R12 | Baseline runtime captures; K-U lane closure trước lock, không chờ P6 code |
-| [CONCEPT-03](tickets/DR-P1-CONCEPT-03.md) | Minimap target | S1 §8 | Camera slot candidate CONCEPT-02; K-U closure; baseline refs |
-| [ART-01](tickets/DR-P1-ART-01.md) | Environment source/export kit | Approved S1 §9 / ENV-T01 | CONCEPT-01 approved, lock; source riêng rồi export, không crop |
-| [CODE-01](tickets/DR-P1-CODE-01.md) | Deterministic world definition | S1 §2–4/6 + K-E annotation contract | Lock; SPEC-01 closure; geometry không cần production art |
-| [CODE-02](tickets/DR-P1-CODE-02.md) | Collision/navigation/LOS queries | S1 §5 | CODE-01 definition; lock |
-| [CODE-03](tickets/DR-P1-CODE-03.md) | Camera/input transform bridge | S1 §7 / K-U playRect | CODE-01, CONCEPT-02 approved; lock |
-| [CODE-04](tickets/DR-P1-CODE-04.md) | Exploration/gate world state | S1 §6/8 + K-E/K-B/K-X event contracts | CODE-01/02, lock; geometry fixture có script events **ghi rõ injected**, actual combat verify chờ P2/P4 |
-| [CODE-05](tickets/DR-P1-CODE-05.md) | Minimap view trong lane | S1 §8 / K-U | CODE-03/04, CONCEPT-03 approved; lock |
-| [CODE-06](tickets/DR-P1-CODE-06.md) | Static environment renderer | S1 §9 / approved ENV-T01 | CODE-01/02/03 + ART-01; lock |
-| [CODE-07](tickets/DR-P1-CODE-07.md) | World entry/session bridge playable | S1 §3/5–8/10 | CODE-01…06, K-X/K-U contracts; lock. Không đòi full expedition implementation để có world fixture |
-| [VERIFY-01](tickets/DR-P1-VERIFY-01.md) | Seed/route/query/entry technical report | S1 §11 W01–06/08 | CODE-07; K-E actual pack annotation; action cases chờ P3, Boss boundary thật chờ P2/P4 |
-| [VERIFY-02](tickets/DR-P1-VERIFY-02.md) | Actual-vs-target/input review package | S1 §11 W07–09 / R12 | CODE-07, approved3targets; crowd/live combat/device phần giao thoa từ P2/P3/P4/P6 |
+| [PLAN-01](tickets/DR-P1-PLAN-01.md) | Planning P1 và migration C10 | R06/R11/R12/C10 | Không dependency; rev2 approval giữ history |
+| [SPEC-01](tickets/DR-P1-SPEC-01.md) | Atlas comparison memo | S1 §1/3/4, plan§4 | PLAN-01; footage thật đủ điều kiện |
+| [SPEC-02](tickets/DR-P1-SPEC-02.md) | Contract roster/geometry cho placement P1 | R05–R07/R09, S1§2–4/10 | PLAN-01; source collider audit; không chờ P2 plan/code |
+| [SPEC-03](tickets/DR-P1-SPEC-03.md) | Release routes và worked feasibility world | S1§3/4/10, reference+placement contract | SPEC-01/02; không renderer/ART/combat |
+| [CONCEPT-01](tickets/DR-P1-CONCEPT-01.md) | Biome/module+gate target | S1 §2/4/5/9, generation geometry | SPEC-03, CONCEPT-02; baseline refs/camera rectangles, không renderer mới |
+| [CONCEPT-02](tickets/DR-P1-CONCEPT-02.md) | Camera/playRect target + lane P1 | S1 §7/10, R12 | PLAN-01; baseline captures, không P6 runtime/planning |
+| [CONCEPT-03](tickets/DR-P1-CONCEPT-03.md) | Minimap target/state/glyph | S1 §8/10, bounds release | CONCEPT-02, SPEC-03; slot và baseline refs |
+| [ART-01](tickets/DR-P1-ART-01.md) | Environment source/export kit | Approved S1 §9 / DR-ENV-T01 | CONCEPT-01 approved; lock P1 |
+| [CODE-01](tickets/DR-P1-CODE-01.md) | Deterministic world definition | S1+placement+generation specs locked | SPEC-03; lock P1; không ART/P2 code |
+| [CODE-02](tickets/DR-P1-CODE-02.md) | Collision/navigation/LOS queries | S1 §5/10, radius input contract | CODE-01; lock P1 |
+| [CODE-03](tickets/DR-P1-CODE-03.md) | Camera/input transform bridge | S1 §7/10, lane P1 | CODE-01, CONCEPT-02 approved; lock P1 |
+| [CODE-04](tickets/DR-P1-CODE-04.md) | Exploration/gate world state | S1 §6/8/10, injected event contract | CODE-01/02; lock P1; actual combat chuyển P2/P4 |
+| [CODE-05](tickets/DR-P1-CODE-05.md) | Minimap view trong lane | S1 §8/10 | CODE-03/04, CONCEPT-03 approved; lock P1 |
+| [CODE-06](tickets/DR-P1-CODE-06.md) | Static environment renderer | S1 §9 / DR-ENV-T01 | CODE-01/02/03/04, ART-01; lock P1 |
+| [CODE-07](tickets/DR-P1-CODE-07.md) | World entry/session bridge playable | S1 §3/5–8/10 | CODE-01…06; lock P1; không full expedition |
+| [VERIFY-01](tickets/DR-P1-VERIFY-01.md) | Seed/route/query/entry report | S1 §11, placement/generation specs | CODE-07; lock P1; combat adapters chuyển P2–P4 |
+| [VERIFY-02](tickets/DR-P1-VERIFY-02.md) | Actual-vs-target/world playtest package | S1 §11 W07–09, R12 | CODE-07, VERIFY-01, ART-01; lock P1/3 approved targets |
 
-**Contract DAG:** baseline → S1/K-W candidate → K-A(P3) → K-E(P2) → K-B(P4) → K-X(P5) → K-U(P6). Closure Atlas/room/camera/HUD trở lại **revisions/targets**, không bắt P2/P6 implement trước khi viết P1 spec. Chưa khóa thì CODE/ART DAG chưa chạy. Sau lock: CODE-01→02/03→04→05; ART-01+01/02/03→06; 01…06→07→VERIFY. Không cạnh từ actual verify về quyền bắt đầu CODE, không dùng thiếu runtime trước code làm vòng gate.
+**Contract trước lock P1:** S1§10 định nghĩa input/output tối thiểu query, entry memory-only, gate events và shell; SPEC-02 cung cấp roster hình học có collider/weights thật, SPEC-03 giải thuật route+worked feasibility; CONCEPT-02/03 chốt rectangles/slot trong P1. Không cạnh tới plan/code chưa tồn tại của P2–P6. P2 AI/damage/kill batching, P3 action resolver, P4 Boss pattern/mod escape, P5 persisted transactions, P6 full shell/audio/device combat protocol chỉ là consumer revalidation ở mốc họ. Nếu phần họ đề xuất sau này phá contract world đã lock, phải delta/affected STALE+review lại, không âm thầm sửa world.
+
+**DAG design:** PLAN→SPEC-01/02→SPEC-03; PLAN→CONCEPT-02; SPEC-03+CONCEPT-02→CONCEPT-01/03. Không concept chờ renderer hay ART. **DAG implementation:** SPEC-03→CODE-01→CODE-02/03;01+02→04;03+04+CONCEPT-03→05;01+02+03+04+ART→06;01…06→07→VERIFY-01→VERIFY-02. ART chờ CONCEPT-01+lock P1. Mọi CODE/ART/VERIFY đều có gate lock P1 riêng trước DAG này.
 
 ## 6. Coverage P1 → spec/ticket/evidence
 
 `Cxx` là coverage P0, không log Cxx. Mỗi hàng có evidence **cần có**, hiện NONE trừ docs audit ở §2/9.
 
-| Requirement / AC | S1 rev2 section | Tickets | Evidence / gap |
+| Requirement / AC | S1 rev3 section | Tickets | Evidence / gap |
 | --- | --- | --- | --- |
-| C11 R06 Atlas layout/density/spacing + random đường/phân bố bầy | §1/3/4; plan§4 | SPEC-01, CODE-01, VERIFY-01/02; P2 final density | Observation/comparison có timestamp; release graph khác sau loại đối xứng và placement seed ledger; G1/G2 còn OPEN |
-| C12 R06 seed/main/optional/budgets | §2–4/6 | CODE-01/02/04, VERIFY-01; P2 kill owner | Same-seed digest, connectivity/weights valid+invalid, no optional requirement; G2 |
+| C11 R06 Atlas layout/density/spacing + random đường/phân bố bầy | §1/3/4; plan§4 | SPEC-01/02/03, CODE-01, VERIFY-01/02; P2 combat density | Observation/comparison có timestamp; release graph khác sau loại đối xứng và placement seed ledger; G1 DONE provisional theo user; G2 design complete theo SPEC-03, runtime verify còn bắt buộc |
+| C12 R06 seed/main/optional/budgets | §2–4/6 | SPEC-02/03, CODE-01/02/04, VERIFY-01; P2 kill owner | Same-seed digest, connectivity/weights valid+invalid, no optional requirement; G2 |
 | C13 R06/R11 camera/fog/Boss discovery | §6–8 | CONCEPT-02/03, CODE-03/04/05/07, VERIFY-02 | Target+actual6viewports/4góc, discover/locked/open riêng; G3/G4 |
 | C15 P2 navigation/LOS/home/leash input | §5/10 | CODE-02, VERIFY-01; P2 AI consumer | Wall/corner/NO_PATH/return-home cases; AI timing do P2 |
 | C17–19 P4 room/gate/adds boundary | §4–6/10 | CODE-02/04/07, VERIFY-01; P4 patterns/adds | Boundary2chiều, room envelope/escape compatibility; G5 |
 | C23–24 P5 seed/reload/isolation | §2/3/8/10 | CODE-07, VERIFY-01; P5 persistence | Entry rebuild/error, fog reset/no production key writes, no bank/refill ngoài owner; G6 |
-| C28 R06/R11 biome/ba biến thể kiến trúc/new sources | §3/9 | CONCEPT-01, ART-01, CODE-01/06, VERIFY-02 | Mapping variant→family/source/state, target đủ3biến thể trong cùng bộ art, export/registration/crowd/grayscale; G3 OPEN |
+| C28 R06/R11 biome/ba biến thể kiến trúc/new sources | §3/9 | SPEC-03, CONCEPT-01, ART-01, CODE-01/06, VERIFY-02 | Mapping variant→family/source/state, target đủ3biến thể trong cùng bộ art, export/registration/crowd/grayscale; G3 design target approved; runtime separate |
 | C29 minimap/HUD content giao thoa | §7–9 | CONCEPT-02/03, CODE-05, VERIFY-02; P6 shell | Lane/state/legend2locale, không overlay gameplay; G4 |
 | C30 R12 input/viewport/parity | §5/7/11 | CODE-02/03/07, VERIFY-01/02; P3 input/P6 devices | Roundtrip, fresh-press, move/aim/cancel, sixviewport+safearea; G4/G7 |
 | C31 R12 crowd/readability/performance | §7/9/11 | CONCEPT-01/02/03, VERIFY-02; P2/P6 combat measurements | Crowd composited chỉ visual, runtime/device measurements riêng; G7 |
-| C32 R12 amended planning/lock | §1/10/11 + plan này | PLAN-01 → P0-VERIFY-01 khi được giao | Tickets/coverage/manifest có hash+approval thật, không partial lock |
+| C32 R12 amended planning/lock | §1/10/11 + plan này | PLAN-01 + readiness + lock P1; P0 chỉ điều phối | Tickets/coverage/manifest có hash+approval thật, không partial lock |
 
 ## 7. Missing/closure register
 
-| Gap P1 / P0 gap | Đã có / còn thiếu cụ thể | Owner/ticket / điều kiện đóng |
-| --- | --- | --- |
-| G1 / G01 | Protocol + URL primary checked; chưa continuous footage/sample metadata/timestamp/count/comparison | SPEC-01→P2 density; memo có observed/inferred/unknown, giải delta với R06 trước lock |
-| G2 / G02 | Candidate geometry/RNG/query/budgets, chưa review spec; chưa K-E member/collider/cluster spawn envelopes/placement contract. Phải chứng minh density cao fit pocket và khoảng trống giữa **biên** cụm R06, không dùng center spacing thay thế | P2 cấp member IDs/role-rarity radii/offsets/envelopes/D06 rounding/placement order; P1 đối chiếu tọa độ+margin/gap giữa biên/route budgets theo S1§4 trước lock. Release random-route algorithm do P1 thiết kế còn OPEN; route193D và worked count45/70 chưa chứng minh fit, không tự giảm density/nới room |
-| G3 / G07 | Baseline images đã mở;10families/gate4states; thiếu mapping/targets ba biến thể kiến trúc R06, **không target/ảnh mới** và chưa pixel/anchor/occlusion sheet | CONCEPT-01/ART-01; target ENV-T01 approved trước lock/production; nguồn/quyền đầy đủ |
-| G4 / G07–08 | Camera formula/minimap states candidate; chưa full viewport/mockup/slot/legend targets/K-U lanes | CONCEPT-02/03 + P6 contract closure, approved CAMERA/MINIMAP targets; không tự sửa HUD để tạo ảnh |
-| G5 / G05 | Room22D + gate/add safe mask candidate; chưa legal escape envelope toàn Boss+mods | P4→P5 pattern/mod legality, đối chiếu S1 trước lock; nếu thiếu chỗ trình delta, không tự nerf/tăng phòng |
-| G6 / G06 | Identity/rebuild/error handshakes; chưa P5 node snapshot/persistence transaction schema | P5 K-X nhận S1, chốt version/retry/entry/error/reload semantics; no production key reuse |
-| G7 / G08 | P1 expected scenarios/viewport có; chưa device IDs/browser/method ở P6, chưa measurements/runtime | P6 chọn protocol/device trước lock; actual FPS/latency/input/human feel sau code, không đánh PASS sớm |
-| G8 / G09 | 15tickets/spec/coverage rev2 tồn tại; chưa review/approval/closure toàn P1–P6 | P0-VERIFY-01 sau đủ inputs; exact hashes/quotes/manifest revision cho user lock |
+Closure register dưới phân biệt design đã đóng, consumer runtime checks và lock approval còn thiếu; không dùng status lịch sử làm blocker đã được giải. Không đưa issues này vào planningAudit như lỗi phân rã để selector lặp repair thay vì làm design; task giữ PLANNED tới khi được next chọn, BLOCKED chỉ khi execution gặp input/tool/decision thật.
 
-Không yêu cầu user duyệt lại R01–R12; review lần này dành cho **chi tiết S1/candidate topology/camera/minimap và phân rã tickets**. Không hỏi thông số đã chốt. Missing targets/footage/consumer specs là việc design-only tiếp theo cần được user giao, không tự mở từ danh sách này.
+| Gap / file cần bổ sung | Việc sửa / owner | Điều kiện đạt | suggestedPrompt cho lần được chọn |
+| --- | --- | --- | --- |
+| G1 Atlas / specs/DR-P1_ATLAS_REFERENCE.md rev2 DONE provisional | SPEC-01 đã kết luận tương đối theo amendment; VERIFY-01/02 và P2 cập nhật lúc nghiệm thu | Planning đạt theo amended protocol§4; exact6transitions chưa có/deferred, không miễn feasibility trước lock | $dungeon-planning next — chọn task design tiếp; cập nhật Atlas estimate bằng actual khi nghiệm thu |
+| G2a roster/collider/envelope / specs/DR-P1_PLACEMENT_INPUT.md rev2 DONE — PROPOSED | Roster source/weights/D06 giữ nguyên; position envelope theo generationrev1 delta | Contract set S1rev4+placementrev2+generationrev1 có precedence rõ, G1 snapshots giữ nguyên | $dungeon-planning next — chọn một bước còn thiếu; không execution lại SPEC-02 |
+| G2b release routes/fit / specs/DR-P1_GENERATION_FEASIBILITY.md rev1 DONE — PROPOSED | SPEC-03 có G2 graph/budget DP/82slot carrier;9cases/8,714coordinates/181gap bounds và margins | PL-FIT-01 RESOLVED_IN_PROPOSED_DESIGN; pocket18D/count45–70/escorts/gap3–6D/budgets không đổi. Actual runtime/feel chưa kiểm | CAMERA-T01 V7 đã approved design/visual; G2 chưa lock/art/code |
+| G3 DR-ENV-T01 / CONCEPT-01 ACCEPTED design/visual | [PACKV1](references/DR-P1-VISUAL-PACK/v1/README.md): đủ10families/16gateviews/guides/registration/3primaryseed architectures/fullcontexts; ENV-REG-01/ENV-ARCH-01 resolved | User “oki duyệt”2026-11-17 theo [approval recordrev1](references/DR-P1-VISUAL-PACK/v1/APPROVAL_V1.json), gồm ENVcontractrev1; không geometry-density/runtime acceptance | Target sẵn để prepare_lock khi được giao; giữ concern không gian né, không tự production |
+| G4 DR-CAMERA-T01 approved; MINIMAP CONCEPT-03 ACCEPTED design/visual | Camera V7/C2/Addendum approval giữ nguyên; [MINIMAP PACKV1](references/DR-P1-VISUAL-PACK/v1/MINIMAP_CONTRACT.md) SVG/glyph/9states/vi-en/nativebounds/fullviewports | User “oki duyệt”2026-11-17 theo cùng recordrev1, gồm MINIMAPcontractrev1; không runtime/input/LOS acceptance | Không hỏi duyệt lại camera/ENV/minimap; chưa lock/production |
+| G5 Boss-mod legality (consumer P4/P5) | P1 giữ room/mask/gate query contract S1§10; P4/P5 kiểm patterns/escape/mod sau | Không là prerequisite P1 lock; before integration cần actual legal escape và delta/re-lock world nếu bị ảnh hưởng | $dungeon-planning Khi mở P4, kiểm Boss+mods với lock world P1, không tự sửa phòng |
+| G6 full-save transactions (consumer P5) | P1 chốt entry memory-only/failure/reset ngay S1§10; P5 mới chốt persisted entry/pending/terminal | P1 không đọc/ghi save production; P5 có storage/claim/retry traces trước nghiệm thu P5 | $dungeon-planning Khi mở P5, đối chiếu entry contract P1 và đặc tả persisted transactions |
+| G7 combat device/full-shell protocol (consumer P6) | P1 VERIFY kiểm browser world/input/camera riêng hai nền tảng; P6 actual combat60s+devices/audio | Không đòi device combat measurements trước P1 code; NOT CHECKED ghi rõ, không suy desktop từ mobile | $dungeon-planning Khi mở P6, bổ sung thiết bị/method và kiểm regression contracts P1 |
+| G8 lock P1 / locks/DR-P1_LOCK.json rev1 DRAFT | [Reviewrev1](locks/DR-P1_LOCK_REVIEW.md) semantic audit/proofs đủ, đã tạo DRAFT | Đủ8specs/3approvedtargets/supporting evidence; chỉ thiếu user lockrev1, không runtime acceptance | User review/duyệt/sửa/từ chối DR-P1_LOCKrev1, chưa production |
 
-Nghiệm thu riêng world P1 theo bảng S1§11: seed/query/feasibility/budgets, camera/minimap/renderer/input/lifecycle và visual/user world approval là bắt buộc. Combat/action/full-save/full-run/device measurements được chuyển owner P2–P6 cùng evidence yêu cầu; không dùng PARTIAL của tích hợp để bỏ qua core P1. Contract release đa dạng vẫn phải hoàn thiện trước global lock, không được đóng từ fixture P1.
+Giữ R01–R12 baseline và approval rev2; không xin duyệt lại baseline. Core P1/budgets/feasibility/camera/minimap/visual/user world vẫn bắt buộc theo S1§11. P2–P6 integration có owner/expected evidence, không miễn core P1 bằng nhãn PARTIAL.
 
 ## 8. Readiness/manifest
 
-S1 rev2 và tất cả15tickets revision2 có thật (các ticket đã đủ chỉ đổi binding S1/revision); paths/hashes ở [SPEC_LOCK](SPEC_LOCK.md) chỉ **candidate inventory**, không là binding approved. DR-LOCK-01 revision0 không đổi, NOT_LOCKED. P0 accepted plan giữ nguyên, P1 PLANNING, P2–P6 chưa mở. Không checklist global lock nào tự đóng chỉ nhờ một P1 plan.
+[Readiness C10 rev1](DR-P1_READINESS_C10.md): là snapshot audit phân rã trước design. [Lock reviewrev1](locks/DR-P1_LOCK_REVIEW.md) audit lại nội dung hiện hành: **READY FOR SPEC-LOCK REVIEW**, không blocking core-design issue được biết. CAMERA-T01 V7 và ENV/MINIMAP PACKV1 đã user approved design/visual; [lockrev1](locks/DR-P1_LOCK.json) DRAFT/approval null. PROGRESS đăng ký8requiredSpecs (gồm C2 Addendumrev1 và ENV/MINIMAP contractrev1) và đúng IDs DR-ENV/CAMERA/MINIMAP-T01; không dùng camera approval để tự khóa milestone. P0/global audit giữ nguyên lịch sử, không gate cho P1.
 
-## 9. Validation lượt planning
+## 9. Delta và validation
 
-**Delta rev2 theo user:** chỉ sửa5gap: release diversity/fixture boundary; feasibility inputs+count example; giữ nguyên nội dung SPEC-01/CONCEPT-02/03 đã đủ output/AC; PROPOSED rounding/retry snapshots; bảng P1 core vs integration và VERIFY. Không child execution/artifact mới, các gaps evidence/targets vẫn OPEN. Revision/hash candidate cập nhật đúng artifact đổi; checks rev2 là diff/link/coverage/dependency consistency, không xác nhận feasibility/Atlas/target đã đạt.
+2026-11-17 prepare_lock / DR-P1-LOCK-01: đóng gói exact8specs/3approvedtargets và evidence. Không đổi bytes spec/art/approval hoặc gameplay. Đồng bộ stale bindings trong10plannedtickets, giữ status PLANNED và execution gate. Concern không gian né phải kiểm runtime; chưa tự tăng phòng/giảm quái. User review scope/delta/limits trong lock reviewrev1 rồi quyết định khóa; không ART/CODE/VERIFY/production/commit/push/deploy/shutdown.
 
+2026-11-17 user **“oki duyệt”** sau giải thích gallery/phòng/không gian né: [approval PACKV1rev1](references/DR-P1-VISUAL-PACK/v1/APPROVAL_V1.json) pin exact unchanged package/ENVcontractrev1/MINIMAPcontractrev1. CONCEPT-01rev8/03rev7 ACCEPTED design/visual only. Giữ lưu ý đủ chỗ né khi actualcombat; không geometry/density/P1lock/production/playtest approval. Các dòng batch pending phía dưới là lịch sử trước approval. Lượt này chỉ ghi nhận approval, không tự chuẩn bị lock hoặc mở implementation.
 
-PASS: audit source/assets đúng scope; đã mở4ảnh baseline; walkthrough route193/204D và hai ngân sách success/failure; coverage/ticket/schema/dependency audit, local Markdown links và diff/scope. Chi tiết validation cuối cùng tại PLAN-01. Các file proposed/evidence tương lai luôn ghi chưa tồn tại, không giả approved target.
+2026-11-17 user-authorized all-image batch: [ENV +MINIMAP PACKV1](references/DR-P1-VISUAL-PACK/v1/README.md) ready for user design/visual review.10selected ImageGen sources/1rejected source,48module illustrations/56doc isolations,195G2C2PNGs/16actualbaselinewallcomposites,9minimapstates×2locales/6SVGglyphs.3primaryseed bindings C01/C08/C00, camera/bodyroot checks và735protected files PASS. ENV-REG-01/ENV-ARCH-01 resolved in proposed design, cả01/03 NEEDS_REVIEW. DirectionV1approved để gen không approve hình mới; chưa lock/production/runtime/playtest. User giao shutdown sau lưu review package/handoff, không mở implementation.
 
-Không game build/typecheck/tests, không code/artwork/asset production/renderer capture mới/deploy. Technical docs PASS ≠ S1 approved/visual accepted/user playtest; toàn runtime dungeon NOT CHECKED. Footage fetch thất bại ghi thật ở §4, không báo đã xem clip.
+2026-11-16 CONCEPT-01 V1: [inventory/material study](references/DR-P1-CONCEPT-01/v1/README.md) qua2ImageGen calls/actual refs,10families/gate4states/triptych.83static floor composites/8layouts,83V7comparisons0drift/252protected files; không full ENV module/architecture proof. Ticket PARTIAL, reviewReady=false, ENV-REG-01/ENV-ARCH-01 có fix/doneWhen/prompt; không xin user duyệt bản thiếu. Camera V7 approval giữ nguyên; không sibling/runtime/production/lock.
 
-**ONE NEXT ACTION: DỪNG; chờ user giao task/planning tiếp theo trong session mới. Không tự thực hiện child task, mở DR-P3 hoặc implementation.**
+2026-11-16 approval: user **“Duyệt CAMERA-T01 V7 cùng C2rev1/Addendumrev1 — chỉ design/visual”**; [record rev1](references/DR-P1-CONCEPT-02/v7/APPROVAL_V7.json) bind exact hashes, nguồn hội thoại hiện tại không permalink. CONCEPT-02 ACCEPTED design-only; C2§1/Addendum thay đúng design camera S1§7/W-I05, không đổi spec bytes/Bible/DDR hoặc approval lịch sử. V7 artifacts/card giữ snapshot pending nguyên bytes; đọc approval bổ sung cho trạng thái hiện hành. Không ENV/MINIMAP approval/P1lock/production/playtest hoặc execution sibling.
+
+2026-11-16 next/V7: [camera review package](references/DR-P1-CONCEPT-02/v7/REVIEW.md) hoàn tất artifact repair: south exact-guide ImageGen source,6fixed illustrations/full9pose×8layout matrix,crowd150 under/top color-gray.126exports/66V3comparisons0drift/460protected files; local alpha/priority PASS. Cue65.2–72.9%→100%local samples; C2 Addendumrev1 PROPOSED. CAM-ARPG-02 resolved in proposed design; NEEDS_REVIEW/approval NONE, không accepted/target/lock/sibling/production.
+
+2026-11-16 next/V6: [missing storyboard contexts](references/DR-P1-CONCEPT-02/v6/README.md),4fixed illustrations/5poses,SW/SE chung source-anchor;90exports/8layouts,90worksheet+30V3comparisons0drift,111G2edges/324protected files PASS. NW/gateA rejected cap drift→B selected bằng exact guide edit/Q7C palette; affected36exports chạy lại. Full ticket PARTIAL: southV4planes,crowd150gray/continuity còn thiếu; chưa target/lock/sibling/production.
+
+2026-11-16 next/V5: [shared entry/NE artwork](references/DR-P1-CONCEPT-02/v5/README.md), một north-boundary raster/anchor giữ C2/G2;36exports/8layouts/36worksheet+12V3comparisons0drift,267protected files nguyên bytes. NEocclusion/cut priority giữ0mismatch; local north planes consistent qualitative, không exact pixel/art approval. Full ticket PARTIAL: V4south planes/turn/gate/NW/SW/SE/crowd150 chưa đóng; chưa target/lock/sibling/production.
+
+2026-11-16 next/V4: [local alpha coverage repair](references/DR-P1-CONCEPT-02/v4/README.md) bằng opaque material plate ImageGen+G2 clip cũ;18exports/8layouts,255…3912low-alpha interior pixels→0/leak0/alpha mismatch0; Player/cue priority giữ nguyên.18root/camera comparisons0diff,187historical proofs. Chỉ local coverage PASS, painted bevel/planes còn PARTIAL, full storyboard/crowd hierarchy chưa đủ; target/lock NONE. V1–V3/C2/G2 giữ nguyên, cardrev3 snapshot; chưa sibling/production/runtime/Bible/DDR/push/Pages.
+
+2026-11-16 next/V3: [local artwork-backed occlusion experiment](references/DR-P1-CONCEPT-02/v3/README.md),58full-size canvas exports/8layouts/3,038roots+frame checks0error/97protected proofs. Player/cue local cutaway proof PASS; source B thiếu8.588worldpx theo uniform registration, artwork continuity và150crowd/gray hierarchy còn PARTIAL. Full CAMERA-T01 chưa ready, không user approval/lock. V1/V2/C2/G2 giữ nguyên; cardrev2 snapshot giữ proofs. Không sibling/production/runtime/Bible/DDR/push/Pages.
+
+2026-11-16 lượt next tiếp: [C2rev1](specs/DR-P1_CAMERA_PROPOSAL.md)/[V2report](references/DR-P1-CONCEPT-02/v2/README.md) đóng numeric portion CAM-ARPG-01 với q.75plane/uniform billboard/inverse/7Dguard +8lanes/header44/map slot;400cases/32,400analytic roundtrips,50native stills, G2coords/atlas exact. Đây là candidate delta S1§7/W-I05, không supersede active contract hoặc user approval. CAM-ARPG-02 visual bridge/occlusion/crowd vẫn thiếu, full ticket PARTIAL/review.ready=false. V1/artifact proofs nguyên bytes, cardrev1 snapshot; không production/source/assets/engine/DDR/Bible/runtime hoặc sibling execution. C2 được index như required proposal cho P1 trước lock, không là lock/approval.
+
+2026-11-16 CONCEPT-02 next: user chọn “Đề xuất góc nghiêng kiểu Diablo/ARPG, có cảm giác chiều sâu”. [Direction study rev1](references/DR-P1-CONCEPT-02/README.md) có source2/baseline6/rects/composite6+gray6; chỉ proposal, full ticket PARTIAL. CAMERA-T01 chưa có, review-ready false; CAM-ARPG-01 có fix/doneWhen/prompt trong progress. Không supersede S1/Bible/DDR hoặc scope geometry/G2 bằng ảnh illustrative. Không mở CONCEPT-01/03 hoặc implementation. Lane/scale/projection phải đặc tả lại để đóng target; không dùng số S1 cũ chứng minh ảnh mới.
+
+Rev3 supersede **quy trình/dependency** rev2 theo C10: global→lock P1; contracts tối thiểu world tại S1§10; thêm SPEC-02/03 để không đẩy design vào CODE/P2; CONCEPT-02/03 sở hữu world lanes; đổi DAG/coverage/index tương ứng. Không đổi số R06, fixture geometry, RNG/rounding/retry, combat/art direction/Bible/DDR; interface bổ sung **PROPOSED**, sẽ review cùng lock.
+
+Snapshot source/assets audit rev2 §2 giữ lịch sử; lượt này chỉ đối chiếu paths/call sites liên quan, không mở/review ảnh mới. Checks/hashes/scope thực tế tại report và card C10-P1-FLOW. Không game build/typecheck/tests, không footage/concept/production assets/runtime evidence mới.
+
+**ONE NEXT ACTION: User review CAMERA-T01 candidate V7 cùng C2rev1/Addendumrev1 theo REVIEW.md: duyệt/sửa/từ chối camera/layout/occlusion và cue priority trên enemy bodies, dưới Player. Chỉ design/visual; chưa P1 lock, sibling, production hoặc playtest acceptance.**

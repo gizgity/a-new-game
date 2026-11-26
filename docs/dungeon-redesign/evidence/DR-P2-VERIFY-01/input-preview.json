@@ -1,0 +1,201 @@
+{
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/157.0.8103.80",
+    "revision": "@5cb0fce6746acfc926045c45b23d811d479c49b9",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "jsVersion": "15.7.112.43"
+  },
+  "seed": 808,
+  "rewardSeed": 42,
+  "inputs": {
+    "D1440": {
+      "isTouch": false,
+      "w": 1440,
+      "h": 1000,
+      "samples": [
+        {
+          "simulationMs": 10,
+          "ticks": 1,
+          "outcome": "full",
+          "nextRafMs": 16.599999994039536
+        },
+        {
+          "simulationMs": 19.099999994039536,
+          "ticks": 1,
+          "outcome": "full",
+          "nextRafMs": 25.599999994039536
+        },
+        {
+          "simulationMs": 6.9000000059604645,
+          "ticks": 1,
+          "outcome": "full",
+          "nextRafMs": 13.200000002980232
+        },
+        {
+          "simulationMs": 16.69999998807907,
+          "ticks": 1,
+          "outcome": "full",
+          "nextRafMs": 23.299999997019768
+        },
+        {
+          "simulationMs": 4.5999999940395355,
+          "ticks": 1,
+          "outcome": "full",
+          "nextRafMs": 11
+        },
+        {
+          "simulationMs": 6,
+          "ticks": 1,
+          "outcome": "full",
+          "nextRafMs": 12.299999997019768
+        },
+        {
+          "simulationMs": 1.7000000029802322,
+          "ticks": 1,
+          "outcome": "full",
+          "nextRafMs": 8
+        },
+        {
+          "simulationMs": 3.2999999970197678,
+          "ticks": 1,
+          "outcome": "full",
+          "nextRafMs": 9.799999997019768
+        },
+        {
+          "simulationMs": 12.700000002980232,
+          "ticks": 1,
+          "outcome": "full",
+          "nextRafMs": 19.400000005960464
+        },
+        {
+          "simulationMs": 0.7000000029802322,
+          "ticks": 1,
+          "outcome": "full",
+          "nextRafMs": 7.200000002980232
+        },
+        {
+          "simulationMs": 10,
+          "ticks": 1,
+          "outcome": "full",
+          "nextRafMs": 16.700000002980232
+        },
+        {
+          "simulationMs": 12,
+          "ticks": 1,
+          "outcome": "full",
+          "nextRafMs": 18.5
+        }
+      ],
+      "simP95": 19.099999994039536,
+      "nearestRafP95": 25.599999994039536
+    },
+    "M390": {
+      "isTouch": true,
+      "w": 390,
+      "h": 844,
+      "samples": [
+        {
+          "simulationMs": 6.0999999940395355,
+          "ticks": 1,
+          "outcome": "full",
+          "nextRafMs": 12.599999994039536
+        },
+        {
+          "simulationMs": 11.700000002980232,
+          "ticks": 1,
+          "outcome": "full",
+          "nextRafMs": 18
+        },
+        {
+          "simulationMs": 19.299999997019768,
+          "ticks": 1,
+          "outcome": "full",
+          "nextRafMs": 26
+        },
+        {
+          "simulationMs": 6.199999988079071,
+          "ticks": 1,
+          "outcome": "full",
+          "nextRafMs": 12.799999997019768
+        },
+        {
+          "simulationMs": 6.300000011920929,
+          "ticks": 1,
+          "outcome": "full",
+          "nextRafMs": 12.600000008940697
+        },
+        {
+          "simulationMs": 12.799999997019768,
+          "ticks": 1,
+          "outcome": "full",
+          "nextRafMs": 19.5
+        },
+        {
+          "simulationMs": 6.5999999940395355,
+          "ticks": 1,
+          "outcome": "full",
+          "nextRafMs": 13.299999997019768
+        },
+        {
+          "simulationMs": 13.099999994039536,
+          "ticks": 1,
+          "outcome": "full",
+          "nextRafMs": 19.599999994039536
+        },
+        {
+          "simulationMs": 6.299999997019768,
+          "ticks": 1,
+          "outcome": "full",
+          "nextRafMs": 13
+        },
+        {
+          "simulationMs": 13.399999991059303,
+          "ticks": 1,
+          "outcome": "full",
+          "nextRafMs": 19.599999994039536
+        },
+        {
+          "simulationMs": 13.299999997019768,
+          "ticks": 1,
+          "outcome": "full",
+          "nextRafMs": 19.799999997019768
+        },
+        {
+          "simulationMs": 6.700000002980232,
+          "ticks": 1,
+          "outcome": "full",
+          "nextRafMs": 13.200000002980232
+        }
+      ],
+      "simP95": 19.299999997019768,
+      "nearestRafP95": 26
+    }
+  },
+  "desktop": {
+    "url": "http://localhost:4173/a-new-game/?playtest=dungeon-p2",
+    "phase": "playing",
+    "touch": true,
+    "assets": [
+      "p2View-H1Oc-7Mj.js",
+      "pack-actors-v1.png",
+      "pack-actors-v1.json",
+      "chain-warden-v1.json",
+      "chain-warden-v1.png",
+      "petrified-button-v1.webp"
+    ]
+  },
+  "wifi": {
+    "url": "http://192.168.1.4:4173/a-new-game/?playtest=dungeon-p2",
+    "phase": "playing",
+    "touch": true,
+    "assets": [
+      "p2View-H1Oc-7Mj.js",
+      "pack-actors-v1.png",
+      "pack-actors-v1.json",
+      "chain-warden-v1.json",
+      "chain-warden-v1.png",
+      "petrified-button-v1.webp"
+    ]
+  }
+}

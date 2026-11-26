@@ -1,0 +1,397 @@
+{
+  "provenance": "6 SVG nguyên bản của project từ MINIMAP-T01 PACK V1, docs/dungeon-redesign/planning/references/DR-P1-VISUAL-PACK/v1/minimap/glyph-*.svg, approval 2026-11-17.",
+  "hashes": {
+    "cleared.svg": "c9d6a03de075747892b86a0963919cd544de887bba2cdeb0cc259e0f14ecda82",
+    "engaged.svg": "8d3f7ca1ea7c4545014186e5807ddd876d9d2c7b0d9e85bc67ad18c1f4a085d9",
+    "entry.svg": "987c4749980e1dec2db9e03b9a26f12f8bf0104ab2453fa45ba06853dfb60560",
+    "locked.svg": "7bfa9dad5836513a0dd1ba17533f186fe1d0167e3b87b5210fd92516354cb799",
+    "open.svg": "05e50e1a5f32af01f393c24203e4dd4954fc94fe52b176537df08ccf81f6648d",
+    "player.svg": "2471a873b30b86139950b3e51f502651ed171fce77c9ca383c96bc9add8a9025"
+  },
+  "results": [
+    {
+      "width": 320,
+      "lang": "vi",
+      "records": [
+        {
+          "name": "unknown",
+          "label": "Chưa khám phá",
+          "known": 0,
+          "marker": false,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "partial",
+          "label": "Đã khám phá một phần",
+          "known": 208,
+          "marker": false,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "eligible",
+          "label": "Đủ điều kiện · chưa khám phá cửa",
+          "known": 208,
+          "marker": false,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "locked",
+          "label": "Cửa Boss khóa",
+          "known": 390,
+          "marker": true,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "open",
+          "label": "Cửa Boss mở",
+          "known": 390,
+          "marker": true,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "engaged",
+          "label": "Đang giao chiến",
+          "known": 390,
+          "marker": true,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "cleared",
+          "label": "Đã hoàn thành",
+          "known": 390,
+          "marker": true,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "paused",
+          "label": "Tạm dừng · giữ bản đồ",
+          "known": 390,
+          "marker": true,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "reload",
+          "label": "Vào lại · fog đặt lại",
+          "known": 0,
+          "marker": false,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "lang": "en",
+      "records": [
+        {
+          "name": "unknown",
+          "label": "Unexplored",
+          "known": 0,
+          "marker": false,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "partial",
+          "label": "Partially explored",
+          "known": 208,
+          "marker": false,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "eligible",
+          "label": "Eligible · gate undiscovered",
+          "known": 208,
+          "marker": false,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "locked",
+          "label": "Boss gate locked",
+          "known": 390,
+          "marker": true,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "open",
+          "label": "Boss gate open",
+          "known": 390,
+          "marker": true,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "engaged",
+          "label": "Boss engaged",
+          "known": 390,
+          "marker": true,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "cleared",
+          "label": "Cleared",
+          "known": 390,
+          "marker": true,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "paused",
+          "label": "Paused · map retained",
+          "known": 390,
+          "marker": true,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "reload",
+          "label": "Re-enter · fog reset",
+          "known": 0,
+          "marker": false,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "lang": "vi",
+      "records": [
+        {
+          "name": "unknown",
+          "label": "Chưa khám phá",
+          "known": 0,
+          "marker": false,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "partial",
+          "label": "Đã khám phá một phần",
+          "known": 208,
+          "marker": false,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "eligible",
+          "label": "Đủ điều kiện · chưa khám phá cửa",
+          "known": 208,
+          "marker": false,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "locked",
+          "label": "Cửa Boss khóa",
+          "known": 390,
+          "marker": true,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "open",
+          "label": "Cửa Boss mở",
+          "known": 390,
+          "marker": true,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "engaged",
+          "label": "Đang giao chiến",
+          "known": 390,
+          "marker": true,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "cleared",
+          "label": "Đã hoàn thành",
+          "known": 390,
+          "marker": true,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "paused",
+          "label": "Tạm dừng · giữ bản đồ",
+          "known": 390,
+          "marker": true,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "reload",
+          "label": "Vào lại · fog đặt lại",
+          "known": 0,
+          "marker": false,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "lang": "en",
+      "records": [
+        {
+          "name": "unknown",
+          "label": "Unexplored",
+          "known": 0,
+          "marker": false,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "partial",
+          "label": "Partially explored",
+          "known": 208,
+          "marker": false,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "eligible",
+          "label": "Eligible · gate undiscovered",
+          "known": 208,
+          "marker": false,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "locked",
+          "label": "Boss gate locked",
+          "known": 390,
+          "marker": true,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "open",
+          "label": "Boss gate open",
+          "known": 390,
+          "marker": true,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "engaged",
+          "label": "Boss engaged",
+          "known": 390,
+          "marker": true,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "cleared",
+          "label": "Cleared",
+          "known": 390,
+          "marker": true,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "paused",
+          "label": "Paused · map retained",
+          "known": 390,
+          "marker": true,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        },
+        {
+          "name": "reload",
+          "label": "Re-enter · fog reset",
+          "known": 0,
+          "marker": false,
+          "width": 112,
+          "height": 112,
+          "passive": true,
+          "clipped": false
+        }
+      ]
+    }
+  ]
+}

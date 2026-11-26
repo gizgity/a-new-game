@@ -1,0 +1,83 @@
+{
+  "browser": "Chrome/157.0.8103.80",
+  "method": "Local-file playback in headless browser with a CDP user gesture. Mobile sizes and touch are emulated.",
+  "cases": [
+    {
+      "width": 320,
+      "height": 720,
+      "mobile": true,
+      "scroll": 320,
+      "minAudioControl": 54,
+      "sizes": [
+        3.05,
+        3.35,
+        3.35,
+        4.1
+      ],
+      "playbackAndTrackSwitch": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "scroll": 390,
+      "minAudioControl": 54,
+      "sizes": [
+        3.05,
+        3.35,
+        3.35,
+        4.1
+      ],
+      "playbackAndTrackSwitch": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "mobile": true,
+      "scroll": 844,
+      "minAudioControl": 54,
+      "sizes": [
+        3.05,
+        3.35,
+        3.35,
+        4.1
+      ],
+      "playbackAndTrackSwitch": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "mobile": false,
+      "scroll": 1440,
+      "minAudioControl": 54,
+      "sizes": [
+        3.05,
+        3.35,
+        3.35,
+        4.1
+      ],
+      "playbackAndTrackSwitch": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "pageErrors": []
+}

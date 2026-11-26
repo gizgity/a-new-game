@@ -1,0 +1,211 @@
+{
+  "task": "DR-P3-ART-03",
+  "revision": 1,
+  "date": "2026-11-20",
+  "lock": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P3_LOCK.json",
+    "sha256": "2cfb181524f23b5c62e5190ece8101a82aff6b9bea193564e2d4545d87e9f9b5",
+    "normalization": "lf"
+  },
+  "targets": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev4/manifest-v4.json",
+      "sha256": "b5ab96fa8379b309912e540d51f89fe18b7826d779056a8aebbec2fb32634f87",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-04/manifest-v1.json",
+      "sha256": "40510f330db995cc8b6ff60815b964a96c8559d0c955e37bd6d5eb81b4b706ab",
+      "normalization": "lf"
+    }
+  ],
+  "productionSource": {
+    "path": "docs/dungeon-redesign/art/DR-P3-ART-03/header-source-v1.png",
+    "sha256": "d937975901d4268b526b1654c69dd99900303a62cf379fa92b19bef950fea005",
+    "width": 2172,
+    "height": 724,
+    "tool": "ImageGen built-in",
+    "generations": 1,
+    "model": null,
+    "seed": null,
+    "prompt": {
+      "path": "docs/dungeon-redesign/art/DR-P3-ART-03/header-prompt-v1.txt",
+      "sha256": "0c0cbafcfb947fec76f20f6c8033cd9a0da3c03eb453171532c8102be848e9e8",
+      "normalization": "lf"
+    },
+    "inputs": [
+      {
+        "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/art/descent.png",
+        "sha256": "ba5708fe1bc4f7d3a81d670e7501f8e6484625ed35e916e9800b3dcb3102e359"
+      },
+      {
+        "path": "docs/q7c/source/player-production-v1.png",
+        "sha256": "eb81ece6ee5704e6934bd6ec67ee6ebff1f0e89a65673b8bea679a9202662ca5"
+      },
+      {
+        "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/images/M320-draft-v3.png",
+        "sha256": "5f92e173d197036e8894542578379a7aa92645285bdeac828ce604aeeae7ce17"
+      },
+      {
+        "path": "docs/q7c/runtime/after-crowd-390.png",
+        "sha256": "1b6b1a91c04363be680ab087b9a08c0788823d9ffabda169dbea1cbe6713de92"
+      }
+    ],
+    "rights": "Nguồn tạo riêng cho dự án theo điều khoản dịch vụ. Nguồn tham chiếu thuộc dự án CURSEBREAK."
+  },
+  "sealSource": {
+    "path": "public/assets/dungeon/p3/fractured-seal-v1.svg",
+    "sha256": "ca2f37fc0caf3063859c9a319296fa6f3da9a7a5713c73900675bae8b5f127b4",
+    "tool": "SVG do repo author",
+    "inputs": [
+      {
+        "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev3/art/seal.png",
+        "sha256": "e4f20d2a928b400ad879207d95593df389ce3429ec7671a927f5676db7181ceb"
+      },
+      {
+        "path": "public/assets/ui/control-ring.svg",
+        "sha256": "b2abf66f6b30705b4a87247867a15dc1377da493fcf7c8934429f339744608a3"
+      }
+    ],
+    "rights": "SVG của dự án. Hai file được đối chiếu về hình và vật liệu."
+  },
+  "exports": [
+    {
+      "role": "panel-header",
+      "width": 1086,
+      "height": 362,
+      "alpha": false,
+      "anchor": "center 44%",
+      "sizing": "cover",
+      "load": "panel",
+      "quietLeftFraction": 0.46,
+      "path": "public/assets/dungeon/p3/panel-header-v1.webp",
+      "sha256": "d6a9333e0659019d43346ef9c31fd01c1373d2cec831dc031667fcbf91fe0a75",
+      "bytes": 41248
+    },
+    {
+      "role": "hp-portrait",
+      "width": 80,
+      "height": 100,
+      "alpha": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "cssSize": [
+        40,
+        50
+      ],
+      "crop": [
+        1450,
+        62,
+        480,
+        600
+      ],
+      "load": "hud",
+      "path": "public/assets/dungeon/p3/hp-portrait-v1.webp",
+      "sha256": "28f643f635f84e2136d170de3c87c9e9519127eae0c14b19c673279a04172c4c",
+      "bytes": 3928
+    },
+    {
+      "role": "hud-seal",
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "alpha": true,
+      "anchor": [
+        50,
+        50
+      ],
+      "padding": 1.5,
+      "cssDiameter": [
+        32,
+        64
+      ],
+      "load": "hud",
+      "path": "public/assets/dungeon/p3/fractured-seal-v1.svg",
+      "sha256": "ca2f37fc0caf3063859c9a319296fa6f3da9a7a5713c73900675bae8b5f127b4",
+      "bytes": 1135
+    }
+  ],
+  "byteTotals": {
+    "runtime": 46311,
+    "hud": 5063
+  },
+  "verification": {
+    "scope": "Source/export và ảnh ghép trên capture renderer P1 rev2 seed 808",
+    "technical": "PASS",
+    "typecheck": "PASS",
+    "build": "PASS",
+    "distBytes": "PASS",
+    "integration": "PENDING_CODE_09",
+    "userPlaytest": "PENDING",
+    "browser": {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-ART-03/browser-v1.json",
+      "sha256": "2b3f458c2c0197d0ff76cf7df63fdd561e35ec33984a5511695823991f7af0ea",
+      "normalization": "lf"
+    },
+    "runner": {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-ART-03/review-assets.mjs",
+      "sha256": "402760fded4f5606467fb346cf4801c911042b37d2a73fbe57bd958796039dc7",
+      "normalization": "lf"
+    },
+    "captures": [
+      {
+        "path": "docs/dungeon-redesign/evidence/DR-P3-ART-03/M320-low-crowd.png",
+        "sha256": "4b5a3ff908ae8c47ba08c3981d891285b44b8ca9e3ab33ff962fab1916980e4d"
+      },
+      {
+        "path": "docs/dungeon-redesign/evidence/DR-P3-ART-03/M320-draft-normal.png",
+        "sha256": "a2eaf0b5d6c26c433345cc40c9a0158b6709ddf44d1a1f1f30aa22d0c205a697"
+      },
+      {
+        "path": "docs/dungeon-redesign/evidence/DR-P3-ART-03/M390-combat-crowd.png",
+        "sha256": "e80c7b27005d627e05d557623f684f273f30aac56c95321e03a6d8bade86fe9a"
+      },
+      {
+        "path": "docs/dungeon-redesign/evidence/DR-P3-ART-03/M390-pause-normal.png",
+        "sha256": "984ac194704807eac0f906c2637dc17f147f7aa4a007a5afff01fc43367b6ff5"
+      },
+      {
+        "path": "docs/dungeon-redesign/evidence/DR-P3-ART-03/L844safe-combat-crowd.png",
+        "sha256": "fa21fc4b6dfbf0ec359eafbf1e99fbc2a7ef8c70b8d7f544359bb62de105bc91"
+      },
+      {
+        "path": "docs/dungeon-redesign/evidence/DR-P3-ART-03/L844safe-draft-normal.png",
+        "sha256": "de8d32a3af938d60e2669a5a4ecdbdd7a9fe80778db76b61d775e378db517c3c"
+      },
+      {
+        "path": "docs/dungeon-redesign/evidence/DR-P3-ART-03/D1440-combat-normal.png",
+        "sha256": "620af514774e992b2e2d214aaad55c4b11601b999c160d3244883b9d88356d05"
+      },
+      {
+        "path": "docs/dungeon-redesign/evidence/DR-P3-ART-03/D1440-reject-normal.png",
+        "sha256": "24b7b2a7897a9c7026e4c0f8fcf9bdb8e895321ebde6abf289fb3a9ba0f6f777"
+      },
+      {
+        "path": "docs/dungeon-redesign/evidence/DR-P3-ART-03/M390-combat-crowd-gray.png",
+        "sha256": "27aecc893bfe6c963919c34443d7127c2f3dc21bff661409f853242a6dd11e8d"
+      },
+      {
+        "path": "docs/dungeon-redesign/evidence/DR-P3-ART-03/M390-combat-NW.png",
+        "sha256": "42fb912b6a38d3597b6e392d474816b815972396d2af928f35a03df4d2e65b72"
+      },
+      {
+        "path": "docs/dungeon-redesign/evidence/DR-P3-ART-03/M390-combat-NE.png",
+        "sha256": "56d8e7062dfa5b8614dffe530fde2a54644d45792078cf33909344468b5aad4d"
+      },
+      {
+        "path": "docs/dungeon-redesign/evidence/DR-P3-ART-03/M390-combat-SW.png",
+        "sha256": "d7024818f727a04fee7a685e5740d9e29f0915fd206e4e7f4a323863312404bd"
+      },
+      {
+        "path": "docs/dungeon-redesign/evidence/DR-P3-ART-03/M390-combat-SE.png",
+        "sha256": "9f67ecb227b42ef042edc67cbf0ba936a3bbffe8ac4b657ce3fcaeeab9a509ec"
+      }
+    ]
+  }
+}

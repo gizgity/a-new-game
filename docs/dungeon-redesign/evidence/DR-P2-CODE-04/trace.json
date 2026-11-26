@@ -1,0 +1,323 @@
+{
+  "ticket": "DR-P2-CODE-04",
+  "revision": 1,
+  "spec": "DR-P2 Encounters rev3",
+  "command": "npm test",
+  "cases": [
+    {
+      "ticket": "DR-P2-CODE-04",
+      "case": "thresholds",
+      "seed": 808,
+      "injectedRoster": true,
+      "below": {
+        "tick": 0,
+        "killed": 74,
+        "earnedElite": 44,
+        "charge": 4,
+        "draftPending": false,
+        "gate": "locked",
+        "phase": "dungeon"
+      },
+      "at": {
+        "tick": 1,
+        "killed": 75,
+        "earnedElite": 45,
+        "charge": 8,
+        "draftPending": true,
+        "gate": "locked",
+        "phase": "dungeon"
+      },
+      "above": {
+        "tick": 2,
+        "killed": 76,
+        "earnedElite": 46,
+        "charge": 12,
+        "draftPending": true,
+        "gate": "locked",
+        "phase": "dungeon"
+      },
+      "offers": [
+        "P8",
+        "A2",
+        "P7"
+      ],
+      "receipt": {
+        "claimId": "[\"p2-code04\",\"dr-world-808-g3\",\"mid\"]",
+        "selectedId": "P8",
+        "resultBuildRev": 1
+      },
+      "resume": {
+        "tick": 2,
+        "killed": 76,
+        "earnedElite": 46,
+        "charge": 12,
+        "draftPending": false,
+        "gate": "open",
+        "phase": "dungeon"
+      }
+    },
+    {
+      "ticket": "DR-P2-CODE-04",
+      "case": "draftAtDoor",
+      "seed": 808,
+      "injectedRoster": true,
+      "held": {
+        "x": 1344,
+        "y": 5135.98
+      },
+      "blocked": {
+        "tick": 1,
+        "killed": 76,
+        "earnedElite": 45,
+        "charge": 100,
+        "draftPending": true,
+        "gate": "locked",
+        "phase": "dungeon"
+      },
+      "entered": {
+        "tick": 4,
+        "killed": 76,
+        "earnedElite": 45,
+        "charge": 100,
+        "draftPending": false,
+        "gate": "engaged",
+        "phase": "boss"
+      },
+      "maskVersion": 4,
+      "bossSpawnId": 3
+    },
+    {
+      "ticket": "DR-P2-CODE-04",
+      "case": "draftRetry",
+      "seed": 808,
+      "injectedRoster": true,
+      "failed": {
+        "tick": 0,
+        "killed": 75,
+        "earnedElite": 45,
+        "charge": 8,
+        "draftPending": true,
+        "gate": "locked",
+        "phase": "dungeon"
+      },
+      "attempts": [
+        [
+          "p2-code04",
+          42,
+          {
+            "actives": [
+              "A1",
+              "A2",
+              "A5",
+              "A7"
+            ],
+            "supports": [
+              "P4",
+              "P7",
+              "P8",
+              "P9"
+            ]
+          },
+          0,
+          "dr-world-808-g3"
+        ],
+        [
+          "p2-code04",
+          42,
+          {
+            "actives": [
+              "A1",
+              "A2",
+              "A5",
+              "A7"
+            ],
+            "supports": [
+              "P4",
+              "P7",
+              "P8",
+              "P9"
+            ]
+          },
+          0,
+          "dr-world-808-g3"
+        ],
+        [
+          "p2-code04",
+          42,
+          {
+            "actives": [
+              "A1",
+              "A2",
+              "A5",
+              "A7"
+            ],
+            "supports": [
+              "P4",
+              "P7",
+              "P8",
+              "P9"
+            ]
+          },
+          0,
+          "dr-world-808-g3"
+        ]
+      ],
+      "offers": [
+        "P8",
+        "A2",
+        "P7"
+      ]
+    },
+    {
+      "ticket": "DR-P2-CODE-04",
+      "case": "chargeAndTerminals",
+      "seed": 808,
+      "injectedRoster": true,
+      "charges": [
+        11.520000000000001,
+        11.520000000000001,
+        15.360000000000001,
+        34.56,
+        38.400000000000006
+      ],
+      "addedCharge": 3.8400000000000003,
+      "final": {
+        "tick": 5,
+        "killed": 78,
+        "earnedElite": 45,
+        "charge": 38.400000000000006,
+        "draftPending": false,
+        "gate": "engaged",
+        "phase": "boss"
+      },
+      "cap": 100
+    },
+    {
+      "ticket": "DR-P2-CODE-04",
+      "case": "entryAndDefeat",
+      "seed": 808,
+      "injectedRoster": true,
+      "rejection": "ENTRY_REJECTED",
+      "doorDeath": {
+        "tick": 1,
+        "killed": 75,
+        "earnedElite": 44,
+        "charge": 4,
+        "draftPending": false,
+        "gate": "locked",
+        "phase": "defeat"
+      },
+      "verdicts": [
+        {
+          "alive": true,
+          "snapshot": {
+            "tick": 2,
+            "killed": 75,
+            "earnedElite": 44,
+            "charge": 100,
+            "draftPending": false,
+            "gate": "engaged",
+            "phase": "bossDefeated"
+          },
+          "verdict": {
+            "identity": {
+              "worldSpecVersion": 1,
+              "generatorVersion": 3,
+              "mapSeed": 808,
+              "nodeId": "dr-world-808-g3",
+              "depth": 1,
+              "ascension": 0,
+              "modifierSnapshotId": "geometry-isolation-c00"
+            },
+            "token": "p1-session-9",
+            "bossSpawnId": 3,
+            "endedAtTick": 2,
+            "playerAlive": true,
+            "clearId": "[\"p2-code04\",\"dr-world-808-g3\",\"boss-clear\"]"
+          }
+        },
+        {
+          "alive": false,
+          "snapshot": {
+            "tick": 2,
+            "killed": 75,
+            "earnedElite": 44,
+            "charge": 100,
+            "draftPending": false,
+            "gate": "engaged",
+            "phase": "defeat"
+          },
+          "verdict": null
+        }
+      ]
+    },
+    {
+      "ticket": "DR-P2-CODE-04",
+      "case": "invalidPublication",
+      "seed": 808,
+      "injectedRoster": true,
+      "invalidProjection": {
+        "tick": 0,
+        "killed": 75,
+        "earnedElite": 44,
+        "charge": 4,
+        "draftPending": false,
+        "gate": "open",
+        "phase": "fault"
+      },
+      "errors": [
+        "STALE_SEQUENCE",
+        "MISSING_BATCH",
+        "BATCH_TICK_GAP"
+      ]
+    },
+    {
+      "ticket": "DR-P2-CODE-04",
+      "case": "seed808Main",
+      "seed": 808,
+      "digest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+      "injected": [
+        "direct lethal A1 contact for route members",
+        "Volatile terminals"
+      ],
+      "mainKill": 598,
+      "mainElite": 80,
+      "totalKill": 661,
+      "totalElite": 80,
+      "playerKills": 551,
+      "selfDetonations": 30,
+      "before": {
+        "tick": 0,
+        "killed": 568,
+        "earnedElite": 80,
+        "charge": 100,
+        "draftPending": true,
+        "gate": "locked",
+        "phase": "dungeon"
+      },
+      "after": {
+        "tick": 1,
+        "killed": 598,
+        "earnedElite": 80,
+        "charge": 100,
+        "draftPending": true,
+        "gate": "locked",
+        "phase": "dungeon"
+      },
+      "offers": [
+        "P8",
+        "A2",
+        "P7"
+      ],
+      "claimed": {
+        "tick": 1,
+        "killed": 598,
+        "earnedElite": 80,
+        "charge": 100,
+        "draftPending": false,
+        "gate": "open",
+        "phase": "dungeon"
+      }
+    }
+  ]
+}

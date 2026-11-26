@@ -1,0 +1,288 @@
+{
+  "M320": {
+    "viewport": [
+      320,
+      720
+    ],
+    "zoom": 0.625,
+    "playerVisiblePx": 25,
+    "wardenIdleVisiblePx": 50,
+    "whiteGruntConceptVisiblePx": 25,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1424,
+      "y": 5448
+    }
+  },
+  "M390": {
+    "viewport": [
+      390,
+      844
+    ],
+    "zoom": 0.76171875,
+    "playerVisiblePx": 30,
+    "wardenIdleVisiblePx": 60,
+    "whiteGruntConceptVisiblePx": 30,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1424,
+      "y": 5448
+    }
+  },
+  "L844": {
+    "viewport": [
+      844,
+      390
+    ],
+    "zoom": 1.015625,
+    "playerVisiblePx": 40,
+    "wardenIdleVisiblePx": 80,
+    "whiteGruntConceptVisiblePx": 40,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1424,
+      "y": 5448
+    }
+  },
+  "D1440": {
+    "viewport": [
+      1440,
+      1000
+    ],
+    "zoom": 2.6041666666666665,
+    "playerVisiblePx": 104,
+    "wardenIdleVisiblePx": 208,
+    "whiteGruntConceptVisiblePx": 104,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1424,
+      "y": 5448
+    }
+  },
+  "gate": {
+    "viewport": [
+      390,
+      844
+    ],
+    "zoom": 0.76171875,
+    "playerVisiblePx": 30,
+    "wardenIdleVisiblePx": 60,
+    "whiteGruntConceptVisiblePx": 30,
+    "playerWorld": [
+      1374,
+      5216
+    ],
+    "bossWorld": [
+      1344,
+      5280
+    ],
+    "camera": {
+      "x": 1374,
+      "y": 5216
+    }
+  },
+  "M390-NW": {
+    "viewport": [
+      390,
+      844
+    ],
+    "zoom": 0.76171875,
+    "playerVisiblePx": 31,
+    "wardenIdleVisiblePx": 62,
+    "whiteGruntConceptVisiblePx": 31,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1616.9846153846154,
+      "y": 6102.659829059829
+    }
+  },
+  "M390-NE": {
+    "viewport": [
+      390,
+      844
+    ],
+    "zoom": 0.76171875,
+    "playerVisiblePx": 30,
+    "wardenIdleVisiblePx": 60,
+    "whiteGruntConceptVisiblePx": 30,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1231.0153846153846,
+      "y": 6102.659829059829
+    }
+  },
+  "M390-SW": {
+    "viewport": [
+      390,
+      844
+    ],
+    "zoom": 0.76171875,
+    "playerVisiblePx": 31,
+    "wardenIdleVisiblePx": 62,
+    "whiteGruntConceptVisiblePx": 31,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1616.9846153846154,
+      "y": 4793.340170940171
+    }
+  },
+  "M390-SE": {
+    "viewport": [
+      390,
+      844
+    ],
+    "zoom": 0.76171875,
+    "playerVisiblePx": 30,
+    "wardenIdleVisiblePx": 60,
+    "whiteGruntConceptVisiblePx": 30,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1231.0153846153846,
+      "y": 4793.340170940171
+    }
+  },
+  "D1440-NW": {
+    "viewport": [
+      1440,
+      1000
+    ],
+    "zoom": 2.6041666666666665,
+    "playerVisiblePx": 104,
+    "wardenIdleVisiblePx": 208,
+    "whiteGruntConceptVisiblePx": 104,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1667.4560000000001,
+      "y": 5659.968
+    }
+  },
+  "D1440-NE": {
+    "viewport": [
+      1440,
+      1000
+    ],
+    "zoom": 2.6041666666666665,
+    "playerVisiblePx": 104,
+    "wardenIdleVisiblePx": 208,
+    "whiteGruntConceptVisiblePx": 104,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1180.5439999999999,
+      "y": 5659.968
+    }
+  },
+  "D1440-SW": {
+    "viewport": [
+      1440,
+      1000
+    ],
+    "zoom": 2.6041666666666665,
+    "playerVisiblePx": 105,
+    "wardenIdleVisiblePx": 210,
+    "whiteGruntConceptVisiblePx": 105,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1667.4560000000001,
+      "y": 5236.032
+    }
+  },
+  "D1440-SE": {
+    "viewport": [
+      1440,
+      1000
+    ],
+    "zoom": 2.6041666666666665,
+    "playerVisiblePx": 105,
+    "wardenIdleVisiblePx": 210,
+    "whiteGruntConceptVisiblePx": 105,
+    "playerWorld": [
+      1424,
+      5448
+    ],
+    "bossWorld": [
+      1344,
+      5440
+    ],
+    "camera": {
+      "x": 1180.5439999999999,
+      "y": 5236.032
+    }
+  }
+}

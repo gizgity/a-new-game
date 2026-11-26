@@ -1,0 +1,115 @@
+{
+  "task": "DR-P3-ART-01",
+  "revision": 1,
+  "scope": "Source, export, pose and dynamic cue bindings. Composite evidence over P1 rev2 captures, seed 808.",
+  "target": {
+    "id": "DR-P3-SKILL-T01",
+    "revision": 1,
+    "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/manifest-v1.json",
+    "sha256": "d4500b7dbe6dd0c3fc51d8e87fe7ef5d34cdb64baf62a68df55d0d1d60647789",
+    "normalization": "lf"
+  },
+  "specLock": {
+    "milestone": "DR-P3",
+    "revision": 1,
+    "path": "docs/dungeon-redesign/planning/locks/DR-P3_LOCK.json",
+    "sha256": "2cfb181524f23b5c62e5190ece8101a82aff6b9bea193564e2d4545d87e9f9b5",
+    "normalization": "lf"
+  },
+  "generation": {
+    "tool": "ImageGen built-in",
+    "calls": 1,
+    "seed": null,
+    "model": null,
+    "rights": "Generated output subject to the applicable service terms. Q7C/P1 inputs are repository assets.",
+    "prompt": {
+      "path": "docs/dungeon-redesign/art/DR-P3-ART-01/player-prompt-v1.txt",
+      "sha256": "bc70bf33fa74973ffa937d05642b8dbe13814315294b0ffbf4dbaedebe8d780b",
+      "normalization": "lf"
+    },
+    "inputs": [
+      {
+        "path": "docs/q7c/source/player-production-v1.png",
+        "sha256": "eb81ece6ee5704e6934bd6ec67ee6ebff1f0e89a65673b8bea679a9202662ca5"
+      },
+      {
+        "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/keyframes-v1.png",
+        "sha256": "e6630ff6db1181c87a4e0e54b44279906bef043ce12fbfc47e101ffc7ee9711e"
+      },
+      {
+        "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-01/L844-compare-v1.png",
+        "sha256": "d5061a101737b0ccc8d76a18d7f20bc8970bc2966c9463039689e9fd6bf2f884"
+      }
+    ],
+    "source": {
+      "path": "docs/dungeon-redesign/art/DR-P3-ART-01/player-poses-source-v1.png",
+      "sha256": "56b8cf4999d3415e86d03a79fc1c61f69a66fdd2e4c096a81989f3eb1513b064"
+    }
+  },
+  "reuse": [
+    {
+      "path": "public/assets/actors/occult-actors.png",
+      "sha256": "e5c40ac0851be3f1147719c79eed3e574a6664510406a5de7eb7cb83f4542a71"
+    },
+    {
+      "path": "public/assets/actors/occult-actors.json",
+      "sha256": "473b58f57757f00e6a9a0c8a35db0a902096815a57a5807c1a09f1c742f1554c"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/dungeon-redesign/art/DR-P3-ART-01/bindings-v1.json",
+      "sha256": "52344b7aa18296a85200becad98b575c81e649937e18ad518a4052e138d463a8",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P3-ART-01/export-skill-atlas.ps1",
+      "sha256": "27bef8d23b3a3cf66d1b83b7ab2b430de2741985b16d0f2446f99ce29b96bc2f"
+    },
+    {
+      "path": "public/assets/dungeon/p3/skills-v1.png",
+      "sha256": "03ab449d94bc288bbb98dac5daa4164f1ba1b48e0c5c4f377f42175334c550a1"
+    },
+    {
+      "path": "public/assets/dungeon/p3/skills-v1.json",
+      "sha256": "a2fdf80a32c0246d1be979846b5acb2b49dec20c47953ee25621ff8797490ff3",
+      "normalization": "lf"
+    },
+    {
+      "path": "src/game/dungeon/skillCueArt.ts",
+      "sha256": "1b55912284f3e499d663b89fa68dc4182e15656fb49638abb89448a3c5261b24"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-ART-01/README.md",
+      "sha256": "0390f654ae91a0c701c54a7818d8d30c3b422d6a27a37fc6bb685c14f13843db",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-ART-01/browser-v1.json",
+      "sha256": "1dccc92ac7a9af73f01966986ab265f6226eac6fed1537133f31f211fa97829c",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-ART-01/target-and-export.png",
+      "sha256": "d30ed78b55d93d414172a801ed6417c3698c58970faccd4cb6b7a882eafdef62"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-ART-01/keyframes-east.png",
+      "sha256": "126426d2e46f2785c3a530854f0392e7c3816d59ed412de36b21a683d81f5ec2"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-ART-01/facings.png",
+      "sha256": "b1dddfbc3698e441740a267e24a583c9c9caa58ade659bb2fb73eb9746d58855"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-ART-01/viewports.png",
+      "sha256": "972d706604792ac4f8ab62e040cfdc21ac6a13d6ed42dd1126505017066088f7"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-ART-01/corners.png",
+      "sha256": "db2cec1ab63b61a94e726f66fcc7c8db638ce156539bf63f2fafaf45ff0e9c09"
+    }
+  ]
+}

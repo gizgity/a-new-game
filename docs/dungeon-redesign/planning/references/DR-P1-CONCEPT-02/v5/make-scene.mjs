@@ -1,0 +1,17 @@
+import fs from 'node:fs/promises';
+const dir='docs/dungeon-redesign/planning/references/DR-P1-CONCEPT-02/v5';
+let html=await fs.readFile(dir+'/../v4/scene.html','utf8');
+const old=await fs.readFile(dir+'/../v3/registration-v3.json','utf8'),reg=await fs.readFile(dir+'/registration-v5.json','utf8');
+html=html.replace(old.trim(),reg.trim()).replace('./source/wall-material-v4.png','./source/entry-wall-v5.png');
+html=html.replaceAll('CONCEPT CAMERA V4','CONCEPT CAMERA V5').replaceAll('CAMERA CONCEPT V4','CAMERA CONCEPT V5');
+html=html.replace('Math.max(768/wall.width,896/wall.height)','Math.max(832/wall.width,608/wall.height)');
+html=html.replace('screen([1504+wallOffset[0],896+wallOffset[1]])','screen([1312+wallOffset[0],48+wallOffset[1]])');
+html=html.replace('[(768-wall.width*scale)/2,(896-wall.height*scale)/2]','[(832-wall.width*scale)/2,(608-wall.height*scale)/2]');
+html=html.replace('(frameCrop[1]-864)','(frameCrop[1]-336)');
+const start=html.indexOf("const oldArt=await load('../v3/source/wall-study-v3b.png')"),end=html.indexOf('const beforeWall=ctx.getImageData',start);
+if(start<0||end<0)throw Error('Missing V4 historical comparison boundary');
+html=html.slice(0,start)+html.slice(end);
+html=html.replace('oldHoles,oldEdgeAlphaMismatch,','');
+html=html.replace("registrationMethod:'OPAQUE_MATERIAL_PLATE_WITH_EXACT_EXISTING_G2_CLIP'","registrationMethod:'ONE_SHARED_NORTH_BOUNDARY_RASTER_WITH_G2_GUIDE_CLIP'");
+html=html.replace('const wallAudit={mode,','const wallAudit={worldAnchor:[1312,48],guideOrigin:[32,336],guideSize:[832,608],sameSourceForBothPoses:true,mode,');
+await fs.writeFile(dir+'/scene.html',html);

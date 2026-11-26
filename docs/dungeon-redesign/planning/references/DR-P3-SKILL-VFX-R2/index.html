@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101622">
+<title>CURSEBREAK · VFX tám chiêu</title>
+<style>
+  :root{color-scheme:dark;--ink:#edf7f5;--muted:#a5b8bf;--edge:#314355;--ground:#101622;--lit:#b8ffde}
+  *{box-sizing:border-box}
+  body{margin:0;background:#080d16;color:var(--ink);font:14px/1.4 system-ui,sans-serif}
+  header{background:var(--ground);border-bottom:1px solid var(--edge);padding:10px max(10px,env(safe-area-inset-left)) 9px}
+  .controls{max-width:1072px;margin:auto}
+  h1{margin:0 0 6px;font-size:17px;font-weight:650}
+  button,select{min-height:44px;border:1px solid var(--edge);background:#172331;color:var(--ink);border-radius:7px;padding:0 9px;font:inherit;touch-action:manipulation;cursor:pointer}
+  button[aria-pressed=true]{color:var(--lit);border-color:#67c8a8;background:#163531}
+  :focus-visible{outline:2px solid var(--lit);outline-offset:2px}
+  .skills{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+  .skills button{padding:4px 3px}
+  .options{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .options button{white-space:nowrap}
+  output{display:block;margin-top:6px;color:var(--muted)}
+  .stage{position:relative;margin:0 auto;max-width:100%;isolation:isolate;background:#080d16}
+  .stage img,.stage canvas{width:100%;height:auto;display:block}
+  .stage canvas{position:absolute;top:0;left:0;height:100%;pointer-events:none}
+  .stage[data-gray]{filter:grayscale(1)}
+  @media(max-width:740px){.skills{grid-template-columns:repeat(4,minmax(0,1fr))}h1{font-size:15px}}
+</style>
+<header>
+  <div class="controls">
+    <h1>Mẫu chuyển động VFX · P3</h1>
+    <nav class="skills" aria-label="Chọn chiêu">
+      <button data-skill="A1">Liềm quét</button><button data-skill="A2">Đạn xuyên</button>
+      <button data-skill="A3">Sóng xung</button><button data-skill="A4">Tia hội tụ</button>
+      <button data-skill="A5">Chấn nổ</button><button data-skill="A6">Vùng trì hãm</button>
+      <button data-skill="A7">Giáp hộ thân</button><button data-skill="A8">Trụ xuyên kích</button>
+    </nav>
+    <div class="options">
+      <button id="replay">Phát lại</button>
+      <button id="baseline" aria-pressed="false">So bản cũ</button>
+      <button id="speed" aria-pressed="false" aria-label="Phát chậm một phần tư">¼×</button>
+      <button id="gray" aria-pressed="false">Xám</button>
+      <button id="threat" aria-pressed="false">Báo đòn</button>
+      <button id="flip" aria-pressed="false">Mép sân</button>
+    </div>
+    <output id="description" aria-live="polite"></output>
+  </div>
+</header>
+<figure class="stage" id="stage">
+  <img alt="Ảnh chụp sảnh dungeon P3 với HUD và cụm quái">
+  <canvas aria-label="VFX mẫu được ghép lên ảnh chụp P3"></canvas>
+</figure>
+<script src="scenes.js"></script>
+<script src="motion.js"></script>
+</html>

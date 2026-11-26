@@ -1,0 +1,180 @@
+{
+  "task": "DR-P2-CODE-02",
+  "date": "2026-11-23",
+  "revisions": {
+    "p2Lock": 1,
+    "encounters": 3,
+    "worldLock": 2,
+    "actionLock": 1
+  },
+  "node": "v25.2.1",
+  "command": "node --test --test-reporter=tap tests/dungeon-pack-ai.test.mjs",
+  "passed": 8,
+  "fullSuitePassed": 393,
+  "records": [
+    {
+      "case": "E01",
+      "activeOnTick1": [
+        1,
+        2,
+        3
+      ],
+      "blocked": 4,
+      "noRelay": 5,
+      "directDistance": 224,
+      "hitHP": 59,
+      "newDirectAfterRelay": [
+        2,
+        3
+      ]
+    },
+    {
+      "case": "E02a",
+      "budgets": [
+        [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          9,
+          10,
+          11,
+          12
+        ],
+        [
+          14,
+          15
+        ]
+      ],
+      "waitMove": 23.333333333332803,
+      "next": [
+        8,
+        1
+      ],
+      "commit": 126,
+      "recoveryUntil": 140,
+      "nextRoleStart": 151
+    },
+    {
+      "case": "windup",
+      "admitted": [
+        "snareLine",
+        "spines",
+        "grunt"
+      ],
+      "fixedOrigin": {
+        "x": 260,
+        "y": 245
+      },
+      "commitTick": 48,
+      "affixReady": 348,
+      "deadBeforeBoundary": 2
+    },
+    {
+      "case": "requestReset",
+      "admittedAfterLoss": [
+        11,
+        10
+      ],
+      "markCenters": [
+        {
+          "x": 315,
+          "y": 126
+        },
+        {
+          "x": 315,
+          "y": 166
+        },
+        {
+          "x": 315,
+          "y": 86
+        }
+      ]
+    },
+    {
+      "case": "E02b",
+      "speeds": [
+        126.5,
+        110,
+        66
+      ],
+      "interactionTick": 220,
+      "at18D": "chase",
+      "returnTick": 401,
+      "reaggro": 536,
+      "retainedHP": 50
+    },
+    {
+      "case": "E02c",
+      "steps": 87,
+      "maxY": 136,
+      "pathCalls": 2,
+      "archerTie": "+X"
+    },
+    {
+      "case": "scale",
+      "runs": [
+        {
+          "count": 30,
+          "peak": 8,
+          "movedBeyond120": 13,
+          "milliseconds": 8.156999999999996
+        },
+        {
+          "count": 60,
+          "peak": 12,
+          "movedBeyond120": 20,
+          "milliseconds": 12.468099999999993
+        },
+        {
+          "count": 80,
+          "peak": 12,
+          "movedBeyond120": 25,
+          "milliseconds": 8.253199999999993
+        },
+        {
+          "count": 120,
+          "peak": 12,
+          "movedBeyond120": 53,
+          "milliseconds": 13.753300000000024
+        }
+      ],
+      "replayHash": "6f1f2d2b370ea6a7654e817e327d0c232711a3c26a897bea81947fb0dd81b747"
+    },
+    {
+      "case": "seed808",
+      "seed": 808,
+      "worldDigest": "ef7949077dfb72700e2f1f2bd462401d49700a17814742c506bf4530ca6b0a1b",
+      "moved": 93,
+      "offscreen": [
+        {
+          "width": 320,
+          "height": 720,
+          "count": 6
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "count": 6
+        },
+        {
+          "width": 844,
+          "height": 390,
+          "count": 4
+        },
+        {
+          "width": 1440,
+          "height": 1000,
+          "count": 4
+        }
+      ],
+      "actorHash": "077dbd951649d4ef4d1b60083f75c5e322b609adabaf2fa1486b59e91a944f73",
+      "gateVersion": 2,
+      "cancelled": 8
+    }
+  ]
+}

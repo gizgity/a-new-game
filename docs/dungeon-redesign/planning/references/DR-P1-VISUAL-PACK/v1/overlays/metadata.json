@@ -1,0 +1,100 @@
+[
+  {
+    "key": "wall-sheet",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "uniformFit": 1.0207336523125996,
+    "guideSize": [
+      1280,
+      1280
+    ],
+    "guideContourPixels": 44098,
+    "kind": "GUIDE_OVERLAY_FOR_VISUAL_INSPECTION_NOT_PIXEL_EQUALITY_PASS"
+  },
+  {
+    "key": "gate-sheet",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "uniformFit": 1.0207336523125996,
+    "guideSize": [
+      1280,
+      1280
+    ],
+    "guideContourPixels": 41622,
+    "kind": "GUIDE_OVERLAY_FOR_VISUAL_INSPECTION_NOT_PIXEL_EQUALITY_PASS"
+  },
+  {
+    "key": "ground-sheet",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "uniformFit": 1.0207336523125996,
+    "guideSize": [
+      1280,
+      1280
+    ],
+    "guideContourPixels": 54183,
+    "kind": "GUIDE_OVERLAY_FOR_VISUAL_INSPECTION_NOT_PIXEL_EQUALITY_PASS"
+  },
+  {
+    "key": "architecture-1",
+    "sourceSize": [
+      1205,
+      1305
+    ],
+    "uniformFit": 0.9563218390804598,
+    "guideSize": [
+      1152,
+      1248
+    ],
+    "guideContourPixels": 22822,
+    "kind": "GUIDE_OVERLAY_FOR_VISUAL_INSPECTION_NOT_PIXEL_EQUALITY_PASS"
+  },
+  {
+    "key": "architecture-2",
+    "sourceSize": [
+      1205,
+      1305
+    ],
+    "uniformFit": 0.9563218390804598,
+    "guideSize": [
+      1152,
+      1248
+    ],
+    "guideContourPixels": 22822,
+    "kind": "GUIDE_OVERLAY_FOR_VISUAL_INSPECTION_NOT_PIXEL_EQUALITY_PASS"
+  },
+  {
+    "key": "architecture-3",
+    "sourceSize": [
+      1205,
+      1305
+    ],
+    "uniformFit": 0.9563218390804598,
+    "guideSize": [
+      1152,
+      1248
+    ],
+    "guideContourPixels": 22822,
+    "kind": "GUIDE_OVERLAY_FOR_VISUAL_INSPECTION_NOT_PIXEL_EQUALITY_PASS"
+  },
+  {
+    "key": "architecture-1-c01",
+    "sourceSize": [
+      1205,
+      1305
+    ],
+    "uniformFit": 0.9563218390804598,
+    "guideSize": [
+      1152,
+      1248
+    ],
+    "guideContourPixels": 22758,
+    "kind": "GUIDE_OVERLAY_FOR_VISUAL_INSPECTION_NOT_PIXEL_EQUALITY_PASS"
+  }
+]

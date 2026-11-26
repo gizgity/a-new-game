@@ -1,0 +1,27 @@
+{
+  "task": "DR-P2-ART-03",
+  "revision": 1,
+  "date": "2026-11-23",
+  "tool": "ImageGen tích hợp",
+  "model": null,
+  "seed": null,
+  "transparentBackground": true,
+  "inputs": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/stone-face.webp",
+      "role": "Mặt đá target đã duyệt"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-03/rev2/button-comparison.webp",
+      "role": "Bộ nút target ở đúng tỷ lệ"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-03/rev4/images/M390-combat-v4.png",
+      "role": "Capture HUD Phaser P3 và nền đông quái"
+    }
+  ],
+  "prompt": "Use case: UI material raster, independent production source for CURSEBREAK DR-P2-ART-03, approved FLASK-T01 rev2. Create exactly ONE isolated face-on gray slate disk for a petrified combat HUD button on true transparency. Reference image 1 is the approved material/silhouette target: match its irregular almost-circular chipped edge, very broad uneven planar bevel facets, cold charcoal quiet matte center, subdued medium-gray upper-left bevel, darker lower rim and the few large dark cracks terminating at the outer bevel. Reference image 2 shows the same approved material at 46 and 64 px, use it for contrast and scale only. Reference image 3 is the actual P3 dungeon HUD/crowd screenshot, use it for visual hierarchy and footprint only. Preserve the original Fractured Geometry / Neon Occult palette and restrained localized edge light. Direct orthographic face-on view, zero tilt, balanced near-round footprint and noticeably flat angular segments. The center must be solid opaque, almost uniform deep slate gray, broad enough for a 22 px light gray action glyph plus 10 px numbers below. Aim for center approximately #30353b and edge facets #40464e through #5c636a, broad quiet shading. Avoid glossy rim, highlight strokes, white veins, brass, metal, gradients to white, glow, halos, cast shadow, thick raised depth, outline ring, patterned noise, symbols, inscriptions, glyph, letters, numerals, action effects, buttons other than the single face, HUD or scenery. Crisp transparent boundary with generous clear square margins on all sides. Render the object as an original standalone clean source, never copy pixels from the references. The rock itself fills roughly 80–85% of the image, centered.",
+  "output": "docs/dungeon-redesign/art/DR-P2-ART-03/petrified-source-v1.png",
+  "rights": "Nguồn sinh mới cho CURSEBREAK theo điều khoản dịch vụ. Ảnh đầu vào đều thuộc repository. Các game được dùng trong hồ sơ concept chỉ là đối chiếu cơ chế HUD.",
+  "limits": "Model và seed không được cung cấp. Ảnh nguồn giữ alpha gốc. Không chứa thông tin trạng thái hay glyph."
+}

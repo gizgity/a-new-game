@@ -1,6 +1,6 @@
 # Dungeon Rework — Flow theo từng milestone
 
-Revision: 2 · 2026-11-15 · DUNGEON-PLAN-FLOW-02 · nguồn C10 trong DESIGN_CHECKLIST.
+Revision: 3 · 2026-11-16 · DUNGEON-PLAN-FLOW-03 · nguồn C10/C11 trong DESIGN_CHECKLIST.
 
 **Hiệu lực mới:** plan milestone → hoàn thiện spec/concept → user khóa spec milestone → implement từng ticket → nghiệm thu milestone → milestone kế. Không cần planning xong toàn rework mới được implement P1. P0 là hồ sơ điều phối/coverage, không là global implementation gate.
 
@@ -19,7 +19,9 @@ node docs/dungeon-redesign/planning/next.mjs next --json
 
 Script chỉ phân tích và trả action/reasons/suggestedPrompt; không tự sửa file, gọi shell/LLM, tạo approval hoặc thực thi code game. **Skill/agent thực hiện action** khi user gọi next. Chạy CLI để test trong task sửa workflow không tự mở ticket được selector đề xuất.
 
-Mỗi lần next = một bước/task, không chạy xuyên nhiều ticket/milestone. Nếu đang có task IN_PROGRESS hợp lệ thì ưu tiên tiếp tục. Sau hoàn tất, cập nhật progress/handoff và dừng; lần next sau mới chọn bước tiếp. Khi milestone đã có user acceptance thật, lần next tiếp theo tự chọn planning milestone sau: P1→P2→P3→P4→P5→P6. Chỉ thị user mới rõ phạm vi tiếp tục ưu tiên.
+Mỗi lần next = một bước/task, không chạy xuyên nhiều ticket/milestone. Nếu đang có task IN_PROGRESS hợp lệ thì ưu tiên tiếp tục. Sau hoàn tất, cập nhật progress/handoff và dừng; lần next sau mới chọn bước tiếp. Khi milestone đã có user acceptance thật, lần next tiếp theo tự chọn milestone theo **thứ tự P0 đã duyệt: P1→P3→P2→P4→P5→P6**. Không gán thứ tự theo số ID hay vị trí record trong JSON. Chỉ thị user mới rõ phạm vi tiếp tục ưu tiên.
+
+Nguồn máy đọc: [DR-P0_PLAN.md](DR-P0_PLAN.md) §6 (planning order) và §5 (producer/consumer contracts). PROGRESS.orderSource ràng buộc đúng revision/hash/approval; script đọc bảng P0, đối chiếu đủ/không trùng IDs và dependency producer đi trước consumer, rồi mới chọn milestone. Nếu thiếu/sai/stale nguồn thì repair_progress có prompt sửa, **không fallback thứ tự số hoặc tự sort lại bản đã duyệt**. Chỉ tái dùng thứ tự/contracts P0; yêu cầu global lock lịch sử trong P0 đã được C10 thay bằng lock từng milestone.
 
 ## 2. Flow và điều kiện
 

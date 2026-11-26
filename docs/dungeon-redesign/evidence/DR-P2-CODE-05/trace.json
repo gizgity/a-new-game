@@ -1,0 +1,305 @@
+{
+  "ticket": "DR-P2-CODE-05",
+  "revision": 1,
+  "spec": "DR-P2 Encounters rev3",
+  "command": "npm test",
+  "cases": [
+    {
+      "ticket": "DR-P2-CODE-05",
+      "seed": 808,
+      "case": "timeline",
+      "rows": [
+        {
+          "tick": 100,
+          "hp": 55,
+          "charge": 60,
+          "reuseReadyTick": 130,
+          "hot": {
+            "startTick": 101,
+            "endTick": 340,
+            "healPerTick": 0.08333333333333333
+          },
+          "outcome": "used"
+        },
+        {
+          "tick": 129,
+          "hp": 57.416666666666735,
+          "charge": 60,
+          "reuseReadyTick": 130,
+          "hot": {
+            "startTick": 101,
+            "endTick": 340,
+            "healPerTick": 0.08333333333333333
+          },
+          "outcome": "reuse"
+        },
+        {
+          "tick": 130,
+          "hp": 92.41666666666674,
+          "charge": 20,
+          "reuseReadyTick": 160,
+          "hot": {
+            "startTick": 131,
+            "endTick": 370,
+            "healPerTick": 0.08333333333333333
+          },
+          "outcome": "used"
+        },
+        {
+          "tick": 221,
+          "hp": 100,
+          "charge": 20,
+          "reuseReadyTick": 160,
+          "hot": null,
+          "outcome": null
+        }
+      ],
+      "paused": {
+        "tick": 120,
+        "hp": 56.666666666666714,
+        "charge": 60,
+        "reuseReadyTick": 130,
+        "hot": {
+          "startTick": 101,
+          "endTick": 340,
+          "healPerTick": 0.08333333333333333
+        },
+        "outcome": null
+      }
+    },
+    {
+      "ticket": "DR-P2-CODE-05",
+      "seed": 808,
+      "case": "fullAndExpiry",
+      "rows": [
+        {
+          "tick": 0,
+          "hp": 75,
+          "charge": 0,
+          "reuseReadyTick": 30,
+          "hot": null,
+          "outcome": "used"
+        },
+        {
+          "tick": 0,
+          "hp": 75,
+          "charge": 40,
+          "reuseReadyTick": 0,
+          "hot": null,
+          "outcome": "full"
+        },
+        {
+          "tick": 30,
+          "hp": 75,
+          "charge": 20,
+          "reuseReadyTick": 60,
+          "hot": null,
+          "outcome": "used"
+        },
+        {
+          "tick": 239,
+          "hp": 55.91666666666723,
+          "charge": 60,
+          "reuseReadyTick": 30,
+          "hot": {
+            "startTick": 1,
+            "endTick": 240,
+            "healPerTick": 0.08333333333333333
+          },
+          "outcome": null
+        },
+        {
+          "tick": 240,
+          "hp": 56.00000000000057,
+          "charge": 60,
+          "reuseReadyTick": 30,
+          "hot": null,
+          "outcome": null
+        }
+      ]
+    },
+    {
+      "ticket": "DR-P2-CODE-05",
+      "seed": 808,
+      "case": "wardDashMain",
+      "rows": [
+        {
+          "dash": false,
+          "beforeDamage": 55,
+          "tick": 0,
+          "hp": 21,
+          "charge": 0,
+          "reuseReadyTick": 30,
+          "hot": {
+            "startTick": 1,
+            "endTick": 240,
+            "healPerTick": 0.08333333333333333
+          },
+          "outcome": "used",
+          "hit": {
+            "tick": 0,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-6\",1,0,false]",
+            "projectile": null,
+            "owner": 80,
+            "source": "fixture-hostile",
+            "target": -1,
+            "echo": false,
+            "hop": 0,
+            "offered": 64,
+            "damage": 34,
+            "absorbed": 30,
+            "hpBefore": 55,
+            "hpAfter": 21
+          }
+        },
+        {
+          "dash": true,
+          "beforeDamage": 55,
+          "tick": 0,
+          "hp": 55,
+          "charge": 0,
+          "reuseReadyTick": 30,
+          "hot": {
+            "startTick": 1,
+            "endTick": 240,
+            "healPerTick": 0.08333333333333333
+          },
+          "outcome": "used",
+          "block": {
+            "target": -1,
+            "owner": 80,
+            "family": "[\"p1-session-7\",1,0,false]",
+            "fraction": 1,
+            "reason": "perfectDash"
+          }
+        }
+      ],
+      "main": {
+        "cast": 1,
+        "startTick": 0,
+        "commitTick": 6
+      }
+    },
+    {
+      "ticket": "DR-P2-CODE-05",
+      "seed": 808,
+      "case": "scalarsAndAdd",
+      "syntheticModifierVector": true,
+      "modifier": {
+        "tick": 0,
+        "hp": 62,
+        "charge": 0,
+        "reuseReadyTick": 30,
+        "hot": {
+          "startTick": 1,
+          "endTick": 240,
+          "healPerTick": 0.10000000000000002
+        },
+        "outcome": "used"
+      },
+      "rows": [
+        {
+          "tick": 0,
+          "hp": 20,
+          "charge": 39,
+          "reuseReadyTick": 0,
+          "hot": null,
+          "outcome": null
+        },
+        {
+          "tick": 2,
+          "hp": 20,
+          "charge": 43,
+          "reuseReadyTick": 0,
+          "hot": null,
+          "outcome": "low-charge"
+        },
+        {
+          "tick": 3,
+          "hp": 55,
+          "charge": 3,
+          "reuseReadyTick": 33,
+          "hot": {
+            "startTick": 4,
+            "endTick": 243,
+            "healPerTick": 0.08333333333333333
+          },
+          "outcome": "used"
+        }
+      ],
+      "addId": 3
+    },
+    {
+      "ticket": "DR-P2-CODE-05",
+      "seed": 808,
+      "case": "gateCarry",
+      "rows": [
+        {
+          "tick": 0,
+          "hp": 55,
+          "charge": 37,
+          "reuseReadyTick": 30,
+          "hot": {
+            "startTick": 1,
+            "endTick": 240,
+            "healPerTick": 0.08333333333333333
+          },
+          "outcome": "used"
+        },
+        {
+          "tick": 1,
+          "hp": 55.083333333333336,
+          "charge": 37,
+          "reuseReadyTick": 30,
+          "hot": {
+            "startTick": 1,
+            "endTick": 240,
+            "healPerTick": 0.08333333333333333
+          },
+          "outcome": null
+        }
+      ],
+      "ward": {
+        "owner": -1,
+        "capacity": 30,
+        "expiresAt": 180
+      },
+      "maskVersion": 2
+    },
+    {
+      "ticket": "DR-P2-CODE-05",
+      "seed": 808,
+      "case": "resetAndDefeat",
+      "rows": [
+        {
+          "tick": 0,
+          "hp": 55,
+          "charge": 60,
+          "reuseReadyTick": 30,
+          "hot": {
+            "startTick": 1,
+            "endTick": 240,
+            "healPerTick": 0.08333333333333333
+          },
+          "outcome": "used"
+        },
+        {
+          "tick": 1,
+          "hp": 0,
+          "charge": 60,
+          "reuseReadyTick": 30,
+          "hot": null,
+          "outcome": null
+        }
+      ],
+      "reset": {
+        "charge": 100,
+        "reuseReadyTick": 0,
+        "hot": null
+      }
+    }
+  ]
+}

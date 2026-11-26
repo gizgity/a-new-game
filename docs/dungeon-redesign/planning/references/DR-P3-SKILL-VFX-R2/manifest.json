@@ -1,0 +1,102 @@
+{
+  "id": "DR-P3-SKILL-VFX-R2",
+  "revision": 1,
+  "status": "APPROVED",
+  "approval": {
+    "date": "2026-11-22",
+    "source": "Hội thoại hiện tại, lời người dùng sau bàn giao rev2.",
+    "quote": "tạm, t chưa thật sự hài lòng nhưng vẫn xem như đã có. chốt duyệt bước này luôn đi, chốt luôn của phiên làm trước mà m review",
+    "scope": "Duyệt visual mẫu chuyển động và màu VFX A1–A8, rev1."
+  },
+  "skills": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8"
+  ],
+  "baseline": "DR-P3-SKILL-T01 rev1",
+  "appliesTo": "VFX only, animation composite",
+  "files": [
+    {
+      "name": "D1440-NE.png",
+      "sha256": "8b32cc1ccd6a0c8f8aac282105286d8dfc859e3ec4027a9e218088be272d3725"
+    },
+    {
+      "name": "D1440-NW.png",
+      "sha256": "d94eac25da75011b30ec51912e9e45bc30901bc9c687b4b2927f5f9915fc6820"
+    },
+    {
+      "name": "D1440-SE.png",
+      "sha256": "4544354199fe2f2bbc607d4a147903dd51acbca12b83a0f4a7ab388664822e3c"
+    },
+    {
+      "name": "D1440-SW.png",
+      "sha256": "ca3b62129e2790ab105e914e7fed216f8a8ddd356cd228803b8b51e7e9a63c92"
+    },
+    {
+      "name": "D1440.png",
+      "sha256": "cbb6a35d891302ad0dfa2945b9e3883ceaaf938576b77066cbe85c3eeeb54e0e"
+    },
+    {
+      "name": "L844.png",
+      "sha256": "a15faef1a694f8ffacee4ba99e91eb903dfc4fa38de12bf31cd74b154747ac2f"
+    },
+    {
+      "name": "M320.png",
+      "sha256": "576303cbb8664cba4dfdf4ec6694c81e2655e86a62ba360ba76f2391f38848c4"
+    },
+    {
+      "name": "M390-NE.png",
+      "sha256": "bba3a463c08ef42228e6f115c8e41d003d234eb9969d1f7ac2911c3e3a92a489"
+    },
+    {
+      "name": "M390-NW.png",
+      "sha256": "a0dfe1bde6af9b69c2b34678a3b4737ec622fc8c414320b21be47ed7df6d0e8f"
+    },
+    {
+      "name": "M390-SE.png",
+      "sha256": "5abc8d68ca0668d291ca3ad18732f07079ad4469d75e0488095e04feba21ab02"
+    },
+    {
+      "name": "M390-SW.png",
+      "sha256": "0dfea7340be914c9fb5793a1fdb032383e4bcc634a7b8bcb4a38e90c807e7669"
+    },
+    {
+      "name": "M390.png",
+      "sha256": "ea0f3f35d93e023b8d65ff27e84e741a4e104ed9b603b94dc0f19de4afed4126"
+    },
+    {
+      "name": "README.md",
+      "sha256": "69d2c34890c5d3df326cdfb8727c648100ea6379357f5db4d71d8a473ee64a0d"
+    },
+    {
+      "name": "capture.json",
+      "sha256": "e135170cee88917c748dff1fd9eb903df47a56ec2904ce8cd345a6742565d248"
+    },
+    {
+      "name": "index.html",
+      "sha256": "4fc04befbbab6be00de3435f8aa66d7371eb82914498482c7d1973a542244e42"
+    },
+    {
+      "name": "motion.js",
+      "sha256": "06ae946465c7d16dca70b134e936f9d790772524f04e385a7a8de8ba14676842"
+    },
+    {
+      "name": "qa.json",
+      "sha256": "599ca6a2cf6a94733067dc372fc193a2d4dbf968b32d779ea4e7ac77c9f8752e"
+    },
+    {
+      "name": "scenes.js",
+      "sha256": "64887a6b100e68fb7214c4201f93efaab07006421bd3bfaada7f2b129ff438a9"
+    },
+    {
+      "name": "skills-v1.png",
+      "sha256": "03ab449d94bc288bbb98dac5daa4164f1ba1b48e0c5c4f377f42175334c550a1"
+    }
+  ],
+  "supersededBy": "DR-P3-SKILL-VFX-R2 rev2 (chuyển động và màu VFX A1–A8)"
+}

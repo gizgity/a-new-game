@@ -2,12 +2,10 @@
 
 Parent milestone: DR-P1
 Kind: CODE
-Status: PLANNED
-Revision: 3 · 2026-11-15 — chỉ sửa metadata approval theo DR-P0-VERIFY-01, giữ yêu cầu/deps/AC rev2.
-Session assignment: NONE — chỉ tạo ticket trong planning DR-P1, chưa được giao execution.
-Source: R06/R11/R12 V1 tại cc6f54c, approval C09; chi tiết mới [S1 rev2](../specs/DR-P1_WORLD.md) **APPROVED — PLANNING ONLY**; S1 §5/6.
-Lock binding: DR-LOCK-01 rev0 **NOT_LOCKED**
-Execution card: NONE — dùng [A-H2](../../../combat-v2/TASK_CARD_TEMPLATE.md) khi được giao execution; ticket không cấp APPROVED FOR IMPLEMENTATION.
+Status: DONE
+Revision: 7 · 2026-11-18
+Execution card: [A-H2 rev1](../../../combat-v2/tasks/DR-P1-CODE-02.md).
+Lock: DR-P1 rev1, user “Duyệt khóa DR-P1 rev1” ngày 2026-11-17. [Ticket planning rev6](./DR-P1-CODE-02_R6_HISTORY.md).
 
 ## Intent và scope
 
@@ -19,7 +17,7 @@ Giữ nguyên: baseline approved ngoài đúng scope S1; không sửa Bible/DDR/
 
 ## Dependencies và thứ tự
 
-Spec dependencies: S1§5 approved/locked; K-A/K-E/K-B radius/zone/query consumption contracts finalized.
+Spec dependencies: S1§5 approved/locked; S1§10 W-I01 radius/zone/query input contract, SPEC-02 pin radii; P2–P4 adapters revalidate sau.
 Artifact/task dependencies: CODE-01 definition; lock/assignment. P3/P2/P4 tích hợp từng consumer trong tickets họ, không giả query unit PASS là gameplay wall PASS.
 Input binding: combat.ts clampPosition/segmentHitsCircle/stepProjectiles và movement.ts audit plan§2.
 Output: DỰ KIẾN query module/navigation code+focused cases, API result/error/zone rõ.
@@ -43,32 +41,22 @@ Playable boundary: chỉ entry rework/fixture được giao sau lock; production
 
 Non-visual; target N/A; debug geometry chỉ evidence annotations, không procedural environment art.
 Audio: N/A — P1 không đổi audio; event consumers future thuộc P6.
-Baseline source/provenance/approved scope và hashes: [plan§2](../DR-P1_PLAN.md#2-audit-sourceassets). Ref version mới/target approval: **NONE** hiện tại.
+Baseline source/provenance/approved scope và hashes: [plan§2](../DR-P1_PLAN.md#2-audit-sourceassets). Ref versions/approval: DR-ENV-T01 PACK-V1, DR-CAMERA-T01 V7, DR-MINIMAP-T01 PACK-V1 đã duyệt design/visual; exact bindings theo lockrev1. Runtime/production acceptance NONE.
 Concept/task có visual dùng game-art; concept không runtime asset. UI text qua t(key) cả vi/en; action hold-release/cancel/fresh-press theo K-A/K-U, không suy từ hình.
 
 ## Acceptance và evidence
 
-- [ ] AC1: Swept fast motion/concave corner/slide/wide actor/closed gate không tunnel, NO_PATH đúng với actor không đủ clearance.
-- [ ] AC2: LOS/projectile qua góc/tường/gate blocked, wall tie ưu tiên và geometry units không đổi theo device.
-- [ ] AC3: Mask gate change invalidates nav/LOS caches đúng version, query không mutate definition.
-- [ ] AC4: Không chỉnh balance/timing/actor scale hoặc dependency engine.
+- [x] AC1: Swept fast motion/concave corner/slide/wide actor/closed gate không tunnel, NO_PATH đúng với actor không đủ clearance.
+- [x] AC2: LOS/projectile qua góc/tường/gate blocked, wall tie ưu tiên và geometry units không đổi theo device.
+- [x] AC3: Mask gate change invalidates nav/LOS caches đúng version, query không mutate definition.
+- [x] AC4: Không chỉnh balance/timing/actor scale hoặc dependency engine.
 
 Verify plan: Typecheck/build + focused wall corner/tunneling/path/gate tests có expected geometry; consumer gameplay cases sau adapters.
 Evidence cần có: Geometry fixtures/code/spec hashes và hit/path tables; actual movement/damage coverage ghi riêng.
 Coverage chưa kiểm: runtime dungeon/real-device/iOS/Safari/latency/FPS/human feel NOT CHECKED cho tới evidence thật; báo cáo docs không tự đóng các coverage này.
 
-## Readiness và approval
+## Kết quả execution
 
-Blocking TBD / closure: Global lock/S1 final locked/consumer contracts và CODE-01 chưa có.
-Spec ready audit: **NOT SPEC_READY**; xem plan§7 và SPEC_LOCK, không tự trình lock P1 tách khỏi release.
-Approved spec/ref revisions: R06/R11/R12 baseline Design V1/C09; P0 plan rev1 approved planning. P1 plan/S1 rev2 APPROVED — PLANNING ONLY qua user “y”,2026-11-15 (binding tại đầu plan);3targets vẫn NONE, S1 chưa SPEC_READY/global lock. Ticket rev3 chỉ sửa metadata, chưa user approval mới; không nâng quyền execution.
-Global lock: DR-LOCK-01 rev0 NOT_LOCKED.
-Execution authorized: NO — cần session assignment riêng; CODE/ART còn cần global lock valid và approved spec/target.
-STOP nếu: thiếu quyền/task/dependency/target revision, ref không mở được, lock STALE/NOT_LOCKED khi CODE/ART, hoặc phải thay scope để PASS. Vẫn có thể bàn giao planning độc lập đã được giao.
+Query disc và segment dùng cùng mask và gate version, kiểm tĩnh/sliding/đạn/LOS/A* trên góc và cửa. 306/306 tests, typecheck và build PASS. Combat thực cho AI P2, hit resolver/Dash P3, Boss P4 còn chờ các consumer. Non-visual.
 
-## Kết quả hiện tại
-
-Changed files / commit / evidence execution: NONE — file này chỉ planning.
-Technical runtime / visual / user playtest: **NOT CHECKED / NONE / NONE**.
-NEXT ACTION: DỪNG; chờ đủ lock/deps và user giao CODE-02.
-
+[Bằng chứng](../evidence/CODE-02/results.json). NEXT ACTION: DR-P1-CODE-03 — camera và phép đổi tọa độ.

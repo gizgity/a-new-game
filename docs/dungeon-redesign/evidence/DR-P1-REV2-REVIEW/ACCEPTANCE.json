@@ -1,0 +1,31 @@
+{
+  "milestone": "DR-P1",
+  "revision": 2,
+  "status": "ACCEPTED",
+  "approval": {
+    "quote": "Nghiệm thu DR-P1 rev2",
+    "date": "2026-11-19",
+    "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi trình báo cáo và checklist nghiệm thu DR-P1 rev2.",
+    "scope": "DR-P1_WORLD_MILESTONE_REVISION_2"
+  },
+  "scope": "World fixture rev2 gồm phòng bất đối xứng, seed và replay, di chuyển/collision, camera/ENV/fog/minimap và cửa Boss nhận tiến độ mô phỏng.",
+  "lock": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P1_LOCK_R2.json",
+    "sha256": "764a734a24a6f268b9503a4aa8b8758f45c558a85e03c00c3945dca3884061a3",
+    "normalization": "lf"
+  },
+  "reviewedOutputs": [
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P1-REV2-REVIEW/REPORT.md",
+      "normalization": "lf",
+      "sha256": "83826944bec69e44326443cd5e4f729ba26558987c067244ded9a637b2377798"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P1-REV2-REVIEW/browser.json",
+      "normalization": "lf",
+      "sha256": "e5754e0aa0c2488fc2d899352206c6a5cb951d69501c5d9bd3cd2e0ee1b4c3e0"
+    }
+  ],
+  "offlineHtmlSha256": "a3dcdd9edf169d942631f9940b0db8de9e2a598662da57362cf68aa18ba61c07",
+  "coverage": "Coverage kỹ thuật theo báo cáo và trace. User không nêu thêm thiết bị hoặc browser. Combat thật, persistence expedition và full shell theo các milestone sau."
+}

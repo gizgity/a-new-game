@@ -1,0 +1,123 @@
+{
+  "kind": "planning-only overlay on rev1 grid, not generator implementation",
+  "candidate": "Main 18D cut 4D, optional 18D cut 5D, entry 6D cut 1D, Boss 22D cut 4D",
+  "results": [
+    {
+      "caseId": "C00",
+      "seed": 808,
+      "transform": 1,
+      "rooms": 11,
+      "baselineCells": 10884,
+      "addedCells": 1878,
+      "removedCells": 0,
+      "members": 644,
+      "blockedMembers": 0,
+      "closedIsolated": true,
+      "openConnected": true
+    },
+    {
+      "caseId": "C01",
+      "seed": 200,
+      "transform": 3,
+      "rooms": 11,
+      "baselineCells": 10808,
+      "addedCells": 1914,
+      "removedCells": 0,
+      "members": 405,
+      "blockedMembers": 0,
+      "closedIsolated": true,
+      "openConnected": true
+    },
+    {
+      "caseId": "C02",
+      "seed": 304,
+      "transform": 6,
+      "rooms": 12,
+      "baselineCells": 11896,
+      "addedCells": 2074,
+      "removedCells": 0,
+      "members": 1045,
+      "blockedMembers": 0,
+      "closedIsolated": true,
+      "openConnected": true
+    },
+    {
+      "caseId": "C03",
+      "seed": 412,
+      "transform": 1,
+      "rooms": 12,
+      "baselineCells": 11896,
+      "addedCells": 2074,
+      "removedCells": 0,
+      "members": 950,
+      "blockedMembers": 0,
+      "closedIsolated": true,
+      "openConnected": true
+    },
+    {
+      "caseId": "C04",
+      "seed": 501,
+      "transform": 5,
+      "rooms": 13,
+      "baselineCells": 12832,
+      "addedCells": 2282,
+      "removedCells": 0,
+      "members": 1140,
+      "blockedMembers": 0,
+      "closedIsolated": true,
+      "openConnected": true
+    },
+    {
+      "caseId": "C05",
+      "seed": 605,
+      "transform": 2,
+      "rooms": 12,
+      "baselineCells": 11896,
+      "addedCells": 2064,
+      "removedCells": 0,
+      "members": 495,
+      "blockedMembers": 0,
+      "closedIsolated": true,
+      "openConnected": true
+    },
+    {
+      "caseId": "C06",
+      "seed": 740,
+      "transform": 6,
+      "rooms": 14,
+      "baselineCells": 13920,
+      "addedCells": 2440,
+      "removedCells": 0,
+      "members": 1330,
+      "blockedMembers": 0,
+      "closedIsolated": true,
+      "openConnected": true
+    },
+    {
+      "caseId": "C07",
+      "seed": 800,
+      "transform": 3,
+      "rooms": 14,
+      "baselineCells": 13920,
+      "addedCells": 2442,
+      "removedCells": 0,
+      "members": 1750,
+      "blockedMembers": 0,
+      "closedIsolated": true,
+      "openConnected": true
+    },
+    {
+      "caseId": "C08",
+      "seed": 904,
+      "transform": 5,
+      "rooms": 12,
+      "baselineCells": 11896,
+      "addedCells": 2074,
+      "removedCells": 0,
+      "members": 955,
+      "blockedMembers": 0,
+      "closedIsolated": true,
+      "openConnected": true
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "url": "http://192.168.1.12:4189/a-new-game/?playtest=route-tank",
+  "viewport": [
+    390,
+    844
+  ],
+  "touch": true,
+  "source": "src/game/PlayerVisual.ts",
+  "commands": 85,
+  "renderer": 2
+}

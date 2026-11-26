@@ -1,0 +1,13 @@
+{
+  "task": "DR-P1-ART-01",
+  "date": "2026-11-17",
+  "sourceCalls": 11,
+  "selectedSources": 9,
+  "exports": 57,
+  "publicCopiesVerified": 57,
+  "lockArtifactsVerified": 24,
+  "protectedFilesVerified": 735,
+  "localMarkdownLinksVerified": 30,
+  "failures": [],
+  "scope": "source/export only; no runtime or user acceptance"
+}

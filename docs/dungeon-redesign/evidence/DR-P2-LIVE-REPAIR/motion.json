@@ -1,0 +1,1083 @@
+{
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/157.0.8103.80",
+    "revision": "@5cb0fce6746acfc926045c45b23d811d479c49b9",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "jsVersion": "15.7.112.43"
+  },
+  "seed": 808,
+  "rewardSeed": 42,
+  "cases": {
+    "blast": {
+      "device": "M390",
+      "w": 390,
+      "h": 844,
+      "touch": true,
+      "main": "A1",
+      "match": {
+        "name": "blast",
+        "tick": 32,
+        "hits": [
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 8,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 14,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 15,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 17,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 45,
+            "absorbed": 0,
+            "hpBefore": 45,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 23,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 24,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 26,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 29,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 30,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 31,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 32,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 35,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 36,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 38,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 45,
+            "absorbed": 0,
+            "hpBefore": 45,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 40,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 32,
+            "fraction": 1,
+            "cast": 1,
+            "emission": 0,
+            "family": "[\"p1-session-2\",1,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A5",
+            "target": 41,
+            "echo": false,
+            "hop": 0,
+            "offered": 240,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          }
+        ],
+        "paths": [],
+        "areas": [
+          {
+            "family": "[\"p1-session-2\",1,0,false]",
+            "source": "A5",
+            "origin": {
+              "x": 1408,
+              "y": 391.9899999999999
+            },
+            "shape": {
+              "kind": "disk",
+              "radius": 96
+            }
+          }
+        ],
+        "point": {
+          "x": 1394.9405969236127,
+          "y": 269.175505072992
+        }
+      },
+      "draw": {
+        "tick": 32,
+        "cues": [
+          {
+            "kind": "blast",
+            "preview": false,
+            "center": {
+              "x": 1408,
+              "y": 391.9899999999999
+            },
+            "radius": 96
+          }
+        ],
+        "motions": [
+          {
+            "cue": {
+              "kind": "blast",
+              "preview": false,
+              "center": {
+                "x": 1408,
+                "y": 391.9899999999999
+              },
+              "radius": 96
+            },
+            "age": 0
+          }
+        ],
+        "paths": [],
+        "flashes": [
+          {
+            "family": "[\"p1-session-2\",1,0,false]",
+            "target": 8,
+            "point": {
+              "x": 1406.8975255111952,
+              "y": 365.3721523426267
+            },
+            "radius": 14,
+            "until": 41,
+            "player": false
+          },
+          {
+            "family": "[\"p1-session-2\",1,0,false]",
+            "target": 14,
+            "point": {
+              "x": 1449.9722033260068,
+              "y": 397.15776887900125
+            },
+            "radius": 14,
+            "until": 41,
+            "player": false
+          },
+          {
+            "family": "[\"p1-session-2\",1,0,false]",
+            "target": 15,
+            "point": {
+              "x": 1493.684176649154,
+              "y": 370.3567445715396
+            },
+            "radius": 14,
+            "until": 41,
+            "player": false
+          },
+          {
+            "family": "[\"p1-session-2\",1,0,false]",
+            "target": 17,
+            "point": {
+              "x": 1430.966931815703,
+              "y": 435.35642827078516
+            },
+            "radius": 14,
+            "until": 41,
+            "player": false
+          },
+          {
+            "family": "[\"p1-session-2\",1,0,false]",
+            "target": 23,
+            "point": {
+              "x": 1362.5726603734763,
+              "y": 455.91147079058203
+            },
+            "radius": 14,
+            "until": 41,
+            "player": false
+          },
+          {
+            "family": "[\"p1-session-2\",1,0,false]",
+            "target": 24,
+            "point": {
+              "x": 1473.3590099111968,
+              "y": 412.6159164585236
+            },
+            "radius": 14,
+            "until": 41,
+            "player": false
+          },
+          {
+            "family": "[\"p1-session-2\",1,0,false]",
+            "target": 26,
+            "point": {
+              "x": 1428.4444084041297,
+              "y": 380.94132500950315
+            },
+            "radius": 14,
+            "until": 41,
+            "player": false
+          },
+          {
+            "family": "[\"p1-session-2\",1,0,false]",
+            "target": 29,
+            "point": {
+              "x": 1449.614501795785,
+              "y": 366.8561075673336
+            },
+            "radius": 14,
+            "until": 41,
+            "player": false
+          },
+          {
+            "family": "[\"p1-session-2\",1,0,false]",
+            "target": 30,
+            "point": {
+              "x": 1363.7307332975706,
+              "y": 396.1420027786803
+            },
+            "radius": 14,
+            "until": 41,
+            "player": false
+          },
+          {
+            "family": "[\"p1-session-2\",1,0,false]",
+            "target": 31,
+            "point": {
+              "x": 1471.613893812797,
+              "y": 383.38355218724155
+            },
+            "radius": 14,
+            "until": 41,
+            "player": false
+          },
+          {
+            "family": "[\"p1-session-2\",1,0,false]",
+            "target": 32,
+            "point": {
+              "x": 1407.52708491995,
+              "y": 455.33222209522614
+            },
+            "radius": 14,
+            "until": 41,
+            "player": false
+          },
+          {
+            "family": "[\"p1-session-2\",1,0,false]",
+            "target": 35,
+            "point": {
+              "x": 1343.885888464497,
+              "y": 413.54945563179234
+            },
+            "radius": 14,
+            "until": 41,
+            "player": false
+          },
+          {
+            "family": "[\"p1-session-2\",1,0,false]",
+            "target": 36,
+            "point": {
+              "x": 1407.584861503922,
+              "y": 485.3301570431061
+            },
+            "radius": 14,
+            "until": 41,
+            "player": false
+          },
+          {
+            "family": "[\"p1-session-2\",1,0,false]",
+            "target": 38,
+            "point": {
+              "x": 1385.844368340481,
+              "y": 407.8302146371722
+            },
+            "radius": 14,
+            "until": 41,
+            "player": false
+          },
+          {
+            "family": "[\"p1-session-2\",1,0,false]",
+            "target": 40,
+            "point": {
+              "x": 1405.4620136105784,
+              "y": 425.86104659444214
+            },
+            "radius": 14,
+            "until": 41,
+            "player": false
+          },
+          {
+            "family": "[\"p1-session-2\",1,0,false]",
+            "target": 41,
+            "point": {
+              "x": 1407.6557163916098,
+              "y": 395.3415364222603
+            },
+            "radius": 14,
+            "until": 41,
+            "player": false
+          }
+        ],
+        "accentDepth": 290,
+        "commands": 2225,
+        "geometry": {
+          "x": 1144.3195097231614,
+          "y": -479.42827523070224,
+          "width": 512,
+          "height": 1477.3606837606837
+        }
+      },
+      "diagnostic": false
+    },
+    "slice": {
+      "device": "M390",
+      "w": 390,
+      "h": 844,
+      "touch": true,
+      "main": "A1",
+      "match": {
+        "name": "slice",
+        "tick": 52,
+        "hits": [
+          {
+            "tick": 52,
+            "fraction": 1,
+            "cast": 7,
+            "emission": 0,
+            "family": "[\"p1-session-2\",7,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 13,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 52,
+            "fraction": 1,
+            "cast": 7,
+            "emission": 0,
+            "family": "[\"p1-session-2\",7,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 16,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          },
+          {
+            "tick": 52,
+            "fraction": 1,
+            "cast": 7,
+            "emission": 0,
+            "family": "[\"p1-session-2\",7,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 18,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 45,
+            "absorbed": 0,
+            "hpBefore": 45,
+            "hpAfter": 0
+          },
+          {
+            "tick": 52,
+            "fraction": 1,
+            "cast": 7,
+            "emission": 0,
+            "family": "[\"p1-session-2\",7,0,false]",
+            "projectile": null,
+            "owner": -1,
+            "source": "A1",
+            "target": 39,
+            "echo": false,
+            "hop": 0,
+            "offered": 108,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          }
+        ],
+        "paths": [],
+        "areas": [
+          {
+            "family": "[\"p1-session-2\",7,0,false]",
+            "source": "A1",
+            "origin": {
+              "x": 1373.4092985045434,
+              "y": 353.12293758094467
+            },
+            "shape": {
+              "kind": "cone",
+              "direction": {
+                "x": -0.7750492833063272,
+                "y": 0.6319007900345976
+              },
+              "radius": 102.4,
+              "halfAngle": 1.3089969389957472
+            }
+          }
+        ],
+        "point": {
+          "x": 1373.4092985045434,
+          "y": 353.12293758094467
+        }
+      },
+      "draw": {
+        "tick": 52,
+        "cues": [
+          {
+            "kind": "sweep",
+            "center": {
+              "x": 1373.4092985045434,
+              "y": 353.12293758094467
+            },
+            "radius": 102.4,
+            "halfAngle": 1.3089969389957472,
+            "angle": 2.457589410222638
+          }
+        ],
+        "motions": [
+          {
+            "cue": {
+              "kind": "blast",
+              "preview": false,
+              "center": {
+                "x": 1408,
+                "y": 391.9899999999999
+              },
+              "radius": 96
+            },
+            "age": 0.5263157894736842
+          },
+          {
+            "cue": {
+              "kind": "sweep",
+              "center": {
+                "x": 1373.4092985045434,
+                "y": 353.12293758094467
+              },
+              "radius": 102.4,
+              "halfAngle": 1.3089969389957472,
+              "angle": 2.457589410222638
+            },
+            "age": 0
+          }
+        ],
+        "paths": [],
+        "flashes": [
+          {
+            "family": "[\"p1-session-2\",7,0,false]",
+            "target": 13,
+            "point": {
+              "x": 1305.288246022839,
+              "y": 386.73895573320044
+            },
+            "radius": 14,
+            "until": 61,
+            "player": false
+          },
+          {
+            "family": "[\"p1-session-2\",7,0,false]",
+            "target": 16,
+            "point": {
+              "x": 1365.9836806021963,
+              "y": 452.72270039863
+            },
+            "radius": 14,
+            "until": 61,
+            "player": false
+          },
+          {
+            "family": "[\"p1-session-2\",7,0,false]",
+            "target": 18,
+            "point": {
+              "x": 1315.270730029802,
+              "y": 422.25954806126873
+            },
+            "radius": 14,
+            "until": 61,
+            "player": false
+          },
+          {
+            "family": "[\"p1-session-2\",7,0,false]",
+            "target": 39,
+            "point": {
+              "x": 1340.058892251856,
+              "y": 413.8265348162516
+            },
+            "radius": 14,
+            "until": 61,
+            "player": false
+          }
+        ],
+        "accentDepth": 290,
+        "commands": 1914,
+        "geometry": {
+          "x": 1113.2051924897225,
+          "y": -387.5058086500272,
+          "width": 512,
+          "height": 1477.3606837606837
+        }
+      },
+      "diagnostic": false
+    },
+    "playerHit": {
+      "device": "M390",
+      "w": 390,
+      "h": 844,
+      "touch": true,
+      "main": "A1",
+      "match": {
+        "name": "playerHit",
+        "tick": 97,
+        "hits": [
+          {
+            "tick": 97,
+            "fraction": 0.6223770919050519,
+            "cast": 6,
+            "emission": 0,
+            "family": "[\"p1-session-2\",6,0,false]",
+            "projectile": 0,
+            "owner": 11,
+            "source": "archer",
+            "target": -1,
+            "echo": false,
+            "hop": 0,
+            "offered": 9.600000000000001,
+            "damage": 9.599999999999994,
+            "absorbed": 0,
+            "hpBefore": 100,
+            "hpAfter": 90.4
+          }
+        ],
+        "paths": [
+          {
+            "family": "[\"p1-session-2\",4,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1494.1852831759613,
+              "y": 411.9305414100901
+            },
+            "to": {
+              "x": 1491.6233288989215,
+              "y": 409.2149994641545
+            }
+          },
+          {
+            "family": "[\"p1-session-2\",5,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1399.8641079953072,
+              "y": 459.4763111455647
+            },
+            "to": {
+              "x": 1399.5376098342883,
+              "y": 455.75728214209767
+            }
+          },
+          {
+            "family": "[\"p1-session-2\",6,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1345.939458298278,
+              "y": 462.24193313363423
+            },
+            "to": {
+              "x": 1346.5066934142862,
+              "y": 459.9886937395835
+            }
+          },
+          {
+            "family": "[\"p1-session-2\",8,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1545.4362241133447,
+              "y": 461.471639810513
+            },
+            "to": {
+              "x": 1542.2373299239346,
+              "y": 459.5468401474998
+            }
+          }
+        ],
+        "areas": [],
+        "point": {
+          "x": 1351.193898656872,
+          "y": 441.36961462664465
+        }
+      },
+      "draw": {
+        "tick": 97,
+        "cues": [],
+        "motions": [
+          {
+            "cue": {
+              "kind": "sweep",
+              "center": {
+                "x": 1351.193898656872,
+                "y": 441.36961462664465
+              },
+              "radius": 102.4,
+              "halfAngle": 1.3089969389957472,
+              "angle": 1.8174138980762198
+            },
+            "age": 0.3333333333333333
+          }
+        ],
+        "paths": [],
+        "flashes": [
+          {
+            "family": "[\"p1-session-2\",13,0,false]",
+            "target": 1,
+            "point": {
+              "x": 1405.4145767326283,
+              "y": 522.6998042045043
+            },
+            "radius": 20,
+            "until": 100,
+            "player": false
+          },
+          {
+            "family": "[\"p1-session-2\",13,0,false]",
+            "target": 2,
+            "point": {
+              "x": 1287.8966907706276,
+              "y": 470.85322314263186
+            },
+            "radius": 14,
+            "until": 100,
+            "player": false
+          },
+          {
+            "family": "[\"p1-session-2\",13,0,false]",
+            "target": 3,
+            "point": {
+              "x": 1305.3778395480317,
+              "y": 474.65400183914005
+            },
+            "radius": 14,
+            "until": 100,
+            "player": false
+          },
+          {
+            "family": "[\"p1-session-2\",13,0,false]",
+            "target": 4,
+            "point": {
+              "x": 1365.4661250260438,
+              "y": 473.1983940150752
+            },
+            "radius": 14,
+            "until": 100,
+            "player": false
+          },
+          {
+            "family": "[\"p1-session-2\",13,0,false]",
+            "target": 11,
+            "point": {
+              "x": 1331.3570419880118,
+              "y": 520.167957040555
+            },
+            "radius": 22,
+            "until": 100,
+            "player": false
+          },
+          {
+            "family": "[\"p1-session-2\",13,0,false]",
+            "target": 34,
+            "point": {
+              "x": 1294.446448562062,
+              "y": 449.49257874093416
+            },
+            "radius": 14,
+            "until": 100,
+            "player": false
+          },
+          {
+            "family": "[\"p1-session-2\",6,0,false]",
+            "target": -1,
+            "point": {
+              "x": 1351.193898656872,
+              "y": 441.36961462664465
+            },
+            "radius": 16,
+            "until": 106,
+            "player": true
+          }
+        ],
+        "accentDepth": 290,
+        "commands": 539,
+        "geometry": {
+          "x": 1089.3952511667542,
+          "y": -274.1643819642699,
+          "width": 512,
+          "height": 1477.3606837606837
+        }
+      },
+      "diagnostic": false
+    },
+    "shot": {
+      "device": "D1440",
+      "w": 1440,
+      "h": 1000,
+      "touch": false,
+      "main": "A2",
+      "match": {
+        "name": "shot",
+        "tick": 60,
+        "hits": [
+          {
+            "tick": 60,
+            "fraction": 0.04313670370295686,
+            "cast": 7,
+            "emission": 0,
+            "family": "[\"p1-session-2\",7,0,false]",
+            "projectile": 0,
+            "owner": -1,
+            "source": "A2",
+            "target": 13,
+            "echo": false,
+            "hop": 0,
+            "offered": 101.25,
+            "damage": 60,
+            "absorbed": 0,
+            "hpBefore": 60,
+            "hpAfter": 0
+          }
+        ],
+        "paths": [
+          {
+            "family": "[\"p1-session-2\",7,0,false]",
+            "source": "A2",
+            "projectile": 0,
+            "from": {
+              "x": 1326.9797729226054,
+              "y": 380.957919993773
+            },
+            "to": {
+              "x": 1322.019457509445,
+              "y": 385.0020850499944
+            }
+          },
+          {
+            "family": "[\"p1-session-2\",3,0,false]",
+            "source": "archer",
+            "projectile": 0,
+            "from": {
+              "x": 1315.270730029802,
+              "y": 422.25954806126873
+            },
+            "to": {
+              "x": 1316.8202817257347,
+              "y": 418.86298107099606
+            }
+          }
+        ],
+        "areas": [],
+        "point": {
+          "x": 1364.9462890387638,
+          "y": 386.7407193126399
+        }
+      },
+      "draw": {
+        "tick": 60,
+        "cues": [],
+        "motions": [
+          {
+            "cue": {
+              "kind": "blast",
+              "preview": false,
+              "center": {
+                "x": 1408,
+                "y": 391.9899999999999
+              },
+              "radius": 96
+            },
+            "age": 0.7368421052631579
+          }
+        ],
+        "paths": [
+          {
+            "family": "[\"p1-session-2\",7,0,false]",
+            "source": "A2",
+            "projectile": 0,
+            "from": {
+              "x": 1326.9797729226054,
+              "y": 380.957919993773
+            },
+            "to": {
+              "x": 1322.019457509445,
+              "y": 385.0020850499944
+            }
+          }
+        ],
+        "flashes": [
+          {
+            "family": "[\"p1-session-2\",7,0,false]",
+            "target": 13,
+            "point": {
+              "x": 1313.0090997597583,
+              "y": 383.7310569299036
+            },
+            "radius": 14,
+            "until": 69,
+            "player": false
+          }
+        ],
+        "accentDepth": 290,
+        "commands": 1477,
+        "geometry": {
+          "x": 1102.290003328395,
+          "y": 123.70111390871267,
+          "width": 552.96,
+          "height": 512
+        }
+      },
+      "diagnostic": true
+    }
+  },
+  "preview": {
+    "url": "http://192.168.1.4:4173/a-new-game/?playtest=dungeon-p2&lang=vi",
+    "phase": "playing",
+    "bundles": [
+      "dungeonFixture-Czu7Uw-i.js",
+      "dungeonFixture-DND9rrTC.css",
+      "dungeonActionFixture-C9Kqje82.js",
+      "dungeonActionFixture-CIC2XBBJ.css"
+    ]
+  }
+}

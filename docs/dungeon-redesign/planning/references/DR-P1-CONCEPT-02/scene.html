@@ -1,0 +1,15 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>ARPG direction V1 — composite concept</title>
+<style>html,body{margin:0;background:#080c15;overflow:hidden}canvas{display:block}</style><canvas></canvas>
+<script type="module">
+// Review-only compositing. This page imports no game simulation or proposed world renderer.
+const q=new URLSearchParams(location.search),m=await(await fetch('./baseline/measurements.json')).json(),r=m.rows.find(r=>r.id===(q.get('id')||'M390'));
+const c=document.querySelector('canvas');c.width=r.width;c.height=r.height;const ctx=c.getContext('2d');
+const load=src=>new Promise((resolve,reject)=>{const i=new Image;i.onload=()=>resolve(i);i.onerror=reject;i.src=src});
+const [before,art]=await Promise.all([load('./baseline/'+r.id+'.png'),load('./source/arpg-'+(r.id.startsWith('M')||r.id==='T768'?'portrait':'desktop')+'-v1.png')]);
+ctx.drawImage(before,0,0);const p=r.canvas;ctx.fillStyle='#050810';ctx.fillRect(p.x,p.y,p.width,p.height);
+const k=Math.min(p.width/art.width,p.height/art.height),w=art.width*k,h=art.height*k,x=p.x+(p.width-w)/2,y=p.y+(p.height-h)/2;
+ctx.drawImage(art,x,y,w,h); // Uniform contain: no actor cropping or anisotropic stretch.
+if(q.has('gray')){ctx.save();ctx.globalCompositeOperation='saturation';ctx.fillStyle='#808080';ctx.fillRect(p.x,p.y,p.width,p.height);ctx.restore()}
+ctx.fillStyle='#080c15e8';ctx.fillRect(p.x,p.y,p.width,17);ctx.font='10px Segoe UI';ctx.fillStyle='#ffe599';ctx.fillText('CONCEPT V1 · GÓC NHÌN ARPG · CHƯA PHẢI RUNTIME',p.x+5,p.y+12);
+window.compositeInfo={id:r.id,source:[art.width,art.height],rect:p,contain:{x,y,width:w,height:h,scale:k},gray:q.has('gray'),baselinePixelsOutsideCanvasPreserved:true};window.reviewReady=true;
+</script></html>

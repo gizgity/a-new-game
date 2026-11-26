@@ -1,0 +1,102 @@
+{
+  "task": "DR-P3-ART-02",
+  "revision": 1,
+  "date": "2026-11-20",
+  "technical": "PASS",
+  "scope": "Source và export glyph, đối chiếu trên capture P1 rev2 seed 808.",
+  "specLock": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P3_LOCK.json",
+    "sha256": "2cfb181524f23b5c62e5190ece8101a82aff6b9bea193564e2d4545d87e9f9b5",
+    "normalization": "lf"
+  },
+  "target": {
+    "id": "DR-P3-GLYPH-T01",
+    "revision": 1,
+    "path": "docs/dungeon-redesign/planning/references/DR-P3-CONCEPT-02/manifest-v1.json",
+    "sha256": "3c159edfdc363b6c8067275ee5f177ae1950372e619e4c0bc9bc853b3c4b1469",
+    "normalization": "lf"
+  },
+  "generation": {
+    "imageGenCalls": 0,
+    "method": "Tái dùng ba symbol Q7B và vẽ thủ công 17 glyph bằng SVG.",
+    "rights": "SVG mới do repo author. Nghiên cứu target có provenance và điều khoản nguồn trong manifest CONCEPT-02."
+  },
+  "exports": [
+    {
+      "path": "public/assets/ui/hud-icons.svg",
+      "sha256": "584ecd41ac48a120f8cd6abb1441957bed0bd534da6037a694a60e8677fabea3"
+    },
+    {
+      "path": "public/assets/dungeon/p3/glyphs-v1.svg",
+      "sha256": "9d62277b7de20830d97917205c609f460187e096c058d524b424cc79898fb03e"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-ART-02/README.md",
+      "sha256": "159ed14f71b981748a91a3686a69fc3863cd20e70122b15d5e4d5992311aa5f3",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-ART-02/bindings-v1.json",
+      "sha256": "40c1e754121f203141674dfc8180b8beb1ce17cdb06fdd5315bebdd2a75f85fd",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-ART-02/review-glyphs.mjs",
+      "sha256": "4a85ae9b7956c78ac88347b4f6b67b7949b55720ce4f3ce4680e95f38a8cc91f",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-ART-02/browser-v1.json",
+      "sha256": "9049c701e33e4b09698a8b6ae90cb85c6c70dedb0c3f0857a53fc346f6648d84",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-ART-02/glyphs.png",
+      "sha256": "2cb5e600e4e0994478f6d213a49d336519939b9f3315f15834f8993b809c8c58"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-ART-02/M320.png",
+      "sha256": "7502013f25577f2feb2f30158f8484460d33ff86c3b3a949d915b95ef906cbc1"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-ART-02/M390.png",
+      "sha256": "16de697504d753361229c3555999bc9a531dd828bf56ad9fb9f78b4fa1677e74"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-ART-02/M390-grayscale.png",
+      "sha256": "47462dd06f53bcbaa1ea3f65b6a60bfbcb57ccf61045c95cd6eb7c4c8ccd8bd6"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-ART-02/L844.png",
+      "sha256": "e7ac1fb74d96089153046b8f02965fa28484708fdad05e502603e90078b674ff"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-ART-02/D1440.png",
+      "sha256": "a3b0d967bbe7b8a7fd0f3f578f611ceb2b360573cf8dfd2f6cd3fe07452a196c"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-ART-02/D1440-grayscale.png",
+      "sha256": "bee890b2c0759b7c46bb9ffcd0388adc558181c78f80d7b68894217e7339c2cc"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-ART-02/corners.png",
+      "sha256": "f7e8decf402cfb28da2c9153babbe36c413525a831449e034c9ce679927b769a"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-ART-02/sockets.png",
+      "sha256": "a20355a60a68f2322cafd99d50e314ef90c9964db08e8e85e469ccbc5f501453"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P3-ART-02/glyphs-dpr2.png",
+      "sha256": "a0dd42dd961057617fd00ab3da12f867d4667fb56b6b9850e596458e6206dad3"
+    }
+  ],
+  "verification": {
+    "build": "PASS (gồm typecheck)",
+    "browser": "Chrome/157.0.8103.80",
+    "assetCases": 80
+  },
+  "pending": "Tích hợp CODE-09 và kiểm thiết bị/thực chiến VERIFY-01."
+}

@@ -1,0 +1,1545 @@
+{
+  "date": "2026-11-16",
+  "kind": "DOC_ARITHMETIC_NOT_RUNTIME",
+  "cases": 9,
+  "members": 8714,
+  "adjacentClusterGaps": 181,
+  "minEuclideanGapD": 3,
+  "maxProvenFreePathGapD": 5.62570912598195,
+  "minWitnessPathMaskMarginPx": 16,
+  "carrierMinimumWallMarginPx": 0.13091138293107996,
+  "distinctCanonicalGraphs": 8,
+  "checks": "PASS",
+  "boundsNote": "shortest free path between unions lies between Euclidean lower and verified corridor witness upper; no approximation to PASS",
+  "details": [
+    {
+      "caseId": "C00",
+      "gaps": [
+        {
+          "from": "M01/c0",
+          "to": "M01/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M02/c0",
+          "to": "M02/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M03/c0",
+          "to": "M03/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.3125,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M04/c0",
+          "to": "M04/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M05/c0",
+          "to": "M05/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M06/c0",
+          "to": "M06/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M07/c0",
+          "to": "M07/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "O01/c0",
+          "to": "O01/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M01/c1",
+          "to": "M02/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.3118750000000006,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M02/c1",
+          "to": "M03/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 4.304317718299568,
+          "freePathUpperD": 5.62570912598195,
+          "pathMaskMarginPx": 16.977819498586715
+        },
+        {
+          "from": "M03/c1",
+          "to": "M04/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 4.773500405758885,
+          "freePathUpperD": 5.62570912598195,
+          "pathMaskMarginPx": 16.977819498586715
+        },
+        {
+          "from": "M04/c1",
+          "to": "M05/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 4.249374999999986,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M05/c0",
+          "to": "M06/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.850888681309036,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M06/c1",
+          "to": "M07/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.850888681309039,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M05/c1",
+          "to": "O01/c1",
+          "kind": "vertical",
+          "euclideanLowerD": 3.625,
+          "freePathUpperD": 3.625,
+          "pathMaskMarginPx": 16
+        },
+        {
+          "from": "O01/c0",
+          "to": "O02/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.850888681309036,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "O02/c0",
+          "to": "M06/c0",
+          "kind": "vertical",
+          "euclideanLowerD": 3.625,
+          "freePathUpperD": 3.625,
+          "pathMaskMarginPx": 16
+        }
+      ]
+    },
+    {
+      "caseId": "C01",
+      "gaps": [
+        {
+          "from": "M01/c0",
+          "to": "M01/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M02/c0",
+          "to": "M02/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M03/c0",
+          "to": "M03/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M04/c0",
+          "to": "M04/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M05/c0",
+          "to": "M05/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M06/c0",
+          "to": "M06/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M07/c0",
+          "to": "M07/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.25,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "O01/c0",
+          "to": "O01/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M01/c1",
+          "to": "M02/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.850888681309039,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M02/c1",
+          "to": "M03/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.850888681309039,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M03/c0",
+          "to": "M04/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.850888681309036,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M04/c0",
+          "to": "M05/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 4.249374999999986,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M05/c0",
+          "to": "M06/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.850888681309039,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M06/c0",
+          "to": "M07/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 4.249374999999986,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M05/c1",
+          "to": "O01/c0",
+          "kind": "vertical",
+          "euclideanLowerD": 3.625,
+          "freePathUpperD": 3.625,
+          "pathMaskMarginPx": 16
+        },
+        {
+          "from": "O01/c1",
+          "to": "O02/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 4.249374999999986,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        }
+      ]
+    },
+    {
+      "caseId": "C02",
+      "gaps": [
+        {
+          "from": "M01/c0",
+          "to": "M01/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M02/c0",
+          "to": "M02/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M03/c0",
+          "to": "M03/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M04/c0",
+          "to": "M04/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M05/c0",
+          "to": "M05/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M06/c0",
+          "to": "M06/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M07/c0",
+          "to": "M07/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.3125,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M08/c0",
+          "to": "M08/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.125,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "O01/c0",
+          "to": "O01/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "O02/c0",
+          "to": "O02/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M01/c0",
+          "to": "M02/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.850888681309036,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M02/c1",
+          "to": "M03/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.850888681309039,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M03/c0",
+          "to": "M04/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.3118749999999864,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M04/c1",
+          "to": "M05/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.615728339103236,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M05/c1",
+          "to": "M06/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.615728339103236,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M06/c1",
+          "to": "M07/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.615728339103236,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M07/c1",
+          "to": "M08/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.615728339103236,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M05/c0",
+          "to": "O01/c1",
+          "kind": "vertical",
+          "euclideanLowerD": 3.625,
+          "freePathUpperD": 3.625,
+          "pathMaskMarginPx": 16
+        },
+        {
+          "from": "O01/c0",
+          "to": "O02/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.3118749999999864,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "O02/c1",
+          "to": "M06/c0",
+          "kind": "vertical",
+          "euclideanLowerD": 3.625,
+          "freePathUpperD": 3.625,
+          "pathMaskMarginPx": 16
+        }
+      ]
+    },
+    {
+      "caseId": "C03",
+      "gaps": [
+        {
+          "from": "M01/c0",
+          "to": "M01/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M02/c0",
+          "to": "M02/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M03/c0",
+          "to": "M03/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M04/c0",
+          "to": "M04/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M05/c0",
+          "to": "M05/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M06/c0",
+          "to": "M06/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.3125,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M07/c0",
+          "to": "M07/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.25,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M08/c0",
+          "to": "M08/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.125,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "O01/c0",
+          "to": "O01/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M01/c1",
+          "to": "M02/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.3118750000000006,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M02/c1",
+          "to": "M03/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.6157283391032493,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M03/c1",
+          "to": "M04/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.850888681309036,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M04/c0",
+          "to": "M05/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.3118749999999864,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M05/c1",
+          "to": "M06/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 4.249374999999986,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M06/c0",
+          "to": "M07/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.3118749999999864,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M07/c0",
+          "to": "M08/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.850888681309039,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M06/c1",
+          "to": "O01/c1",
+          "kind": "vertical",
+          "euclideanLowerD": 3.625,
+          "freePathUpperD": 3.625,
+          "pathMaskMarginPx": 16
+        },
+        {
+          "from": "O01/c0",
+          "to": "O02/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.3118749999999864,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "O02/c0",
+          "to": "M07/c1",
+          "kind": "vertical",
+          "euclideanLowerD": 3.625,
+          "freePathUpperD": 3.625,
+          "pathMaskMarginPx": 16
+        }
+      ]
+    },
+    {
+      "caseId": "C04",
+      "gaps": [
+        {
+          "from": "M01/c0",
+          "to": "M01/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M02/c0",
+          "to": "M02/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M03/c0",
+          "to": "M03/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M04/c0",
+          "to": "M04/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M05/c0",
+          "to": "M05/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M06/c0",
+          "to": "M06/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M07/c0",
+          "to": "M07/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M08/c0",
+          "to": "M08/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.25,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M09/c0",
+          "to": "M09/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.125,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "O01/c0",
+          "to": "O01/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "O02/c0",
+          "to": "O02/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M01/c0",
+          "to": "M02/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.3118750000000006,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M02/c1",
+          "to": "M03/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.8508886813090513,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M03/c0",
+          "to": "M04/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.3118749999999864,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M04/c0",
+          "to": "M05/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.850888681309036,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M05/c0",
+          "to": "M06/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.850888681309036,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M06/c0",
+          "to": "M07/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.615728339103236,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M07/c0",
+          "to": "M08/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.7810051209388096,
+          "freePathUpperD": 5.62570912598195,
+          "pathMaskMarginPx": 16.977819498586715
+        },
+        {
+          "from": "M08/c1",
+          "to": "M09/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.7810051209388096,
+          "freePathUpperD": 5.62570912598195,
+          "pathMaskMarginPx": 16.977819498586715
+        },
+        {
+          "from": "M06/c1",
+          "to": "O01/c1",
+          "kind": "vertical",
+          "euclideanLowerD": 3.625,
+          "freePathUpperD": 3.625,
+          "pathMaskMarginPx": 16
+        },
+        {
+          "from": "O01/c0",
+          "to": "O02/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.850888681309036,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        }
+      ]
+    },
+    {
+      "caseId": "C05",
+      "gaps": [
+        {
+          "from": "M01/c0",
+          "to": "M01/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M02/c0",
+          "to": "M02/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M03/c0",
+          "to": "M03/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M04/c0",
+          "to": "M04/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M05/c0",
+          "to": "M05/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M06/c0",
+          "to": "M06/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.3125,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M07/c0",
+          "to": "M07/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.25,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M08/c0",
+          "to": "M08/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.125,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "O01/c0",
+          "to": "O01/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "O02/c0",
+          "to": "O02/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M01/c0",
+          "to": "M02/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 4.249374999999986,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M02/c0",
+          "to": "M03/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.850888681309039,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M03/c1",
+          "to": "M04/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 4.932761433459108,
+          "freePathUpperD": 5.62570912598195,
+          "pathMaskMarginPx": 16.977819498586715
+        },
+        {
+          "from": "M04/c1",
+          "to": "M05/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 4.718441410367002,
+          "freePathUpperD": 5.62570912598195,
+          "pathMaskMarginPx": 16.977819498586715
+        },
+        {
+          "from": "M05/c1",
+          "to": "M06/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 4.249374999999986,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M06/c1",
+          "to": "M07/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 4.249374999999986,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M07/c0",
+          "to": "M08/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.850888681309039,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M04/c0",
+          "to": "O01/c0",
+          "kind": "vertical",
+          "euclideanLowerD": 3.625,
+          "freePathUpperD": 3.625,
+          "pathMaskMarginPx": 16
+        },
+        {
+          "from": "O01/c1",
+          "to": "O02/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 5.625709125981938,
+          "freePathUpperD": 5.62570912598195,
+          "pathMaskMarginPx": 16.977819498586715
+        },
+        {
+          "from": "O02/c1",
+          "to": "M05/c0",
+          "kind": "vertical",
+          "euclideanLowerD": 3.625,
+          "freePathUpperD": 3.625,
+          "pathMaskMarginPx": 16
+        }
+      ]
+    },
+    {
+      "caseId": "C06",
+      "gaps": [
+        {
+          "from": "M01/c0",
+          "to": "M01/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M02/c0",
+          "to": "M02/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M03/c0",
+          "to": "M03/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M04/c0",
+          "to": "M04/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M05/c0",
+          "to": "M05/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M06/c0",
+          "to": "M06/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M07/c0",
+          "to": "M07/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.3125,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M08/c0",
+          "to": "M08/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.25,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M09/c0",
+          "to": "M09/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.25,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M10/c0",
+          "to": "M10/c1",
+          "kind": "within",
+          "euclideanLowerD": 3,
+          "freePathUpperD": 3.125,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "O01/c0",
+          "to": "O01/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "O02/c0",
+          "to": "O02/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M01/c1",
+          "to": "M02/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.3118749999999864,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M02/c0",
+          "to": "M03/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.3118749999999864,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M03/c0",
+          "to": "M04/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.3118749999999864,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M04/c0",
+          "to": "M05/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.7810051209388096,
+          "freePathUpperD": 5.62570912598195,
+          "pathMaskMarginPx": 16.977819498586715
+        },
+        {
+          "from": "M05/c0",
+          "to": "M06/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.7810051209388096,
+          "freePathUpperD": 5.62570912598195,
+          "pathMaskMarginPx": 16.977819498586715
+        },
+        {
+          "from": "M06/c1",
+          "to": "M07/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.3118749999999864,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M07/c1",
+          "to": "M08/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.850888681309039,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M08/c1",
+          "to": "M09/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.3118749999999864,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M09/c0",
+          "to": "M10/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.3118749999999864,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M05/c1",
+          "to": "O01/c0",
+          "kind": "vertical",
+          "euclideanLowerD": 3.625,
+          "freePathUpperD": 3.625,
+          "pathMaskMarginPx": 16
+        },
+        {
+          "from": "O01/c1",
+          "to": "O02/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 4.036404050062975,
+          "freePathUpperD": 5.62570912598195,
+          "pathMaskMarginPx": 16.977819498586715
+        },
+        {
+          "from": "O02/c0",
+          "to": "M06/c0",
+          "kind": "vertical",
+          "euclideanLowerD": 3.625,
+          "freePathUpperD": 3.625,
+          "pathMaskMarginPx": 16
+        }
+      ]
+    },
+    {
+      "caseId": "C07",
+      "gaps": [
+        {
+          "from": "M01/c0",
+          "to": "M01/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M02/c0",
+          "to": "M02/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M03/c0",
+          "to": "M03/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M04/c0",
+          "to": "M04/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M05/c0",
+          "to": "M05/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.25,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M06/c0",
+          "to": "M06/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.25,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M07/c0",
+          "to": "M07/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.25,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M08/c0",
+          "to": "M08/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.25,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M09/c0",
+          "to": "M09/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.125,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M10/c0",
+          "to": "M10/c1",
+          "kind": "within",
+          "euclideanLowerD": 3,
+          "freePathUpperD": 3,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "O01/c0",
+          "to": "O01/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "O02/c0",
+          "to": "O02/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M01/c0",
+          "to": "M02/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.3118749999999864,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M02/c0",
+          "to": "M03/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.3118749999999864,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M03/c0",
+          "to": "M04/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.3118749999999864,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M04/c1",
+          "to": "M05/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.3118749999999864,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M05/c1",
+          "to": "M06/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.3118749999999864,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M06/c1",
+          "to": "M07/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.3118749999999864,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M07/c1",
+          "to": "M08/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.3118749999999864,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M08/c1",
+          "to": "M09/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.7810051209388096,
+          "freePathUpperD": 5.62570912598195,
+          "pathMaskMarginPx": 16.977819498586715
+        },
+        {
+          "from": "M09/c1",
+          "to": "M10/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.7810051209388096,
+          "freePathUpperD": 5.62570912598195,
+          "pathMaskMarginPx": 16.977819498586715
+        },
+        {
+          "from": "M04/c0",
+          "to": "O01/c1",
+          "kind": "vertical",
+          "euclideanLowerD": 3.625,
+          "freePathUpperD": 3.625,
+          "pathMaskMarginPx": 16
+        },
+        {
+          "from": "O01/c0",
+          "to": "O02/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.3118749999999864,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "O02/c0",
+          "to": "M05/c0",
+          "kind": "vertical",
+          "euclideanLowerD": 3.625,
+          "freePathUpperD": 3.625,
+          "pathMaskMarginPx": 16
+        }
+      ]
+    },
+    {
+      "caseId": "C08",
+      "gaps": [
+        {
+          "from": "M01/c0",
+          "to": "M01/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M02/c0",
+          "to": "M02/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M03/c0",
+          "to": "M03/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M04/c0",
+          "to": "M04/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.25,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M05/c0",
+          "to": "M05/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.25,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M06/c0",
+          "to": "M06/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.25,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M07/c0",
+          "to": "M07/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.25,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M08/c0",
+          "to": "M08/c1",
+          "kind": "within",
+          "euclideanLowerD": 3,
+          "freePathUpperD": 3,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "O01/c0",
+          "to": "O01/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "O02/c0",
+          "to": "O02/c1",
+          "kind": "within",
+          "euclideanLowerD": 3.125,
+          "freePathUpperD": 3.375,
+          "pathMaskMarginPx": 195.37258300203047
+        },
+        {
+          "from": "M01/c1",
+          "to": "M02/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.3118750000000006,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M02/c1",
+          "to": "M03/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.3118750000000006,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M03/c0",
+          "to": "M04/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.3118749999999864,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M04/c1",
+          "to": "M05/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.850888681309039,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M05/c0",
+          "to": "M06/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.850888681309036,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M06/c1",
+          "to": "M07/c1",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.850888681309039,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M07/c0",
+          "to": "M08/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 4.249374999999986,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "M06/c0",
+          "to": "O01/c0",
+          "kind": "vertical",
+          "euclideanLowerD": 3.625,
+          "freePathUpperD": 3.625,
+          "pathMaskMarginPx": 16
+        },
+        {
+          "from": "O01/c1",
+          "to": "O02/c0",
+          "kind": "horizontal",
+          "euclideanLowerD": 3.6157283391032315,
+          "freePathUpperD": 4.249375000000001,
+          "pathMaskMarginPx": 57.37258300203048
+        },
+        {
+          "from": "O02/c0",
+          "to": "M07/c1",
+          "kind": "vertical",
+          "euclideanLowerD": 3.625,
+          "freePathUpperD": 3.625,
+          "pathMaskMarginPx": 16
+        }
+      ]
+    }
+  ],
+  "navigationEndpoints": {
+    "radiusComponents": [
+      14,
+      16,
+      20,
+      22,
+      26
+    ],
+    "blockedContainingCenters": 6,
+    "attachedSlots": 82,
+    "minimumAttachClearancePx": 0.13091138293107996,
+    "note": "static-circle-mask,3x3 endpoint cells + exact swept-disc segment clearance; not runtime path test",
+    "connectedComponents": [
+      {
+        "radiusPx": 14,
+        "nodes": 804
+      },
+      {
+        "radiusPx": 16,
+        "nodes": 804
+      },
+      {
+        "radiusPx": 20,
+        "nodes": 804
+      },
+      {
+        "radiusPx": 22,
+        "nodes": 804
+      },
+      {
+        "radiusPx": 26,
+        "nodes": 716
+      }
+    ],
+    "sweptGraphEdgesChecked": 3927
+  }
+}

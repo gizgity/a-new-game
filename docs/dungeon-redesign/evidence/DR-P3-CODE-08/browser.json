@@ -1,0 +1,1695 @@
+{
+  "browser": "Chrome/157.0.8103.80",
+  "cases": [
+    {
+      "name": "A1-start",
+      "tick": 51,
+      "p": {
+        "x": 1408,
+        "y": 335.99999999999994
+      },
+      "center": {
+        "x": 1416.1765399947199,
+        "y": 326.1100164206067
+      },
+      "zoom": 2.6041666666666665,
+      "view": {
+        "groundDepth": 8,
+        "accentDepth": 250,
+        "turret": null,
+        "threatDepth": 300,
+        "player": {
+          "texture": "occult-actors",
+          "frame": "player/east/windup",
+          "x": 1408,
+          "y": 248.99999999999994
+        }
+      },
+      "skill": {
+        "tick": 51,
+        "pose": {
+          "id": "A1",
+          "cast": 1,
+          "stage": "prepare",
+          "angle": -1.5191693485160933e-7
+        },
+        "cues": [],
+        "muzzle": null,
+        "paths": [],
+        "sources": {
+          "field": null,
+          "totem": null
+        },
+        "flashes": [],
+        "previews": []
+      },
+      "count": 41,
+      "hits": []
+    },
+    {
+      "name": "A1-commit",
+      "tick": 56,
+      "p": {
+        "x": 1408,
+        "y": 335.99999999999994
+      },
+      "center": {
+        "x": 1410.8852236278285,
+        "y": 332.510160248647
+      },
+      "zoom": 2.6041666666666665,
+      "view": {
+        "groundDepth": 8,
+        "accentDepth": 250,
+        "turret": null,
+        "threatDepth": 300,
+        "player": {
+          "texture": "occult-actors",
+          "frame": "player/east/attack",
+          "x": 1408,
+          "y": 248.99999999999994
+        }
+      },
+      "skill": {
+        "tick": 56,
+        "pose": {
+          "id": "A1",
+          "cast": 1,
+          "stage": "commit",
+          "angle": -1.5191693485160933e-7
+        },
+        "cues": [
+          {
+            "kind": "sweep",
+            "center": {
+              "x": 1408,
+              "y": 335.99999999999994
+            },
+            "radius": 102.4,
+            "halfAngle": 1.3089969389957472,
+            "angle": -1.5191693485160933e-7
+          }
+        ],
+        "muzzle": null,
+        "paths": [],
+        "sources": {
+          "field": null,
+          "totem": null
+        },
+        "flashes": [
+          {
+            "family": "[\"p1-session-1\",1,0,false]",
+            "target": 25,
+            "point": {
+              "x": 1433.9807621135333,
+              "y": 416.99
+            },
+            "radius": 14,
+            "until": 59
+          },
+          {
+            "family": "[\"p1-session-1\",1,0,false]",
+            "target": 28,
+            "point": {
+              "x": 1459.9615242270663,
+              "y": 401.99
+            },
+            "radius": 14,
+            "until": 59
+          }
+        ],
+        "previews": []
+      },
+      "count": 41,
+      "hits": [
+        {
+          "tick": 56,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 0,
+          "family": "[\"p1-session-1\",1,0,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A1",
+          "target": 25,
+          "echo": false,
+          "hop": 0,
+          "offered": 80,
+          "damage": 80,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 920
+        },
+        {
+          "tick": 56,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 0,
+          "family": "[\"p1-session-1\",1,0,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A1",
+          "target": 28,
+          "echo": false,
+          "hop": 0,
+          "offered": 80,
+          "damage": 80,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 920
+        }
+      ]
+    },
+    {
+      "name": "A1-recovery",
+      "tick": 59,
+      "p": {
+        "x": 1408,
+        "y": 335.99999999999994
+      },
+      "center": {
+        "x": 1409.5443489206282,
+        "y": 334.1320233893884
+      },
+      "zoom": 2.6041666666666665,
+      "view": {
+        "groundDepth": 8,
+        "accentDepth": 250,
+        "turret": null,
+        "threatDepth": 300,
+        "player": {
+          "texture": "occult-actors",
+          "frame": "player/east/recovery",
+          "x": 1408,
+          "y": 248.99999999999994
+        }
+      },
+      "skill": {
+        "tick": 59,
+        "pose": {
+          "id": "A1",
+          "cast": 1,
+          "stage": "recover",
+          "angle": -1.5191693485160933e-7
+        },
+        "cues": [],
+        "muzzle": null,
+        "paths": [],
+        "sources": {
+          "field": null,
+          "totem": null
+        },
+        "flashes": [],
+        "previews": []
+      },
+      "count": 41,
+      "hits": []
+    },
+    {
+      "name": "A1-end",
+      "tick": 64,
+      "p": {
+        "x": 1408,
+        "y": 335.99999999999994
+      },
+      "center": {
+        "x": 1408.5449483520274,
+        "y": 335.34085441315665
+      },
+      "zoom": 2.6041666666666665,
+      "view": {
+        "groundDepth": 8,
+        "accentDepth": 250,
+        "turret": null,
+        "threatDepth": 300,
+        "player": {
+          "texture": "occult-actors",
+          "frame": "player/east/idle",
+          "x": 1408,
+          "y": 248.99999999999994
+        }
+      },
+      "skill": {
+        "tick": 64,
+        "pose": null,
+        "cues": [],
+        "muzzle": null,
+        "paths": [],
+        "sources": {
+          "field": null,
+          "totem": null
+        },
+        "flashes": [],
+        "previews": []
+      },
+      "count": 41,
+      "hits": []
+    },
+    {
+      "name": "A1-dash-cancel",
+      "tick": 89,
+      "p": {
+        "x": 1423.333009570878,
+        "y": 336.09964241305164
+      },
+      "center": {
+        "x": 1434.7547872633486,
+        "y": 336.1655000951631
+      },
+      "zoom": 2.6041666666666665,
+      "view": {
+        "groundDepth": 8,
+        "accentDepth": 250,
+        "turret": null,
+        "threatDepth": 300,
+        "player": {
+          "texture": "occult-actors",
+          "frame": "player/east/move",
+          "x": 1423.333009570878,
+          "y": 248.91467731405908
+        }
+      },
+      "skill": {
+        "tick": 89,
+        "pose": null,
+        "cues": [],
+        "muzzle": null,
+        "paths": [],
+        "sources": {
+          "field": null,
+          "totem": null
+        },
+        "flashes": [],
+        "previews": []
+      },
+      "count": 41,
+      "hits": []
+    },
+    {
+      "name": "A3-moved-hit",
+      "tick": 55,
+      "p": {
+        "x": 1408,
+        "y": 353.3333333333332
+      },
+      "center": {
+        "x": 1425.1186975966157,
+        "y": 338.7702964659782
+      },
+      "zoom": 2.6041666666666665,
+      "view": {
+        "groundDepth": 8,
+        "accentDepth": 250,
+        "turret": null,
+        "threatDepth": 300,
+        "player": {
+          "texture": "dungeon-p3-skills",
+          "frame": "player/east/pulse",
+          "x": 1408,
+          "y": 261.9999999999999
+        }
+      },
+      "skill": {
+        "tick": 55,
+        "pose": {
+          "id": "A3",
+          "cast": 1,
+          "stage": "commit",
+          "angle": 6.50740562853856e-8
+        },
+        "cues": [
+          {
+            "kind": "pulse",
+            "center": {
+              "x": 1408,
+              "y": 353.3333333333332
+            },
+            "radius": 102.4
+          }
+        ],
+        "muzzle": null,
+        "paths": [],
+        "sources": {
+          "field": null,
+          "totem": null
+        },
+        "flashes": [
+          {
+            "family": "[\"p1-session-1\",1,0,false]",
+            "target": 7,
+            "point": {
+              "x": 1408,
+              "y": 401.99
+            },
+            "radius": 14,
+            "until": 58
+          },
+          {
+            "family": "[\"p1-session-1\",1,0,false]",
+            "target": 13,
+            "point": {
+              "x": 1459.9615242270663,
+              "y": 431.99
+            },
+            "radius": 14,
+            "until": 58
+          },
+          {
+            "family": "[\"p1-session-1\",1,0,false]",
+            "target": 16,
+            "point": {
+              "x": 1433.9807621135333,
+              "y": 446.99
+            },
+            "radius": 14,
+            "until": 58
+          },
+          {
+            "family": "[\"p1-session-1\",1,0,false]",
+            "target": 25,
+            "point": {
+              "x": 1433.9807621135333,
+              "y": 416.99
+            },
+            "radius": 14,
+            "until": 58
+          },
+          {
+            "family": "[\"p1-session-1\",1,0,false]",
+            "target": 28,
+            "point": {
+              "x": 1459.9615242270663,
+              "y": 401.99
+            },
+            "radius": 14,
+            "until": 58
+          },
+          {
+            "family": "[\"p1-session-1\",1,0,false]",
+            "target": 29,
+            "point": {
+              "x": 1356.0384757729337,
+              "y": 431.99
+            },
+            "radius": 14,
+            "until": 58
+          },
+          {
+            "family": "[\"p1-session-1\",1,0,false]",
+            "target": 30,
+            "point": {
+              "x": 1485.9422863405994,
+              "y": 416.99
+            },
+            "radius": 14,
+            "until": 58
+          },
+          {
+            "family": "[\"p1-session-1\",1,0,false]",
+            "target": 37,
+            "point": {
+              "x": 1382.0192378864667,
+              "y": 446.99
+            },
+            "radius": 14,
+            "until": 58
+          },
+          {
+            "family": "[\"p1-session-1\",1,0,false]",
+            "target": 40,
+            "point": {
+              "x": 1408,
+              "y": 431.99
+            },
+            "radius": 14,
+            "until": 58
+          }
+        ],
+        "previews": []
+      },
+      "count": 41,
+      "hits": [
+        {
+          "tick": 55,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 0,
+          "family": "[\"p1-session-1\",1,0,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A3",
+          "target": 7,
+          "echo": false,
+          "hop": 0,
+          "offered": 60,
+          "damage": 60,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 940
+        },
+        {
+          "tick": 55,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 0,
+          "family": "[\"p1-session-1\",1,0,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A3",
+          "target": 13,
+          "echo": false,
+          "hop": 0,
+          "offered": 60,
+          "damage": 60,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 940
+        },
+        {
+          "tick": 55,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 0,
+          "family": "[\"p1-session-1\",1,0,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A3",
+          "target": 16,
+          "echo": false,
+          "hop": 0,
+          "offered": 60,
+          "damage": 60,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 940
+        },
+        {
+          "tick": 55,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 0,
+          "family": "[\"p1-session-1\",1,0,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A3",
+          "target": 25,
+          "echo": false,
+          "hop": 0,
+          "offered": 60,
+          "damage": 60,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 940
+        },
+        {
+          "tick": 55,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 0,
+          "family": "[\"p1-session-1\",1,0,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A3",
+          "target": 28,
+          "echo": false,
+          "hop": 0,
+          "offered": 60,
+          "damage": 60,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 940
+        },
+        {
+          "tick": 55,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 0,
+          "family": "[\"p1-session-1\",1,0,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A3",
+          "target": 29,
+          "echo": false,
+          "hop": 0,
+          "offered": 60,
+          "damage": 60,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 940
+        },
+        {
+          "tick": 55,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 0,
+          "family": "[\"p1-session-1\",1,0,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A3",
+          "target": 30,
+          "echo": false,
+          "hop": 0,
+          "offered": 60,
+          "damage": 60,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 940
+        },
+        {
+          "tick": 55,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 0,
+          "family": "[\"p1-session-1\",1,0,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A3",
+          "target": 37,
+          "echo": false,
+          "hop": 0,
+          "offered": 60,
+          "damage": 60,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 940
+        },
+        {
+          "tick": 55,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 0,
+          "family": "[\"p1-session-1\",1,0,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A3",
+          "target": 40,
+          "echo": false,
+          "hop": 0,
+          "offered": 60,
+          "damage": 60,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 940
+        }
+      ]
+    },
+    {
+      "name": "A4-gate-hit-tick",
+      "tick": 30,
+      "p": {
+        "x": 1344,
+        "y": 5184
+      },
+      "center": {
+        "x": 1344,
+        "y": 5161.054486406962
+      },
+      "zoom": 2.6041666666666665,
+      "view": {
+        "groundDepth": 8,
+        "accentDepth": 250,
+        "turret": null,
+        "threatDepth": 300,
+        "player": {
+          "texture": "dungeon-p3-skills",
+          "frame": "player/north/channel",
+          "x": 1344,
+          "y": 3885
+        }
+      },
+      "skill": {
+        "tick": 30,
+        "pose": {
+          "id": "A4",
+          "cast": 1,
+          "stage": "channel",
+          "angle": -1.5707963267948966
+        },
+        "cues": [
+          {
+            "kind": "beam",
+            "from": {
+              "x": 1344,
+              "y": 5184
+            },
+            "to": {
+              "x": 1344,
+              "y": 5152.01
+            },
+            "width": 22.4,
+            "hit": true
+          }
+        ],
+        "muzzle": null,
+        "paths": [],
+        "sources": {
+          "field": null,
+          "totem": null
+        },
+        "flashes": [],
+        "previews": []
+      },
+      "count": 0,
+      "hits": []
+    },
+    {
+      "name": "A4-release",
+      "tick": 32,
+      "p": {
+        "x": 1344,
+        "y": 5184
+      },
+      "center": {
+        "x": 1344,
+        "y": 5168.873385158652
+      },
+      "zoom": 2.6041666666666665,
+      "view": {
+        "groundDepth": 8,
+        "accentDepth": 250,
+        "turret": null,
+        "threatDepth": 300,
+        "player": {
+          "texture": "occult-actors",
+          "frame": "player/north/idle",
+          "x": 1344,
+          "y": 3885
+        }
+      },
+      "skill": {
+        "tick": 32,
+        "pose": null,
+        "cues": [],
+        "muzzle": null,
+        "paths": [],
+        "sources": {
+          "field": null,
+          "totem": null
+        },
+        "flashes": [],
+        "previews": []
+      },
+      "count": 0,
+      "hits": []
+    },
+    {
+      "name": "A6-M320-preview",
+      "tick": 51,
+      "p": {
+        "x": 1408,
+        "y": 335.99999999999994
+      },
+      "center": {
+        "x": 1408,
+        "y": 323.6672028051487
+      },
+      "zoom": 0.625,
+      "view": {
+        "groundDepth": 8,
+        "accentDepth": 250,
+        "turret": null,
+        "threatDepth": 300,
+        "player": {
+          "texture": "occult-actors",
+          "frame": "player/south/idle",
+          "x": 1408,
+          "y": 248.99999999999994
+        }
+      },
+      "skill": {
+        "tick": 51,
+        "pose": null,
+        "cues": [],
+        "muzzle": null,
+        "paths": [],
+        "sources": {
+          "field": null,
+          "totem": null
+        },
+        "flashes": [],
+        "previews": [
+          {
+            "id": "A6",
+            "radius": 112,
+            "point": {
+              "x": 1485.999988902699,
+              "y": 335.99999999999994
+            },
+            "valid": true
+          }
+        ]
+      },
+      "count": 126,
+      "hits": []
+    },
+    {
+      "name": "A6-M320-commit",
+      "tick": 64,
+      "p": {
+        "x": 1408,
+        "y": 335.99999999999994
+      },
+      "center": {
+        "x": 1408,
+        "y": 335.17804627488385
+      },
+      "zoom": 0.625,
+      "view": {
+        "groundDepth": 8,
+        "accentDepth": 250,
+        "turret": null,
+        "threatDepth": 300,
+        "player": {
+          "texture": "dungeon-p3-skills",
+          "frame": "player/east/deploy",
+          "x": 1408,
+          "y": 248.99999999999994
+        }
+      },
+      "skill": {
+        "tick": 64,
+        "pose": {
+          "id": "A6",
+          "cast": 1,
+          "stage": "commit",
+          "angle": 0
+        },
+        "cues": [
+          {
+            "kind": "field",
+            "phase": "active",
+            "center": {
+              "x": 1485.999988902699,
+              "y": 335.99999999999994
+            },
+            "radius": 112
+          }
+        ],
+        "muzzle": null,
+        "paths": [],
+        "sources": {
+          "field": {
+            "cast": 1,
+            "center": {
+              "x": 1485.999988902699,
+              "y": 335.99999999999994
+            },
+            "zone": "dungeon",
+            "radius": 112,
+            "expiresAt": 304,
+            "next": 94
+          },
+          "totem": null
+        },
+        "flashes": [],
+        "previews": []
+      },
+      "count": 129,
+      "hits": []
+    },
+    {
+      "name": "A6-M320-pulse",
+      "tick": 94,
+      "p": {
+        "x": 1408,
+        "y": 335.99999999999994
+      },
+      "center": {
+        "x": 1408,
+        "y": 335.99841325603154
+      },
+      "zoom": 0.625,
+      "view": {
+        "groundDepth": 8,
+        "accentDepth": 250,
+        "turret": null,
+        "threatDepth": 300,
+        "player": {
+          "texture": "occult-actors",
+          "frame": "player/south/idle",
+          "x": 1408,
+          "y": 248.99999999999994
+        }
+      },
+      "skill": {
+        "tick": 94,
+        "pose": null,
+        "cues": [
+          {
+            "kind": "field",
+            "phase": "pulse",
+            "center": {
+              "x": 1485.999988902699,
+              "y": 335.99999999999994
+            },
+            "radius": 112
+          }
+        ],
+        "muzzle": null,
+        "paths": [],
+        "sources": {
+          "field": {
+            "cast": 1,
+            "center": {
+              "x": 1485.999988902699,
+              "y": 335.99999999999994
+            },
+            "zone": "dungeon",
+            "radius": 112,
+            "expiresAt": 304,
+            "next": 124
+          },
+          "totem": null
+        },
+        "flashes": [
+          {
+            "family": "[\"p1-session-1\",1,1,false]",
+            "target": 7,
+            "point": {
+              "x": 1408,
+              "y": 401.99
+            },
+            "radius": 14,
+            "until": 97
+          },
+          {
+            "family": "[\"p1-session-1\",1,1,false]",
+            "target": 13,
+            "point": {
+              "x": 1459.9615242270663,
+              "y": 431.99
+            },
+            "radius": 14,
+            "until": 97
+          },
+          {
+            "family": "[\"p1-session-1\",1,1,false]",
+            "target": 14,
+            "point": {
+              "x": 1511.9230484541326,
+              "y": 401.99
+            },
+            "radius": 14,
+            "until": 97
+          },
+          {
+            "family": "[\"p1-session-1\",1,1,false]",
+            "target": 23,
+            "point": {
+              "x": 1485.9422863405994,
+              "y": 446.99
+            },
+            "radius": 14,
+            "until": 97
+          },
+          {
+            "family": "[\"p1-session-1\",1,1,false]",
+            "target": 25,
+            "point": {
+              "x": 1433.9807621135333,
+              "y": 416.99
+            },
+            "radius": 14,
+            "until": 97
+          },
+          {
+            "family": "[\"p1-session-1\",1,1,false]",
+            "target": 28,
+            "point": {
+              "x": 1459.9615242270663,
+              "y": 401.99
+            },
+            "radius": 14,
+            "until": 97
+          },
+          {
+            "family": "[\"p1-session-1\",1,1,false]",
+            "target": 30,
+            "point": {
+              "x": 1485.9422863405994,
+              "y": 416.99
+            },
+            "radius": 14,
+            "until": 97
+          }
+        ],
+        "previews": []
+      },
+      "count": 129,
+      "hits": [
+        {
+          "tick": 94,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 1,
+          "family": "[\"p1-session-1\",1,1,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A6",
+          "target": 7,
+          "echo": false,
+          "hop": 0,
+          "offered": 8,
+          "damage": 8,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 992
+        },
+        {
+          "tick": 94,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 1,
+          "family": "[\"p1-session-1\",1,1,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A6",
+          "target": 13,
+          "echo": false,
+          "hop": 0,
+          "offered": 8,
+          "damage": 8,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 992
+        },
+        {
+          "tick": 94,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 1,
+          "family": "[\"p1-session-1\",1,1,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A6",
+          "target": 14,
+          "echo": false,
+          "hop": 0,
+          "offered": 8,
+          "damage": 8,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 992
+        },
+        {
+          "tick": 94,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 1,
+          "family": "[\"p1-session-1\",1,1,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A6",
+          "target": 23,
+          "echo": false,
+          "hop": 0,
+          "offered": 8,
+          "damage": 8,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 992
+        },
+        {
+          "tick": 94,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 1,
+          "family": "[\"p1-session-1\",1,1,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A6",
+          "target": 25,
+          "echo": false,
+          "hop": 0,
+          "offered": 8,
+          "damage": 8,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 992
+        },
+        {
+          "tick": 94,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 1,
+          "family": "[\"p1-session-1\",1,1,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A6",
+          "target": 28,
+          "echo": false,
+          "hop": 0,
+          "offered": 8,
+          "damage": 8,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 992
+        },
+        {
+          "tick": 94,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 1,
+          "family": "[\"p1-session-1\",1,1,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A6",
+          "target": 30,
+          "echo": false,
+          "hop": 0,
+          "offered": 8,
+          "damage": 8,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 992
+        }
+      ]
+    },
+    {
+      "name": "A8-L844-preview",
+      "tick": 49,
+      "p": {
+        "x": 1408,
+        "y": 335.99999999999994
+      },
+      "center": {
+        "x": 1408,
+        "y": 323.66710332273885
+      },
+      "zoom": 1.015625,
+      "view": {
+        "groundDepth": 8,
+        "accentDepth": 250,
+        "turret": null,
+        "threatDepth": 300,
+        "player": {
+          "texture": "occult-actors",
+          "frame": "player/south/idle",
+          "x": 1408,
+          "y": 248.99999999999994
+        }
+      },
+      "skill": {
+        "tick": 49,
+        "pose": null,
+        "cues": [],
+        "muzzle": null,
+        "paths": [],
+        "sources": {
+          "field": null,
+          "totem": null
+        },
+        "flashes": [],
+        "previews": [
+          {
+            "id": "A8",
+            "radius": 0,
+            "point": {
+              "x": 1486.0000443892045,
+              "y": 335.99999999999994
+            },
+            "valid": true
+          }
+        ]
+      },
+      "count": 41,
+      "hits": []
+    },
+    {
+      "name": "A8-L844-commit",
+      "tick": 65,
+      "p": {
+        "x": 1408,
+        "y": 335.99999999999994
+      },
+      "center": {
+        "x": 1408,
+        "y": 335.560036325983
+      },
+      "zoom": 1.015625,
+      "view": {
+        "groundDepth": 8,
+        "accentDepth": 250,
+        "turret": {
+          "cast": 1,
+          "frame": "turret/0",
+          "x": 1486.0000443892045,
+          "y": 251.99999999999994
+        },
+        "threatDepth": 300,
+        "player": {
+          "texture": "dungeon-p3-skills",
+          "frame": "player/east/deploy",
+          "x": 1408,
+          "y": 248.99999999999994
+        }
+      },
+      "skill": {
+        "tick": 65,
+        "pose": {
+          "id": "A8",
+          "cast": 1,
+          "stage": "commit",
+          "angle": 0
+        },
+        "cues": [],
+        "muzzle": null,
+        "paths": [],
+        "sources": {
+          "field": null,
+          "totem": {
+            "cast": 1,
+            "center": {
+              "x": 1486.0000443892045,
+              "y": 335.99999999999994
+            },
+            "zone": "dungeon",
+            "direction": null,
+            "expiresAt": 365,
+            "next": 95
+          }
+        },
+        "flashes": [],
+        "previews": []
+      },
+      "count": 41,
+      "hits": []
+    },
+    {
+      "name": "A8-L844-shot",
+      "tick": 96,
+      "p": {
+        "x": 1408,
+        "y": 335.99999999999994
+      },
+      "center": {
+        "x": 1408,
+        "y": 335.99931039835127
+      },
+      "zoom": 1.015625,
+      "view": {
+        "groundDepth": 8,
+        "accentDepth": 250,
+        "turret": {
+          "cast": 1,
+          "frame": "turret/3",
+          "x": 1486.0000443892045,
+          "y": 251.99999999999994
+        },
+        "threatDepth": 300,
+        "player": {
+          "texture": "occult-actors",
+          "frame": "player/south/idle",
+          "x": 1408,
+          "y": 248.99999999999994
+        }
+      },
+      "skill": {
+        "tick": 96,
+        "pose": null,
+        "cues": [],
+        "muzzle": null,
+        "paths": [
+          {
+            "family": "[\"p1-session-1\",1,1,false]",
+            "source": "A8",
+            "projectile": 0,
+            "from": {
+              "x": 1486.0000443892045,
+              "y": 335.99999999999994
+            },
+            "to": {
+              "x": 1488.3400914186225,
+              "y": 341.95685990267623
+            }
+          }
+        ],
+        "sources": {
+          "field": null,
+          "totem": {
+            "cast": 1,
+            "center": {
+              "x": 1486.0000443892045,
+              "y": 335.99999999999994
+            },
+            "zone": "dungeon",
+            "direction": {
+              "x": 0.36563234834654124,
+              "y": 0.9307593597931709
+            },
+            "expiresAt": 365,
+            "next": 125
+          }
+        },
+        "flashes": [],
+        "previews": []
+      },
+      "count": 41,
+      "hits": []
+    },
+    {
+      "name": "A5-M390-preview",
+      "tick": 50,
+      "p": {
+        "x": 1408,
+        "y": 335.99999999999994
+      },
+      "center": {
+        "x": 1408,
+        "y": 323.667014962551
+      },
+      "zoom": 0.76171875,
+      "view": {
+        "groundDepth": 8,
+        "accentDepth": 250,
+        "turret": null,
+        "threatDepth": 300,
+        "player": {
+          "texture": "occult-actors",
+          "frame": "player/south/idle",
+          "x": 1408,
+          "y": 248.99999999999994
+        }
+      },
+      "skill": {
+        "tick": 50,
+        "pose": null,
+        "cues": [],
+        "muzzle": null,
+        "paths": [],
+        "sources": {
+          "field": null,
+          "totem": null
+        },
+        "flashes": [],
+        "previews": [
+          {
+            "id": "A5",
+            "radius": 96,
+            "point": {
+              "x": 1521.9356458586772,
+              "y": 362.1101177259799
+            },
+            "valid": true
+          }
+        ]
+      },
+      "count": 120,
+      "hits": []
+    },
+    {
+      "name": "A5-M390-commit",
+      "tick": 66,
+      "p": {
+        "x": 1408,
+        "y": 335.99999999999994
+      },
+      "center": {
+        "x": 1408,
+        "y": 335.56003317382226
+      },
+      "zoom": 0.76171875,
+      "view": {
+        "groundDepth": 8,
+        "accentDepth": 250,
+        "turret": null,
+        "threatDepth": 300,
+        "player": {
+          "texture": "dungeon-p3-skills",
+          "frame": "player/east/cast",
+          "x": 1408,
+          "y": 248.99999999999994
+        }
+      },
+      "skill": {
+        "tick": 66,
+        "pose": {
+          "id": "A5",
+          "cast": 1,
+          "stage": "commit",
+          "angle": 0.2252756580428779
+        },
+        "cues": [
+          {
+            "kind": "blast",
+            "preview": false,
+            "center": {
+              "x": 1521.9356458586772,
+              "y": 362.1101177259799
+            },
+            "radius": 96
+          }
+        ],
+        "muzzle": null,
+        "paths": [],
+        "sources": {
+          "field": null,
+          "totem": null
+        },
+        "flashes": [
+          {
+            "family": "[\"p1-session-1\",1,0,false]",
+            "target": 13,
+            "point": {
+              "x": 1459.9615242270663,
+              "y": 431.99
+            },
+            "radius": 14,
+            "until": 69
+          },
+          {
+            "family": "[\"p1-session-1\",1,0,false]",
+            "target": 14,
+            "point": {
+              "x": 1511.9230484541326,
+              "y": 401.99
+            },
+            "radius": 14,
+            "until": 69
+          },
+          {
+            "family": "[\"p1-session-1\",1,0,false]",
+            "target": 23,
+            "point": {
+              "x": 1485.9422863405994,
+              "y": 446.99
+            },
+            "radius": 14,
+            "until": 69
+          },
+          {
+            "family": "[\"p1-session-1\",1,0,false]",
+            "target": 28,
+            "point": {
+              "x": 1459.9615242270663,
+              "y": 401.99
+            },
+            "radius": 14,
+            "until": 69
+          },
+          {
+            "family": "[\"p1-session-1\",1,0,false]",
+            "target": 30,
+            "point": {
+              "x": 1485.9422863405994,
+              "y": 416.99
+            },
+            "radius": 14,
+            "until": 69
+          },
+          {
+            "family": "[\"p1-session-1\",1,0,false]",
+            "target": 36,
+            "point": {
+              "x": 1537.903810567666,
+              "y": 446.99
+            },
+            "radius": 14,
+            "until": 69
+          }
+        ],
+        "previews": []
+      },
+      "count": 121,
+      "hits": [
+        {
+          "tick": 66,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 0,
+          "family": "[\"p1-session-1\",1,0,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A5",
+          "target": 13,
+          "echo": false,
+          "hop": 0,
+          "offered": 240,
+          "damage": 240,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 760
+        },
+        {
+          "tick": 66,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 0,
+          "family": "[\"p1-session-1\",1,0,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A5",
+          "target": 14,
+          "echo": false,
+          "hop": 0,
+          "offered": 240,
+          "damage": 240,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 760
+        },
+        {
+          "tick": 66,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 0,
+          "family": "[\"p1-session-1\",1,0,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A5",
+          "target": 23,
+          "echo": false,
+          "hop": 0,
+          "offered": 240,
+          "damage": 240,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 760
+        },
+        {
+          "tick": 66,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 0,
+          "family": "[\"p1-session-1\",1,0,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A5",
+          "target": 28,
+          "echo": false,
+          "hop": 0,
+          "offered": 240,
+          "damage": 240,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 760
+        },
+        {
+          "tick": 66,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 0,
+          "family": "[\"p1-session-1\",1,0,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A5",
+          "target": 30,
+          "echo": false,
+          "hop": 0,
+          "offered": 240,
+          "damage": 240,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 760
+        },
+        {
+          "tick": 66,
+          "fraction": 1,
+          "cast": 1,
+          "emission": 0,
+          "family": "[\"p1-session-1\",1,0,false]",
+          "projectile": null,
+          "owner": -1,
+          "source": "A5",
+          "target": 36,
+          "echo": false,
+          "hop": 0,
+          "offered": 240,
+          "damage": 240,
+          "absorbed": 0,
+          "hpBefore": 1000,
+          "hpAfter": 760
+        }
+      ]
+    },
+    {
+      "name": "A7-ward",
+      "tick": 51,
+      "p": {
+        "x": 1408,
+        "y": 335.99999999999994
+      },
+      "center": {
+        "x": 1408,
+        "y": 325.9866302432741
+      },
+      "zoom": 2.6041666666666665,
+      "view": {
+        "groundDepth": 8,
+        "accentDepth": 250,
+        "turret": null,
+        "threatDepth": 300,
+        "player": {
+          "texture": "occult-actors",
+          "frame": "player/south/recovery",
+          "x": 1408,
+          "y": 248.99999999999994
+        }
+      },
+      "skill": {
+        "tick": 51,
+        "pose": {
+          "id": "A7",
+          "cast": 1,
+          "stage": "commit",
+          "angle": 1.5707963267948966
+        },
+        "cues": [
+          {
+            "kind": "ward",
+            "center": {
+              "x": 1408,
+              "y": 335.99999999999994
+            }
+          }
+        ],
+        "muzzle": null,
+        "paths": [],
+        "sources": {
+          "field": null,
+          "totem": null
+        },
+        "flashes": [],
+        "previews": []
+      },
+      "count": 41,
+      "hits": []
+    },
+    {
+      "name": "A2-muzzle",
+      "tick": 52,
+      "p": {
+        "x": 1408,
+        "y": 335.99999999999994
+      },
+      "center": {
+        "x": 1421.554225823801,
+        "y": 329.9583332063488
+      },
+      "zoom": 2.6041666666666665,
+      "view": {
+        "groundDepth": 8,
+        "accentDepth": 250,
+        "turret": null,
+        "threatDepth": 300,
+        "player": {
+          "texture": "occult-actors",
+          "frame": "player/east/shoot",
+          "x": 1408,
+          "y": 248.99999999999994
+        }
+      },
+      "skill": {
+        "tick": 52,
+        "pose": {
+          "id": "A2",
+          "cast": 1,
+          "stage": "commit",
+          "angle": 1.2399685940522457e-7
+        },
+        "cues": [],
+        "muzzle": {
+          "x": 1408,
+          "y": 335.99999999999994
+        },
+        "paths": [],
+        "sources": {
+          "field": null,
+          "totem": null
+        },
+        "flashes": [],
+        "previews": []
+      },
+      "count": 41,
+      "hits": []
+    },
+    {
+      "name": "A2-projectile",
+      "tick": 53,
+      "p": {
+        "x": 1408,
+        "y": 335.99999999999994
+      },
+      "center": {
+        "x": 1423.5041213894194,
+        "y": 331.4569817405603
+      },
+      "zoom": 2.6041666666666665,
+      "view": {
+        "groundDepth": 8,
+        "accentDepth": 250,
+        "turret": null,
+        "threatDepth": 300,
+        "player": {
+          "texture": "occult-actors",
+          "frame": "player/east/shoot",
+          "x": 1408,
+          "y": 248.99999999999994
+        }
+      },
+      "skill": {
+        "tick": 53,
+        "pose": {
+          "id": "A2",
+          "cast": 1,
+          "stage": "commit",
+          "angle": 1.2399685940522457e-7
+        },
+        "cues": [],
+        "muzzle": {
+          "x": 1408,
+          "y": 335.99999999999994
+        },
+        "paths": [
+          {
+            "family": "[\"p1-session-1\",1,0,false]",
+            "source": "A2",
+            "projectile": 0,
+            "from": {
+              "x": 1408,
+              "y": 335.99999999999994
+            },
+            "to": {
+              "x": 1414.3999999999999,
+              "y": 336.00000079357983
+            }
+          }
+        ],
+        "sources": {
+          "field": null,
+          "totem": null
+        },
+        "flashes": [],
+        "previews": []
+      },
+      "count": 41,
+      "hits": []
+    },
+    {
+      "name": "P1 isolated",
+      "skillsLoaded": false,
+      "p3ActionsLoaded": false
+    }
+  ],
+  "errors": []
+}

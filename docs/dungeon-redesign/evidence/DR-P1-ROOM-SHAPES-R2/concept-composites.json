@@ -1,0 +1,62 @@
+[
+  {
+    "id": "M390",
+    "art": "hall",
+    "play": {
+      "x": 8,
+      "y": 196,
+      "width": 374,
+      "height": 488
+    },
+    "zoom": 0.73046875,
+    "doorPixelEstimate": 118,
+    "openingScreenPx": 140.25,
+    "source": "ImageGen placed within an actual P1 UI frame. Original atlas Hero at C2 scale. Aperture calibration approximate, geometry comes from the separate layout evidence.",
+    "file": "M390-hall-composite-concept.png"
+  },
+  {
+    "id": "M320",
+    "art": "hall",
+    "play": {
+      "x": 8,
+      "y": 196,
+      "width": 304,
+      "height": 364
+    },
+    "zoom": 0.59375,
+    "doorPixelEstimate": 118,
+    "openingScreenPx": 114,
+    "source": "ImageGen placed within an actual P1 UI frame. Original atlas Hero at C2 scale. Aperture calibration approximate, geometry comes from the separate layout evidence.",
+    "file": "M320-hall-composite-concept.png"
+  },
+  {
+    "id": "L844",
+    "art": "boss",
+    "play": {
+      "x": 144,
+      "y": 60,
+      "width": 556,
+      "height": 322
+    },
+    "zoom": 0.8385416666666666,
+    "doorPixelEstimate": 275,
+    "openingScreenPx": 161,
+    "source": "ImageGen placed within an actual P1 UI frame. Original atlas Hero at C2 scale. Aperture calibration approximate, geometry comes from the separate layout evidence.",
+    "file": "L844-boss-composite-concept.png"
+  },
+  {
+    "id": "D1440",
+    "art": "boss",
+    "play": {
+      "x": 24,
+      "y": 196,
+      "width": 1392,
+      "height": 732
+    },
+    "zoom": 1.90625,
+    "doorPixelEstimate": 275,
+    "openingScreenPx": 366,
+    "source": "ImageGen placed within an actual P1 UI frame. Original atlas Hero at C2 scale. Aperture calibration approximate, geometry comes from the separate layout evidence.",
+    "file": "D1440-boss-composite-concept.png"
+  }
+]

@@ -1,0 +1,230 @@
+{
+  "results": [
+    {
+      "key": "M320",
+      "w": 320,
+      "h": 720,
+      "touch": true,
+      "samples": [
+        {
+          "id": "A1",
+          "time": 0.1,
+          "pixels": 1386,
+          "changed": true
+        },
+        {
+          "id": "A2",
+          "time": 0.225,
+          "pixels": 241,
+          "changed": true
+        },
+        {
+          "id": "A3",
+          "time": 0.17,
+          "pixels": 5794,
+          "changed": true
+        },
+        {
+          "id": "A4",
+          "time": 0.218,
+          "pixels": 1323,
+          "changed": true
+        },
+        {
+          "id": "A5",
+          "time": 0.13,
+          "pixels": 4808,
+          "changed": true
+        },
+        {
+          "id": "A6",
+          "time": 0.63,
+          "pixels": 8217,
+          "changed": true
+        },
+        {
+          "id": "A7",
+          "time": 0.22,
+          "pixels": 1316,
+          "changed": true
+        },
+        {
+          "id": "A8",
+          "time": 0.56,
+          "pixels": 378,
+          "changed": true
+        }
+      ]
+    },
+    {
+      "key": "M390",
+      "w": 390,
+      "h": 844,
+      "touch": true,
+      "samples": [
+        {
+          "id": "A1",
+          "time": 0.1,
+          "pixels": 2037,
+          "changed": true
+        },
+        {
+          "id": "A2",
+          "time": 0.225,
+          "pixels": 361,
+          "changed": true
+        },
+        {
+          "id": "A3",
+          "time": 0.17,
+          "pixels": 8560,
+          "changed": true
+        },
+        {
+          "id": "A4",
+          "time": 0.218,
+          "pixels": 2035,
+          "changed": true
+        },
+        {
+          "id": "A5",
+          "time": 0.13,
+          "pixels": 7128,
+          "changed": true
+        },
+        {
+          "id": "A6",
+          "time": 0.63,
+          "pixels": 12204,
+          "changed": true
+        },
+        {
+          "id": "A7",
+          "time": 0.22,
+          "pixels": 1928,
+          "changed": true
+        },
+        {
+          "id": "A8",
+          "time": 0.56,
+          "pixels": 563,
+          "changed": true
+        }
+      ]
+    },
+    {
+      "key": "L844",
+      "w": 844,
+      "h": 390,
+      "touch": true,
+      "samples": [
+        {
+          "id": "A1",
+          "time": 0.1,
+          "pixels": 3593,
+          "changed": true
+        },
+        {
+          "id": "A2",
+          "time": 0.225,
+          "pixels": 640,
+          "changed": true
+        },
+        {
+          "id": "A3",
+          "time": 0.17,
+          "pixels": 15114,
+          "changed": true
+        },
+        {
+          "id": "A4",
+          "time": 0.218,
+          "pixels": 3490,
+          "changed": true
+        },
+        {
+          "id": "A5",
+          "time": 0.13,
+          "pixels": 12672,
+          "changed": true
+        },
+        {
+          "id": "A6",
+          "time": 0.63,
+          "pixels": 21680,
+          "changed": true
+        },
+        {
+          "id": "A7",
+          "time": 0.22,
+          "pixels": 3393,
+          "changed": true
+        },
+        {
+          "id": "A8",
+          "time": 0.56,
+          "pixels": 1010,
+          "changed": true
+        }
+      ]
+    },
+    {
+      "key": "D1440",
+      "w": 1440,
+      "h": 1000,
+      "touch": false,
+      "samples": [
+        {
+          "id": "A1",
+          "time": 0.1,
+          "pixels": 23238,
+          "changed": true
+        },
+        {
+          "id": "A2",
+          "time": 0.225,
+          "pixels": 4211,
+          "changed": true
+        },
+        {
+          "id": "A3",
+          "time": 0.17,
+          "pixels": 97944,
+          "changed": true
+        },
+        {
+          "id": "A4",
+          "time": 0.218,
+          "pixels": 22582,
+          "changed": true
+        },
+        {
+          "id": "A5",
+          "time": 0.13,
+          "pixels": 83222,
+          "changed": true
+        },
+        {
+          "id": "A6",
+          "time": 0.63,
+          "pixels": 141959,
+          "changed": true
+        },
+        {
+          "id": "A7",
+          "time": 0.22,
+          "pixels": 21856,
+          "changed": true
+        },
+        {
+          "id": "A8",
+          "time": 0.56,
+          "pixels": 6574,
+          "changed": true
+        }
+      ]
+    }
+  ],
+  "cornerPass": 8,
+  "errors": []
+}

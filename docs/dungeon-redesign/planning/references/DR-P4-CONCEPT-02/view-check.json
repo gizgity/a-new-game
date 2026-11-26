@@ -1,0 +1,512 @@
+{
+  "browser": "Chrome/157.0.8103.81",
+  "method": "Headless Chrome at authored canvas size, concept composite",
+  "playbackTick": 18,
+  "captured": {
+    "M390-seals-10": {
+      "id": "M390",
+      "kind": "seals",
+      "tick": 10,
+      "phase": "Báo ấn 1",
+      "size": [
+        390,
+        844
+      ],
+      "adds": 5,
+      "journey": 15,
+      "clipped": null,
+      "file": "stills/M390-seals-10.webp",
+      "gray": false
+    },
+    "M390-seals-44": {
+      "id": "M390",
+      "kind": "seals",
+      "tick": 44,
+      "phase": "Báo ấn 1",
+      "size": [
+        390,
+        844
+      ],
+      "adds": 5,
+      "journey": 15,
+      "clipped": null,
+      "file": "stills/M390-seals-44.webp",
+      "gray": false
+    },
+    "M390-seals-51": {
+      "id": "M390",
+      "kind": "seals",
+      "tick": 51,
+      "phase": "Nổ ấn 1",
+      "size": [
+        390,
+        844
+      ],
+      "adds": 5,
+      "journey": 15,
+      "clipped": null,
+      "file": "stills/M390-seals-51.webp",
+      "gray": false
+    },
+    "M390-seals-55": {
+      "id": "M390",
+      "kind": "seals",
+      "tick": 55,
+      "phase": "Báo ấn 2",
+      "size": [
+        390,
+        844
+      ],
+      "adds": 5,
+      "journey": 15,
+      "clipped": null,
+      "file": "stills/M390-seals-55.webp",
+      "gray": false
+    },
+    "M390-seals-69": {
+      "id": "M390",
+      "kind": "seals",
+      "tick": 69,
+      "phase": "Nổ ấn 2",
+      "size": [
+        390,
+        844
+      ],
+      "adds": 5,
+      "journey": 15,
+      "clipped": null,
+      "file": "stills/M390-seals-69.webp",
+      "gray": false
+    },
+    "M390-seals-87": {
+      "id": "M390",
+      "kind": "seals",
+      "tick": 87,
+      "phase": "Nổ ấn 3",
+      "size": [
+        390,
+        844
+      ],
+      "adds": 5,
+      "journey": 15,
+      "clipped": null,
+      "file": "stills/M390-seals-87.webp",
+      "gray": false
+    },
+    "M390-seals-103": {
+      "id": "M390",
+      "kind": "seals",
+      "tick": 103,
+      "phase": "Hồi đòn",
+      "size": [
+        390,
+        844
+      ],
+      "adds": 5,
+      "journey": 15,
+      "clipped": null,
+      "file": "stills/M390-seals-103.webp",
+      "gray": false
+    },
+    "M390-ring-12": {
+      "id": "M390",
+      "kind": "ring",
+      "tick": 12,
+      "phase": "Báo đòn",
+      "size": [
+        390,
+        844
+      ],
+      "adds": 5,
+      "journey": 6,
+      "clipped": null,
+      "file": "stills/M390-ring-12.webp",
+      "gray": false
+    },
+    "M390-ring-59": {
+      "id": "M390",
+      "kind": "ring",
+      "tick": 59,
+      "phase": "Báo đòn",
+      "size": [
+        390,
+        844
+      ],
+      "adds": 5,
+      "journey": 6,
+      "clipped": null,
+      "file": "stills/M390-ring-59.webp",
+      "gray": false
+    },
+    "M390-ring-68": {
+      "id": "M390",
+      "kind": "ring",
+      "tick": 68,
+      "phase": "Đang gây nguy hiểm",
+      "size": [
+        390,
+        844
+      ],
+      "adds": 5,
+      "journey": 6,
+      "clipped": null,
+      "file": "stills/M390-ring-68.webp",
+      "gray": false
+    },
+    "M390-ring-80": {
+      "id": "M390",
+      "kind": "ring",
+      "tick": 80,
+      "phase": "Hồi đòn",
+      "size": [
+        390,
+        844
+      ],
+      "adds": 5,
+      "journey": 6,
+      "clipped": null,
+      "file": "stills/M390-ring-80.webp",
+      "gray": false
+    },
+    "M390-cross-12": {
+      "id": "M390",
+      "kind": "cross",
+      "tick": 12,
+      "phase": "Báo đòn",
+      "size": [
+        390,
+        844
+      ],
+      "adds": 5,
+      "journey": 7,
+      "clipped": [
+        112,
+        112,
+        112,
+        112
+      ],
+      "file": "stills/M390-cross-12.webp",
+      "gray": false
+    },
+    "M390-cross-54": {
+      "id": "M390",
+      "kind": "cross",
+      "tick": 54,
+      "phase": "Báo đòn",
+      "size": [
+        390,
+        844
+      ],
+      "adds": 5,
+      "journey": 7,
+      "clipped": [
+        112,
+        112,
+        112,
+        112
+      ],
+      "file": "stills/M390-cross-54.webp",
+      "gray": false
+    },
+    "M390-cross-62": {
+      "id": "M390",
+      "kind": "cross",
+      "tick": 62,
+      "phase": "Đang gây nguy hiểm",
+      "size": [
+        390,
+        844
+      ],
+      "adds": 5,
+      "journey": 7,
+      "clipped": [
+        112,
+        112,
+        112,
+        112
+      ],
+      "file": "stills/M390-cross-62.webp",
+      "gray": false
+    },
+    "M390-cross-72": {
+      "id": "M390",
+      "kind": "cross",
+      "tick": 72,
+      "phase": "Hồi đòn",
+      "size": [
+        390,
+        844
+      ],
+      "adds": 5,
+      "journey": 7,
+      "clipped": [
+        112,
+        112,
+        112,
+        112
+      ],
+      "file": "stills/M390-cross-72.webp",
+      "gray": false
+    },
+    "M390-ring-59-gray": {
+      "id": "M390",
+      "kind": "ring",
+      "tick": 59,
+      "phase": "Báo đòn",
+      "size": [
+        390,
+        844
+      ],
+      "adds": 5,
+      "journey": 6,
+      "clipped": null,
+      "file": "stills/M390-ring-59-gray.webp",
+      "gray": true
+    },
+    "M390-seals-44-gray": {
+      "id": "M390",
+      "kind": "seals",
+      "tick": 44,
+      "phase": "Báo ấn 1",
+      "size": [
+        390,
+        844
+      ],
+      "adds": 5,
+      "journey": 15,
+      "clipped": null,
+      "file": "stills/M390-seals-44-gray.webp",
+      "gray": true
+    },
+    "M320-seals-44": {
+      "id": "M320",
+      "kind": "seals",
+      "tick": 44,
+      "phase": "Báo ấn 1",
+      "size": [
+        320,
+        720
+      ],
+      "adds": 5,
+      "journey": 15,
+      "clipped": null,
+      "file": "stills/M320-seals-44.webp",
+      "gray": false
+    },
+    "L844-ring-68": {
+      "id": "L844",
+      "kind": "ring",
+      "tick": 68,
+      "phase": "Đang gây nguy hiểm",
+      "size": [
+        844,
+        390
+      ],
+      "adds": 5,
+      "journey": 6,
+      "clipped": null,
+      "file": "stills/L844-ring-68.webp",
+      "gray": false
+    },
+    "D1440-cross-54": {
+      "id": "D1440",
+      "kind": "cross",
+      "tick": 54,
+      "phase": "Báo đòn",
+      "size": [
+        1440,
+        1000
+      ],
+      "adds": 5,
+      "journey": 7,
+      "clipped": [
+        112,
+        112,
+        112,
+        112
+      ],
+      "file": "stills/D1440-cross-54.webp",
+      "gray": false
+    },
+    "gate-cross-57": {
+      "id": "gate",
+      "kind": "cross",
+      "tick": 57,
+      "phase": "Báo đòn",
+      "size": [
+        390,
+        844
+      ],
+      "adds": 5,
+      "journey": 7,
+      "clipped": [
+        47.99,
+        112,
+        112,
+        112
+      ],
+      "file": "stills/gate-cross-57.webp",
+      "gray": false
+    },
+    "M390-NW-cross-54": {
+      "id": "M390-NW",
+      "kind": "cross",
+      "tick": 54,
+      "phase": "Báo đòn",
+      "size": [
+        390,
+        844
+      ],
+      "adds": 5,
+      "journey": 7,
+      "clipped": [
+        112,
+        112,
+        112,
+        112
+      ],
+      "file": "stills/M390-NW-cross-54.webp",
+      "gray": false
+    },
+    "M390-NE-cross-54": {
+      "id": "M390-NE",
+      "kind": "cross",
+      "tick": 54,
+      "phase": "Báo đòn",
+      "size": [
+        390,
+        844
+      ],
+      "adds": 5,
+      "journey": 7,
+      "clipped": [
+        112,
+        112,
+        112,
+        112
+      ],
+      "file": "stills/M390-NE-cross-54.webp",
+      "gray": false
+    },
+    "M390-SW-cross-54": {
+      "id": "M390-SW",
+      "kind": "cross",
+      "tick": 54,
+      "phase": "Báo đòn",
+      "size": [
+        390,
+        844
+      ],
+      "adds": 0,
+      "journey": 9,
+      "clipped": [
+        39.24825,
+        112,
+        39.28512,
+        112
+      ],
+      "file": "stills/M390-SW-cross-54.webp",
+      "gray": false
+    },
+    "M390-SE-cross-54": {
+      "id": "M390-SE",
+      "kind": "cross",
+      "tick": 54,
+      "phase": "Báo đòn",
+      "size": [
+        390,
+        844
+      ],
+      "adds": 5,
+      "journey": 9,
+      "clipped": [
+        39.24825,
+        112,
+        112,
+        64.01893
+      ],
+      "file": "stills/M390-SE-cross-54.webp",
+      "gray": false
+    },
+    "D1440-NW-cross-54": {
+      "id": "D1440-NW",
+      "kind": "cross",
+      "tick": 54,
+      "phase": "Báo đòn",
+      "size": [
+        1440,
+        1000
+      ],
+      "adds": 5,
+      "journey": 7,
+      "clipped": [
+        112,
+        112,
+        112,
+        112
+      ],
+      "file": "stills/D1440-NW-cross-54.webp",
+      "gray": false
+    },
+    "D1440-NE-cross-54": {
+      "id": "D1440-NE",
+      "kind": "cross",
+      "tick": 54,
+      "phase": "Báo đòn",
+      "size": [
+        1440,
+        1000
+      ],
+      "adds": 5,
+      "journey": 7,
+      "clipped": [
+        112,
+        112,
+        112,
+        112
+      ],
+      "file": "stills/D1440-NE-cross-54.webp",
+      "gray": false
+    },
+    "D1440-SW-cross-54": {
+      "id": "D1440-SW",
+      "kind": "cross",
+      "tick": 54,
+      "phase": "Báo đòn",
+      "size": [
+        1440,
+        1000
+      ],
+      "adds": 0,
+      "journey": 7,
+      "clipped": [
+        112,
+        112,
+        112,
+        112
+      ],
+      "file": "stills/D1440-SW-cross-54.webp",
+      "gray": false
+    },
+    "D1440-SE-cross-54": {
+      "id": "D1440-SE",
+      "kind": "cross",
+      "tick": 54,
+      "phase": "Báo đòn",
+      "size": [
+        1440,
+        1000
+      ],
+      "adds": 0,
+      "journey": 7,
+      "clipped": [
+        112,
+        112,
+        112,
+        112
+      ],
+      "file": "stills/D1440-SE-cross-54.webp",
+      "gray": false
+    }
+  }
+}

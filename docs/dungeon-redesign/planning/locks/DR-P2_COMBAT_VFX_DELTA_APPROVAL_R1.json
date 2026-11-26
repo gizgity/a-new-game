@@ -1,0 +1,20 @@
+{
+  "milestone": "DR-P2",
+  "task": "DR-P2-VFX-LOCK-01",
+  "revision": 1,
+  "type": "SPEC_LOCK_APPROVAL",
+  "status": "APPROVED",
+  "approval": {
+    "quote": "Duyệt khóa delta VFX DR-P2 rev1",
+    "date": "2026-11-24",
+    "source": "Hội thoại hiện tại, xác nhận trực tiếp sau khi trình đặc tả và manifest DRAFT của delta VFX DR-P2 rev1.",
+    "scope": "Chỉ phần trình bày VFX của A1–A8 trên entry dungeon-p2 theo target chuyển động và màu rev2, trên nền DR-P2 rev1 và K-A rev1."
+  },
+  "reviewedDraft": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P2_COMBAT_VFX_DELTA_R1_DRAFT.json",
+    "sha256": "3f5f644b2ade941fc0d3bf28c274e9e43b70600bf30e7d5a5f096167d9802188",
+    "normalization": "lf"
+  },
+  "approvedArtifactSetSha256": "dfd0988678ce38bfe0680061c59795d8b800405faa8e51dd7043d6e0815ae121",
+  "artifactSetNormalization": "UTF-8 JSON.stringify reviewedDraft.artifacts, giữ thứ tự mảng và khóa"
+}

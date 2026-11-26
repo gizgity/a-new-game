@@ -1,0 +1,21 @@
+{
+  "milestone": "DR-P3",
+  "revision": 1,
+  "type": "SPEC_LOCK_APPROVAL",
+  "status": "APPROVED",
+  "approval": {
+    "quote": "Duyệt khóa DR-P3 rev1",
+    "date": "2026-11-20",
+    "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi trình manifest DRAFT DR-P3 rev1.",
+    "scope": "DR-P3_SPEC_LOCK_REVISION_1"
+  },
+  "reviewedDraft": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P3_LOCK_R1_DRAFT.json",
+    "sha256": "4772f2b9b54de1396bb906f138af9b453a09a21fcd1b1cb806b28303a240e67f",
+    "normalization": "lf"
+  },
+  "approvedArtifactSetSha256": "7b41465000b3570e0da9e2833ddca34c483a10cc625c55836b7ffd239bf76cd6",
+  "artifactSetNormalization": "UTF-8 JSON.stringify reviewedDraft.artifacts, giữ thứ tự mảng và khóa",
+  "scope": "K-A trên world P1 rev2. Tám active, chín support, action/hit/build/reward chạy trong entry P3, HUD touch/desktop và panel vi/en theo bốn target đã duyệt. Target chiến đấu, mod, mốc tiến độ/Boss và checkpoint bộ nhớ dùng fixture theo từng ca.",
+  "milestoneAcceptance": null
+}

@@ -1,0 +1,283 @@
+{
+  "browser": "Chrome/157.0.8103.80",
+  "cases": [
+    {
+      "name": "H01 two touches main",
+      "origin": {
+        "x": 63,
+        "y": 425
+      },
+      "heldTick": 116,
+      "afterTick": 130,
+      "move": {
+        "x": 1,
+        "y": 0
+      },
+      "auxCastAfterCancel": false
+    },
+    {
+      "name": "H01 two touches aux1",
+      "origin": {
+        "x": 119,
+        "y": 480
+      },
+      "heldTick": 116,
+      "afterTick": 130,
+      "move": {
+        "x": 1,
+        "y": 0
+      },
+      "auxCastAfterCancel": false
+    },
+    {
+      "name": "H03 locked wall",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "touch": false,
+      "target": {
+        "x": 0,
+        "y": 80
+      },
+      "projected": {
+        "x": 720,
+        "y": 656.25
+      },
+      "preview": {
+        "id": "A6",
+        "radius": 112,
+        "point": {
+          "x": 1344,
+          "y": 5168
+        },
+        "valid": false
+      },
+      "errorCss": 0,
+      "cooldown": 0,
+      "maskVersion": 0
+    },
+    {
+      "name": "H03 locked wall",
+      "viewport": [
+        390,
+        844
+      ],
+      "touch": true,
+      "target": {
+        "x": 0,
+        "y": 80
+      },
+      "projected": {
+        "x": 195,
+        "y": 467.703125
+      },
+      "preview": {
+        "id": "A6",
+        "radius": 112,
+        "point": {
+          "x": 1344,
+          "y": 5168
+        },
+        "valid": false
+      },
+      "errorCss": 0,
+      "cooldown": 0,
+      "maskVersion": 0
+    },
+    {
+      "name": "H03 locked wall",
+      "viewport": [
+        844,
+        390
+      ],
+      "touch": true,
+      "target": {
+        "x": 0,
+        "y": 80
+      },
+      "projected": {
+        "x": 422,
+        "y": 255.9375
+      },
+      "preview": {
+        "id": "A6",
+        "radius": 112,
+        "point": {
+          "x": 1344,
+          "y": 5168
+        },
+        "valid": false
+      },
+      "errorCss": 0,
+      "cooldown": 0,
+      "maskVersion": 0
+    },
+    {
+      "name": "H04 touch resize and fresh press",
+      "before": 143,
+      "admitted": 144,
+      "oldReleaseCast": false,
+      "viewport": [
+        844,
+        390
+      ],
+      "after": 756
+    },
+    {
+      "name": "H01 actual lostpointercapture",
+      "viewport": [
+        390,
+        844
+      ],
+      "tick": 3,
+      "move": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "H03 gameplay point 3px above HUD hitbox",
+      "viewport": [
+        844,
+        390
+      ],
+      "touch": false,
+      "point": {
+        "x": 697.0625,
+        "y": 331
+      },
+      "box": {
+        "key": "aux1",
+        "x": 674.0625,
+        "y": 334,
+        "width": 46,
+        "height": 46,
+        "overlap": false,
+        "opacity": "1"
+      },
+      "preview": {
+        "id": "A6",
+        "radius": 112,
+        "point": {
+          "x": 1488,
+          "y": 617.6666666666667
+        },
+        "valid": true
+      },
+      "errorCss": 0,
+      "cd": 600,
+      "usedStorage": false
+    },
+    {
+      "name": "H03 gameplay point 3px above HUD hitbox",
+      "viewport": [
+        844,
+        390
+      ],
+      "touch": true,
+      "point": {
+        "x": 751,
+        "y": 203
+      },
+      "box": {
+        "key": "aux1",
+        "x": 728,
+        "y": 206,
+        "width": 46,
+        "height": 46,
+        "overlap": false,
+        "opacity": "1"
+      },
+      "preview": {
+        "id": "A6",
+        "radius": 112,
+        "point": {
+          "x": 1488,
+          "y": 617.6666666666667
+        },
+        "valid": true
+      },
+      "errorCss": 0,
+      "cd": 600,
+      "usedStorage": false
+    },
+    {
+      "name": "H03 Auto parity same visibleRect different HUD",
+      "parity": [
+        {
+          "viewport": [
+            844,
+            390
+          ],
+          "touch": false,
+          "player": {
+            "x": 1408,
+            "y": 617.6666666666667
+          },
+          "visible": {
+            "x": 992.4923076923077,
+            "y": 361.66621203431123,
+            "width": 831.0153846153846,
+            "height": 512
+          },
+          "target": 0
+        },
+        {
+          "viewport": [
+            844,
+            390
+          ],
+          "touch": true,
+          "player": {
+            "x": 1408,
+            "y": 617.6666666666667
+          },
+          "visible": {
+            "x": 992.4923076923077,
+            "y": 361.66621203431123,
+            "width": 831.0153846153846,
+            "height": 512
+          },
+          "target": 0
+        }
+      ]
+    },
+    {
+      "name": "Glyph incompatible marker absent",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "selected": "P3",
+      "target": "A6 sub1.0",
+      "warning": "<p class=\"p3-error\" role=\"status\">Hỗ trợ không tương thích với kỹ năng.</p>",
+      "socket": "<button class=\"p3-socket\" type=\"button\" data-panel-focus=\"sub1.0\" aria-label=\"Phụ 1 · Ô hỗ trợ 1\">+</button>",
+      "apply": false,
+      "marks": 0
+    },
+    {
+      "name": "P1 lanes and independent movement",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "playRect": {
+        "x": 24,
+        "y": 196,
+        "width": 1392,
+        "height": 732
+      },
+      "from": {
+        "x": 1408,
+        "y": 128
+      },
+      "to": {
+        "x": 1408,
+        "y": 184.33333333333346
+      },
+      "storageUse": []
+    }
+  ],
+  "errors": []
+}

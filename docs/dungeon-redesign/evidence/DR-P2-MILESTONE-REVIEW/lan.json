@@ -1,0 +1,29 @@
+{
+  "files": [
+    {
+      "url": "http://192.168.1.12:4189/a-new-game/?playtest=dungeon-p2&lang=vi&v=p2-vfx-r4",
+      "http": 200,
+      "artifact": "index.html",
+      "sha256": "9fa77628b26ca418cf75c4fca877a1d0323bed90b21f20f65b4e507964be8b4b",
+      "matchesLocalDist": true
+    },
+    {
+      "url": "http://192.168.1.12:4189/a-new-game/assets/dungeonFixture-lWW3SV6L.js",
+      "http": 200,
+      "artifact": "assets/dungeonFixture-lWW3SV6L.js",
+      "sha256": "efa93f89b87b96d0f0b25892e2f53dc1d0d7ca84681562df22f7e529c5881730",
+      "matchesLocalDist": true
+    },
+    {
+      "url": "http://192.168.1.12:4189/a-new-game/assets/dungeonActionFixture-miDNJZ-D.js",
+      "http": 200,
+      "artifact": "assets/dungeonActionFixture-miDNJZ-D.js",
+      "sha256": "12e732152b6c976710c7c12e4488708662429614544c7f6ec6c0fa13f8b1d87f",
+      "matchesLocalDist": true
+    }
+  ],
+  "vfxEntry": {
+    "url": "http://192.168.1.12:4189/a-new-game/?playtest=dungeon-p2&review=vfx&lang=vi&v=p2-vfx-r4&loadout=both",
+    "http": 200
+  }
+}

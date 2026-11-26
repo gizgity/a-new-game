@@ -1,0 +1,52 @@
+{
+  "tool": "ImageGen built-in",
+  "model": null,
+  "seed": null,
+  "rights": "Original generated design exploration from project-owned references. External games are reading references only. Concept files allowed for review, no runtime asset registration.",
+  "packets": [
+    {
+      "id": "hall",
+      "prompt": "Create a game ENVIRONMENT CONCEPT illustration for this original indie title, Hầm Ấn Vỡ. It is a top-down 3/4 orthographic action RPG playable frame, not an isometric diamond, with screen-Y ground-plane compression 0.75, same orientation and eye height as the reference screenshots. Use the local asymmetric plan image as the floor plan: show only the upper L-shaped large stone hall and the east burial wing joined by a narrow framed side threshold, and the south-offset doorway leaving the hall toward an elbow corridor. Main hall must visibly be L-shaped, with a large square concave missing corner to its upper right; uninterrupted long straight wall runs, a real 90-degree inside corner, rectangular side chamber, tall stone wall sections alternating with shallow in-wall niches; long low rough flagstones aligned to each passage, offset portals in heavy square masonry lintels. Environment fills the action view, not an entire world map or an architectural dollhouse. Dark polished chipped obsidian with restrained blue-grey steel edges, dark navy void, diffuse quiet light, low contrast through the center so tiny mint hero and red/purple enemies could be composited later. Reuse the look of the first reference screenshots, avoid copying any other game. Prioritize showing clear wall thickness and overlap, doors offset from one another, floor wide and open. No circle, no octagon, no beveled round arena, no interior pillars blocking floor, no curving or diagonal walls, no text or HUD or icons, no characters, no bright decorative ring, no fog, no purple/red glows, no perspective depth vanishing point or cinematic tilt. Use dark exterior near-black and keep the focus on the functional architecture. Portrait aspect for a concept on a phone. This is an unsigned exploration image for aesthetic quality and architecture, not a production asset.",
+      "inputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/evidence/CODE-06/C00-390-center-locked-color.png",
+          "sha256": "d964b2c9ecaf834cba28627a3ab2b6ba4addb779cef6e91b809f551874163848"
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P1-VERIFY-02/M390-entry.png",
+          "sha256": "df13580296f072581e47b5261a50a3c18d143b39b219ab30b957e98048c579c4"
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P1-PLAYTEST-FEEDBACK-01/asymmetric-layout.png",
+          "sha256": "1b6051d7ffaadf4ae52b50da6037e609cbb0b775a8455a64d3aac5f80fa41949"
+        }
+      ],
+      "output": {
+        "path": "docs/dungeon-redesign/evidence/DR-P1-ROOM-SHAPES-R2/hall-concept.png",
+        "sha256": "f0aa5e2d6064402dea9f6e00187c2a707d2f954a1e46ad58cb77b832d0edc363"
+      }
+    },
+    {
+      "id": "boss",
+      "prompt": "Generate a second environment CONCEPT plate for original Hầm Ấn Vỡ, focused on the asymmetric BOSS CHAMBER in the bottom of the annotated floorplan input. Show one off-center entrance approaching from above, via a narrow stepped 90° hallway and solid heavy lintel. At the door's closed pose confirm the same established narrow horizontal two-serrated-locking-plate silhouette as the approved in-game screenshot. Inside: large rectangular quiet floor, left wall contains a broad deep square side recess, far right wall steps inward partway down and the lower edge has an offset setback. The asymmetry is in the outer walls and off-center door, not objects planted in middle of the room. No arcs, round chamber, octagon, curved walls, or central circular motif. Use the same broad charcoal-blue stone slabs, joint scale, thick stone edges, dark quiet wall recesses, stable top-down three-quarter orthographic view, Y compression .75, void and restrained color as the local hall concept. The entrance, gate, one stepped wall and enough open floor for a boss fight should be visible together. Landscape image, focus on this lower section only. No text, HUD, gameplay cues, characters or characters copied from other games, no additional bright accents, no widescreen cinematic perspective, no clipping through walls. This is unsigned original concept art intended for design review, not production sprites.",
+      "inputs": [
+        {
+          "path": "docs/dungeon-redesign/planning/evidence/CODE-07/scenario-gate.png",
+          "sha256": "4b8b4e26a58b44d5e68bb72411cb86d9088f13fabf727d1c6a29ef4ce844576e"
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P1-PLAYTEST-FEEDBACK-01/asymmetric-layout.png",
+          "sha256": "1b6051d7ffaadf4ae52b50da6037e609cbb0b775a8455a64d3aac5f80fa41949"
+        },
+        {
+          "path": "docs/dungeon-redesign/evidence/DR-P1-ROOM-SHAPES-R2/hall-concept.png",
+          "sha256": "f0aa5e2d6064402dea9f6e00187c2a707d2f954a1e46ad58cb77b832d0edc363"
+        }
+      ],
+      "output": {
+        "path": "docs/dungeon-redesign/evidence/DR-P1-ROOM-SHAPES-R2/boss-concept.png",
+        "sha256": "d30ea523bf7d9194d552ede52fa3eaa95d5e98f642cfe3517fa249c358041b43"
+      }
+    }
+  ]
+}
