@@ -1,5 +1,5 @@
-import type { ArenaScene } from './game/ArenaScene';
-import { t } from './i18n';
+import type { ArenaScene } from '../game/ArenaScene';
+import { t } from '../i18n';
 /** Explicit memory-only fixture. main's buildTrial guard disables progression writes. */
 export function musicPlaytest(arena: ArenaScene): void {
   const panel = document.createElement('nav');

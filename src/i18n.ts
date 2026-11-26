@@ -1200,3 +1200,6 @@ export function setLocale(value: Locale): void {
   locale = value;
   document.documentElement.lang = value;
 }
+/** Translate with `{name}` (object) or `{0}` (array) placeholders. Single formatter for all UI text. */
+export const tf = (key: TranslationKey, vars: Readonly<Record<string, string | number>> | readonly (string | number)[]): string =>
+  t(key).replace(/\{(\w+)\}/g, (match, name: string) => name in vars ? String((vars as Record<string, string | number>)[name]) : match);

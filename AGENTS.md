@@ -55,30 +55,32 @@
 - Kiểm riêng responsiveness, camera/HUD, telegraphs, target selection, VFX/readability và input precision trên mỗi nền tảng; không suy desktop đạt từ game boot hoặc mobile PASS. Giữ approval cũ và ghi rõ phần kỹ thuật/device/user playtest chưa kiểm; yêu cầu chung không tự cấp phép đổi runtime/artwork hoặc mở milestone.
 
 ## Tổ chức source code
-Cấu trúc tham chiếu; chỉ tạo thư mục/file khi thực sự cần, không scaffold trước toàn bộ cây:
+Cấu trúc thực tế (cập nhật 2026-11-26). Thêm file vào đúng thư mục dưới đây; không tạo thư mục/file mới nếu chưa có nhu cầu thật.
 
 ```text
 src/
-├── main.ts
-├── game/
-│   ├── scenes/
-│   ├── entities/
-│   ├── systems/
-│   └── config/
-├── ui/
-└── i18n/
-    ├── index.ts
-    ├── vi.ts
-    └── en.ts
-public/assets/
+├── entry.ts            # điểm vào duy nhất của index.html: chọn main hoặc playtest fixture
+├── main.ts             # bootstrap game chính (arena)
+├── i18n.ts             # dictionary vi/en + t(key) + tf(key, vars) cho {name}/{0}
+├── style.css
+├── game/               # logic + render arena: combat.ts, run.ts, *Visual.ts, *Effects.ts
+│   ├── config/         # mọi thông số balance/VFX/audio (không đặt hằng số balance nơi khác)
+│   └── dungeon/        # Dungeon/Skill Rework: world, session, p2*/skill*, packAi, queries
+├── ui/                 # HUD/panel DOM + css (CombatHUD, DungeonP3*, TouchControls)
+├── playtest/           # fixture dungeon (dungeonFixture, dungeonActionFixture) — chỉ ?playtest=
+└── harness/            # Design Harness/audition/music playtest — có HTML entry riêng ở gốc repo
+public/assets/          # runtime assets (actors, arena, dungeon, ui, vfx, music)
+tests/                  # node --test, import từ .test-build (do `npm test` biên dịch)
+tools/                  # script build asset (python)
+docs/                   # lịch sử approval/evidence theo milestone — append-only
 ```
 
-- `main.ts` chỉ bootstrap ứng dụng.
-- Không dồn toàn bộ gameplay logic vào một Phaser Scene hoặc một file lớn.
-- Tách code theo trách nhiệm thực tế, không chia file máy móc; phân tách hợp lý game logic, rendering, UI và configuration.
-- Tập trung thông số balance trong `src/game/config/`; nội dung dịch thuộc `src/i18n/`, UI thuộc `src/ui/`, assets thuộc `public/assets/` khi cần.
-- Không tạo abstractions, frameworks, placeholder modules hoặc barrel files không cần thiết; `src/i18n/index.ts` dành cho API dịch `t(key)`, không chỉ re-export.
-- Giữ code đơn giản, dễ đọc, dễ mở rộng theo milestone; chỉ tổ chức lại code liên quan trong phạm vi task được giao.
+- `main.ts` chỉ bootstrap. Không dồn gameplay logic vào một Scene/file lớn; tách theo trách nhiệm thực tế, không barrel file/framework giả định.
+- Hàm dùng chung: `clamp`/`distance` ở `game/dungeon/geometry.ts`; format text có tham số dùng `tf` ở `i18n.ts` (không `.replace('{n}', …)`). Kiểm tra helper sẵn có trước khi viết mới.
+- Hot path (mô phỏng mỗi tick, render mỗi frame): không cấp phát mảng/object trong vòng lặp nếu tránh được, chỉ ghi DOM khi giá trị đổi, tái dùng Graphics/sprite pool. Tối ưu phải giữ kết quả mô phỏng bit-identical (so digest trước/sau), không đổi balance.
+- Code không còn import từ entry nào thì xóa (kể cả export thừa); đường dẫn `src/...` trong `docs/` cũ là lịch sử, không sửa lại — bản đồ cũ→mới: `src/dungeonFixture.ts|dungeonActionFixture.ts`→`src/playtest/`; `src/audioAudition|designHarness(.css)|harnessAutoplay|harnessPreview|musicPlaytest`→`src/harness/`.
+- **File tạm/scratch/profile/screenshot/script kiểm một lần chỉ đặt trong `.tmp/` (đã gitignore) và xóa khi xong**; không tạo `.tmp-*` hay thư mục tạm mới ở gốc. Evidence cần giữ lâu thì vào `docs/<milestone>/` theo ticket. Không commit `.test-build/`, `dist/`.
+- Chạy kiểm: `npm run typecheck`, `npm test`, `npm run build`. Không tạo tài liệu kiến trúc mới; cập nhật mục này khi cấu trúc đổi.
 
 ## Artwork và visual gate
 - Checkpoint artwork đã duyệt: **Q7C = Character & Enemy Art Overhaul** (Player, Grunt, Archer, Volatile, Bulwark, Chain Warden); **Q7D = Full Run Experience Polish**, user đã giao ngày2026-10-26; scope3ưu tiên tại GAME_BRIEF/docs/q7d. Q7B đã user accepted trên5ee970e (approval78f07e6). Q7C dùng Q7A Visual Hierarchy / Contrast Study V1 làm reference chính; giữ P0–P3, silhouette và palette.

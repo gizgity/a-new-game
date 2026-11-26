@@ -6,6 +6,7 @@ export const EPS = 0.01;
 export interface Point { readonly x: number; readonly y: number }
 export interface Region extends Point { id: string; kind: 'main' | 'optional' }
 export interface Edge { from: string; to: string }
+export const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 export const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 
 export function transform(p: Point, w: number, h: number, t: number): Point {

@@ -1,5 +1,5 @@
 
-import { t, type TranslationKey } from '../i18n';
+import { t, tf, type TranslationKey } from '../i18n';
 import { FIXED_STEP } from '../game/movement';
 import { DUNGEON_DASH } from '../game/config/dungeonActions';
 import { DUNGEON_CLEAR, DUNGEON_FLASK } from '../game/config/dungeonEncounters';
@@ -10,8 +10,7 @@ import type { Point } from '../game/dungeon/geometry';
 import { elementRect } from '../game/dungeon/actionInput';
 
 export const slotNames = { main: 'dungeonMain', sub1: 'dungeonAux1', sub2: 'dungeonAux2' } as const;
-export const format = (key: TranslationKey, ...values: (number | string)[]) =>
-  t(key).replace(/\{(\d+)\}/g, (_, index: string) => String(values[Number(index)]));
+export const format = (key: TranslationKey, ...values: (number | string)[]) => tf(key, values);
 export const itemName = (id: SkillId | SupportId) => t(`p3${id}`);
 export const itemInfo = (id: SkillId | SupportId) => t(`p3${id}Info`);
 

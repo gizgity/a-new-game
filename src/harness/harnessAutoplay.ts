@@ -1,5 +1,5 @@
-import type { CombatInput, CombatWorld } from './game/combat';
-import { ARENA } from './game/movement';
+import type { CombatInput, CombatWorld } from '../game/combat';
+import { ARENA } from '../game/movement';
 
 /** Review script only: supplies ordinary intent; all costs/hits/cooldowns belong to CombatWorld. */
 export function autoplayInput(world: CombatWorld, tick: number): CombatInput {

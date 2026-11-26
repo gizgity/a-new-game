@@ -1,4 +1,4 @@
-import type { CombatInput } from './game/combat';
+import type { CombatInput } from '../game/combat';
 import { autoplayInput } from './harnessAutoplay';
 
 // This separate entry enforces memory-only mode BEFORE importing the production bootstrap.
@@ -6,7 +6,7 @@ const query = new URLSearchParams(location.search);
 query.set('playtest', query.get('playtest') === 'boss' ? 'boss' : 'harness');
 query.set('draftSeed', '808');
 history.replaceState(null, '', `${location.pathname}?${query}`);
-const { arena, game } = await import('./main');
+const { arena, game } = await import('../main');
 const ready = () => new Promise<void>(resolve => {
   const check = () => arena.sys.isActive() && !document.querySelector<HTMLButtonElement>('#primary')?.disabled
     ? resolve() : requestAnimationFrame(check);

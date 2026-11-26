@@ -1,4 +1,4 @@
-import { t } from '../i18n';
+import { t, tf } from '../i18n';
 import { COMBAT, type CombatWorld } from '../game/combat';
 import type { RunDirector } from '../game/run';
 import { BARRIER, HEAVY, ENCOUNTERS } from '../game/config/balance';
@@ -6,7 +6,7 @@ import type { BuildId } from '../game/builds';
 import { HUDFeedback } from './HUDFeedback';
 
 const icon = (id: string, className = 'hud-icon') => `<svg class="${className}" viewBox="0 0 24 24" aria-hidden="true"><use href="${import.meta.env.BASE_URL}assets/ui/hud-icons.svg#${id}"></use></svg>`;
-const seconds = (n: number) => t('secondsShort').replace('{n}', Math.max(0, n).toFixed(1));
+const seconds = (n: number) => tf('secondsShort', { n: Math.max(0, n).toFixed(1) });
 const time = (n: number) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
 export interface ResourceReadout { value: string; note: string; touchNote: string; available: boolean; fill: number; proc: boolean }
 export type ResourceReadouts = Record<'dash' | 'heavy' | 'charged' | 'surge', ResourceReadout>;
@@ -80,7 +80,7 @@ export class CombatHUD {
     const legacy = w.legacy, offer = legacy.selection;
     const resource = legacy.charge > 0 ? `${t('legacyCharge')} ${seconds(legacy.charge)}` : legacy.mark ? `${t('legacyMark')} ${seconds(legacy.mark.time)}` : offer?.sigil === 'wind' ? `${t('legacyMomentum')} ${Math.floor(legacy.momentum)}` : '';
     const sigilText = offer ? `${t(`legacy_${offer.sigil}`)}${offer.branch ? ` · ${t(`legacy_${offer.branch}`)}` : ''}${resource ? ` · ${resource}` : ''}${legacy.haste > 0 ? ` · ${t('legacyHaste')} ${seconds(legacy.haste)}` : ''}` : '';
-    const legacyText = [t('sealBadge').replace('{n}',String(w.ascension.seal)),w.anomaly.active ? t(`legacy_${w.anomaly.active}`) : '', sigilText].filter(Boolean).join(' · ');
+    const legacyText = [tf('sealBadge', { n: w.ascension.seal }),w.anomaly.active ? t(`legacy_${w.anomaly.active}`) : '', sigilText].filter(Boolean).join(' · ');
     this.text('legacy-indicator', legacyText);
     this.node('legacy-indicator').hidden = false;
     this.node('legacy-indicator').title = legacyText;
@@ -96,11 +96,11 @@ export class CombatHUD {
     this.text('barrier-value', `${Number(w.barrier.value.toFixed(1))} / ${BARRIER.cap}`);
     this.node<HTMLProgressElement>('barrier').value = w.barrier.value;
     this.node('barrier').setAttribute('aria-label', t('barrier'));
-    const recover = (n: number) => t('hudRecover').replace('{n}', seconds(n));
+    const recover = (n: number) => tf('hudRecover', { n: seconds(n) });
     const resources: ResourceReadouts = {
       dash: { value: `${w.dashCharges}/${COMBAT.dashCharges}`, note: w.dashCharges < COMBAT.dashCharges ? recover(w.rechargeDuration - w.dashRecharge) : t('hudAvailable'), touchNote: w.dashCharges < COMBAT.dashCharges ? seconds(w.rechargeDuration - w.dashRecharge) : '', available: w.dashCharges > 0, fill: (w.dashCharges + w.dashRecharge / w.rechargeDuration) / COMBAT.dashCharges, proc: false },
       heavy: { value: `${w.heavyCharges}/${HEAVY.charges}`, note: w.heavyCharges < HEAVY.charges ? recover(HEAVY.recharge - w.heavyRecharge) : t('hudAvailable'), touchNote: w.heavyCharges < HEAVY.charges ? seconds(HEAVY.recharge - w.heavyRecharge) : '', available: w.heavyCharges > 0, fill: (w.heavyCharges + w.heavyRecharge / HEAVY.recharge) / HEAVY.charges, proc: w.build.reversal > 0 },
-      charged: { value: `${w.chargedShots}/3`, note: t('hudPoints').replace('{n}', String(w.chargePoints)), touchNote: `${w.chargePoints}/3`, available: w.chargedShots > 0, fill: w.chargedShots / 3, proc: w.build.staticCharge > 0 },
+      charged: { value: `${w.chargedShots}/3`, note: tf('hudPoints', { n: w.chargePoints }), touchNote: `${w.chargePoints}/3`, available: w.chargedShots > 0, fill: w.chargedShots / 3, proc: w.build.staticCharge > 0 },
       surge: { value: `${Math.floor(w.surge)}%`, note: t(w.surge >= 100 ? 'hudAvailable' : 'hudCharging'), touchNote: '', available: w.surge >= 100, fill: w.surge / 100, proc: false },
     };
     for (const id of ['dash', 'heavy', 'charged', 'surge'] as const) {
@@ -122,7 +122,7 @@ export class CombatHUD {
       this.buildKey = buildKey;
       const slots = [...Array.from({ length: 4 }, (_, i) => ({ id: w.mutations[i], kind: 'mutation' })), ...Array.from({ length: 2 }, (_, i) => ({ id: w.curses[i], kind: 'curse' }))];
       this.node('build-slots').innerHTML = slots.map(({ id, kind }) => `<span class="build-slot ${kind} ${id ? 'owned' : 'empty'}" title="${id ? t(id) : t('emptySlot')}">${icon(`${kind}-slot`, 'slot-frame')}${id ? icon(id, 'slot-icon') : '<span aria-hidden="true">·</span>'}<small data-proc="${id ?? ''}" aria-hidden="true"></small></span>`).join('');
-      this.node('build-count').innerHTML = `<span>${t('hudMutationCount').replace('{n}', String(w.mutations.length))}</span><span>${t('hudCurseCount').replace('{n}', String(w.curses.length))}</span>`;
+      this.node('build-count').innerHTML = `<span>${tf('hudMutationCount', { n: w.mutations.length })}</span><span>${tf('hudCurseCount', { n: w.curses.length })}</span>`;
       this.node('build-summary').setAttribute('aria-label', `${t('hudBuildDetails')}: ${[...w.mutations, ...w.curses].map(id => t(id)).join(', ') || t('emptySlot')}`);
     }
     this.root.querySelectorAll<HTMLElement>('[data-proc]').forEach(node => {
@@ -133,7 +133,7 @@ export class CombatHUD {
       node.parentElement!.classList.toggle('has-proc', Boolean(state));
       node.parentElement!.title = id ? `${t(id)}${state ? ` · ${state}` : ''}` : t('emptySlot');
     });
-    const progress = (m: { kills: number; minSeconds: number; seconds: number }) => t('milestoneProgress').replace('{kills}', String(w.kills)).replace('{target}', String(m.kills)).replace('{early}', time(m.minSeconds)).replace('{time}', time(m.seconds));
+    const progress = (m: { kills: number; minSeconds: number; seconds: number }) => tf('milestoneProgress', { kills: w.kills, target: m.kills, early: time(m.minSeconds), time: time(m.seconds) });
     this.text('draft-progress', `${t('nextEvolution')}: ${run.nextDraft ? progress(run.nextDraft) : t('draftsComplete')}`);
     this.text('boss-arrival', run.bossDue ? '' : `${t('bossArrival')} ${progress(ENCOUNTERS.boss)}`);
     return resources;
@@ -150,6 +150,6 @@ export class CombatHUD {
     entries(w.mutations, '#mutation-details'); entries(w.curses, '#curse-details');
     document.querySelector('#build-milestones')!.textContent = `${this.node('draft-progress').textContent} · ${this.node('boss-arrival').textContent}`;
     const cost = Math.round((1 - w.outgoingDamageMultiplier) * 100);
-    document.querySelector('#build-status')!.textContent = [cost > 0 ? t('defenseDamageCost').replace('{n}', String(cost)) : '', w.hasCurse('ghostStep') && w.dashCharges === 0 ? t('ghostRisk') : '', w.hasCurse('bloodPact') && w.barrier.value > 0 ? t('barrierBlocksHeal') : '', `${t('surge')} ${Math.floor(w.surge)}/100`, t('hudReadOnly')].filter(Boolean).join(' · ');
+    document.querySelector('#build-status')!.textContent = [cost > 0 ? tf('defenseDamageCost', { n: cost }) : '', w.hasCurse('ghostStep') && w.dashCharges === 0 ? t('ghostRisk') : '', w.hasCurse('bloodPact') && w.barrier.value > 0 ? t('barrierBlocksHeal') : '', `${t('surge')} ${Math.floor(w.surge)}/100`, t('hudReadOnly')].filter(Boolean).join(' · ');
   }
 }

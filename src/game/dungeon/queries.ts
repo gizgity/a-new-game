@@ -1,4 +1,4 @@
-import { CELL, EPS, cellCenter, distance, type Grid, type Point } from './geometry.js';
+import { CELL, EPS, cellCenter, clamp, distance, type Grid, type Point } from './geometry.js';
 import { rayCircleFraction } from './hitGeometry.js';
 
 export type GateState = 'locked' | 'open' | 'engaged' | 'cleared';
@@ -9,7 +9,6 @@ export type BlockingBody = Readonly<{ id: number; point: Point; radius: number }
 type Sweep = { ok: true; hit: Hit | null } | { ok: false; reason: 'INVALID_QUERY' };
 type PathNode = { cell: number; cost: number; heuristic: number };
 const finite = (p: Point) => !!p && Number.isFinite(p.x) && Number.isFinite(p.y);
-const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n));
 const pathOrder = (a: PathNode, b: PathNode) => (a.cost + a.heuristic) - (b.cost + b.heuristic) ||
   a.heuristic - b.heuristic || a.cell - b.cell;
 
@@ -86,11 +85,13 @@ function rectHit(a: Point, b: Point, r: number, l: number, t: number, right: num
     if (x >= l && x <= right) contact(f, 0, ny);
   }
   const speedSq = dx * dx + dy * dy;
-  if (speedSq && r > 0) for (const x of [l, right]) for (const y of [t, bottom]) {
+  if (speedSq && r > 0) for (let i = 0; i < 4; i++) {
+    const x = i < 2 ? l : right, y = i & 1 ? bottom : t;
     const px = a.x - x, py = a.y - y, dot = px * dx + py * dy;
+    if (dot >= 0) continue;
     // Cross-product form avoids subtracting nearly equal squared distances.
     const cross = px * dy - py * dx, discriminant = r * r * speedSq - cross * cross;
-    if (discriminant < 0 || dot >= 0) continue;
+    if (discriminant < 0) continue;
     const f = (-dot - Math.sqrt(discriminant)) / speedSq;
     const cx = a.x + f * dx, cy = a.y + f * dy;
     if ((x === l ? cx <= l : cx >= right) && (y === t ? cy <= t : cy >= bottom))
@@ -122,7 +123,7 @@ export class WorldQueries {
   }
 
   sweepDisc(a: Point, b: Point, radius: number, zone: Zone): Sweep {
-    if (!finite(a) || !finite(b) || !Number.isFinite(radius) || radius < 0 || !['boss', 'dungeon', 'world'].includes(zone))
+    if (!finite(a) || !finite(b) || !Number.isFinite(radius) || radius < 0 || (zone !== 'boss' && zone !== 'dungeon' && zone !== 'world'))
       return { ok: false, reason: 'INVALID_QUERY' };
     const g = this.grid, r = radius + EPS;
     if (!this.allowed(a, zone) || a.x < 0 || a.y < 0 || a.x >= g.width * CELL || a.y >= g.height * CELL)

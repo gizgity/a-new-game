@@ -1,9 +1,9 @@
-import { ELEMENTAL_TONES, elementalFamily, type ElementalCue } from './game/config/elementalAudio';
-import { SIGILS, BRANCHES, type LegacyOffer } from './game/config/legacy';
+import { ELEMENTAL_TONES, elementalFamily, type ElementalCue } from '../game/config/elementalAudio';
+import { SIGILS, BRANCHES, type LegacyOffer } from '../game/config/legacy';
 import Phaser from 'phaser';
-import { ProceduralAudio, type AudioCue } from './game/audio';
-import { CombatWorld } from './game/combat';
-import { t, setLocale } from './i18n';
+import { ProceduralAudio, type AudioCue } from '../game/audio';
+import { CombatWorld } from '../game/combat';
+import { t, setLocale } from '../i18n';
 
 // Separate entry point: deliberately no main/profile/progression module or storage access.
 const root = document.querySelector<HTMLElement>('#audition')!;

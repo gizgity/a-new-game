@@ -6,8 +6,8 @@ import {
 import type { AuxTiming, MainId, MainTiming } from './actions.js';
 import type { Modifier } from './roster.js';
 import type { DungeonBuild, DungeonSlotId } from './build.js';
+import { clamp } from './geometry.js';
 
-const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 const isMain = (skill: SkillId): skill is MainId => Object.hasOwn(DUNGEON_MAIN, skill);
 
 export function supportsDungeonSkill(skill: SkillId, support: SupportId) {

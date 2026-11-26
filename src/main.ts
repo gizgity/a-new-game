@@ -1,4 +1,4 @@
-import { musicPlaytest } from './musicPlaytest';
+import { musicPlaytest } from './harness/musicPlaytest';
 import { renderCodex, challengeMarkup, summaryMarkup, nextGoal } from './ui/CollectionPanels';
 import { ascensionAvailable } from './game/ascension';
 import { beginLegacy, chooseLegacy, chooseAnomaly } from './game/legacy';
@@ -7,7 +7,7 @@ import Phaser from 'phaser';
 import { loadProfile, defaultProfile, saveProfile, Progression, mutationPool, cursePool, UNLOCKS } from './game/progression';
 import { type CombatWorld } from './game/combat';
 import { ArenaScene, type Phase } from './game/ArenaScene';
-import { setLocale, t, type Locale, type TranslationKey } from './i18n';
+import { setLocale, t, tf, type Locale, type TranslationKey } from './i18n';
 import { DraftInteractionGuard } from './ui/DraftInteractionGuard';
 import { MUTATIONS, CURSES } from './game/builds';
 import { PLAYTEST_BUILDS, DIVERSITY_ROUTES, routeDraft, BOSS_PLAYTEST } from './game/config/playtests';
@@ -209,26 +209,26 @@ function renderSeals(phase: Phase): void {
   picker.hidden = phase !== 'ready' && phase !== 'victory' && phase !== 'defeat';
   const progress = profile.legacy.ascension, ticket = profile.legacy.ticket;
   const selected = ticket?.seal ?? progress.selected;
-  picker.innerHTML = `<label>${t('sealChoose')} <select id="seal-select" ${ticket || !ascensionAvailable(profile.legacy.unlocks) ? 'disabled' : ''}>${[0,1,2,3,4].map(n=>`<option value="${n}" ${selected===n?'selected':''} ${n>progress.highest?'disabled':''}>${t('sealBadge').replace('{n}',String(n))} · ${t(`sealName${n}` as TranslationKey)}${n>progress.highest?' · '+t('legacyLocked'):''}</option>`).join('')}</select></label><p>${!ascensionAvailable(profile.legacy.unlocks)?t('sealRequirement'):''}</p><p>${Array.from({length:selected+1},(_,n)=>t(`sealMod${n}` as TranslationKey)).join(' ')}</p>`;
+  picker.innerHTML = `<label>${t('sealChoose')} <select id="seal-select" ${ticket || !ascensionAvailable(profile.legacy.unlocks) ? 'disabled' : ''}>${[0,1,2,3,4].map(n=>`<option value="${n}" ${selected===n?'selected':''} ${n>progress.highest?'disabled':''}>${tf('sealBadge', { n })} · ${t(`sealName${n}` as TranslationKey)}${n>progress.highest?' · '+t('legacyLocked'):''}</option>`).join('')}</select></label><p>${!ascensionAvailable(profile.legacy.unlocks)?t('sealRequirement'):''}</p><p>${Array.from({length:selected+1},(_,n)=>t(`sealMod${n}` as TranslationKey)).join(' ')}</p>`;
   document.querySelector('#seal-select')!.addEventListener('change', event=>{
     if (profile.legacy.ticket) return;
     const n=Number((event.target as HTMLSelectElement).value);
     if (Number.isInteger(n) && n>=0 && n<=progress.highest) { progress.selected=n; persist(); renderSeals(phase); }
   });
   const receipt=profile.legacy.receipt;
-  document.querySelector('#seal-result')!.textContent = phase==='victory' && receipt?.sealClear !== undefined ? t('sealClear').replace('{n}',String(receipt.sealClear)) + (receipt.sealUnlocked !== undefined ? ' '+t('sealUnlock').replace('{n}',String(receipt.sealUnlocked)) : '') : '';
+  document.querySelector('#seal-result')!.textContent = phase==='victory' && receipt?.sealClear !== undefined ? tf('sealClear', { n: receipt.sealClear }) + (receipt.sealUnlocked !== undefined ? ' '+tf('sealUnlock', { n: receipt.sealUnlocked }) : '') : '';
 }
 
 function resultBody(): string {
   if (profile.legacy.receipt && !arena.run.result) return t(profile.legacy.receipt.result === 'victory' ? 'victoryBody' : 'defeatBody');
   return t(arena.run.result === 'victory' ? 'victoryBody' : arena.run.reason === 'deadline' ? 'deadlineBody' : 'defeatBody') +
-    ' ' + t('resultStats').replace('{kills}', String(arena.combat.kills)).replace('{time}', String(Math.floor(arena.run.elapsed)));
+    ' ' + tf('resultStats', { kills: arena.combat.kills, time: Math.floor(arena.run.elapsed) });
 }
 
 function draftReason(option: import('./game/builds').DraftOption): string {
   const reason = option.reason;
   if (!reason) return '';
-  return reason.kind === 'synergy' ? t('reasonSynergy').replace('{item}', t(reason.id)) : t(`reason_${reason.tag}`);
+  return reason.kind === 'synergy' ? tf('reasonSynergy', { item: t(reason.id) }) : t(`reason_${reason.tag}`);
 }
 function unlockMarkup(id: LegacyId): string {
   const kind = SIGILS.includes(id as SigilId) ? 'rewardSigil' : ANOMALIES.includes(id as AnomalyId) ? 'rewardAnomaly' : 'rewardBranch';
@@ -260,7 +260,7 @@ function renderLegacy(): void {
 function renderDraft(): void {
   const panel = document.querySelector('#draft-panel')!;
   panel.innerHTML = `<h2>${t(arena.run.draftKind === 'curse' ? 'curseDraft' : 'mutationDraft')}</h2><p>${t('draftHint')}${arena.run.draft.some(option => option.direction) ? ' ' + t('openingDraftHint') : ''}${arena.run.draftKind === 'curse' && arena.combat.curses.length ? ' ' + t(arena.combat.curses.length === 2 ? 'curseFullHint' : 'curseSwapHint') : ''}</p><p id="draft-readiness" role="status"></p><div class="draft-options${arena.run.draft.some(option => option.direction) ? ' opening' : ''}">${arena.run.draft.map((option, index) =>
-    `<button class="draft-card" data-choice="${index}"><small>${t(option.direction ? `opening_${option.direction}` : option.action === 'keep' ? 'keepCurse' : arena.run.draftKind === 'curse' ? option.replaceSlot !== undefined ? 'replaceCurse' : 'addCurse' : trialRoute && trialRoute.mutations.find(id => !arena.combat.mutations.includes(id)) === option.id ? 'routeRecommended' : option.role)}</small><strong>${option.action === 'keep' ? arena.combat.curses.map(id => t(id)).join(' + ') : t(option.id)}</strong>${option.replaceSlot !== undefined ? `<span>${t('replaceCurseSlot').replace('{slot}', String(option.replaceSlot + 1)).replace('{item}', t(arena.combat.curses[option.replaceSlot]))}</span>` : ''}${trialRoute && option.id === trialRoute.curse && option.action !== 'keep' ? `<span class="draft-reason">${t('routeRecommended')}</span>` : ''}${option.reason ? `<span class="draft-reason">${draftReason(option)}</span>` : ''}<span>${option.action === 'keep' ? t('keepBuildDesc') : t(`${option.id}Desc`)}</span>${option.fractured ? `<span class="draft-reason">${t('fracturedChoice')}</span>` : ''}</button>`).join('')}</div>`;
+    `<button class="draft-card" data-choice="${index}"><small>${t(option.direction ? `opening_${option.direction}` : option.action === 'keep' ? 'keepCurse' : arena.run.draftKind === 'curse' ? option.replaceSlot !== undefined ? 'replaceCurse' : 'addCurse' : trialRoute && trialRoute.mutations.find(id => !arena.combat.mutations.includes(id)) === option.id ? 'routeRecommended' : option.role)}</small><strong>${option.action === 'keep' ? arena.combat.curses.map(id => t(id)).join(' + ') : t(option.id)}</strong>${option.replaceSlot !== undefined ? `<span>${tf('replaceCurseSlot', { slot: option.replaceSlot + 1, item: t(arena.combat.curses[option.replaceSlot]) })}</span>` : ''}${trialRoute && option.id === trialRoute.curse && option.action !== 'keep' ? `<span class="draft-reason">${t('routeRecommended')}</span>` : ''}${option.reason ? `<span class="draft-reason">${draftReason(option)}</span>` : ''}<span>${option.action === 'keep' ? t('keepBuildDesc') : t(`${option.id}Desc`)}</span>${option.fractured ? `<span class="draft-reason">${t('fracturedChoice')}</span>` : ''}</button>`).join('')}</div>`;
   updateDraftReadiness();
 }
 

@@ -33,6 +33,8 @@ Bản concept trên [Wi-Fi](http://192.168.1.12:4278/) là bản đã duyệt ng
 
 User chấp nhận các chỉnh này: “Accept tweaks” (2026-11-26), ghi tại `designAcceptance` trong PROGRESS. Đây là chấp nhận design, chưa phải lock hay playtest. Có 17 vector B-01–B-17 bàn giao CODE. CODE-01/02/05/06, VERIFY-01 và ART-02 đã đồng bộ. ART-02 chờ `$design-decision` cho sprite vẽ bằng code. Hash K-B trong SPEC-04 re-pin sang rev6, giữ `previousSha256` và ghi chú. Status trả `execute_task DR-P4-CONCEPT-03`. Chưa commit.
 
+**Dọn repo 2026-11-26 (không đổi hành vi).** Xóa ~4,2 GB file tạm (`.tmp*`, `.test-build`), `public/assets/fractured-vessel.svg` không còn được code dùng. Chuyển entry phụ vào `src/playtest/` và `src/harness/`, thêm `tf` (i18n) và `clamp` dùng chung, tối ưu `rectHit/sweepDisc`. Digest mô phỏng 3600 tick trước/sau giống hệt; 437 test, typecheck, build PASS. Quy ước cấu trúc ở mục "Tổ chức source code" của AGENTS.md. Chưa commit.
+
 **ONE NEXT ACTION** Khi nhận next, làm [DR-P4-CONCEPT-03](docs/dungeon-redesign/planning/tickets/DR-P4-CONCEPT-03.md) cho Abyss Regent. Giao Codex chỉ việc sinh ảnh concept: brief gọn, `-m gpt-6-luna`. Claude tự ghi provenance, ticket, PROGRESS và handoff.
 
 ## CONTEXT — DR-P2 · ĐÃ NGHIỆM THU TỔNG THỂ · 2026-11-25
