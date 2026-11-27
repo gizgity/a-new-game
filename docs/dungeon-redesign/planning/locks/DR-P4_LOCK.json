@@ -1,0 +1,194 @@
+{
+  "milestone": "DR-P4",
+  "revision": 1,
+  "date": "2026-11-27",
+  "status": "LOCKED",
+  "readiness": "READY_FOR_SPEC_LOCK_REVIEW",
+  "task": "DR-P4-LOCK-01",
+  "issues": [],
+  "approval": {
+    "quote": "Duyệt khóa DR-P4 rev1",
+    "date": "2026-11-27",
+    "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi trình manifest DR-P4 rev1 và hỏi xác nhận Regent concept-only.",
+    "scope": "Đúng 19 artifact trong DR-P4_LOCK.json rev1 (K-B rev7, plan rev2, audit rev2, proof SPEC-02–05, bốn target, baseline K-W/K-A/K-E). Regent rev3 giữ concept-only; tỷ lệ chơi kiểm ở ART-03/VERIFY-01. Không phải visual/playtest acceptance."
+  },
+  "scope": "K-B rev7: bốn Boss (Chain Warden tái dùng P2, Void Archer/Sếu Khâm Liệm rev2, Seal Binder/Ấn Truy rev2, Abyss Regent hai pha rev3), clock/outcome/wave/cleanup, scaling theo depth/A0–A4 và hợp đồng bàn giao K-X trên world K-W rev2 + K-A rev1 + K-E rev1. Binder/Regent là concept-only; sprite Binder vẽ bằng code theo DD-0004. Runtime, actual-vs-target, playtest và thiết bị thật kiểm sau khóa ở CODE/ART/VERIFY.",
+  "precedence": [
+    "R01–R12 V1 và K-W/K-A/K-E đã khóa là baseline; plan P4 rev2 là inventory ticket/coverage hiện hành.",
+    "K-B rev7 §1–4 giữ luật rev6 (SPEC-05 design probe, user “Accept tweaks” 2026-11-26); §5/§6 thêm target Regent rev3. Proof SPEC-02–05 là vector bàn giao CODE.",
+    "Sếu Khâm Liệm lấy Archer rev2; Binder lấy rev2 Ấn Truy thay ba hàng R08 cũ; Regent lấy rev3. Warden giữ target P2 rev1, không mở lại artwork.",
+    "DD-0004 (DESIGN_DECISIONS.md): sprite runtime Binder vẽ bằng code, chỉ áp dụng Binder; file registry append-only không đưa vào hash."
+  ],
+  "artifacts": [
+    {
+      "type": "SPEC",
+      "revision": 7,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P4_BOSSES.md",
+      "sha256": "62de105be6c8f904a2c01624fdbf9f8d5095a2be1335eb9ce71f0e1aaf5678fd",
+      "normalization": "lf"
+    },
+    {
+      "type": "PLAN",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/planning/DR-P4_PLAN.md",
+      "sha256": "4488b0e094c3fc29156a6acc3b4d8932a3f643b5d234b7c8a81be0af14a6f983",
+      "normalization": "lf"
+    },
+    {
+      "type": "REVIEW",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/planning/DR-P4_READINESS_AUDIT_R2.md",
+      "sha256": "ae49dd0e47fd76dcaad894c9aa318b0c279f12b64960c0a79ad62428b23f98dc",
+      "normalization": "lf"
+    },
+    {
+      "type": "REFERENCE",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/evidence/DR-P4-SPEC-02.md",
+      "sha256": "15b0a427e26d31007006ca86486b75befda5c976aed46916be52a238726f47bc",
+      "normalization": "lf"
+    },
+    {
+      "type": "REFERENCE",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/evidence/DR-P4-SPEC-03/README.md",
+      "sha256": "2928e0bdb0e50b8ec1a21e8c9246fe0ea2769fd2bfdff5d9750dae01c89a1750",
+      "normalization": "lf"
+    },
+    {
+      "type": "REFERENCE",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/evidence/DR-P4-SPEC-04/README.md",
+      "sha256": "b394545e5fa9a93f7ac67a131de4311cc65249160957bf4a52d0c951735aa563",
+      "normalization": "lf"
+    },
+    {
+      "type": "REFERENCE",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/evidence/DR-P4-SPEC-05/README.md",
+      "sha256": "0482fa0f7b9bbf7084fd3283480eb7005e160e690b4100b9f9a8e8078ad05d5e",
+      "normalization": "lf"
+    },
+    {
+      "type": "TARGET",
+      "id": "DR-P2-WARDEN-T01",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/manifest.json",
+      "sha256": "6d994d12f4978229d510ad445320878a73cc46790fa2fd233ee85057e00366f1",
+      "normalization": "lf",
+      "approval": {
+        "quote": "duyệt",
+        "date": "2026-11-22",
+        "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi trình WARDEN-T01 rev1.",
+        "scope": "Tạo hình Chain Warden, chiều cao đứng 2:1 so với nhân vật và Grunt tiếp viện, tư thế và dấu báo của Càn quét, Nện xích và Phóng móc.",
+        "reviewedManifestSha256": "e287c10244877e5bc0bd18417bb5714f061b444c1dfe4215c2e38aafcc98564b",
+        "targetSha256": "6d994d12f4978229d510ad445320878a73cc46790fa2fd233ee85057e00366f1"
+      }
+    },
+    {
+      "type": "TARGET",
+      "id": "DR-P4-ARCHER-T01",
+      "revision": 2,
+      "approval": {
+        "quote": "duyệt concept",
+        "date": "2026-11-25",
+        "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi gửi đường dẫn Wi-Fi của bản xem Sếu Khâm Liệm rev2.",
+        "scope": "Tạo hình và hướng trận Void Archer rev2 gồm sếu-nỏ, dụ mỏ mắc đinh để lộ chuông, phản ứng cận/xa và bước chéo sau nửa máu.",
+        "targetSha256": "d2b6abc2d790b9783159cacb32982007ea7a172f4125c9f41b21beedf138d965"
+      },
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/manifest.json",
+      "sha256": "d2b6abc2d790b9783159cacb32982007ea7a172f4125c9f41b21beedf138d965",
+      "normalization": "lf"
+    },
+    {
+      "type": "APPROVAL",
+      "revision": 2,
+      "id": "DR-P4-ARCHER-T01",
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/APPROVAL_R2.json",
+      "sha256": "b0b8e163141de30146ce3e3162d20cbf3eb906eecd2992da219c7e9cd9ce0833",
+      "normalization": "lf"
+    },
+    {
+      "type": "TARGET",
+      "id": "DR-P4-BINDER-T01",
+      "revision": 2,
+      "approval": {
+        "quote": "ok, concept đã duyệt",
+        "date": "2026-11-26",
+        "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi chốt concept sheet rev2 Seal Binder.",
+        "scope": "Tạo hình Seal Binder rev2 Ấn Truy: năm pose Khép/Bay lên, Giáng, Mở, Kẹt và decal Ấn tích trong concept-sheet.png; hướng trận theo DIRECTION.md. Concept-only, không mockup theo chỉ dẫn user.",
+        "targetSha256": "bf0bc3c230a800e40c6000d282a79aef127b8c7131e82987da8ccaece8600f33"
+      },
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/rev2/concept-sheet.png",
+      "sha256": "bf0bc3c230a800e40c6000d282a79aef127b8c7131e82987da8ccaece8600f33"
+    },
+    {
+      "type": "APPROVAL",
+      "revision": 2,
+      "id": "DR-P4-BINDER-T01",
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/rev2/APPROVAL_R2.json",
+      "sha256": "41d7cf1f4c8cdf6c7ad90083acb1a0b5852d67c8cb5e519962b1df0f3c9a5030",
+      "normalization": "lf"
+    },
+    {
+      "type": "TARGET",
+      "id": "DR-P4-REGENT-T01",
+      "revision": 3,
+      "approval": {
+        "quote": "Duyệt rev3",
+        "date": "2026-11-27",
+        "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi trình concept sheet rev3 Abyss Regent.",
+        "scope": "Tạo hình Abyss Regent rev3: bảy pose Đứng, Xuyên tuyến, Quạt, Hai ấn, Chuyển pha 1,4s, Nện pha 2 và Chết trong concept-sheet.png, palette như trình bày. Concept-only.",
+        "targetSha256": "1aa0b64347a75f09a77b4a7e230d296ecb0a622314a233f47ff078980b08ef61"
+      },
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/concept-sheet.png",
+      "sha256": "1aa0b64347a75f09a77b4a7e230d296ecb0a622314a233f47ff078980b08ef61"
+    },
+    {
+      "type": "APPROVAL",
+      "revision": 3,
+      "id": "DR-P4-REGENT-T01",
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/APPROVAL_R3.json",
+      "sha256": "2c709ca2cac8991a59e27059cbb2608af00d3388978d95dc33e6a0d28c9e65bf",
+      "normalization": "lf"
+    },
+    {
+      "type": "BASELINE",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/DR-P0_PLAN.md",
+      "sha256": "785809404d276b5753c1268506142d223d4bc875516bbec3d7e53a5525ceaf7a",
+      "normalization": "lf"
+    },
+    {
+      "type": "BASELINE",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/REVIEW_V1.md",
+      "sha256": "a3042a3fa81d5bd32ef2b4fc222a4296d6ed3ab4b66c3bdd5b5158255f544154",
+      "normalization": "lf"
+    },
+    {
+      "type": "BASELINE",
+      "id": "K-W",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/planning/locks/DR-P1_LOCK_R2.json",
+      "sha256": "764a734a24a6f268b9503a4aa8b8758f45c558a85e03c00c3945dca3884061a3",
+      "normalization": "lf"
+    },
+    {
+      "type": "BASELINE",
+      "id": "K-A",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/locks/DR-P3_LOCK.json",
+      "sha256": "2cfb181524f23b5c62e5190ece8101a82aff6b9bea193564e2d4545d87e9f9b5",
+      "normalization": "lf"
+    },
+    {
+      "type": "BASELINE",
+      "id": "K-E",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/locks/DR-P2_LOCK.json",
+      "sha256": "85657da21cdc998e492096875883b33e209a77f9010a60470008d56ec7752f51",
+      "normalization": "lf"
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "id": "DR-P4-ART-02",
+  "revision": 1,
+  "date": "2026-11-27",
+  "decision": "DD-0004 (sprite Binder vẽ bằng code)",
+  "lock": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P4_LOCK.json",
+    "revision": 1
+  },
+  "target": {
+    "id": "DR-P4-BINDER-T01",
+    "revision": 2,
+    "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/rev2/APPROVAL_R2.json"
+  },
+  "generator": "draw_binder.py (Python Pillow, supersample x4, seed cố định)",
+  "rights": "Mã và ảnh do agent vẽ cho dự án; không dùng nguồn bên thứ ba.",
+  "box": 320,
+  "pivot": [
+    160,
+    168
+  ],
+  "hoverPx": 14,
+  "idleHeightPx": 100,
+  "facings": "N/A — một góc nhìn, thân lơ lửng gần đối xứng (concept rev2 chỉ có một góc)",
+  "stateMap": {
+    "idle/khép": "binder/idle",
+    "windup Ấn truy": "binder/idle",
+    "bay lên + bóng đuổi": "binder/rise",
+    "giáng (deadline)": "binder/slam",
+    "Vành kép / Thập tự ấn windup": "binder/open",
+    "Vành kép / Thập tự ấn active": "binder/open_active",
+    "kẹt": "binder/stuck",
+    "hit": "binder/hit",
+    "death": "binder/death_0..2",
+    "decal ấn tích": "binder/seal"
+  },
+  "notApplicable": {
+    "recovery sống riêng": "K-B không có state recovery khác idle; dùng idle",
+    "bốn hướng": "xem facings"
+  },
+  "frames": {
+    "binder/idle": {
+      "bbox": [
+        124,
+        59,
+        196,
+        159
+      ],
+      "size": [
+        72,
+        100
+      ],
+      "anchors": {
+        "core": [
+          160,
+          82
+        ],
+        "tip": [
+          160,
+          158
+        ],
+        "floorShadow": [
+          160,
+          168
+        ]
+      },
+      "pivot": [
+        160,
+        168
+      ]
+    },
+    "binder/hit": {
+      "bbox": [
+        124,
+        59,
+        196,
+        159
+      ],
+      "size": [
+        72,
+        100
+      ],
+      "anchors": {
+        "core": [
+          160,
+          82
+        ],
+        "tip": [
+          160,
+          158
+        ]
+      },
+      "pivot": [
+        160,
+        168
+      ]
+    },
+    "binder/rise": {
+      "bbox": [
+        119,
+        0,
+        192,
+        136
+      ],
+      "size": [
+        73,
+        136
+      ],
+      "anchors": {
+        "core": [
+          156,
+          60
+        ],
+        "tip": [
+          161,
+          136
+        ]
+      },
+      "pivot": [
+        160,
+        168
+      ]
+    },
+    "binder/slam": {
+      "bbox": [
+        87,
+        0,
+        189,
+        166
+      ],
+      "size": [
+        102,
+        166
+      ],
+      "anchors": {
+        "core": [
+          164,
+          88
+        ],
+        "tip": [
+          172,
+          162
+        ],
+        "impact": [
+          160,
+          168
+        ]
+      },
+      "pivot": [
+        160,
+        168
+      ]
+    },
+    "binder/open": {
+      "bbox": [
+        80,
+        84,
+        241,
+        157
+      ],
+      "size": [
+        161,
+        73
+      ],
+      "anchors": {
+        "core": [
+          160,
+          112
+        ],
+        "ringCenter": [
+          160,
+          112
+        ],
+        "wingTipL": [
+          80,
+          118
+        ],
+        "wingTipR": [
+          240,
+          118
+        ]
+      },
+      "pivot": [
+        160,
+        168
+      ]
+    },
+    "binder/open_active": {
+      "bbox": [
+        80,
+        84,
+        241,
+        157
+      ],
+      "size": [
+        161,
+        73
+      ],
+      "anchors": {
+        "core": [
+          160,
+          112
+        ],
+        "ringCenter": [
+          160,
+          112
+        ],
+        "wingTipL": [
+          80,
+          118
+        ],
+        "wingTipR": [
+          240,
+          118
+        ]
+      },
+      "pivot": [
+        160,
+        168
+      ]
+    },
+    "binder/stuck": {
+      "bbox": [
+        124,
+        71,
+        196,
+        177
+      ],
+      "size": [
+        72,
+        106
+      ],
+      "anchors": {
+        "core": [
+          160,
+          94
+        ],
+        "tip": [
+          160,
+          170
+        ],
+        "sealContact": [
+          160,
+          168
+        ]
+      },
+      "pivot": [
+        160,
+        168
+      ]
+    },
+    "binder/death_0": {
+      "bbox": [
+        124,
+        59,
+        196,
+        159
+      ],
+      "size": [
+        72,
+        100
+      ],
+      "anchors": {
+        "core": [
+          160,
+          82
+        ]
+      },
+      "pivot": [
+        160,
+        168
+      ]
+    },
+    "binder/death_1": {
+      "bbox": [
+        105,
+        57,
+        216,
+        156
+      ],
+      "size": [
+        111,
+        99
+      ],
+      "anchors": {
+        "core": [
+          160,
+          82
+        ]
+      },
+      "pivot": [
+        160,
+        168
+      ]
+    },
+    "binder/death_2": {
+      "bbox": [
+        88,
+        56,
+        232,
+        176
+      ],
+      "size": [
+        144,
+        120
+      ],
+      "anchors": {
+        "core": [
+          160,
+          82
+        ]
+      },
+      "pivot": [
+        160,
+        168
+      ]
+    },
+    "binder/seal": {
+      "bbox": [
+        9,
+        9,
+        119,
+        119
+      ],
+      "size": [
+        110,
+        110
+      ],
+      "anchors": {
+        "center": [
+          64,
+          64
+        ],
+        "note": "decal sàn 128px; renderer scale theo 1D"
+      },
+      "pivot": [
+        64,
+        64
+      ]
+    }
+  },
+  "atlas": {
+    "png": "public/assets/dungeon/p4/binder-v1.png",
+    "sha256": "5dfb9b4e5b2fdd83595eff345a8a00ec38695643d49972c6c2e67a7279ea3eac",
+    "size": [
+      1024,
+      294
+    ]
+  },
+  "atlasJson": {
+    "path": "public/assets/dungeon/p4/binder-v1.json",
+    "sha256": "2d33a8f2e0f294b02f3915892562c99e6ba769e7f3c8c02d4ab1394522213db2"
+  }
+}

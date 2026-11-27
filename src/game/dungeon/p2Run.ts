@@ -150,6 +150,14 @@ export class DungeonP2Run {
 
   retryMid() { return this.progress.retryMid(this.nextCommand()); }
 
+  /** True during the Regent transform; the host skips `step` and feeds `advanceFreeze` instead. */
+  get frozen() { return this.combat.bossFrozen; }
+
+  /** Presentation clock of the transform. Paused or hidden time does not count; returns the ms left. */
+  advanceFreeze(deltaMs: number, foreground: boolean) {
+    return this.combat.advanceBossFreeze(deltaMs, foreground && this.status === 'playing');
+  }
+
   world(visible: Rect, facing: Point): ActionWorld {
     return { playing: this.status === 'playing', alive: this.player.hp > 0, player: this.player.point, zone: this.player.zone,
       facing, visible, speed: PLAYER_SPEED * this.nodeStats.moveScale, targets: this.combat.actionTargets(true), queries: this.session.queries,

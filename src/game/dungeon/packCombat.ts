@@ -8,7 +8,7 @@ import { DungeonPackAI } from './packAi.js';
 import type { PackWindup } from './packAttacks.js';
 import type { WorldQueries } from './queries.js';
 import type { DungeonNodeStats } from './skillStats.js';
-import { DungeonWarden, type WardenEntry } from './warden.js';
+import { isBossProfileId, prepareBossProfile, type BossEncounter, type BossAdmission, type BossProfileId } from './bossProfile.js';
 
 type ActionResult = NonNullable<ReturnType<DungeonActions['step']>>;
 type PackAIFrame = NonNullable<ReturnType<DungeonPackAI['step']>>;
@@ -35,9 +35,11 @@ export class DungeonPackCombat {
   readonly actions: DungeonActions;
   private readonly dungeonActors: Map<number, DungeonDamageActor>;
   private dungeonPlayerId: number | undefined;
-  private warden: DungeonWarden | null = null;
+  private warden: BossEncounter | null = null;
 
-  constructor(private readonly encounter: DungeonEncounter, private readonly queries: WorldQueries, private readonly node: DungeonNodeStats) {
+  constructor(private readonly encounter: DungeonEncounter, private readonly queries: WorldQueries, private readonly node: DungeonNodeStats,
+    readonly profileId: BossProfileId = 'warden') {
+    if (!isBossProfileId(profileId)) throw new RangeError('Unknown boss profile');
     this.resolver = new DungeonDamageResolver(encounter.token, true);
     this.dungeonActors = new Map(encounter.actors);
     this.actions = new DungeonActions(encounter.token, this.resolver.nextCast);
@@ -51,22 +53,27 @@ export class DungeonPackCombat {
     return this.actions.step(frame, { ...world, walkSlow }, loadout, beforeActions);
   }
 
-  prepareBoss(input: WardenEntry) {
+  prepareBoss(input: BossAdmission) {
     if (this.warden || input.token !== this.encounter.token || input.identity !== this.encounter.identity &&
         Object.keys(this.encounter.identity).some(key => {
-          const field = key as keyof WardenEntry['identity'];
+          const field = key as keyof BossAdmission['identity'];
           return this.encounter.identity[field] !== input.identity[field];
         })) return null;
-    return DungeonWarden.prepare(input, this.queries, this.resolver, this.node);
+    return prepareBossProfile(this.profileId, input, this.queries, this.resolver, this.node);
   }
 
-  enterBoss(warden: DungeonWarden) {
+  enterBoss(warden: BossEncounter) {
     this.warden = warden;
     this.actions.leaveZone();
     return this.isolateDungeon(this.encounter.token);
   }
 
   bossSnapshot() { return this.warden?.snapshot() ?? null; }
+
+  /** Regent transform: no action or damage tick may run while this is true. */
+  get bossFrozen() { return this.warden?.frozen === true; }
+
+  advanceBossFreeze(deltaMs: number, foreground: boolean) { return this.warden?.advanceFreeze?.(deltaMs, foreground) ?? 0; }
 
   movementBodies(zone: DungeonPlayerDamageActor['zone']) {
     return zone === 'boss' ? this.warden?.actors ?? [] : this.encounter.actors.values();
@@ -108,7 +115,7 @@ export class DungeonPackCombat {
 
   step(frame: Frame) {
     const { token, tick, playing, player } = frame;
-    if (!playing || token !== this.encounter.token || player.hp <= 0) return null;
+    if (!playing || token !== this.encounter.token || player.hp <= 0 || this.bossFrozen) return null;
     if (this.encounter.actors.has(player.id)) throw new RangeError('Player ID collides with dungeon roster');
     const warden = this.warden;
     if (warden && (player.zone !== 'boss' || warden.closed || warden.actor.hp <= 0)) return null;
@@ -138,8 +145,8 @@ export class DungeonPackCombat {
         cues.started.push(...ai.started.map(windup => this.cue(windup, 'windup')));
         cues.cancelled.push(...ai.cancelled.map(windup => this.cue(windup, 'cancel')));
       },
-      defenseFor: (actor, contactTick) => {
-        if (warden) return undefined;
+      defenseFor: (actor, contactTick, contact) => {
+        if (warden) return warden.defenseFor?.(actor, contactTick, contact);
         const member = this.encounter.actors.get(actor.id);
         return member ? this.ai.defenseFor(member, contactTick) : undefined;
       },

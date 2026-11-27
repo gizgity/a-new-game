@@ -6,7 +6,11 @@ export type ImpactShape =
   | Readonly<{ kind: 'direct'; targets: readonly number[] }>
   | Readonly<{ kind: 'disk'; radius: number }>
   | Readonly<{ kind: 'cone'; direction: Point; radius: number; halfAngle: number }>
-  | Readonly<{ kind: 'beam'; direction: Point; length: number; width: number }>;
+  | Readonly<{ kind: 'beam'; direction: Point; length: number; width: number }>
+  /** Annulus [inner, outer] around the origin (K-B Vành kép layer 1). */
+  | Readonly<{ kind: 'ring'; inner: number; outer: number }>
+  /** Two perpendicular lanes through the origin; each of the four arms is `length` long and wall-clipped on its own. One shape = one hit. */
+  | Readonly<{ kind: 'cross'; direction: Point; length: number; width: number }>;
 
 export const along = (point: Point, direction: Point, length: number): Point =>
   ({ x: point.x + direction.x * length, y: point.y + direction.y * length });
@@ -52,6 +56,25 @@ export function impactContains(shape: ImpactShape, origin: Point, zone: Zone, qu
       const forward = dx * direction.x + dy * direction.y;
       const side = Math.abs(dx * direction.y - dy * direction.x);
       return forward >= -1e-10 && forward <= length + 1e-10 && side <= shape.width / 2 + 1e-10 && queries.lineOfSight(origin, point, zone);
+    };
+  }
+  if (shape.kind === 'ring') {
+    return (_id: number, point: Point) => {
+      const length = Math.hypot(point.x - origin.x, point.y - origin.y);
+      return length >= shape.inner - 1e-10 && length <= shape.outer + 1e-10 && queries.lineOfSight(origin, point, zone);
+    };
+  }
+  if (shape.kind === 'cross') {
+    const axis = unitVector(shape.direction), normal = { x: -axis.y, y: axis.x };
+    const arms = [axis, normal, { x: -axis.x, y: -axis.y }, { x: -normal.x, y: -normal.y }]
+      .map(direction => ({ direction, length: clipBeamLength(origin, direction, shape.length, zone, queries) }));
+    return (_id: number, point: Point) => {
+      const dx = point.x - origin.x, dy = point.y - origin.y;
+      return arms.some(({ direction, length }) => {
+        const forward = dx * direction.x + dy * direction.y;
+        return length >= 0 && forward >= -1e-10 && forward <= length + 1e-10 &&
+          Math.abs(dx * direction.y - dy * direction.x) <= shape.width / 2 + 1e-10;
+      }) && queries.lineOfSight(origin, point, zone);
     };
   }
   const direction = shape.kind === 'cone' ? unitVector(shape.direction) : null;

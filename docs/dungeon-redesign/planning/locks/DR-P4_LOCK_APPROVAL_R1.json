@@ -1,0 +1,12 @@
+{
+  "milestone": "DR-P4",
+  "revision": 1,
+  "status": "LOCKED",
+  "approval": {
+    "quote": "Duyệt khóa DR-P4 rev1",
+    "date": "2026-11-27",
+    "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi trình manifest DR-P4 rev1 và hỏi xác nhận Regent concept-only.",
+    "scope": "Đúng 19 artifact trong DR-P4_LOCK.json rev1 (K-B rev7, plan rev2, audit rev2, proof SPEC-02–05, bốn target, baseline K-W/K-A/K-E). Regent rev3 giữ concept-only; tỷ lệ chơi kiểm ở ART-03/VERIFY-01. Không phải visual/playtest acceptance."
+  },
+  "draft": "docs/dungeon-redesign/planning/locks/DR-P4_LOCK_R1_DRAFT.json"
+}

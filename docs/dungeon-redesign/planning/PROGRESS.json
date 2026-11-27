@@ -3327,9 +3327,31 @@
         "DR-P4-REGENT-T01"
       ],
       "planningAudit": {
-        "status": "NOT_RUN",
+        "status": "PASS",
+        "outputs": [
+          {
+            "path": "docs/dungeon-redesign/planning/DR-P4_READINESS_AUDIT.md",
+            "sha256": "377613230b593f8357ca6b34715e492365f553b5c031580f00381a8a966c449f",
+            "normalization": "lf"
+          },
+          {
+            "path": "docs/dungeon-redesign/planning/DR-P4_READINESS_AUDIT_R2.md",
+            "sha256": "ae49dd0e47fd76dcaad894c9aa318b0c279f12b64960c0a79ad62428b23f98dc",
+            "normalization": "lf"
+          },
+          {
+            "path": "docs/dungeon-redesign/planning/DR-P4_PLAN.md",
+            "sha256": "4488b0e094c3fc29156a6acc3b4d8932a3f643b5d234b7c8a81be0af14a6f983",
+            "normalization": "lf"
+          },
+          {
+            "path": "docs/dungeon-redesign/planning/specs/DR-P4_BOSSES.md",
+            "sha256": "62de105be6c8f904a2c01624fdbf9f8d5095a2be1335eb9ce71f0e1aaf5678fd",
+            "normalization": "lf"
+          }
+        ],
         "issues": [],
-        "outputs": []
+        "note": "P4-AUDIT-03 đóng 2026-11-27 bằng DD-0004 Approved (user gọi /design-decision): sprite Binder vẽ bằng code; ART-02 đã ghi đồng bộ. P4-AUDIT-01/02 sửa 2026-11-27: K-B rev7 §5/§6 (re-pin SPEC-04/05 có previousSha256), plan rev2 (rev1 giữ ở DR-P4_PLAN_R1_HISTORY.md), mục đồng bộ Regent rev3 trong ART-03/CODE-05/VERIFY-01. Status giữ NEEDS_REPAIR cho tới khi chạy lại audit (rev2). Audit rev2 PASS 2026-11-27."
       },
       "tasks": [
         {
@@ -3540,10 +3562,10 @@
             "outputs": [
               {
                 "path": "docs/dungeon-redesign/planning/specs/DR-P4_BOSSES.md",
-                "sha256": "4dd78ae498d4d33689203b7b0ed5be28f780030640a38a9f14fe35415f71de63",
+                "sha256": "62de105be6c8f904a2c01624fdbf9f8d5095a2be1335eb9ce71f0e1aaf5678fd",
                 "normalization": "lf",
-                "previousSha256": "5b6b7d70cfff75c7572f8520296ead385c3c352e1f9c9be3b32d720508fd7b2a",
-                "rehashNote": "K-B rev6 (SPEC-05, 2026-11-26) chỉ thay phần Seal Binder; nội dung task này giữ nguyên."
+                "previousSha256": "4dd78ae498d4d33689203b7b0ed5be28f780030640a38a9f14fe35415f71de63",
+                "rehashNote": "K-B rev7 (repair P4-AUDIT-01/02, 2026-11-27) chỉ cập nhật §5/§6; nội dung task này giữ nguyên."
               },
               {
                 "path": "docs/dungeon-redesign/planning/tickets/DR-P4-SPEC-04.md",
@@ -3578,7 +3600,46 @@
           "file": "docs/dungeon-redesign/planning/tickets/DR-P4-ART-01.md",
           "dependsOn": [
             "DR-P4-CONCEPT-01"
-          ]
+          ],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "docs/dungeon-redesign/art/DR-P4-ART-01/manifest-v1.json",
+                "sha256": "f2d2ebc16bd86222f18e537b53ff9feb64ad4c77b258b240fc89b9ad97a1e8f7",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/art/DR-P4-ART-01/registration-v1.json",
+                "sha256": "1418d52a4523d8e839b396be8c72edba2eaf6010dd83e750e251159a3eddeb1d",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/art/DR-P4-ART-01/export_archer.py",
+                "sha256": "0bdddc330b8f1258f36611926bbeac754aa1af2c7af9f529528280432cc9c9ff",
+                "normalization": "bytes"
+              },
+              {
+                "path": "public/assets/dungeon/p4/archer-v1.png",
+                "sha256": "66e9ae348c7f1b8a2eb70010c11f082b2cbb972ad067e960069f5bba618c8570"
+              },
+              {
+                "path": "public/assets/dungeon/p4/archer-v1.json",
+                "sha256": "202abe03f0053319987ac95777f0663c03ea87ea0cfd58260cb23513b357d6d9",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-ART-01/README.md",
+                "sha256": "967967ceaa8e2e1ed8d8090b08af0ac6faf3a4c90b32bfce5f1f32ef9a6ea167",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/tickets/DR-P4-ART-01.md",
+                "sha256": "0c889714c89529906b7e2eada601c508ae5be09813e258c108be17d0fc8a0f06",
+                "normalization": "lf"
+              }
+            ]
+          }
         },
         {
           "id": "DR-P4-CONCEPT-02",
@@ -3703,7 +3764,46 @@
           "dependsOn": [
             "DR-P4-CONCEPT-02",
             "DR-P4-SPEC-05"
-          ]
+          ],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "docs/dungeon-redesign/art/DR-P4-ART-02/manifest-v1.json",
+                "sha256": "1d813371dd15b2d05f85d4ef95503849909ad2be2c5ced8c9cb1609633defbd6",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/art/DR-P4-ART-02/draw_binder.py",
+                "sha256": "262cd4e3a00f61e2285970d6cf5a6c900abe7f5a4c48d9e3e964d7b52560a0fe",
+                "normalization": "bytes"
+              },
+              {
+                "path": "docs/dungeon-redesign/art/DR-P4-ART-02/composite.py",
+                "sha256": "c09a86905e2443947681f8ce289439e526990d3f3fe077c4680028a8035a18f0",
+                "normalization": "bytes"
+              },
+              {
+                "path": "public/assets/dungeon/p4/binder-v1.png",
+                "sha256": "5dfb9b4e5b2fdd83595eff345a8a00ec38695643d49972c6c2e67a7279ea3eac"
+              },
+              {
+                "path": "public/assets/dungeon/p4/binder-v1.json",
+                "sha256": "2d33a8f2e0f294b02f3915892562c99e6ba769e7f3c8c02d4ab1394522213db2",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-ART-02/README.md",
+                "sha256": "7f8e7e6f361b52a3419cee23d7d439badf709f17a026522bb17334bd38b03735",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/tickets/DR-P4-ART-02.md",
+                "sha256": "4f631071cb663836c1ead2274f5164ef8300cd9b0e5646bec530e348e96fe2b9",
+                "normalization": "lf"
+              }
+            ]
+          }
         },
         {
           "id": "DR-P4-SPEC-05",
@@ -3717,8 +3817,10 @@
             "outputs": [
               {
                 "path": "docs/dungeon-redesign/planning/specs/DR-P4_BOSSES.md",
-                "sha256": "4dd78ae498d4d33689203b7b0ed5be28f780030640a38a9f14fe35415f71de63",
-                "normalization": "lf"
+                "sha256": "62de105be6c8f904a2c01624fdbf9f8d5095a2be1335eb9ce71f0e1aaf5678fd",
+                "normalization": "lf",
+                "previousSha256": "4dd78ae498d4d33689203b7b0ed5be28f780030640a38a9f14fe35415f71de63",
+                "rehashNote": "K-B rev7 (repair P4-AUDIT-01/02, 2026-11-27) chỉ cập nhật §5/§6; nội dung task này giữ nguyên."
               },
               {
                 "path": "docs/dungeon-redesign/planning/tickets/DR-P4-SPEC-05.md",
@@ -3759,14 +3861,187 @@
           "file": "docs/dungeon-redesign/planning/tickets/DR-P4-CONCEPT-03.md",
           "dependsOn": [
             "DR-P4-SPEC-03"
-          ]
+          ],
+          "review": {
+            "ready": true,
+            "outputs": [
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/concept-sheet.png",
+                "sha256": "1aa0b64347a75f09a77b4a7e230d296ecb0a622314a233f47ff078980b08ef61"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/concept-sheet-gray.png",
+                "sha256": "9e8289ba1a3ee3f2e872bfae1599d61df9d53a565647feb1508f6cbc10d832dc"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/README.md",
+                "sha256": "60b3f982f9a18c2d823cb7817de1ac1ae78f19f2f53ff793539d0dd5eb11ae07",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/prompt.json",
+                "sha256": "483874dcb4470ebfc001ca85c2a10ce1e214e06567e59b8bce8779c172722bf9",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/sheet.mjs",
+                "sha256": "8e3332ac4bbd6421d24c070a94d1dbfda6a5c82d805e533c8f207650f47b7292",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/regent-p1-idle.png",
+                "sha256": "7acd92e4994b3ef5669fefecb263fd52ca0dad5e0d087aaf1ef6048239025605"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/regent-p1-lance.png",
+                "sha256": "a38acaa414b86ed30a54309487f0e633d805b6526bc37c44d21bafa608bd3304"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/regent-p1-fan.png",
+                "sha256": "58dae36d8eb1e08583f4d32eefb5573da3ae1110a91fe40f589b27ed071072c7"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/regent-p1-seals.png",
+                "sha256": "3b6aae692d885934fd78a02334d93873ff5557bbd9aa0d0ff72fc2171d562efe"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/regent-transform.png",
+                "sha256": "0d81150eabe3b24e1ac3d401514e973ac07d01222a75c53ac3c152c8e730ae4a"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/regent-p2-slam.png",
+                "sha256": "e6dc68554ee0bd07b54deea68e129c674fdd108f10439945f6b0127e7b013cbc"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/regent-death.png",
+                "sha256": "98ad744f4bf54afabb1160183e854548c472713992f04898838c5105c8be6f5c"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/tickets/DR-P4-CONCEPT-03.md",
+                "sha256": "7d1c3c787c88273b25f9739ce75b5ec76f0c553afa5adbe02de388b1340739a4",
+                "normalization": "lf"
+              }
+            ],
+            "issues": []
+          },
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/APPROVAL_R3.json",
+                "sha256": "2c709ca2cac8991a59e27059cbb2608af00d3388978d95dc33e6a0d28c9e65bf",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/concept-sheet.png",
+                "sha256": "1aa0b64347a75f09a77b4a7e230d296ecb0a622314a233f47ff078980b08ef61"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/concept-sheet-gray.png",
+                "sha256": "9e8289ba1a3ee3f2e872bfae1599d61df9d53a565647feb1508f6cbc10d832dc"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/README.md",
+                "sha256": "60b3f982f9a18c2d823cb7817de1ac1ae78f19f2f53ff793539d0dd5eb11ae07",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/prompt.json",
+                "sha256": "483874dcb4470ebfc001ca85c2a10ce1e214e06567e59b8bce8779c172722bf9",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/regent-p1-idle.png",
+                "sha256": "7acd92e4994b3ef5669fefecb263fd52ca0dad5e0d087aaf1ef6048239025605"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/regent-p1-lance.png",
+                "sha256": "a38acaa414b86ed30a54309487f0e633d805b6526bc37c44d21bafa608bd3304"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/regent-p1-fan.png",
+                "sha256": "58dae36d8eb1e08583f4d32eefb5573da3ae1110a91fe40f589b27ed071072c7"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/regent-p1-seals.png",
+                "sha256": "3b6aae692d885934fd78a02334d93873ff5557bbd9aa0d0ff72fc2171d562efe"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/regent-transform.png",
+                "sha256": "0d81150eabe3b24e1ac3d401514e973ac07d01222a75c53ac3c152c8e730ae4a"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/regent-p2-slam.png",
+                "sha256": "e6dc68554ee0bd07b54deea68e129c674fdd108f10439945f6b0127e7b013cbc"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/regent-death.png",
+                "sha256": "98ad744f4bf54afabb1160183e854548c472713992f04898838c5105c8be6f5c"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/tickets/DR-P4-CONCEPT-03.md",
+                "sha256": "2d4600ae3e6badf9e0dbe38170d702371d7aaa832fe3cf27af068d4e23ac7084",
+                "normalization": "lf"
+              }
+            ],
+            "approval": {
+              "quote": "Duyệt rev3",
+              "date": "2026-11-27",
+              "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi trình concept sheet rev3 Abyss Regent.",
+              "scope": "Tạo hình Abyss Regent rev3: bảy pose Đứng, Xuyên tuyến, Quạt, Hai ấn, Chuyển pha 1,4s, Nện pha 2 và Chết trong concept-sheet.png, palette như trình bày. Concept-only."
+            }
+          }
         },
         {
           "id": "DR-P4-ART-03",
           "file": "docs/dungeon-redesign/planning/tickets/DR-P4-ART-03.md",
           "dependsOn": [
             "DR-P4-CONCEPT-03"
-          ]
+          ],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "docs/dungeon-redesign/art/DR-P4-ART-03/manifest-v1.json",
+                "sha256": "73c12f30d52e7908753c9e1515af25ec5b54cede7b0a812b99206f21c74a5c57",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/art/DR-P4-ART-03/registration-v1.json",
+                "sha256": "3d11c270eda85a25ce30c21552633760d1a7191e4ba4d581077bff081e749bb9",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/art/DR-P4-ART-03/export_regent.py",
+                "sha256": "4ec0eb89faf5b9857ea879c27fc68c1fafc34cc47551bdef44aa37b8d5623d1e",
+                "normalization": "bytes"
+              },
+              {
+                "path": "docs/dungeon-redesign/art/DR-P4-ART-03/composite.py",
+                "sha256": "08bae6bc12095ab12929af55f7a32d9f4900053c1a7f1532868a2d9a0071499c",
+                "normalization": "bytes"
+              },
+              {
+                "path": "public/assets/dungeon/p4/regent-v1.png",
+                "sha256": "bbd4a6ef8e9a9308745d316b5f69e072b5ffafcdd29a3b5a9ee0c172a621b808"
+              },
+              {
+                "path": "public/assets/dungeon/p4/regent-v1.json",
+                "sha256": "c88b2350c2808db43402631f2b878beb5e6e230f89418177bc9efd42b5b28786",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-ART-03/README.md",
+                "sha256": "77b9d7235b3700c1cc1f6ac55e452579fbb65dff6b0e3d89b7869e6046d070bd",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/tickets/DR-P4-ART-03.md",
+                "sha256": "8d012dbc7da0ea7caa1b91804c70932920953d77b19279d688d03579fc0cf49c",
+                "normalization": "lf"
+              }
+            ]
+          }
         },
         {
           "id": "DR-P4-CODE-01",
@@ -3775,21 +4050,221 @@
             "DR-P4-SPEC-03",
             "DR-P4-SPEC-04",
             "DR-P4-SPEC-05"
-          ]
+          ],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "src/game/dungeon/bossProfile.ts",
+                "sha256": "83c11aff2bc257acc0d73bee6413fb0437b31c1d60fb7048e61d9ba549677183",
+                "normalization": "bytes",
+                "previousSha256": "a2e093116a9be8e1f8af30ddbea4f70692df61dc132d8c9640cbf8a24bb53fba",
+                "rehashNote": "CODE-04 (2026-11-27) đăng ký profile regent, thêm freeze clock và DUNGEON_REGENT; hành vi Warden/Archer/Binder không đổi (462/462 test PASS)."
+              },
+              {
+                "path": "src/game/dungeon/packCombat.ts",
+                "sha256": "bc0f15aaccf9c6ff0e8a538ab54023de2aa77946fdb38a6f88d7aa88932ebdba",
+                "normalization": "bytes",
+                "previousSha256": "86a58460a1e8b5d2ef1684c8005fde258216a6d3bfccf14ec8334c959f43addb",
+                "rehashNote": "CODE-04 (2026-11-27) đăng ký profile regent, thêm freeze clock và DUNGEON_REGENT; hành vi Warden/Archer/Binder không đổi (462/462 test PASS)."
+              },
+              {
+                "path": "src/game/dungeon/encounterProgress.ts",
+                "sha256": "7edbdfc673adae72b155d4913747b8f799403875b2d0bc52528c9ad15e902318",
+                "normalization": "bytes",
+                "previousSha256": "68027631e9f255133985c1a9cf9077c7f1de61e717190d25351e65d6a32f878d",
+                "rehashNote": "CODE-04 (2026-11-27) đăng ký profile regent, thêm freeze clock và DUNGEON_REGENT; hành vi Warden/Archer/Binder không đổi (462/462 test PASS)."
+              },
+              {
+                "path": "tests/dungeon-boss-profile.test.mjs",
+                "sha256": "8d67c2d7f0e23ee419a629e50ca3f4c9609332f5a6eb7d729b989300f22722a7",
+                "normalization": "lf",
+                "previousSha256": "9fd13dd8062c3ebbdc7af09bd27a977ad52c590d4f1f909cf2a54dcc25865121",
+                "rehashNote": "CODE-04 (2026-11-27) đăng ký profile regent, thêm freeze clock và DUNGEON_REGENT; hành vi Warden/Archer/Binder không đổi (462/462 test PASS)."
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-CODE-01/README.md",
+                "sha256": "ddb4e569236f9c84c3635492ce9c9be68adfde60549adccc1b2141fdfa60ba08",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/tickets/DR-P4-CODE-01.md",
+                "sha256": "967aaa7cc079b389a1791167e6c4317d892f67dd5a870e830b761f4ac5ad2e3d",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/combat-v2/tasks/DR-P4-CODE-01.md",
+                "sha256": "70c9fe18c68150784c15a34d4b00375e97736594ab2161b35197a2a91f32ed58",
+                "normalization": "lf"
+              }
+            ]
+          }
         },
         {
           "id": "DR-P4-CODE-02",
           "file": "docs/dungeon-redesign/planning/tickets/DR-P4-CODE-02.md",
           "dependsOn": [
             "DR-P4-CODE-01"
-          ]
+          ],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "src/game/dungeon/archer.ts",
+                "sha256": "687154a35551157e071efab77d1ce8bc2e1738a1f54ec8c05a4fb12b2f7c629f",
+                "normalization": "bytes"
+              },
+              {
+                "path": "src/game/dungeon/archerGeometry.ts",
+                "sha256": "d1298db1d3328091fff8c903d7e97584f53df6b7c1c920da6e7c440bd2f68fa5",
+                "normalization": "bytes"
+              },
+              {
+                "path": "src/game/dungeon/bossWaves.ts",
+                "sha256": "e2f30b68a623b3e8e1c788cc2ca733f8b4e0a61978025a9c71a57581b7ac21ad",
+                "normalization": "bytes"
+              },
+              {
+                "path": "src/game/dungeon/bossMarkers.ts",
+                "sha256": "0d0d9d647b17693e46ecd76032873220d176d501be9ad874cc3fa19dd3bea03c",
+                "normalization": "bytes"
+              },
+              {
+                "path": "src/game/dungeon/bossProfile.ts",
+                "sha256": "83c11aff2bc257acc0d73bee6413fb0437b31c1d60fb7048e61d9ba549677183",
+                "normalization": "bytes",
+                "previousSha256": "a2e093116a9be8e1f8af30ddbea4f70692df61dc132d8c9640cbf8a24bb53fba",
+                "rehashNote": "CODE-04 (2026-11-27) đăng ký profile regent, thêm freeze clock và DUNGEON_REGENT; hành vi Warden/Archer/Binder không đổi (462/462 test PASS)."
+              },
+              {
+                "path": "src/game/dungeon/damageResolver.ts",
+                "sha256": "feade3dabd0b395c4dd0f48f9abaf7637ecc28ed859d0a74336fea91f7737b0c",
+                "normalization": "bytes",
+                "previousSha256": "2d69f42374aa68d164862439280c88a7ba39b13d554ac05cc366e8fcae21042f",
+                "rehashNote": "CODE-03 (2026-11-27): thêm shape ring/cross và đăng ký binder; hành vi Warden/Archer không đổi, 454/454 test PASS."
+              },
+              {
+                "path": "src/game/dungeon/packCombat.ts",
+                "sha256": "bc0f15aaccf9c6ff0e8a538ab54023de2aa77946fdb38a6f88d7aa88932ebdba",
+                "normalization": "bytes",
+                "previousSha256": "ffa40293060f56f7dd002923494d775397bd067086a1499a47ffbf19c6661f3c",
+                "rehashNote": "CODE-04 (2026-11-27) đăng ký profile regent, thêm freeze clock và DUNGEON_REGENT; hành vi Warden/Archer/Binder không đổi (462/462 test PASS)."
+              },
+              {
+                "path": "src/game/dungeon/wardenGeometry.ts",
+                "sha256": "7afd53d24489927a89b48a484dc6d4e36caaa104e8ee462af54e15313e86cdfc",
+                "normalization": "bytes"
+              },
+              {
+                "path": "src/game/config/dungeonEncounters.ts",
+                "sha256": "554f30805eb8953ca5b90d45008e6f3c9471217bee6a897b499be23953ea78dd",
+                "normalization": "bytes",
+                "previousSha256": "eb6a762e9f4f70ec8de2f9a8f4676805e68ec416f9d4872384eb8a189cac305c",
+                "rehashNote": "CODE-04 (2026-11-27) đăng ký profile regent, thêm freeze clock và DUNGEON_REGENT; hành vi Warden/Archer/Binder không đổi (462/462 test PASS)."
+              },
+              {
+                "path": "tests/dungeon-archer.test.mjs",
+                "sha256": "b8b20957522186662d8555190815d2737865cbeb67914423bdfb612b4f87cae9",
+                "normalization": "lf"
+              },
+              {
+                "path": "tests/dungeon-boss-profile.test.mjs",
+                "sha256": "8d67c2d7f0e23ee419a629e50ca3f4c9609332f5a6eb7d729b989300f22722a7",
+                "normalization": "lf",
+                "previousSha256": "9fd13dd8062c3ebbdc7af09bd27a977ad52c590d4f1f909cf2a54dcc25865121",
+                "rehashNote": "CODE-04 (2026-11-27) đăng ký profile regent, thêm freeze clock và DUNGEON_REGENT; hành vi Warden/Archer/Binder không đổi (462/462 test PASS)."
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-CODE-02/README.md",
+                "sha256": "d9bb3f3b360efabbd58262d46b90cea06659453ce04692490ab9fd5822afe60a",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/tickets/DR-P4-CODE-02.md",
+                "sha256": "e25657240bcc5b27a3d402f1b4e374e7c7b9b9e43fbecd8878fd187057122375",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/combat-v2/tasks/DR-P4-CODE-02.md",
+                "sha256": "46d68a679b24a193e3f3126847d77c895de94c84008db5d0fb538009e6c35863",
+                "normalization": "lf"
+              }
+            ]
+          }
         },
         {
           "id": "DR-P4-CODE-03",
           "file": "docs/dungeon-redesign/planning/tickets/DR-P4-CODE-03.md",
           "dependsOn": [
-            "DR-P4-CODE-01"
-          ]
+            "DR-P4-CODE-01",
+            "DR-P4-CODE-02"
+          ],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "src/game/dungeon/binder.ts",
+                "sha256": "5d06c28d8a4aa595bbb5cca957fd88b85a570f22187fe654f13f2e59b2f1e659",
+                "normalization": "bytes"
+              },
+              {
+                "path": "src/game/dungeon/binderGeometry.ts",
+                "sha256": "76aba2d0893133ffed714655616d5b8d1a7566341d67bb87843358b9e21595b5",
+                "normalization": "bytes"
+              },
+              {
+                "path": "src/game/dungeon/hitGeometry.ts",
+                "sha256": "22a939f378321d5bc649ab99df84ff5bf203c4dfc8d3d4e3a04448800a99dbb7",
+                "normalization": "bytes"
+              },
+              {
+                "path": "src/game/dungeon/damageResolver.ts",
+                "sha256": "feade3dabd0b395c4dd0f48f9abaf7637ecc28ed859d0a74336fea91f7737b0c",
+                "normalization": "bytes"
+              },
+              {
+                "path": "src/game/dungeon/bossProfile.ts",
+                "sha256": "83c11aff2bc257acc0d73bee6413fb0437b31c1d60fb7048e61d9ba549677183",
+                "normalization": "bytes",
+                "previousSha256": "a1c500fcd4d0a83e971e87c36476c2468687f6cc5682ad36e2958f80d5980b6a",
+                "rehashNote": "CODE-04 (2026-11-27) đăng ký profile regent, thêm freeze clock và DUNGEON_REGENT; hành vi Warden/Archer/Binder không đổi (462/462 test PASS)."
+              },
+              {
+                "path": "src/game/config/dungeonEncounters.ts",
+                "sha256": "554f30805eb8953ca5b90d45008e6f3c9471217bee6a897b499be23953ea78dd",
+                "normalization": "bytes",
+                "previousSha256": "2ab2d9f69f2e1d56440eed3d5fc4004c7e5f17387c317b2750d33e7c3cdb3cf7",
+                "rehashNote": "CODE-04 (2026-11-27) đăng ký profile regent, thêm freeze clock và DUNGEON_REGENT; hành vi Warden/Archer/Binder không đổi (462/462 test PASS)."
+              },
+              {
+                "path": "tests/dungeon-binder.test.mjs",
+                "sha256": "2f4326d41c4ce12d0a1bd38bd2cd690ea3f4f20a996fb9b81d1da53ba9051969",
+                "normalization": "lf"
+              },
+              {
+                "path": "tests/dungeon-boss-profile.test.mjs",
+                "sha256": "8d67c2d7f0e23ee419a629e50ca3f4c9609332f5a6eb7d729b989300f22722a7",
+                "normalization": "lf",
+                "previousSha256": "ba180ecea10aeab3ed13ccd2e21d5a27ee6335ce073a6085f00eedb6825f8545",
+                "rehashNote": "CODE-04 (2026-11-27) đăng ký profile regent, thêm freeze clock và DUNGEON_REGENT; hành vi Warden/Archer/Binder không đổi (462/462 test PASS)."
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-CODE-03/README.md",
+                "sha256": "d46615f36fb78a0f2c9b048c6161a902d75ae81ab90fb0338f540101c5e1b51c",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/tickets/DR-P4-CODE-03.md",
+                "sha256": "078c0f3fcb4474e5d1e33f1859dce1d2a9c01a07a402670b6019cc24662ae454",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/combat-v2/tasks/DR-P4-CODE-03.md",
+                "sha256": "40fd0870988067bc0d97593460f711f39bb7ebd7f009423be2d1541e2ecc4001",
+                "normalization": "lf"
+              }
+            ]
+          }
         },
         {
           "id": "DR-P4-CODE-04",
@@ -3797,7 +4272,72 @@
           "dependsOn": [
             "DR-P4-CODE-02",
             "DR-P4-CODE-03"
-          ]
+          ],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "src/game/dungeon/regent.ts",
+                "sha256": "1fc1ee2e1db5a3a87427945ae42f88b4a4751143aab2693d521e99eb381f9a71",
+                "normalization": "bytes"
+              },
+              {
+                "path": "src/game/dungeon/regentGeometry.ts",
+                "sha256": "cb659e357b779233e59edabbdbaf1bc5b4415b9927582a52bc2c5506c16ec097",
+                "normalization": "bytes"
+              },
+              {
+                "path": "src/game/dungeon/bossProfile.ts",
+                "sha256": "83c11aff2bc257acc0d73bee6413fb0437b31c1d60fb7048e61d9ba549677183",
+                "normalization": "bytes"
+              },
+              {
+                "path": "src/game/dungeon/packCombat.ts",
+                "sha256": "bc0f15aaccf9c6ff0e8a538ab54023de2aa77946fdb38a6f88d7aa88932ebdba",
+                "normalization": "bytes"
+              },
+              {
+                "path": "src/game/dungeon/encounterProgress.ts",
+                "sha256": "7edbdfc673adae72b155d4913747b8f799403875b2d0bc52528c9ad15e902318",
+                "normalization": "bytes"
+              },
+              {
+                "path": "src/game/dungeon/p2Run.ts",
+                "sha256": "c71323bd1ecf8c00ec513139488938fdd749e26eef2325e85372e741ef886c30",
+                "normalization": "bytes"
+              },
+              {
+                "path": "src/game/config/dungeonEncounters.ts",
+                "sha256": "554f30805eb8953ca5b90d45008e6f3c9471217bee6a897b499be23953ea78dd",
+                "normalization": "bytes"
+              },
+              {
+                "path": "tests/dungeon-regent.test.mjs",
+                "sha256": "977ab7afa5da6f7a7936bfdc6c5c52f0848f654073ca5c38df82f8ceeb6ceec2",
+                "normalization": "lf"
+              },
+              {
+                "path": "tests/dungeon-boss-profile.test.mjs",
+                "sha256": "8d67c2d7f0e23ee419a629e50ca3f4c9609332f5a6eb7d729b989300f22722a7",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-CODE-04/README.md",
+                "sha256": "980b54d114e9a540bb697a0f7e3a0f46aa45aef59a79c1cfa4d1cd0809bcae65",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/tickets/DR-P4-CODE-04.md",
+                "sha256": "470f3cdeb455bcbe663dd3d7e6907299b2d9d9e371ecc84e9ba725070d08d495",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/combat-v2/tasks/DR-P4-CODE-04.md",
+                "sha256": "e67125b6a6d6a33e250446682c992a5f86f5423d61f409140569b38f72b3631f",
+                "normalization": "lf"
+              }
+            ]
+          }
         },
         {
           "id": "DR-P4-CODE-06",

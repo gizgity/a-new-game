@@ -9,7 +9,7 @@ Revision 46 · 2026-11-25 · DR-P1, DR-P3 và DR-P2 đã nghiệm thu. DR-P4 m�
 | DR-P1 | [Lock rev2](locks/DR-P1_LOCK_R2.json) · [Baseline rev1](locks/DR-P1_LOCK.json) | **Rev2 LOCKED · USER SPEC-LOCK APPROVAL**, “Duyệt khóa DR-P1 rev2”, ngày 2026-11-19. [Approval rev2](locks/DR-P1_LOCK_APPROVAL_R2.json) · [Review rev2](locks/DR-P1_LOCK_R2_REVIEW.md) |
 | DR-P2 | [Lock rev1](locks/DR-P2_LOCK.json) | **Rev1 LOCKED · USER SPEC-LOCK APPROVAL**, “Duyệt khóa DR-P2 rev1”, ngày 2026-11-23. [Approval rev1](locks/DR-P2_LOCK_APPROVAL_R1.json) · [DRAFT đã trình](locks/DR-P2_LOCK_R1_DRAFT.json) · [Hồ sơ duyệt](locks/DR-P2_LOCK_REVIEW.md). |
 | DR-P3 | [Lock rev1](locks/DR-P3_LOCK.json) | **Rev1 LOCKED · USER SPEC-LOCK APPROVAL**, “Duyệt khóa DR-P3 rev1”, ngày 2026-11-20. [Approval rev1](locks/DR-P3_LOCK_APPROVAL_R1.json) · [DRAFT đã trình](locks/DR-P3_LOCK_R1_DRAFT.json) · [Hồ sơ duyệt và phạm vi](locks/DR-P3_LOCK_REVIEW.md). |
-| DR-P4 | locks/DR-P4_LOCK.json | **DRAFT · NOT LOCKED.** [K-B rev5](specs/DR-P4_BOSSES.md) ghi Sếu Khâm Liệm [rev2 đã duyệt concept](references/DR-P4-CONCEPT-01/rev2/APPROVAL_R2.json) và [proof SPEC-04](evidence/DR-P4-SPEC-04/README.md). Chờ hai target Binder và Regent trước audit/lock. |
+| DR-P4 | [Lock rev1](locks/DR-P4_LOCK.json) | **Rev1 LOCKED · USER SPEC-LOCK APPROVAL**, “Duyệt khóa DR-P4 rev1”, ngày 2026-11-27. [Approval rev1](locks/DR-P4_LOCK_APPROVAL_R1.json). [K-B rev7](specs/DR-P4_BOSSES.md), bốn target đã duyệt, [audit rev2 PASS](DR-P4_READINESS_AUDIT_R2.md). [Bản chụp DRAFT](locks/DR-P4_LOCK_R1_DRAFT.json) · [Hồ sơ duyệt](locks/DR-P4_LOCK_REVIEW.md). |
 | DR-P5 | locks/DR-P5_LOCK.json | Chưa planning |
 | DR-P6 | locks/DR-P6_LOCK.json | Chưa planning |
 

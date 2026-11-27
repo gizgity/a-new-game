@@ -56,7 +56,7 @@ export type DamageFrame = Readonly<{
   playerProtection?: Readonly<{ owner: number; dash?: DungeonDashProtection | null }>;
   beforeContacts?: () => void;
   atDeadline?: () => readonly DungeonAttackEmission[];
-  defenseFor?: (actor: DungeonDamageActor, tick: number) => DungeonDefense | undefined;
+  defenseFor?: (actor: DungeonDamageActor, tick: number, contact?: Readonly<{ time: number; echo: boolean; hop: number }>) => DungeonDefense | undefined;
 }>;
 
 type Family = {
@@ -163,6 +163,10 @@ function snapshot(emission: DungeonEmission): DungeonEmission {
       }
       return { ...emission, origin, shape: { ...shape, direction: unitVector(shape.direction) },
         ...(emission.slow ? { slow: { ...emission.slow } } : {}) };
+    case 'ring':
+      if (!atLeastZero(shape.inner) || !atLeastZero(shape.outer) || shape.inner > shape.outer) throw new RangeError('Invalid dungeon ring');
+      return { ...emission, origin, shape: { ...shape } };
+    case 'cross':
     case 'beam':
       if (!atLeastZero(shape.length) || !atLeastZero(shape.width)) throw new RangeError('Invalid dungeon beam');
       return { ...emission, origin, shape: { ...shape, direction: unitVector(shape.direction) } };
@@ -524,7 +528,7 @@ export class DungeonDamageResolver {
       }
     }
     const offered = damage * (family.echo ? DUNGEON_HIT.echoDamage : 1);
-    const afterDefense = offered * damageScale(target, contact.point, frame.defenseFor?.(target, tick) ?? target.defense);
+    const afterDefense = offered * damageScale(target, contact.point, frame.defenseFor?.(target, tick, { time, echo: family.echo, hop }) ?? target.defense);
     if (playerProtection && afterDefense > 0) this.protectedUntil.set(target.id, time + DUNGEON_POST_HIT_PROTECTION / FIXED_STEP);
     const ward = this.wards.get(target.id);
     const absorbed = ward ? Math.min(ward.capacity, afterDefense) : 0;

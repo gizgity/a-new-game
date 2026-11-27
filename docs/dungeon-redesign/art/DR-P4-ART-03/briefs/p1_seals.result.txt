@@ -1,0 +1,13 @@
+Generated and saved the 1086×1448 RGBA sprite sheet. Only the requested repository file was added.
+
+- File: [p1_seals.png](/E:/XYZ/a-new-game/docs/dungeon-redesign/art/DR-P4-ART-03/source/p1_seals.png)
+- `traceName`: `exec-335ee4e8-8ea7-4dcd-b3d7-9d625f9cae01.png`
+- `generationId`: `01a21aec-d9ec-7eb1-a477-56145e0993fd`
+- `session id`: not provided by the image generation tool
+
+Exact prompt used:
+
+```text
+New isolated production sprite sheet for original CURSEBREAK boss Abyss Regent: Phase 1 Twin Seals (Hai ???n) attack. Identity from the references EXACTLY: tall hooded pointed obsidian-purple cowl, ivory half-mask with two amber tiger-slit eyes, thin bronze halo crown of spikes behind the head, three-tier spiked obsidian pauldrons with bronze trim, red tabard and glowing red diamond chest seal, segmented robe hem split into five long plates with a purple void core showing between them, a tall bronze-tipped spear-staff, and five floating purple void crystal shards orbiting around the body. Same painterly obsidian/bronze/ivory style as the references. High top-down three-quarter camera with prominent hood/shoulder tops and foreshortened lower body, crisp intentional detail readable at 120 pixels tall. Keep all rows the same character at CONSTANT scale and the same standing height. Back view shows the back of the cowl and robe, nothing frontal; mirror-correct left/right anatomy. Transparent background and generous empty gaps around every complete sprite. No labels, guides, scene, floor shadow, motion arcs, glow halos, VFX, projectiles, other actors, white outline or matte. Whole figure and any weapon fully inside its cell; nothing cropped.
+Exactly FOUR equally spaced rows, one per facing from top to bottom: SOUTH (facing bottom of screen, toward viewer), EAST (facing right), NORTH (back view, facing top of screen), WEST (facing left). Exactly 3 equally spaced columns per row, each cell containing the whole figure: WINDUP (spear planted upright, both hands rising); ACTIVE (both hands raised, a small glowing red seal sigil in each open palm, spear planted); RECOVERY (hands lowering, seals faded). Fresh art source, same character in every cell.
+```

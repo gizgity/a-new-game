@@ -33,4 +33,5 @@ Prompt/suggestedPrompt/tài liệu cũ ghi `$skill …` được hiểu là `/sk
 
 ## Khác biệt hành vi cần giữ
 - Commit/push chỉ khi user yêu cầu hoặc AGENTS.md đã cấp quyền đúng scope (Deployment); `/dungeon-planning next` không tự push/main/Pages.
+- Concept/source artwork sinh qua Codex ImageGen, không tự vẽ SVG thay. Ngày 2026-11-27 đã thử Claude tự vẽ SVG cho Regent và user kết luận: “m k có khả năng vẽ concept, svg là k đủ để thể hiện”, rồi chọn khôi phục Codex ImageGen.
 - Khi giao Codex sinh ảnh: brief chỉ gồm ảnh cần sinh, refs, nơi lưu, yêu cầu in exact prompt + traceName/generationId. Ticket, PROGRESS.json, HANDOFF, README/provenance, hash và checks là việc của Claude.

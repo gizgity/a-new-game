@@ -28,3 +28,8 @@ Readiness: Chờ spec-lock P4, dependency và A-H2. Technical / visual / user pl
 ## Đồng bộ SPEC-05 · 2026-11-26
 
 - [ ] Binder: đối chiếu actual với vector SPEC-05, playtest né dấu đuổi, hai lớp Vành kép, dụ kẹt, cặp pha 2 và ấn tích dày dưới áp lực adds trên touch và desktop. [SPEC-05](DR-P4-SPEC-05.md) · [K-B rev6 §2.6](../specs/DR-P4_BOSSES.md#26-seal-binder--ấn-truy) · [vector B-01–B-17](../evidence/DR-P4-SPEC-05/README.md#vector-cho-code)
+
+## Đồng bộ CONCEPT-03 rev3 · 2026-11-27
+
+- [ ] Regent: đối chiếu actual với [target rev3](../references/DR-P4-CONCEPT-03/rev3/APPROVAL_R3.json) ở bảy trạng thái. Playtest ba đòn pha 1, freeze chuyển pha có đòn/wave dang dở, combo Xuyên tuyến → Quạt → Nện, death và cleanup. Kiểm trên touch và desktop.
+- [ ] Binder (sprite vẽ bằng code, [DD-0004](../../../../DESIGN_DECISIONS.md#dd-0004--sprite-runtime-seal-binder-vẽ-bằng-code)) và Regent là target concept-only. Actual phải có ảnh ở 320/390 dọc, 844 ngang, 1440 desktop, bốn góc, thang xám và năm adds, so với concept đã duyệt theo [K-B rev7 §5](../specs/DR-P4_BOSSES.md#5-chỉ-mục-visual-và-evidence).

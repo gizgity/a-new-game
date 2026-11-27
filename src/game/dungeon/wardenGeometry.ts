@@ -14,7 +14,7 @@ const headings = Array.from({ length: 8 }, (_, i) => ({ x: Math.cos(i * Math.PI 
 const delta = (from: Point, to: Point): Point => ({ x: to.x - from.x, y: to.y - from.y });
 export const aimAt = (from: Point, to: Point) => unitVector(delta(from, to));
 
-function segmentDistance(p: Point, a: Point, b: Point) {
+export function segmentDistance(p: Point, a: Point, b: Point) {
   const { x, y } = delta(a, b);
   const squared = x * x + y * y;
   if (!squared) return distance(p, a);

@@ -1,0 +1,12 @@
+Đã lưu bản PNG nguyên gốc tại đường dẫn bên dưới. Xác nhận file có alpha channel và SHA-256 khớp với output ImageGen. Không chạy test; ngoài ảnh này không ghi file nào khác. `git status` cho thấy repository đã có các thay đổi khác, không thuộc thao tác này.
+
+**Thông tin generation:** `traceName` không có trong phản hồi ImageGen; generation ID `01a21aec-da05-7e93-b723-c75b7009ced7`; session/exec ID `3ad121a2-034e-4b8e-a0bc-2ff9c4c40977`.
+
+**Prompt đã dùng:**
+
+```text
+New isolated production sprite sheet for original CURSEBREAK boss Abyss Regent: Phase 1 body states. Identity from the references EXACTLY: tall hooded pointed obsidian-purple cowl, ivory half-mask with two amber tiger-slit eyes, thin bronze halo crown of spikes behind the head, three-tier spiked obsidian pauldrons with bronze trim, red tabard and glowing red diamond chest seal, segmented robe hem split into five long plates with a purple void core showing between them, a tall bronze-tipped spear-staff, and five floating purple void crystal shards orbiting around the body. Same painterly obsidian/bronze/ivory style as the references. High top-down three-quarter camera with prominent hood/shoulder tops and foreshortened lower body, crisp intentional detail readable at 120 pixels tall. Keep all rows the same character at CONSTANT scale and the same standing height. Back view shows the back of the cowl and robe, nothing frontal; mirror-correct left/right anatomy. Transparent background and generous empty gaps around every complete sprite. No labels, guides, scene, floor shadow, motion arcs, glow halos, VFX, projectiles, other actors, white outline or matte. Whole figure and any weapon fully inside its cell; nothing cropped.
+Exactly FOUR equally spaced rows, one per facing from top to bottom: SOUTH (facing bottom of screen, toward viewer), EAST (facing right), NORTH (back view, facing top of screen), WEST (facing left). Exactly 3 equally spaced columns per row, each cell containing the whole figure: IDLE (standing upright, spear planted beside the body, shards orbiting calmly); MOVE (one slow heavy gliding step, robe hem swaying, spear carried); HIT (body recoils, hood jerked back, shards scatter slightly). Fresh art source, same character in every cell.
+```
+
+**File:** `E:\XYZ\a-new-game\docs\dungeon-redesign\art\DR-P4-ART-03\source\p1_body.png`

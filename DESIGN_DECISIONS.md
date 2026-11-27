@@ -153,3 +153,18 @@ _Registry khởi tạo rỗng; decision mới được append bên dưới. Khô
 - Bằng chứng sau Release: quyết định mới sau v0.1.0 target4770bf617f292c407685c4fbed1ebf5d3c6cb84f published2026-10-26T16:46:46Z đã xác minh ở DD-0001; không backfill.
 - Supersedes: DD-0001 chỉ phần cosmetic TBD/6variants dự kiến và chi tiết collection/endgame hữu hạn được cụ thể hóa ở đây. Giữ mọi phần khác DD-0001 và DD-0002.
 - Theo dõi implementation/acceptance: [docs/q9e/README.md](docs/q9e/README.md), [HANDOFF](HANDOFF.md). Chưa visual/playtest approval Q9E.
+
+
+### DD-0004 — Sprite runtime Seal Binder vẽ bằng code
+
+- Ngày: 2026-11-27 (ngày user chốt và ngày ghi).
+- Trạng thái: **Approved**. Implementation, visual actual và playtest acceptance theo dõi riêng.
+- Quyết định: Sprite runtime Seal Binder (DR-P4-ART-02) vẽ bằng code thay cho source ImageGen. Giữ đúng identity của [concept rev2 Ấn Truy đã duyệt](docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/rev2/APPROVAL_R2.json): năm pose Khép/Bay lên, Giáng, Mở, Kẹt và decal Ấn tích; ba phiến đá ngà, bevel obsidian, lõi kim cương son. Chỉ áp dụng cho Binder. Archer (ART-01) và Regent (ART-03) vẫn dùng ImageGen. Visual actual vẫn qua VERIFY-01 và user playtest.
+- Lý do: Chưa được user cung cấp trong invocation. Ngày 2026-11-26 user có nêu: “chỉ cần concept đủ để m có thể vẽ lại, tạo sprite bằng code là đủ”.
+- Phạm vi: Ngoại lệ có giới hạn cho quy tắc “artwork dùng ImageGen/không procedural Graphics thay body” ở [ART_BIBLE.md](ART_BIBLE.md) và AGENTS.md, chỉ cho body/pose/decal Seal Binder của DR-P4. Không đổi palette, camera, scale hay hierarchy. Không áp dụng cho actor khác, và không tự approve ảnh runtime cụ thể nào.
+- Nguồn: user, 2026-11-27, hội thoại task hiện tại, không có permalink.
+  - Audit [P4-AUDIT-03](docs/dungeon-redesign/planning/DR-P4_READINESS_AUDIT.md#p4-audit-03--chốt-cách-làm-nguồn-production-binder-art-02) hỏi chọn ImageGen hay vẽ bằng code. User trả lời: “Vẽ bằng code”.
+  - User sau đó gọi `/design-decision` với nội dung quyết định ở trên. Nội dung này do agent soạn nháp theo yêu cầu và user gửi lại nguyên văn.
+- Bằng chứng sau Release: quyết định mới thuộc DR-P4 dungeon rework, sau [v0.1.0](https://github.com/gizgity/a-new-game/releases/tag/v0.1.0) (target `4770bf617f292c407685c4fbed1ebf5d3c6cb84f`, published `2026-10-26T16:46:46Z`), HEAD lúc ghi `ed6ff73`. Không backfill.
+- Supersedes: None. Không entry DDR nào trước đó quy định cách làm nguồn sprite. Ngoại lệ trên quy tắc Art Bible ghi ở mục Phạm vi.
+- Theo dõi implementation/acceptance: [DR-P4-ART-02](docs/dungeon-redesign/planning/tickets/DR-P4-ART-02.md), [HANDOFF](HANDOFF.md). Chưa lock P4, chưa triển khai, chưa visual hay playtest acceptance.

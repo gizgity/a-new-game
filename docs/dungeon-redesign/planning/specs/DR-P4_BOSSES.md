@@ -1,6 +1,6 @@
 # S4 · K-B — Boss roster, encounter và điều kiện node hợp lệ
 
-Revision: 6 · 2026-11-26 · DRAFT · NOT LOCKED · Void Archer theo SPEC-04, Seal Binder theo SPEC-05, các profile còn lại theo SPEC-01–03.
+Revision: 7 · 2026-11-27 · DRAFT · NOT LOCKED · Void Archer theo SPEC-04, Seal Binder theo SPEC-05, các profile còn lại theo SPEC-01–03. Rev7 chỉ cập nhật §5/§6 (target Regent rev3, binding concept-only, đóng G-P4-04) theo [audit P4-AUDIT-01/02](../DR-P4_READINESS_AUDIT.md); luật §1–4 giữ nguyên rev6.
 Phạm vi baseline: [R05/R08–R11 do C09 duyệt](../../REVIEW_V1.md#r08), [Warden P2 §2–3 đã khóa](DR-P2_SLICE.md), [nghiệm thu P2 rev4](../../evidence/DR-P2-MILESTONE-REVIEW/ACCEPTANCE.json). Tài liệu này phân rã baseline và các quyết định còn mở để có thể làm từng ticket trước lock.
 
 ## 1. Chủ sở hữu và dữ liệu bàn giao
@@ -191,12 +191,19 @@ D12 và D04 không áp vì Binder không có đạn. [SPEC-05 có probe theo dat
 | DR-P2-WARDEN-T01 | [Rev1 đã duyệt](../references/DR-P2-CONCEPT-02/README.md) cho Dungeon Warden, ba đòn và cue adds. Giữ phạm vi cũ. |
 | DR-P4-ARCHER-T01 | [Sếu Khâm Liệm rev2 được duyệt concept](../references/DR-P4-CONCEPT-01/rev2/APPROVAL_R2.json). Tạo hình sếu-nỏ, đinh, cánh, dây, mỏ gập và chuông hở. |
 | DR-P4-BINDER-T01 | [Concept rev2 Ấn Truy được duyệt](../references/DR-P4-CONCEPT-02/rev2/APPROVAL_R2.json). Năm pose Khép/Bay lên, Giáng, Mở, Kẹt và decal ấn tích. Concept-only, không mockup theo chỉ dẫn người dùng. |
-| DR-P4-REGENT-T01 | Chưa có target. Hai pha, chuyển pha 1,4s, cue độc lập của combo và các đòn, death/cleanup. |
+| DR-P4-REGENT-T01 | [Concept rev3 được duyệt](../references/DR-P4-CONCEPT-03/rev3/APPROVAL_R3.json). Bảy pose: Đứng, Xuyên tuyến (giáo ngang), Quạt (năm mảnh void xếp quạt theo tay), Hai ấn (ấn son trên hai lòng bàn tay), chuyển pha 1,4s (mão nổ, mặt nạ nứt, lõi void), Nện pha 2 (mão gãy, nửa mặt nạ vỡ, chùy), Chết/dọn. Concept-only, chưa có mockup room. |
 
-Mỗi target mới cần đối chiếu ba game/cảnh tương tự trước khi trình duyệt, mở approved image refs, mockup trên room/HUD thật, trình tỷ lệ chơi touch dọc/ngang và desktop, góc, thang xám, adds. Nhịp visual dùng snapshot live khi tích hợp. SPEC lưu vector hình học/tick và expected. VERIFY lưu technical trace, actual-vs-target, checklist người chơi và coverage thiết bị riêng.
+Mỗi target mới cần đối chiếu ba game/cảnh tương tự trước khi trình duyệt, mở approved image refs, mockup trên room/HUD thật, trình tỷ lệ chơi touch dọc/ngang và desktop, góc, thang xám, adds.
+
+**Binding mockup theo target (rev7).**
+- Archer rev2 có bộ ảnh tỷ lệ chơi.
+- Binder rev2 là concept-only theo chỉ dẫn người dùng ngày 2026-11-26: “chỉ cần concept đủ để m có thể vẽ lại, … t chỉ cần duyệt concept art là đủ, k cần mockup”. Sprite Binder vẽ bằng code theo [DD-0004](../../../../DESIGN_DECISIONS.md#dd-0004--sprite-runtime-seal-binder-vẽ-bằng-code).
+- Regent rev3 được duyệt bằng “Duyệt rev3”, chưa có câu trả lời riêng về miễn mockup. Cần người dùng xác nhận khi trình lock.
+
+Với Binder và Regent, chứng minh tỷ lệ chơi, góc, thang xám và adds nằm ở ảnh ghép production của ART-02/03 và actual của VERIFY-01. Nhịp visual dùng snapshot live khi tích hợp. SPEC lưu vector hình học/tick và expected. VERIFY lưu technical trace, actual-vs-target, checklist người chơi và coverage thiết bị riêng.
 
 ## 6. Điểm còn mở trước readiness
 
 | Gap | File/ticket và công việc | Điều kiện đóng | Prompt khi ticket đến lượt |
 | --- | --- | --- | --- |
-| G-P4-04 · Target Regent còn thiếu | Binder đã có target qua [CONCEPT-02 rev2](../tickets/DR-P4-CONCEPT-02.md). Còn [CONCEPT-03](../tickets/DR-P4-CONCEPT-03.md) | Mỗi target có refs thật, mockup đúng scale/clock, visual approval đúng revision. | Làm đúng gói Boss của ticket được chọn, kiểm cue, nguồn và tỷ lệ trước trình duyệt visual. |
+| G-P4-04 · Target Regent · **ĐÃ ĐÓNG 2026-11-27** | Binder có target qua [CONCEPT-02 rev2](../tickets/DR-P4-CONCEPT-02.md), Regent qua [CONCEPT-03 rev3](../tickets/DR-P4-CONCEPT-03.md). | Đủ bốn target có approval đúng revision. Kiểm tỷ lệ chơi của target concept-only theo binding §5. | Không còn. Bước kế là audit readiness rồi lock P4. |

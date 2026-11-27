@@ -67,3 +67,43 @@ export const DUNGEON_WARDEN = {
   adds: { count: 5, hp: 40, damage: 3, radius: 14, thresholds: [75, 50, 25], interval: 240, cueTicks: 36,
     minRange: 4 * D, maxRange: 7 * D, columns: [4, 6, 7, 8, 12, 16, 18, 20], rows: [-9, -4, 0, 4, 9] },
 } as const;
+
+// DR-P4 K-B rev7 §2.5, Void Archer (Sếu Khâm Liệm). Ticks are 60 Hz, lengths in world px (D = 32).
+export const DUNGEON_ARCHER = {
+  revision: 1, hp: 2400, radius: 32, speed: 120, minRange: 2 * D, maxRange: 6 * D, gap: 24, replanTicks: 6,
+  maxMoveScale: 1.15, maxAreaScale: 1.15, dodgeMargin: D / 4, dodgeLeadTicks: 13, missesBeforeCord: 2,
+  // Pulse and nail share the cast deadline; the next turn opens `hold` ticks later with no extra gap.
+  nail: { windup: 54, damage: 12, radius: 0.75 * D, hold: 60 },
+  lunge: { windup: 60, damage: 18, maxLength: 5 * D, stepLength: 0.25 * D, activeTicks: 20, halfWidth: 0.4 * D,
+    recovery: 36, snagRadius: 0.6 * D, snagRecovery: 120, hollowTicks: 120, hollowScale: 1.5 },
+  wing: { windup: 48, active: 8, recovery: 42, damage: 14, radius: 2.25 * D, minRange: 1.5 * D, halfAngle: 75 * Math.PI / 180 },
+  cord: { windup: 54, active: 8, recovery: 36, damage: 10, halfWidth: 0.3 * D },
+  shuffle: { ticks: 36, length: 1.5 * D, hpPercent: 50, every: 2 },
+  adds: DUNGEON_WARDEN.adds,
+} as const;
+
+// DR-P4 K-B rev7 §2.6, Seal Binder (Ấn Truy). Marks (ấn tích) are harmless; all strikes are deadlines or short active windows.
+export const DUNGEON_BINDER = {
+  revision: 1, hp: 2400, radius: 32, speed: 120, minRange: 2 * D, maxRange: 6 * D, gap: 18, stuckGap: 24, replanTicks: 6,
+  maxMoveScale: 1.15, maxAreaScale: 1.15, dodgeMargin: D / 4, dodgeLeadTicks: 13,
+  marks: { max: [4, 5], merge: 1.5 * D, hpPhase2: 50, burstAt: 3, crossSet: 3 },
+  seal: { cue: [30, 28], stagger: 14, count: 3, radius: 1.5 * D, damage: 10, recovery: 36 },
+  ring: { windup: 48, active: 6, inner: 3 * D, outer: 5 * D, core: 3.5 * D, coreAt: 30, damage: 18, recovery: 42 },
+  cross: { windup: 27, active: 6, stagger: 10, length: 3 * D, halfWidth: 0.4 * D, damage: 14, recovery: 36 },
+  descend: { chase: 30, retry: 6, maxWait: 60, drop: 28, radius: 1.6 * D, damage: 26, recovery: 48, stuck: 120, stuckRadius: 0.6 * D,
+    stuckScale: 1.5, body: D },
+  burst: { windup: 44, stagger: 12, radius: 1.5 * D, damage: 12, recovery: 36 },
+  adds: DUNGEON_WARDEN.adds,
+} as const;
+
+// DR-P4 K-B rev7 §2.3/§3.2, Abyss Regent (final Boss, two phases). hp is the depth-9/A0 base before mods.
+export const DUNGEON_REGENT = {
+  revision: 1, hp: 14000, radius: 32, speed: 120, minRange: 2 * D, maxRange: 6 * D, gap: 24, comboGap: 36, replanTicks: 6,
+  maxMoveScale: 1.15, maxAreaScale: 1.15, dodgeMargin: D / 4, dodgeLeadTicks: 13,
+  pierce: { windup: 54, active: 8, recovery: 48, damage: 24, length: 7 * D, width: 0.8 * D },
+  fan: { windup: 48, recovery: 42, damage: 8, count: 5, halfAngle: 28 * Math.PI / 180, radius: 0.125 * D, range: 7 * D, speed: 7 * D },
+  seals: { windup: 60, second: 18, damage: 12, radius: 2 * D, offset: 2.5 * D, recovery: 48 },
+  slam: { windup: 66, active: 8, damage: 32, radius: 3 * D, recovery: 60 },
+  phase2: { hpPercent: 50, freezeMs: 1400 },
+  adds: DUNGEON_WARDEN.adds,
+} as const;

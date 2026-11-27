@@ -1,0 +1,61 @@
+{
+  "task": "DR-P4-CONCEPT-03",
+  "target": "DR-P4-REGENT-T01",
+  "revision": 3,
+  "status": "APPROVED",
+  "approval": {
+    "quote": "Duyệt rev3",
+    "date": "2026-11-27",
+    "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi trình concept sheet rev3 Abyss Regent.",
+    "scope": "Tạo hình Abyss Regent rev3: bảy pose Đứng, Xuyên tuyến, Quạt, Hai ấn, Chuyển pha 1,4s, Nện pha 2 và Chết trong concept-sheet.png, palette như trình bày. Concept-only."
+  },
+  "reviewedArtifacts": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/concept-sheet.png",
+      "sha256": "1aa0b64347a75f09a77b4a7e230d296ecb0a622314a233f47ff078980b08ef61"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/concept-sheet-gray.png",
+      "sha256": "9e8289ba1a3ee3f2e872bfae1599d61df9d53a565647feb1508f6cbc10d832dc"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/README.md",
+      "sha256": "60b3f982f9a18c2d823cb7817de1ac1ae78f19f2f53ff793539d0dd5eb11ae07",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/prompt.json",
+      "sha256": "483874dcb4470ebfc001ca85c2a10ce1e214e06567e59b8bce8779c172722bf9",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/regent-p1-idle.png",
+      "sha256": "7acd92e4994b3ef5669fefecb263fd52ca0dad5e0d087aaf1ef6048239025605"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/regent-p1-lance.png",
+      "sha256": "a38acaa414b86ed30a54309487f0e633d805b6526bc37c44d21bafa608bd3304"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/regent-p1-fan.png",
+      "sha256": "58dae36d8eb1e08583f4d32eefb5573da3ae1110a91fe40f589b27ed071072c7"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/regent-p1-seals.png",
+      "sha256": "3b6aae692d885934fd78a02334d93873ff5557bbd9aa0d0ff72fc2171d562efe"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/regent-transform.png",
+      "sha256": "0d81150eabe3b24e1ac3d401514e973ac07d01222a75c53ac3c152c8e730ae4a"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/regent-p2-slam.png",
+      "sha256": "e6dc68554ee0bd07b54deea68e129c674fdd108f10439945f6b0127e7b013cbc"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/regent-death.png",
+      "sha256": "98ad744f4bf54afabb1160183e854548c472713992f04898838c5105c8be6f5c"
+    }
+  ],
+  "limits": "Chưa có mockup phòng thật 320/390/844/1440, bốn góc, năm adds; user không nêu riêng, ghi concept-only như Binder và chuyển kiểm tỷ lệ chơi sang ART-03/VERIFY. Thông số chiến đấu thuộc K-B và lock DR-P4. Nghiệm thu gameplay thuộc playtest runtime."
+}

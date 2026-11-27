@@ -28,3 +28,8 @@ Readiness: Chờ spec-lock P4, dependency và A-H2. Technical / visual / user pl
 ## Đồng bộ SPEC-05 · 2026-11-26
 
 - [ ] Binder rev2 cho thấy dấu đuổi theo thứ tự, ấn tích trên sàn, hai lớp Vành kép, chữ thập tại ấn tích, bóng đuổi rồi khóa của Giáng ấn, trạng thái kẹt và nổ Kích ấn theo thứ tự. Đọc pose, tập ấn tích và deadline từ snapshot. [SPEC-05](DR-P4-SPEC-05.md) · [K-B rev6 §2.6](../specs/DR-P4_BOSSES.md#26-seal-binder--ấn-truy) · [vector B-01–B-17](../evidence/DR-P4-SPEC-05/README.md#vector-cho-code)
+
+## Đồng bộ CONCEPT-03 rev3 · 2026-11-27
+
+- [ ] Regent rev3: Xuyên tuyến dùng pose giáo ngang theo hướng F đã chụp. Quạt phóng năm mảnh void từ tay đẩy, mỗi viên đi theo hướng snapshot. Hai ấn hiện ấn son nhỏ ở tay, vùng trúng là disk trên sàn. Nện đọc pose chùy. Chuyển pha chạy animation mão nổ/mặt nạ nứt trong freeze 1,4s, đổi sang bộ pose pha 2 khi công bố pha 2. Death chạy chuỗi sụp cùng cleanup. Đọc pose và deadline từ snapshot. [Target rev3](../references/DR-P4-CONCEPT-03/rev3/APPROVAL_R3.json) · [K-B §2.3/§3.2](../specs/DR-P4_BOSSES.md#23-bảng-pattern)
+- [ ] Binder: renderer dùng sprite vẽ bằng code theo [DD-0004](../../../../DESIGN_DECISIONS.md#dd-0004--sprite-runtime-seal-binder-vẽ-bằng-code) và metadata từ ART-02.

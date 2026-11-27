@@ -13,7 +13,7 @@ import type { BlockingBody } from './queries.js';
 import { claimDungeonReward, triggerDungeonReward, type DungeonRewardCommand, type DungeonRewardRun, type DungeonRewardState } from './rewards.js';
 import type { CommandHeader, ProgressSnapshot, WorldSession, WorldSessionBinding } from './session.js';
 import { resolveDungeonNodeStats, type DungeonNodeStats } from './skillStats.js';
-import type { WardenEntry } from './warden.js';
+import type { BossAdmission } from './bossProfile.js';
 
 type Phase = 'dungeon' | 'boss' | 'defeat' | 'bossDefeated' | 'fault';
 type Counts = Pick<ProgressSnapshot, 'killed' | 'earnedElite'> & { charge: number };
@@ -81,7 +81,7 @@ export class DungeonEncounterProgress {
 
   /** Apply the flask to the same Player actor the caller passes into the damage batch. */
   stepActions(combat: DungeonPackCombat, player: DungeonPlayerDamageActor, frame: ActionFrame, world: ActionWorld, loadout: ActionLoadout) {
-    if (!this.playing || !world.playing || player.hp <= 0 || player.id !== this.playerId || this.flaskStep ||
+    if (!this.playing || !world.playing || player.hp <= 0 || player.id !== this.playerId || this.flaskStep || combat.bossFrozen ||
         frame.token !== this.session.token || combat.resolver.token !== this.session.token || this.player && this.player !== player) return null;
     return combat.stepActions(player.id, frame, { ...world, alive: true }, loadout, (tick, pressed) => {
       if (tick !== this.lastTick + 1) {
@@ -168,7 +168,7 @@ export class DungeonEncounterProgress {
     auxiliary?.cleanup();
   }
 
-  consume(binding: WorldSessionBinding, batch: ProgressBatch | null, prepareBoss?: (input: WardenEntry) => boolean) {
+  consume(binding: WorldSessionBinding, batch: ProgressBatch | null, prepareBoss?: (input: BossAdmission) => boolean) {
     if (!this.session.matches(binding) || batch && batch.token !== this.session.token) return reject('WRONG_SESSION');
     if (!this.playing) return reject('NOT_PLAYING');
     if (!batch) return this.stop('MISSING_BATCH');

@@ -1,0 +1,131 @@
+{
+  "taskId": "DR-P4-CONCEPT-03",
+  "target": "DR-P4-REGENT-T01",
+  "revision": 1,
+  "status": "AWAITING USER VISUAL APPROVAL",
+  "generator": "Claude Code (vẽ tay SVG) — model claude-opus-5-5",
+  "seed": "không có (không dùng RNG)",
+  "flow": "User 2026-11-27: “trong flow, chỗ flow của claude, phải tự làm, k delegate phần tạo ảnh qua codex nữa”. Lần chạy Codex trước đó bị dừng, không có output.",
+  "rights": "Bản vẽ gốc do agent tạo cho CURSEBREAK; không dùng asset bên thứ ba.",
+  "commands": [
+    "node docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev1/regent.mjs",
+    "node docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev1/render.mjs (Chrome headless, --default-background-color=00000000, 512×512)"
+  ],
+  "referencesViewed": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P2-CONCEPT-02/warden-v1.png",
+      "sha256": "f1e6cc45db6121960e9858c62a31e7962a65d5d0536d31f5629a264ca9acd989",
+      "use": "Warden approved: đồng trên obsidian, tỷ lệ Boss"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/heron.png",
+      "sha256": "41fe2b26763686e40aabf262a9df98bf98349ba4b07257602e4a35a055b6b2d7",
+      "use": "Archer rev2 approved: mảnh tím + khớp đồng"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-02/rev2/concept-sheet.png",
+      "sha256": "bf0bc3c230a800e40c6000d282a79aef127b8c7131e82987da8ccaece8600f33",
+      "use": "Binder rev2 approved: ấn son, lõi kim cương"
+    },
+    {
+      "path": "docs/q7c/source/player-production-v1.png",
+      "sha256": "eb81ece6ee5704e6934bd6ec67ee6ebff1f0e89a65673b8bea679a9202662ca5",
+      "use": "Player Q7C: mint/ngà P0 cần tránh trùng"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P2-MILESTONE-REVIEW/M390-add.webp",
+      "sha256": "de78e420e37e4a54e695581c1842adb3031a0d228eee58cb2ead38fcd783e09e",
+      "use": "Phòng Warden thật: độ sáng sàn để so tương phản"
+    },
+    {
+      "path": "ART_BIBLE.md",
+      "sha256": "2362418e5d776219439c5b304ed913e34ab4b751d16b6f3e3f87da23ca4b1695",
+      "use": "Palette HEX và hierarchy P0–P3"
+    }
+  ],
+  "sources": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev1/regent.mjs",
+      "sha256": "f7a86ae8fd76806bf4ed5610a051c55f4cb61e7271f419fcbfe2d79b7a4da2af",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev1/render.mjs",
+      "sha256": "915e7d1565a231cc06771e232a5a1a76becc3503da44a7c9c1f7845824db5584",
+      "normalization": "lf"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev1/regent-p1-idle.svg",
+      "sha256": "0731abd993e05bbf3ae940b79bb57459650a869f69a2a5351d025176fab98cb9",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev1/regent-p1-idle.png",
+      "sha256": "dc5a40f281482c218a5a1939bd1efaddd35a4a972a45c81ac6fa3a680f1e6d0d"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev1/regent-p1-lance.svg",
+      "sha256": "7bd041349f613ddfa77ef133102acb6a115c858e7ce58f88830b6d59b23f5843",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev1/regent-p1-lance.png",
+      "sha256": "3b4651076072ca77b1cd28d2ec23123fd67582749ff75a01fccb54d38277354a"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev1/regent-p1-fan.svg",
+      "sha256": "b40d898eb8c516b72fff0f223ab2ba939568be0ce5f6b8a1b863c64a45918df4",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev1/regent-p1-fan.png",
+      "sha256": "04fb242e714c44a09cc3f3c661a4713fe5194a397fb647a23727a9142db1b9bc"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev1/regent-p1-seals.svg",
+      "sha256": "28723d246acc514142aee3bec2163319f9e3bd6ad227369a89192b21d248c614",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev1/regent-p1-seals.png",
+      "sha256": "8f2a0dcc198f36eb3104550e3958e56be42fbfe399decdf339644488225026a7"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev1/regent-transform.svg",
+      "sha256": "beaddd2a6232c42bd03e477074768d0a8508b8c4aa2240a6ae404469fe713587",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev1/regent-transform.png",
+      "sha256": "dab65006f495ba1711b52311a6968bf298a7075b6b6cfbc8024fa29b69ed6aca"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev1/regent-p2-slam.svg",
+      "sha256": "422e70a84388739bec929a3224009e4ad21bdcf302d211a72f4ec9ee19180d8e",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev1/regent-p2-slam.png",
+      "sha256": "f00b97dc8373dc327fd39892bb7629600324bd1232dcbe658f2f7683dca6c016"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev1/regent-death.svg",
+      "sha256": "1b77402a8f939a7279f664607ce310ef4c2b151906aa1e757d1614807e3a09eb",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev1/regent-death.png",
+      "sha256": "75caa14c01687516587826a2e9790e47122098fe33a24345f77fdf1e0de28b52"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev1/concept-sheet.png",
+      "sha256": "3f4e942f22d0c0828c19f54ec3132d50fb86102bac6c4632e97762e7630fd516"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev1/concept-sheet-gray.png",
+      "sha256": "6baf0b51fa3e038ce031187d9b80b1fa0abbf5c4e93fc4e35fcefeab16d22683"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "id": "DR-P4-ART-03",
+  "revision": 1,
+  "date": "2026-11-27",
+  "lock": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P4_LOCK.json",
+    "revision": 1,
+    "approval": "Duyệt khóa DR-P4 rev1 (2026-11-27)"
+  },
+  "target": {
+    "id": "DR-P4-REGENT-T01",
+    "revision": 3,
+    "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-03/rev3/APPROVAL_R3.json",
+    "approval": {
+      "quote": "Duyệt rev3",
+      "date": "2026-11-27"
+    }
+  },
+  "generator": "Codex CLI ImageGen (gpt-6-luna), codex exec --enable image_generation -i <refs>",
+  "model": null,
+  "seed": null,
+  "rights": "Ảnh đầu vào là concept rev3 và capture phòng của dự án. Nguồn ImageGen theo điều khoản dịch vụ.",
+  "derivedPoses": [
+    "p2/*/lance/*",
+    "p2/*/fan/*",
+    "transform/t1..t4 (suy từ concept pha 1 + chi tiết vỡ, concept chưa vẽ riêng)"
+  ],
+  "notApplicable": {
+    "transform bốn hướng": "chỉ hướng Nam (freeze 1,4s ở camera cố định)",
+    "seals pha 2": "K-B: Hai ấn chỉ có ở pha 1"
+  },
+  "sources": [
+    {
+      "path": "docs/dungeon-redesign/art/DR-P4-ART-03/source/p1_body.png",
+      "sha256": "0d83bf876efa64bd1633a5d672b953b04fdc3a6bf4b5171edeec606b8676e1b7",
+      "brief": "docs/dungeon-redesign/art/DR-P4-ART-03/briefs/p1_body.txt",
+      "result": "docs/dungeon-redesign/art/DR-P4-ART-03/briefs/p1_body.result.txt",
+      "traceName": "không cung cấp",
+      "generationId": "01a21aec-da05-7e93-b723-c75b7009ced7"
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P4-ART-03/source/p1_lance.png",
+      "sha256": "59f5d5afc30ae2922cb55e502fe58928213e8f402d040dd31d60098c183adc6f",
+      "brief": "docs/dungeon-redesign/art/DR-P4-ART-03/briefs/p1_lance.txt",
+      "result": "docs/dungeon-redesign/art/DR-P4-ART-03/briefs/p1_lance.result.txt",
+      "traceName": "exec-ed32f927-11aa-4ee8-8ca4-de4ad9f27052",
+      "generationId": "01a21af7-a26f-72b1-b6f5-7d6a0b1294f7"
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P4-ART-03/source/p1_fan.png",
+      "sha256": "20509f6726d0a14a30abdd06a5f286fb2a4fa87b99ed592282221cc8b2e8786e",
+      "brief": "docs/dungeon-redesign/art/DR-P4-ART-03/briefs/p1_fan.txt",
+      "result": "docs/dungeon-redesign/art/DR-P4-ART-03/briefs/p1_fan.result.txt",
+      "traceName": "exec-9a861840-307e-4218-a44a-f4430abb2c34",
+      "generationId": "01a21af7-a270-7ed1-a182-4ed5e78e9f05"
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P4-ART-03/source/p1_seals.png",
+      "sha256": "2b69c2c315f3af403e70804b0f99ea507a65ef9966e7f6d9de079a4352e37335",
+      "brief": "docs/dungeon-redesign/art/DR-P4-ART-03/briefs/p1_seals.txt",
+      "result": "docs/dungeon-redesign/art/DR-P4-ART-03/briefs/p1_seals.result.txt",
+      "traceName": "exec-335ee4e8-8ea7-4dcd-b3d7-9d625f9cae01",
+      "generationId": "01a21aec-d9ec-7eb1-a477-56145e0993fd"
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P4-ART-03/source/p2_body.png",
+      "sha256": "78a9ec03f33d04706114ea56bd69414497c82789ff57ba87b6863e1c3a0ce271",
+      "brief": "docs/dungeon-redesign/art/DR-P4-ART-03/briefs/p2_body.txt",
+      "result": "docs/dungeon-redesign/art/DR-P4-ART-03/briefs/p2_body.result.txt",
+      "traceName": "exec-93cf4b8f-0321-476f-b759-7002a851f5ce",
+      "generationId": "01a21aec-da06-7421-936c-f2805e5919a9"
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P4-ART-03/source/p2_lance.png",
+      "sha256": "3baed9fa8bf6e56f617c089fe1eb2dc1084ae568e8fe12023945ed47531e2af1",
+      "brief": "docs/dungeon-redesign/art/DR-P4-ART-03/briefs/p2_lance.txt",
+      "result": "docs/dungeon-redesign/art/DR-P4-ART-03/briefs/p2_lance.result.txt",
+      "traceName": "exec-5fed8b6b-4e01-4b20-9fb4-e2eb3e12df71",
+      "generationId": "01a21af7-a27e-72c3-a7fd-65629fe2d874"
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P4-ART-03/source/p2_fan.png",
+      "sha256": "8efd407405d7eacb878f5465dc729a7ea0be054423cc215d83c0e6abff3ef9e7",
+      "brief": "docs/dungeon-redesign/art/DR-P4-ART-03/briefs/p2_fan.txt",
+      "result": "docs/dungeon-redesign/art/DR-P4-ART-03/briefs/p2_fan.result.txt",
+      "traceName": "không cung cấp",
+      "generationId": "01a21af7-a2ed-7e70-a4a9-0acf9204a24c"
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P4-ART-03/source/p2_slam.png",
+      "sha256": "439f1c6b26b44ab84f3bba555b18a972b80abf3544f43c027a91451a6f326c17",
+      "brief": "docs/dungeon-redesign/art/DR-P4-ART-03/briefs/p2_slam.txt",
+      "result": "docs/dungeon-redesign/art/DR-P4-ART-03/briefs/p2_slam.result.txt",
+      "traceName": "exec-d9c8a9c7-c415-402f-ac65-de8a1f9dcd0d",
+      "generationId": "01a21af7-a28e-7192-b2dc-5869d086b206"
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P4-ART-03/source/transform.png",
+      "sha256": "4e3004faa9f13bb084f8e89fd2b5fce55ab5434a08311b2321f864733160a664",
+      "brief": "docs/dungeon-redesign/art/DR-P4-ART-03/briefs/transform.txt",
+      "result": "docs/dungeon-redesign/art/DR-P4-ART-03/briefs/transform.result.txt",
+      "traceName": "exec-73fe51d2-aef2-4054-bfc8-490eb3448680",
+      "generationId": "01a21af7-a2f0-71e1-949a-cc4c28e5ab31"
+    }
+  ],
+  "atlas": {
+    "png": "public/assets/dungeon/p4/regent-v1.png",
+    "sha256": "bbd4a6ef8e9a9308745d316b5f69e072b5ffafcdd29a3b5a9ee0c172a621b808",
+    "json": "public/assets/dungeon/p4/regent-v1.json",
+    "jsonSha256": "c88b2350c2808db43402631f2b878beb5e6e230f89418177bc9efd42b5b28786",
+    "frames": 105
+  },
+  "registration": "docs/dungeon-redesign/art/DR-P4-ART-03/registration-v1.json",
+  "box": 384,
+  "pivot": [
+    192,
+    216
+  ],
+  "idleHeightWorldPx": 112,
+  "warnings": []
+}

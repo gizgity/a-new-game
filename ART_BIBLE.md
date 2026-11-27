@@ -65,7 +65,7 @@ Trong dungeon P3, người dùng yêu cầu HUD nằm trực tiếp trên cảnh
 
 HUD dùng asset9slice/glyph/mask, icon-only paired attacks, HP liên tục/Barrier phân đoạn,4Mutation/2Curse, badge số/timer theo resource thật. Portrait HUD134px + controls284px ngoài canvas; desktop96px, landscape78px với side lanes; kiểm4góc thay vì center-only. Không bake chữ ImageGen, không thêm center spam hoặc fake cooldown.
 
-Telegraph giữ geometry thật, prepare dashed → imminent solid/chevrons → active/recovery. Rupture3diamonds, relay thin mint, Charged local fragmented amber ring, Barrier segmented hex. Graphics hợp lệ cho **dynamic combat cues/VFX**, không thay body/floor bằng procedural drawing. Arrival4nhịp/2s, seam rạn tiết chế ở biên; không wall of fire/fill đỏ/shake lớn.
+Telegraph giữ geometry thật, prepare dashed → imminent solid/chevrons → active/recovery. Rupture3diamonds, relay thin mint, Charged local fragmented amber ring, Barrier segmented hex. Graphics hợp lệ cho **dynamic combat cues/VFX**, không thay body/floor bằng procedural drawing. Ngoại lệ duy nhất theo [DD-0004](DESIGN_DECISIONS.md#dd-0004--sprite-runtime-seal-binder-vẽ-bằng-code): body/pose/decal Seal Binder (DR-P4-ART-02) được vẽ bằng code, giữ identity concept rev2 Ấn Truy và palette/camera/scale hiện hành. Arrival4nhịp/2s, seam rạn tiết chế ở biên; không wall of fire/fill đỏ/shake lớn.
 
 Ảnh mới phải so cạnh approved baseline tại world scale, có mockup trên arena/HUD runtime thật. Kiểm320/390 portrait,844 landscape và1440 desktop, crowd, grayscale cùng scene, player4góc, khi cue/VFX sáng. Không dùng grayscale minh họa ImageGen thay phép grayscale cùng ảnh; không biến fixture thành natural run/deviceFPS.
 

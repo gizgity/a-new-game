@@ -1,0 +1,13 @@
+Đã tạo một ảnh và lưu bản PNG nguyên gốc. PNG có kênh alpha; kích thước 1086 × 1448. Không chỉnh sửa file nào khác.
+
+- `traceName`: `exec-9a861840-307e-4218-a44a-f4430abb2c34.png` (tên file do công cụ cung cấp)
+- `generationId`: `01a21af7-a270-7ed1-a182-4ed5e78e9f05`
+- `session id`: công cụ không cung cấp
+- File: [p1_fan.png](/E:/XYZ/a-new-game/docs/dungeon-redesign/art/DR-P4-ART-03/source/p1_fan.png)
+
+Prompt chính xác đã dùng:
+
+```text
+New isolated production sprite sheet for original CURSEBREAK boss Abyss Regent: Phase 1 Fan (Qu???t) attack. Identity from the references EXACTLY: tall hooded pointed obsidian-purple cowl, ivory half-mask with two amber tiger-slit eyes, thin bronze halo crown of spikes behind the head, three-tier spiked obsidian pauldrons with bronze trim, red tabard and glowing red diamond chest seal, segmented robe hem split into five long plates with a purple void core showing between them, a tall bronze-tipped spear-staff, and five floating purple void crystal shards orbiting around the body. Same painterly obsidian/bronze/ivory style as the references. High top-down three-quarter camera with prominent hood/shoulder tops and foreshortened lower body, crisp intentional detail readable at 120 pixels tall. Keep all rows the same character at CONSTANT scale and the same standing height. Back view shows the back of the cowl and robe, nothing frontal; mirror-correct left/right anatomy. Transparent background and generous empty gaps around every complete sprite. No labels, guides, scene, floor shadow, motion arcs, glow halos, VFX, projectiles, other actors, white outline or matte. Whole figure and any weapon fully inside its cell; nothing cropped.
+Exactly FOUR equally spaced rows, one per facing from top to bottom: SOUTH (facing bottom of screen, toward viewer), EAST (facing right), NORTH (back view, facing top of screen), WEST (facing left). Exactly 3 equally spaced columns per row, each cell containing the whole figure: WINDUP (free hand drawing back toward the chest, five shards gathering behind the hand); ACTIVE (free hand pushed out open-palmed along the facing direction, five shards fanned out in front in an arc); RECOVERY (arm lowering, shards drifting back). Fresh art source, same character in every cell.
+```

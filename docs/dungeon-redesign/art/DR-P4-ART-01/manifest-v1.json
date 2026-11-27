@@ -1,0 +1,106 @@
+{
+  "id": "DR-P4-ART-01",
+  "revision": 1,
+  "date": "2026-11-27",
+  "lock": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P4_LOCK.json",
+    "revision": 1,
+    "approval": "Duyệt khóa DR-P4 rev1 (2026-11-27)"
+  },
+  "target": {
+    "id": "DR-P4-ARCHER-T01",
+    "revision": 2,
+    "path": "docs/dungeon-redesign/planning/references/DR-P4-CONCEPT-01/rev2/manifest.json",
+    "approval": {
+      "quote": "duyệt concept",
+      "date": "2026-11-25"
+    }
+  },
+  "generator": "Codex CLI ImageGen (gpt-6-luna), codex exec --enable image_generation",
+  "model": null,
+  "seed": null,
+  "rights": "Ảnh đầu vào là tài sản/capture của dự án (heron.png, archer-production-v1.png, M390-baseline.png, body.png). Nguồn ImageGen theo điều khoản dịch vụ.",
+  "sources": [
+    {
+      "path": "docs/dungeon-redesign/art/DR-P4-ART-01/source/body.png",
+      "sha256": "5ab22236034a23b780ac04209d44f5c9c24deed31c8951c3997725afcb32264c",
+      "brief": "docs/dungeon-redesign/art/DR-P4-ART-01/briefs/body.txt",
+      "traceName": "exec-5c8eba8e-e760-4c63-b72a-beccfb3f7570",
+      "generationId": "01a21aaf-f29d-7360-a61d-0c24be6aa252"
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P4-ART-01/source/nail.png",
+      "sha256": "80bf17926e9c9a6aa918e5b44ce38159626425ef6f80c1faa00ce6aeda9e6169",
+      "brief": "docs/dungeon-redesign/art/DR-P4-ART-01/briefs/nail.txt",
+      "traceName": "exec-1387fe1c-fe7b-4e5b-91bf-050b85bc44d8",
+      "generationId": "01a21ab3-1609-7a60-a7d7-5ccf40f46bd0"
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P4-ART-01/source/beak.png",
+      "sha256": "49b10b6074c2f7da1d14950aaebc61bdd69fdd9a99cf829a5891b14c1ade2347",
+      "brief": "docs/dungeon-redesign/art/DR-P4-ART-01/briefs/beak.txt",
+      "traceName": "không được cung cấp",
+      "generationId": "không được cung cấp"
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P4-ART-01/source/sweep.png",
+      "sha256": "e7df6f9c7a096fb6415942e68651ca7258be92b01e40bb41f7895805dd0aadc8",
+      "brief": "docs/dungeon-redesign/art/DR-P4-ART-01/briefs/sweep.txt",
+      "traceName": "exec-c3179e64-6d57-41b5-bcc9-13d71511f12f",
+      "generationId": "01a21ab3-1779-7dc2-9e00-b62e9d120ea8"
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P4-ART-01/source/cord.png",
+      "sha256": "c1a5214845aaa7bf6d60aaa4b8857730712c6e0f2ecd05eebe545d5e60468418",
+      "brief": "docs/dungeon-redesign/art/DR-P4-ART-01/briefs/cord.txt",
+      "traceName": "exec-8e15649f-7ea6-4f09-8253-caca395b102a",
+      "generationId": "01a21ab3-1741-7c50-aff2-0904bddbe63a"
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P4-ART-01/source/stuck.png",
+      "sha256": "dfc8e27e7e4ec229de3d1a2ad8adeaaa5fec6927cca7a4200f1cb552fa43ba42",
+      "brief": "docs/dungeon-redesign/art/DR-P4-ART-01/briefs/stuck.txt",
+      "traceName": "exec-c2548418-ab59-4817-8b22-b644847decfe",
+      "generationId": "01a21ab3-19ab-7f42-b829-b6dac7e38a2a"
+    },
+    {
+      "path": "docs/dungeon-redesign/art/DR-P4-ART-01/source/prop.png",
+      "sha256": "d45a12ac41a5b80a7ae295ebd813eedda02ad5d2689adafc62cba357eb67bb6e",
+      "brief": "docs/dungeon-redesign/art/DR-P4-ART-01/briefs/prop.txt",
+      "traceName": "exec-60744e24-7217-4a55-b400-97cfd33bbea8",
+      "generationId": "01a21ab7-13a3-7870-a8f2-fe6a634aa047"
+    }
+  ],
+  "exportScript": {
+    "path": "docs/dungeon-redesign/art/DR-P4-ART-01/export_archer.py",
+    "sha256": "0bdddc330b8f1258f36611926bbeac754aa1af2c7af9f529528280432cc9c9ff",
+    "normalization": "bytes"
+  },
+  "registration": {
+    "path": "docs/dungeon-redesign/art/DR-P4-ART-01/registration-v1.json",
+    "sha256": "1418d52a4523d8e839b396be8c72edba2eaf6010dd83e750e251159a3eddeb1d",
+    "normalization": "lf"
+  },
+  "runtime": [
+    {
+      "path": "public/assets/dungeon/p4/archer-v1.png",
+      "sha256": "66e9ae348c7f1b8a2eb70010c11f082b2cbb972ad067e960069f5bba618c8570"
+    },
+    {
+      "path": "public/assets/dungeon/p4/archer-v1.json",
+      "sha256": "202abe03f0053319987ac95777f0663c03ea87ea0cfd58260cb23513b357d6d9",
+      "normalization": "lf"
+    }
+  ],
+  "frames": 74,
+  "keys": "archer/<south|east|north|west>/<idle|move|hit|death> ; archer/<facing>/<nail|beak|sweep|cord>/<windup|active|recovery> ; archer/<facing>/stuck/<stuck|rise> ; archer/prop/nail/<planted|spent>",
+  "registrationMethod": "pivot = đáy bbox, x = tâm 12% pixel thấp nhất (ngón chân); scale mỗi hàng hướng = IDLE_HEIGHT 97 world px / chiều cao pose cao nhất của hàng trong sheet. Là ước lượng tự động, chưa đo trên renderer.",
+  "box": {
+    "size": 320,
+    "pivot": [
+      160,
+      168
+    ]
+  },
+  "cordNote": "Dây cung là đường vẽ động bằng code ở CODE-05; không có sprite dây."
+}
