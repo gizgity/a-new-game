@@ -1,0 +1,387 @@
+{
+  "date": "2026-11-27",
+  "browser": "Chrome/157.0.8103.81",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+  "deviceNote": "Headless Chrome desktop + Chrome DevTools touch/coarse-pointer emulation; real phone/tablet/Safari NOT CHECKED",
+  "p2Regression": {
+    "phase": "playing",
+    "touchClass": false,
+    "playerHp": 100,
+    "chapter": "Cửa Boss khóa · 0%",
+    "bossHp": null,
+    "bossMaxHp": null,
+    "p4Label": null,
+    "autoOn": true,
+    "hasCanvas": true,
+    "dialogText": "Đang tải dungeon…",
+    "feedback": ""
+  },
+  "invalidP4Entry": {
+    "phase": "error",
+    "touchClass": false,
+    "playerHp": null,
+    "chapter": "",
+    "bossHp": null,
+    "bossMaxHp": null,
+    "p4Label": "Chẩn đoán P4 · warden · độ sâu 1 · mô phỏng: —",
+    "autoOn": true,
+    "hasCanvas": false,
+    "dialogText": "Không mở được ca thử Boss (INVALID_IDENTITY).",
+    "feedback": ""
+  },
+  "inputChecks": {
+    "desktop": {
+      "autoToggled": true,
+      "flaskFullFeedback": "Máu đã đầy.",
+      "enTitle": "Pause",
+      "viTitle": "Tạm dừng",
+      "pauseResumed": true
+    },
+    "emulatedTouch": {
+      "touchClass": true,
+      "mapOpen": true,
+      "note": "Chrome DevTools emulated touch, not physical phone"
+    }
+  },
+  "bosses": {
+    "archer": {
+      "viewports": {
+        "390x844": {
+          "phase": "playing",
+          "touchClass": false,
+          "playerHp": 100,
+          "chapter": "Đang giao chiến · 3000/3000",
+          "bossHp": 3000,
+          "bossMaxHp": 3000,
+          "p4Label": "Chẩn đoán P4 · archer · độ sâu 2 · mô phỏng: depth, previous, progress, position",
+          "autoOn": false,
+          "hasCanvas": true,
+          "dialogText": "Đang tải dungeon…",
+          "feedback": ""
+        },
+        "320x640": {
+          "phase": "playing",
+          "touchClass": false,
+          "playerHp": 100,
+          "chapter": "Đang giao chiến · 3000/3000",
+          "bossHp": 3000,
+          "bossMaxHp": 3000,
+          "p4Label": "Chẩn đoán P4 · archer · độ sâu 2 · mô phỏng: depth, previous, progress, position",
+          "autoOn": false,
+          "hasCanvas": true,
+          "dialogText": "Đang tải dungeon…",
+          "feedback": ""
+        },
+        "844x390": {
+          "phase": "playing",
+          "touchClass": false,
+          "playerHp": 82,
+          "chapter": "Đang giao chiến · 3000/3000",
+          "bossHp": 3000,
+          "bossMaxHp": 3000,
+          "p4Label": "Chẩn đoán P4 · archer · độ sâu 2 · mô phỏng: depth, previous, progress, position",
+          "autoOn": false,
+          "hasCanvas": true,
+          "dialogText": "Đang tải dungeon…",
+          "feedback": ""
+        }
+      },
+      "statesCaptured": [
+        {
+          "frame": 1,
+          "bossHp": 3000,
+          "playerHp": 100
+        },
+        {
+          "frame": 2,
+          "bossHp": 3000,
+          "playerHp": 100
+        },
+        {
+          "frame": 3,
+          "bossHp": 3000,
+          "playerHp": 100
+        },
+        {
+          "frame": 4,
+          "bossHp": 3000,
+          "playerHp": 100
+        },
+        {
+          "frame": 5,
+          "bossHp": 3000,
+          "playerHp": 100
+        },
+        {
+          "frame": 6,
+          "bossHp": 3000,
+          "playerHp": 100
+        }
+      ],
+      "addsSeen": true,
+      "extra": {
+        "addsHud": {
+          "phase": "playing",
+          "touchClass": false,
+          "playerHp": 82,
+          "chapter": "Đang giao chiến · 2136/3000",
+          "bossHp": 2136,
+          "bossMaxHp": 3000,
+          "p4Label": "Chẩn đoán P4 · archer · độ sâu 2 · mô phỏng: depth, previous, progress, position",
+          "autoOn": false,
+          "hasCanvas": true,
+          "dialogText": "Đang tải dungeon…",
+          "feedback": ""
+        }
+      },
+      "entryHud": {
+        "phase": "playing",
+        "touchClass": false,
+        "playerHp": 100,
+        "chapter": "Đang giao chiến · 3000/3000",
+        "bossHp": 3000,
+        "bossMaxHp": 3000,
+        "p4Label": "Chẩn đoán P4 · archer · độ sâu 2 · mô phỏng: depth, previous, progress, position",
+        "autoOn": false,
+        "hasCanvas": true,
+        "dialogText": "Đang tải dungeon…",
+        "feedback": ""
+      }
+    },
+    "binder": {
+      "viewports": {
+        "390x844": {
+          "phase": "playing",
+          "touchClass": false,
+          "playerHp": 90,
+          "chapter": "Đang giao chiến · 3000/3000",
+          "bossHp": 3000,
+          "bossMaxHp": 3000,
+          "p4Label": "Chẩn đoán P4 · binder · độ sâu 2 · mô phỏng: depth, previous, progress, position",
+          "autoOn": false,
+          "hasCanvas": true,
+          "dialogText": "Đang tải dungeon…",
+          "feedback": ""
+        },
+        "320x640": {
+          "phase": "playing",
+          "touchClass": false,
+          "playerHp": 90,
+          "chapter": "Đang giao chiến · 3000/3000",
+          "bossHp": 3000,
+          "bossMaxHp": 3000,
+          "p4Label": "Chẩn đoán P4 · binder · độ sâu 2 · mô phỏng: depth, previous, progress, position",
+          "autoOn": false,
+          "hasCanvas": true,
+          "dialogText": "Đang tải dungeon…",
+          "feedback": ""
+        },
+        "844x390": {
+          "phase": "playing",
+          "touchClass": false,
+          "playerHp": 77,
+          "chapter": "Đang giao chiến · 3000/3000",
+          "bossHp": 3000,
+          "bossMaxHp": 3000,
+          "p4Label": "Chẩn đoán P4 · binder · độ sâu 2 · mô phỏng: depth, previous, progress, position",
+          "autoOn": false,
+          "hasCanvas": true,
+          "dialogText": "Đang tải dungeon…",
+          "feedback": ""
+        }
+      },
+      "statesCaptured": [
+        {
+          "frame": 1,
+          "bossHp": 3000,
+          "playerHp": 100
+        },
+        {
+          "frame": 2,
+          "bossHp": 3000,
+          "playerHp": 90
+        },
+        {
+          "frame": 3,
+          "bossHp": 3000,
+          "playerHp": 90
+        },
+        {
+          "frame": 4,
+          "bossHp": 3000,
+          "playerHp": 90
+        },
+        {
+          "frame": 5,
+          "bossHp": 3000,
+          "playerHp": 90
+        },
+        {
+          "frame": 6,
+          "bossHp": 3000,
+          "playerHp": 71
+        }
+      ],
+      "addsSeen": false,
+      "extra": {},
+      "entryHud": {
+        "phase": "playing",
+        "touchClass": false,
+        "playerHp": 100,
+        "chapter": "Đang giao chiến · 3000/3000",
+        "bossHp": 3000,
+        "bossMaxHp": 3000,
+        "p4Label": "Chẩn đoán P4 · binder · độ sâu 2 · mô phỏng: depth, previous, progress, position",
+        "autoOn": false,
+        "hasCanvas": true,
+        "dialogText": "Đang tải dungeon…",
+        "feedback": ""
+      }
+    },
+    "regent": {
+      "viewports": {
+        "390x844": {
+          "phase": "playing",
+          "touchClass": false,
+          "playerHp": 76,
+          "chapter": "Đang giao chiến · 14000/14000",
+          "bossHp": 14000,
+          "bossMaxHp": 14000,
+          "p4Label": "Chẩn đoán P4 · regent · độ sâu 9 · mô phỏng: depth, previous, progress, position",
+          "autoOn": false,
+          "hasCanvas": true,
+          "dialogText": "Đang tải dungeon…",
+          "feedback": ""
+        },
+        "320x640": {
+          "phase": "playing",
+          "touchClass": false,
+          "playerHp": 76,
+          "chapter": "Đang giao chiến · 14000/14000",
+          "bossHp": 14000,
+          "bossMaxHp": 14000,
+          "p4Label": "Chẩn đoán P4 · regent · độ sâu 9 · mô phỏng: depth, previous, progress, position",
+          "autoOn": false,
+          "hasCanvas": true,
+          "dialogText": "Đang tải dungeon…",
+          "feedback": ""
+        },
+        "844x390": {
+          "phase": "playing",
+          "touchClass": false,
+          "playerHp": 68,
+          "chapter": "Đang giao chiến · 14000/14000",
+          "bossHp": 14000,
+          "bossMaxHp": 14000,
+          "p4Label": "Chẩn đoán P4 · regent · độ sâu 9 · mô phỏng: depth, previous, progress, position",
+          "autoOn": false,
+          "hasCanvas": true,
+          "dialogText": "Đang tải dungeon…",
+          "feedback": ""
+        }
+      },
+      "statesCaptured": [
+        {
+          "frame": 1,
+          "bossHp": 14000,
+          "playerHp": 100
+        },
+        {
+          "frame": 2,
+          "bossHp": 14000,
+          "playerHp": 100
+        },
+        {
+          "frame": 3,
+          "bossHp": 14000,
+          "playerHp": 100
+        },
+        {
+          "frame": 4,
+          "bossHp": 14000,
+          "playerHp": 100
+        },
+        {
+          "frame": 5,
+          "bossHp": 14000,
+          "playerHp": 92
+        },
+        {
+          "frame": 6,
+          "bossHp": 14000,
+          "playerHp": 80
+        }
+      ],
+      "addsSeen": false,
+      "extra": {
+        "reached50": false
+      },
+      "entryHud": {
+        "phase": "playing",
+        "touchClass": false,
+        "playerHp": 100,
+        "chapter": "Đang giao chiến · 14000/14000",
+        "bossHp": 14000,
+        "bossMaxHp": 14000,
+        "p4Label": "Chẩn đoán P4 · regent · độ sâu 9 · mô phỏng: depth, previous, progress, position",
+        "autoOn": false,
+        "hasCanvas": true,
+        "dialogText": "Đang tải dungeon…",
+        "feedback": ""
+      }
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedResponses": [],
+  "notFound": [],
+  "extraTouchAndAdds": {
+    "touchHud": {
+      "archer": {
+        "phase": "playing",
+        "touchClass": true,
+        "playerHp": 100,
+        "bossHp": 2676,
+        "bossMaxHp": 3000,
+        "autoOn": true
+      },
+      "regent": {
+        "phase": "playing",
+        "touchClass": true,
+        "playerHp": 76,
+        "bossHp": 13676,
+        "bossMaxHp": 14000,
+        "autoOn": true
+      }
+    },
+    "adds": {
+      "archer": {
+        "phase": "playing",
+        "touchClass": true,
+        "playerHp": 56,
+        "bossHp": 2190,
+        "bossMaxHp": 3000,
+        "autoOn": false
+      },
+      "binder": {
+        "phase": "playing",
+        "touchClass": true,
+        "playerHp": 44,
+        "bossHp": 2136,
+        "bossMaxHp": 3000,
+        "autoOn": false
+      },
+      "regent": {
+        "dropped": false,
+        "hud": {
+          "phase": "defeat",
+          "touchClass": true,
+          "playerHp": 0,
+          "bossHp": null,
+          "bossMaxHp": null,
+          "autoOn": true
+        }
+      }
+    }
+  }
+}

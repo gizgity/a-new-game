@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { binderFrame, p4Alpha, p4Frame, p4Profile, transformIndex } from '../.test-build/dungeon/p4BossArt.js';
+import { BODY_OCCLUSION, binderFrame, occludesPlayer, p4Alpha, p4Frame, p4Profile, transformIndex } from '../.test-build/dungeon/p4BossArt.js';
 
 const atlas = name => new Set(Object.keys(JSON.parse(readFileSync(`public/assets/dungeon/p4/${name}-v1.json`, 'utf8')).frames));
 const frames = { archer: atlas('archer'), binder: atlas('binder'), regent: atlas('regent') };
@@ -89,4 +89,18 @@ test('profile detection and terminal fade', () => {
   assert.equal(p4Alpha(gone, 100), 1);
   assert.ok(p4Alpha(gone, 145) === 0.5);
   assert.equal(p4Alpha(gone, 200), 0);
+});
+
+test('occludesPlayer only fades a body whose visible torso covers the Player behind it (P4-PT-01)', () => {
+  const box = BODY_OCCLUSION.archer;
+  const boss = { x: 200, y: 300 }, q = 0.78;
+  // Player directly behind boss torso: fades
+  assert.equal(occludesPlayer({ x: 200, y: 260 }, boss, q, box.halfWidth, box.height), true);
+  assert.equal(occludesPlayer({ x: 240, y: 260 }, boss, q, box.halfWidth, box.height), true);
+  // Player far off to the side (inside old 320px transparent box, outside visible torso): does NOT fade
+  assert.equal(occludesPlayer({ x: 320, y: 270 }, boss, q, box.halfWidth, box.height), false);
+  // Player in front of boss (larger Y): does NOT fade
+  assert.equal(occludesPlayer({ x: 200, y: 310 }, boss, q, box.halfWidth, box.height), false);
+  // Player far above boss (above sprite height): does NOT fade
+  assert.equal(occludesPlayer({ x: 200, y: 120 }, boss, q, box.halfWidth, box.height), false);
 });

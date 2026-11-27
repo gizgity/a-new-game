@@ -4111,13 +4111,17 @@
             "outputs": [
               {
                 "path": "src/game/dungeon/archer.ts",
-                "sha256": "687154a35551157e071efab77d1ce8bc2e1738a1f54ec8c05a4fb12b2f7c629f",
-                "normalization": "bytes"
+                "sha256": "94818a815dcd1c19feb9747f94234a4bbc42ca1ed1a740c3b8810da5bac649e4",
+                "normalization": "bytes",
+                "previousSha256": "687154a35551157e071efab77d1ce8bc2e1738a1f54ec8c05a4fb12b2f7c629f",
+                "rehashNote": "P4-PT-03 (2026-11-28, user ok duyet): rework movement va bo don Void Archer + Abyss Regent, 477/477 test va build PASS."
               },
               {
                 "path": "src/game/dungeon/archerGeometry.ts",
-                "sha256": "d1298db1d3328091fff8c903d7e97584f53df6b7c1c920da6e7c440bd2f68fa5",
-                "normalization": "bytes"
+                "sha256": "a6bd48ea412b0e1255f4fb8ecbead526572aa4f9b67f7f974463ccd58e44cc1f",
+                "normalization": "bytes",
+                "previousSha256": "d1298db1d3328091fff8c903d7e97584f53df6b7c1c920da6e7c440bd2f68fa5",
+                "rehashNote": "P4-PT-03 (2026-11-28, user ok duyet): rework movement va bo don Void Archer + Abyss Regent, 477/477 test va build PASS."
               },
               {
                 "path": "src/game/dungeon/bossWaves.ts",
@@ -4157,15 +4161,17 @@
               },
               {
                 "path": "src/game/config/dungeonEncounters.ts",
-                "sha256": "554f30805eb8953ca5b90d45008e6f3c9471217bee6a897b499be23953ea78dd",
+                "sha256": "af95681333cb647baf36f2ebe02cf23642c8f62cfc81cdbd1c09b6317e480af9",
                 "normalization": "bytes",
-                "previousSha256": "eb6a762e9f4f70ec8de2f9a8f4676805e68ec416f9d4872384eb8a189cac305c",
-                "rehashNote": "CODE-04 (2026-11-27) đăng ký profile regent, thêm freeze clock và DUNGEON_REGENT; hành vi Warden/Archer/Binder không đổi (462/462 test PASS)."
+                "previousSha256": "554f30805eb8953ca5b90d45008e6f3c9471217bee6a897b499be23953ea78dd",
+                "rehashNote": "P4-PT-03 (2026-11-28, user ok duyet): rework movement va bo don Void Archer + Abyss Regent, 477/477 test va build PASS."
               },
               {
                 "path": "tests/dungeon-archer.test.mjs",
-                "sha256": "b8b20957522186662d8555190815d2737865cbeb67914423bdfb612b4f87cae9",
-                "normalization": "lf"
+                "sha256": "56be6c230b3c702274d0be4d0c332fb01bddc988444601369da4976cd828f104",
+                "normalization": "lf",
+                "previousSha256": "b8b20957522186662d8555190815d2737865cbeb67914423bdfb612b4f87cae9",
+                "rehashNote": "P4-PT-03 (2026-11-28, user ok duyet): rework movement va bo don Void Archer + Abyss Regent, 477/477 test va build PASS."
               },
               {
                 "path": "tests/dungeon-boss-profile.test.mjs",
@@ -4231,10 +4237,10 @@
               },
               {
                 "path": "src/game/config/dungeonEncounters.ts",
-                "sha256": "554f30805eb8953ca5b90d45008e6f3c9471217bee6a897b499be23953ea78dd",
+                "sha256": "af95681333cb647baf36f2ebe02cf23642c8f62cfc81cdbd1c09b6317e480af9",
                 "normalization": "bytes",
-                "previousSha256": "2ab2d9f69f2e1d56440eed3d5fc4004c7e5f17387c317b2750d33e7c3cdb3cf7",
-                "rehashNote": "CODE-04 (2026-11-27) đăng ký profile regent, thêm freeze clock và DUNGEON_REGENT; hành vi Warden/Archer/Binder không đổi (462/462 test PASS)."
+                "previousSha256": "554f30805eb8953ca5b90d45008e6f3c9471217bee6a897b499be23953ea78dd",
+                "rehashNote": "P4-PT-03 (2026-11-28, user ok duyet): rework movement va bo don Void Archer + Abyss Regent, 477/477 test va build PASS."
               },
               {
                 "path": "tests/dungeon-binder.test.mjs",
@@ -4278,13 +4284,17 @@
             "outputs": [
               {
                 "path": "src/game/dungeon/regent.ts",
-                "sha256": "1fc1ee2e1db5a3a87427945ae42f88b4a4751143aab2693d521e99eb381f9a71",
-                "normalization": "bytes"
+                "sha256": "121a8714d22c75fc2fc4aa01499bc31be07d78e5ce79e70456e6dff5f12f9973",
+                "normalization": "bytes",
+                "previousSha256": "1fc1ee2e1db5a3a87427945ae42f88b4a4751143aab2693d521e99eb381f9a71",
+                "rehashNote": "P4-PT-03 (2026-11-28, user ok duyet): rework movement va bo don Void Archer + Abyss Regent, 477/477 test va build PASS."
               },
               {
                 "path": "src/game/dungeon/regentGeometry.ts",
-                "sha256": "cb659e357b779233e59edabbdbaf1bc5b4415b9927582a52bc2c5506c16ec097",
-                "normalization": "bytes"
+                "sha256": "27348dda9e637fdeee23ac48829a3a6f55f50f25a2ad952947788731a3462571",
+                "normalization": "bytes",
+                "previousSha256": "cb659e357b779233e59edabbdbaf1bc5b4415b9927582a52bc2c5506c16ec097",
+                "rehashNote": "P4-PT-03 (2026-11-28, user ok duyet): rework movement va bo don Void Archer + Abyss Regent, 477/477 test va build PASS."
               },
               {
                 "path": "src/game/dungeon/bossProfile.ts",
@@ -4312,13 +4322,17 @@
               },
               {
                 "path": "src/game/config/dungeonEncounters.ts",
-                "sha256": "554f30805eb8953ca5b90d45008e6f3c9471217bee6a897b499be23953ea78dd",
-                "normalization": "bytes"
+                "sha256": "af95681333cb647baf36f2ebe02cf23642c8f62cfc81cdbd1c09b6317e480af9",
+                "normalization": "bytes",
+                "previousSha256": "554f30805eb8953ca5b90d45008e6f3c9471217bee6a897b499be23953ea78dd",
+                "rehashNote": "P4-PT-03 (2026-11-28, user ok duyet): rework movement va bo don Void Archer + Abyss Regent, 477/477 test va build PASS."
               },
               {
                 "path": "tests/dungeon-regent.test.mjs",
-                "sha256": "977ab7afa5da6f7a7936bfdc6c5c52f0848f654073ca5c38df82f8ceeb6ceec2",
-                "normalization": "lf"
+                "sha256": "b1d3bd61a0000e3d298581c59a25a89337228d63fd05f1c641ff5d43ff95ddf7",
+                "normalization": "lf",
+                "previousSha256": "977ab7afa5da6f7a7936bfdc6c5c52f0848f654073ca5c38df82f8ceeb6ceec2",
+                "rehashNote": "P4-PT-03 (2026-11-28, user ok duyet): rework movement va bo don Void Archer + Abyss Regent, 477/477 test va build PASS."
               },
               {
                 "path": "tests/dungeon-boss-profile.test.mjs",
@@ -4443,23 +4457,31 @@
               },
               {
                 "path": "src/game/dungeon/p4Cues.ts",
-                "sha256": "30f011e879f6c0769f6324a7d07074224e16638c059e7c59fd142335ed622d66",
-                "normalization": "bytes"
+                "sha256": "10242297aaee03454dc3d5698277f81eee293c6c6e64bfa3c8403d4424ea7e9a",
+                "normalization": "bytes",
+                "previousSha256": "30f011e879f6c0769f6324a7d07074224e16638c059e7c59fd142335ed622d66",
+                "rehashNote": "P4-PT-03 (2026-11-28, user ok duyet): rework movement va bo don Void Archer + Abyss Regent, 477/477 test va build PASS."
               },
               {
                 "path": "src/game/dungeon/p4BossArt.ts",
-                "sha256": "778b3505c49ee451adfb25fdbc1f8bd49eb81670bf92fcca86d0df3c7c4fcb31",
-                "normalization": "bytes"
+                "sha256": "91b39f26892fc70caf09434f1a8f197be0a10419dca723220346c36db0cd8897",
+                "normalization": "bytes",
+                "previousSha256": "09f660e65a5aff142c030dc2f1e16727ddd97bb1ea5c5159f20e64e237b11188",
+                "rehashNote": "P4-PT-03 (2026-11-28, user ok duyet): rework movement va bo don Void Archer + Abyss Regent, 477/477 test va build PASS."
               },
               {
                 "path": "src/game/dungeon/p2View.ts",
-                "sha256": "b900dcd574c5d8bbc3fffccad2d4bf5460d14e67ae407c435cb21e41f0544215",
-                "normalization": "bytes"
+                "sha256": "8861ac905c22be2c70d51979a48a3e42dc3de591669a19c67a8dd9254cdc9aef",
+                "normalization": "bytes",
+                "previousSha256": "e4540f540e1b52b3c4bbff345c36ebb730cf6f60bace33e4a98a9f26a36d14f9",
+                "rehashNote": "P4-PT-02 (2026-11-28): noi BossVfxPresentation + DungeonBossVfxView va nang cap dan Archer/Regent, 37/37 test P4 va build PASS."
               },
               {
                 "path": "src/game/dungeon/p2ThreatView.ts",
-                "sha256": "855e71362a290bd249a4fe29c218834d7deb59741fa163825e504c708ba77939",
-                "normalization": "bytes"
+                "sha256": "baee03be3b15eac90caa3665826b397c9d11257bb6f601fadf2cde5660ea0748",
+                "normalization": "bytes",
+                "previousSha256": "58acdb1b0738a207733ed43af4d54ec9dd21710bd2a34f671c53134ffb0a1e9a",
+                "rehashNote": "P4-PT-02 (2026-11-28): noi BossVfxPresentation + DungeonBossVfxView va nang cap dan Archer/Regent, 37/37 test P4 va build PASS."
               },
               {
                 "path": "src/playtest/dungeonFixture.ts",
@@ -4468,8 +4490,10 @@
               },
               {
                 "path": "tests/dungeon-p4-art.test.mjs",
-                "sha256": "9d30e6b1d592684bd151b52d32c93fcdc64890aab9c570576c6fc1675e57489e",
-                "normalization": "bytes"
+                "sha256": "c897f6770b1157ca12bceee1714e8573d697dff2ad6af8def825f4cd69c31dc3",
+                "normalization": "bytes",
+                "previousSha256": "9d30e6b1d592684bd151b52d32c93fcdc64890aab9c570576c6fc1675e57489e",
+                "rehashNote": "P4-PT-01 (2026-11-28): thêm test hồi quy occludesPlayer."
               },
               {
                 "path": "tests/dungeon-p4-view.test.mjs",
@@ -4490,15 +4514,186 @@
           "file": "docs/dungeon-redesign/planning/tickets/DR-P4-VERIFY-01.md",
           "dependsOn": [
             "DR-P4-CODE-05"
-          ]
+          ],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/README.md",
+                "sha256": "3b433994ce01e8f0599f255419da9e4ce02345e75542e729357c30d2c269335a",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/traces.json",
+                "sha256": "3d6bb5297d5180d4bf33ed103637f8f3e11adcd6874c6f7ae142e6ea83ff1e47",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/browser.json",
+                "sha256": "7d1cca0d12407d60b5d924014530e5bacfe14f9346c30e1f31290e8ec76758b3",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/combat-v2/tasks/DR-P4-VERIFY-01.md",
+                "sha256": "0783936ec7869dd6bbbadf8141fb75bcf63092798c81ee53b9294b8bf6fa7950",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/tickets/DR-P4-VERIFY-01.md",
+                "sha256": "9a9b9521de337282de9701642b671ef00482dbfa676516f834e2c88290754871",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/p2-regression-1440.png",
+                "sha256": "fa4f67e7fcb531995ede70ab5bfaa141d2ecb6a44ccb7067ce24c80d33454aac"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/archer-viewports.png",
+                "sha256": "d4cbc3f8e36d951c704bf2e3a32dde4443639bfe012cf4273d3044cdf030a573"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/archer-states-1440.png",
+                "sha256": "a76b7e83fea45d22bce0cacd12b4052a8b629c5604bf3a397e0303495dc2ede7"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/archer-corners-390.png",
+                "sha256": "9563f80abbbacc6924117f2619b353839168e20858205759161cd413b7170960"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/archer-touch-hud-390.png",
+                "sha256": "60f4c5ada7b806bcefc5909152a9a5682d4a9bf9df42d275388e70a5cbf35ce1"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/archer-adds-390.png",
+                "sha256": "6090c9041a082ce85e0f1d576a4ee9e7b17f888c4ce4766ef49339eb1ea616b5"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/archer-adds-390-gray.png",
+                "sha256": "e6c9aa86e60d98c289ecaf41a931e09297649a20f763a88ed0e8c9c5e83dc5b8"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/binder-viewports.png",
+                "sha256": "f0f602b5f10ed462135a1d578d9f66970ee14e14cd3589b915ee77e08cf5d8fd"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/binder-states-1440.png",
+                "sha256": "1b2b49f0bbf30f8731f130332adf8465fefa1fb72a3480a426cb5377826b381a"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/binder-corners-390.png",
+                "sha256": "1f2c318dece595be973cb54641337afe3dacbc020a8ad80b11753a833db503fd"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/binder-390-gray.png",
+                "sha256": "f3f0c995239b3c039f2c869dfb70e2d8c7adca93cc9a1cbea025068d1665f506"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/binder-adds-390.png",
+                "sha256": "6faf5eb1b1391d824f7084493b4abaae511bd7bd7a35bd8b9c2fbbf77186ffc4"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/binder-adds-390-gray.png",
+                "sha256": "50b52ac1d4eb45b1348439f139d269ccef7c49b568078ff0d83a720723d858f2"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/regent-viewports.png",
+                "sha256": "203d3d7ab7ad83a9fd8ae0a4889ae9b88c87d41e44acac4ff0ac566f70145b30"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/regent-states-1440.png",
+                "sha256": "b2d082efb11aeb7fcd096e048636f1702dd052e10f51419400ae759f637581f7"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/regent-corners-390.png",
+                "sha256": "acb3848b218bd96608622b1c33268cbf9fa3f7ae5c2379d624afe186a9bedc74"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/regent-touch-hud-390.png",
+                "sha256": "7a4ae1878f3a8259e0466d2dd2237e4930f2b18844e881e71226834e152e3e44"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/regent-390-gray.png",
+                "sha256": "d4ae0afdcad86e2e79974e5df27bdda8ea9e7b619ca806b69741adf10ddcdae6"
+              }
+            ],
+            "approval": null,
+            "scope": "Technical PASS trong phạm vi ca tự động đã chạy (476 test, 13/13 traces, Chrome 157 actuals + emulated touch/desktop); Visual approval và User playtest: NOT CHECKED. Gap G-V01..G-V05 ghi tại README."
+          },
+          "issues": []
         }
       ],
       "review": {
-        "ready": false,
-        "outputs": [],
-        "issues": []
+        "ready": true,
+        "revision": 2,
+        "outputs": [
+          {
+            "path": "docs/dungeon-redesign/evidence/DR-P4-MILESTONE-REVIEW/README.md",
+            "sha256": "20c978ff75917d33bc318663ef96e0dc829e72b41233c9a007fbbb68123bdb62",
+            "normalization": "lf"
+          },
+          {
+            "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/README.md",
+            "sha256": "3b433994ce01e8f0599f255419da9e4ce02345e75542e729357c30d2c269335a",
+            "normalization": "lf"
+          },
+          {
+            "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/traces.json",
+            "sha256": "3d6bb5297d5180d4bf33ed103637f8f3e11adcd6874c6f7ae142e6ea83ff1e47",
+            "normalization": "lf"
+          },
+          {
+            "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/browser.json",
+            "sha256": "7d1cca0d12407d60b5d924014530e5bacfe14f9346c30e1f31290e8ec76758b3",
+            "normalization": "lf"
+          },
+          {
+            "path": "docs/combat-v2/tasks/DR-P4-VERIFY-01.md",
+            "sha256": "0783936ec7869dd6bbbadf8141fb75bcf63092798c81ee53b9294b8bf6fa7950",
+            "normalization": "lf"
+          },
+          {
+            "path": "docs/dungeon-redesign/planning/specs/DR-P4_BOSS_DEPTH_DELTA.md",
+            "sha256": "fc03e7e5301f3ae16149b9abc4866b48ee58a29ead39705592128ae9f192c331",
+            "normalization": "lf"
+          },
+          {
+            "path": "docs/dungeon-redesign/planning/specs/DR-P4_BOSS_VFX_DELTA.md",
+            "sha256": "edbcbb4f65ad009f739d77dae2054b4511cf111de8895b40902292e296a91226",
+            "normalization": "lf"
+          },
+          {
+            "path": "docs/dungeon-redesign/evidence/DR-P4-MILESTONE-REVIEW/p4-vfx-rework-1440.png",
+            "sha256": "cfa791d9740376ac785fb3476dc196e11c03ca812e151dd516713f61c720e647"
+          }
+        ],
+        "issues": [],
+        "note": "DR-P4 rev2 san sang playtest lai sau khi dong P4-PT-01 (fadeBehindBodies), P4-PT-03 (rework movement/bo don Archer + Regent) va P4-PT-02 (he VFX don cho ca 4 Boss). Cho nguoi dung playtest va nghiem thu."
       },
-      "acceptance": null
+      "acceptance": {
+        "revision": 2,
+        "approval": {
+          "quote": "ok, trận boss thú vị hơn r, nhưng sẽ cần cân bằng lại game về sau, hiện tại đã đạt",
+          "date": "2026-11-28",
+          "source": "Hội thoại hiện tại, xác nhận trực tiếp của người dùng sau khi chơi thử bản DR-P4 rev2 qua Wi-Fi cổng 4173 (gồm P4-PT-01 sửa fadeBehindBodies, P4-PT-03 rework movement & bộ đòn Archer/Regent, P4-PT-02 hệ VFX đòn cả 4 Boss).",
+          "scope": "DR-P4_MILESTONE_REVIEW_REVISION_2"
+        },
+        "outputs": [
+          {
+            "path": "docs/dungeon-redesign/evidence/DR-P4-MILESTONE-REVIEW/ACCEPTANCE.json",
+            "sha256": "1455c532f6bdb5a4721d6d022fb10a84f42a831a9a8b004a7378951db00c4f93",
+            "normalization": "lf"
+          },
+          {
+            "path": "docs/dungeon-redesign/evidence/DR-P4-MILESTONE-REVIEW/README.md",
+            "sha256": "20c978ff75917d33bc318663ef96e0dc829e72b41233c9a007fbbb68123bdb62",
+            "normalization": "lf"
+          },
+          {
+            "path": "docs/dungeon-redesign/evidence/DR-P4-MILESTONE-REVIEW/p4-vfx-rework-1440.png",
+            "sha256": "cfa791d9740376ac785fb3476dc196e11c03ca812e151dd516713f61c720e647"
+          }
+        ]
+      }
     },
     {
       "id": "DR-P5",

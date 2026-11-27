@@ -110,7 +110,7 @@ function enter(sim) {
   return entry;
 }
 
-test('Regent enters through admission with Xuyên tuyến: lane 7D × 0.8D, deadline S+54, active 8, recovery 48 then gap 24', () => {
+test('Regent enters through admission with Xuyên tuyến dư chấn: lane 7.5D × 0.85D, main + aftershock, recovery then gap', () => {
   const sim = rig();
   const entry = enter(sim);
   assert.equal(regent(entry).profile, 'regent');
@@ -119,36 +119,38 @@ test('Regent enters through admission with Xuyên tuyến: lane 7D × 0.8D, dead
   const cue = sim.until(windup('pierce'));
   const { attack } = regent(cue), S = attack.startTick;
   assert.equal(attack.commitTick, S + REGENT.pierce.windup);
-  assert.deepEqual([attack.strikes[0].from, attack.strikes[0].until], [S + 54, S + 62]);
+  assert.equal(attack.strikes.length, 2, 'main beam + delayed aftershock fissure');
+  assert.deepEqual([attack.strikes[0].from, attack.strikes[0].until], [S + REGENT.pierce.windup, S + REGENT.pierce.windup + REGENT.pierce.active]);
   assert.equal(attack.strikes[0].shape.kind, 'beam');
   assert.equal(attack.strikes[0].shape.length, REGENT.pierce.length);
   const end = sim.until(outcome => regent(outcome)?.phase === 'recovery');
-  assert.equal(end.batch.tick, S + 62);
-  assert.equal(end.boss.phaseEnd, S + 62 + REGENT.pierce.recovery);
+  assert.equal(end.batch.tick, attack.endTick);
+  assert.equal(end.boss.phaseEnd, attack.endTick + REGENT.pierce.recovery);
   const gap = sim.until(outcome => outcome.boss?.phase === 'gap');
   assert.equal(gap.boss.phaseEnd - gap.boss.phaseStart, REGENT.gap, 'phase 1 has no combo gap');
 });
 
-test('phase 1 rotates Xuyên tuyến → Quạt → Hai ấn; Quạt emits five shots at S+48, Hai ấn has deadlines C and C+18 two disks apart', () => {
+test('phase 1 rotates Xuyên tuyến → Quạt (2 beats) → Tam ấn → Void Blink → Xuyên tuyến', () => {
   const sim = rig();
   enter(sim);
+  sim.player.hp = 1e6;
   sim.until(windup('pierce'));
   const fan = sim.until(windup('fan'));
   const S = regent(fan).attack.startTick, volley = regent(fan).attack.volley;
   assert.equal(regent(fan).attack.commitTick, S + REGENT.fan.windup);
   assert.equal(volley.count, 5);
+  assert.equal(volley.secondCount, 4);
   assert.equal(volley.halfAngle, REGENT.fan.halfAngle);
-  sim.until(atTick(S + 48));
+  sim.until(atTick(S + REGENT.fan.windup));
   const shot = sim.step();
   assert.equal(shot.batch.paths.filter(path => path.source === 'regent.fan').length, 5);
   const seals = sim.until(windup('seals'), {}, 2000);
   const { strikes, startTick } = regent(seals).attack;
-  assert.deepEqual(strikes.map(strike => strike.from - startTick), [REGENT.seals.windup, REGENT.seals.windup + REGENT.seals.second]);
-  assert.ok(Math.abs(distance(strikes[0].origin, strikes[1].origin) - REGENT.seals.offset) < 1e-6);
+  assert.ok(strikes.length >= 2 && strikes.length <= 3);
+  assert.deepEqual(strikes.map(strike => strike.from - startTick), strikes.map((_, i) => REGENT.seals.windup + REGENT.seals.stagger * i));
   assert.equal(strikes[0].shape.radius, REGENT.seals.radius * Math.min(REGENT.maxAreaScale, 1));
-  const done = sim.until(outcome => regent(outcome)?.phase === 'recovery');
-  assert.equal(done.batch.tick, startTick + REGENT.seals.windup + REGENT.seals.second);
-  assert.equal(regent(done).rotation, 0, 'the rotation wraps back to Xuyên tuyến');
+  const blink = sim.until(outcome => regent(outcome)?.phase === 'blink', {}, 2000);
+  assert.ok(regent(blink).blink && regent(blink).blink.nextKey === 'pierce');
 });
 
 test('crossing 50% freezes simulation for 1.400 ms of foreground presentation time; pause/blur time does not count; resume at T+1', () => {
@@ -197,11 +199,12 @@ test('the move in progress at the crossing finishes with its phase-1 recovery an
   assert.equal(gap2.boss.phaseStart, end.batch.tick + REGENT.pierce.recovery);
   const fan = sim.until(windup('fan'));
   assert.ok(regent(fan).attack.startTick >= gap2.boss.phaseEnd);
-  assert.equal(regent(fan).attack.commitTick - regent(fan).attack.startTick, REGENT.fan.windup, 'a full 48-tick cue');
+  assert.equal(regent(fan).attack.commitTick - regent(fan).attack.startTick, REGENT.fan.comboWindup, 'phase-2 combo fan cue');
   const slam = sim.until(windup('slam'), {}, 2000);
   const { strikes, startTick } = regent(slam).attack;
   assert.deepEqual([strikes[0].from - startTick, strikes[0].until - strikes[0].from], [REGENT.slam.windup, REGENT.slam.active]);
   assert.equal(strikes[0].shape.radius, REGENT.slam.radius);
+  assert.equal(strikes[1].shape.kind, 'ring', 'phase-2 slam emits outer shockwave ring');
 });
 
 test('one burst across 75/50/25 queues all three once, freezes once and replaying the same hit changes nothing', () => {

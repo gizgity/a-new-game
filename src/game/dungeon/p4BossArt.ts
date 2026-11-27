@@ -15,8 +15,8 @@ export const NAIL_PROP = { box: 64, pivot: [32, 56], spentTicks: 40 } as const;
 export const SEAL_DECAL = { box: 128, pivot: [64, 64], diameterWorldPx: 64 } as const;
 
 export const TRANSFORM_FRAMES = 5;
-const ARCHER_KEY = { nail: 'nail', lunge: 'beak', wing: 'sweep', cord: 'cord' } as const;
-const REGENT_KEY = { pierce: 'lance', fan: 'fan', seals: 'seals', slam: 'slam' } as const;
+const ARCHER_KEY = { nail: 'nail', lunge: 'beak', wing: 'sweep', volley: 'cord', cord: 'cord' } as const;
+const REGENT_KEY = { pierce: 'lance', fan: 'fan', seals: 'seals', slam: 'slam', storm: 'fan' } as const;
 const RISE_TICKS = 12;
 const BINDER_DEATH_TICKS = 8;
 
@@ -73,11 +73,11 @@ export function regentFrame(boss: BossSnapshot, { facing, moving, hit }: Common)
   const phase = actionPhase(view.phase), attack = view.attack;
   // An attack begun in phase 1 keeps its phase-1 pose set after the latch (Seals and Slam exist in one set only).
   if (attack && phase) {
-    const set = attack.key === 'seals' ? 'p1' : attack.key === 'slam' ? 'p2' : view.phase2 ? 'p2' : 'p1';
+    const set = attack.key === 'seals' ? 'p1' : attack.key === 'slam' || attack.key === 'storm' ? 'p2' : view.phase2 ? 'p2' : 'p1';
     return `regent/${set}/${facing}/${REGENT_KEY[attack.key]}/${phase}`;
   }
   const dir = `regent/${view.phase2 ? 'p2' : 'p1'}/${facing}`;
-  return hit ? `${dir}/hit` : moving ? `${dir}/move` : `${dir}/idle`;
+  return hit ? `${dir}/hit` : moving || view.phase === 'blink' ? `${dir}/move` : `${dir}/idle`;
 }
 
 export function p4Frame(boss: BossSnapshot, common: Common) {
@@ -93,4 +93,22 @@ export function p4Aim(boss: BossSnapshot): Point {
 export function p4Alpha(boss: BossSnapshot, tick: number, ticks = 60) {
   if (!boss.terminal) return 1;
   return Math.max(0, Math.min(1, 1 - (tick - boss.terminal.tick - ticks / 2) / (ticks / 2)));
+}
+
+/** Visible body half-width and height (screen px at zoom 1) for occlusion fade, avoiding transparent 320/384 atlas padding. */
+export const BODY_OCCLUSION = {
+  warden: { halfWidth: 34, height: 84 },
+  archer: { halfWidth: 36, height: 96 },
+  binder: { halfWidth: 34, height: 96 },
+  regent: { halfWidth: 36, height: 112 },
+  add: { halfWidth: 16, height: 42 },
+} as const;
+
+const PLAYER_TORSO_HALF_WIDTH = 10;
+
+/** True only when a body standing in front of the Player (larger world Y) visually overlaps the Player's torso. */
+export function occludesPlayer(player: Point, body: Point, q: number, halfWidth: number, height: number) {
+  if (body.y <= player.y) return false;
+  if (Math.abs(player.x - body.x) > halfWidth + PLAYER_TORSO_HALF_WIDTH) return false;
+  return (body.y - player.y) * q <= height;
 }

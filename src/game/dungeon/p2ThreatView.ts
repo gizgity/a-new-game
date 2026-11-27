@@ -123,10 +123,15 @@ export class DungeonP2ThreatView {
   }
 
   batch(batch: NonNullable<ReturnType<DungeonPackCombat['step']>>, zone: Zone, queries: WorldQueries, camera: WorldCamera) {
-    for (const shot of batch.paths) if (shot.source === 'archer' || shot.source === 'spines') {
-      this.draw({ outline: [shot.from, shot.to], color: shot.source === 'spines' ? gold : ember }, camera, 'active');
+    for (const shot of batch.paths) {
+      if (shot.source === 'archer' || shot.source === 'spines') {
+        this.draw({ outline: [shot.from, shot.to], color: shot.source === 'archer' ? ember : gold }, camera, 'active');
+      } else if (shot.source === 'archer.volley') {
+        this.dart(shot.from, shot.to, camera);
+      } else if (shot.source === 'regent.fan' || shot.source === 'regent.storm') {
+        this.shard(shot.from, shot.to, camera);
+      }
     }
-    for (const shot of batch.paths) if (shot.source === 'regent.fan') this.shard(shot.from, shot.to, camera);
     for (const area of batch.areas) {
       const { source, shape, origin } = area;
       if (!['grunt', 'bulwark', 'volatile', 'delayedMarks'].includes(source)) continue;
@@ -140,11 +145,67 @@ export class DungeonP2ThreatView {
     }
   }
 
-  /** Void shard of Regent's fan: trail plus a small diamond at the head, read from the live projectile path. */
+  /** Gold-ivory feathered dart of Archer's volley: glowing trail, sharp spearhead, and tail barbs. */
+  private dart(from: Point, to: Point, camera: WorldCamera) {
+    const q = camera.q, zoom = camera.zoom;
+    const fx = from.x, fy = from.y * q, tx = to.x, ty = to.y * q;
+    const dx = tx - fx, dy = ty - fy, len = Math.hypot(dx, dy);
+    const ux = len > 1e-4 ? dx / len : 1, uy = len > 1e-4 ? dy / len : 0;
+    const nx = -uy, ny = ux;
+    const tailLen = Math.max(len, 22 / zoom);
+    const tailX = tx - ux * tailLen, tailY = ty - uy * tailLen;
+    this.graphics.lineStyle(3.4 / zoom, 0xffcf66, 0.45).lineBetween(tailX, tailY, tx, ty);
+    this.graphics.lineStyle(1.6 / zoom, 0xfff5dc, 0.92).lineBetween(fx, fy, tx, ty);
+    const tip = 8 / zoom, back = 6 / zoom, wing = 3.6 / zoom;
+    this.graphics.fillStyle(0xffcf66, 0.96).fillPoints([
+      { x: tx + ux * tip, y: ty + uy * tip },
+      { x: tx - ux * back + nx * wing, y: ty - uy * back + ny * wing },
+      { x: tx - ux * 2 / zoom, y: ty - uy * 2 / zoom },
+      { x: tx - ux * back - nx * wing, y: ty - uy * back - ny * wing },
+    ], true);
+    this.graphics.fillStyle(0xfff5dc, 0.98).fillPoints([
+      { x: tx + ux * tip * 0.72, y: ty + uy * tip * 0.72 },
+      { x: tx - ux * back * 0.5 + nx * wing * 0.45, y: ty - uy * back * 0.5 + ny * wing * 0.45 },
+      { x: tx - ux * back * 0.5 - nx * wing * 0.45, y: ty - uy * back * 0.5 - ny * wing * 0.45 },
+    ], true);
+    const barbAt = Math.min(len, 10 / zoom);
+    const bx = tx - ux * barbAt, by = ty - uy * barbAt;
+    this.graphics.lineStyle(1.3 / zoom, 0xffcf66, 0.85)
+      .lineBetween(bx, by, bx - ux * 5 / zoom + nx * 3.5 / zoom, by - uy * 5 / zoom + ny * 3.5 / zoom);
+    this.graphics.lineStyle(1.3 / zoom, 0xffcf66, 0.85)
+      .lineBetween(bx, by, bx - ux * 5 / zoom - nx * 3.5 / zoom, by - uy * 5 / zoom - ny * 3.5 / zoom);
+  }
+
+  /** Void shard of Regent's fan/storm: tapered violet comet tail + crisp diamond crystal with bright white core. */
   private shard(from: Point, to: Point, camera: WorldCamera) {
-    const q = camera.q, r = 5 / camera.zoom, x = to.x, y = to.y * q;
-    this.graphics.lineStyle(1.5 / camera.zoom, violet, .7).lineBetween(from.x, from.y * q, x, y);
-    this.ground.fillStyle(violet, .9).fillPoints([{ x: x - r, y }, { x, y: y - r }, { x: x + r, y }, { x, y: y + r }], true);
+    const q = camera.q, zoom = camera.zoom;
+    const fx = from.x, fy = from.y * q, tx = to.x, ty = to.y * q;
+    const dx = tx - fx, dy = ty - fy, len = Math.hypot(dx, dy);
+    const ux = len > 1e-4 ? dx / len : 1, uy = len > 1e-4 ? dy / len : 0;
+    const nx = -uy, ny = ux;
+    const tailLen = Math.max(len, 26 / zoom);
+    const tailX = tx - ux * tailLen, tailY = ty - uy * tailLen;
+    const wTail = 3.2 / zoom;
+    this.ground.fillStyle(0x6b3fa0, 0.36).fillPoints([
+      { x: tx + nx * wTail, y: ty + ny * wTail },
+      { x: tailX, y: tailY },
+      { x: tx - nx * wTail, y: ty - ny * wTail },
+    ], true);
+    this.graphics.lineStyle(2.4 / zoom, 0xb86bff, 0.78).lineBetween(tailX * 0.35 + tx * 0.65, tailY * 0.35 + ty * 0.65, tx, ty);
+    this.graphics.lineStyle(1.3 / zoom, 0xf4e6ff, 0.92).lineBetween(fx, fy, tx, ty);
+    const hl = 8.5 / zoom, hw = 4.6 / zoom;
+    this.graphics.fillStyle(0xb86bff, 0.96).fillPoints([
+      { x: tx + ux * hl, y: ty + uy * hl },
+      { x: tx + nx * hw, y: ty + ny * hw },
+      { x: tx - ux * hl, y: ty - uy * hl },
+      { x: tx - nx * hw, y: ty - ny * hw },
+    ], true);
+    this.graphics.fillStyle(0xf4e6ff, 0.98).fillPoints([
+      { x: tx + ux * hl * 0.55, y: ty + uy * hl * 0.55 },
+      { x: tx + nx * hw * 0.48, y: ty + ny * hw * 0.48 },
+      { x: tx - ux * hl * 0.55, y: ty - uy * hl * 0.55 },
+      { x: tx - nx * hw * 0.48, y: ty - ny * hw * 0.48 },
+    ], true);
   }
 
   tether(from: Point, to: Point, camera: WorldCamera) {

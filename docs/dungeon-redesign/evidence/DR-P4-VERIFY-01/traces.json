@@ -1,0 +1,221 @@
+{
+  "date": "2026-11-27",
+  "git": {
+    "branch": "codex/dungeon-skill-rework",
+    "head": "41ec2eed437505578fb7791f2db0445ff063ae96",
+    "short": "41ec2ee"
+  },
+  "lock": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P4_LOCK.json",
+    "revision": 1,
+    "sha256": "a95acd0cddc5b021ebf0cd18269edde619f6d13f45254652909a0063ed92d3e2"
+  },
+  "build": {
+    "indexHtmlSha256": "6c4aa355359a9f6ab8bd62b021714bd9ae7817fdaa39341c9bf633be89bfaa08",
+    "archerAtlasSha256": "66e9ae348c7f1b8a2eb70010c11f082b2cbb972ad067e960069f5bba618c8570",
+    "binderAtlasSha256": "5dfb9b4e5b2fdd83595eff345a8a00ec38695643d49972c6c2e67a7279ea3eac",
+    "regentAtlasSha256": "bbd4a6ef8e9a9308745d316b5f69e072b5ffafcdd29a3b5a9ee0c172a621b808"
+  },
+  "checks": [
+    {
+      "id": "W-01",
+      "group": "warden-regression",
+      "status": "PASS",
+      "detail": {
+        "seenPatterns": [
+          "sweep",
+          "slam",
+          "hook"
+        ],
+        "wavesSpawned": 3,
+        "addKills": 15,
+        "addCharge": 0,
+        "finalStatus": "victory"
+      }
+    },
+    {
+      "id": "A-01",
+      "group": "archer",
+      "status": "PASS",
+      "detail": {
+        "hit": {
+          "C": 87,
+          "nailPlaced": true,
+          "hits": 1,
+          "blocked": 0
+        },
+        "dodge": {
+          "C": 87,
+          "nailPlaced": true,
+          "hits": 0,
+          "blocked": 0
+        },
+        "block": {
+          "C": 87,
+          "nailPlaced": true,
+          "hits": 0,
+          "blocked": 1
+        }
+      }
+    },
+    {
+      "id": "A-02",
+      "group": "archer",
+      "status": "PASS",
+      "detail": {
+        "J": 233,
+        "fraction": 0.85,
+        "directHollow": 32.25,
+        "echoHollow": 8.6,
+        "at119": 32.25,
+        "at120": 21.5,
+        "nextStart": 399
+      }
+    },
+    {
+      "id": "A-04-05-06-09",
+      "group": "archer",
+      "status": "PASS",
+      "detail": {
+        "seenPatterns": [
+          "cord",
+          "lunge",
+          "nail",
+          "wing"
+        ],
+        "seenCues": [
+          "cord",
+          "lunge",
+          "nail",
+          "wing"
+        ],
+        "hollowSeen": true,
+        "stepSeen": true,
+        "framesChecked": 24
+      }
+    },
+    {
+      "id": "A-08",
+      "group": "archer",
+      "status": "PASS",
+      "detail": {
+        "nailRadiusScaled": 27.599999999999998,
+        "lungeWidthUnchanged": 25.6
+      }
+    },
+    {
+      "id": "B-01-02-04-13",
+      "group": "binder",
+      "status": "PASS",
+      "detail": {
+        "b01Marks": 3,
+        "b13Rotation": 1,
+        "burstStrikes": 3
+      }
+    },
+    {
+      "id": "B-05-06",
+      "group": "binder",
+      "status": "PASS",
+      "detail": {
+        "b05Direct": 32.25,
+        "b05Echo": 8.6,
+        "b05NextDelta": 153,
+        "b06NotStuck": true
+      }
+    },
+    {
+      "id": "B-09-10-14-15-16-17",
+      "group": "binder",
+      "status": "PASS",
+      "detail": {
+        "seenPatterns": [
+          "cross",
+          "descend",
+          "ring",
+          "seal"
+        ],
+        "seenCues": [
+          "cross",
+          "descend",
+          "ring",
+          "seal"
+        ],
+        "sealScaled": 55.199999999999996,
+        "descendRadius": 51.2,
+        "ringCoreSafeL1": true,
+        "ringCoreHitL2": true,
+        "crossChecked": true,
+        "pairChecked": true,
+        "framesChecked": 5
+      }
+    },
+    {
+      "id": "KC01-02-04-08",
+      "group": "regent",
+      "status": "PASS",
+      "detail": {
+        "kc04DeferredTick": 204,
+        "kc04KeptDeadline": 203,
+        "kc07AddChargeGain": 20,
+        "kc08NoWaveInComboGap": true
+      }
+    },
+    {
+      "id": "KC06",
+      "group": "regent",
+      "status": "PASS",
+      "detail": {
+        "missedAt": 203,
+        "headKept": 75,
+        "outcome": "missed"
+      }
+    },
+    {
+      "id": "KC09-10-11-12",
+      "group": "regent",
+      "status": "PASS",
+      "detail": {
+        "kc09": {
+          "warden": {
+            "outcome": "defeat",
+            "verdict": null
+          },
+          "regent": {
+            "outcome": "defeat",
+            "verdict": null
+          }
+        },
+        "kc11Kind": "final-clear",
+        "kc11Adds": 0,
+        "kc12FreezeCleared": true
+      }
+    },
+    {
+      "id": "R-SCALE",
+      "group": "regent",
+      "status": "PASS",
+      "detail": {
+        "hpA4Cap": 39200,
+        "slamDamageA4Cap": 62.72,
+        "fanCountWithD04": 6,
+        "fanSpeedWithD12": 291.2
+      }
+    },
+    {
+      "id": "KX-01",
+      "group": "entry-legality",
+      "status": "PASS",
+      "detail": {
+        "legalCount": 4,
+        "rejected": {
+          "regentDepth1": "PROFILE_DEPTH",
+          "wardenDepth9": "PROFILE_DEPTH",
+          "adjacentRepeat": "ADJACENT_REPEAT",
+          "unprovenDatum": "DATUM",
+          "unprovenMods": "MODS_UNPROVEN"
+        }
+      }
+    }
+  ]
+}

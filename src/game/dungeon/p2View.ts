@@ -11,7 +11,9 @@ import type { Point } from './geometry';
 import type { DungeonP2Run } from './p2Run';
 import { DungeonP2HitView } from './p2HitView';
 import { DungeonP2ThreatView } from './p2ThreatView';
-import { NAIL_PROP, P4_ART, SEAL_DECAL, p4Alpha, p4Aim, p4Frame, p4Profile, type P4Profile } from './p4BossArt';
+import { BODY_OCCLUSION, NAIL_PROP, P4_ART, SEAL_DECAL, occludesPlayer, p4Alpha, p4Aim, p4Frame, p4Profile, type P4Profile } from './p4BossArt';
+import { BossVfxPresentation } from './p4BossVfx';
+import { DungeonBossVfxView } from './p4BossVfxView';
 import type { PackWindup } from './packAttacks';
 import type { WorldQueries } from './queries';
 
@@ -65,6 +67,8 @@ export class DungeonP2View {
   private adds = new Map<number, Add>();
   private readonly threats: DungeonP2ThreatView;
   private readonly hits: DungeonP2HitView;
+  private readonly bossVfx = new BossVfxPresentation();
+  private readonly bossVfxView: DungeonBossVfxView;
   private hook: Phaser.GameObjects.Image | null = null;
   private readonly props = new Map<string, Phaser.GameObjects.Image>();
   private propsSeen = new Set<string>();
@@ -77,6 +81,7 @@ export class DungeonP2View {
     for (const key of [packTexture, bossTexture]) if (!scene.textures.exists(key)) throw Error(`Missing P2 atlas ${key}`);
     this.threats = new DungeonP2ThreatView(scene);
     this.hits = new DungeonP2HitView(scene);
+    this.bossVfxView = new DungeonBossVfxView(scene);
   }
 
   advance(live: DungeonP2Run, frame: Frame, camera: WorldCamera) {
@@ -89,6 +94,7 @@ export class DungeonP2View {
       this.impacts.clear(); this.releases.clear(); this.ended.clear();
       this.adds.clear();
       this.hits.clear();
+      this.bossVfx.reset();
       this.lastNail = null;
       return;
     }
@@ -125,6 +131,7 @@ export class DungeonP2View {
     for (const [id, at] of this.impacts) if (this.tick - at >= hitTicks) this.impacts.delete(id);
     for (const [id, at] of this.releases) if (this.tick - at.tick >= releaseTicks) this.releases.delete(id);
     for (const [id, at] of this.ended) if (this.tick - at.tick >= terminalTicks) this.ended.delete(id);
+    this.bossVfx.advance(this.tick, boss, batch);
   }
 
   render(live: DungeonP2Run, camera: WorldCamera, queries: WorldQueries) {
@@ -141,14 +148,18 @@ export class DungeonP2View {
       if (boss) {
         this.drawBoss(boss, camera, seen);
         if (!boss.terminal && live.player.hp > 0) this.threats.boss(boss, this.tick, queries, camera);
+        this.bossVfxView.render(this.bossVfx, boss, this.tick, queries, camera);
         for (const add of boss.adds) {
           if (add.windup && near(viewport, add.windup.origin, 320)) this.threats.pack(add.windup, this.tick, live.combat, queries, camera);
           if (!near(viewport, add.point, 84, 140)) continue;
           this.drawPack(add.id, add.point, face(add.windup?.direction ?? add.facing), reinforcement, add.windup,
             this.tick < add.recoveryUntil, true, camera, seen);
         }
+      } else {
+        this.bossVfxView.clear();
       }
     } else {
+      this.bossVfxView.clear();
       for (const actor of live.encounter.actors.values()) {
         if (actor.hp <= 0 || !near(viewport, actor.point, 320)) continue;
         const state = live.combat.ai.stateFor(actor.id)!;
@@ -176,14 +187,16 @@ export class DungeonP2View {
     }
   }
 
-  /** The Player sprite is always on top, so a body standing in front of the Player fades to keep the Player's position readable. */
+  /** The Player sprite is always on top, so a body standing in front of the Player fades only when its visible torso overlaps the Player. */
   private fadeBehindBodies(player: Point, camera: WorldCamera) {
-    const px = player.x, py = player.y * camera.q;
-    for (const body of this.sprites.values()) {
-      const sprite = body.sprite;
-      if (body.point.y <= player.y || !sprite.visible) continue;
-      const { x, y, width, height } = sprite.getBounds();
-      if (px >= x && px <= x + width && py >= y && py - 24 <= y + height) sprite.setAlpha(Math.min(sprite.alpha, FADE_ALPHA));
+    const boss = this.boss;
+    const bossKey = boss ? (p4Profile(boss) ?? 'warden') : null;
+    for (const [id, body] of this.sprites) {
+      if (!body.sprite.visible) continue;
+      const box = boss && id === boss.bossSpawnId && bossKey ? BODY_OCCLUSION[bossKey] : BODY_OCCLUSION.add;
+      if (occludesPlayer(player, body.point, camera.q, box.halfWidth, box.height)) {
+        body.sprite.setAlpha(Math.min(body.sprite.alpha, FADE_ALPHA));
+      }
     }
   }
 
@@ -262,10 +275,12 @@ export class DungeonP2View {
     body.sprite.setScale(1).setAlpha(p4Alpha(boss, this.tick));
     if (boss.terminal) return;
     if (boss.archer) {
-      const { nail } = boss.archer;
-      if (nail) {
-        this.lastNail = { point: nail.point, tick: this.tick };
-        this.prop(`nail:${nail.castId}`, art.key, 'archer/prop/nail/planted', nail.point, NAIL_PROP.pivot, NAIL_PROP.box, 1, 1, camera);
+      const nails = boss.archer.nails;
+      if (nails.length) {
+        this.lastNail = { point: nails[nails.length - 1].point, tick: this.tick };
+        for (const nail of nails) {
+          this.prop(`nail:${nail.castId}`, art.key, 'archer/prop/nail/planted', nail.point, NAIL_PROP.pivot, NAIL_PROP.box, 1, 1, camera);
+        }
       } else if (this.lastNail && this.tick - this.lastNail.tick < NAIL_PROP.spentTicks) {
         this.prop('nail:spent', art.key, 'archer/prop/nail/spent', this.lastNail.point, NAIL_PROP.pivot, NAIL_PROP.box, 1,
           1 - (this.tick - this.lastNail.tick) / NAIL_PROP.spentTicks, camera);
@@ -298,6 +313,7 @@ export class DungeonP2View {
     for (const body of this.sprites.values()) body.sprite.destroy();
     for (const prop of this.props.values()) prop.destroy();
     this.threats.destroy();
+    this.bossVfxView.destroy();
     this.hook?.destroy();
   }
 }

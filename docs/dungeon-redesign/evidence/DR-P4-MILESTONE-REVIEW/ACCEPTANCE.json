@@ -1,0 +1,69 @@
+{
+  "milestone": "DR-P4",
+  "revision": 2,
+  "status": "ACCEPTED",
+  "approval": {
+    "quote": "ok, trận boss thú vị hơn r, nhưng sẽ cần cân bằng lại game về sau, hiện tại đã đạt",
+    "date": "2026-11-28",
+    "source": "Hội thoại hiện tại, xác nhận trực tiếp của người dùng sau khi chơi thử bản DR-P4 rev2 qua Wi-Fi cổng 4173 (gồm P4-PT-01 sửa fadeBehindBodies, P4-PT-03 rework movement & bộ đòn Archer/Regent, P4-PT-02 hệ VFX đòn cả 4 Boss).",
+    "scope": "DR-P4_MILESTONE_REVIEW_REVISION_2"
+  },
+  "scope": "Toàn bộ milestone DR-P4 (Boss roster và trận cuối): hồi quy Chain Warden + VFX, Void Archer (Sếu Khâm Liệm rev2: nhảy đổi trục + 5 đòn + VFX), Seal Binder (Ấn Truy + DD-0004 + VFX), Abyss Regent (trận cuối 2 pha rev2: Void Blink + freeze 1.400 ms + 2 pha mới + VFX), và sửa bug fadeBehindBodies. Ghi nhận yêu cầu người dùng sẽ cân bằng lại game về sau (phạm vi P5/P6 full-run tuning).",
+  "lock": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P4_LOCK.json",
+    "sha256": "a95acd0cddc5b021ebf0cd18269edde619f6d13f45254652909a0063ed92d3e2",
+    "normalization": "lf"
+  },
+  "deltas": [
+    {
+      "path": "docs/dungeon-redesign/planning/specs/DR-P4_BOSS_DEPTH_DELTA.md",
+      "sha256": "fc03e7e5301f3ae16149b9abc4866b48ee58a29ead39705592128ae9f192c331",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/specs/DR-P4_BOSS_VFX_DELTA.md",
+      "sha256": "edbcbb4f65ad009f739d77dae2054b4511cf111de8895b40902292e296a91226",
+      "normalization": "lf"
+    }
+  ],
+  "build": {
+    "branch": "codex/dungeon-skill-rework",
+    "worktreeBase": "41ec2eed437505578fb7791f2db0445ff063ae96",
+    "entry": "http://192.168.1.13:4173/a-new-game/?playtest=dungeon-p4&profile=archer|binder|regent&case=gate&lang=vi",
+    "mapSeed": 808,
+    "rewardSeed": 42,
+    "artifacts": [
+      {
+        "path": "dist/index.html",
+        "sha256": "91c99d13c357a950bc37b61d5b67faed460ac240f8f80cb3b9e43c080f172811"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P4-MILESTONE-REVIEW/README.md",
+      "sha256": "20c978ff75917d33bc318663ef96e0dc829e72b41233c9a007fbbb68123bdb62",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P4-MILESTONE-REVIEW/p4-vfx-rework-1440.png",
+      "sha256": "cfa791d9740376ac785fb3476dc196e11c03ca812e151dd516713f61c720e647"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/README.md",
+      "sha256": "3b433994ce01e8f0599f255419da9e4ce02345e75542e729357c30d2c269335a",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/traces.json",
+      "sha256": "3d6bb5297d5180d4bf33ed103637f8f3e11adcd6874c6f7ae142e6ea83ff1e47",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/evidence/DR-P4-VERIFY-01/browser.json",
+      "sha256": "7d1cca0d12407d60b5d924014530e5bacfe14f9346c30e1f31290e8ec76758b3",
+      "normalization": "lf"
+    }
+  ],
+  "followUpNote": "Người dùng ghi nhận cần cân bằng lại game về sau (thực hiện khi đủ tuyến run/progression ở P5–P6, không chặn nghiệm thu DR-P4)."
+}
