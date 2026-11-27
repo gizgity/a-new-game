@@ -2,53 +2,13 @@ import type Phaser from 'phaser';
 import type { WorldCamera } from './camera';
 import type { Point } from './geometry';
 import { along, volleyDirection } from './hitGeometry';
+import { p4Cues } from './p4Cues';
+import { clip, ember, gold, hookColor, lane, sector, violet, type Paint } from './threatPaint';
 import type { DungeonPackCombat } from './packCombat';
 import type { PackWindup } from './packAttacks';
 import type { WorldQueries, Zone } from './queries';
 
-type Paint = { outline: Point[]; closed?: boolean; fill?: boolean; details?: Point[][]; color: number };
 type PreparedCue = ReturnType<DungeonPackCombat['previewWindup']>;
-const ember = 0xffaa83;
-const gold = 0xffdb89;
-const violet = 0xd3b9ff;
-const hookColor = 0xb3d4e3;
-
-function clip(queries: WorldQueries, from: Point, to: Point, zone: Zone, radius = 0): Point {
-  const wall = queries.firstWallHit(from, to, radius, zone);
-  const fraction = wall.ok ? wall.hit?.fraction ?? 1 : 0;
-  return { x: from.x + (to.x - from.x) * fraction, y: from.y + (to.y - from.y) * fraction };
-}
-
-function sector(queries: WorldQueries, zone: Zone, origin: Point, radius: number, color: number,
-  direction?: Point, halfAngle = Math.PI): Paint {
-  const heading = direction ? Math.atan2(direction.y, direction.x) : 0;
-  const steps = Math.ceil(halfAngle * 16);
-  const outline = direction ? [origin] : [];
-  for (let i = 0; i <= steps; i++) {
-    const ray = volleyDirection(heading, halfAngle, steps + 1, i);
-    outline.push(clip(queries, origin, along(origin, ray, radius), zone));
-  }
-  return { outline, closed: true, fill: true, color };
-}
-
-function lane(queries: WorldQueries, zone: Zone, origin: Point, direction: Point, length: number, width: number): Paint {
-  const normal = { x: -direction.y, y: direction.x };
-  const crossbar = (at: number) => {
-    const center = along(origin, direction, at);
-    return [-width / 2, width / 2].map(offset => clip(queries, origin, along(center, normal, offset), zone));
-  };
-  const left: Point[] = [], right: Point[] = [], details: Point[][] = [];
-  const steps = Math.max(1, Math.ceil(length / 8));
-  for (let index = 0; index <= steps; index++) {
-    const [a, b] = crossbar(length * index / steps);
-    left.push(a); right.push(b);
-    if (index % 4 === 2 && index < steps) details.push([a, b]);
-  }
-  // Sample the end edge as well, so an oblique wall can truncate part of the lane.
-  const end = along(origin, direction, length);
-  const endEdge = [-.25, 0, .25].map(offset => clip(queries, origin, along(end, normal, width * offset), zone));
-  return { outline: [...left, ...endEdge, ...right.reverse()], details, closed: true, fill: true, color: violet };
-}
 
 function packPaint(cue: PreparedCue, queries: WorldQueries): Paint[] {
   const { shape, origin, direction, zone } = cue;
@@ -103,6 +63,7 @@ export class DungeonP2ThreatView {
     const projected = (points: readonly Point[]) => points.map(({ x, y }) => ({ x, y: y * q }));
     const outline = projected(paint.outline);
     if (paint.fill) this.ground.fillStyle(paint.color, phase === 'active' ? .18 : .085).fillPoints(outline, true);
+    if (paint.fillOnly) return;
     g.lineStyle((phase === 'early' ? 1.35 : 1.8) / zoom, paint.color, phase === 'early' ? .82 : 1);
     if (phase === 'early') this.dashed(outline, paint.closed ?? false, zoom);
     else g.strokePoints(outline, paint.closed ?? false);
@@ -148,6 +109,9 @@ export class DungeonP2ThreatView {
         this.draw(paint, camera, phase === 'active' ? 'active' : attack.commitTick - tick <= 8 ? 'ready' : 'early');
       }
     }
+    for (const cue of p4Cues(boss, tick, queries)) {
+      for (const paint of cue.key === null ? cue.paint() : this.cached(`p4:${cue.key}`, queries, cue.paint)) this.draw(paint, camera, cue.phase);
+    }
     if (boss.cue) {
       for (const { x, y } of boss.cue.pad.slots) {
         for (const side of [-1, 1]) {
@@ -162,6 +126,7 @@ export class DungeonP2ThreatView {
     for (const shot of batch.paths) if (shot.source === 'archer' || shot.source === 'spines') {
       this.draw({ outline: [shot.from, shot.to], color: shot.source === 'spines' ? gold : ember }, camera, 'active');
     }
+    for (const shot of batch.paths) if (shot.source === 'regent.fan') this.shard(shot.from, shot.to, camera);
     for (const area of batch.areas) {
       const { source, shape, origin } = area;
       if (!['grunt', 'bulwark', 'volatile', 'delayedMarks'].includes(source)) continue;
@@ -173,6 +138,13 @@ export class DungeonP2ThreatView {
       const [paint] = this.cached(`lane:${family}`, queries, () => [lane(queries, zone, origin, shape.direction, shape.length, shape.width)]);
       this.draw(paint, camera, 'active');
     }
+  }
+
+  /** Void shard of Regent's fan: trail plus a small diamond at the head, read from the live projectile path. */
+  private shard(from: Point, to: Point, camera: WorldCamera) {
+    const q = camera.q, r = 5 / camera.zoom, x = to.x, y = to.y * q;
+    this.graphics.lineStyle(1.5 / camera.zoom, violet, .7).lineBetween(from.x, from.y * q, x, y);
+    this.ground.fillStyle(violet, .9).fillPoints([{ x: x - r, y }, { x, y: y - r }, { x: x + r, y }, { x, y: y + r }], true);
   }
 
   tether(from: Point, to: Point, camera: WorldCamera) {

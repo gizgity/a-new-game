@@ -96,6 +96,17 @@ export class DungeonEncounterProgress {
     });
   }
 
+  /**
+   * DIAGNOSTIC (CODE-06): set the main-region kill/elite counters to the node budget so the real mid reward and gate
+   * transition run on the next batch. Never used by a normal run; the host labels it `injected`.
+   */
+  injectMainProgress() {
+    if (this.phase !== 'dungeon') return false;
+    const { mainKill, mainElite } = this.session.definition.budget;
+    this.counts = { ...this.counts, killed: Math.max(this.counts.killed, mainKill), earnedElite: Math.max(this.counts.earnedElite, mainElite) };
+    return true;
+  }
+
   setPlaying(playing: boolean) {
     if (this.phase !== 'dungeon' && this.phase !== 'boss' || playing && this.draftOpen) return reject('NOT_PLAYING');
     this.entry = null;

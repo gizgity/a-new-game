@@ -4070,10 +4070,10 @@
               },
               {
                 "path": "src/game/dungeon/encounterProgress.ts",
-                "sha256": "7edbdfc673adae72b155d4913747b8f799403875b2d0bc52528c9ad15e902318",
+                "sha256": "923235bc5fb2824e521b56945901c4b1678491791c738d9a6113d535c0def825",
                 "normalization": "bytes",
-                "previousSha256": "68027631e9f255133985c1a9cf9077c7f1de61e717190d25351e65d6a32f878d",
-                "rehashNote": "CODE-04 (2026-11-27) đăng ký profile regent, thêm freeze clock và DUNGEON_REGENT; hành vi Warden/Archer/Binder không đổi (462/462 test PASS)."
+                "previousSha256": "7edbdfc673adae72b155d4913747b8f799403875b2d0bc52528c9ad15e902318",
+                "rehashNote": "CODE-06 (2026-11-27) thêm profileId/injectMainProgress/finishFinal và entry dungeon-p4; hành vi mặc định Warden không đổi (466/466 test PASS)."
               },
               {
                 "path": "tests/dungeon-boss-profile.test.mjs",
@@ -4298,13 +4298,17 @@
               },
               {
                 "path": "src/game/dungeon/encounterProgress.ts",
-                "sha256": "7edbdfc673adae72b155d4913747b8f799403875b2d0bc52528c9ad15e902318",
-                "normalization": "bytes"
+                "sha256": "923235bc5fb2824e521b56945901c4b1678491791c738d9a6113d535c0def825",
+                "normalization": "bytes",
+                "previousSha256": "7edbdfc673adae72b155d4913747b8f799403875b2d0bc52528c9ad15e902318",
+                "rehashNote": "CODE-06 (2026-11-27) thêm profileId/injectMainProgress/finishFinal và entry dungeon-p4; hành vi mặc định Warden không đổi (466/466 test PASS)."
               },
               {
                 "path": "src/game/dungeon/p2Run.ts",
-                "sha256": "c71323bd1ecf8c00ec513139488938fdd749e26eef2325e85372e741ef886c30",
-                "normalization": "bytes"
+                "sha256": "75a7c3716321ca1b5a70aabd9dbaf22c3c4ed67a461abefa69df1ccde0d67866",
+                "normalization": "bytes",
+                "previousSha256": "c71323bd1ecf8c00ec513139488938fdd749e26eef2325e85372e741ef886c30",
+                "rehashNote": "CODE-06 (2026-11-27) thêm profileId/injectMainProgress/finishFinal và entry dungeon-p4; hành vi mặc định Warden không đổi (466/466 test PASS)."
               },
               {
                 "path": "src/game/config/dungeonEncounters.ts",
@@ -4344,7 +4348,81 @@
           "file": "docs/dungeon-redesign/planning/tickets/DR-P4-CODE-06.md",
           "dependsOn": [
             "DR-P4-CODE-04"
-          ]
+          ],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "src/game/dungeon/bossEntry.ts",
+                "sha256": "c01fb0634b083061fe986238a8f36a0c20752cc488652b1240b5ad8d056fe56a",
+                "normalization": "bytes"
+              },
+              {
+                "path": "src/game/dungeon/p2Run.ts",
+                "sha256": "75a7c3716321ca1b5a70aabd9dbaf22c3c4ed67a461abefa69df1ccde0d67866",
+                "normalization": "bytes"
+              },
+              {
+                "path": "src/game/dungeon/encounterProgress.ts",
+                "sha256": "923235bc5fb2824e521b56945901c4b1678491791c738d9a6113d535c0def825",
+                "normalization": "bytes"
+              },
+              {
+                "path": "src/entry.ts",
+                "sha256": "50177a0c7db563ea277c92ea5122f6e27a1c933176ebb2795b771fd14ae5c81c",
+                "normalization": "bytes"
+              },
+              {
+                "path": "src/playtest/dungeonFixture.ts",
+                "sha256": "6c9eea6818a6de0ec946087ceed5fbec90a2037b2b0722dc0f418185a75dba21",
+                "normalization": "bytes",
+                "previousSha256": "b600fe1731580e801b88aad39a0fd9581aada1d399aaccd9c496a50379483367",
+                "note": "re-pin 2026-11-27: CODE-05 thêm tham số profile khi queue atlas và p4BossArt/p4Cues vào danh sách test"
+              },
+              {
+                "path": "src/playtest/dungeonActionFixture.ts",
+                "sha256": "36fdcc42a69cbd94cf1c6eb6bf25cf08fdb6ba9073e3cc743576345cc402c07a",
+                "normalization": "bytes"
+              },
+              {
+                "path": "src/i18n.ts",
+                "sha256": "f36ab3efba2fd5297fb076014992aee12dbaffc4a11edc6f758ef58522ec2a84",
+                "normalization": "bytes"
+              },
+              {
+                "path": "package.json",
+                "sha256": "23f8c6194f0401b968defd72a6687a0580a644fe055f0282b4fe3ab71e0716f8",
+                "normalization": "lf",
+                "previousSha256": "190cb12dd784036bd080dab0d4198c3ed7fea4ca4860417e533b9243c1e4a4c2",
+                "note": "re-pin 2026-11-27: CODE-05 thêm tham số profile khi queue atlas và p4BossArt/p4Cues vào danh sách test"
+              },
+              {
+                "path": "src/ui/dungeonP3.css",
+                "sha256": "fd8217440b5b6c5017983ef0ee105144c0f668dffdd738d68c1b2580a3397bc3",
+                "normalization": "bytes"
+              },
+              {
+                "path": "tests/dungeon-boss-entry.test.mjs",
+                "sha256": "b108d4b63ee092a1bf073b2d9f75140c422c044afc6d085aa385ce6ba7f589a8",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-CODE-06/README.md",
+                "sha256": "96c03a09bc9aefdb1a270f14d1217f39e9824649e1354484fd2806fd463a0ef7",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/tickets/DR-P4-CODE-06.md",
+                "sha256": "11c79b3ed8873421db6a86710ff10e402cdd21d1dafe39a6db40a265394014d5",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/combat-v2/tasks/DR-P4-CODE-06.md",
+                "sha256": "a551f964cdf2635e8d712ff945d37277909a0e7b10ef7eaf3142397b9eb76e81",
+                "normalization": "lf"
+              }
+            ]
+          }
         },
         {
           "id": "DR-P4-CODE-05",
@@ -4354,7 +4432,58 @@
             "DR-P4-ART-01",
             "DR-P4-ART-02",
             "DR-P4-ART-03"
-          ]
+          ],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "src/game/dungeon/threatPaint.ts",
+                "sha256": "468792779480eab34cf9e3f23f1159cd471081626cb6cf7e88e153f1efb57dc1",
+                "normalization": "bytes"
+              },
+              {
+                "path": "src/game/dungeon/p4Cues.ts",
+                "sha256": "30f011e879f6c0769f6324a7d07074224e16638c059e7c59fd142335ed622d66",
+                "normalization": "bytes"
+              },
+              {
+                "path": "src/game/dungeon/p4BossArt.ts",
+                "sha256": "778b3505c49ee451adfb25fdbc1f8bd49eb81670bf92fcca86d0df3c7c4fcb31",
+                "normalization": "bytes"
+              },
+              {
+                "path": "src/game/dungeon/p2View.ts",
+                "sha256": "b900dcd574c5d8bbc3fffccad2d4bf5460d14e67ae407c435cb21e41f0544215",
+                "normalization": "bytes"
+              },
+              {
+                "path": "src/game/dungeon/p2ThreatView.ts",
+                "sha256": "855e71362a290bd249a4fe29c218834d7deb59741fa163825e504c708ba77939",
+                "normalization": "bytes"
+              },
+              {
+                "path": "src/playtest/dungeonFixture.ts",
+                "sha256": "6c9eea6818a6de0ec946087ceed5fbec90a2037b2b0722dc0f418185a75dba21",
+                "normalization": "bytes"
+              },
+              {
+                "path": "tests/dungeon-p4-art.test.mjs",
+                "sha256": "9d30e6b1d592684bd151b52d32c93fcdc64890aab9c570576c6fc1675e57489e",
+                "normalization": "bytes"
+              },
+              {
+                "path": "tests/dungeon-p4-view.test.mjs",
+                "sha256": "da9ea38cee4ff685bfb668e7ed11634bb8616c96249eeefe17d39bc71dbc0f4a",
+                "normalization": "bytes"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P4-CODE-05/README.md",
+                "sha256": "f2e57f8f3ff1f1f125e3a8de664958caf1925ff2470a95418bc18df1c4c5b737",
+                "normalization": "lf"
+              }
+            ]
+          },
+          "issues": []
         },
         {
           "id": "DR-P4-VERIFY-01",

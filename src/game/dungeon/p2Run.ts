@@ -7,6 +7,7 @@ import { DungeonAuxSkills } from './auxSkills.js';
 import { editDungeonBuild, type DungeonBuildCommand, type DungeonSlotId } from './build.js';
 import type { Rect } from './camera.js';
 import type { DungeonPlayerDamageActor } from './damageResolver.js';
+import type { BossProfileId } from './bossProfile.js';
 import { DungeonEncounterProgress } from './encounterProgress.js';
 import { createDungeonEncounter } from './encounters.js';
 import type { Point } from './geometry.js';
@@ -48,7 +49,7 @@ export class DungeonP2Run {
 
   constructor(private readonly session: WorldSession, private readonly nextCommand: () => CommandHeader, rewardSeed: number,
     private readonly prepare: (checkpoint: Checkpoint) => void = () => {}, private readonly trigger = triggerDungeonReward,
-    skillReview = false, reviewLoadout: string | null = null) {
+    skillReview = false, reviewLoadout: string | null = null, readonly profileId: BossProfileId = 'warden') {
     const { identity, modifiers, layout } = session.definition;
     this.binding = { identity, token: session.token };
     const runId = JSON.stringify(['p2', identity.nodeId, identity.depth, identity.ascension, identity.modifierSnapshotId, rewardSeed,
@@ -82,7 +83,7 @@ export class DungeonP2Run {
     this.encounter = created.encounter;
     this.nodeStats = resolveDungeonNodeStats(modifiers);
     this.player = { id: -1, role: 'player', side: 'player', zone: 'dungeon', point: layout.entry, hp: this.nodeStats.maxHP, radius: PLAYER_RADIUS };
-    this.combat = new DungeonPackCombat(this.encounter, session.queries, this.nodeStats);
+    this.combat = new DungeonPackCombat(this.encounter, session.queries, this.nodeStats, profileId);
     this.progress = new DungeonEncounterProgress(session, this.encounter, this.run,
       { runId, nodeId: identity.nodeId, depth: identity.depth, build, pending: null, receipts: {} },
       this.player.id, nextCommand, trigger, undefined, skillReview);
@@ -150,6 +151,9 @@ export class DungeonP2Run {
 
   retryMid() { return this.progress.retryMid(this.nextCommand()); }
 
+  /** DIAGNOSTIC (CODE-06): fill the main-region counters; the real mid reward and gate run afterwards. */
+  injectMainProgress() { return this.progress.injectMainProgress(); }
+
   /** True during the Regent transform; the host skips `step` and feeds `advanceFreeze` instead. */
   get frozen() { return this.combat.bossFrozen; }
 
@@ -202,6 +206,7 @@ export class DungeonP2Run {
     const verdict = this.progress.snapshot().verdict;
     if (!verdict || verdict.clearId !== clearId) return reject('wrong-clear');
     if (this.checkpoint) return { ok: true as const, changed: false, checkpoint: this.checkpoint };
+    if (this.finished) return { ok: true as const, changed: false, final: true as const };
     if (this.transaction) return reject('busy');
     if (!this.session.playing) return reject('not-playing');
     this.transaction = true;
@@ -213,6 +218,8 @@ export class DungeonP2Run {
           reward = this.trigger(this.run, state.rewards, { runId: this.run.runId, nodeId: state.rewards.nodeId,
             kind: 'boss', playerAlive: true });
         } catch { return this.fail('boss-reward'); }
+        // Final depth: K-A grants no draft, so the verdict closes the node as a terminal victory with no checkpoint.
+        if (reward.ok && reward.outcome === 'skipped' && reward.reason === 'final-boss') return this.finishFinal(header);
         if (!reward.ok || reward.outcome !== 'pending') return this.fail(reward.ok ? 'invalid-boss-reward' : reward.reason);
         this.staged = { ...verdict, schemaVersion: 1, phase: 'postBoss', revision: 1, rewards: reward.state,
           resources: { hp: state.maxHP, maxHP: state.maxHP, charge: DUNGEON_CLEAR.maxCharge, reuseReadyTick: verdict.endedAtTick,
@@ -233,6 +240,17 @@ export class DungeonP2Run {
     } finally {
       this.transaction = false;
     }
+  }
+
+  private finishFinal(header: CommandHeader) {
+    const cleared = this.session.clear(header);
+    if (!cleared.ok) return this.fail(cleared.reason);
+    this.finished = true;
+    this.combat.actions.finishAndRefill();
+    this.combat.resolver.cleanup();
+    this.session.setPlaying(false);
+    this.error = null;
+    return { ok: true as const, changed: true, final: true as const };
   }
 
   claim(command: DungeonRewardCommand) {
@@ -261,7 +279,7 @@ export class DungeonP2Run {
   }
 
   inspect(_alive?: boolean) {
-    return { status: this.status, run: this.run, ...this.state, window: this.draftWindow, error: this.lastError,
+    return { status: this.status, profile: this.profileId, run: this.run, ...this.state, window: this.draftWindow, error: this.lastError,
       progress: this.progressSnapshot(), checkpoint: this.checkpoint, boss: this.combat.bossSnapshot() };
   }
 

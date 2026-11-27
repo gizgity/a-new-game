@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { setLocale, t, type Locale, type TranslationKey } from '../i18n';
+import { setLocale, t, tf, type Locale, type TranslationKey } from '../i18n';
 import { preloadActorArt } from '../game/ActorArt';
 import { FIXED_STEP, PLAYER_RADIUS, PLAYER_SPEED } from '../game/movement';
 import { DUNGEON_REWARDS } from '../game/config/dungeonResolution';
@@ -9,6 +9,8 @@ import { DungeonEnvironment, loadDungeonMetadata, queueDungeonArt } from '../gam
 import { DungeonInput } from '../game/dungeon/input';
 import { DungeonP2Audio } from '../game/dungeon/p2Audio';
 import { WorldSession } from '../game/dungeon/session';
+import { BOSS_ENTRY_CASES, checkBossEntry, type BossEntryPayload } from '../game/dungeon/bossEntry';
+import { isBossProfileId, type BossProfileId } from '../game/dungeon/bossProfile';
 import type { MapIdentity, Modifier } from '../game/dungeon/roster';
 import { DungeonView } from '../game/dungeon/view';
 import { generateWorld } from '../game/dungeon/world';
@@ -24,20 +26,25 @@ const noticeTicks = Math.ceil(2 / FIXED_STEP);
 function locate(el: HTMLElement, r: Rect) { Object.assign(el.style, { left: r.x + 'px', top: r.y + 'px', width: r.width + 'px', height: r.height + 'px' }); }
 
 export function mountDungeonFixture(root: HTMLElement, assetUrl = (path: string) => import.meta.env.BASE_URL + path,
-  actionUi?: typeof dungeonP3, p2 = false) {
+  actionUi?: typeof dungeonP3, p2 = false, p4 = false) {
   const p3 = actionUi !== undefined;
   const query = new URLSearchParams(location.search);
   const skillReview = p2 && query.get('review') === 'vfx';
   const reviewLoadout = skillReview ? query.get('loadout') : null;
   const legacy = !p3 && query.get('rev') === '1';
-  const depth = !p2 && query.has('depth') ? Number(query.get('depth')) : 1;
+  // P4 diagnostic entry: profile and case come from the URL, never from save/tree. Depth/previous profile are injected by case.
+  const profileParam = p4 ? query.get('profile') ?? 'warden' : 'warden';
+  const profile: BossProfileId = isBossProfileId(profileParam) ? profileParam : 'warden';
+  const p4Case = BOSS_ENTRY_CASES[profile];
+  const p4Gate = p4 && query.get('case') === 'gate';
+  const depth = p4 ? p4Case.depth : !p2 && query.has('depth') ? Number(query.get('depth')) : 1;
   const ascension = !p2 && query.has('asc') ? Number(query.get('asc')) : 0;
   const rewardSeed = !p2 && query.has('rewardSeed') ? Number(query.get('rewardSeed')) : 42;
   const modifiers: readonly Modifier[] = !p2 && p3 && query.get('mods') === '1' ? [
     { id: 'B01', depth: 1, numerator: 7, denominator: 2 },
     { id: 'B05', depth: 1, numerator: 7, denominator: 2 },
   ] : [];
-  let scenario = !p2 ? query.get('scenario') ?? 'explore' : 'explore';
+  let scenario = !p2 ? query.get('scenario') ?? 'explore' : p4Gate ? 'gate' : 'explore';
   const seeds = new Set<number>();
   const seedBuffer = new Uint32Array(1);
   function freshSeed() {
@@ -54,7 +61,10 @@ export function mountDungeonFixture(root: HTMLElement, assetUrl = (path: string)
       modifierSnapshotId: modifiers.length ? 'p3-injected-b01-b05' : seed === 808 ? 'geometry-isolation-c00' : 'geometry-isolation-' + seed
     };
   }
+  const p4Injected = p4 ? [...(p4Case.depth > 1 ? ['depth', 'previous'] : []), ...(p4Gate ? ['progress', 'position'] : [])] : [];
   let identity = makeIdentity(p2 ? 808 : query.has('seed') ? Number(query.get('seed')) : legacy ? 808 : freshSeed());
+  const p4Payload = (): BossEntryPayload => ({ version: 1, identity, modifiers, profile: profileParam as BossProfileId,
+    previousProfile: p4Case.previousProfile, injected: p4Injected });
   root.className = 'dungeon-fixture';
   root.innerHTML = `<div class="dungeon-inset-probe"></div><header class="lane dungeon-header"><h1></h1><button data-new></button><button data-gate-test></button><button data-reset></button><button data-lang></button><button data-pause></button></header>
     <aside class="lane dungeon-hud"><div class="dungeon-copy"><strong data-mode></strong><p data-seed></p><p data-scenario></p><p class="legend" role="status"></p></div></aside>
@@ -76,7 +86,7 @@ export function mountDungeonFixture(root: HTMLElement, assetUrl = (path: string)
   let tools: HTMLElement | undefined, progress: HTMLElement | undefined;
   let openMap: HTMLButtonElement | undefined, openReward: HTMLButtonElement | undefined;
   let debug: HTMLButtonElement | undefined;
-  let feedback: HTMLElement | undefined;
+  let feedback: HTMLElement | undefined, p4Label: HTMLElement | undefined, wasFrozen = false;
   let notice: { key: TranslationKey; until: number; flask: boolean } | undefined;
   if (actionUi) {
     root.classList.add('dungeon-actions-fixture');
@@ -123,6 +133,11 @@ export function mountDungeonFixture(root: HTMLElement, assetUrl = (path: string)
       feedback.className = 'p2-fixture-feedback';
       feedback.setAttribute('role', 'status');
       feedback.hidden = true;
+    }
+    if (p4) {
+      p4Label = root.appendChild(document.createElement('p'));
+      p4Label.className = 'p4-label';
+      p4Label.dataset.p3WorldOverlay = '';
     }
     debug = document.createElement('button');
     debug.type = 'button'; debug.dataset.fixtureMilestone = '';
@@ -206,9 +221,11 @@ export function mountDungeonFixture(root: HTMLElement, assetUrl = (path: string)
     move.textContent = t('move'); move.setAttribute('aria-label', t('touchMove')); aim.textContent = t('aim'); aim.setAttribute('aria-label', t('worldAim'));
     keys.textContent = t(p3 ? 'dungeonActionKeys' : 'worldKeys'); mapHost.setAttribute('aria-label', t('dungeonMap'));
     dialog.hidden = phase === 'playing' || phase === 'exited'; get('.dungeon-dialog p').textContent = t(phase === 'error' ? 'worldLoadFailed' : phase === 'paused' ? 'pause' : 'worldLoading');
+    if (p4 && phase === 'error' && lastError) get('.dungeon-dialog p').textContent = tf('dungeonP4Rejected', { reason: lastError });
     action.hidden = phase !== 'paused' && phase !== 'error'; action.textContent = t(phase === 'error' ? 'worldRetry' : 'resume');
     pause.disabled = phase !== 'playing' && phase !== 'paused'; reset.disabled = phase === 'loading';
     actionControls?.labels();
+    if (p4Label) p4Label.textContent = tf('dungeonP4Label', { profile, depth, injected: p4Injected.length ? p4Injected.join(', ') : '—' });
     if (panel) {
       const panelKind = phase === 'paused' ? 'pause' : phase === 'draft' || phase === 'map' ? phase : null;
       get('.p3-vitals progress').setAttribute('aria-label', t('p3Health'));
@@ -292,6 +309,16 @@ export function mountDungeonFixture(root: HTMLElement, assetUrl = (path: string)
     if (control) face(control.move, control.aim);
     let stepped = false;
     let walked = 0;
+    // Regent transform: the encounter owns a presentation freeze. Only foreground, unpaused time counts; input is dropped on both edges.
+    const freezing = () => actionControls?.live?.frozen === true;
+    const syncFreeze = () => {
+      const frozen = freezing();
+      if (frozen === wasFrozen) return;
+      wasFrozen = frozen;
+      actionControls?.flushInput();
+      dtBank = 0; dropDelta = true;
+    };
+    if (freezing()) { syncFreeze(); actionControls!.live!.advanceFreeze(elapsed * 1000, !document.hidden); syncFreeze(); dtBank = 0; }
     function moveWorld(delta: Point) {
       // Both fixtures share K-W movement and gate admission.
       const current = session!;
@@ -311,6 +338,7 @@ export function mountDungeonFixture(root: HTMLElement, assetUrl = (path: string)
       return { point: p, zone: current.insideBoss(p) ? 'boss' as const : 'dungeon' as const };
     }
     while (dtBank + 1e-10 >= FIXED_STEP) {
+      if (freezing()) { syncFreeze(); break; }
       stepped = true;
       dtBank -= FIXED_STEP;
       if (control) moveWorld({ x: control.move.x * PLAYER_SPEED * FIXED_STEP, y: control.move.y * PLAYER_SPEED * FIXED_STEP });
@@ -338,6 +366,7 @@ export function mountDungeonFixture(root: HTMLElement, assetUrl = (path: string)
         }
       }
       session.reveal(p);
+      if (freezing()) syncFreeze();
     }
     p2Audio?.flush();
     if (stepped || !wantsMove) lastMove = walked > 0.1;
@@ -348,6 +377,10 @@ export function mountDungeonFixture(root: HTMLElement, assetUrl = (path: string)
   }
   async function enter() {
     stopWorld(); const ticket = generation; fetches = new AbortController(); setPhase('loading');
+    if (p4) {
+      const verdict = checkBossEntry(p4Payload());
+      if (verdict.result !== 'LEGAL') { fail(new Error(verdict.reason)); return; }
+    }
     try {
       const output = await generateWorld(identity, modifiers);
       if (ticket !== generation) return;
@@ -361,7 +394,7 @@ export function mountDungeonFixture(root: HTMLElement, assetUrl = (path: string)
           queueDungeonArt(this, kit, assetUrl);
           preloadActorArt(this, assetUrl);
           if (p3) queueDungeonSkillArt(this, assetUrl, p2);
-          p2View?.queueDungeonP2Art(this, assetUrl);
+          p2View?.queueDungeonP2Art(this, assetUrl, profile);
         }
         create() {
           if (ticket !== generation) return;
@@ -377,7 +410,12 @@ export function mountDungeonFixture(root: HTMLElement, assetUrl = (path: string)
             camera = new WorldCamera(playRect, p);
             view = new DungeonView(this, d, new DungeonEnvironment(this, d, kit, session.token), skillView, p2View?.DungeonP2View);
             map = new DungeonMinimap(mapHost, legend, assetUrl);
-            actionControls?.start(session, worldCommand, rewardSeed, query.get('checkpoint') === 'fail-once');
+            actionControls?.start(session, worldCommand, rewardSeed, query.get('checkpoint') === 'fail-once', profile);
+            if (p4Gate) {
+              actionControls?.live?.injectMainProgress();
+              // Diagnostic placement (labelled injected): the live run starts at the entry, so move it to the gate with `p`.
+              if (actionControls?.live) actionControls.live.player.point = { ...p };
+            }
             if (atGate && actionControls?.fixtureRun) {
               if (scenario === 'gate') actionControls.fixtureRun.injectGateProgress();
               else actionControls.fixtureRun.injectMilestone('mid', true);
@@ -447,6 +485,7 @@ type: Phaser.AUTO, parent: mount, width: playRect.width, height: playRect.height
     bossDiscovered: session?.bossDiscovered, maskVersion: session?.queries.maskVersion, player: { ...p }, angle, aim: aimPoint,
     playRect, zoom: camera?.zoom, center: camera?.center, counts: view?.counts,
     gatePoint: session?.definition.layout.gate, heading: session?.definition.layout.entryHeading, lastError,
+    ...(p4 && { p4: { profile, case: p4Gate ? 'gate' : 'start', injected: p4Injected, verdict: checkBossEntry(p4Payload()) } }),
     ...(actionControls && { actions: actionControls.inspect(), skillRenderer: view?.inspectSkills() }),
 });
   if (layout()) void enter();

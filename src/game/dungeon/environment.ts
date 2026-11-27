@@ -216,7 +216,7 @@ image: this.scene.add.image(rect.x, rect.y, tex.key, name).setOrigin(0).setScale
       this.gateClosing.update(deltaMs, visible);
       if (this.gateClosing.progress === null) this.showGate(state);
     }
-    this.gateImage.setVisible(visible).setAlpha(!this.gateClosing && this.gateFaces.some(f => protectedRects.some(r => intersects(f, r))) ? .18 : 1);
+    this.gateImage.setVisible(visible).setAlpha(this.gateClosing?.progress == null && this.gateFaces.some(f => protectedRects.some(r => intersects(f, r))) ? .18 : 1);
   }
   get counts() { return { chunks: this.chunks.size, regionalPieces: this.regional.length, chunkTextures: [...this.chunks.values()].reduce((n, c) => n + c.textureKeys.length, 0), gateCloseProgress: this.gateClosing?.progress ?? null }; }
   destroy() { for (const c of this.chunks.values()) this.drop(c); this.chunks.clear(); for (const p of this.regional) p.image.destroy(); this.regional.length = 0; this.gateClosing?.destroy(); this.gateImage.destroy(); }

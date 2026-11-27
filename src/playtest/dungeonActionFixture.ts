@@ -3,6 +3,7 @@ import { DungeonActionInput, elementRect, safeDirectPoint } from '../game/dungeo
 import { DungeonActions, groundPoint, type ActionLoadout, type ActionTarget, type ActionWorld } from '../game/dungeon/actions';
 import { DungeonAuxSkills, dungeonAuxCues } from '../game/dungeon/auxSkills';
 import type { Insets, WorldCamera } from '../game/dungeon/camera';
+import type { BossProfileId } from '../game/dungeon/bossProfile';
 import { DungeonDamageResolver, type DungeonDamageActor, type DungeonKillEvent } from '../game/dungeon/damageResolver';
 import { DungeonFixtureRun } from '../game/dungeon/fixtureRun';
 import type { Point } from '../game/dungeon/geometry';
@@ -195,10 +196,11 @@ export function mountDungeonActionControls(root: HTMLElement, pause: () => void,
     targets.length = 0;
   }
   return {
-    start(session: WorldSession, nextCommand: () => CommandHeader, rewardSeed: number, failBossClaim: boolean) {
+    start(session: WorldSession, nextCommand: () => CommandHeader, rewardSeed: number, failBossClaim: boolean,
+      profileId: BossProfileId = 'warden') {
       stop();
       if (useLiveCombat) {
-        run = live = new DungeonP2Run(session, nextCommand, rewardSeed, undefined, undefined, skillReview, reviewLoadout);
+        run = live = new DungeonP2Run(session, nextCommand, rewardSeed, undefined, undefined, skillReview, reviewLoadout, profileId);
         state = live.combat.actions;
         resolver = live.combat.resolver;
         refreshBuild();
@@ -328,6 +330,8 @@ export function mountDungeonActionControls(root: HTMLElement, pause: () => void,
       if (coarse !== undefined) modality(coarse);
       hud.readBounds();
     },
+    /** Drop held/buffered input and preview markers, e.g. around the Regent transform freeze. */
+    flushInput() { input.flush(); clearMarkers(); },
     setPlaying(playing: boolean) { live?.setPlaying(playing); input.setPlaying(playing); clearMarkers(); },
     stop,
     destroy() { stop(); input.destroy(); hud.destroy(); events.abort(); },
