@@ -29,9 +29,10 @@ Prompt/suggestedPrompt/tài liệu cũ ghi `$skill …` được hiểu là `/sk
 | shell | Bash (POSIX) hoặc PowerShell |
 | browser/screenshot runtime | built-in browser (`preview_start`, dev server `npm run dev`) hoặc script headless chrome trong `docs/dungeon-redesign/planning/references/**` |
 | GitHub/Pages | `gh` CLI; deploy theo mục Deployment của AGENTS.md |
-| sub-agent | Agent tool (Explore chỉ đọc) — chỉ khi user yêu cầu hoặc audit rộng |
+| sub-agent | Agent tool (`haiku` cho triển khai theo quy tắc `AGENTS.md`; `Explore` chỉ đọc khi audit rộng) |
 
 ## Khác biệt hành vi cần giữ
+- **Subagent của Claude Code dùng model `haiku`** theo đúng điều kiện nên/không nên và quy tắc brief tại mục `Sử dụng subagent` của `AGENTS.md`; Claude chính vẫn giữ thiết kế spec/contract, logic simulation/combat lõi, review diff, verify thực tế và cập nhật `PROGRESS.json`/`HANDOFF.md`.
 - Commit/push chỉ khi user yêu cầu hoặc AGENTS.md đã cấp quyền đúng scope (Deployment); `/dungeon-planning next` không tự push/main/Pages.
 - Concept/source artwork sinh qua Codex ImageGen, không tự vẽ SVG thay. Ngày 2026-11-27 đã thử Claude tự vẽ SVG cho Regent và user kết luận: “m k có khả năng vẽ concept, svg là k đủ để thể hiện”, rồi chọn khôi phục Codex ImageGen.
 - Khi giao Codex sinh ảnh: brief chỉ gồm ảnh cần sinh, refs, nơi lưu, yêu cầu in exact prompt + traceName/generationId. Ticket, PROGRESS.json, HANDOFF, README/provenance, hash và checks là việc của Claude.

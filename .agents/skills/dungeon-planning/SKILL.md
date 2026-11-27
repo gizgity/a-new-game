@@ -31,4 +31,9 @@ description: Planning, khóa specs và triển khai dungeon rework theo từng m
 10. Hoàn tất một bước: cập nhật header status, proof/verification/approval và issues theo [PROGRESS_FORMAT](../../../docs/dungeon-redesign/planning/PROGRESS_FORMAT.md); chạy script **status** để kiểm consistency, cập nhật handoff và báo suggestedPrompt cho bước/sửa tiếp theo. Không thực hiện action thứ hai trong cùng lượt next.
 11. Khi milestone có nghiệm thu user thật, lần next sau chọn planning milestone kế tiếp. Build PASS/all task DONE không tự là milestone acceptance. Gặp dependency vòng, missing/hash sai, approval thiếu thì sửa/báo đúng artifact, không chỉnh status để nhảy bước.
 
+## Sử dụng subagent trong flow
+- Áp dụng mục `Sử dụng subagent` trong `AGENTS.md`: **Claude (Claude Code)** dùng `haiku`, **GPT (Codex)** dùng `luna`, **Antigravity** dùng `hydrogen` (`Model: "flash"`).
+- Chỉ giao subagent triển khai sau khi model chính chốt spec/contract (và có lock milestone nếu là CODE/ART), khi phiên chính dài (`>300k` context) hoặc cần giữ sạch **và** task rõ ranh giới, viết/sửa khối lượng lớn, ít rủi ro bất biến lõi (VFX, UI/HUD, view/asset binding, bộ test, refactor độc lập, cập nhật nhiều file docs). Brief phải nêu spec/file đọc, deliverables, cấm tự đổi gameplay/balance/file khóa hash, cấm tự sửa `PROGRESS.json`/`HANDOFF.md` (trừ khi được giao), và lưu ý PowerShell 5.1 dùng `;`.
+- Không giao task nhỏ/vừa (tránh tốn ~100k–150k token nạp ngữ cảnh), logic simulation/combat lõi nhiều bất biến, bước thiết kế/chốt spec, review visual/playtest hay cập nhật trạng thái/approval. Model chính luôn review diff, chạy verify và tự cập nhật ticket/`PROGRESS.json`/`HANDOFF.md`.
+
 Không tự push/main/Pages/shutdown từ lệnh next; các hành động đó cần scope user riêng. Quy tắc handoff và source/approval lịch sử vẫn giữ; next là cách giao bước tiếp, không lệnh duyệt kết quả.

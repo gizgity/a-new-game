@@ -66,3 +66,9 @@ Kết thúc bước: sửa header status thật, ghi output/proof/checks/issues 
 ## 6. Ranh giới còn giữ
 
 Design Harness/A-H2/Reference Protocol, game-art và mobile-first+desktop-equivalent giữ hiệu lực. Auto-next cấp quyền **chọn/thực hiện một bước** trong workflow, không tự duyệt visual/spec/playtest, đổi gameplay/balance ngoài baseline, merge/main/deploy hoặc tắt máy. Các lệnh push/shutdown là authorization riêng cho session user giao, không mặc định cho mọi next.
+
+## 7. Ủy quyền subagent
+
+- **Model theo công cụ:** Claude (Claude Code) dùng `haiku`, GPT (Codex) dùng `luna`, Antigravity dùng `hydrogen` (`Model: "flash"`), theo quy tắc tại `AGENTS.md`.
+- **Khi nên dùng:** phiên chính dài (`>300k` context) hoặc cần giữ sạch **và** task rõ ranh giới, viết mới/sửa lặp khối lượng lớn, ít rủi ro phá bất biến lõi (VFX, UI/HUD, view/asset binding, bộ unit test, refactor độc lập, cập nhật tài liệu nhiều file) sau khi model chính đã chốt spec/contract (và lock milestone nếu là CODE/ART). Brief phải chỉ rõ spec/file cần đọc, deliverables, cấm tự đổi gameplay/balance/file khóa hash, cấm tự sửa `PROGRESS.json`/`HANDOFF.md` (trừ khi được giao), và lưu ý PowerShell 5.1 dùng `;`.
+- **Khi không nên dùng:** task nhỏ/vừa (vài chục đến vài trăm dòng, tránh lãng phí ~100k–150k token đọc lại ngữ cảnh); sửa sâu logic simulation/combat lõi; bước thiết kế kiến trúc, chốt spec, đánh giá visual/playtest hoặc cập nhật trạng thái/approval. Model chính vẫn review diff, verify thực tế và cập nhật `PROGRESS.json`/`HANDOFF.md`.

@@ -112,6 +112,21 @@ docs/                   # lịch sử approval/evidence theo milestone — appen
 - Không xuất logs dài nếu không có lỗi; không viết báo cáo dài hoặc tài liệu ngoài yêu cầu.
 - Báo cáo cuối task ngắn gọn: thay đổi, kiểm tra, blocker/next step; khi cần user playtest phải kèm scope/cách thử/kết quả mong đợi đủ thực hiện.
 
+## Sử dụng subagent
+- **Model subagent mặc định theo công cụ:**
+  - **Claude (Claude Code):** `haiku`
+  - **GPT (Codex):** `luna`
+  - **Antigravity:** `hydrogen` (`Model: "flash"`)
+- **Khi NÊN dùng subagent (model chính thiết kế spec/contract → giao subagent triển khai):**
+  - Phiên chính đã dài (`>300k` context) hoặc cần giữ phiên chính sạch; **và**
+  - Task có phạm vi/ranh giới rõ ràng, khối lượng viết mới hoặc sửa lặp lớn, ít rủi ro phá bất biến lõi (ví dụ: VFX, UI/HUD, view/asset binding, bộ unit test, refactor độc lập, cập nhật tài liệu nhiều file).
+  - Brief giao subagent phải ghi rõ: spec/file cần đọc, deliverables, ràng buộc (không tự đổi gameplay/balance/file khóa hash, không tự sửa `PROGRESS.json`/`HANDOFF.md` trừ khi được giao, lưu ý PowerShell 5.1 dùng `;`).
+- **Khi KHÔNG nên dùng subagent (model chính tự làm):**
+  - Task nhỏ/vừa (vài chục đến vài trăm dòng) để tránh lãng phí ~100k–150k token đọc lại ngữ cảnh.
+  - Sửa sâu logic simulation/combat lõi liên kết chặt nhiều bất biến đang mở trong phiên chính.
+  - Bước thiết kế kiến trúc, chốt spec, đánh giá visual/playtest hoặc cập nhật trạng thái/approval.
+- **Trách nhiệm model chính:** luôn điều phối, review diff, verify thực tế và cập nhật `PROGRESS.json`/`HANDOFF.md`; báo cáo xong của subagent không thay thế verify hay user approval.
+
 ## Deployment
 - Người dùng đã cho phép tự deploy sau khi hoàn tất công việc và các kiểm tra phù hợp PASS, không cần chờ xác nhận riêng.
 - Dùng GitHub Actions `.github/workflows/pages.yml` để build `dist/` và deploy lên GitHub Pages đã setup; giữ Vite base `/a-new-game/`. Bảo toàn thay đổi remote, push `main` không force và theo dõi workflow tới trạng thái kết thúc.
