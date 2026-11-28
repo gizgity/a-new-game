@@ -1,0 +1,12 @@
+{
+  "milestone": "DR-P5",
+  "revision": 1,
+  "status": "LOCKED",
+  "approval": {
+    "quote": "Duyệt khóa DR-P5 rev1",
+    "date": "2026-11-28",
+    "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi trình manifest DR-P5 rev1.",
+    "scope": "Đúng 13 artifact trong DR-P5_LOCK.json rev1 (K-X rev4, Plan rev2, Audit rev1 PASS, 3 bằng chứng SPEC-01..03, target DR-P5-UI-T01 rev1 + APPROVAL_R1 + ảnh chính, 4 baseline lock P1/P3/P2/P4). Không phải runtime/playtest acceptance."
+  },
+  "draft": "docs/dungeon-redesign/planning/locks/DR-P5_LOCK_R1_DRAFT.json"
+}

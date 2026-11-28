@@ -302,7 +302,7 @@ test('Regent: live simulation across transform & phase 2 emits blink, pierce, fa
   }
 });
 
-test('BossVfxPresentation enforces maxEffects <= 96, expires timed VFX, and resets cleanly', () => {
+test('BossVfxPresentation enforces maxEffects <= 128, expires timed VFX, and resets cleanly', () => {
   const vfx = new BossVfxPresentation();
   const mockBossBase = {
     token: 't',
@@ -370,4 +370,137 @@ test('BossVfxPresentation enforces maxEffects <= 96, expires timed VFX, and rese
   vfx.reset();
   assert.equal(vfx.count, 0);
   assert.equal(vfx.currentTick, -1);
+});
+
+test('Pack & affix combat batches emit all 6 monster VFX (even when boss === null) and expire at exact ticks', async () => {
+  const identity = idAt(1);
+  const world = await generateWorld(identity, []);
+  assert.ok(world.ok);
+  const session = new WorldSession(world.definition);
+  const { DungeonDamageResolver } = await import('../.test-build/dungeon/damageResolver.js');
+  const { WorldQueries } = await import('../.test-build/dungeon/queries.js');
+
+  const queries = new WorldQueries(session.definition.grid, session.definition.layout);
+  const resolver = new DungeonDamageResolver(session.token, true);
+  const spawn = session.definition.layout.entry;
+  const targetPoint = { x: spawn.x + 24, y: spawn.y };
+  const actors = new Map([
+    [1, { id: 1, side: 'player', point: { ...targetPoint }, radius: 14, zone: 'dungeon', role: 'player', hp: 1000 }],
+    [2, { id: 2, side: 'enemy', point: { ...spawn }, radius: 14, zone: 'dungeon', role: 'grunt', hp: 100 }],
+  ]);
+
+  const vfx = new BossVfxPresentation();
+  const seenAt = new Map();
+  const impactSources = new Set();
+  const recordSeen = (tick) => {
+    for (const active of vfx.effectsAt(tick)) {
+      const list = seenAt.get(active.effect.kind) ?? [];
+      list.push(tick);
+      seenAt.set(active.effect.kind, list);
+      if (active.effect.kind === 'packShotImpact') impactSources.add(active.effect.source);
+    }
+  };
+
+  // Tick 1: emit grunt, bulwark, volatile, delayedMarks, snareLine, archer volley, spines volley
+  const batch1 = resolver.step({
+    token: session.token,
+    tick: 1,
+    playing: true,
+    actors,
+    queries,
+    emissions: [
+      { kind: 'impact', cast: 1, emission: 0, owner: 2, source: 'grunt', side: 'enemy', origin: spawn, zone: 'dungeon',
+        damage: 5, shape: { kind: 'cone', direction: { x: 1, y: 0 }, radius: 60, halfAngle: 0.7 } },
+      { kind: 'impact', cast: 2, emission: 0, owner: 2, source: 'bulwark', side: 'enemy', origin: spawn, zone: 'dungeon',
+        damage: 5, shape: { kind: 'cone', direction: { x: 1, y: 0 }, radius: 65, halfAngle: 0.8 } },
+      { kind: 'impact', cast: 3, emission: 0, owner: 2, source: 'volatile', side: 'enemy', origin: spawn, zone: 'dungeon',
+        damage: 10, shape: { kind: 'disk', radius: 75 } },
+      { kind: 'impact', cast: 4, emission: 0, owner: 2, source: 'delayedMarks', side: 'enemy', origin: targetPoint, zone: 'dungeon',
+        damage: 8, shape: { kind: 'disk', radius: 40 } },
+      { kind: 'impact', cast: 5, emission: 0, owner: 2, source: 'snareLine', side: 'enemy', origin: spawn, zone: 'dungeon',
+        damage: 0, shape: { kind: 'beam', direction: { x: 1, y: 0 }, length: 120, width: 24 },
+        slow: { amount: 0.35, ticks: 20, lifetime: 10 } },
+      { kind: 'volley', cast: 6, emission: 0, owner: 2, source: 'archer', side: 'enemy', origin: spawn, zone: 'dungeon',
+        direction: { x: 1, y: 0 }, damage: 6, radius: 4, halfAngle: 0.1,
+        projectile: { count: 1, speed: 3000, range: 200, pierce: 0, hops: 0 } },
+      { kind: 'volley', cast: 7, emission: 0, owner: 2, source: 'spines', side: 'enemy', origin: spawn, zone: 'dungeon',
+        direction: { x: 1, y: 0 }, damage: 6, radius: 4, halfAngle: 0.25,
+        projectile: { count: 3, speed: 3000, range: 200, pierce: 0, hops: 0 } },
+    ],
+  });
+  assert.ok(batch1);
+  vfx.advance(1, null, batch1);
+  recordSeen(1);
+
+  // Tick 2..25: step resolver without new emissions so projectiles hit/end, snareLine stays in batch.lanes, and all VFX expire
+  for (let tick = 2; tick <= 25; tick++) {
+    const batch = resolver.step({ token: session.token, tick, playing: true, actors, queries, emissions: [] });
+    assert.ok(batch);
+    vfx.advance(tick, null, batch);
+    recordSeen(tick);
+  }
+
+  for (const kind of ['packGruntSlash', 'packBulwarkSmash', 'packVolatileBlast', 'packMarkBurst', 'packSnareSnap', 'packShotImpact']) {
+    assert.ok(seenAt.has(kind), `expected pack VFX ${kind}, saw ${[...seenAt.keys()]}`);
+  }
+  assert.deepEqual(seenAt.get('packGruntSlash'), Array.from({ length: 12 }, (_, i) => 1 + i));
+  assert.deepEqual(seenAt.get('packBulwarkSmash'), Array.from({ length: 16 }, (_, i) => 1 + i));
+  assert.deepEqual(seenAt.get('packVolatileBlast'), Array.from({ length: 20 }, (_, i) => 1 + i));
+  assert.deepEqual(seenAt.get('packMarkBurst'), Array.from({ length: 16 }, (_, i) => 1 + i));
+  // snareLine persists in batch.lanes for 10 ticks, but packSnareSnap only triggers once at tick 1 (14 ticks total)
+  assert.deepEqual(seenAt.get('packSnareSnap'), Array.from({ length: 14 }, (_, i) => 1 + i));
+  // Shot impact triggers when projectiles hit/end (10 ticks)
+  assert.ok(impactSources.has('archer'));
+  assert.ok(impactSources.has('spines'));
+  assert.ok(seenAt.get('packShotImpact').length >= 10);
+  assert.equal(vfx.count, 0, 'all pack VFX should expire by tick 25');
+});
+
+test('BossVfxPresentation emits bossDeathBurst once on boss death and advances for 66 ticks via advanceDeathClock', () => {
+  const vfx = new BossVfxPresentation();
+  const deadBoss = {
+    token: 't',
+    identity: idAt(5),
+    entryTick: 0,
+    requestId: 'r',
+    profileRevision: 1,
+    bossSpawnId: 777,
+    maskVersion: 1,
+    point: { x: 400, y: 280 },
+    facing: { x: 0, y: 1 },
+    hpBefore: 100,
+    hp: 0,
+    maxHP: 1000,
+    phase: 'terminal',
+    phaseStart: 100,
+    phaseEnd: 100,
+    attack: null,
+    head: null,
+    cue: null,
+    queue: [],
+    lastSpawnTick: null,
+    waveEvent: null,
+    adds: [],
+    terminal: { outcome: 'bossDefeated', tick: 100, removedAdds: [] },
+    binder: { profile: 'binder', phase: 'terminal', attack: null, marks: [], stuck: null, phase2: false, pair: null, rotation: 0, turn: null, reason: null },
+  };
+  vfx.advance(100, deadBoss, null);
+  const startEffects = vfx.effectsAt(100);
+  assert.equal(startEffects.length, 1);
+  assert.deepEqual(startEffects[0].effect, {
+    kind: 'bossDeathBurst',
+    point: { x: 400, y: 280 },
+    profile: 'binder',
+  });
+
+  // Duplicate advance at tick 101 does not push a second bossDeathBurst for the same bossSpawnId
+  vfx.advance(101, deadBoss, null);
+  assert.equal(vfx.count, 1);
+
+  for (let tick = 102; tick <= 165; tick++) {
+    vfx.advanceDeathClock(tick);
+    assert.equal(vfx.effectsAt(tick).length, 1);
+  }
+  vfx.advanceDeathClock(166);
+  assert.equal(vfx.count, 0);
 });

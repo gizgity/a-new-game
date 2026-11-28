@@ -134,7 +134,16 @@ export class DungeonP2View {
     this.bossVfx.advance(this.tick, boss, batch);
   }
 
-  render(live: DungeonP2Run, camera: WorldCamera, queries: WorldQueries) {
+  advanceDeathPresentation() {
+    this.tick += 1;
+    this.batch = null;
+    for (const [id, at] of this.impacts) if (this.tick - at >= hitTicks) this.impacts.delete(id);
+    for (const [id, at] of this.releases) if (this.tick - at.tick >= releaseTicks) this.releases.delete(id);
+    for (const [id, at] of this.ended) if (this.tick - at.tick >= terminalTicks) this.ended.delete(id);
+    this.bossVfx.advanceDeathClock(this.tick);
+  }
+
+  render(live: DungeonP2Run, camera: WorldCamera, queries: WorldQueries, isBehindWall?: (point: Point) => boolean) {
     const inBoss = live.player.zone === 'boss';
     const viewport = camera.visibleRect;
     const seen = new Set<number>();
@@ -146,20 +155,16 @@ export class DungeonP2View {
     if (inBoss) {
       const boss = this.boss;
       if (boss) {
-        this.drawBoss(boss, camera, seen);
+        this.drawBoss(boss, camera, seen, isBehindWall);
         if (!boss.terminal && live.player.hp > 0) this.threats.boss(boss, this.tick, queries, camera);
-        this.bossVfxView.render(this.bossVfx, boss, this.tick, queries, camera);
         for (const add of boss.adds) {
           if (add.windup && near(viewport, add.windup.origin, 320)) this.threats.pack(add.windup, this.tick, live.combat, queries, camera);
           if (!near(viewport, add.point, 84, 140)) continue;
           this.drawPack(add.id, add.point, face(add.windup?.direction ?? add.facing), reinforcement, add.windup,
-            this.tick < add.recoveryUntil, true, camera, seen);
+            this.tick < add.recoveryUntil, true, camera, seen, isBehindWall);
         }
-      } else {
-        this.bossVfxView.clear();
       }
     } else {
-      this.bossVfxView.clear();
       for (const actor of live.encounter.actors.values()) {
         if (actor.hp <= 0 || !near(viewport, actor.point, 320)) continue;
         const state = live.combat.ai.stateFor(actor.id)!;
@@ -167,11 +172,12 @@ export class DungeonP2View {
         if (cue && live.player.hp > 0) this.threats.pack(cue, this.tick, live.combat, queries, camera);
         if (!near(viewport, actor.point, 84, 140)) continue;
         this.drawPack(actor.id, actor.point, face(cue?.direction ?? state.facing), artFor(actor), cue,
-          state.phase === 'recovery', false, camera, seen);
+          state.phase === 'recovery', false, camera, seen, isBehindWall);
       }
     }
+    this.bossVfxView.render(this.bossVfx, inBoss ? this.boss : null, this.tick, queries, camera);
     for (const [id, end] of this.ended) if (end.add === inBoss && near(viewport, end.point, 84, 140)) {
-      const body = this.body(id, end.point, end.facing, packTexture, packPivot, camera, seen);
+      const body = this.body(id, end.point, end.facing, packTexture, packPivot, camera, seen, isBehindWall);
       this.setPack(body, end.art, end.detonation ? 'attack' : 'death', end.add, undefined, end.detonation);
       const remaining = (terminalTicks - this.tick + end.tick) / terminalTicks;
       body.sprite.setAlpha(Math.min(1, remaining * 1.6));
@@ -193,6 +199,7 @@ export class DungeonP2View {
     const bossKey = boss ? (p4Profile(boss) ?? 'warden') : null;
     for (const [id, body] of this.sprites) {
       if (!body.sprite.visible) continue;
+      if (boss && id === boss.bossSpawnId && (boss.hp <= 0 || boss.terminal)) continue;
       const box = boss && id === boss.bossSpawnId && bossKey ? BODY_OCCLUSION[bossKey] : BODY_OCCLUSION.add;
       if (occludesPlayer(player, body.point, camera.q, box.halfWidth, box.height)) {
         body.sprite.setAlpha(Math.min(body.sprite.alpha, FADE_ALPHA));
@@ -200,7 +207,8 @@ export class DungeonP2View {
     }
   }
 
-  private body(id: number, point: Point, facing: ArtDirection, texture: string, pivot: number[], camera: WorldCamera, seen: Set<number>) {
+  private body(id: number, point: Point, facing: ArtDirection, texture: string, pivot: number[], camera: WorldCamera, seen: Set<number>,
+    isBehindWall?: (point: Point) => boolean) {
     seen.add(id);
     let body = this.sprites.get(id);
     if (!body) {
@@ -217,7 +225,9 @@ export class DungeonP2View {
     body.point = point;
     body.facing = facing;
     body.sprite.setPosition(point.x, point.y * camera.q).setAngle(0).setAlpha(1);
-    const depth = 230 + 55 * point.y / this.worldHeight;
+    const depth = isBehindWall?.(point)
+      ? 195 + 4 * point.y / this.worldHeight
+      : 230 + 55 * point.y / this.worldHeight;
     if (body.sprite.depth !== depth) body.sprite.setDepth(depth);
     return body;
   }
@@ -230,28 +240,34 @@ export class DungeonP2View {
   }
 
   private drawPack(id: number, point: Point, facing: ArtDirection, art: PackArt, windup: PackWindup | null,
-    recovering: boolean, add: boolean, camera: WorldCamera, seen: Set<number>) {
+    recovering: boolean, add: boolean, camera: WorldCamera, seen: Set<number>, isBehindWall?: (point: Point) => boolean) {
     const release = this.releases.get(id);
     const cue = windup ?? release?.cue;
-    const body = this.body(id, point, cue ? face(cue.direction) : facing, packTexture, packPivot, camera, seen);
+    const body = this.body(id, point, cue ? face(cue.direction) : facing, packTexture, packPivot, camera, seen, isBehindWall);
     const pose = windup ? 'windup' : release ? 'attack' : recovering ? 'recovery' : this.impacts.has(id) ? 'hit' :
       body.moving && Math.floor(body.stride / 9) % 2 === 0 ? 'move' : 'idle';
     this.setPack(body, art, pose, add, cue ?? undefined);
   }
 
-  private drawBoss(boss: Boss, camera: WorldCamera, seen: Set<number>) {
+  private drawBoss(boss: Boss, camera: WorldCamera, seen: Set<number>, isBehindWall?: (point: Point) => boolean) {
     const profile = p4Profile(boss);
-    if (profile) return this.drawP4Boss(boss, profile, camera, seen);
+    if (profile) return this.drawP4Boss(boss, profile, camera, seen, isBehindWall);
     const { point, phase, attack } = boss;
+    const dead = boss.hp <= 0 || boss.terminal?.outcome === 'bossDefeated';
     const facing = face(attack?.aim ?? boss.facing);
     const frames = bossFrames[facing];
-    const body = this.body(boss.bossSpawnId, point, facing, bossTexture, bossPivot, camera, seen);
-    const frame = boss.hp <= 0 ? frames.death : attack && (phase === 'windup' || phase === 'active' || phase === 'recovery')
+    const body = this.body(boss.bossSpawnId, point, facing, bossTexture, bossPivot, camera, seen, isBehindWall);
+    const frame = dead ? frames.death : attack && (phase === 'windup' || phase === 'active' || phase === 'recovery')
       ? frames.actions[attack.pattern][phase] : this.impacts.has(boss.bossSpawnId) ? frames.hit :
         body.moving && Math.floor(body.stride / 12) % 2 === 0 ? frames.move : frames.idle;
     if (body.sprite.frame.name !== frame) body.sprite.setFrame(frame, true, false);
-    body.sprite.setY(body.sprite.y + bossSole).setScale(1);
-    if (attack?.shape.kind !== 'hook') return;
+    const deathElapsed = dead ? Math.max(0, this.tick - (boss.terminal?.tick ?? this.tick)) : 0;
+    const deathProgress = Math.min(1, deathElapsed / 66);
+    body.sprite
+      .setY(body.sprite.y + bossSole + (dead ? 6 * deathProgress : 0))
+      .setScale(dead ? 1 + 0.04 * deathProgress : 1, dead ? 1 - 0.08 * deathProgress : 1)
+      .setAlpha(dead ? p4Alpha(boss, this.tick, 72) : 1);
+    if (dead || attack?.shape.kind !== 'hook') return;
     // A clipped hook can enter recovery on the same tick as its last path segment.
     const head = phase === 'active' ? boss.head : phase === 'recovery' && boss.phaseStart === this.tick
       ? this.batch?.paths.find(path => path.source === 'hook')?.to : null;
@@ -264,15 +280,21 @@ export class DungeonP2View {
   }
 
   /** K-B profiles read their pose, marks and clip from the snapshot only; shapes are painted by the threat view. */
-  private drawP4Boss(boss: Boss, profile: P4Profile, camera: WorldCamera, seen: Set<number>) {
+  private drawP4Boss(boss: Boss, profile: P4Profile, camera: WorldCamera, seen: Set<number>, isBehindWall?: (point: Point) => boolean) {
     const art = P4_ART[profile];
     if (!this.scene.textures.exists(art.key)) return;
     const facing = face(p4Aim(boss));
-    const body = this.body(boss.bossSpawnId, boss.point, facing, art.key, art.pivot.map(value => value / art.box), camera, seen);
+    const body = this.body(boss.bossSpawnId, boss.point, facing, art.key, art.pivot.map(value => value / art.box), camera, seen, isBehindWall);
     const moving = body.moving && Math.floor(body.stride / 12) % 2 === 0;
     const frame = p4Frame(boss, { tick: this.tick, facing, moving, hit: this.impacts.has(boss.bossSpawnId) });
     if (body.sprite.frame.name !== frame) body.sprite.setFrame(frame, true, false);
-    body.sprite.setScale(1).setAlpha(p4Alpha(boss, this.tick));
+    const dead = boss.hp <= 0 || boss.terminal?.outcome === 'bossDefeated';
+    const deathElapsed = dead ? Math.max(0, this.tick - (boss.terminal?.tick ?? this.tick)) : 0;
+    const deathProgress = Math.min(1, deathElapsed / 66);
+    if (dead) body.sprite.setY(body.sprite.y + 6 * deathProgress);
+    body.sprite
+      .setScale(dead ? 1 + 0.04 * deathProgress : 1, dead ? 1 - 0.08 * deathProgress : 1)
+      .setAlpha(p4Alpha(boss, this.tick, 72));
     if (boss.terminal) return;
     if (boss.archer) {
       const nails = boss.archer.nails;

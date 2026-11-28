@@ -1,14 +1,20 @@
 import type { RegentBlink } from './regent.js';
-import type { BossSnapshot } from './bossProfile.js';
+import type { BossProfileId, BossSnapshot } from './bossProfile.js';
 import type { DungeonDamageResolver } from './damageResolver.js';
 import { clamp, distance, type Point } from './geometry.js';
 import { along, unitVector } from './hitGeometry.js';
 
 type Batch = NonNullable<ReturnType<DungeonDamageResolver['step']>>;
 
-export const BOSS_VFX_MAX_EFFECTS = 96;
+export const BOSS_VFX_MAX_EFFECTS = 128;
 
 export type BossVfxEffect =
+  | { kind: 'packGruntSlash'; origin: Point; direction: Point; radius: number; halfAngle: number }
+  | { kind: 'packBulwarkSmash'; origin: Point; direction: Point; radius: number; halfAngle: number }
+  | { kind: 'packVolatileBlast'; origin: Point; radius: number }
+  | { kind: 'packMarkBurst'; origin: Point; radius: number }
+  | { kind: 'packSnareSnap'; origin: Point; direction: Point; length: number; width: number }
+  | { kind: 'packShotImpact'; point: Point; direction: Point; source: 'archer' | 'spines'; hitPlayer: boolean }
   | { kind: 'wardenSweep'; origin: Point; direction: Point; radius: number; halfAngle: number }
   | { kind: 'wardenSlam'; origin: Point; radius: number }
   | { kind: 'wardenHookLaunch'; origin: Point; direction: Point }
@@ -39,12 +45,13 @@ export type BossVfxEffect =
   | { kind: 'regentSlamRing'; origin: Point; inner: number; outer: number }
   | { kind: 'regentStormLaunch'; shards: readonly Readonly<{ origin: Point; direction: Point }>[] }
   | { kind: 'regentShardBreak'; point: Point; direction: Point; hitPlayer: boolean }
-  | { kind: 'regentTransformSurge'; point: Point };
+  | { kind: 'regentTransformSurge'; point: Point }
+  | { kind: 'bossDeathBurst'; point: Point; profile: BossProfileId };
 
 export type TimedBossVfx = Readonly<{ effect: BossVfxEffect; start: number; until: number }>;
 export type ActiveBossVfx = Readonly<{ effect: BossVfxEffect; age: number; start: number; until: number }>;
 
-const TRACKED_PROJECTILE_SOURCES = new Set(['hook', 'archer.volley', 'regent.fan', 'regent.storm']);
+const TRACKED_PROJECTILE_SOURCES = new Set(['hook', 'archer', 'spines', 'archer.volley', 'regent.fan', 'regent.storm']);
 
 const safeUnit = (from: Point, to: Point, fallback: Point = { x: 1, y: 0 }): Point =>
   distance(from, to) > 1e-4 ? unitVector({ x: to.x - from.x, y: to.y - from.y }) : fallback;
@@ -80,6 +87,12 @@ export class BossVfxPresentation {
     this.lastRegentPhase2 = false;
   }
 
+  advanceDeathClock(tick: number) {
+    if (tick <= this.tick && this.tick !== -1) return;
+    this.tick = tick;
+    this.effects = this.effects.filter(item => tick < item.until);
+  }
+
   advance(tick: number, boss: BossSnapshot | null, batch: Batch | null = null) {
     if (tick <= this.tick && this.tick !== -1) return;
     this.tick = tick;
@@ -92,7 +105,7 @@ export class BossVfxPresentation {
 
     const mark = (key: string) => {
       if (this.fired.has(key)) return false;
-      if (this.fired.size >= 128) {
+      if (this.fired.size >= 256) {
         const oldest = this.fired.values().next().value;
         if (oldest !== undefined) this.fired.delete(oldest);
       }
@@ -101,6 +114,11 @@ export class BossVfxPresentation {
     };
 
     if (batch) this.consumeBatch(batch, push, mark, boss);
+    if (boss && (boss.hp <= 0 || (boss.terminal && boss.terminal.outcome !== 'defeat' && boss.terminal.outcome !== 'discarded')) &&
+      mark(`bossDeath:${boss.bossSpawnId}`)) {
+      const profile: BossProfileId = boss.archer ? 'archer' : boss.binder ? 'binder' : boss.regent ? 'regent' : 'warden';
+      push({ kind: 'bossDeathBurst', point: { ...boss.point }, profile }, 66);
+    }
     if (!boss || boss.terminal) {
       if (!boss) {
         this.lastHook = null;
@@ -128,6 +146,25 @@ export class BossVfxPresentation {
 
   private consumeBatch(batch: Batch, push: (effect: BossVfxEffect, ticks: number) => void,
     mark: (key: string) => boolean, boss: BossSnapshot | null) {
+    for (const area of batch.areas) {
+      if (area.source === 'grunt' && area.shape.kind === 'cone' && mark(`area:${area.family}`)) {
+        push({ kind: 'packGruntSlash', origin: area.origin, direction: area.shape.direction,
+          radius: area.shape.radius, halfAngle: area.shape.halfAngle }, 12);
+      } else if (area.source === 'bulwark' && area.shape.kind === 'cone' && mark(`area:${area.family}`)) {
+        push({ kind: 'packBulwarkSmash', origin: area.origin, direction: area.shape.direction,
+          radius: area.shape.radius, halfAngle: area.shape.halfAngle }, 16);
+      } else if (area.source === 'volatile' && area.shape.kind === 'disk' && mark(`area:${area.family}`)) {
+        push({ kind: 'packVolatileBlast', origin: area.origin, radius: area.shape.radius }, 20);
+      } else if (area.source === 'delayedMarks' && area.shape.kind === 'disk') {
+        push({ kind: 'packMarkBurst', origin: area.origin, radius: area.shape.radius }, 16);
+      }
+    }
+    for (const lane of batch.lanes) {
+      if (lane.source === 'snareLine' && mark(`lane:${lane.family}`)) {
+        push({ kind: 'packSnareSnap', origin: lane.origin, direction: lane.shape.direction,
+          length: lane.shape.length, width: lane.shape.width }, 14);
+      }
+    }
     const pathsThisTick = new Map<string, { source: string; from: Point; to: Point }>();
     for (const path of batch.paths) {
       if (!TRACKED_PROJECTILE_SOURCES.has(path.source)) continue;
@@ -136,7 +173,7 @@ export class BossVfxPresentation {
       pathsThisTick.set(key, record);
       this.trackedProjectiles.set(key, record);
       if (path.source === 'hook' && distance(path.from, path.to) > 0.25) {
-        push({ kind: 'wardenHookTrail', from: path.from, to: path.to }, 8);
+        push({ kind: 'wardenHookTrail', from: path.from, to: path.to }, 12);
       }
     }
     for (const end of batch.endings) {
@@ -146,8 +183,10 @@ export class BossVfxPresentation {
       if (!path) continue;
       const direction = safeUnit(path.from, path.to);
       const hitPlayer = end.reason === 'hit';
-      if (path.source === 'hook') push({ kind: 'wardenHookImpact', point: path.to, direction, hitPlayer }, 14);
-      else if (path.source === 'archer.volley') push({ kind: 'archerVolleyImpact', point: path.to, direction, hitPlayer }, 12);
+      if (path.source === 'hook') push({ kind: 'wardenHookImpact', point: path.to, direction, hitPlayer }, 18);
+      else if (path.source === 'archer' || path.source === 'spines') {
+        push({ kind: 'packShotImpact', point: path.to, direction, source: path.source, hitPlayer }, 10);
+      } else if (path.source === 'archer.volley') push({ kind: 'archerVolleyImpact', point: path.to, direction, hitPlayer }, 12);
       else if (path.source === 'regent.fan' || path.source === 'regent.storm') {
         push({ kind: 'regentShardBreak', point: path.to, direction, hitPlayer }, 14);
       }
@@ -170,23 +209,23 @@ export class BossVfxPresentation {
       if (mark(`w:${attack.attackId}`)) {
         if (attack.shape.kind === 'cone') {
           push({ kind: 'wardenSweep', origin: attack.origin, direction: attack.shape.direction,
-            radius: attack.shape.radius, halfAngle: attack.shape.halfAngle }, 16);
+            radius: attack.shape.radius, halfAngle: attack.shape.halfAngle }, 18);
         } else if (attack.shape.kind === 'disk') {
-          push({ kind: 'wardenSlam', origin: attack.origin, radius: attack.shape.radius }, 26);
+          push({ kind: 'wardenSlam', origin: attack.origin, radius: attack.shape.radius }, 22);
         } else if (attack.shape.kind === 'hook') {
-          push({ kind: 'wardenHookLaunch', origin: attack.origin, direction: attack.aim }, 10);
+          push({ kind: 'wardenHookLaunch', origin: attack.origin, direction: attack.aim }, 12);
           this.lastHook = { point: head ? { ...head } : { ...attack.origin }, aim: attack.aim };
         }
       }
       if (attack.shape.kind === 'hook' && head) {
         if (!hasBatch && this.lastHook && distance(this.lastHook.point, head) > 0.25) {
-          push({ kind: 'wardenHookTrail', from: this.lastHook.point, to: head }, 8);
+          push({ kind: 'wardenHookTrail', from: this.lastHook.point, to: head }, 12);
         }
         this.lastHook = { point: { ...head }, aim: attack.aim };
       }
     } else if (this.lastHook) {
       if (!hasBatch) {
-        push({ kind: 'wardenHookImpact', point: this.lastHook.point, direction: this.lastHook.aim, hitPlayer: false }, 14);
+        push({ kind: 'wardenHookImpact', point: this.lastHook.point, direction: this.lastHook.aim, hitPlayer: false }, 18);
       }
       this.lastHook = null;
     }

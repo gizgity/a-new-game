@@ -37,13 +37,14 @@ const recoveryOf = (key: BinderKey) => key === 'seal' ? BINDER.seal.recovery : k
   key === 'cross' ? BINDER.cross.recovery : key === 'descend' ? BINDER.descend.recovery : BINDER.burst.recovery;
 
 export class DungeonBinder {
-  static prepare(input: WardenEntry, queries: WorldQueries, resolver: DungeonDamageResolver, node: DungeonNodeStats) {
+  static prepare(input: WardenEntry, queries: WorldQueries, resolver: DungeonDamageResolver, node: DungeonNodeStats,
+    adaptive?: Readonly<{ monsterHp: number; bossHp: number; damage: number }>) {
     if (input.token !== resolver.token || input.maskVersion !== queries.maskVersion ||
         !Number.isSafeInteger(input.bossSpawnId) || input.bossSpawnId <= 0) return null;
     const engaged = new WorldQueries(queries.grid, input.layout);
     engaged.setGate('engaged');
     const pads = registerWardenPads(input.layout, engaged);
-    return pads && new DungeonBinder(input, pads, queries, resolver, node);
+    return pads && new DungeonBinder(input, pads, queries, resolver, node, adaptive);
   }
 
   readonly actor: Boss;
@@ -72,17 +73,21 @@ export class DungeonBinder {
   private stuck: Stuck | null = null;
   private terminal: { outcome: EncounterEnd; tick: number; removedAdds: readonly number[] } | null = null;
 
+  private readonly bossAdaptive: Readonly<{ hp: number; damage: number }> | undefined;
+
   private constructor(private readonly input: WardenEntry, pads: readonly WardenPad[],
-    private readonly queries: WorldQueries, private readonly resolver: DungeonDamageResolver, private readonly node: DungeonNodeStats) {
+    private readonly queries: WorldQueries, private readonly resolver: DungeonDamageResolver, private readonly node: DungeonNodeStats,
+    adaptive?: Readonly<{ monsterHp: number; bossHp: number; damage: number }>) {
     const { identity: { depth, ascension }, bossSpawnId, tick, layout } = input;
-    const { hp } = scaleDungeonEnemy({ hp: BINDER.hp, damage: 0, kind: 'boss' }, depth, ascension, node);
+    this.bossAdaptive = adaptive ? { hp: adaptive.bossHp, damage: adaptive.damage } : undefined;
+    const { hp } = scaleDungeonEnemy({ hp: BINDER.hp, damage: 0, kind: 'boss' }, depth, ascension, node, undefined, this.bossAdaptive);
     this.actor = { id: bossSpawnId, role: 'boss', side: 'enemy', zone: 'boss', radius: BINDER.radius, point: { ...layout.boss }, hp, maxHP: hp };
     this.hpBefore = hp;
     this.phaseStart = tick;
     this.phaseEnd = tick + 1;
     this.facing = aimAt(layout.boss, layout.bossEntry);
     this.markers = new BossMarkers(input.token, bossSpawnId);
-    this.waves = new BossWaves(input, bossSpawnId, node, queries, resolver.nextCast, pads, this.actor);
+    this.waves = new BossWaves(input, bossSpawnId, node, queries, resolver.nextCast, pads, this.actor, adaptive);
   }
 
   get actors(): readonly DungeonDamageActor[] { return [this.actor, ...this.waves.adds.actors.values()]; }
@@ -132,7 +137,8 @@ export class DungeonBinder {
     for (const strike of attack.strikes) {
       if (tick < strike.from || tick >= strike.until) continue;
       if (this.phase === 'windup') this.setPhase('active', tick, attack.endTick);
-      const { damage } = scaleDungeonEnemy({ hp: BINDER.hp, damage: strike.damage, kind: 'boss' }, depth, ascension, this.node);
+      const { damage } = scaleDungeonEnemy({ hp: BINDER.hp, damage: strike.damage, kind: 'boss' }, depth, ascension, this.node,
+        undefined, this.bossAdaptive);
       if (impactContains(strike.shape, strike.origin, 'boss', this.queries)(player.id, player.point)) {
         emissions.push({ cast: attack.attackId, emission: strike.emission, source: `binder.${attack.pattern}`, side: 'enemy', zone: 'boss',
           owner: this.actor.id, damage, origin: strike.origin, kind: 'impact', shape: strike.shape });
@@ -219,12 +225,15 @@ export class DungeonBinder {
     }
     if (key === 'ring') {
       const c = tick + BINDER.ring.windup, o = { ...boss };
-      const strikes: BinderStrike[] = [
-        { emission: 0, from: c, until: c + BINDER.ring.active, end: c + BINDER.ring.active, origin: o,
-          shape: { kind: 'ring', inner: BINDER.ring.inner, outer: BINDER.ring.outer * area }, damage: BINDER.ring.damage },
-        { emission: 1, from: c + BINDER.ring.coreAt, until: c + BINDER.ring.coreAt + BINDER.ring.active, end: c + BINDER.ring.coreAt + BINDER.ring.active,
-          origin: o, shape: { kind: 'disk', radius: BINDER.ring.core }, damage: BINDER.ring.damage }];
-      return witness(strikes, BINDER.ring.windup) ? make('ring', strikes, [], null) : null;
+      const ringStrike: BinderStrike = { emission: 0, from: c, until: c + BINDER.ring.active, end: c + BINDER.ring.active, origin: o,
+        shape: { kind: 'ring', inner: BINDER.ring.inner, outer: BINDER.ring.outer * area }, damage: BINDER.ring.damage };
+      const coreStrike: BinderStrike = { emission: 1, from: c + BINDER.ring.coreAt, until: c + BINDER.ring.coreAt + BINDER.ring.active,
+        end: c + BINDER.ring.coreAt + BINDER.ring.active, origin: o, shape: { kind: 'disk', radius: BINDER.ring.core }, damage: BINDER.ring.damage };
+      const safe1 = binderWitness([ringStrike], boss, player, BINDER.ring.windup, queries);
+      if (!safe1) return null;
+      return binderWitness([coreStrike], boss, safe1, BINDER.ring.coreAt, queries) !== null
+        ? make('ring', [ringStrike, coreStrike], [], null)
+        : null;
     }
     if (key === 'descend') return make('descend', [], [], null);
     const cross = (marks: readonly Mark[], reason: string | null) => {

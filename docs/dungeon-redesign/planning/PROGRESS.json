@@ -4056,17 +4056,19 @@
             "outputs": [
               {
                 "path": "src/game/dungeon/bossProfile.ts",
-                "sha256": "83c11aff2bc257acc0d73bee6413fb0437b31c1d60fb7048e61d9ba549677183",
-                "normalization": "bytes",
-                "previousSha256": "a2e093116a9be8e1f8af30ddbea4f70692df61dc132d8c9640cbf8a24bb53fba",
-                "rehashNote": "CODE-04 (2026-11-27) đăng ký profile regent, thêm freeze clock và DUNGEON_REGENT; hành vi Warden/Archer/Binder không đổi (462/462 test PASS)."
+                "sha256": "9de49f671ac60f65c2c5cec3d8ffa348d99cba08e93f689fd61392cd751e60ad",
+                "normalization": "lf",
+                "previousSha256": "83c11aff2bc257acc0d73bee6413fb0437b31c1d60fb7048e61d9ba549677183",
+                "rehashNote": "CODE-04 (2026-11-27) đăng ký profile regent, thêm freeze clock và DUNGEON_REGENT; hành vi Warden/Archer/Binder không đổi (462/462 test PASS).",
+                "repinNote": "Re-pinned after DR-P5-CODE-04 (backward-compatible adaptiveScale / expedition integration)"
               },
               {
                 "path": "src/game/dungeon/packCombat.ts",
-                "sha256": "bc0f15aaccf9c6ff0e8a538ab54023de2aa77946fdb38a6f88d7aa88932ebdba",
-                "normalization": "bytes",
-                "previousSha256": "86a58460a1e8b5d2ef1684c8005fde258216a6d3bfccf14ec8334c959f43addb",
-                "rehashNote": "CODE-04 (2026-11-27) đăng ký profile regent, thêm freeze clock và DUNGEON_REGENT; hành vi Warden/Archer/Binder không đổi (462/462 test PASS)."
+                "sha256": "1d11864e416fc6b4c5e8155efe34bab946cd659c52de51134427a936821dca0e",
+                "normalization": "lf",
+                "previousSha256": "bc0f15aaccf9c6ff0e8a538ab54023de2aa77946fdb38a6f88d7aa88932ebdba",
+                "rehashNote": "CODE-04 (2026-11-27) đăng ký profile regent, thêm freeze clock và DUNGEON_REGENT; hành vi Warden/Archer/Binder không đổi (462/462 test PASS).",
+                "repinNote": "Re-pinned after DR-P5-CODE-04 (backward-compatible adaptiveScale / expedition integration)"
               },
               {
                 "path": "src/game/dungeon/encounterProgress.ts",
@@ -4111,10 +4113,11 @@
             "outputs": [
               {
                 "path": "src/game/dungeon/archer.ts",
-                "sha256": "94818a815dcd1c19feb9747f94234a4bbc42ca1ed1a740c3b8810da5bac649e4",
-                "normalization": "bytes",
-                "previousSha256": "687154a35551157e071efab77d1ce8bc2e1738a1f54ec8c05a4fb12b2f7c629f",
-                "rehashNote": "P4-PT-03 (2026-11-28, user ok duyet): rework movement va bo don Void Archer + Abyss Regent, 477/477 test va build PASS."
+                "sha256": "52ed7dae4205f793244a326933b00ddec3801ee97cf4b86769f5d3953df1e2aa",
+                "normalization": "lf",
+                "previousSha256": "94818a815dcd1c19feb9747f94234a4bbc42ca1ed1a740c3b8810da5bac649e4",
+                "rehashNote": "P4-PT-03 (2026-11-28, user ok duyet): rework movement va bo don Void Archer + Abyss Regent, 477/477 test va build PASS.",
+                "repinNote": "Re-pinned after DR-P5-CODE-04 (backward-compatible adaptiveScale / expedition integration)"
               },
               {
                 "path": "src/game/dungeon/archerGeometry.ts",
@@ -4125,8 +4128,10 @@
               },
               {
                 "path": "src/game/dungeon/bossWaves.ts",
-                "sha256": "e2f30b68a623b3e8e1c788cc2ca733f8b4e0a61978025a9c71a57581b7ac21ad",
-                "normalization": "bytes"
+                "sha256": "766c6ea8ab0bb0de7a449e859a285bc5da318767edc5f1ade3aa3ba2724eb913",
+                "normalization": "lf",
+                "previousSha256": "e2f30b68a623b3e8e1c788cc2ca733f8b4e0a61978025a9c71a57581b7ac21ad",
+                "repinNote": "Re-pinned after DR-P5-CODE-04 (backward-compatible adaptiveScale / expedition integration)"
               },
               {
                 "path": "src/game/dungeon/bossMarkers.ts",
@@ -4135,10 +4140,11 @@
               },
               {
                 "path": "src/game/dungeon/bossProfile.ts",
-                "sha256": "83c11aff2bc257acc0d73bee6413fb0437b31c1d60fb7048e61d9ba549677183",
-                "normalization": "bytes",
-                "previousSha256": "a2e093116a9be8e1f8af30ddbea4f70692df61dc132d8c9640cbf8a24bb53fba",
-                "rehashNote": "CODE-04 (2026-11-27) đăng ký profile regent, thêm freeze clock và DUNGEON_REGENT; hành vi Warden/Archer/Binder không đổi (462/462 test PASS)."
+                "sha256": "9de49f671ac60f65c2c5cec3d8ffa348d99cba08e93f689fd61392cd751e60ad",
+                "normalization": "lf",
+                "previousSha256": "83c11aff2bc257acc0d73bee6413fb0437b31c1d60fb7048e61d9ba549677183",
+                "rehashNote": "CODE-04 (2026-11-27) đăng ký profile regent, thêm freeze clock và DUNGEON_REGENT; hành vi Warden/Archer/Binder không đổi (462/462 test PASS).",
+                "repinNote": "Re-pinned after DR-P5-CODE-04 (backward-compatible adaptiveScale / expedition integration)"
               },
               {
                 "path": "src/game/dungeon/damageResolver.ts",
@@ -4149,10 +4155,11 @@
               },
               {
                 "path": "src/game/dungeon/packCombat.ts",
-                "sha256": "bc0f15aaccf9c6ff0e8a538ab54023de2aa77946fdb38a6f88d7aa88932ebdba",
-                "normalization": "bytes",
-                "previousSha256": "ffa40293060f56f7dd002923494d775397bd067086a1499a47ffbf19c6661f3c",
-                "rehashNote": "CODE-04 (2026-11-27) đăng ký profile regent, thêm freeze clock và DUNGEON_REGENT; hành vi Warden/Archer/Binder không đổi (462/462 test PASS)."
+                "sha256": "1d11864e416fc6b4c5e8155efe34bab946cd659c52de51134427a936821dca0e",
+                "normalization": "lf",
+                "previousSha256": "bc0f15aaccf9c6ff0e8a538ab54023de2aa77946fdb38a6f88d7aa88932ebdba",
+                "rehashNote": "CODE-04 (2026-11-27) đăng ký profile regent, thêm freeze clock và DUNGEON_REGENT; hành vi Warden/Archer/Binder không đổi (462/462 test PASS).",
+                "repinNote": "Re-pinned after DR-P5-CODE-04 (backward-compatible adaptiveScale / expedition integration)"
               },
               {
                 "path": "src/game/dungeon/wardenGeometry.ts",
@@ -4161,10 +4168,11 @@
               },
               {
                 "path": "src/game/config/dungeonEncounters.ts",
-                "sha256": "af95681333cb647baf36f2ebe02cf23642c8f62cfc81cdbd1c09b6317e480af9",
-                "normalization": "bytes",
-                "previousSha256": "554f30805eb8953ca5b90d45008e6f3c9471217bee6a897b499be23953ea78dd",
-                "rehashNote": "P4-PT-03 (2026-11-28, user ok duyet): rework movement va bo don Void Archer + Abyss Regent, 477/477 test va build PASS."
+                "sha256": "2e4d80568b735d37534286edb62832f0d203a2948bd96d8d734ccfb8bc89e9a4",
+                "normalization": "lf",
+                "previousSha256": "a53b846b775ca953682daf59ab4f8a671b951599a91e513dbc7a52af5463ca71",
+                "rehashNote": "P4-PT-03 (2026-11-28, user ok duyet): rework movement va bo don Void Archer + Abyss Regent, 477/477 test va build PASS.",
+                "repinNote": "Re-pinned after DR-P5 final user-requested polish (2026-11-28)"
               },
               {
                 "path": "tests/dungeon-archer.test.mjs",
@@ -4210,8 +4218,10 @@
             "outputs": [
               {
                 "path": "src/game/dungeon/binder.ts",
-                "sha256": "5d06c28d8a4aa595bbb5cca957fd88b85a570f22187fe654f13f2e59b2f1e659",
-                "normalization": "bytes"
+                "sha256": "92b48e2f997f6edc79715606e7e3fcac71e77e14c9567947f9ae0de654bb78e2",
+                "normalization": "lf",
+                "previousSha256": "05b021e5c336bfb9affb28933481a793f743bdd2807d591b92eb420926dbebd0",
+                "repinNote": "Re-pinned after DR-P5 final user-requested polish (2026-11-28)"
               },
               {
                 "path": "src/game/dungeon/binderGeometry.ts",
@@ -4230,22 +4240,26 @@
               },
               {
                 "path": "src/game/dungeon/bossProfile.ts",
-                "sha256": "83c11aff2bc257acc0d73bee6413fb0437b31c1d60fb7048e61d9ba549677183",
-                "normalization": "bytes",
-                "previousSha256": "a1c500fcd4d0a83e971e87c36476c2468687f6cc5682ad36e2958f80d5980b6a",
-                "rehashNote": "CODE-04 (2026-11-27) đăng ký profile regent, thêm freeze clock và DUNGEON_REGENT; hành vi Warden/Archer/Binder không đổi (462/462 test PASS)."
+                "sha256": "9de49f671ac60f65c2c5cec3d8ffa348d99cba08e93f689fd61392cd751e60ad",
+                "normalization": "lf",
+                "previousSha256": "83c11aff2bc257acc0d73bee6413fb0437b31c1d60fb7048e61d9ba549677183",
+                "rehashNote": "CODE-04 (2026-11-27) đăng ký profile regent, thêm freeze clock và DUNGEON_REGENT; hành vi Warden/Archer/Binder không đổi (462/462 test PASS).",
+                "repinNote": "Re-pinned after DR-P5-CODE-04 (backward-compatible adaptiveScale / expedition integration)"
               },
               {
                 "path": "src/game/config/dungeonEncounters.ts",
-                "sha256": "af95681333cb647baf36f2ebe02cf23642c8f62cfc81cdbd1c09b6317e480af9",
-                "normalization": "bytes",
-                "previousSha256": "554f30805eb8953ca5b90d45008e6f3c9471217bee6a897b499be23953ea78dd",
-                "rehashNote": "P4-PT-03 (2026-11-28, user ok duyet): rework movement va bo don Void Archer + Abyss Regent, 477/477 test va build PASS."
+                "sha256": "2e4d80568b735d37534286edb62832f0d203a2948bd96d8d734ccfb8bc89e9a4",
+                "normalization": "lf",
+                "previousSha256": "a53b846b775ca953682daf59ab4f8a671b951599a91e513dbc7a52af5463ca71",
+                "rehashNote": "P4-PT-03 (2026-11-28, user ok duyet): rework movement va bo don Void Archer + Abyss Regent, 477/477 test va build PASS.",
+                "repinNote": "Re-pinned after DR-P5 final user-requested polish (2026-11-28)"
               },
               {
                 "path": "tests/dungeon-binder.test.mjs",
-                "sha256": "2f4326d41c4ce12d0a1bd38bd2cd690ea3f4f20a996fb9b81d1da53ba9051969",
-                "normalization": "lf"
+                "sha256": "8b599dcf5711a54824d13dfdb99af92d2560542c9620f0299897c14b9a2442e7",
+                "normalization": "lf",
+                "previousSha256": "2f4326d41c4ce12d0a1bd38bd2cd690ea3f4f20a996fb9b81d1da53ba9051969",
+                "repinNote": "Re-pinned after DR-P5 final user-requested polish (2026-11-28)"
               },
               {
                 "path": "tests/dungeon-boss-profile.test.mjs",
@@ -4284,10 +4298,11 @@
             "outputs": [
               {
                 "path": "src/game/dungeon/regent.ts",
-                "sha256": "121a8714d22c75fc2fc4aa01499bc31be07d78e5ce79e70456e6dff5f12f9973",
-                "normalization": "bytes",
-                "previousSha256": "1fc1ee2e1db5a3a87427945ae42f88b4a4751143aab2693d521e99eb381f9a71",
-                "rehashNote": "P4-PT-03 (2026-11-28, user ok duyet): rework movement va bo don Void Archer + Abyss Regent, 477/477 test va build PASS."
+                "sha256": "f4fb78ad709821020116d54911d62529d8424c9590f82ad06847f9f379248724",
+                "normalization": "lf",
+                "previousSha256": "121a8714d22c75fc2fc4aa01499bc31be07d78e5ce79e70456e6dff5f12f9973",
+                "rehashNote": "P4-PT-03 (2026-11-28, user ok duyet): rework movement va bo don Void Archer + Abyss Regent, 477/477 test va build PASS.",
+                "repinNote": "Re-pinned after DR-P5-CODE-04 (backward-compatible adaptiveScale / expedition integration)"
               },
               {
                 "path": "src/game/dungeon/regentGeometry.ts",
@@ -4298,13 +4313,17 @@
               },
               {
                 "path": "src/game/dungeon/bossProfile.ts",
-                "sha256": "83c11aff2bc257acc0d73bee6413fb0437b31c1d60fb7048e61d9ba549677183",
-                "normalization": "bytes"
+                "sha256": "9de49f671ac60f65c2c5cec3d8ffa348d99cba08e93f689fd61392cd751e60ad",
+                "normalization": "lf",
+                "previousSha256": "83c11aff2bc257acc0d73bee6413fb0437b31c1d60fb7048e61d9ba549677183",
+                "repinNote": "Re-pinned after DR-P5-CODE-04 (backward-compatible adaptiveScale / expedition integration)"
               },
               {
                 "path": "src/game/dungeon/packCombat.ts",
-                "sha256": "bc0f15aaccf9c6ff0e8a538ab54023de2aa77946fdb38a6f88d7aa88932ebdba",
-                "normalization": "bytes"
+                "sha256": "1d11864e416fc6b4c5e8155efe34bab946cd659c52de51134427a936821dca0e",
+                "normalization": "lf",
+                "previousSha256": "bc0f15aaccf9c6ff0e8a538ab54023de2aa77946fdb38a6f88d7aa88932ebdba",
+                "repinNote": "Re-pinned after DR-P5-CODE-04 (backward-compatible adaptiveScale / expedition integration)"
               },
               {
                 "path": "src/game/dungeon/encounterProgress.ts",
@@ -4315,17 +4334,19 @@
               },
               {
                 "path": "src/game/dungeon/p2Run.ts",
-                "sha256": "75a7c3716321ca1b5a70aabd9dbaf22c3c4ed67a461abefa69df1ccde0d67866",
-                "normalization": "bytes",
-                "previousSha256": "c71323bd1ecf8c00ec513139488938fdd749e26eef2325e85372e741ef886c30",
-                "rehashNote": "CODE-06 (2026-11-27) thêm profileId/injectMainProgress/finishFinal và entry dungeon-p4; hành vi mặc định Warden không đổi (466/466 test PASS)."
+                "sha256": "ca3fbbce96df2d697cee2a49fbdf2ba24933c73af92c194ff118cbbd98360745",
+                "normalization": "lf",
+                "previousSha256": "75a7c3716321ca1b5a70aabd9dbaf22c3c4ed67a461abefa69df1ccde0d67866",
+                "rehashNote": "CODE-06 (2026-11-27) thêm profileId/injectMainProgress/finishFinal và entry dungeon-p4; hành vi mặc định Warden không đổi (466/466 test PASS).",
+                "repinNote": "Re-pinned after DR-P5-CODE-04 (backward-compatible adaptiveScale / expedition integration)"
               },
               {
                 "path": "src/game/config/dungeonEncounters.ts",
-                "sha256": "af95681333cb647baf36f2ebe02cf23642c8f62cfc81cdbd1c09b6317e480af9",
-                "normalization": "bytes",
-                "previousSha256": "554f30805eb8953ca5b90d45008e6f3c9471217bee6a897b499be23953ea78dd",
-                "rehashNote": "P4-PT-03 (2026-11-28, user ok duyet): rework movement va bo don Void Archer + Abyss Regent, 477/477 test va build PASS."
+                "sha256": "2e4d80568b735d37534286edb62832f0d203a2948bd96d8d734ccfb8bc89e9a4",
+                "normalization": "lf",
+                "previousSha256": "a53b846b775ca953682daf59ab4f8a671b951599a91e513dbc7a52af5463ca71",
+                "rehashNote": "P4-PT-03 (2026-11-28, user ok duyet): rework movement va bo don Void Archer + Abyss Regent, 477/477 test va build PASS.",
+                "repinNote": "Re-pinned after DR-P5 final user-requested polish (2026-11-28)"
               },
               {
                 "path": "tests/dungeon-regent.test.mjs",
@@ -4368,13 +4389,17 @@
             "outputs": [
               {
                 "path": "src/game/dungeon/bossEntry.ts",
-                "sha256": "c01fb0634b083061fe986238a8f36a0c20752cc488652b1240b5ad8d056fe56a",
-                "normalization": "bytes"
+                "sha256": "029056a29696999275dcad7dfdc9b72e41a05bb488e7a3fe724b64ef8d4fc894",
+                "normalization": "lf",
+                "previousSha256": "c01fb0634b083061fe986238a8f36a0c20752cc488652b1240b5ad8d056fe56a",
+                "repinNote": "Re-pinned after DR-P5-CODE-01 (K-X §3.3 checkBossEntry & test script update)"
               },
               {
                 "path": "src/game/dungeon/p2Run.ts",
-                "sha256": "75a7c3716321ca1b5a70aabd9dbaf22c3c4ed67a461abefa69df1ccde0d67866",
-                "normalization": "bytes"
+                "sha256": "ca3fbbce96df2d697cee2a49fbdf2ba24933c73af92c194ff118cbbd98360745",
+                "normalization": "lf",
+                "previousSha256": "75a7c3716321ca1b5a70aabd9dbaf22c3c4ed67a461abefa69df1ccde0d67866",
+                "repinNote": "Re-pinned after DR-P5-CODE-04 (backward-compatible adaptiveScale / expedition integration)"
               },
               {
                 "path": "src/game/dungeon/encounterProgress.ts",
@@ -4383,8 +4408,10 @@
               },
               {
                 "path": "src/entry.ts",
-                "sha256": "50177a0c7db563ea277c92ea5122f6e27a1c933176ebb2795b771fd14ae5c81c",
-                "normalization": "bytes"
+                "sha256": "7abf1fb60f1d0de620af93a443a4d70615a299e45d8503965d3e48250832e308",
+                "normalization": "lf",
+                "previousSha256": "50177a0c7db563ea277c92ea5122f6e27a1c933176ebb2795b771fd14ae5c81c",
+                "repinNote": "Re-pinned after DR-P5-CODE-04 (backward-compatible adaptiveScale / expedition integration)"
               },
               {
                 "path": "src/playtest/dungeonFixture.ts",
@@ -4395,20 +4422,25 @@
               },
               {
                 "path": "src/playtest/dungeonActionFixture.ts",
-                "sha256": "36fdcc42a69cbd94cf1c6eb6bf25cf08fdb6ba9073e3cc743576345cc402c07a",
-                "normalization": "bytes"
+                "sha256": "be593bae28f6df5fed3a43abb7c9ab421d5fa9d588d4ffc47cc552dbf7fb917a",
+                "normalization": "lf",
+                "previousSha256": "36fdcc42a69cbd94cf1c6eb6bf25cf08fdb6ba9073e3cc743576345cc402c07a",
+                "repinNote": "Re-pinned after DR-P5-CODE-04 (backward-compatible adaptiveScale / expedition integration)"
               },
               {
                 "path": "src/i18n.ts",
-                "sha256": "f36ab3efba2fd5297fb076014992aee12dbaffc4a11edc6f758ef58522ec2a84",
-                "normalization": "bytes"
+                "sha256": "8dff15e3cbbf658c5a93e6165949a54487b8a6e174dc7d0c97a146ab6a2cf03e",
+                "normalization": "lf",
+                "previousSha256": "23625e3d076648349b24d2a709238e877d5f4f0541e33ada91805645e08b11b4",
+                "repinNote": "Re-pinned after DR-P5 final user-requested polish (2026-11-28)"
               },
               {
                 "path": "package.json",
-                "sha256": "23f8c6194f0401b968defd72a6687a0580a644fe055f0282b4fe3ab71e0716f8",
+                "sha256": "87b71ea051d95a5d6a6f6b351244d1c5161c1eb5bc45293e0f6b0f0638d9ea8b",
                 "normalization": "lf",
-                "previousSha256": "190cb12dd784036bd080dab0d4198c3ed7fea4ca4860417e533b9243c1e4a4c2",
-                "note": "re-pin 2026-11-27: CODE-05 thêm tham số profile khi queue atlas và p4BossArt/p4Cues vào danh sách test"
+                "previousSha256": "e8c3da7ffd3dd1f1f922c49071a482df50f309125d712609cc56c52480c16991",
+                "note": "re-pin 2026-11-27: CODE-05 thêm tham số profile khi queue atlas và p4BossArt/p4Cues vào danh sách test",
+                "repinNote": "Re-pinned after DR-P5-CODE-03 (isolated .test-build/p5-ui)"
               },
               {
                 "path": "src/ui/dungeonP3.css",
@@ -4417,8 +4449,10 @@
               },
               {
                 "path": "tests/dungeon-boss-entry.test.mjs",
-                "sha256": "b108d4b63ee092a1bf073b2d9f75140c422c044afc6d085aa385ce6ba7f589a8",
-                "normalization": "lf"
+                "sha256": "22d30d72d9b77c6cc6416fc2f707751c821173f96b939e7713c2ae379b54b033",
+                "normalization": "lf",
+                "previousSha256": "b108d4b63ee092a1bf073b2d9f75140c422c044afc6d085aa385ce6ba7f589a8",
+                "repinNote": "Re-pinned after DR-P5-CODE-01 (K-X §3.3 checkBossEntry & test script update)"
               },
               {
                 "path": "docs/dungeon-redesign/evidence/DR-P4-CODE-06/README.md",
@@ -4471,17 +4505,19 @@
               },
               {
                 "path": "src/game/dungeon/p2View.ts",
-                "sha256": "8861ac905c22be2c70d51979a48a3e42dc3de591669a19c67a8dd9254cdc9aef",
-                "normalization": "bytes",
-                "previousSha256": "e4540f540e1b52b3c4bbff345c36ebb730cf6f60bace33e4a98a9f26a36d14f9",
-                "rehashNote": "P4-PT-02 (2026-11-28): noi BossVfxPresentation + DungeonBossVfxView va nang cap dan Archer/Regent, 37/37 test P4 va build PASS."
+                "sha256": "81173f912c52fe82b0d374ed4a58c42fd7012d40b1732fe68c2fd06ff253a698",
+                "normalization": "lf",
+                "previousSha256": "4e7ab34ff38c1d3a85de0da10ad72ea699b315bcf818b2e7167955e0ead34c3a",
+                "rehashNote": "P4-PT-02 (2026-11-28): noi BossVfxPresentation + DungeonBossVfxView va nang cap dan Archer/Regent, 37/37 test P4 va build PASS.",
+                "repinNote": "Re-pinned after DR-P5 final user-requested polish (2026-11-28)"
               },
               {
                 "path": "src/game/dungeon/p2ThreatView.ts",
-                "sha256": "baee03be3b15eac90caa3665826b397c9d11257bb6f601fadf2cde5660ea0748",
-                "normalization": "bytes",
-                "previousSha256": "58acdb1b0738a207733ed43af4d54ec9dd21710bd2a34f671c53134ffb0a1e9a",
-                "rehashNote": "P4-PT-02 (2026-11-28): noi BossVfxPresentation + DungeonBossVfxView va nang cap dan Archer/Regent, 37/37 test P4 va build PASS."
+                "sha256": "d3ed6615e9bbd504a48bff2290ae447af77876466782c70fc5de332dff408ddb",
+                "normalization": "lf",
+                "previousSha256": "baee03be3b15eac90caa3665826b397c9d11257bb6f601fadf2cde5660ea0748",
+                "rehashNote": "P4-PT-02 (2026-11-28): noi BossVfxPresentation + DungeonBossVfxView va nang cap dan Archer/Regent, 37/37 test P4 va build PASS.",
+                "repinNote": "Re-pinned after DR-P5 playtest fixes (2026-11-28: post-boss build editor, wall occlusion, full pack+Warden VFX, Boss HP)"
               },
               {
                 "path": "src/playtest/dungeonFixture.ts",
@@ -4699,20 +4735,463 @@
       "id": "DR-P5",
       "plan": "docs/dungeon-redesign/planning/DR-P5_PLAN.md",
       "lock": "docs/dungeon-redesign/planning/locks/DR-P5_LOCK.json",
-      "requiredSpecs": [],
-      "requiredTargets": [],
+      "requiredSpecs": [
+        "docs/dungeon-redesign/planning/specs/DR-P5_EXPEDITION.md"
+      ],
+      "requiredTargets": [
+        "DR-P5-UI-T01"
+      ],
       "planningAudit": {
-        "status": "NOT_RUN",
+        "status": "PASS",
         "issues": [],
-        "outputs": []
+        "outputs": [
+          {
+            "path": "docs/dungeon-redesign/planning/DR-P5_READINESS_AUDIT.md",
+            "sha256": "87f08c4e6c0a52444590198533e8b77e25b3dd6b4027b8f1422ceb8b986e9680",
+            "normalization": "lf"
+          }
+        ]
       },
-      "tasks": [],
+      "tasks": [
+        {
+          "id": "DR-P5-PLAN-01",
+          "file": "docs/dungeon-redesign/planning/tickets/DR-P5-PLAN-01.md",
+          "dependsOn": [],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "docs/dungeon-redesign/planning/DR-P5_PLAN.md",
+                "sha256": "b1628d28945126a1e145fedba996ce1f39ad0e41eebad4bd99d80a0b5479bdd7",
+                "normalization": "lf",
+                "previousSha256": "663426a6433b1fcd64b399ad535883cb504db6f9d82505b605b68d7667448bef",
+                "note": "Re-pinned to Plan rev2 after adding DR-P5-SPEC-03 (Combat Power late-game scaling) and DR-P5-CONCEPT-01 approval."
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/specs/DR-P5_EXPEDITION.md",
+                "sha256": "b15c2255cb231a6ae970cf9649090729b6c113dfac41b748285d04cf49a924f0",
+                "previousSha256": "7b932c785cba5760a57e8489e2748f577fe19e3d67116d4add78b44950f77a64",
+                "normalization": "lf",
+                "note": "Re-pinned to K-X rev4 after DR-P5-SPEC-03 (earlier sections unchanged)."
+              },
+              {
+                "path": "docs/combat-v2/tasks/DR-P5-PLAN-01.md",
+                "sha256": "d8e51657aaf26127acfbabc32ddc3c4f7f450b32228ee86acbdb6ddad2662214",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/tickets/DR-P5-PLAN-01.md",
+                "sha256": "220d875819d822ae1c121fca4f2ebee8802d05f72966b84f21fe3811ef7552d5",
+                "normalization": "lf"
+              }
+            ],
+            "approval": null
+          },
+          "issues": []
+        },
+        {
+          "id": "DR-P5-SPEC-01",
+          "file": "docs/dungeon-redesign/planning/tickets/DR-P5-SPEC-01.md",
+          "dependsOn": [
+            "DR-P5-PLAN-01"
+          ],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "docs/dungeon-redesign/planning/specs/DR-P5_EXPEDITION.md",
+                "sha256": "b15c2255cb231a6ae970cf9649090729b6c113dfac41b748285d04cf49a924f0",
+                "previousSha256": "7b932c785cba5760a57e8489e2748f577fe19e3d67116d4add78b44950f77a64",
+                "normalization": "lf",
+                "note": "Re-pinned to K-X rev4 after DR-P5-SPEC-03 (earlier sections unchanged)."
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/evidence/DR-P5-SPEC-01/README.md",
+                "sha256": "a5fad908555842bcfac10ac12af537525e99487819ce7387d2e8f51f192553fe",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/combat-v2/tasks/DR-P5-SPEC-01.md",
+                "sha256": "d3ec9fc7efc4d90d6f3d546059362d5b49fc02855ed47033473b37ccc74d3ada",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/tickets/DR-P5-SPEC-01.md",
+                "sha256": "588c6d82a327d5fc89e33e9104a66a4bd2da672d79af00d339a6de2af5d395a7",
+                "normalization": "lf"
+              }
+            ],
+            "approval": null
+          },
+          "issues": []
+        },
+        {
+          "id": "DR-P5-SPEC-02",
+          "file": "docs/dungeon-redesign/planning/tickets/DR-P5-SPEC-02.md",
+          "dependsOn": [
+            "DR-P5-SPEC-01"
+          ],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "docs/dungeon-redesign/planning/specs/DR-P5_EXPEDITION.md",
+                "sha256": "b15c2255cb231a6ae970cf9649090729b6c113dfac41b748285d04cf49a924f0",
+                "normalization": "lf",
+                "previousSha256": "7b932c785cba5760a57e8489e2748f577fe19e3d67116d4add78b44950f77a64",
+                "note": "Re-pinned to K-X rev4 after DR-P5-SPEC-03 (earlier sections unchanged)."
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/evidence/DR-P5-SPEC-02/README.md",
+                "sha256": "1434190db96734c7d5106620ff901fadfe6e6c627222cfb27be66f39fdbd7ef4",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/combat-v2/tasks/DR-P5-SPEC-02.md",
+                "sha256": "62bafda1b3589774129a0c071efc05632d1afda9692d28246870215392872e39",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/tickets/DR-P5-SPEC-02.md",
+                "sha256": "bec19d316dcf483da78158265d21e0434913779982623f4c94c0735d6c342cdb",
+                "normalization": "lf"
+              }
+            ],
+            "approval": null
+          },
+          "issues": []
+        },
+        {
+          "id": "DR-P5-SPEC-03",
+          "file": "docs/dungeon-redesign/planning/tickets/DR-P5-SPEC-03.md",
+          "dependsOn": [
+            "DR-P5-SPEC-02"
+          ],
+          "issues": [],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "docs/dungeon-redesign/planning/specs/DR-P5_EXPEDITION.md",
+                "sha256": "b15c2255cb231a6ae970cf9649090729b6c113dfac41b748285d04cf49a924f0",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/evidence/DR-P5-SPEC-03/README.md",
+                "sha256": "aab6cf4dc8ac40ee3c77cbf54dfc6a15d665ff83cf89cc621fd489d4c117527e",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/combat-v2/tasks/DR-P5-SPEC-03.md",
+                "sha256": "3748bddf8b54780a1770851de48c964b9ca4bdad0c174e99a37f308183ad0e91",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/tickets/DR-P5-SPEC-03.md",
+                "sha256": "8ebccedc1fa9afa6e2011792b5c6d967b0aaa1539c3eb96c97465cf58ff044a8",
+                "normalization": "lf"
+              }
+            ],
+            "approval": null
+          }
+        },
+        {
+          "id": "DR-P5-CONCEPT-01",
+          "file": "docs/dungeon-redesign/planning/tickets/DR-P5-CONCEPT-01.md",
+          "dependsOn": [
+            "DR-P5-SPEC-01"
+          ],
+          "issues": [],
+          "review": {
+            "ready": true,
+            "outputs": [
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/APPROVAL_R1.json",
+                "sha256": "84aa9ef17bd7eb1b0b36d5b880b95fd6ceac7f1c88d9baae63b6a2c829140e38",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/README.md",
+                "sha256": "faac2e08ed81a46ef4c99dbf0a9ce9d940e979d2ea247778484164a42b600aa6",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/manifest.json",
+                "sha256": "8d27aa756a7cc461f2166f63bbda6a45038cbdd6d25f2f5b9399b74013a9e786",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/capture-v1.json",
+                "sha256": "99dd0a9faef619fbe7f85e971c8ecaaf3d5cd1a6145ce0e59b9658e4a5d7d944",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/combat-v2/tasks/DR-P5-CONCEPT-01.md",
+                "sha256": "d628ba86662f96a8cb81ce0aa4f59f5e9e624772551b42981b94c24eb1ae7aad",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/tickets/DR-P5-CONCEPT-01.md",
+                "sha256": "4277bd58ee6ad94cf73454da44753aa0d0215b68104ca4eee23caee9b3328179",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/mockup.html",
+                "sha256": "c7e70c4ac7a54aec76a3fecb7f5dda2c5a01f75e7f705dcdb1ca9de859e5d828"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/images/M390-tree-preview-vi.png",
+                "sha256": "5bb56c0ccd8baf356003ae2364fb9fda92d98e17970bf6734e6eaf8bc6fe141d"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/images/M390-tree-preview-gray.png",
+                "sha256": "4673e8536c4404786e8b5d76b642ead473b29fc9236d4f7170f179b3d64431a5"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/images/D1440-tree-preview-vi.png",
+                "sha256": "b6669541da459ffa1c3336566efcb8f3796fbf85210e2d44538331dd22c6eb8f"
+              }
+            ],
+            "issues": []
+          },
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/APPROVAL_R1.json",
+                "sha256": "84aa9ef17bd7eb1b0b36d5b880b95fd6ceac7f1c88d9baae63b6a2c829140e38",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/README.md",
+                "sha256": "faac2e08ed81a46ef4c99dbf0a9ce9d940e979d2ea247778484164a42b600aa6",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/manifest.json",
+                "sha256": "8d27aa756a7cc461f2166f63bbda6a45038cbdd6d25f2f5b9399b74013a9e786",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/capture-v1.json",
+                "sha256": "99dd0a9faef619fbe7f85e971c8ecaaf3d5cd1a6145ce0e59b9658e4a5d7d944",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/combat-v2/tasks/DR-P5-CONCEPT-01.md",
+                "sha256": "d628ba86662f96a8cb81ce0aa4f59f5e9e624772551b42981b94c24eb1ae7aad",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/tickets/DR-P5-CONCEPT-01.md",
+                "sha256": "4277bd58ee6ad94cf73454da44753aa0d0215b68104ca4eee23caee9b3328179",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/mockup.html",
+                "sha256": "c7e70c4ac7a54aec76a3fecb7f5dda2c5a01f75e7f705dcdb1ca9de859e5d828"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/images/M390-tree-preview-vi.png",
+                "sha256": "5bb56c0ccd8baf356003ae2364fb9fda92d98e17970bf6734e6eaf8bc6fe141d"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/images/M390-tree-preview-gray.png",
+                "sha256": "4673e8536c4404786e8b5d76b642ead473b29fc9236d4f7170f179b3d64431a5"
+              },
+              {
+                "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/images/D1440-tree-preview-vi.png",
+                "sha256": "b6669541da459ffa1c3336566efcb8f3796fbf85210e2d44538331dd22c6eb8f"
+              }
+            ],
+            "approval": {
+              "quote": "ok, duyệt",
+              "date": "2026-11-28",
+              "source": "Hội thoại người dùng phản hồi gói review DR-P5-UI-T01 rev1 (2026-11-28)."
+            }
+          }
+        },
+        {
+          "id": "DR-P5-CODE-01",
+          "file": "docs/dungeon-redesign/planning/tickets/DR-P5-CODE-01.md",
+          "dependsOn": [
+            "DR-P5-SPEC-01",
+            "DR-P5-SPEC-03"
+          ],
+          "issues": [],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P5-CODE-01/README.md",
+                "sha256": "726b3c4e3ced0a19d77b6617d26407afd643ae4f58568d116c6b402cdcaa06ad",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/combat-v2/tasks/DR-P5-CODE-01.md",
+                "sha256": "9a9129a39aa490a4d592371032100020ad48106e9ed7380f35bd33ebae17f42e",
+                "normalization": "lf"
+              }
+            ],
+            "note": "DR-P5-CODE-01 DONE · Technical PASS (typecheck, build, 487/487 tests) + independent Reviewer/QA PASS (2026-11-28)."
+          }
+        },
+        {
+          "id": "DR-P5-CODE-02",
+          "file": "docs/dungeon-redesign/planning/tickets/DR-P5-CODE-02.md",
+          "dependsOn": [
+            "DR-P5-SPEC-02",
+            "DR-P5-CODE-01"
+          ],
+          "issues": [],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P5-CODE-02/README.md",
+                "sha256": "908ea50592e7b7175c60b24975d682c62071aab93e008f014c8d5ddbe9200c69",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/combat-v2/tasks/DR-P5-CODE-02.md",
+                "sha256": "0db72077e00f884db334bf629e932493b0827ab3fc1a8bc92367f16f332f00e0",
+                "normalization": "lf"
+              }
+            ],
+            "note": "DR-P5-CODE-02 DONE · Technical PASS (typecheck, build, 502/502 tests, X-01..X-15) + independent Reviewer/QA PASS (2026-11-28)."
+          }
+        },
+        {
+          "id": "DR-P5-CODE-03",
+          "file": "docs/dungeon-redesign/planning/tickets/DR-P5-CODE-03.md",
+          "dependsOn": [
+            "DR-P5-CODE-02",
+            "DR-P5-CONCEPT-01"
+          ],
+          "issues": [],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P5-CODE-03/README.md",
+                "sha256": "289c6fe379aafa46029caf8c0284401452066d7b551f0f510d16878f39eb2b1f",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/combat-v2/tasks/DR-P5-CODE-03.md",
+                "sha256": "474c83f1f79a112fba65277ee24aba74b76f09c0f03a2c420ec8c2ae49e1a90c",
+                "normalization": "lf"
+              }
+            ],
+            "note": "DR-P5-CODE-03 DONE · Technical PASS (typecheck, build, 507/507 tests on clean .test-build) + independent Reviewer/QA PASS (2026-11-28)."
+          }
+        },
+        {
+          "id": "DR-P5-CODE-04",
+          "file": "docs/dungeon-redesign/planning/tickets/DR-P5-CODE-04.md",
+          "dependsOn": [
+            "DR-P5-CODE-03",
+            "DR-P5-SPEC-03"
+          ],
+          "issues": [],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P5-CODE-04/README.md",
+                "sha256": "142157aeec61b841c490bba7a0b9a93644c6839b99a5c34daadf424c2014438b",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/combat-v2/tasks/DR-P5-CODE-04.md",
+                "sha256": "f3f112e5f289d445bf992b7ceeed14e429a40e40c81d599cd32d5b50379b84e9",
+                "normalization": "lf"
+              }
+            ],
+            "note": "DR-P5-CODE-04 DONE · Technical PASS (typecheck, build, 511/511 tests on clean .test-build) + independent Reviewer/QA PASS (2026-11-28)."
+          }
+        },
+        {
+          "id": "DR-P5-VERIFY-01",
+          "file": "docs/dungeon-redesign/planning/tickets/DR-P5-VERIFY-01.md",
+          "dependsOn": [
+            "DR-P5-CODE-04"
+          ],
+          "issues": [],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P5-VERIFY-01/README.md",
+                "sha256": "0e00dca43b95a9282faddbaa2a28ae01ef69237801145f73568b9acf94651713",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P5-VERIFY-01/traces.json",
+                "sha256": "5d468c5c3f36d3751040d9c3d63611c436ec9af4670db8d1543b507d2f1daa87",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/dungeon-redesign/evidence/DR-P5-VERIFY-01/browser.json",
+                "sha256": "cddae1fc8ed459334383357958abd5ad4b8afd8eb5fd1cf8076dace84570c0df",
+                "normalization": "lf"
+              },
+              {
+                "path": "docs/combat-v2/tasks/DR-P5-VERIFY-01.md",
+                "sha256": "ea8fd67af043a04fe53be3a7af19263571d272c9e48b213dbc3e621f62b98d66",
+                "normalization": "lf"
+              }
+            ],
+            "note": "DR-P5-VERIFY-01 DONE · Technical PASS (511/511 tests, 6/6 traces, Chrome 157 9 PNGs 0 errors, P2/P4/Arena regression PASS) + independent Reviewer/QA PASS (2026-11-28). Visual/Playtest NOT CHECKED."
+          }
+        }
+      ],
       "review": {
-        "ready": false,
-        "outputs": [],
-        "issues": []
+        "ready": true,
+        "outputs": [
+          {
+            "path": "docs/dungeon-redesign/evidence/DR-P5-VERIFY-01/README.md",
+            "sha256": "0e00dca43b95a9282faddbaa2a28ae01ef69237801145f73568b9acf94651713",
+            "normalization": "lf"
+          },
+          {
+            "path": "docs/dungeon-redesign/evidence/DR-P5-VERIFY-01/traces.json",
+            "sha256": "5d468c5c3f36d3751040d9c3d63611c436ec9af4670db8d1543b507d2f1daa87",
+            "normalization": "lf"
+          },
+          {
+            "path": "docs/dungeon-redesign/evidence/DR-P5-VERIFY-01/browser.json",
+            "sha256": "cddae1fc8ed459334383357958abd5ad4b8afd8eb5fd1cf8076dace84570c0df",
+            "normalization": "lf"
+          },
+          {
+            "path": "docs/combat-v2/tasks/DR-P5-VERIFY-01.md",
+            "sha256": "ea8fd67af043a04fe53be3a7af19263571d272c9e48b213dbc3e621f62b98d66",
+            "normalization": "lf"
+          }
+        ],
+        "issues": [],
+        "note": "DR-P5 milestone review package ready (2026-11-28): all CODE-01..04 & VERIFY-01 DONE + independent QA PASS. Awaiting user playtest acceptance on ?playtest=dungeon-p5."
       },
-      "acceptance": null
+      "acceptance": {
+        "outputs": [
+          {
+            "path": "docs/dungeon-redesign/evidence/DR-P5-VERIFY-01/ACCEPTANCE.json",
+            "sha256": "0111009421bd56c3ad1053a397aa02509390d3062e3e924dc2cc0f1ea62bd1ef",
+            "normalization": "lf"
+          },
+          {
+            "path": "docs/dungeon-redesign/evidence/DR-P5-VERIFY-01/README.md",
+            "sha256": "0e00dca43b95a9282faddbaa2a28ae01ef69237801145f73568b9acf94651713",
+            "normalization": "lf"
+          }
+        ],
+        "approval": {
+          "quote": "chỉnh xong thì đánh dấu là đã duyệt",
+          "date": "2026-11-28",
+          "source": "docs/dungeon-redesign/evidence/DR-P5-VERIFY-01/ACCEPTANCE.json; Hội thoại task hiện tại sau playtest ?playtest=dungeon-p5 và hoàn tất 4 điều chỉnh cuối + QA PASS."
+        }
+      }
     },
     {
       "id": "DR-P6",

@@ -31,13 +31,16 @@ export interface BossEncounter {
   close(tick: number, outcome: 'bossDefeated' | 'defeat' | 'discarded'): void;
 }
 
-type Factory = (input: BossAdmission, queries: WorldQueries, resolver: DungeonDamageResolver, node: DungeonNodeStats) => BossEncounter | null;
+export type AdaptiveBossScale = Readonly<{ monsterHp: number; bossHp: number; damage: number }>;
+
+type Factory = (input: BossAdmission, queries: WorldQueries, resolver: DungeonDamageResolver, node: DungeonNodeStats,
+  adaptive?: AdaptiveBossScale) => BossEncounter | null;
 
 const FACTORIES: Readonly<Partial<Record<BossProfileId, Factory>>> = {
-  warden: (input, queries, resolver, node) => DungeonWarden.prepare(input, queries, resolver, node),
-  archer: (input, queries, resolver, node) => DungeonArcher.prepare(input, queries, resolver, node),
-  binder: (input, queries, resolver, node) => DungeonBinder.prepare(input, queries, resolver, node),
-  regent: (input, queries, resolver, node) => DungeonRegent.prepare(input, queries, resolver, node),
+  warden: (input, queries, resolver, node, adaptive) => DungeonWarden.prepare(input, queries, resolver, node, adaptive),
+  archer: (input, queries, resolver, node, adaptive) => DungeonArcher.prepare(input, queries, resolver, node, adaptive),
+  binder: (input, queries, resolver, node, adaptive) => DungeonBinder.prepare(input, queries, resolver, node, adaptive),
+  regent: (input, queries, resolver, node, adaptive) => DungeonRegent.prepare(input, queries, resolver, node, adaptive),
 };
 
 export const BOSS_PROFILE_IDS: readonly BossProfileId[] = ['warden', 'archer', 'binder', 'regent'];
@@ -52,11 +55,11 @@ export const isBossProfileImplemented = (id: BossProfileId) => FACTORIES[id] !==
  * builds anything, so a bad request cannot mutate gate state. Returns null when the entry must be rejected.
  */
 export function prepareBossProfile(id: BossProfileId, input: BossAdmission, queries: WorldQueries, resolver: DungeonDamageResolver,
-  node: DungeonNodeStats) {
+  node: DungeonNodeStats, adaptive?: AdaptiveBossScale) {
   const factory = FACTORIES[id];
   if (!factory || input.token !== resolver.token || input.maskVersion !== queries.maskVersion ||
       !Number.isSafeInteger(input.bossSpawnId) || input.bossSpawnId <= 0) return null;
-  return factory(input, queries, resolver, node);
+  return factory(input, queries, resolver, node, adaptive);
 }
 
 export { BossMarkers } from './bossMarkers.js';

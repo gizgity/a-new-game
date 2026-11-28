@@ -8,7 +8,7 @@ import { DungeonDamageResolver, type DungeonDamageActor, type DungeonKillEvent }
 import { DungeonFixtureRun } from '../game/dungeon/fixtureRun';
 import type { Point } from '../game/dungeon/geometry';
 import { DungeonMainAttacks, dungeonMainCues } from '../game/dungeon/mainAttacks';
-import { DungeonP2Run } from '../game/dungeon/p2Run';
+import { DungeonP2Run, type DungeonP2ExpeditionConfig } from '../game/dungeon/p2Run';
 import type { CommandHeader, WorldSession } from '../game/dungeon/session';
 import { DungeonSkillPresentation, groundSkillPreview, type DungeonSkillFrame } from '../game/dungeon/skillPresentation';
 import { P2SkillVfxPresentation } from '../game/dungeon/p2SkillVfx';
@@ -197,10 +197,10 @@ export function mountDungeonActionControls(root: HTMLElement, pause: () => void,
   }
   return {
     start(session: WorldSession, nextCommand: () => CommandHeader, rewardSeed: number, failBossClaim: boolean,
-      profileId: BossProfileId = 'warden') {
+      profileId: BossProfileId = 'warden', expedition?: DungeonP2ExpeditionConfig) {
       stop();
       if (useLiveCombat) {
-        run = live = new DungeonP2Run(session, nextCommand, rewardSeed, undefined, undefined, skillReview, reviewLoadout, profileId);
+        run = live = new DungeonP2Run(session, nextCommand, rewardSeed, undefined, undefined, skillReview, reviewLoadout, profileId, expedition);
         state = live.combat.actions;
         resolver = live.combat.resolver;
         refreshBuild();
@@ -333,6 +333,7 @@ export function mountDungeonActionControls(root: HTMLElement, pause: () => void,
     /** Drop held/buffered input and preview markers, e.g. around the Regent transform freeze. */
     flushInput() { input.flush(); clearMarkers(); },
     setPlaying(playing: boolean) { live?.setPlaying(playing); input.setPlaying(playing); clearMarkers(); },
+    setAuto(auto: boolean) { input.auto = auto; labels(); },
     stop,
     destroy() { stop(); input.destroy(); hud.destroy(); events.abort(); },
     inspect() {

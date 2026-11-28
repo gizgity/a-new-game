@@ -125,14 +125,14 @@ test('Warden admission validates the engaged mask, isolates both directions, and
   assert.deepEqual(player.point, layout.bossEntry);
   assert.deepEqual(entry.boss.point, layout.boss);
   assert.equal(entry.boss.phase, 'approach');
-  assert.equal(entry.boss.hp, 2400);
+  assert.equal(entry.boss.hp, WARDEN.hp);
   assert.equal(entry.snapshot.hp, 70);
   assert.equal(combat.resolver.wardFor(heroId).capacity, 14);
   assert.deepEqual(sim.auxiliary.snapshot(), { field: null, totem: null });
   const next = sim.step({ emissions: [sim.impact(5000, [entry.boss.bossSpawnId], 'dungeon')],
     protection: forever, slowFor: () => 0.9 });
   near(distance(entry.boss.point, next.boss.point), 1.6);
-  assert.equal(next.boss.hp, 2400);
+  assert.equal(next.boss.hp, WARDEN.hp);
   assert.deepEqual(next.batch.paths, []);
   const startingCast = entry.action.events.find(event => event.type === 'start')?.cast;
   assert.ok(startingCast);
@@ -203,7 +203,7 @@ test('Hook starts at commit, stops at the first contact or clipped wall, and rec
     if (!behind) sim.place(6, 0);
     const hook = sim.until(windup('hook'), { protection: forever });
     const { boss: { attack } } = hook;
-    assert.equal(attack.commitTick - attack.startTick, 51);
+    assert.equal(attack.commitTick - attack.startTick, WARDEN.patterns[2].windup);
     const side = aimAt(...sim.layout.gateEnds);
     const aimDistance = Math.min(2 * D, attack.shape.clippedLength / 2);
     const nearLane = along(attack.origin, attack.aim, aimDistance);
@@ -221,7 +221,7 @@ test('Hook starts at commit, stops at the first contact or clipped wall, and rec
     assert.equal(end.boss.phase, 'recovery');
     assert.equal(end.boss.phaseEnd - end.batch.tick, 42);
     if (!contact) assert.equal(end.batch.tick, attack.endTick);
-    if (!behind) assert.equal(end.batch.tick - attack.commitTick, 70);
+    if (!behind) assert.equal(end.batch.tick - attack.commitTick, 36);
     results.push({ ...cueVector(hook), endTick: end.batch.tick, endpoint: end.batch.paths[0].to, ended });
   }
   diagnostic(t, 'hook', { results });
@@ -251,11 +251,11 @@ test('Hook contacts at exact max range, gives wall ties precedence and uses poin
     const frame = { token: scenario, playing: true, queries: testQueries, actors: new Map([[player.id, player]]) };
     resolver.step({ ...frame, tick: 0, emissions: [hook] });
     let out;
-    for (let tick = 1; tick <= 70; tick++) {
+    for (let tick = 1; tick <= 36; tick++) {
       out = resolver.step({ ...frame, tick });
-      assert.equal(out.endings.length, Number(tick === 70));
+      assert.equal(out.endings.length, Number(tick === 36));
     }
-    assert.equal(out.endings[0].fraction, 1);
+    near(out.endings[0].fraction, 5 / 9);
     assert.equal(out.endings[0].reason, ({ range: 'hit', tie: 'wall', occluded: 'range' })[scenario]);
     assert.equal(player.hp, scenario === 'range' ? 86 : 100);
     results.push({ scenario, tick: out.tick, ...out.endings[0] });
@@ -315,7 +315,7 @@ test('Real A1 input hits the boss and legal D05 enlarges only the two area patte
   const slam = sim.until(windup('slam'), { protection: forever });
   near(slam.boss.attack.shape.radius, 2.5 * D * 1.035);
   const hook = sim.until(windup('hook'), { protection: forever });
-  assert.equal(hook.boss.attack.shape.range, 7 * D);
+  assert.equal(hook.boss.attack.shape.range, 8 * D);
   assert.equal(hook.boss.attack.shape.radius, 0.4 * D);
   diagnostic(t, 'realA1AndD05', { identity: modified.definition.identity, hit, sweep: cueVector(sweep), slam: cueVector(slam), hook: cueVector(hook) });
 });
@@ -329,9 +329,9 @@ test('Burst queues 75/50/25 once, protects the five-add cap, retries a missed pa
   const id = sweep.boss.bossSpawnId;
   sim.player.hp = 50;
   assert.equal(sim.step({ flask: true }).snapshot.charge, 60);
-  const burst = sim.step({ emissions: [sim.impact(1980, [id])] });
+  const burst = sim.step({ emissions: [sim.impact(WARDEN.hp * 0.825, [id])] });
   assert.deepEqual(burst.boss.queue, [75, 50, 25]);
-  assert.equal(burst.boss.hp, 420);
+  assert.equal(burst.boss.hp, WARDEN.hp * 0.175);
   const firstCue = sim.until(outcome => !!outcome.boss.cue, safe);
   const beforePause = sim.combat.bossSnapshot();
   assert.ok(sim.progress.setPlaying(false).ok);
@@ -370,7 +370,7 @@ test('Burst queues 75/50/25 once, protects the five-add cap, retries a missed pa
   const third = sim.until(outcome => outcome.boss.waveEvent?.outcome === 'spawned', safe);
   assert.ok(third.boss.waveEvent.tick - second.boss.waveEvent.tick >= 240);
   assert.deepEqual(third.boss.queue, []);
-  const clear = sim.step({ ...safe, emissions: [sim.impact(500, [id, third.boss.waveEvent.ids[0]])] });
+  const clear = sim.step({ ...safe, emissions: [sim.impact(WARDEN.hp, [id, third.boss.waveEvent.ids[0]])] });
   assert.equal(clear.snapshot.phase, 'bossDefeated');
   assert.equal(clear.boss.terminal.removedAdds.length, 4);
   assert.deepEqual(clear.boss.adds, []);
@@ -398,7 +398,7 @@ test('Earlier lethal contact cancels an uncommitted windup, but active and endpo
     let outcome;
     if (mode === 'early') {
       sim.until(atTick(attack.commitTick - 2));
-      sim.step({ emissions: [sim.volley(3000, sweep.boss.point)] });
+      sim.step({ emissions: [sim.volley(WARDEN.hp * 2, sweep.boss.point)] });
       outcome = sim.step();
       assert.equal(outcome.snapshot.phase, 'bossDefeated');
       assert.equal(outcome.snapshot.hp, 12);
@@ -406,12 +406,12 @@ test('Earlier lethal contact cancels an uncommitted windup, but active and endpo
       assert.deepEqual(bossHits(outcome), []);
     } else if (mode === 'endpoint') {
       sim.until(atTick(attack.commitTick - 1));
-      outcome = sim.step({ emissions: [sim.impact(3000, [bossSpawnId])] });
+      outcome = sim.step({ emissions: [sim.impact(WARDEN.hp * 2, [bossSpawnId])] });
       assert.ok(outcome.batch.hits.every(hit => hit.fraction === 1));
     } else {
       sim.player.point = along(attack.origin, attack.aim, attack.shape.radius + 1);
       sim.until(atTick(attack.commitTick - 1));
-      const launch = sim.step({ emissions: [sim.volley(3000, sweep.boss.point)] });
+      const launch = sim.step({ emissions: [sim.volley(WARDEN.hp * 2, sweep.boss.point)] });
       assert.equal(launch.boss.phase, 'active');
       assert.deepEqual(bossHits(launch), []);
       sim.place(6, 0);
@@ -447,7 +447,7 @@ test('Clear and live reset remove an in-flight hook, adds, queued waves, and aux
     sim.place(6, 0);
     const sweep = sim.until(windup('sweep'));
     const id = sweep.boss.bossSpawnId;
-    sim.step({ ...safe, emissions: [sim.impact(1980, [id])] });
+    sim.step({ ...safe, emissions: [sim.impact(WARDEN.hp * 0.825, [id])] });
     const hook = sim.until(windup('hook'), safe);
     const launched = sim.until(atTick(hook.boss.attack.commitTick), safe);
     assert.equal(launched.batch.projectiles, 1);
@@ -459,7 +459,7 @@ test('Clear and live reset remove an in-flight hook, adds, queued waves, and aux
     let terminal;
     const frame = { token: launched.boss.token, playing: true, actors: new Map([[heroId, sim.player]]), queries: sim.queries };
     if (mode === 'clear') {
-      const end = sim.step({ ...safe, emissions: [sim.impact(500, [id])] });
+      const end = sim.step({ ...safe, emissions: [sim.impact(WARDEN.hp, [id])] });
       assert.equal(end.chargeEarned, 0);
       assert.equal(end.batch.kills.length, 1);
       terminal = end.boss;

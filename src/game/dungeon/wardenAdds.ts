@@ -22,9 +22,11 @@ export class WardenAdds {
   private readonly speed: number;
 
   constructor(binding: WorldSessionBinding, node: DungeonNodeStats, private readonly queries: WorldQueries,
-    private readonly nextCast: () => number) {
+    private readonly nextCast: () => number,
+    adaptive?: Readonly<{ monsterHp: number; damage: number }>) {
     const { depth, ascension } = binding.identity;
-    this.stats = scaleDungeonEnemy({ ...WARDEN.adds, kind: 'monster' }, depth, ascension, node);
+    this.stats = scaleDungeonEnemy({ ...WARDEN.adds, kind: 'monster' }, depth, ascension, node, undefined,
+      adaptive ? { hp: adaptive.monsterHp, damage: adaptive.damage } : undefined);
     this.area = node.monsterAreaScale;
     this.range = roleAttackRange('grunt', this.area);
     this.speed = DUNGEON_ROLES.grunt.speed * node.monsterMoveScale;

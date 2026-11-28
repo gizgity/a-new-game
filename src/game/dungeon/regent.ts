@@ -42,13 +42,14 @@ const recoveryOf = (key: RegentKey, doubleStep?: number) =>
   key === 'slam' && doubleStep === 2 ? REGENT.slam.doubleRecovery : REGENT[key].recovery;
 
 export class DungeonRegent {
-  static prepare(input: WardenEntry, queries: WorldQueries, resolver: DungeonDamageResolver, node: DungeonNodeStats) {
+  static prepare(input: WardenEntry, queries: WorldQueries, resolver: DungeonDamageResolver, node: DungeonNodeStats,
+    adaptive?: Readonly<{ monsterHp: number; bossHp: number; damage: number }>) {
     if (input.token !== resolver.token || input.maskVersion !== queries.maskVersion ||
         !Number.isSafeInteger(input.bossSpawnId) || input.bossSpawnId <= 0) return null;
     const engaged = new WorldQueries(queries.grid, input.layout);
     engaged.setGate('engaged');
     const pads = registerWardenPads(input.layout, engaged);
-    return pads && new DungeonRegent(input, pads, queries, resolver, node);
+    return pads && new DungeonRegent(input, pads, queries, resolver, node, adaptive);
   }
 
   readonly actor: Boss;
@@ -75,16 +76,20 @@ export class DungeonRegent {
   private nextSearch = 0;
   private terminal: { outcome: EncounterEnd; tick: number; removedAdds: readonly number[] } | null = null;
 
+  private readonly bossAdaptive: Readonly<{ hp: number; damage: number }> | undefined;
+
   private constructor(private readonly input: WardenEntry, pads: readonly WardenPad[],
-    private readonly queries: WorldQueries, private readonly resolver: DungeonDamageResolver, private readonly node: DungeonNodeStats) {
+    private readonly queries: WorldQueries, private readonly resolver: DungeonDamageResolver, private readonly node: DungeonNodeStats,
+    adaptive?: Readonly<{ monsterHp: number; bossHp: number; damage: number }>) {
     const { identity: { depth, ascension }, bossSpawnId, tick, layout } = input;
-    const { hp } = scaleDungeonEnemy({ hp: REGENT.hp, damage: 0, kind: 'final' }, depth, ascension, node);
+    this.bossAdaptive = adaptive ? { hp: adaptive.bossHp, damage: adaptive.damage } : undefined;
+    const { hp } = scaleDungeonEnemy({ hp: REGENT.hp, damage: 0, kind: 'final' }, depth, ascension, node, undefined, this.bossAdaptive);
     this.actor = { id: bossSpawnId, role: 'boss', side: 'enemy', zone: 'boss', radius: REGENT.radius, point: { ...layout.boss }, hp, maxHP: hp };
     this.hpBefore = hp;
     this.phaseStart = tick;
     this.phaseEnd = tick + 1;
     this.facing = aimAt(layout.boss, layout.bossEntry);
-    this.waves = new BossWaves(input, bossSpawnId, node, queries, resolver.nextCast, pads, this.actor);
+    this.waves = new BossWaves(input, bossSpawnId, node, queries, resolver.nextCast, pads, this.actor, adaptive);
   }
 
   get actors(): readonly DungeonDamageActor[] { return [this.actor, ...this.waves.adds.actors.values()]; }
@@ -151,7 +156,8 @@ export class DungeonRegent {
     const attack = this.attack;
     if (!attack || this.phase !== 'windup' && this.phase !== 'active' || this.actor.hp <= 0) return emissions;
     const { depth, ascension } = this.input.identity;
-    const damageOf = (base: number) => scaleDungeonEnemy({ hp: REGENT.hp, damage: base, kind: 'final' }, depth, ascension, this.node).damage;
+    const damageOf = (base: number) => scaleDungeonEnemy({ hp: REGENT.hp, damage: base, kind: 'final' }, depth, ascension,
+      this.node, undefined, this.bossAdaptive).damage;
     if (attack.volley) {
       const { count, speed, radius, range, halfAngle, damage, direction, secondAt, secondCount, secondHalfAngle } = attack.volley;
       if (tick === attack.commitTick && this.phase === 'windup') {

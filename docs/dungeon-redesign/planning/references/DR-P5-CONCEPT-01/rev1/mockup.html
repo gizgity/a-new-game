@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>DR-P5-UI-T01 rev1 — Concept Mockup (CURSEBREAK Expedition UI)</title>
+<style>
+  :root {
+    --bg: #0e0b12;
+    --bg-deep: #08060b;
+    --sheet: #201922;
+    --sheet-2: #1a141d;
+    --card: #1e171e;
+    --text: #fff0d7;
+    --muted: #d5c2b8;
+    --gilt: #dcb377;
+    --gilt-bright: #f4d398;
+    --rule: #796049;
+    --rule-hi: #937346;
+    --top-bar: #d7a663;
+    --primary: #81333c;
+    --primary-rim: #cea472;
+    --mint: #9dffe2;
+    --mint-bg: #122825;
+    --mint-rule: #46a88f;
+    --coral: #ff8578;
+    --coral-bg: #2c161c;
+    --coral-rule: #c4565c;
+    --amber: #ffe599;
+    --amber-bg: #2e2314;
+    --amber-rule: #d7a663;
+    --violet: #c399ff;
+    --pad-x: max(10px, env(safe-area-inset-left));
+    --pad-r: max(10px, env(safe-area-inset-right));
+    --pad-t: max(10px, env(safe-area-inset-top));
+    --pad-b: max(10px, env(safe-area-inset-bottom));
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; min-height: 100%;
+    background:
+      radial-gradient(circle at 20% 10%, #24192b88 0%, transparent 48%),
+      radial-gradient(circle at 84% 85%, #2a181e66 0%, transparent 45%),
+      linear-gradient(135deg, #0d0a12 0%, #15111c 50%, #0b0910 100%);
+    color: var(--text);
+    font: 14px/1.35 system-ui, -apple-system, Segoe UI, sans-serif;
+    font-variant-numeric: tabular-nums;
+    overflow-x: hidden;
+  }
+  html.is-gray { filter: grayscale(1); }
+
+  /* Concept watermark badge (outside production UI, in-flow at bottom so it never overlaps content) */
+  .concept-ribbon {
+    margin: 10px auto 4px; width: fit-content; max-width: calc(100% - 16px);
+    padding: 3px 8px; font-size: 10px; font-weight: 700; letter-spacing: .04em;
+    background: #08060bd9; color: var(--gilt); border: 1px solid var(--rule);
+    text-align: center;
+  }
+  .demo-nav {
+    position: sticky; top: 0; z-index: 80; display: flex; flex-wrap: wrap; gap: 4px; align-items: center;
+    padding: 6px 10px; background: #09070df0; border-bottom: 1px solid var(--rule);
+  }
+  .demo-nav button {
+    min-height: 32px; padding: 4px 8px; font-size: 12px; border: 1px solid var(--rule);
+    background: #1d1620; color: var(--text); cursor: pointer;
+  }
+  .demo-nav button[aria-current="true"] { background: #3b242c; border-color: var(--gilt); color: var(--gilt-bright); }
+  body.bare .demo-nav { display: none; }
+
+  /* Base controls: strict >= 44 CSS px touch targets */
+  .p5-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px; min-width: 44px; padding: 8px 14px;
+    border: 1px solid var(--rule); background: #251d27; color: var(--text);
+    font: 600 14px/1.15 system-ui, sans-serif; cursor: pointer; text-align: center;
+  }
+  .p5-btn:focus-visible { outline: 0; box-shadow: inset 0 0 0 3px var(--mint); }
+  .p5-btn.primary {
+    border: 0; background: var(--primary); color: #ffeed0; font-weight: 700;
+    clip-path: polygon(7px 0, 100% 0, calc(100% - 3px) 50%, 100% 100%, 0 100%, 3px 50%);
+    box-shadow: inset 0 2px var(--primary-rim);
+  }
+  .p5-btn.danger {
+    border: 1px solid var(--coral-rule); background: #4a1c24; color: #ffe7e3; font-weight: 700;
+  }
+  .p5-btn.ghost {
+    background: #19131c; border-color: var(--rule); color: var(--muted);
+  }
+  .p5-btn[disabled] {
+    opacity: .52; cursor: not-allowed;
+  }
+
+  .p5-shell {
+    width: 100%; min-height: 100dvh;
+    padding: var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-x);
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .p5-sheet {
+    width: min(1180px, 100%); background: var(--sheet);
+    border: 1px solid var(--rule-hi); border-top: 3px solid var(--top-bar);
+    box-shadow: 0 14px 40px #030207aa;
+    padding: 12px; display: grid; gap: 10px; min-width: 0;
+  }
+  .p5-sheet.narrow { width: min(680px, 100%); }
+  .p5-sheet.modal-box { width: min(500px, 100%); margin: auto 0; }
+
+  .p5-header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    padding-bottom: 8px; border-bottom: 2px solid var(--rule-hi);
+  }
+  .p5-header h1, .p5-header h2 {
+    margin: 0; font: 700 clamp(19px, 3vw, 28px)/1.1 "Times New Roman", Georgia, serif; color: #fff1d8;
+    text-shadow: 0 2px #140a10;
+  }
+  .p5-sub { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+  .p5-header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+  .p5-pill {
+    display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px;
+    background: #17121b; border: 1px solid var(--rule); font-size: 12px; font-weight: 700;
+    color: var(--gilt-bright); white-space: nowrap;
+  }
+  .p5-pill.mint { border-color: var(--mint-rule); color: var(--mint); background: var(--mint-bg); }
+  .p5-pill.amber { border-color: var(--amber-rule); color: var(--amber); background: var(--amber-bg); }
+  .p5-pill.coral { border-color: var(--coral-rule); color: var(--coral); background: var(--coral-bg); }
+
+  /* Modifier chip — NO decorative icons (R11) */
+  .mod-list { display: grid; gap: 6px; min-width: 0; }
+  .mod-chip {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+    padding: 7px 9px; font-size: 13px; border: 1px solid var(--rule); background: var(--card);
+    border-left-width: 4px; min-width: 0;
+  }
+  .mod-chip.buff { border-left-color: var(--mint-rule); background: var(--mint-bg); }
+  .mod-chip.debuff { border-left-color: var(--coral-rule); background: var(--coral-bg); border-style: solid solid solid double; }
+  .mod-chip.capped { border-color: var(--amber-rule); border-left-width: 4px; background: var(--amber-bg); }
+  .mod-chip .mod-name { font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+  .mod-chip .mod-val { font-weight: 700; white-space: nowrap; flex: none; }
+  .mod-chip.buff .mod-val { color: var(--mint); }
+  .mod-chip.debuff .mod-val { color: var(--coral); }
+  .mod-chip.capped .mod-val { color: var(--amber); }
+  .mod-tag {
+    display: inline-block; padding: 1px 5px; margin-right: 5px; font-size: 10px; font-weight: 800;
+    letter-spacing: .04em; border: 1px solid currentColor; vertical-align: middle;
+  }
+  .mod-chip.buff .mod-tag { color: var(--mint); }
+  .mod-chip.debuff .mod-tag { color: var(--coral); }
+  .mod-chip.capped .mod-tag { color: var(--amber); }
+
+  /* TREE LAYOUT */
+  .tree-workspace {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0;
+  }
+  @media (min-width: 820px) {
+    .tree-workspace.has-preview { grid-template-columns: minmax(0, 1.35fr) minmax(300px, .95fr); align-items: start; }
+  }
+  .tree-stage {
+    position: relative; background: #141019; border: 1px solid var(--rule);
+    padding: 10px 8px; overflow-x: hidden;
+  }
+  .tree-legend {
+    display: flex; flex-wrap: wrap; gap: 6px 10px; padding-bottom: 8px; margin-bottom: 8px;
+    border-bottom: 1px solid #3c2f34; font-size: 11px; color: var(--muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+  .legend-swatch { width: 12px; height: 12px; border: 2px solid var(--rule); display: inline-block; }
+  .legend-swatch.cleared { background: #1b2b27; border-color: var(--mint-rule); }
+  .legend-swatch.available { background: #2d2130; border-color: var(--amber); }
+  .legend-swatch.locked { background: #131016; border-color: #4b4046; border-style: dashed; }
+  .legend-swatch.final { background: #381824; border-color: var(--gilt); }
+
+  .tree-canvas {
+    position: relative; width: 100%; max-width: 560px; margin: 0 auto;
+    padding: 4px 0;
+  }
+  .tree-svg {
+    position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;
+  }
+  .tree-rows {
+    position: relative; z-index: 2; display: grid; gap: 12px;
+  }
+  .tree-row {
+    display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 6px;
+  }
+  .tier-label {
+    font-size: 11px; font-weight: 800; color: var(--gilt); text-align: right; padding-right: 2px;
+  }
+  .tier-nodes {
+    display: flex; justify-content: space-around; align-items: center; gap: 6px; min-width: 0;
+  }
+  .tree-node {
+    position: relative; min-width: 78px; max-width: 152px; flex: 1 1 0;
+    min-height: 48px; padding: 5px 6px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    background: #1c1620; border: 1.5px solid var(--rule); color: var(--text);
+    cursor: pointer; text-align: center;
+  }
+  .tree-node .n-boss { font: 700 12px/1.1 Georgia, serif; color: #fff1d8; }
+  .tree-node .n-meta { font-size: 10px; color: var(--muted); white-space: nowrap; }
+  .tree-node .n-state {
+    position: absolute; top: -7px; right: 4px; padding: 0 4px; font-size: 9px; font-weight: 800;
+    background: #141019; border: 1px solid var(--rule); color: var(--gilt);
+  }
+  .tree-node.cleared {
+    background: #162623; border-color: var(--mint-rule);
+  }
+  .tree-node.cleared .n-state { border-color: var(--mint-rule); color: var(--mint); }
+  .tree-node.available {
+    background: #2c2030; border: 2px solid var(--amber);
+    box-shadow: 0 0 0 2px #d7a66338;
+  }
+  .tree-node.available .n-state { border-color: var(--amber); color: var(--amber); }
+  .tree-node.selected {
+    background: #39222d; border: 2px solid var(--mint);
+    box-shadow: 0 0 0 3px #9dffe233;
+  }
+  .tree-node.locked {
+    background: #130f16; border: 1.5px dashed #473c42; opacity: .52;
+  }
+  .tree-node.locked .n-boss { text-decoration: line-through; color: #a7969e; }
+  .tree-node.final {
+    max-width: 220px; min-height: 54px; background: #301721; border: 2px solid var(--gilt);
+    box-shadow: inset 0 0 0 1px #81333c;
+  }
+
+  /* Preview drawer/panel */
+  .preview-card {
+    background: #1b151e; border: 1px solid var(--rule-hi); border-top: 3px solid var(--mint-rule);
+    padding: 10px; display: grid; gap: 9px; min-width: 0;
+  }
+  .preview-card h3 {
+    margin: 0; font: 700 17px/1.15 "Times New Roman", Georgia, serif; color: #fff1d8;
+  }
+  .preview-sec-title {
+    margin: 0; font-size: 11px; font-weight: 800; letter-spacing: .05em;
+    text-transform: uppercase; color: var(--gilt);
+  }
+  .cap-banner {
+    padding: 7px 9px; background: var(--amber-bg); border: 1px solid var(--amber-rule);
+    color: var(--amber); font-size: 12px; font-weight: 600;
+  }
+  .btn-row {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+  }
+  .btn-row.single { grid-template-columns: minmax(0, 1fr); }
+  .btn-row.three { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+
+  /* MENU & ASCENSION */
+  .menu-hero {
+    padding: 14px 12px; background:
+      linear-gradient(110deg, #2b121e 0%, #1d1522cc 62%, #141019 100%);
+    border: 1px solid var(--rule-hi); border-left: 4px solid var(--top-bar);
+    display: grid; gap: 6px;
+  }
+  .menu-hero h1 { margin: 0; font: 700 clamp(24px, 4vw, 34px)/1.05 "Times New Roman", Georgia, serif; color: #fff1d8; letter-spacing: .03em; }
+  .menu-grid {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px;
+  }
+  @media (min-width: 780px) {
+    .menu-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: start; }
+  }
+  .panel-box {
+    background: #1a141d; border: 1px solid var(--rule); padding: 10px; display: grid; gap: 8px; min-width: 0;
+  }
+  .asc-grid {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px;
+  }
+  .asc-btn {
+    min-height: 48px; padding: 4px 2px; border: 1px solid var(--rule); background: #231b26;
+    color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: center;
+    cursor: pointer; font-weight: 700;
+  }
+  .asc-btn small { font-size: 10px; color: var(--muted); font-weight: 600; }
+  .asc-btn[aria-pressed="true"] {
+    background: #422430; border: 2px solid var(--gilt-bright); color: #fff1d8;
+  }
+  .asc-btn[disabled] {
+    opacity: .45; border-style: dashed; cursor: not-allowed;
+  }
+  .stat-dl {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 10px; margin: 0;
+    font-size: 13px;
+  }
+  .stat-dl dt { color: var(--muted); }
+  .stat-dl dd { margin: 0; font-weight: 700; color: var(--gilt-bright); text-align: right; }
+
+  /* UNLOCK CATALOG */
+  .unlock-grid {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px;
+  }
+  @media (min-width: 680px) {
+    .unlock-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1060px) {
+    .unlock-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .unlock-card {
+    background: #1a141d; border: 1px solid var(--rule); border-left-width: 3px;
+    padding: 9px; display: grid; gap: 6px; align-content: space-between; min-width: 0;
+  }
+  .unlock-card.owned { border-left-color: var(--mint-rule); background: #142220; }
+  .unlock-card.buyable { border-left-color: var(--gilt); }
+  .unlock-card.locked-cost { border-left-color: #6b585f; opacity: .82; }
+  .unlock-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+  .unlock-head b { font: 700 15px/1.15 Georgia, serif; color: #fff1d8; }
+  .unlock-type { font-size: 10px; font-weight: 800; color: var(--gilt); letter-spacing: .04em; text-transform: uppercase; }
+  .unlock-desc { margin: 0; font-size: 12px; color: var(--muted); }
+
+  /* SUMMARY & ERROR DIALOGS */
+  .summary-banner {
+    padding: 12px; border: 1px solid var(--rule-hi); border-left-width: 4px;
+    display: grid; gap: 4px;
+  }
+  .summary-banner.victory { background: #152824; border-left-color: var(--mint-rule); }
+  .summary-banner.defeat { background: #2c151c; border-left-color: var(--coral-rule); }
+  .summary-banner h1 { margin: 0; font: 700 clamp(22px, 3.8vw, 30px)/1.05 "Times New Roman", Georgia, serif; }
+  .summary-banner.victory h1 { color: var(--mint); }
+  .summary-banner.defeat h1 { color: var(--coral); }
+
+  .dialog-backdrop {
+    width: 100%; min-height: calc(100dvh - 20px); display: grid; place-items: center;
+  }
+  .error-box {
+    border-top: 3px solid var(--coral-rule); background: #21171f;
+  }
+  .code-note {
+    font-family: ui-monospace, Consolas, monospace; font-size: 11px;
+    padding: 6px 8px; background: #120d15; border: 1px solid var(--rule); color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+
+  /* Compact adjustments for 320px portrait and 844x390 landscape */
+  @media (max-width: 360px) {
+    .p5-sheet { padding: 8px; gap: 8px; }
+    .tree-row { grid-template-columns: 26px minmax(0, 1fr); gap: 4px; }
+    .tree-node { min-width: 66px; padding: 4px 3px; }
+    .tree-node .n-boss { font-size: 11px; }
+    .tree-node .n-meta { font-size: 9px; }
+    .asc-btn { font-size: 12px; }
+  }
+  @media (orientation: landscape) and (max-height: 460px) {
+    .p5-sheet { padding: 8px 10px; gap: 7px; }
+    .tree-rows { gap: 7px; }
+    .tree-node { min-height: 44px; padding: 3px 6px; }
+    .menu-hero { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+<nav class="demo-nav" id="demoNav" aria-label="Concept screen switcher"></nav>
+<main class="p5-shell" id="app"></main>
+<div class="concept-ribbon" id="ribbon">CONCEPT MOCKUP · DR-P5-UI-T01 rev1 · NOT RUNTIME</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const state = {
+  screen: params.get('screen') || 'preview',
+  lang: params.get('lang') === 'en' ? 'en' : 'vi',
+  gray: params.get('gray') === '1',
+  bare: params.get('bare') === '1',
+  selectedAsc: 2,
+};
+
+if (state.gray) document.documentElement.classList.add('is-gray');
+if (state.bare) document.body.classList.add('bare');
+
+const T = {
+  vi: {
+    ribbon: 'CONCEPT MOCKUP · DR-P5-UI-T01 rev1 · CHƯA PHẢI RUNTIME',
+    menuTitle: 'HÀNH TRÌNH HẦM NGỤC',
+    menuSub: 'Cây 9 nấc · 4 Boss · 22 Modifier tích lũy · Hồ sơ riêng',
+    metaPoints: 'Điểm Meta',
+    continueTitle: 'Hành trình đang dở',
+    continueSub: 'Nấc 4/9 · Ascension 2 · Đã chốt 41 điểm Meta',
+    continueBtn: 'Tiếp tục hành trình',
+    startBtn: 'Bắt đầu hành trình mới',
+    unlockBtn: 'Mở khóa Kỹ năng (5/9)',
+    ascTitle: 'Cấp Ascension (0–4)',
+    ascHint: 'Thắng trọn 9 nấc ở cấp cao nhất đang mở để mở cấp kế.',
+    ascStats: [
+      ['Hệ số điểm Meta', '+30% (144 điểm full-clear)'],
+      ['HP Quái & Boss', '+26%'],
+      ['Sát thương Quái & Boss', '+18%'],
+      ['Trạng thái', 'Đã mở (tối đa hiện tại: A2)'],
+    ],
+    settingsTitle: 'Cài đặt mặc định hồ sơ',
+    settingsVal: 'Auto Chính: BẬT · Âm lượng 80/45/80 · Rung camera: TẮT',
+    langToggle: 'Ngôn ngữ: VI',
+    treeTitle: 'CÂY HÀNH TRÌNH · NẤC 5/9',
+    treeSub: 'Seed #80421 · Ascension 2 · Đã chốt 41 điểm',
+    editBuild: 'Chỉnh Build',
+    abandon: 'Kết thúc sớm',
+    backMenu: 'Về Menu',
+    legendCleared: 'Đã vượt',
+    legendAvailable: 'Chọn được',
+    legendLocked: 'Đã khóa nhánh',
+    legendFinal: 'Boss cuối (Nấc 9)',
+    nodeCleared: 'ĐÃ QUA',
+    nodeAvail: 'MỞ',
+    nodeLocked: 'KHÓA',
+    nodeFinal: 'CUỐI',
+    previewTitle: 'XEM TRƯỚC NẤC 5 · d5-1',
+    previewBoss: 'Boss: Seal Binder (Ấn Truy)',
+    previewNewMods: 'Modifier mới của node này (3)',
+    previewTotals: 'Tổng tích lũy sau khi vào node',
+    capWarn: 'Cảnh báo +0: D02 (Quái hung hãn) trên tuyến hiện tại đã chạm ngưỡng +40%. Mod này có hiệu lực +0 và không reroll.',
+    enterNode: 'Vào Hầm (Khóa nhánh)',
+    cancelPreview: 'Hủy xem trước',
+    unlockTitle: 'MỞ KHÓA KỸ NĂNG & HỖ TRỢ',
+    unlockSub: '9 mục (tổng 365 điểm) · Chỉ áp dụng cho hành trình kế tiếp',
+    unlockFullBanner: 'Đã mở khóa đủ 9/9 mục trong catalog! Điểm Meta dư tiếp tục được lưu khi bạn chinh phục Ascension 0–4.',
+    owned: 'Đã mở',
+    buy: 'Mở khóa',
+    notEnough: 'Thiếu điểm',
+    vicTitle: 'CHIẾN THẮNG TOÀN CÂY (9/9)',
+    vicSub: 'Hạ Abyss Regent · Ascension 2 · Đã chốt an toàn vào hồ sơ',
+    defTitle: 'THẤT BẠI TẠI NẤC 6',
+    defSub: 'Bạn đã gục trước Void Archer · Giữ 100% điểm đã chốt ở nấc 1–5',
+    sumRowsVic: [
+      ['Điểm 9 Boss đã hạ', '+107 điểm'],
+      ['Thưởng hoàn thành toàn cây (×1,30)', '+33 điểm'],
+      ['Tổng điểm Meta nhận lượt này', '+140 điểm (cộng dồn)'],
+      ['Mở khóa Ascension mới', 'ĐÃ MỞ ASCENSION 3'],
+      ['Tổng điểm Meta hiện có', '215 điểm'],
+    ],
+    sumRowsDef: [
+      ['Điểm Boss nấc 1–5 đã chốt', '+34 điểm (Giữ 100%)'],
+      ['Boss nấc 6 (không chốt khi tử trận)', '+0 điểm'],
+      ['Trạng thái đồng tử trận', 'Không cộng điểm Boss hiện tại'],
+      ['Tổng điểm Meta hiện có', '109 điểm'],
+    ],
+    goUnlock: 'Tới bảng Mở khóa',
+    newRun: 'Hành trình mới',
+    errStorageTitle: 'KHÔNG THỂ LƯU TIẾN TRÌNH',
+    errStorageBody: 'Trình duyệt từ chối ghi dữ liệu vào localStorage (đầy bộ nhớ hoặc chế độ riêng tư). Trạng thái hiện tại vẫn được giữ nguyên trong RAM — trò chơi chưa nhảy node và chưa làm mất thưởng.',
+    errStorageRetry: 'Thử lưu lại',
+    errStorageStay: 'Ở lại màn hiện tại',
+    errCorruptTitle: 'HỒ SƠ HẦM NGỤC BỊ HỎNG',
+    errCorruptBody: 'Dữ liệu lưu tại khóa riêng không đọc được hoặc sai cấu trúc. Bản gốc đã được sao lưu 1 lần sang khóa backup. Save chế độ Arena cũ không bị ảnh hưởng.',
+    errCorruptReset: 'Đặt lại hồ sơ hầm ngục',
+    errCorruptCancel: 'Đóng cảnh báo',
+    bossNames: { warden: 'Chain Warden', archer: 'Void Archer', binder: 'Seal Binder', regent: 'Abyss Regent' },
+    modsPreview: [
+      { kind: 'buff', tag: 'BUFF', name: 'B01 · Sức công phá', val: '+12% sát thương' },
+      { kind: 'debuff', tag: 'DEBUFF', name: 'D08 · Thủ lĩnh amber', val: '+2,4 điểm % bầy' },
+      { kind: 'capped', tag: 'CAP +0', name: 'D02 · Quái hung hãn (đã 40/40%)', val: '+0 (gốc +8%)' },
+    ],
+    modsTotals: [
+      { kind: 'buff', tag: 'TỔNG', name: 'B01 Sức công phá · B05 Sinh lực', val: '+38% DMG · +18% HP' },
+      { kind: 'debuff', tag: 'TỔNG', name: 'D01 Quái bền bỉ · D02 Quái hung hãn', val: '+28% HP · +40% DMG (CAP)' },
+      { kind: 'debuff', tag: 'TỔNG', name: 'D08 Thủ lĩnh amber', val: '+2,4 điểm % / 6%' },
+    ],
+    unlocks: [
+      { id: 'A3', type: 'Chính · Active', name: 'Sóng xung (Pulse Nova)', desc: 'Vòng năng lượng quanh nhân vật, dọn bầy áp sát.', cost: 45, status: 'owned' },
+      { id: 'A4', type: 'Chính · Active', name: 'Tia hội tụ (Focus Beam)', desc: 'Chiếu tia liên tục xuyên hàng, di chuyển 70% tốc.', cost: 60, status: 'locked-cost' },
+      { id: 'A6', type: 'Phụ · Active', name: 'Vùng trì hãm (Suppression)', desc: 'Đặt vùng làm chậm bầy quái trong 4 giây.', cost: 35, status: 'owned' },
+      { id: 'A8', type: 'Phụ · Active', name: 'Trụ xuyên kích (Totem)', desc: 'Đặt trụ tự bắn đạn thừa hưởng hỗ trợ đã gắn.', cost: 45, status: 'buyable' },
+      { id: 'P1', type: 'Hỗ trợ · Support', name: 'Đa đạn (+2 viên)', desc: 'Tăng số đạn quạt ±12°, giảm 40% sát thương.', cost: 45, status: 'buyable' },
+      { id: 'P2', type: 'Hỗ trợ · Support', name: 'Xuyên (+2 địch)', desc: 'Đạn xuyên thêm 2 mục tiêu, giảm 10% sát thương.', cost: 25, status: 'owned' },
+      { id: 'P3', type: 'Hỗ trợ · Support', name: 'Chain (+2 nảy)', desc: 'Nảy sang mục tiêu kế trong 4D, giảm 25% sát thương.', cost: 45, status: 'buyable' },
+      { id: 'P5', type: 'Hỗ trợ · Support', name: 'Lặp (Echo 40%)', desc: 'Tạo dư chấn 40% sát thương sau 0,18s.', cost: 40, status: 'owned' },
+      { id: 'P6', type: 'Hỗ trợ · Support', name: 'Kéo dài (+50% tg)', desc: 'Kéo dài thời lượng vùng/khiên/trụ thêm 50%.', cost: 25, status: 'owned' },
+    ],
+  },
+  en: {
+    ribbon: 'CONCEPT MOCKUP · DR-P5-UI-T01 rev1 · NOT RUNTIME',
+    menuTitle: 'DUNGEON EXPEDITION',
+    menuSub: '9-Depth Tree · 4 Bosses · 22 Stacking Modifiers · Fresh Profile',
+    metaPoints: 'Meta Points',
+    continueTitle: 'Active Expedition',
+    continueSub: 'Depth 4/9 · Ascension 2 · 41 Meta Points Banked',
+    continueBtn: 'Continue Expedition',
+    startBtn: 'Start New Expedition',
+    unlockBtn: 'Skill Unlocks (5/9)',
+    ascTitle: 'Ascension Tier (0–4)',
+    ascHint: 'Clear all 9 depths at your highest unlocked Ascension to unlock the next.',
+    ascStats: [
+      ['Meta Point Multiplier', '+30% (144 pts full-clear)'],
+      ['Monster & Boss HP', '+26%'],
+      ['Monster & Boss Damage', '+18%'],
+      ['Status', 'Unlocked (current max: A2)'],
+    ],
+    settingsTitle: 'Profile Settings Defaults',
+    settingsVal: 'Auto Main: ON · Audio 80/45/80 · Reduce Shake: OFF',
+    langToggle: 'Language: EN',
+    treeTitle: 'EXPEDITION TREE · DEPTH 5/9',
+    treeSub: 'Seed #80421 · Ascension 2 · 41 pts Banked',
+    editBuild: 'Edit Build',
+    abandon: 'Abandon Run',
+    backMenu: 'Main Menu',
+    legendCleared: 'Cleared',
+    legendAvailable: 'Available',
+    legendLocked: 'Locked Sibling',
+    legendFinal: 'Final Boss (D9)',
+    nodeCleared: 'DONE',
+    nodeAvail: 'OPEN',
+    nodeLocked: 'LOCK',
+    nodeFinal: 'FINAL',
+    previewTitle: 'NODE PREVIEW · DEPTH 5 · d5-1',
+    previewBoss: 'Boss: Seal Binder',
+    previewNewMods: 'New Node Modifiers (3)',
+    previewTotals: 'Projected Expedition Totals',
+    capWarn: '+0 Cap Warning: D02 (Enemy Damage) on this route is already at +40% cap. This modifier grants +0 and is not rerolled.',
+    enterNode: 'Enter Node (Lock Branch)',
+    cancelPreview: 'Cancel Preview',
+    unlockTitle: 'META SKILL & SUPPORT UNLOCKS',
+    unlockSub: '9 items (365 pts total) · Applies to future expeditions only',
+    unlockFullBanner: 'All 9/9 catalog unlocks complete! Excess Meta Points continue banking while you climb Ascension 0–4.',
+    owned: 'Unlocked',
+    buy: 'Unlock',
+    notEnough: 'Need Pts',
+    vicTitle: 'EXPEDITION CLEARED (9/9)',
+    vicSub: 'Abyss Regent Defeated · Ascension 2 · Saved to Profile',
+    defTitle: 'DEFEATED AT DEPTH 6',
+    defSub: 'Fallen to Void Archer · 100% of Depth 1–5 Banked Points Kept',
+    sumRowsVic: [
+      ['9 Bosses Defeated', '+107 pts'],
+      ['Full-Clear Completion Bonus (×1.30)', '+33 pts'],
+      ['Total Meta Earned This Run', '+140 pts (banked)'],
+      ['Ascension Progression', 'ASCENSION 3 UNLOCKED'],
+      ['Current Meta Points Balance', '215 pts'],
+    ],
+    sumRowsDef: [
+      ['Banked Bosses (Depth 1–5)', '+34 pts (100% Kept)'],
+      ['Depth 6 Boss (Not Banked on Defeat)', '+0 pts'],
+      ['Simultaneous Death Rule', 'No current-boss payout'],
+      ['Current Meta Points Balance', '109 pts'],
+    ],
+    goUnlock: 'Open Unlocks',
+    newRun: 'New Expedition',
+    errStorageTitle: 'FAILED TO SAVE PROGRESS',
+    errStorageBody: 'Browser rejected localStorage write (quota exceeded or private mode). Your current state remains intact in memory — no node skipped and no reward lost.',
+    errStorageRetry: 'Retry Save',
+    errStorageStay: 'Stay on Current Screen',
+    errCorruptTitle: 'CORRUPTED DUNGEON PROFILE',
+    errCorruptBody: 'Saved data in the dungeon profile key is unreadable or failed validation. Raw data was backed up once. Legacy Arena save is untouched.',
+    errCorruptReset: 'Reset Dungeon Profile',
+    errCorruptCancel: 'Dismiss Warning',
+    bossNames: { warden: 'Chain Warden', archer: 'Void Archer', binder: 'Seal Binder', regent: 'Abyss Regent' },
+    modsPreview: [
+      { kind: 'buff', tag: 'BUFF', name: 'B01 · Destructive Power', val: '+12% damage' },
+      { kind: 'debuff', tag: 'DEBUFF', name: 'D08 · Amber Leaders', val: '+2.4% pack share' },
+      { kind: 'capped', tag: 'CAP +0', name: 'D02 · Enemy Damage (at 40/40%)', val: '+0 (rolled +8%)' },
+    ],
+    modsTotals: [
+      { kind: 'buff', tag: 'TOTAL', name: 'B01 Damage · B05 Max HP', val: '+38% DMG · +18% HP' },
+      { kind: 'debuff', tag: 'TOTAL', name: 'D01 Enemy HP · D02 Enemy Damage', val: '+28% HP · +40% DMG (CAP)' },
+      { kind: 'debuff', tag: 'TOTAL', name: 'D08 Amber Leaders', val: '+2.4% / 6%' },
+    ],
+    unlocks: [
+      { id: 'A3', type: 'Main · Active', name: 'Pulse Nova', desc: 'Radial burst centered on player for close packs.', cost: 45, status: 'owned' },
+      { id: 'A4', type: 'Main · Active', name: 'Focus Beam', desc: 'Channeled piercing beam while moving at 70% speed.', cost: 60, status: 'locked-cost' },
+      { id: 'A6', type: 'Aux · Active', name: 'Suppression Field', desc: 'Ground zone slowing enemies for 4 seconds.', cost: 35, status: 'owned' },
+      { id: 'A8', type: 'Aux · Active', name: 'Needle Totem', desc: 'Deployable turret firing supported projectiles.', cost: 45, status: 'buyable' },
+      { id: 'P1', type: 'Support', name: 'Multi-Shot (+2 proj)', desc: 'Adds 2 projectiles in ±12° fan, −40% damage.', cost: 45, status: 'buyable' },
+      { id: 'P2', type: 'Support', name: 'Pierce (+2 targets)', desc: 'Projectiles pierce 2 extra foes, −10% damage.', cost: 25, status: 'owned' },
+      { id: 'P3', type: 'Support', name: 'Chain (+2 hops)', desc: 'Chains to nearby foes within 4D, −25% damage.', cost: 45, status: 'buyable' },
+      { id: 'P5', type: 'Support', name: 'Echo (40% repeat)', desc: 'Triggers a 40% damage echo after 0.18s.', cost: 40, status: 'owned' },
+      { id: 'P6', type: 'Support', name: 'Extend (+50% dur)', desc: 'Increases field, shield, or totem duration by 50%.', cost: 25, status: 'owned' },
+    ],
+  },
+};
+
+// Representative valid 9-depth DAG (flat non-crossing edges, inDegree <= 2, no adjacent boss repeat)
+const TREE_TIERS = [
+  { depth: 9, nodes: [{ id: 'd9-0', boss: 'regent', mods: '4 mod', st: 'final' }] },
+  { depth: 8, nodes: [{ id: 'd8-0', boss: 'warden', mods: '3 mod', st: 'reachable' }, { id: 'd8-1', boss: 'binder', mods: '4 mod', st: 'reachable' }] },
+  { depth: 7, nodes: [{ id: 'd7-0', boss: 'archer', mods: '3 mod', st: 'reachable' }, { id: 'd7-1', boss: 'warden', mods: '2 mod', st: 'reachable' }, { id: 'd7-2', boss: 'archer', mods: '3 mod', st: 'reachable' }] },
+  { depth: 6, nodes: [{ id: 'd6-0', boss: 'binder', mods: '2 mod', st: 'reachable' }, { id: 'd6-1', boss: 'archer', mods: '3 mod', st: 'reachable' }] },
+  { depth: 5, nodes: [{ id: 'd5-0', boss: 'warden', mods: '2 mod', st: 'available' }, { id: 'd5-1', boss: 'binder', mods: '3 mod · +0', st: 'selected' }, { id: 'd5-2', boss: 'warden', mods: '2 mod', st: 'locked' }] },
+  { depth: 4, nodes: [{ id: 'd4-0', boss: 'archer', mods: '2 mod', st: 'cleared' }, { id: 'd4-1', boss: 'binder', mods: '2 mod', st: 'locked' }] },
+  { depth: 3, nodes: [{ id: 'd3-0', boss: 'warden', mods: '2 mod', st: 'cleared' }, { id: 'd3-1', boss: 'archer', mods: '1 mod', st: 'locked' }, { id: 'd3-2', boss: 'warden', mods: '2 mod', st: 'locked' }] },
+  { depth: 2, nodes: [{ id: 'd2-0', boss: 'binder', mods: '1 mod', st: 'cleared' }, { id: 'd2-1', boss: 'warden', mods: '1 mod', st: 'locked' }] },
+  { depth: 1, nodes: [{ id: 'd1-0', boss: 'warden', mods: '1 buff', st: 'cleared' }, { id: 'd1-1', boss: 'archer', mods: '1 mod', st: 'locked' }, { id: 'd1-2', boss: 'binder', mods: '1 buff', st: 'locked' }] },
+];
+
+const EDGES = [
+  ['d1-0', 'd2-0', 'cleared'], ['d1-1', 'd2-0', 'locked'], ['d1-1', 'd2-1', 'locked'], ['d1-2', 'd2-1', 'locked'],
+  ['d2-0', 'd3-0', 'cleared'], ['d2-0', 'd3-1', 'locked'], ['d2-1', 'd3-2', 'locked'],
+  ['d3-0', 'd4-0', 'cleared'], ['d3-1', 'd4-0', 'locked'], ['d3-1', 'd4-1', 'locked'], ['d3-2', 'd4-1', 'locked'],
+  ['d4-0', 'd5-0', 'available'], ['d4-0', 'd5-1', 'selected'], ['d4-1', 'd5-2', 'locked'],
+  ['d5-0', 'd6-0', 'reachable'], ['d5-1', 'd6-0', 'reachable'], ['d5-1', 'd6-1', 'reachable'], ['d5-2', 'd6-1', 'locked'],
+  ['d6-0', 'd7-0', 'reachable'], ['d6-0', 'd7-1', 'reachable'], ['d6-1', 'd7-2', 'reachable'],
+  ['d7-0', 'd8-0', 'reachable'], ['d7-1', 'd8-0', 'reachable'], ['d7-1', 'd8-1', 'reachable'], ['d7-2', 'd8-1', 'reachable'],
+  ['d8-0', 'd9-0', 'reachable'], ['d8-1', 'd9-0', 'reachable'],
+];
+
+const SCREENS = [
+  ['menu', 'Menu + Asc'],
+  ['unlock', 'Unlock (5/9)'],
+  ['unlock-full', 'Unlock (9/9)'],
+  ['tree', 'Tree 9D'],
+  ['preview', 'Tree + Preview (+0)'],
+  ['victory', 'Victory'],
+  ['defeat', 'Defeat'],
+  ['storage-error', 'Storage Retry'],
+  ['corrupt', 'Corrupt Reset'],
+];
+
+function renderNav() {
+  const nav = document.getElementById('demoNav');
+  nav.innerHTML = SCREENS.map(([id, label]) =>
+    `<button type="button" data-sc="${id}" aria-current="${state.screen === id}">${label}</button>`
+  ).join('') +
+  `<button type="button" id="btnLang">${state.lang.toUpperCase()}</button>` +
+  `<button type="button" id="btnGray">${state.gray ? 'Color' : 'Gray'}</button>`;
+  nav.querySelectorAll('[data-sc]').forEach(b => b.onclick = () => { state.screen = b.dataset.sc; render(); });
+  nav.querySelector('#btnLang').onclick = () => { state.lang = state.lang === 'vi' ? 'en' : 'vi'; render(); };
+  nav.querySelector('#btnGray').onclick = () => { state.gray = !state.gray; document.documentElement.classList.toggle('is-gray', state.gray); render(); };
+}
+
+function renderTree(withPreview) {
+  const t = T[state.lang];
+  const stateLabel = st => st === 'cleared' ? t.nodeCleared : (st === 'available' || st === 'selected') ? t.nodeAvail : st === 'locked' ? t.nodeLocked : st === 'final' ? t.nodeFinal : '';
+  const rowsHtml = TREE_TIERS.map(tier => `
+    <div class="tree-row">
+      <div class="tier-label">D${tier.depth}</div>
+      <div class="tier-nodes">
+        ${tier.nodes.map(n => {
+          const cls = (!withPreview && n.st === 'selected') ? 'available' : n.st;
+          const badge = stateLabel(cls);
+          return `<button type="button" class="tree-node ${cls}" data-node="${n.id}">
+            ${badge ? `<span class="n-state">${badge}</span>` : ''}
+            <span class="n-boss">${t.bossNames[n.boss]}</span>
+            <span class="n-meta">${n.mods}</span>
+          </button>`;
+        }).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  const previewHtml = withPreview ? `
+    <aside class="preview-card" aria-label="Node preview">
+      <div>
+        <h3>${t.previewTitle}</h3>
+        <p class="p5-sub">${t.previewBoss}</p>
+      </div>
+      <div class="cap-banner">${t.capWarn}</div>
+      <div>
+        <p class="preview-sec-title">${t.previewNewMods}</p>
+        <div class="mod-list" style="margin-top:5px">
+          ${t.modsPreview.map(m => `
+            <div class="mod-chip ${m.kind}">
+              <span class="mod-name"><span class="mod-tag">${m.tag}</span>${m.name}</span>
+              <span class="mod-val">${m.val}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div>
+        <p class="preview-sec-title">${t.previewTotals}</p>
+        <div class="mod-list" style="margin-top:5px">
+          ${t.modsTotals.map(m => `
+            <div class="mod-chip ${m.kind}">
+              <span class="mod-name"><span class="mod-tag">${m.tag}</span>${m.name}</span>
+              <span class="mod-val">${m.val}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="p5-btn ghost">${t.cancelPreview}</button>
+        <button type="button" class="p5-btn primary">${t.enterNode}</button>
+      </div>
+    </aside>
+  ` : '';
+
+  return `
+    <section class="p5-sheet">
+      <header class="p5-header">
+        <div>
+          <h1>${t.treeTitle}</h1>
+          <p class="p5-sub">${t.treeSub}</p>
+        </div>
+        <div class="p5-header-right">
+          <button type="button" class="p5-btn">${t.editBuild}</button>
+          <button type="button" class="p5-btn danger">${t.abandon}</button>
+        </div>
+      </header>
+      <div class="tree-workspace ${withPreview ? 'has-preview' : ''}">
+        <div class="tree-stage">
+          <div class="tree-legend">
+            <span class="legend-item"><i class="legend-swatch cleared"></i>${t.legendCleared}</span>
+            <span class="legend-item"><i class="legend-swatch available"></i>${t.legendAvailable}</span>
+            <span class="legend-item"><i class="legend-swatch locked"></i>${t.legendLocked}</span>
+            <span class="legend-item"><i class="legend-swatch final"></i>${t.legendFinal}</span>
+          </div>
+          <div class="tree-canvas" id="treeCanvas">
+            <svg class="tree-svg" id="treeSvg"></svg>
+            <div class="tree-rows">${rowsHtml}</div>
+          </div>
+        </div>
+        ${previewHtml}
+      </div>
+    </section>
+  `;
+}
+
+function drawTreeEdges() {
+  const canvas = document.getElementById('treeCanvas');
+  const svg = document.getElementById('treeSvg');
+  if (!canvas || !svg) return;
+  const cr = canvas.getBoundingClientRect();
+  svg.setAttribute('viewBox', `0 0 ${cr.width} ${cr.height}`);
+  const pos = {};
+  canvas.querySelectorAll('[data-node]').forEach(el => {
+    const r = el.getBoundingClientRect();
+    pos[el.dataset.node] = { x: r.left - cr.left + r.width / 2, y: r.top - cr.top + r.height / 2 };
+  });
+  svg.innerHTML = EDGES.map(([a, b, st]) => {
+    const p1 = pos[a], p2 = pos[b];
+    if (!p1 || !p2) return '';
+    let stroke = '#6e5a4f', width = 1.6, dash = '4 3', op = 0.7;
+    if (st === 'cleared') { stroke = '#6bf3d0'; width = 2.6; dash = ''; op = 0.95; }
+    else if (st === 'selected') { stroke = '#9dffe2'; width = 2.8; dash = ''; op = 1; }
+    else if (st === 'available') { stroke = '#ffe599'; width = 2.4; dash = ''; op = 0.95; }
+    else if (st === 'locked') { stroke = '#453a40'; width = 1.2; dash = '2 4'; op = 0.45; }
+    return `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${stroke}" stroke-width="${width}" stroke-dasharray="${dash}" opacity="${op}" />`;
+  }).join('');
+}
+
+function renderMenu() {
+  const t = T[state.lang];
+  const ascs = [
+    { id: 0, mult: '×1.00', unlocked: true },
+    { id: 1, mult: '×1.15', unlocked: true },
+    { id: 2, mult: '×1.30', unlocked: true },
+    { id: 3, mult: '×1.45', unlocked: false },
+    { id: 4, mult: '×1.60', unlocked: false },
+  ];
+  return `
+    <section class="p5-sheet narrow">
+      <div class="menu-hero">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <h1>${t.menuTitle}</h1>
+          <span class="p5-pill amber">${t.metaPoints}: 109</span>
+        </div>
+        <p class="p5-sub">${t.menuSub}</p>
+      </div>
+
+      <div class="panel-box" style="border-left:3px solid var(--mint-rule)">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div>
+            <b style="font:700 16px/1.15 Georgia,serif">${t.continueTitle}</b>
+            <p class="p5-sub">${t.continueSub}</p>
+          </div>
+          <button type="button" class="p5-btn primary">${t.continueBtn}</button>
+        </div>
+      </div>
+
+      <div class="menu-grid">
+        <div class="panel-box">
+          <p class="preview-sec-title">${t.ascTitle}</p>
+          <div class="asc-grid">
+            ${ascs.map(a => `
+              <button type="button" class="asc-btn" aria-pressed="${state.selectedAsc === a.id}" ${a.unlocked ? '' : 'disabled'}>
+                <span>A${a.id}</span>
+                <small>${a.unlocked ? a.mult : 'LOCK'}</small>
+              </button>
+            `).join('')}
+          </div>
+          <dl class="stat-dl">
+            ${t.ascStats.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}
+          </dl>
+          <p class="p5-sub">${t.ascHint}</p>
+        </div>
+
+        <div class="panel-box">
+          <p class="preview-sec-title">${t.settingsTitle}</p>
+          <p class="p5-sub" style="margin:0">${t.settingsVal}</p>
+          <div class="btn-row single" style="margin-top:4px">
+            <button type="button" class="p5-btn primary">${t.startBtn}</button>
+            <button type="button" class="p5-btn">${t.unlockBtn}</button>
+            <button type="button" class="p5-btn ghost">${t.langToggle}</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderUnlock(isFull) {
+  const t = T[state.lang];
+  const pts = isFull ? 142 : 52;
+  return `
+    <section class="p5-sheet">
+      <header class="p5-header">
+        <div>
+          <h1>${t.unlockTitle}</h1>
+          <p class="p5-sub">${t.unlockSub}</p>
+        </div>
+        <div class="p5-header-right">
+          <span class="p5-pill amber">${t.metaPoints}: ${pts}</span>
+          <span class="p5-pill mint">${isFull ? '9/9' : '5/9'}</span>
+          <button type="button" class="p5-btn">${t.backMenu}</button>
+        </div>
+      </header>
+      ${isFull ? `<div class="cap-banner" style="border-color:var(--mint-rule);background:var(--mint-bg);color:var(--mint)">${t.unlockFullBanner}</div>` : ''}
+      <div class="unlock-grid">
+        ${t.unlocks.map(u => {
+          const st = isFull ? 'owned' : u.status;
+          const btn = st === 'owned'
+            ? `<button type="button" class="p5-btn ghost" disabled>${t.owned}</button>`
+            : st === 'buyable'
+              ? `<button type="button" class="p5-btn primary">${t.buy} · ${u.cost}</button>`
+              : `<button type="button" class="p5-btn" disabled>${t.notEnough} · ${u.cost}</button>`;
+          return `
+            <article class="unlock-card ${st}">
+              <div>
+                <div class="unlock-head">
+                  <b>${u.id} · ${u.name}</b>
+                  <span class="unlock-type">${u.type}</span>
+                </div>
+                <p class="unlock-desc" style="margin-top:4px">${u.desc}</p>
+              </div>
+              ${btn}
+            </article>
+          `;
+        }).join('')}
+      </div>
+    </section>
+  `;
+}
+
+function renderSummary(isVictory) {
+  const t = T[state.lang];
+  const rows = isVictory ? t.sumRowsVic : t.sumRowsDef;
+  return `
+    <section class="p5-sheet narrow">
+      <div class="summary-banner ${isVictory ? 'victory' : 'defeat'}">
+        <h1>${isVictory ? t.vicTitle : t.defTitle}</h1>
+        <p class="p5-sub">${isVictory ? t.vicSub : t.defSub}</p>
+      </div>
+      <div class="panel-box">
+        <dl class="stat-dl">
+          ${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}
+        </dl>
+      </div>
+      <div class="btn-row three">
+        <button type="button" class="p5-btn">${t.backMenu}</button>
+        <button type="button" class="p5-btn">${t.goUnlock}</button>
+        <button type="button" class="p5-btn primary">${t.newRun}</button>
+      </div>
+    </section>
+  `;
+}
+
+function renderError(kind) {
+  const t = T[state.lang];
+  if (kind === 'storage') {
+    return `
+      <div class="dialog-backdrop">
+        <section class="p5-sheet modal-box error-box" role="alertdialog" aria-modal="true">
+          <header class="p5-header">
+            <h2>${t.errStorageTitle}</h2>
+          </header>
+          <p style="margin:0">${t.errStorageBody}</p>
+          <div class="code-note">KEY: cursebreak.dungeon.profile.v1 · PHASE: postBossPending (RAM preserved)</div>
+          <div class="btn-row">
+            <button type="button" class="p5-btn ghost">${t.errStorageStay}</button>
+            <button type="button" class="p5-btn primary">${t.errStorageRetry}</button>
+          </div>
+        </section>
+      </div>
+    `;
+  }
+  return `
+    <div class="dialog-backdrop">
+      <section class="p5-sheet modal-box error-box" role="alertdialog" aria-modal="true">
+        <header class="p5-header">
+          <h2>${t.errCorruptTitle}</h2>
+        </header>
+        <p style="margin:0">${t.errCorruptBody}</p>
+        <div class="code-note">BACKUP: cursebreak.dungeon.profile.corrupt.v1 (saved once) · LEGACY: untouched</div>
+        <div class="btn-row">
+          <button type="button" class="p5-btn ghost">${t.errCorruptCancel}</button>
+          <button type="button" class="p5-btn danger">${t.errCorruptReset}</button>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+function render() {
+  renderNav();
+  document.getElementById('ribbon').textContent = T[state.lang].ribbon;
+  const app = document.getElementById('app');
+  if (state.screen === 'tree') app.innerHTML = renderTree(false);
+  else if (state.screen === 'preview') app.innerHTML = renderTree(true);
+  else if (state.screen === 'menu') app.innerHTML = renderMenu();
+  else if (state.screen === 'unlock') app.innerHTML = renderUnlock(false);
+  else if (state.screen === 'unlock-full') app.innerHTML = renderUnlock(true);
+  else if (state.screen === 'victory') app.innerHTML = renderSummary(true);
+  else if (state.screen === 'defeat') app.innerHTML = renderSummary(false);
+  else if (state.screen === 'storage-error') app.innerHTML = renderError('storage');
+  else app.innerHTML = renderError('corrupt');
+
+  if (state.screen === 'tree' || state.screen === 'preview') {
+    requestAnimationFrame(drawTreeEdges);
+  }
+}
+
+window.addEventListener('resize', drawTreeEdges);
+render();
+</script>
+</body>
+</html>

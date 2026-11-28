@@ -124,15 +124,16 @@ export function resolveDungeonSkill(skill: SkillId, level: number, supports: rea
 
 export function scaleDungeonEnemy(profile: Readonly<{ hp: number; damage: number; kind: 'monster' | 'boss' | 'final' }>,
   depth: number, ascension: number, node: DungeonNodeStats = unmodified,
-  rarity: Readonly<{ hp: number; damage: number }> = { hp: 1, damage: 1 }) {
+  rarity: Readonly<{ hp: number; damage: number }> = { hp: 1, damage: 1 },
+  adaptive: Readonly<{ hp: number; damage: number }> = { hp: 1, damage: 1 }) {
   const { monsterHP, monsterDamage, bossHP, bossDamage, ascensionHP, ascensionDamage } = DUNGEON_SCALING;
   const index = depth - 1;
   const hpDepth = profile.kind === 'final' ? 1 : (profile.kind === 'boss' ? bossHP : monsterHP)[index];
   const damageDepth = profile.kind === 'final' ? 1 : (profile.kind === 'boss' ? bossDamage : monsterDamage)[index];
   if (!hpDepth || !damageDepth || !ascensionHP[ascension]) throw new RangeError('Invalid dungeon difficulty');
   return {
-    hp: profile.hp * rarity.hp * hpDepth * ascensionHP[ascension] * node.monsterHP,
-    damage: profile.damage * rarity.damage * damageDepth * ascensionDamage[ascension] * node.monsterDamage,
+    hp: profile.hp * rarity.hp * hpDepth * ascensionHP[ascension] * node.monsterHP * adaptive.hp,
+    damage: profile.damage * rarity.damage * damageDepth * ascensionDamage[ascension] * node.monsterDamage * adaptive.damage,
   };
 }
 

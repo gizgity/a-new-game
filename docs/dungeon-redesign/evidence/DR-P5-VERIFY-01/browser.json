@@ -1,0 +1,211 @@
+{
+  "date": "2026-11-28",
+  "browser": "Chrome/157.0.8103.81",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+  "deviceNote": "Headless Chrome Windows desktop + DevTools touch/coarse-pointer emulation; physical phone/tablet & iOS Safari NOT CHECKED",
+  "p5": {
+    "errors": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    "enLocaleVerified": true,
+    "combatEntered": {
+      "overlayMode": "combat",
+      "phase": "playing",
+      "depth": 1,
+      "bossProfile": "warden",
+      "sessionGate": "locked"
+    },
+    "victoryReloadVerified": {
+      "screenState": "finalVictory",
+      "metaPoints": 108,
+      "maxUnlockedAscension": 1
+    },
+    "anyOverflowX": false,
+    "anySmallTarget": false,
+    "viewports": [
+      {
+        "label": "p5-menu-390",
+        "screen": "menu",
+        "lang": "vi",
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "shellScrollWidth": 390,
+        "shellClientWidth": 390,
+        "overflowX": false,
+        "buttonCount": 8,
+        "minW": 60.4,
+        "minH": 44,
+        "smallTargets": [],
+        "svgEdges": 0
+      },
+      {
+        "label": "p5-menu-1440",
+        "screen": "menu",
+        "lang": "vi",
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "shellScrollWidth": 1440,
+        "shellClientWidth": 1440,
+        "overflowX": false,
+        "buttonCount": 8,
+        "minW": 65.7,
+        "minH": 44,
+        "smallTargets": [],
+        "svgEdges": 0
+      },
+      {
+        "label": "p5-unlock-390",
+        "screen": "unlock",
+        "lang": "vi",
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "shellScrollWidth": 390,
+        "shellClientWidth": 390,
+        "overflowX": false,
+        "buttonCount": 10,
+        "minW": 67,
+        "minH": 44,
+        "smallTargets": [],
+        "svgEdges": 0
+      },
+      {
+        "label": "p5-tree-preview-320",
+        "screen": "confirmNode",
+        "lang": "vi",
+        "clientWidth": 320,
+        "scrollWidth": 320,
+        "shellScrollWidth": 320,
+        "shellClientWidth": 320,
+        "overflowX": false,
+        "buttonCount": 25,
+        "minW": 67,
+        "minH": 44,
+        "smallTargets": [],
+        "svgEdges": 24
+      },
+      {
+        "label": "p5-tree-preview-390",
+        "screen": "confirmNode",
+        "lang": "vi",
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "shellScrollWidth": 390,
+        "shellClientWidth": 390,
+        "overflowX": false,
+        "buttonCount": 25,
+        "minW": 67,
+        "minH": 44,
+        "smallTargets": [],
+        "svgEdges": 24
+      },
+      {
+        "label": "p5-tree-preview-844",
+        "screen": "confirmNode",
+        "lang": "vi",
+        "clientWidth": 844,
+        "scrollWidth": 844,
+        "shellScrollWidth": 844,
+        "shellClientWidth": 844,
+        "overflowX": false,
+        "buttonCount": 25,
+        "minW": 67,
+        "minH": 44,
+        "smallTargets": [],
+        "svgEdges": 24
+      },
+      {
+        "label": "p5-tree-preview-1440",
+        "screen": "confirmNode",
+        "lang": "vi",
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "shellScrollWidth": 1440,
+        "shellClientWidth": 1440,
+        "overflowX": false,
+        "buttonCount": 25,
+        "minW": 67,
+        "minH": 44,
+        "smallTargets": [],
+        "svgEdges": 24
+      },
+      {
+        "label": "p5-tree-preview-1440-en",
+        "screen": "confirmNode",
+        "lang": "en",
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "shellScrollWidth": 1440,
+        "shellClientWidth": 1440,
+        "overflowX": false,
+        "buttonCount": 25,
+        "minW": 70.6,
+        "minH": 44,
+        "smallTargets": [],
+        "svgEdges": 24
+      },
+      {
+        "label": "p5-summary-390",
+        "screen": "finalVictory",
+        "lang": "vi",
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "shellScrollWidth": 390,
+        "shellClientWidth": 390,
+        "overflowX": false,
+        "buttonCount": 3,
+        "minW": 168,
+        "minH": 44,
+        "smallTargets": [],
+        "svgEdges": 0
+      },
+      {
+        "label": "p5-defeat-390",
+        "screen": "defeat",
+        "lang": "vi",
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "shellScrollWidth": 390,
+        "shellClientWidth": 390,
+        "overflowX": false,
+        "buttonCount": 3,
+        "minW": 168,
+        "minH": 44,
+        "smallTargets": [],
+        "svgEdges": 0
+      }
+    ]
+  },
+  "regressions": {
+    "dungeonP2": {
+      "url": "/a-new-game/?playtest=dungeon-p2&lang=vi",
+      "phase": "playing",
+      "hasCanvas": true,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "status": "PASS"
+    },
+    "dungeonP4Regent": {
+      "url": "/a-new-game/?playtest=dungeon-p4&profile=regent&lang=vi",
+      "phase": "playing",
+      "hasCanvas": true,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "status": "PASS"
+    },
+    "arenaDefault": {
+      "url": "/a-new-game/",
+      "phase": "arena-booted",
+      "hasCanvas": true,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "status": "PASS"
+    }
+  },
+  "server404Count": 0,
+  "server404Paths": []
+}

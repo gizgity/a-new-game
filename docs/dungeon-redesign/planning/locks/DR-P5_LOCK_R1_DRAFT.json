@@ -1,0 +1,117 @@
+{
+  "milestone": "DR-P5",
+  "revision": 1,
+  "date": "2026-11-28",
+  "status": "DRAFT",
+  "readiness": "READY_FOR_SPEC_LOCK_REVIEW",
+  "task": "DR-P5-LOCK-01",
+  "issues": [],
+  "approval": null,
+  "scope": "K-X rev4: Cây hành trình 9 nấc phẳng (inDegree <= 2, 0 lặp Boss kề, Regent nấc 9), 22 modifier tích lũy có cap & lọc +0, mở rộng checkBossEntry cho K-W v3, Meta Unlock 9 mục (365 điểm) & Ascension 0–4 (108/128/144/161/175 điểm), Lực chiến ẩn & cân bằng quy mô Quái/Boss late-game (cushion 1.20, cap 1.65/1.85/1.30, bảo toàn cửa né K-B), Fresh Profile tách biệt save production cũ (`cursebreak.dungeon.profile.v1`), state machine 12 trạng thái + atomic save/retry/corrupt backup, và target UI `DR-P5-UI-T01` rev1 (320/390/844/1440, vi/en, không 22 icon mod). Triển khai runtime, actual-vs-target, thiết bị thật và playtest kiểm sau khóa ở CODE-01..04 và VERIFY-01.",
+  "precedence": [
+    "R01–R12 V1 và các lock DR-P1 rev2 (K-W), DR-P3 rev1 (K-A), DR-P2 rev1 (K-E), DR-P4 rev1 (K-B) là baseline đã khóa và đã nghiệm thu.",
+    "K-X rev4 (DR-P5_EXPEDITION.md) là đặc tả nguồn duy nhất của DR-P5, kèm probe 1.000 seed (SPEC-01), 15 vector persistence (SPEC-02) và 14 kịch bản Lực chiến ẩn (SPEC-03).",
+    "Target UI DR-P5-UI-T01 rev1 đã đạt USER VISUAL APPROVAL (\"ok, duyệt\", 2026-11-28); Lực chiến ẩn không yêu cầu hiển thị lên UI nên không làm thay đổi target đã duyệt."
+  ],
+  "artifacts": [
+    {
+      "type": "SPEC",
+      "revision": 4,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P5_EXPEDITION.md",
+      "sha256": "b15c2255cb231a6ae970cf9649090729b6c113dfac41b748285d04cf49a924f0",
+      "normalization": "lf"
+    },
+    {
+      "type": "PLAN",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/planning/DR-P5_PLAN.md",
+      "sha256": "b1628d28945126a1e145fedba996ce1f39ad0e41eebad4bd99d80a0b5479bdd7",
+      "normalization": "lf"
+    },
+    {
+      "type": "REVIEW",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/DR-P5_READINESS_AUDIT.md",
+      "sha256": "87f08c4e6c0a52444590198533e8b77e25b3dd6b4027b8f1422ceb8b986e9680",
+      "normalization": "lf"
+    },
+    {
+      "type": "REFERENCE",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/evidence/DR-P5-SPEC-01/README.md",
+      "sha256": "a5fad908555842bcfac10ac12af537525e99487819ce7387d2e8f51f192553fe",
+      "normalization": "lf"
+    },
+    {
+      "type": "REFERENCE",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/evidence/DR-P5-SPEC-02/README.md",
+      "sha256": "1434190db96734c7d5106620ff901fadfe6e6c627222cfb27be66f39fdbd7ef4",
+      "normalization": "lf"
+    },
+    {
+      "type": "REFERENCE",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/evidence/DR-P5-SPEC-03/README.md",
+      "sha256": "aab6cf4dc8ac40ee3c77cbf54dfc6a15d665ff83cf89cc621fd489d4c117527e",
+      "normalization": "lf"
+    },
+    {
+      "type": "TARGET",
+      "id": "DR-P5-UI-T01",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/manifest.json",
+      "sha256": "8d27aa756a7cc461f2166f63bbda6a45038cbdd6d25f2f5b9399b74013a9e786",
+      "normalization": "lf",
+      "approval": {
+        "quote": "ok, duyệt",
+        "date": "2026-11-28",
+        "source": "Hội thoại người dùng phản hồi gói review DR-P5-UI-T01 rev1 (2026-11-28).",
+        "scope": "Bố cục, thứ bậc thông tin, bảng màu đồng bộ dungeonP3.css và quy tắc không thêm 22 icon mod (R11) cho 5 màn hình ngoài trận DR-P5 trên 320/390/844/1440 vi/en."
+      }
+    },
+    {
+      "type": "APPROVAL",
+      "id": "DR-P5-UI-T01",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/APPROVAL_R1.json",
+      "sha256": "84aa9ef17bd7eb1b0b36d5b880b95fd6ceac7f1c88d9baae63b6a2c829140e38",
+      "normalization": "lf"
+    },
+    {
+      "type": "TARGET_IMAGE",
+      "id": "DR-P5-UI-T01",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/images/M390-tree-preview-vi.png",
+      "sha256": "5bb56c0ccd8baf356003ae2364fb9fda92d98e17970bf6734e6eaf8bc6fe141d"
+    },
+    {
+      "type": "BASELINE_LOCK",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/planning/locks/DR-P1_LOCK_R2.json",
+      "sha256": "764a734a24a6f268b9503a4aa8b8758f45c558a85e03c00c3945dca3884061a3",
+      "normalization": "lf"
+    },
+    {
+      "type": "BASELINE_LOCK",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/locks/DR-P3_LOCK.json",
+      "sha256": "2cfb181524f23b5c62e5190ece8101a82aff6b9bea193564e2d4545d87e9f9b5",
+      "normalization": "lf"
+    },
+    {
+      "type": "BASELINE_LOCK",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/locks/DR-P2_LOCK.json",
+      "sha256": "85657da21cdc998e492096875883b33e209a77f9010a60470008d56ec7752f51",
+      "normalization": "lf"
+    },
+    {
+      "type": "BASELINE_LOCK",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/locks/DR-P4_LOCK.json",
+      "sha256": "a95acd0cddc5b021ebf0cd18269edde619f6d13f45254652909a0063ed92d3e2",
+      "normalization": "lf"
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 import type Phaser from 'phaser';
 import { DUNGEON_BINDER as BINDER } from '../config/dungeonEncounters';
-import type { BossSnapshot } from './bossProfile';
+import type { BossProfileId, BossSnapshot } from './bossProfile';
 import type { WorldCamera } from './camera';
 import { clamp, distance, type Point } from './geometry';
 import { along, clipBeamLength, unitVector } from './hitGeometry';
 import type { ActiveBossVfx, BossVfxEffect, BossVfxPresentation } from './p4BossVfx';
-import type { WorldQueries } from './queries';
+import type { WorldQueries, Zone } from './queries';
 import { clip } from './threatPaint';
 
 const PALETTE = {
@@ -13,6 +13,14 @@ const PALETTE = {
   wardenEmber: 0xc94318,
   wardenCore: 0xfff2d6,
   wardenSteel: 0xb3d4e3,
+  packSlash: 0xff6a3d,
+  packSlashCore: 0xfff2d6,
+  packBronze: 0xd96b27,
+  packAmber: 0xff9f43,
+  packVolatile: 0xff451f,
+  packGold: 0xffc94d,
+  packViolet: 0xb86bff,
+  packVioletCore: 0xf4e6ff,
   archerGold: 0xffcf66,
   archerBronze: 0xb87b22,
   archerViolet: 0xa86bff,
@@ -59,14 +67,14 @@ export class DungeonBossVfxView {
   render(presentation: BossVfxPresentation, boss: BossSnapshot | null, tick: number, queries: WorldQueries, camera: WorldCamera) {
     this.ground.clear();
     this.air.clear();
-    if (!boss) return;
 
-    if (!boss.terminal) {
+    if (boss && !boss.terminal) {
       this.renderContinuous(boss, tick, queries, camera);
     }
 
+    const zone: Zone = boss ? 'boss' : 'dungeon';
     for (const active of presentation.effectsAt(tick)) {
-      this.renderEffect(active, queries, camera);
+      this.renderEffect(active, zone, queries, camera);
     }
   }
 
@@ -86,13 +94,61 @@ export class DungeonBossVfxView {
     const { attack, phase } = boss;
     if (!attack || phase !== 'windup') return;
     const progress = clamp((tick - attack.startTick) / Math.max(1, attack.commitTick - attack.startTick), 0, 1);
-    const radius = attack.shape.kind === 'disk' ? attack.shape.radius : 36;
+    const pulse = 0.5 + 0.5 * Math.sin(tick * 0.75);
+    const q = camera.q, zoom = camera.zoom;
     if (attack.shape.kind === 'disk') {
-      this.drawProgressRing(this.ground, attack.origin, radius * (1 - 0.18 * progress), progress,
+      const r = attack.shape.radius;
+      this.drawIsoRing(this.ground, attack.origin, r * 0.98, PALETTE.wardenEmber, 0.45 + 0.35 * progress, 3.0, camera);
+      this.drawProgressRing(this.ground, attack.origin, r * (1.02 - 0.22 * progress), progress,
         PALETTE.wardenOrange, PALETTE.wardenCore, camera);
+      this.drawIsoRing(this.ground, attack.origin, r * (0.28 + 0.1 * pulse), PALETTE.wardenCore, 0.35 + 0.5 * progress, 2.0, camera);
+      const colH = 56 + 48 * progress;
+      const ox = attack.origin.x, oy = attack.origin.y * q;
+      this.air.lineStyle((10 - 3 * progress) / zoom, PALETTE.wardenEmber, 0.28 + 0.42 * progress)
+        .lineBetween(ox, oy, ox, oy - colH);
+      this.air.lineStyle(3.2 / zoom, PALETTE.wardenOrange, 0.45 + 0.45 * progress)
+        .lineBetween(ox, oy, ox, oy - colH * 0.92);
+      this.air.lineStyle(1.4 / zoom, PALETTE.wardenCore, 0.5 + 0.45 * progress)
+        .lineBetween(ox, oy, ox, oy - colH * 0.8);
+      for (let i = 0; i < 4; i++) {
+        const a = tick * 0.24 + (i * Math.PI) / 2;
+        const p = polar(attack.origin, r * (0.65 - 0.4 * progress), a);
+        this.air.fillStyle(PALETTE.wardenCore, 0.75 + 0.25 * progress)
+          .fillCircle(p.x, p.y * q - (12 + 24 * progress), 2.4 / zoom);
+      }
+    } else if (attack.shape.kind === 'cone') {
+      this.drawChargeGlow(this.ground, boss.point, 30 + 10 * (1 - progress), progress,
+        PALETTE.wardenOrange, PALETTE.wardenCore, camera);
+      this.drawIsoRing(this.air, { x: boss.point.x, y: boss.point.y - 8 / q }, 22 + 6 * pulse,
+        PALETTE.wardenOrange, 0.4 + 0.45 * progress, 2.6, camera);
+      const heading = Math.atan2(attack.shape.direction.y, attack.shape.direction.x);
+      const startA = heading - attack.shape.halfAngle;
+      const sweepEnd = startA + 2 * attack.shape.halfAngle * progress;
+      const arcR = attack.shape.radius * 0.88;
+      const pts: Point[] = [];
+      for (let i = 0; i <= 14; i++) {
+        const a = startA + ((sweepEnd - startA) * i) / 14;
+        const p = polar(attack.origin, arcR, a);
+        pts.push({ x: p.x, y: p.y * q - 6 });
+      }
+      if (pts.length >= 2) {
+        this.air.lineStyle(4.6 / zoom, PALETTE.wardenEmber, 0.45 + 0.4 * progress).strokePoints(pts, false);
+        this.air.lineStyle(2.0 / zoom, PALETTE.wardenCore, 0.55 + 0.4 * progress).strokePoints(pts, false);
+        const tip = pts[pts.length - 1];
+        this.air.fillStyle(PALETTE.wardenCore, 0.8 + 0.2 * progress).fillCircle(tip.x, tip.y, 3.6 / zoom);
+      }
     } else {
-      this.drawChargeGlow(this.ground, boss.point, 26 + 10 * (1 - progress), progress,
+      const aim = unitVector(attack.aim);
+      const hand = along(boss.point, aim, 18);
+      this.drawChargeGlow(this.ground, hand, 22 + 12 * (1 - progress), progress,
         PALETTE.wardenOrange, PALETTE.wardenCore, camera);
+      this.drawIsoRing(this.air, { x: hand.x, y: hand.y - 10 / q }, 12 + 8 * (1 - progress),
+        PALETTE.wardenSteel, 0.55 + 0.4 * progress, 2.4, camera);
+      const aimEnd = along(hand, aim, Math.max(24, attack.shape.clippedLength));
+      this.line(this.air, { x: hand.x, y: hand.y - 10 / q }, { x: aimEnd.x, y: aimEnd.y - 10 / q },
+        PALETTE.wardenOrange, (0.32 + 0.52 * progress) * (0.75 + 0.25 * pulse), 3.6, camera);
+      this.line(this.air, { x: hand.x, y: hand.y - 10 / q }, { x: aimEnd.x, y: aimEnd.y - 10 / q },
+        PALETTE.wardenCore, 0.4 + 0.55 * progress, 1.4, camera);
     }
   }
 
@@ -219,10 +275,28 @@ export class DungeonBossVfxView {
     }
   }
 
-  private renderEffect(active: ActiveBossVfx, queries: WorldQueries, camera: WorldCamera) {
+  private renderEffect(active: ActiveBossVfx, zone: Zone, queries: WorldQueries, camera: WorldCamera) {
     const { effect, age } = active;
     const fade = 1 - age;
     switch (effect.kind) {
+      case 'packGruntSlash':
+        this.drawPackGruntSlash(effect, age, fade, zone, queries, camera);
+        break;
+      case 'packBulwarkSmash':
+        this.drawPackBulwarkSmash(effect, age, fade, zone, queries, camera);
+        break;
+      case 'packVolatileBlast':
+        this.drawPackVolatileBlast(effect, age, fade, camera);
+        break;
+      case 'packMarkBurst':
+        this.drawPackMarkBurst(effect, age, fade, camera);
+        break;
+      case 'packSnareSnap':
+        this.drawPackSnareSnap(effect, age, fade, camera);
+        break;
+      case 'packShotImpact':
+        this.drawPackShotImpact(effect, age, fade, camera);
+        break;
       case 'wardenSweep':
         this.drawWardenSweep(effect, age, fade, queries, camera);
         break;
@@ -230,16 +304,20 @@ export class DungeonBossVfxView {
         this.drawWardenSlam(effect, age, fade, queries, camera);
         break;
       case 'wardenHookLaunch':
-        this.drawMuzzleFlash(effect.origin, effect.direction, fade, PALETTE.wardenOrange, PALETTE.wardenCore, 22, camera);
+        this.drawMuzzleFlash(effect.origin, effect.direction, fade, PALETTE.wardenOrange, PALETTE.wardenCore, 36, camera);
+        this.drawShockwaveRing(this.air, effect.origin, 14 + 26 * age, PALETTE.wardenOrange, PALETTE.wardenCore, fade * 0.9, 3.6, camera);
         break;
       case 'wardenHookTrail':
-        this.line(this.air, effect.from, effect.to, PALETTE.wardenSteel, fade * 0.85, 4.0 * fade + 1.0, camera);
-        this.line(this.air, effect.from, effect.to, PALETTE.wardenCore, fade * 0.9, 1.6, camera);
+        this.drawWardenHookTrail(effect.from, effect.to, fade, camera);
         break;
-      case 'wardenHookImpact':
+      case 'wardenHookImpact': {
+        const outer = effect.hitPlayer ? PALETTE.wardenEmber : PALETTE.wardenSteel;
+        this.drawShockwaveRing(this.ground, effect.point, 12 + 34 * age, outer, PALETTE.wardenOrange, fade * 0.95, 4.2, camera);
+        this.drawShockwaveRing(this.air, effect.point, 8 + 22 * age, PALETTE.wardenOrange, PALETTE.wardenCore, fade * 0.9, 2.8, camera);
         this.drawSparkBurst(effect.point, effect.direction, age, fade,
-          effect.hitPlayer ? PALETTE.wardenOrange : PALETTE.wardenSteel, PALETTE.wardenCore, 8, 28, camera);
+          effect.hitPlayer ? PALETTE.wardenOrange : PALETTE.wardenSteel, PALETTE.wardenCore, 8, 42, camera);
         break;
+      }
       case 'archerNail':
         this.drawPillar(effect.origin, 145, 16, age, fade, PALETTE.archerGold, PALETTE.archerIvory, camera);
         this.drawShockwaveRing(this.ground, effect.origin, effect.radius * (0.25 + 0.95 * age),
@@ -335,19 +413,23 @@ export class DungeonBossVfxView {
       case 'regentTransformSurge':
         this.drawShockwaveRing(this.ground, effect.point, 24 + 96 * age, PALETTE.regentViolet, PALETTE.regentGold, fade * 0.8, 3.8, camera);
         break;
+      case 'bossDeathBurst':
+        this.drawBossDeathBurst(effect, age, fade, camera);
+        break;
     }
   }
 
   private drawWardenSweep(effect: Extract<BossVfxEffect, { kind: 'wardenSweep' }>, age: number, fade: number,
     queries: WorldQueries, camera: WorldCamera) {
     if (!nearViewport(camera, effect.origin, effect.radius + 80)) return;
+    const q = camera.q, zoom = camera.zoom;
     const heading = Math.atan2(effect.direction.y, effect.direction.x);
     const sweepT = clamp(age * 1.45, 0, 1);
     const headAngle = heading - effect.halfAngle + 2 * effect.halfAngle * sweepT;
-    const trailSpan = Math.min(2 * effect.halfAngle, 1.65);
+    const trailSpan = Math.min(2 * effect.halfAngle, 1.85);
     const tailAngle = Math.max(heading - effect.halfAngle, headAngle - trailSpan);
-    const outerR = effect.radius * 0.96;
-    const innerR = effect.radius * 0.54;
+    const outerR = effect.radius * 0.98;
+    const innerR = effect.radius * 0.52;
     const outerPts: Point[] = [];
     const innerPts: Point[] = [];
     for (let i = 0; i <= ARC_STEPS; i++) {
@@ -355,40 +437,200 @@ export class DungeonBossVfxView {
       const dir = { x: Math.cos(a), y: Math.sin(a) };
       const maxPt = clip(queries, effect.origin, along(effect.origin, dir, outerR), 'boss');
       const maxLen = distance(effect.origin, maxPt);
-      outerPts.push({ x: maxPt.x, y: maxPt.y * camera.q });
-      const inPt = along(effect.origin, dir, Math.min(innerR, maxLen * 0.6));
-      innerPts.push({ x: inPt.x, y: inPt.y * camera.q });
+      outerPts.push({ x: maxPt.x, y: maxPt.y * q });
+      const inPt = along(effect.origin, dir, Math.min(innerR, maxLen * 0.58));
+      innerPts.push({ x: inPt.x, y: inPt.y * q });
     }
     const poly = [...outerPts, ...innerPts.reverse()];
-    this.air.fillStyle(PALETTE.wardenOrange, 0.34 * fade).fillPoints(poly, true);
-    this.air.lineStyle(5.0 / camera.zoom, PALETTE.wardenEmber, 0.55 * fade).strokePoints(outerPts, false);
-    this.air.lineStyle(2.8 / camera.zoom, PALETTE.wardenOrange, 0.92 * fade).strokePoints(outerPts, false);
-    this.air.lineStyle(1.4 / camera.zoom, PALETTE.wardenCore, 0.96 * fade).strokePoints(outerPts.slice(Math.floor(ARC_STEPS * 0.45)), false);
+    this.ground.fillStyle(PALETTE.wardenEmber, 0.28 * fade).fillPoints(poly, true);
+    this.air.fillStyle(PALETTE.wardenOrange, 0.42 * fade).fillPoints(poly, true);
+    this.air.lineStyle(10.0 / zoom, PALETTE.wardenEmber, 0.72 * fade).strokePoints(outerPts, false);
+    this.air.lineStyle(5.6 / zoom, PALETTE.wardenOrange, 0.96 * fade).strokePoints(outerPts, false);
+    this.air.lineStyle(2.4 / zoom, PALETTE.wardenCore, fade).strokePoints(outerPts.slice(Math.floor(ARC_STEPS * 0.25)), false);
+    // Glowing steel-and-ember chain links whipping along the outer sweep arc
+    const linkCount = 7;
+    for (let l = 1; l <= linkCount; l++) {
+      const a = tailAngle + ((headAngle - tailAngle) * l) / linkCount;
+      const dir = { x: Math.cos(a), y: Math.sin(a) };
+      const pt = clip(queries, effect.origin, along(effect.origin, dir, outerR * 0.84), 'boss');
+      const screen = { x: pt.x, y: pt.y * q - 6 };
+      this.drawDiamond(this.air, screen, 6.2, 3.6, a + Math.PI / 2, PALETTE.wardenSteel, PALETTE.wardenCore, fade * 0.95, camera);
+      this.air.lineStyle(1.4 / zoom, PALETTE.wardenOrange, fade * 0.85).strokeCircle(screen.x, screen.y, 4.5 / zoom);
+    }
+    // 8 sharp steel-and-fire sparks flying outward from the leading blade tip
     const tip = outerPts[outerPts.length - 1];
-    for (let s = 0; s < 4; s++) {
-      const a = headAngle + (s - 1.5) * 0.22;
-      const dist = (10 + 18 * age) * (0.7 + s * 0.15);
-      this.air.lineStyle(1.5 / camera.zoom, PALETTE.wardenCore, fade * 0.85)
-        .lineBetween(tip.x, tip.y, tip.x + Math.cos(a) * dist, tip.y + Math.sin(a) * dist * camera.q);
+    for (let s = 0; s < 8; s++) {
+      const a = headAngle + (s - 3.5) * 0.19;
+      const dist = (14 + 26 * age) * (0.65 + (s % 3) * 0.22);
+      const color = s % 2 === 0 ? PALETTE.wardenCore : PALETTE.wardenSteel;
+      this.air.lineStyle(2.6 / zoom, PALETTE.wardenOrange, fade * 0.85)
+        .lineBetween(tip.x, tip.y, tip.x + Math.cos(a) * dist, tip.y + Math.sin(a) * dist * q);
+      this.air.lineStyle(1.3 / zoom, color, fade * 0.98)
+        .lineBetween(tip.x, tip.y, tip.x + Math.cos(a) * dist * 0.72, tip.y + Math.sin(a) * dist * 0.72 * q);
     }
   }
 
   private drawWardenSlam(effect: Extract<BossVfxEffect, { kind: 'wardenSlam' }>, age: number, fade: number,
     queries: WorldQueries, camera: WorldCamera) {
     if (!nearViewport(camera, effect.origin, effect.radius + 80)) return;
-    if (age < 0.5) {
-      const pFade = 1 - age * 2;
-      this.drawPillar(effect.origin, 110, 18, age * 2, pFade, PALETTE.wardenOrange, PALETTE.wardenCore, camera);
+    const q = camera.q, zoom = camera.zoom;
+    if (age < 0.65) {
+      const pAge = age / 0.65;
+      const pFade = 1 - pAge;
+      this.drawPillar(effect.origin, 155, 26, pAge, pFade, PALETTE.wardenOrange, PALETTE.wardenCore, camera);
     }
-    this.drawShockwaveRing(this.ground, effect.origin, effect.radius * (0.2 + 0.85 * age),
-      PALETTE.wardenOrange, PALETTE.wardenCore, fade, 3.8, camera);
+    if (age < 0.45) {
+      const bFade = 1 - age / 0.45;
+      const blastR = (14 + effect.radius * 0.58 * (age / 0.45));
+      this.ground.fillStyle(PALETTE.wardenEmber, 0.55 * bFade).fillCircle(effect.origin.x, effect.origin.y * q, blastR);
+      this.air.fillStyle(PALETTE.wardenOrange, 0.7 * bFade).fillCircle(effect.origin.x, effect.origin.y * q - 6, blastR * 0.72);
+      this.air.fillStyle(PALETTE.wardenCore, 0.92 * bFade).fillCircle(effect.origin.x, effect.origin.y * q - 6, blastR * 0.36);
+    }
+    this.drawShockwaveRing(this.ground, effect.origin, effect.radius * (0.2 + 0.88 * age),
+      PALETTE.wardenOrange, PALETTE.wardenCore, fade, 5.4, camera);
     const age2 = clamp((age - 0.14) / 0.86, 0, 1);
     if (age > 0.14) {
-      this.drawShockwaveRing(this.ground, effect.origin, effect.radius * (0.15 + 0.92 * age2),
-        PALETTE.wardenEmber, PALETTE.wardenCore, (1 - age2) * 0.85, 2.5, camera);
+      this.drawShockwaveRing(this.ground, effect.origin, effect.radius * (0.15 + 0.96 * age2),
+        PALETTE.wardenEmber, PALETTE.wardenCore, (1 - age2) * 0.95, 3.6, camera);
     }
-    this.drawClippedCracks(this.ground, effect.origin, effect.radius * 0.95, 8, 0.15, fade,
+    this.drawClippedCracks(this.ground, effect.origin, effect.radius * 0.98, 8, 0.15, fade,
       PALETTE.wardenOrange, PALETTE.wardenCore, queries, camera);
+    // 10 flying rock chunks / fiery iron sparks blasting upward and outward
+    for (let i = 0; i < 10; i++) {
+      const a = 0.25 + (2 * Math.PI * i) / 10;
+      const dist = effect.radius * (0.18 + 0.85 * age) * (0.75 + (i % 3) * 0.18);
+      const lift = 28 * Math.sin(age * Math.PI) * (0.7 + (i % 2) * 0.4);
+      const p = polar(effect.origin, dist, a);
+      const sx = p.x, sy = p.y * q - lift;
+      const sz = (4.2 - 1.8 * age) / zoom;
+      this.air.fillStyle(i % 2 === 0 ? PALETTE.wardenOrange : PALETTE.wardenSteel, fade * 0.95)
+        .fillRect(sx - sz, sy - sz, sz * 2, sz * 2);
+      this.air.fillStyle(PALETTE.wardenCore, fade).fillCircle(sx, sy, sz * 0.55);
+    }
+  }
+
+  private drawWardenHookTrail(from: Point, to: Point, fade: number, camera: WorldCamera) {
+    const q = camera.q;
+    this.line(this.air, from, to, PALETTE.wardenEmber, fade * 0.72, 8.5 * fade + 2.0, camera);
+    this.line(this.air, from, to, PALETTE.wardenSteel, fade * 0.95, 4.8 * fade + 1.2, camera);
+    this.line(this.air, from, to, PALETTE.wardenCore, fade, 2.0, camera);
+    const len = distance(from, to);
+    const dir = len > 1e-4 ? unitVector({ x: to.x - from.x, y: to.y - from.y }) : { x: 1, y: 0 };
+    const angle = Math.atan2(dir.y * q, dir.x);
+    const links = Math.max(2, Math.min(5, Math.ceil(len / 18)));
+    for (let i = 0; i < links; i++) {
+      const p = along(from, dir, (len * (i + 0.5)) / links);
+      this.drawDiamond(this.air, { x: p.x, y: p.y * q }, 4.6, 2.6, angle, PALETTE.wardenOrange, PALETTE.wardenCore, fade * 0.9, camera);
+    }
+  }
+
+  private drawPackGruntSlash(effect: Extract<BossVfxEffect, { kind: 'packGruntSlash' }>, age: number, fade: number,
+    zone: Zone, queries: WorldQueries, camera: WorldCamera) {
+    if (!nearViewport(camera, effect.origin, effect.radius + 60)) return;
+    const q = camera.q, zoom = camera.zoom;
+    const heading = Math.atan2(effect.direction.y, effect.direction.x);
+    const sweepT = clamp(age * 1.5, 0, 1);
+    const headAngle = heading - effect.halfAngle + 2 * effect.halfAngle * sweepT;
+    const tailAngle = Math.max(heading - effect.halfAngle, headAngle - Math.min(2 * effect.halfAngle, 1.5));
+    const pts: Point[] = [];
+    for (let i = 0; i <= 12; i++) {
+      const a = tailAngle + ((headAngle - tailAngle) * i) / 12;
+      const p = clip(queries, effect.origin, along(effect.origin, { x: Math.cos(a), y: Math.sin(a) }, effect.radius * 0.95), zone);
+      pts.push({ x: p.x, y: p.y * q - 6 });
+    }
+    this.air.lineStyle(5.5 / zoom, PALETTE.packSlash, 0.88 * fade).strokePoints(pts, false);
+    this.air.lineStyle(2.0 / zoom, PALETTE.packSlashCore, 0.98 * fade).strokePoints(pts.slice(4), false);
+    const tip = pts[pts.length - 1];
+    for (let s = 0; s < 3; s++) {
+      const a = headAngle + (s - 1) * 0.25;
+      const d = 10 + 14 * age;
+      this.air.lineStyle(1.6 / zoom, PALETTE.packSlashCore, fade * 0.9)
+        .lineBetween(tip.x, tip.y, tip.x + Math.cos(a) * d, tip.y + Math.sin(a) * d * q);
+    }
+  }
+
+  private drawPackBulwarkSmash(effect: Extract<BossVfxEffect, { kind: 'packBulwarkSmash' }>, age: number, fade: number,
+    zone: Zone, queries: WorldQueries, camera: WorldCamera) {
+    if (!nearViewport(camera, effect.origin, effect.radius + 60)) return;
+    const q = camera.q, zoom = camera.zoom;
+    const heading = Math.atan2(effect.direction.y, effect.direction.x);
+    const outerPts: Point[] = [];
+    const innerPts: Point[] = [];
+    for (let i = 0; i <= 14; i++) {
+      const a = heading - effect.halfAngle + (2 * effect.halfAngle * i) / 14;
+      const dir = { x: Math.cos(a), y: Math.sin(a) };
+      const out = clip(queries, effect.origin, along(effect.origin, dir, effect.radius * 0.98), zone);
+      const len = distance(effect.origin, out);
+      outerPts.push({ x: out.x, y: out.y * q });
+      const inn = along(effect.origin, dir, Math.min(effect.radius * 0.5, len * 0.55));
+      innerPts.push({ x: inn.x, y: inn.y * q });
+    }
+    const poly = [...outerPts, ...innerPts.reverse()];
+    this.ground.fillStyle(PALETTE.packBronze, 0.34 * fade).fillPoints(poly, true);
+    this.air.lineStyle(7.5 / zoom, PALETTE.packBronze, 0.82 * fade).strokePoints(outerPts, false);
+    this.air.lineStyle(4.0 / zoom, PALETTE.packAmber, 0.94 * fade).strokePoints(outerPts, false);
+    this.air.lineStyle(1.6 / zoom, PALETTE.packSlashCore, 0.92 * fade).strokePoints(outerPts, false);
+    const slamOrigin = along(effect.origin, unitVector(effect.direction), effect.radius * 0.55);
+    this.drawShockwaveRing(this.ground, slamOrigin, effect.radius * (0.25 + 0.72 * age), PALETTE.packAmber, PALETTE.packSlashCore, fade * 0.85, 3.0, camera);
+    for (let i = 0; i < 5; i++) {
+      const a = heading + ((i - 2) * effect.halfAngle) / 2.2;
+      const dist = effect.radius * (0.4 + 0.65 * age);
+      const p = polar(effect.origin, dist, a);
+      const lift = 14 * Math.sin(age * Math.PI);
+      const sz = (3.4 - 1.2 * age) / zoom;
+      this.air.fillStyle(PALETTE.packAmber, fade * 0.92).fillRect(p.x - sz, p.y * q - lift - sz, sz * 2, sz * 2);
+      this.air.fillStyle(PALETTE.packSlashCore, fade * 0.85).fillCircle(p.x, p.y * q - lift, sz * 0.5);
+    }
+  }
+
+  private drawPackVolatileBlast(effect: Extract<BossVfxEffect, { kind: 'packVolatileBlast' }>, age: number, fade: number, camera: WorldCamera) {
+    if (!nearViewport(camera, effect.origin, effect.radius + 70)) return;
+    const q = camera.q;
+    const ox = effect.origin.x, oy = effect.origin.y * q;
+    const fireR = effect.radius * (0.3 + 0.78 * clamp(age * 1.4, 0, 1));
+    this.ground.fillStyle(PALETTE.packVolatile, 0.42 * fade).fillCircle(ox, oy, fireR);
+    this.air.fillStyle(PALETTE.packAmber, 0.68 * fade).fillCircle(ox, oy - 6, fireR * 0.72);
+    if (age < 0.6) {
+      const coreFade = 1 - age / 0.6;
+      this.air.fillStyle(PALETTE.packSlashCore, 0.96 * coreFade).fillCircle(ox, oy - 6, effect.radius * 0.44 * (1 - 0.5 * age));
+    }
+    this.drawShockwaveRing(this.ground, effect.origin, effect.radius * (0.22 + 0.95 * age),
+      PALETTE.packVolatile, PALETTE.packSlashCore, fade * 0.95, 4.4, camera);
+    this.drawSparkBurst(effect.origin, { x: 1, y: 0 }, age, fade, PALETTE.packVolatile, PALETTE.packSlashCore, 8, effect.radius * 0.95, camera);
+  }
+
+  private drawPackMarkBurst(effect: Extract<BossVfxEffect, { kind: 'packMarkBurst' }>, age: number, fade: number, camera: WorldCamera) {
+    if (!nearViewport(camera, effect.origin, effect.radius + 70)) return;
+    const q = camera.q, zoom = camera.zoom;
+    this.drawPillar(effect.origin, 118, 15, age, fade, PALETTE.packGold, PALETTE.packSlashCore, camera);
+    this.drawShockwaveRing(this.ground, effect.origin, effect.radius * (0.25 + 0.85 * age),
+      PALETTE.packGold, PALETTE.packSlashCore, fade * 0.92, 3.6, camera);
+    for (let i = 0; i < 6; i++) {
+      const a = (Math.PI * 2 * i) / 6 + 0.3;
+      const r = effect.radius * (0.25 + 0.55 * age);
+      const p = polar(effect.origin, r, a);
+      const yBase = p.y * q - 18 * age;
+      const yTop = yBase - 16 * (1 - 0.4 * age);
+      this.air.lineStyle(2.4 / zoom, PALETTE.packGold, fade * 0.9).lineBetween(p.x, yBase, p.x, yTop);
+      this.air.lineStyle(1.2 / zoom, PALETTE.packSlashCore, fade * 0.95).lineBetween(p.x, yBase, p.x, yTop * 0.4 + yBase * 0.6);
+    }
+  }
+
+  private drawPackSnareSnap(effect: Extract<BossVfxEffect, { kind: 'packSnareSnap' }>, age: number, fade: number, camera: WorldCamera) {
+    const dir = unitVector(effect.direction);
+    const end = along(effect.origin, dir, effect.length);
+    if (!nearViewport(camera, effect.origin, effect.length + 60) && !nearViewport(camera, end, 80)) return;
+    this.drawJaggedFissure(this.air, effect.origin, end, dir, 7 * fade + 1.5, PALETTE.packViolet, PALETTE.packGold, fade * 0.92, camera);
+    this.line(this.air, effect.origin, end, PALETTE.packVioletCore, fade * 0.95, 2.0, camera);
+    for (const anchor of [effect.origin, end]) {
+      this.drawShockwaveRing(this.ground, anchor, 10 + 18 * age, PALETTE.packViolet, PALETTE.packGold, fade * 0.92, 2.8, camera);
+    }
+  }
+
+  private drawPackShotImpact(effect: Extract<BossVfxEffect, { kind: 'packShotImpact' }>, age: number, fade: number, camera: WorldCamera) {
+    const outer = effect.source === 'archer' ? PALETTE.packSlash : PALETTE.packGold;
+    this.drawSparkBurst(effect.point, effect.direction, age, fade, outer, PALETTE.packSlashCore, 5, 22, camera);
+    this.drawShockwaveRing(this.air, effect.point, 6 + 12 * age, outer, PALETTE.packSlashCore, fade * 0.85, 2.2, camera);
   }
 
   private drawArcherWingSlash(effect: Extract<BossVfxEffect, { kind: 'archerWingSlash' }>, age: number, fade: number,
@@ -623,6 +865,51 @@ export class DungeonBossVfxView {
         a, PALETTE.regentViolet, PALETTE.regentCore, fade, camera);
     }
     this.drawSparkBurst(point, direction, age, fade, PALETTE.regentViolet, PALETTE.regentCore, 4, 16, camera);
+  }
+
+  private drawBossDeathBurst(effect: Extract<BossVfxEffect, { kind: 'bossDeathBurst' }>, age: number, fade: number, camera: WorldCamera) {
+    if (!nearViewport(camera, effect.point, 280)) return;
+    const colors: Record<BossProfileId, { outer: number; mid: number; core: number }> = {
+      warden: { outer: PALETTE.wardenEmber, mid: PALETTE.wardenOrange, core: PALETTE.wardenCore },
+      archer: { outer: PALETTE.archerViolet, mid: PALETTE.archerGold, core: PALETTE.archerIvory },
+      binder: { outer: PALETTE.binderCrimson, mid: PALETTE.binderAmber, core: PALETTE.binderIvory },
+      regent: { outer: PALETTE.regentViolet, mid: PALETTE.regentGold, core: PALETTE.regentCore },
+    };
+    const palette = colors[effect.profile];
+    const q = camera.q;
+    const ox = effect.point.x, oy = effect.point.y * q;
+
+    if (age < 0.35) {
+      const bAge = age / 0.35;
+      const bFade = 1 - bAge;
+      const flashR = 16 + 74 * bAge;
+      this.ground.fillStyle(palette.outer, 0.42 * bFade).fillCircle(ox, oy, flashR);
+      this.air.fillStyle(palette.mid, 0.65 * bFade).fillCircle(ox, oy - 10, flashR * 0.68);
+      this.air.fillStyle(palette.core, 0.92 * bFade).fillCircle(ox, oy - 10, flashR * 0.34);
+    }
+    if (age < 0.72) {
+      const pAge = age / 0.72;
+      this.drawPillar(effect.point, 195, 28, pAge, 1 - pAge, palette.mid, palette.core, camera);
+    }
+    this.drawShockwaveRing(this.ground, effect.point, 20 + 185 * age, palette.mid, palette.core, fade * 0.95, 5.4, camera);
+    if (age > 0.16) {
+      const age2 = clamp((age - 0.16) / 0.84, 0, 1);
+      this.drawShockwaveRing(this.ground, effect.point, 16 + 240 * age2, palette.outer, palette.core, (1 - age2) * 0.92, 3.8, camera);
+    }
+    this.drawCracks(this.ground, effect.point, 96, 8, 0.25, fade * 0.8, palette.outer, palette.core, camera);
+
+    for (let i = 0; i < 12; i++) {
+      const a = (Math.PI * 2 * i) / 12 + 0.18;
+      const dist = 16 + (150 + (i % 3) * 28) * age;
+      const lift = 16 + 30 * Math.sin(age * Math.PI) * (0.75 + (i % 2) * 0.35);
+      const pt = polar(effect.point, dist, a);
+      const tail = polar(effect.point, Math.max(8, dist - 26 * (1 - 0.4 * age)), a);
+      const sz = 1 - 0.35 * age;
+      this.air.lineStyle(2.2 / camera.zoom, i % 2 === 0 ? palette.mid : palette.outer, fade * 0.75)
+        .lineBetween(tail.x, tail.y * q - lift * 0.7, pt.x, pt.y * q - lift);
+      this.drawDiamond(this.air, { x: pt.x, y: pt.y * q - lift }, 9.5 * sz, 5.2 * sz,
+        Math.atan2(Math.sin(a) * q, Math.cos(a)), i % 2 === 0 ? palette.mid : palette.outer, palette.core, fade, camera);
+    }
   }
 
   private drawPillar(origin: Point, height: number, width: number, age: number, fade: number,

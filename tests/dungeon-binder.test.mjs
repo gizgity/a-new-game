@@ -254,13 +254,20 @@ test('ring and cross shapes: annulus bounds and one contact at the cross interse
     'an arm clipped by a wall stops at the wall');
 });
 
-test('witness search: Player standing in the ring escapes outside 5D, a disk under the Player needs 0.25D margin', () => {
+test('witness search: Player standing in the wide ring escapes into the safe core < 3.2D, then leaves > 3.5D for beat 2', () => {
   const { queries, layout } = rig();
-  const boss = layout.boss, toward = aimAt(layout.boss, layout.bossEntry), player = along(boss, toward, 3.2 * D);
-  const hazards = [{ origin: boss, shape: { kind: 'ring', inner: 3 * D, outer: 5 * D } }, { origin: boss, shape: { kind: 'disk', radius: 3.5 * D } }];
-  assert.ok(hazardClearance(hazards[0], player) === 0);
-  const witness = binderWitness(hazards, boss, player, BINDER.ring.windup, queries);
-  assert.ok(witness === null || distance(witness, boss) >= 5 * D + BINDER.dodgeMargin - 1e-6);
+  const boss = layout.boss, toward = aimAt(layout.boss, layout.bossEntry), player = along(boss, toward, 4 * D);
+  const ringHazard = { origin: boss, shape: { kind: 'ring', inner: BINDER.ring.inner, outer: BINDER.ring.outer } };
+  const coreHazard = { origin: boss, shape: { kind: 'disk', radius: BINDER.ring.core } };
+  assert.equal(BINDER.ring.inner, 3.2 * D);
+  assert.equal(BINDER.ring.outer, 11 * D);
+  assert.equal(hazardClearance(ringHazard, player), 0);
+  const safe1 = binderWitness([ringHazard], boss, player, BINDER.ring.windup, queries);
+  assert.ok(safe1 !== null);
+  assert.ok(distance(safe1, boss) <= BINDER.ring.inner - BINDER.dodgeMargin + 1e-6);
+  const safe2 = binderWitness([coreHazard], boss, safe1, BINDER.ring.coreAt, queries);
+  assert.ok(safe2 !== null);
+  assert.ok(distance(safe2, boss) >= BINDER.ring.core + BINDER.dodgeMargin - 1e-6);
   const disk = [{ origin: player, shape: { kind: 'disk', radius: 1.5 * D } }];
   assert.equal(binderWitness(disk, boss, player, 2, queries), null, 'no time to walk before the first hit');
 });

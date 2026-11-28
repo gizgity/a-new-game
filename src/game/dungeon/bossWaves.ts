@@ -25,8 +25,9 @@ export class BossWaves {
   private nextSpawnId: number;
 
   constructor(binding: WorldSessionBinding, bossSpawnId: number, node: DungeonNodeStats, private readonly queries: WorldQueries,
-    nextCast: () => number, private readonly pads: readonly WardenPad[], private readonly boss: DungeonDamageActor) {
-    this.adds = new WardenAdds(binding, node, queries, nextCast);
+    nextCast: () => number, private readonly pads: readonly WardenPad[], private readonly boss: DungeonDamageActor,
+    adaptive?: Readonly<{ monsterHp: number; damage: number }>) {
+    this.adds = new WardenAdds(binding, node, queries, nextCast, adaptive);
     this.nextSpawnId = bossSpawnId + 1;
   }
 

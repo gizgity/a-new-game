@@ -1,0 +1,330 @@
+{
+  "date": "2026-11-28",
+  "lock": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P5_LOCK.json",
+    "revision": 1,
+    "sha256": "b28ee758cccd7d08d3072f08bf514f85e4f912fe8f8163a566455e936aa1e8ba"
+  },
+  "build": {
+    "indexHtmlRawSha256": "1d19541990d45196dc6de52162e9eb27659858e283bc06d050dfed97e2b7cc55",
+    "indexHtmlLfSha256": "0d1da06708a85c577315c5c95c34778ae58d05993d43d1ffc166fb80804387f8"
+  },
+  "totalChecks": 6,
+  "passedChecks": 6,
+  "checks": [
+    {
+      "id": "T1_FULL_9_NODE_A0_TO_A1",
+      "status": "PASS",
+      "detail": {
+        "nodesVisited": [
+          {
+            "depth": 1,
+            "nodeId": "d1-0",
+            "bossProfile": "binder",
+            "powerRating": 103,
+            "adaptiveScale": {
+              "expectedPower": 130,
+              "powerRatio": 0.79,
+              "monsterHp": 1,
+              "bossHp": 1,
+              "damage": 1
+            },
+            "claimedReward": "P8",
+            "metaPointsAfter": 3
+          },
+          {
+            "depth": 2,
+            "nodeId": "d2-0",
+            "bossProfile": "warden",
+            "powerRating": 104,
+            "adaptiveScale": {
+              "expectedPower": 160,
+              "powerRatio": 0.65,
+              "monsterHp": 1,
+              "bossHp": 1,
+              "damage": 1
+            },
+            "claimedReward": "P7",
+            "metaPointsAfter": 7
+          },
+          {
+            "depth": 3,
+            "nodeId": "d3-0",
+            "bossProfile": "binder",
+            "powerRating": 104,
+            "adaptiveScale": {
+              "expectedPower": 195,
+              "powerRatio": 0.53,
+              "monsterHp": 1,
+              "bossHp": 1,
+              "damage": 1
+            },
+            "claimedReward": "A5",
+            "metaPointsAfter": 12
+          },
+          {
+            "depth": 4,
+            "nodeId": "d4-0",
+            "bossProfile": "archer",
+            "powerRating": 104,
+            "adaptiveScale": {
+              "expectedPower": 235,
+              "powerRatio": 0.44,
+              "monsterHp": 1,
+              "bossHp": 1,
+              "damage": 1
+            },
+            "claimedReward": "P8",
+            "metaPointsAfter": 18
+          },
+          {
+            "depth": 5,
+            "nodeId": "d5-0",
+            "bossProfile": "binder",
+            "powerRating": 106,
+            "adaptiveScale": {
+              "expectedPower": 280,
+              "powerRatio": 0.38,
+              "monsterHp": 1,
+              "bossHp": 1,
+              "damage": 1
+            },
+            "claimedReward": "P9",
+            "metaPointsAfter": 26
+          },
+          {
+            "depth": 6,
+            "nodeId": "d6-0",
+            "bossProfile": "archer",
+            "powerRating": 113,
+            "adaptiveScale": {
+              "expectedPower": 330,
+              "powerRatio": 0.34,
+              "monsterHp": 1,
+              "bossHp": 1,
+              "damage": 1
+            },
+            "claimedReward": "P9",
+            "metaPointsAfter": 36
+          },
+          {
+            "depth": 7,
+            "nodeId": "d7-0",
+            "bossProfile": "warden",
+            "powerRating": 115,
+            "adaptiveScale": {
+              "expectedPower": 385,
+              "powerRatio": 0.3,
+              "monsterHp": 1,
+              "bossHp": 1,
+              "damage": 1
+            },
+            "claimedReward": "P7",
+            "metaPointsAfter": 48
+          },
+          {
+            "depth": 8,
+            "nodeId": "d8-0",
+            "bossProfile": "archer",
+            "powerRating": 117,
+            "adaptiveScale": {
+              "expectedPower": 445,
+              "powerRatio": 0.26,
+              "monsterHp": 1,
+              "bossHp": 1,
+              "damage": 1
+            },
+            "claimedReward": "P8",
+            "metaPointsAfter": 63
+          },
+          {
+            "depth": 9,
+            "nodeId": "d9-0",
+            "bossProfile": "regent",
+            "powerRating": 119,
+            "adaptiveScale": {
+              "expectedPower": 510,
+              "powerRatio": 0.23,
+              "monsterHp": 1,
+              "bossHp": 1,
+              "damage": 1
+            },
+            "claimedReward": null,
+            "metaPointsAfter": 108
+          }
+        ],
+        "a0FinalMetaPoints": 108,
+        "unlockedAscension": 1,
+        "unlocksPurchased": [
+          "A3",
+          "P2"
+        ],
+        "remainingMetaAfterUnlock": 38,
+        "a1CatalogActives": [
+          "A1",
+          "A2",
+          "A5",
+          "A7",
+          "A3"
+        ],
+        "a1CatalogSupports": [
+          "P4",
+          "P7",
+          "P8",
+          "P9",
+          "P2"
+        ]
+      }
+    },
+    {
+      "id": "T2_COMBAT_POWER_ADAPTIVE",
+      "status": "PASS",
+      "detail": {
+        "scenarios": [
+          {
+            "code": "P-01",
+            "label": "Newbie A0 D1 0/9",
+            "depth": 1,
+            "asc": 0,
+            "unlocked": 0,
+            "power": 100,
+            "expectedPower": 130,
+            "powerRatio": 0.77,
+            "monsterHp": 1,
+            "bossHp": 1,
+            "damage": 1
+          },
+          {
+            "code": "P-04",
+            "label": "Mid A0 D5 3/9",
+            "depth": 5,
+            "asc": 0,
+            "unlocked": 3,
+            "power": 283,
+            "expectedPower": 280,
+            "powerRatio": 1.01,
+            "monsterHp": 1,
+            "bossHp": 1,
+            "damage": 1
+          },
+          {
+            "code": "P-05",
+            "label": "Mid A1 D5 5/9 strong",
+            "depth": 5,
+            "asc": 1,
+            "unlocked": 5,
+            "power": 377,
+            "expectedPower": 297,
+            "powerRatio": 1.27,
+            "monsterHp": 1.03,
+            "bossHp": 1.04,
+            "damage": 1.01
+          },
+          {
+            "code": "P-10",
+            "label": "Final D9 A2 9/9 full",
+            "depth": 9,
+            "asc": 2,
+            "unlocked": 9,
+            "power": 613,
+            "expectedPower": 571,
+            "powerRatio": 1.07,
+            "monsterHp": 1,
+            "bossHp": 1,
+            "damage": 1
+          },
+          {
+            "code": "P-12",
+            "label": "Final D9 A4 9/9 max cap buffs",
+            "depth": 9,
+            "asc": 4,
+            "unlocked": 9,
+            "power": 2098,
+            "expectedPower": 632,
+            "powerRatio": 3.32,
+            "monsterHp": 1.65,
+            "bossHp": 1.85,
+            "damage": 1.3
+          },
+          {
+            "code": "P-14",
+            "label": "Monotonicity D9 A2 Lv4 vs P-10 Lv5",
+            "depth": 9,
+            "asc": 2,
+            "unlocked": 9,
+            "power": 540,
+            "expectedPower": 571,
+            "powerRatio": 0.95,
+            "monsterHp": 1,
+            "bossHp": 1,
+            "damage": 1
+          }
+        ],
+        "entrySnapshotPinnedAcrossReload": true,
+        "samplePinnedSnapshot": {
+          "nodeId": "d1-0",
+          "powerRating": 103,
+          "adaptiveScale": {
+            "expectedPower": 130,
+            "powerRatio": 0.79,
+            "monsterHp": 1,
+            "bossHp": 1,
+            "damage": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "T3_RELOAD_CHECKPOINTS",
+      "status": "PASS",
+      "detail": {
+        "checkpointsVerified": [
+          "prep",
+          "inNode",
+          "postBossPending",
+          "postBossTree",
+          "defeat",
+          "finalVictory"
+        ],
+        "postBossPendingIdempotent": true,
+        "finalVictoryMetaPointsAfterPrior3PtDefeatRun": 111
+      }
+    },
+    {
+      "id": "T4_SIMULTANEOUS_DEATH",
+      "status": "PASS",
+      "detail": {
+        "outcomeKind": "defeat",
+        "playerAlive": false,
+        "screenStateAfterSettle": "defeat",
+        "metaPointsKeptFromDepth1": 3,
+        "bossesDefeatedCount": 1
+      }
+    },
+    {
+      "id": "T5_STORAGE_RETRY",
+      "status": "PASS",
+      "detail": {
+        "initialFailReason": "storage-write-failed",
+        "storagePhaseWhileBlocked": "inNode",
+        "pendingCommitPhaseInRam": "postBossPending",
+        "retrySucceeded": true,
+        "reloadedScreenState": "postBossPending",
+        "reloadedMetaPoints": 3
+      }
+    },
+    {
+      "id": "T6_CORRUPT_AND_LEGACY_ISOLATION",
+      "status": "PASS",
+      "detail": {
+        "corruptDetected": true,
+        "backupWrittenOnce": true,
+        "mainKeyPreservedUntilExplicitReset": true,
+        "resetCleanedProfile": true,
+        "legacySaveByteIdentical": true,
+        "legacyPendingByteIdentical": true,
+        "legacyKeysNeverReadOrWritten": true
+      }
+    }
+  ]
+}

@@ -1,14 +1,14 @@
 # Dungeon Rework — Flow theo từng milestone
 
-Revision: 3 · 2026-11-16 · DUNGEON-PLAN-FLOW-03 · nguồn C10/C11 trong DESIGN_CHECKLIST.
+Revision: 5 · 2026-11-28 · DUNGEON-PLAN-FLOW-05 · nguồn C10/C11 + Orchestrated Workflow + tổng quát hóa thành skill `feature-planning` có bước `spike` trước `P0` (user 2026-11-28).
 
-**Hiệu lực mới:** plan milestone → hoàn thiện spec/concept → user khóa spec milestone → implement từng ticket → nghiệm thu milestone → milestone kế. Không cần planning xong toàn rework mới được implement P1. P0 là hồ sơ điều phối/coverage, không là global implementation gate.
+**Hiệu lực mới:** `[0. spike / brainstorm]` *(tương tác 1-1, cho phép thử nghiệm tự do kể cả prototype/code spike, trước P0 cho đợt ý tưởng/rework mới)* → `[1. P0: coverage, contracts, thứ tự]` → `[2. từng milestone: plan → hoàn thiện spec/concept → user khóa spec → implement từng ticket → nghiệm thu → milestone kế]`. Tiến độ **DR-P5/P6** của `dungeon-redesign` giữ nguyên không bị ảnh hưởng. Không cần planning xong toàn rework mới được implement mốc đầu. P0 là hồ sơ điều phối/coverage, không là global implementation gate. Skill đã đổi tên thành **`feature-planning`** (`$feature-planning spike|p0|next|run|step|status`); `$feature-planning next` (hoặc `run`) vận hành như **orchestrated workflow theo pha**: tự động chạy liên tục từng mục trong pha `spec-plan` (đến `request_lock_approval`) hoặc `spec-implement` (đến `request_milestone_acceptance`) qua chu trình **Orchestrator → Coder → Reviewer/QA**, đưa mục bị block cần human vào nhánh chờ (`waitingHuman`) để tiếp tục các mục độc lập.
 
 Bản rev1 có cả progress audit trước thay đổi được giữ nguyên ở [WORKFLOW_R1_HISTORY.md](WORKFLOW_R1_HISTORY.md); audit lock global cũ ở [SPEC_LOCK_R1_HISTORY.md](SPEC_LOCK_R1_HISTORY.md). Những yêu cầu global lock/chờ P2–P6 trong hồ sơ cũ được C10 supersede **về quy trình**, không xóa approval hay đổi gameplay/spec đã duyệt. Plans/specs/tickets P0/P1 giữ bytes hiện có cho tới task migration cụ thể; không tự xem chúng đã đạt lock P1.
 
 ## 1. Cách dùng
 
-Trong session mới ở branch codex/dungeon-skill-rework, gọi **$dungeon-planning next**. Skill chạy [next.mjs](next.mjs) để đọc [PROGRESS.json](PROGRESS.json), chọn một bước hợp lệ và thực hiện bước đó. User không phải nhớ ID đang tới đâu hoặc tự viết prompt dài mỗi lần.
+Trong session mới ở branch codex/dungeon-skill-rework, gọi **$feature-planning next** (hoặc **$feature-planning spike `<slug>`** để khám phá ý tưởng mới trước P0). Skill chạy [next.mjs](next.mjs) để đọc [PROGRESS.json](PROGRESS.json), chọn một bước hợp lệ và thực hiện bước đó. User không phải nhớ ID đang tới đâu hoặc tự viết prompt dài mỗi lần.
 
 Lệnh kiểm tra thuần đọc:
 
@@ -19,7 +19,7 @@ node docs/dungeon-redesign/planning/next.mjs next --json
 
 Script chỉ phân tích và trả action/reasons/suggestedPrompt; không tự sửa file, gọi shell/LLM, tạo approval hoặc thực thi code game. **Skill/agent thực hiện action** khi user gọi next. Chạy CLI để test trong task sửa workflow không tự mở ticket được selector đề xuất.
 
-Mỗi lần next = một bước/task, không chạy xuyên nhiều ticket/milestone. Nếu đang có task IN_PROGRESS hợp lệ thì ưu tiên tiếp tục. Sau hoàn tất, cập nhật progress/handoff và dừng; lần next sau mới chọn bước tiếp. Khi milestone đã có user acceptance thật, lần next tiếp theo tự chọn milestone theo **thứ tự P0 đã duyệt: P1→P3→P2→P4→P5→P6**. Không gán thứ tự theo số ID hay vị trí record trong JSON. Chỉ thị user mới rõ phạm vi tiếp tục ưu tiên.
+Mỗi lần **`next` / `run`** = **auto-orchestrate toàn bộ pha hiện tại** (`spec-plan` hoặc `spec-implement`). Sau mỗi mục/ticket hoàn tất và đạt **Reviewer/QA PASS**, Orchestrator cập nhật `PROGRESS.json`, chạy lại selector để tự động sang mục kế tiếp trong cùng pha cho tới khi chạm human gate (`request_lock_approval`, `request_milestone_acceptance`, `request_task_review`, `request_human_unblock`). Nếu 1 mục bị block cần human nhưng không ảnh hưởng mục độc lập khác, Orchestrator ghi `waitingHuman` cho mục đó và tiếp tục chạy các mục không phụ thuộc; khi hết mục `runnable` mới dừng báo tổng hợp cho human unblock một lượt. Muốn chạy đúng 1 bước đơn lẻ thì dùng **`step`**. Nếu đang có task `IN_PROGRESS` hợp lệ thì ưu tiên tiếp tục. Khi milestone đã có user acceptance thật, lần `next` tiếp theo tự chọn milestone theo **thứ tự P0 đã duyệt: P1→P3→P2→P4→P5→P6**. Không gán thứ tự theo số ID hay vị trí record trong JSON. Chỉ thị user mới rõ phạm vi tiếp tục ưu tiên.
 
 Nguồn máy đọc: [DR-P0_PLAN.md](DR-P0_PLAN.md) §6 (planning order) và §5 (producer/consumer contracts). PROGRESS.orderSource ràng buộc đúng revision/hash/approval; script đọc bảng P0, đối chiếu đủ/không trùng IDs và dependency producer đi trước consumer, rồi mới chọn milestone. Nếu thiếu/sai/stale nguồn thì repair_progress có prompt sửa, **không fallback thứ tự số hoặc tự sort lại bản đã duyệt**. Chỉ tái dùng thứ tự/contracts P0; yêu cầu global lock lịch sử trong P0 đã được C10 thay bằng lock từng milestone.
 
@@ -67,8 +67,10 @@ Kết thúc bước: sửa header status thật, ghi output/proof/checks/issues 
 
 Design Harness/A-H2/Reference Protocol, game-art và mobile-first+desktop-equivalent giữ hiệu lực. Auto-next cấp quyền **chọn/thực hiện một bước** trong workflow, không tự duyệt visual/spec/playtest, đổi gameplay/balance ngoài baseline, merge/main/deploy hoặc tắt máy. Các lệnh push/shutdown là authorization riêng cho session user giao, không mặc định cho mọi next.
 
-## 7. Ủy quyền subagent
+## 7. Kiến trúc 3 vai trò & ủy quyền subagent
 
-- **Model theo công cụ:** Claude (Claude Code) dùng `haiku`, GPT (Codex) dùng `luna`, Antigravity dùng `hydrogen` (`Model: "flash"`), theo quy tắc tại `AGENTS.md`.
-- **Khi nên dùng:** phiên chính dài (`>300k` context) hoặc cần giữ sạch **và** task rõ ranh giới, viết mới/sửa lặp khối lượng lớn, ít rủi ro phá bất biến lõi (VFX, UI/HUD, view/asset binding, bộ unit test, refactor độc lập, cập nhật tài liệu nhiều file) sau khi model chính đã chốt spec/contract (và lock milestone nếu là CODE/ART). Brief phải chỉ rõ spec/file cần đọc, deliverables, cấm tự đổi gameplay/balance/file khóa hash, cấm tự sửa `PROGRESS.json`/`HANDOFF.md` (trừ khi được giao), và lưu ý PowerShell 5.1 dùng `;`.
-- **Khi không nên dùng:** task nhỏ/vừa (vài chục đến vài trăm dòng, tránh lãng phí ~100k–150k token đọc lại ngữ cảnh); sửa sâu logic simulation/combat lõi; bước thiết kế kiến trúc, chốt spec, đánh giá visual/playtest hoặc cập nhật trạng thái/approval. Model chính vẫn review diff, verify thực tế và cập nhật `PROGRESS.json`/`HANDOFF.md`.
+- **Phân vai theo nền tảng (theo `AGENTS.md`):**
+  - **Orchestrator (model chính):** Antigravity `neon` / Claude Code `sonnet` / Codex `sol` — điều phối vòng lặp pha, đánh giá DAG & nhánh chờ `waitingHuman`, chốt spec/contract/brief, verify cuối, cập nhật ticket/`PROGRESS.json`/`HANDOFF.md`.
+  - **Coder (subagent):** Antigravity `hydrogen` (`Model: "flash"`) / Claude Code `haiku` / Codex `luna` — triển khai spec/code/test/evidence theo brief chặt chẽ; cấm tự đổi gameplay/balance/file khóa hash, cấm tự sửa `PROGRESS.json`/`HANDOFF.md` (trừ khi được giao), lưu ý PowerShell 5.1 dùng `;`.
+  - **Reviewer / QA (subagent độc lập):** Antigravity `neon` (`Model: "inherit"`) / Claude Code `sonnet` / Codex `sol` — review diff/artifact sau mỗi mục so với spec/contract/AC/bất biến/i18n/mobile+desktop/evidence; trả `PASS` hoặc `CHANGES_REQUIRED` (tối đa 2 vòng fix trước khi leo thang vào `waitingHuman`).
+- **Ranh giới:** Tác vụ thuần metadata/hash cực nhỏ Orchestrator có thể tự xử lý trực tiếp, nhưng mọi ticket `SPEC`/`CODE`/`ART`/`VERIFY` đều qua Reviewer/QA độc lập trước khi đánh dấu `DONE`. Technical QA `PASS` ≠ User Approval (spec-lock, visual, playtest vẫn cần human).

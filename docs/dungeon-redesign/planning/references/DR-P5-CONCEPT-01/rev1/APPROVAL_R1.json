@@ -1,0 +1,26 @@
+{
+  "ref_id": "DR-P5-UI-T01",
+  "task_id": "DR-P5-CONCEPT-01",
+  "revision": 1,
+  "status": "ACCEPTED",
+  "approval_type": "USER VISUAL APPROVAL",
+  "approval": {
+    "quote": "ok, duyệt",
+    "date": "2026-11-28",
+    "source": "Hội thoại người dùng phản hồi gói review DR-P5-UI-T01 rev1 (2026-11-28)."
+  },
+  "scope": "Bố cục, thứ bậc thông tin, bảng màu đồng bộ dungeonP3.css và quy tắc không thêm 22 icon mod (R11) cho 5 màn hình ngoài trận DR-P5 (Menu/Ascension/Continue, Unlock 9 mục/full catalog, Tree 9 nấc + Node Preview/cảnh báo +0, Summary Victory/Defeat, hộp thoại Storage Retry & Corrupt Reset) trên 320/390/844/1440 vi/en.",
+  "artifacts": {
+    "readme": {
+      "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/README.md"
+    },
+    "manifest": {
+      "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/manifest.json"
+    },
+    "targetImage": {
+      "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/images/M390-tree-preview-vi.png",
+      "sha256": "5bb56c0ccd8baf356003ae2364fb9fda92d98e17970bf6734e6eaf8bc6fe141d"
+    }
+  },
+  "followup_note": "Cùng lượt duyệt, người dùng yêu cầu bổ sung cơ chế tính Lực chiến ẩn để cân bằng quái/Boss ở giai đoạn late-game khi đã unlock đủ và build quá mạnh; tách sang ticket DR-P5-SPEC-03, không làm thay đổi target UI DR-P5-UI-T01 rev1 (người dùng nêu rõ có thể không cần hiển thị lên UI)."
+}

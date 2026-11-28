@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "milestone": "DR-P5",
+  "status": "ACCEPTED",
+  "scope": "USER_PLAYTEST_ACCEPTANCE",
+  "date": "2026-11-28",
+  "approval": {
+    "quote": "chỉnh xong thì đánh dấu là đã duyệt",
+    "date": "2026-11-28",
+    "source": "Hội thoại task hiện tại sau playtest ?playtest=dungeon-p5 (user yêu cầu 4 điều chỉnh cuối: animation Boss ngã xuống, thưởng mảnh phân giải RNG theo depth, mở rộng Seal Binder ring, tăng tốc Chain Warden hook, rồi đánh dấu đã duyệt)."
+  },
+  "finalAdjustmentsVerified": [
+    "Boss death animation hold (1150ms) + death frame + bossDeathBurst VFX (66 ticks) cho cả 4 Boss trước khi mở thưởng/Summary",
+    "Thưởng mảnh phân giải (shards) deterministic RNG theo depth (D1-2: 1-2, D3-4: 2-3, D5-6: 2-4, D7-8: 3-5), idempotent theo outcomeId, hiển thị trên header thưởng Boss",
+    "Seal Binder Vành kép (ring): outer 5D -> 11D, inner 3.2D, core 3.5D (ép né 2 nhịp đúng mechanic)",
+    "Chain Warden Quăng móc (hook): windup 51 -> 34, speed 6D -> 13.5D, range 7D -> 8D"
+  ],
+  "verification": {
+    "typecheck": "PASS",
+    "build": "PASS (156 modules)",
+    "unitTests": "514/514 PASS (clean .test-build)",
+    "independentQA": "VERDICT: PASS"
+  }
+}

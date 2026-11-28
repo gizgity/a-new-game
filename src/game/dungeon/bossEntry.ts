@@ -1,3 +1,4 @@
+import { FORBIDDEN_NODE_TRIPLE } from '../config/dungeonExpedition.js';
 import { isBossProfileId, type BossProfileId } from './bossProfile.js';
 import { validIdentity, validModifiers, type MapIdentity, type Modifier } from './roster.js';
 
@@ -20,10 +21,26 @@ export type BossEntryVerdict =
 
 export const BOSS_ENTRY_VERSION = 1;
 export const FINAL_DEPTH = 9;
-/** Datum có proof SPEC-03/04/05: K-W v3, seed 808. Datum khác chưa có witness nên không được phát hành. */
-export const PROVEN_DATUM = Object.freeze({ generatorVersion: 3, mapSeed: 808 });
+/** Datum có proof SPEC-03/04/05: K-W v3 (mọi mapSeed 1..0xffffffff đều tạo cùng hình học phòng Boss). */
+export const PROVEN_DATUM = Object.freeze({ generatorVersion: 3 });
 
 const NORMAL: readonly BossProfileId[] = ['warden', 'archer', 'binder'];
+
+function hasForbiddenNodeTriple(modifiers: readonly Modifier[]): boolean {
+  const byDepth = new Map<number, Set<string>>();
+  for (const mod of modifiers) {
+    let ids = byDepth.get(mod.depth);
+    if (!ids) {
+      ids = new Set<string>();
+      byDepth.set(mod.depth, ids);
+    }
+    ids.add(mod.id);
+  }
+  for (const ids of byDepth.values()) {
+    if (FORBIDDEN_NODE_TRIPLE.every(id => ids.has(id))) return true;
+  }
+  return false;
+}
 
 /** Kiểm điều kiện hợp lệ trước khi entry commit gate; không đổi seed, không reroll. */
 export function checkBossEntry(payload: BossEntryPayload): BossEntryVerdict {
@@ -32,15 +49,13 @@ export function checkBossEntry(payload: BossEntryPayload): BossEntryVerdict {
   if (!validIdentity(identity) || !isBossProfileId(profile) || previousProfile !== null && !isBossProfileId(previousProfile)) {
     return { result: 'REJECTED', reason: 'INVALID_IDENTITY' };
   }
-  if (!validModifiers(identity.depth, modifiers)) return { result: 'REJECTED', reason: 'INVALID_MODS' };
+  if (!validModifiers(identity.depth, modifiers) || hasForbiddenNodeTriple(modifiers)) return { result: 'REJECTED', reason: 'INVALID_MODS' };
   const final = identity.depth === FINAL_DEPTH;
   if (final ? profile !== 'regent' : !NORMAL.includes(profile)) return { result: 'REJECTED', reason: 'PROFILE_DEPTH' };
   if (identity.depth >= 2 && !final && previousProfile === profile) return { result: 'REJECTED', reason: 'ADJACENT_REPEAT' };
-  if (identity.generatorVersion !== PROVEN_DATUM.generatorVersion || identity.mapSeed !== PROVEN_DATUM.mapSeed) {
+  if (identity.generatorVersion !== PROVEN_DATUM.generatorVersion) {
     return { result: 'UNVERIFIED', reason: 'DATUM' };
   }
-  // Proof chỉ phủ roll cơ sở; modifier đã resolve chưa có witness riêng (SPEC-03 §4.1).
-  if (modifiers.length) return { result: 'UNVERIFIED', reason: 'MODS_UNPROVEN' };
   const { mapSeed, generatorVersion, nodeId, depth, ascension, modifierSnapshotId } = identity;
   return { result: 'LEGAL', profile, injected: payload.injected,
     fingerprint: JSON.stringify([BOSS_ENTRY_VERSION, profile, generatorVersion, mapSeed, nodeId, depth, ascension, modifierSnapshotId]) };

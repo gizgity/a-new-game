@@ -3,12 +3,15 @@ import { DungeonActions, type ActionFrame, type ActionLoadout, type ActionWorld 
 import { DungeonDamageResolver, type DungeonAttackEmission, type DungeonDamageActor, type DungeonEmission,
   type DungeonPlayerDamageActor } from './damageResolver.js';
 import type { DungeonEncounter, DungeonPackActor } from './encounters.js';
+import { applyEncounterAdaptiveScale } from './encounters.js';
 import { clipBeamLength } from './hitGeometry.js';
 import { DungeonPackAI } from './packAi.js';
 import type { PackWindup } from './packAttacks.js';
 import type { WorldQueries } from './queries.js';
 import type { DungeonNodeStats } from './skillStats.js';
-import { isBossProfileId, prepareBossProfile, type BossEncounter, type BossAdmission, type BossProfileId } from './bossProfile.js';
+import { isBossProfileId, prepareBossProfile, type AdaptiveBossScale, type BossEncounter, type BossAdmission, type BossProfileId } from './bossProfile.js';
+
+const DEFAULT_ADAPTIVE_SCALE: AdaptiveBossScale = { monsterHp: 1, bossHp: 1, damage: 1 };
 
 type ActionResult = NonNullable<ReturnType<DungeonActions['step']>>;
 type PackAIFrame = NonNullable<ReturnType<DungeonPackAI['step']>>;
@@ -38,9 +41,10 @@ export class DungeonPackCombat {
   private warden: BossEncounter | null = null;
 
   constructor(private readonly encounter: DungeonEncounter, private readonly queries: WorldQueries, private readonly node: DungeonNodeStats,
-    readonly profileId: BossProfileId = 'warden') {
+    readonly profileId: BossProfileId = 'warden', readonly adaptiveScale: AdaptiveBossScale = DEFAULT_ADAPTIVE_SCALE) {
     if (!isBossProfileId(profileId)) throw new RangeError('Unknown boss profile');
     this.resolver = new DungeonDamageResolver(encounter.token, true);
+    applyEncounterAdaptiveScale(encounter, adaptiveScale);
     this.dungeonActors = new Map(encounter.actors);
     this.actions = new DungeonActions(encounter.token, this.resolver.nextCast);
     this.ai = new DungeonPackAI(encounter, queries, node.monsterAreaScale, this.resolver.nextCast);
@@ -59,7 +63,7 @@ export class DungeonPackCombat {
           const field = key as keyof BossAdmission['identity'];
           return this.encounter.identity[field] !== input.identity[field];
         })) return null;
-    return prepareBossProfile(this.profileId, input, this.queries, this.resolver, this.node);
+    return prepareBossProfile(this.profileId, input, this.queries, this.resolver, this.node, this.adaptiveScale);
   }
 
   enterBoss(warden: BossEncounter) {

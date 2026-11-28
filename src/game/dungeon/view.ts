@@ -34,13 +34,18 @@ export class DungeonView {
   advanceP2(live: DungeonP2Run, frame: NonNullable<ReturnType<DungeonP2Run['step']>>, camera: WorldCamera) {
     this.combat?.advance(live, frame, camera);
   }
+  advanceDeathHold() {
+    this.combat?.advanceDeathPresentation();
+  }
   render(camera: WorldCamera, gate: GateState, p: Point, angle: number, moving: boolean, aim: Point | null,
     cues: readonly FixtureCue[] = [], deltaMs = 0, skillFrame?: DungeonSkillFrame,
     live?: DungeonP2Run, queries?: WorldQueries) {
     const cam = this.scene.cameras.main;
     cam.setZoom(camera.zoom).centerOn(camera.center.x, camera.center.y * camera.q);
     const v = camera.visibleRect;
-    if (live && queries) this.combat?.render(live, camera, queries);
+    if (live && queries) (this.combat as {
+      render(live: DungeonP2Run, camera: WorldCamera, queries: WorldQueries, isBehindWall?: (point: Point) => boolean): void;
+    } | undefined)?.render(live, camera, queries, pt => this.environment.isBehindWall(pt));
     else if (!this.combat) for (const [i, m] of this.actors.entries()) {
       let sprite = this.enemies.get(m.memberId);
       if (m.x < v.x - 64 || m.y < v.y - 80 || m.x > v.x + v.width + 64 || m.y > v.y + v.height + 80) {

@@ -123,16 +123,16 @@ test('S04–S07 separate cap buckets, Ward and field scaling', () => {
 
 test('W01–W05 depth, Ascension, final profile, HP ratio and fractional Flask scalars', () => {
   const grunt = { kind: 'monster', hp: 60, damage: 5 };
-  const boss = { kind: 'boss', hp: 2400, damage: 24 };
-  const final = { kind: 'final', hp: 14000, damage: 32 };
+  const boss = { kind: 'boss', hp: 4200, damage: 24 };
+  const final = { kind: 'final', hp: 24000, damage: 32 };
   const capped = mods(['D01', 100], ['D02', 100], ['B05', 80]);
   assert.deepEqual(scaleDungeonEnemy(grunt, 1, 0), { hp: 60, damage: 5 });
-  near(scaleDungeonEnemy(boss, 1, 0).hp, 2400);
+  near(scaleDungeonEnemy(boss, 1, 0).hp, 4200);
   const lastGrunt = scaleDungeonEnemy(grunt, 9, 4, capped);
   near(lastGrunt.hp, 352.8); near(lastGrunt.damage, 13.23);
   near(scaleDungeonEnemy(boss, 8, 4, capped).damage, 63.504);
   const finalStats = scaleDungeonEnemy(final, 9, 4, capped);
-  near(finalStats.hp, 39200); near(finalStats.damage, 62.72);
+  near(finalStats.hp, 67200); near(finalStats.damage, 62.72);
   assert.equal(capped.maxHP, 160);
   assert.equal(rescaleDungeonHP(35, 100, 160), 56);
   assert.equal(rescaleDungeonHP(56, 160, 160), 56);

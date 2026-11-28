@@ -24,14 +24,15 @@ type Boss = DungeonDamageActor & { point: Point; zone: 'boss'; maxHP: number };
 type EncounterEnd = 'bossDefeated' | 'defeat' | 'discarded';
 
 export class DungeonWarden {
-  static prepare(input: WardenEntry, queries: WorldQueries, resolver: DungeonDamageResolver, node: DungeonNodeStats) {
+  static prepare(input: WardenEntry, queries: WorldQueries, resolver: DungeonDamageResolver, node: DungeonNodeStats,
+    adaptive?: Readonly<{ monsterHp: number; bossHp: number; damage: number }>) {
     if (input.token !== resolver.token || input.maskVersion !== queries.maskVersion ||
         !Number.isSafeInteger(input.bossSpawnId) || input.bossSpawnId <= 0) return null;
     // Stage with an isolated engaged mask; only K-W can mutate the live gate.
     const engaged = new WorldQueries(queries.grid, input.layout);
     engaged.setGate('engaged');
     const pads = registerWardenPads(input.layout, engaged);
-    return pads && new DungeonWarden(input, pads, queries, resolver, node);
+    return pads && new DungeonWarden(input, pads, queries, resolver, node, adaptive);
   }
 
   readonly actor: Boss;
@@ -56,18 +57,22 @@ export class DungeonWarden {
   private nextSpawnId: number;
   private terminal: { outcome: EncounterEnd; tick: number; removedAdds: readonly number[] } | null = null;
 
+  private readonly bossAdaptive: Readonly<{ hp: number; damage: number }> | undefined;
+
   private constructor(private readonly input: WardenEntry, private readonly pads: readonly WardenPad[],
-    private readonly queries: WorldQueries, private readonly resolver: DungeonDamageResolver, private readonly node: DungeonNodeStats) {
+    private readonly queries: WorldQueries, private readonly resolver: DungeonDamageResolver, private readonly node: DungeonNodeStats,
+    adaptive?: Readonly<{ monsterHp: number; bossHp: number; damage: number }>) {
     const { identity: { depth, ascension }, bossSpawnId, tick, layout } = input;
     const { boss, bossEntry } = layout;
-    const { hp } = scaleDungeonEnemy({ hp: WARDEN.hp, damage: 0, kind: 'boss' }, depth, ascension, node);
+    this.bossAdaptive = adaptive ? { hp: adaptive.bossHp, damage: adaptive.damage } : undefined;
+    const { hp } = scaleDungeonEnemy({ hp: WARDEN.hp, damage: 0, kind: 'boss' }, depth, ascension, node, undefined, this.bossAdaptive);
     this.actor = { id: bossSpawnId, role: 'boss', side: 'enemy', zone: 'boss', radius: WARDEN.radius, point: { ...boss }, hp, maxHP: hp };
     this.hpBefore = hp;
     this.nextSpawnId = bossSpawnId + 1;
     this.phaseStart = tick;
     this.phaseEnd = tick + 1;
     this.facing = aimAt(boss, bossEntry);
-    this.adds = new WardenAdds(input, node, queries, resolver.nextCast);
+    this.adds = new WardenAdds(input, node, queries, resolver.nextCast, adaptive);
   }
 
   get actors(): readonly DungeonDamageActor[] { return [this.actor, ...this.adds.actors.values()]; }
@@ -102,7 +107,8 @@ export class DungeonWarden {
     const { attackId: cast, pattern: source, shape, origin } = attack;
     const pattern = this.pattern;
     const { depth, ascension } = this.input.identity;
-    const { damage } = scaleDungeonEnemy({ hp: WARDEN.hp, damage: pattern.damage, kind: 'boss' }, depth, ascension, this.node);
+    const { damage } = scaleDungeonEnemy({ hp: WARDEN.hp, damage: pattern.damage, kind: 'boss' }, depth, ascension, this.node,
+      undefined, this.bossAdaptive);
     const base = { cast, emission: 0, source, side: 'enemy' as const, zone: 'boss' as const, owner: this.actor.id, damage, origin };
     if (this.phase === 'windup' && attack.commitTick === tick) {
       if (this.actor.hp <= 0) return emissions;

@@ -4,10 +4,11 @@ import { DUNGEON_EFFECTS, DUNGEON_REWARDS, DUNGEON_SUPPORT, type SkillId, type S
 import { PLAYER_RADIUS, PLAYER_SPEED } from '../movement.js';
 import type { ActionFrame, ActionLoadout, ActionWorld } from './actions.js';
 import { DungeonAuxSkills } from './auxSkills.js';
-import { editDungeonBuild, type DungeonBuildCommand, type DungeonSlotId } from './build.js';
+import { editDungeonBuild, type DungeonBuild, type DungeonBuildCommand, type DungeonSlotId } from './build.js';
 import type { Rect } from './camera.js';
 import type { DungeonPlayerDamageActor } from './damageResolver.js';
-import type { BossProfileId } from './bossProfile.js';
+import type { AdaptiveBossScale, BossProfileId } from './bossProfile.js';
+import type { NodeOutcomeEnvelope } from './expeditionRun.js';
 import { DungeonEncounterProgress } from './encounterProgress.js';
 import { createDungeonEncounter } from './encounters.js';
 import type { Point } from './geometry.js';
@@ -23,6 +24,13 @@ type Skills = Readonly<{ main: DungeonSkillStats; aux: readonly [DungeonSkillSta
 type Checkpoint = Readonly<Verdict & { schemaVersion: 1; revision: number; phase: 'postBoss'; rewards: DungeonRewardState;
   resources: Readonly<{ hp: number; maxHP: number; charge: number; reuseReadyTick: number; hot: null;
     ward: null; protection: null; auxReady: readonly [number, number]; dashCharges: number }> }>;
+
+export type DungeonP2ExpeditionConfig = Readonly<{
+  runId: string;
+  catalog: DungeonRewardRun['catalog'];
+  initialBuild: DungeonBuild;
+  adaptiveScale?: AdaptiveBossScale;
+}>;
 
 const reject = (reason: string) => ({ ok: false as const, reason });
 
@@ -49,41 +57,47 @@ export class DungeonP2Run {
 
   constructor(private readonly session: WorldSession, private readonly nextCommand: () => CommandHeader, rewardSeed: number,
     private readonly prepare: (checkpoint: Checkpoint) => void = () => {}, private readonly trigger = triggerDungeonReward,
-    skillReview = false, reviewLoadout: string | null = null, readonly profileId: BossProfileId = 'warden') {
+    skillReview = false, reviewLoadout: string | null = null, readonly profileId: BossProfileId = 'warden',
+    expedition?: DungeonP2ExpeditionConfig) {
     const { identity, modifiers, layout } = session.definition;
     this.binding = { identity, token: session.token };
-    const runId = JSON.stringify(['p2', identity.nodeId, identity.depth, identity.ascension, identity.modifierSnapshotId, rewardSeed,
+    const runId = expedition ? expedition.runId : JSON.stringify(['p2', identity.nodeId, identity.depth, identity.ascension, identity.modifierSnapshotId, rewardSeed,
       ...(skillReview ? ['vfx-review'] : [])]);
     this.run = { schemaVersion: 1, runId, rewardSeed,
-      catalog: { actives: DUNGEON_REWARDS.initialActives, supports: DUNGEON_REWARDS.initialSupports } };
-    const rolled = rollDungeonStarter(this.run);
-    const created = createDungeonEncounter(session, this.binding);
-    if (!rolled.ok) throw new Error(rolled.reason);
+      catalog: expedition ? structuredClone(expedition.catalog) : { actives: DUNGEON_REWARDS.initialActives, supports: DUNGEON_REWARDS.initialSupports } };
+    const created = createDungeonEncounter(session, this.binding, expedition?.adaptiveScale);
     if (!created.ok) throw new Error(created.reason);
-    const extraAux = rolled.build.ownedActives.includes('A7') ? 'A8' : 'A7';
-    let build: DungeonRewardState['build'] = skillReview ? {
-      ...rolled.build,
-      ownedActives: Object.keys(DUNGEON_EFFECTS) as SkillId[],
-      copies: [...rolled.build.copies, ...(Object.keys(DUNGEON_SUPPORT) as SupportId[])
-        .filter(supportId => !rolled.build.copies.some(copy => copy.supportId === supportId))
-        .map(supportId => ({ copyId: 'review:' + supportId, supportId, location: 'bag' as const }))],
-      slots: rolled.build.slots.map(slot => slot.slotId === 'sub2' ? { ...slot, activeId: extraAux } : slot),
-    } : rolled.build;
-    const presets: Partial<Record<string, SupportId[]>> = {base: [], chain: ['P3'], pierce: ['P2'], both: ['P3', 'P2']};
-    const preset = skillReview && reviewLoadout ? presets[reviewLoadout] : undefined;
-    if (Array.isArray(preset)) {
-      const presetCopies = build.copies.map(copy => {
-        const index = preset.indexOf(copy.supportId);
-        if (index >= 0) return { ...copy, location: {slotId: 'main' as const, socketIndex: index} };
-        return copy.location !== 'bag' && copy.location.slotId === 'main' ? {...copy, location: 'bag' as const} : copy;
-      });
-      build = {...build, copies: presetCopies, slots: build.slots.map(slot =>
-        slot.slotId === 'main' ? {...slot, activeId: 'A2'} : slot)};
+    let build: DungeonRewardState['build'];
+    if (expedition) {
+      build = structuredClone(expedition.initialBuild);
+    } else {
+      const rolled = rollDungeonStarter(this.run);
+      if (!rolled.ok) throw new Error(rolled.reason);
+      const extraAux = rolled.build.ownedActives.includes('A7') ? 'A8' : 'A7';
+      build = skillReview ? {
+        ...rolled.build,
+        ownedActives: Object.keys(DUNGEON_EFFECTS) as SkillId[],
+        copies: [...rolled.build.copies, ...(Object.keys(DUNGEON_SUPPORT) as SupportId[])
+          .filter(supportId => !rolled.build.copies.some(copy => copy.supportId === supportId))
+          .map(supportId => ({ copyId: 'review:' + supportId, supportId, location: 'bag' as const }))],
+        slots: rolled.build.slots.map(slot => slot.slotId === 'sub2' ? { ...slot, activeId: extraAux } : slot),
+      } : rolled.build;
+      const presets: Partial<Record<string, SupportId[]>> = {base: [], chain: ['P3'], pierce: ['P2'], both: ['P3', 'P2']};
+      const preset = skillReview && reviewLoadout ? presets[reviewLoadout] : undefined;
+      if (Array.isArray(preset)) {
+        const presetCopies = build.copies.map(copy => {
+          const index = preset.indexOf(copy.supportId);
+          if (index >= 0) return { ...copy, location: {slotId: 'main' as const, socketIndex: index} };
+          return copy.location !== 'bag' && copy.location.slotId === 'main' ? {...copy, location: 'bag' as const} : copy;
+        });
+        build = {...build, copies: presetCopies, slots: build.slots.map(slot =>
+          slot.slotId === 'main' ? {...slot, activeId: 'A2'} : slot)};
+      }
     }
     this.encounter = created.encounter;
     this.nodeStats = resolveDungeonNodeStats(modifiers);
     this.player = { id: -1, role: 'player', side: 'player', zone: 'dungeon', point: layout.entry, hp: this.nodeStats.maxHP, radius: PLAYER_RADIUS };
-    this.combat = new DungeonPackCombat(this.encounter, session.queries, this.nodeStats, profileId);
+    this.combat = new DungeonPackCombat(this.encounter, session.queries, this.nodeStats, profileId, expedition?.adaptiveScale);
     this.progress = new DungeonEncounterProgress(session, this.encounter, this.run,
       { runId, nodeId: identity.nodeId, depth: identity.depth, build, pending: null, receipts: {} },
       this.player.id, nextCommand, trigger, undefined, skillReview);
@@ -276,6 +290,48 @@ export class DungeonP2Run {
     this.exited = true;
     this.staged = this.checkpoint = null;
     this.progress.exitCombat(this.combat, this.auxiliary);
+  }
+
+  get adaptiveScale() { return this.combat.adaptiveScale; }
+
+  /** Read the terminal node outcome in K-B §3.4 / K-X §5.3 envelope format, or null if still in progress. */
+  nodeOutcome(): NodeOutcomeEnvelope | null {
+    const snap = this.progress.snapshot();
+    const { runId, nodeId, depth, build } = this.state;
+    if (snap.phase === 'defeat') {
+      return {
+        kind: 'defeat',
+        outcomeId: JSON.stringify([runId, nodeId, 'defeat']),
+        runId,
+        nodeId,
+        depth,
+        playerAlive: false,
+      };
+    }
+    if (snap.verdict && (this.status === 'postBoss' || this.status === 'victory' || this.status === 'settling')) {
+      const clonedBuild = structuredClone(build);
+      if (depth === 9) {
+        return {
+          kind: 'final-clear',
+          outcomeId: snap.verdict.clearId,
+          runId,
+          nodeId,
+          depth: 9,
+          playerAlive: true,
+          build: clonedBuild,
+        };
+      }
+      return {
+        kind: 'normal-clear',
+        outcomeId: snap.verdict.clearId,
+        runId,
+        nodeId,
+        depth,
+        playerAlive: true,
+        build: clonedBuild,
+      };
+    }
+    return null;
   }
 
   inspect(_alive?: boolean) {

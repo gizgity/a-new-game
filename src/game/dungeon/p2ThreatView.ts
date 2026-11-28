@@ -124,8 +124,10 @@ export class DungeonP2ThreatView {
 
   batch(batch: NonNullable<ReturnType<DungeonPackCombat['step']>>, zone: Zone, queries: WorldQueries, camera: WorldCamera) {
     for (const shot of batch.paths) {
-      if (shot.source === 'archer' || shot.source === 'spines') {
-        this.draw({ outline: [shot.from, shot.to], color: shot.source === 'archer' ? ember : gold }, camera, 'active');
+      if (shot.source === 'archer') {
+        this.arrow(shot.from, shot.to, camera);
+      } else if (shot.source === 'spines') {
+        this.spine(shot.from, shot.to, camera);
       } else if (shot.source === 'archer.volley') {
         this.dart(shot.from, shot.to, camera);
       } else if (shot.source === 'regent.fan' || shot.source === 'regent.storm') {
@@ -142,6 +144,76 @@ export class DungeonP2ThreatView {
     for (const { family, source, origin, shape } of batch.lanes) if (source === 'snareLine') {
       const [paint] = this.cached(`lane:${family}`, queries, () => [lane(queries, zone, origin, shape.direction, shape.length, shape.width)]);
       this.draw(paint, camera, 'active');
+      this.snareCore(origin, shape.direction, shape.length, camera);
+    }
+  }
+
+  /** Fiery red-orange archer bolt with glowing trail and sharp white-core arrowhead. */
+  private arrow(from: Point, to: Point, camera: WorldCamera) {
+    const q = camera.q, zoom = camera.zoom;
+    const fx = from.x, fy = from.y * q, tx = to.x, ty = to.y * q;
+    const dx = tx - fx, dy = ty - fy, len = Math.hypot(dx, dy);
+    const ux = len > 1e-4 ? dx / len : 1, uy = len > 1e-4 ? dy / len : 0;
+    const nx = -uy, ny = ux;
+    const tailLen = Math.max(len, 22 / zoom);
+    const tailX = tx - ux * tailLen, tailY = ty - uy * tailLen;
+    this.graphics.lineStyle(4.2 / zoom, 0xff5a2c, 0.5).lineBetween(tailX, tailY, tx, ty);
+    this.graphics.lineStyle(2.0 / zoom, 0xffaa83, 0.85).lineBetween(fx, fy, tx, ty);
+    this.graphics.lineStyle(1.1 / zoom, 0xfff2d6, 0.95).lineBetween(fx, fy, tx, ty);
+    const tip = 8.5 / zoom, back = 5.5 / zoom, wing = 3.8 / zoom;
+    this.graphics.fillStyle(0xff6a3d, 0.96).fillPoints([
+      { x: tx + ux * tip, y: ty + uy * tip },
+      { x: tx - ux * back + nx * wing, y: ty - uy * back + ny * wing },
+      { x: tx - ux * 1.5 / zoom, y: ty - uy * 1.5 / zoom },
+      { x: tx - ux * back - nx * wing, y: ty - uy * back - ny * wing },
+    ], true);
+    this.graphics.fillStyle(0xfff2d6, 0.98).fillPoints([
+      { x: tx + ux * tip * 0.72, y: ty + uy * tip * 0.72 },
+      { x: tx - ux * back * 0.45 + nx * wing * 0.45, y: ty - uy * back * 0.45 + ny * wing * 0.45 },
+      { x: tx - ux * back * 0.45 - nx * wing * 0.45, y: ty - uy * back * 0.45 - ny * wing * 0.45 },
+    ], true);
+  }
+
+  /** Golden-amber spine needle with radiant trail and white core. */
+  private spine(from: Point, to: Point, camera: WorldCamera) {
+    const q = camera.q, zoom = camera.zoom;
+    const fx = from.x, fy = from.y * q, tx = to.x, ty = to.y * q;
+    const dx = tx - fx, dy = ty - fy, len = Math.hypot(dx, dy);
+    const ux = len > 1e-4 ? dx / len : 1, uy = len > 1e-4 ? dy / len : 0;
+    const nx = -uy, ny = ux;
+    const tailLen = Math.max(len, 18 / zoom);
+    const tailX = tx - ux * tailLen, tailY = ty - uy * tailLen;
+    this.graphics.lineStyle(3.8 / zoom, 0xff9f43, 0.48).lineBetween(tailX, tailY, tx, ty);
+    this.graphics.lineStyle(1.8 / zoom, 0xffcf66, 0.92).lineBetween(fx, fy, tx, ty);
+    const hl = 8.0 / zoom, hw = 3.2 / zoom;
+    this.graphics.fillStyle(0xffcf66, 0.98).fillPoints([
+      { x: tx + ux * hl, y: ty + uy * hl },
+      { x: tx + nx * hw, y: ty + ny * hw },
+      { x: tx - ux * hl * 0.7, y: ty - uy * hl * 0.7 },
+      { x: tx - nx * hw, y: ty - ny * hw },
+    ], true);
+    this.graphics.fillStyle(0xfff5dc, 0.98).fillPoints([
+      { x: tx + ux * hl * 0.65, y: ty + uy * hl * 0.65 },
+      { x: tx + nx * hw * 0.48, y: ty + ny * hw * 0.48 },
+      { x: tx - ux * hl * 0.4, y: ty - uy * hl * 0.4 },
+      { x: tx - nx * hw * 0.48, y: ty - ny * hw * 0.48 },
+    ], true);
+  }
+
+  /** Glowing arcane core line and dual end-anchor nodes along an active snareLine trap. */
+  private snareCore(origin: Point, direction: Point, length: number, camera: WorldCamera) {
+    if (length <= 1) return;
+    const q = camera.q, zoom = camera.zoom;
+    const end = along(origin, direction, length);
+    const ox = origin.x, oy = origin.y * q, ex = end.x, ey = end.y * q;
+    this.ground.lineStyle(5.2 / zoom, 0x9b51e0, 0.48).lineBetween(ox, oy, ex, ey);
+    this.graphics.lineStyle(2.8 / zoom, violet, 0.85).lineBetween(ox, oy, ex, ey);
+    this.graphics.lineStyle(1.3 / zoom, 0xf4e6ff, 0.95).lineBetween(ox, oy, ex, ey);
+    const rOuter = 6.5 / zoom, rInner = 3.2 / zoom;
+    for (const pt of [{ x: ox, y: oy }, { x: ex, y: ey }]) {
+      this.ground.fillStyle(0x9b51e0, 0.55).fillCircle(pt.x, pt.y, rOuter * 1.35);
+      this.graphics.lineStyle(2.0 / zoom, gold, 0.95).strokeCircle(pt.x, pt.y, rOuter);
+      this.graphics.fillStyle(0xf4e6ff, 0.95).fillCircle(pt.x, pt.y, rInner);
     }
   }
 

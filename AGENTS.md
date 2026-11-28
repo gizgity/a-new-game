@@ -23,14 +23,15 @@
 ## Dungeon/Skill Rework — Planning trước implementation
 
 - Áp dụng cho dungeon rework trên nhánh riêng. User ngày2026-11-14 đã duyệt R01–R12 V1, bổ sung flow R12: draft intent milestone → detailed planning/task tickets → khóa specs → implementation. Không hỏi lại baseline đã duyệt.
-- Trước planning/resume scope này, dùng `.agents/skills/dungeon-planning/SKILL.md`; đọc `docs/dungeon-redesign/planning/WORKFLOW.md`, `SPEC_LOCK.md`, draft/ticket được giao và CURRENT của HANDOFF. Giữ các bước đọc Harness/spec/ref phía trên.
+- Trước planning/resume scope này, dùng `.agents/skills/feature-planning/SKILL.md` (tổng quát hóa từ `dungeon-planning`); đọc `docs/dungeon-redesign/planning/WORKFLOW.md`, `SPEC_LOCK.md`, draft/ticket được giao và CURRENT của HANDOFF. Giữ các bước đọc Harness/spec/ref phía trên.
+- **Pha 0 (`$feature-planning spike <slug>` — trước P0):** vùng khám phá/brainstorm tương tác 1-1 cho ý tưởng/feature/rework mới trước khi mở P0; cho phép mọi hình thức thử nghiệm (brainstorm, đối chiếu game, mockup nháp, prototype/code spike vứt đi được) trong `docs/spikes/<slug>/` và sandbox tạm, tuyệt đối không chạm `PROGRESS.json` hay production của initiative đang chạy (`dungeon-redesign` DR-P5/P6). Kết thúc bằng quyết định user: `PROMOTE → P0` (chốt `BASELINE.md`), `PARK`, hoặc `DROP`.
 - Draft milestone phải có intent/outcome/scope/dependency/acceptance; khi mở planning milestone, tạo task tickets đủ việc code/art/concept/verify thực sự cần, có contracts/refs/evidence và coverage. Không dùng một dòng milestone làm đặc tả implementation.
 - User ngày2026-11-15 sửa flow C10: **planning → khóa specs → implement → nghiệm thu từng milestone**, xong mốc đó mới chuyển mốc kế; không cần plan toàn rework trước implementation đầu tiên. P0 là điều phối, không global lock gate. Approval V1 không tự là lock milestone hoặc artwork approval; design-only/concept vẫn theo Harness/game-art.
 - CODE/ART production/integration cần lock của milestone hiện tại còn hiệu lực, spec/target đúng revision và dependencies đủ. Thay spec sau lock phải nêu delta/impact, đánh dấu phần affected STALE và cập nhật theo approval; không tự đổi gameplay/Bible/DDR.
-- **$dungeon-planning next** giao agent tự kiểm tiến độ bằng `node docs/dungeon-redesign/planning/next.mjs next --json`, chọn và làm **một bước hợp lệ** (kể cả planning mốc tiếp sau nghiệm thu), không xin lại routine assignment. Status chỉ kiểm, không thực hiện. Specs/visual/playtest vẫn cần approval đúng scope; không tự duyệt từ next hoặc metadata.
+- **$feature-planning next** (hoặc `run`) vận hành như **orchestrated workflow theo pha**: tự kiểm tiến độ bằng `node docs/dungeon-redesign/planning/next.mjs next --json`, chạy liên tục từng mục/ticket trong pha hiện tại (`spec-plan` → `request_lock_approval`, hoặc sau khi human khóa lock thì `spec-implement` → `request_milestone_acceptance`) theo chu trình **Orchestrator (`neon`/`sonnet`/`sol`) → Coder (`hydrogen`/`haiku`/`luna`) → Reviewer/QA (`neon`/`sonnet`/`sol`)**. Nếu 1 mục bị block cần human nhưng không ảnh hưởng mục độc lập khác, đưa vào nhánh chờ (`waitingHuman`) và tiếp tục làm các mục không phụ thuộc; chỉ dừng khi xong pha hoặc hết mục `runnable` để báo human unblock/duyệt một lượt. Dùng `step` để chạy đúng 1 bước đơn lẻ; `status` chỉ kiểm, không thực hiện. Specs/visual/playtest vẫn cần user approval đúng scope; QA `PASS` không thay user approval.
 - Thứ tự next theo P0 đã duyệt: đọc `DR-P0_PLAN.md` §6 và contracts §5 qua `PROGRESS.orderSource` đúng revision/hash/approval (hiện P1→P3→P2→P4→P5→P6). Không gán cứng thứ tự số/array JSON; nguồn thiếu/sai/stale phải có prompt sửa, không fallback hoặc tự đổi thứ tự. Lock từng milestone C10 giữ nguyên, không phục hồi global gate từ P0 lịch sử.
 - Nếu phát hiện thiếu/sai, chỉ rõ file/ticket, việc sửa, điều kiện đạt và suggestedPrompt; next ưu tiên thực hiện bước sửa được trong scope. Không dừng “chờ review” khi biết package chưa đủ để review. Agent đối chiếu nội dung thật, không suy readiness chỉ từ file/hash.
-- Cập nhật PROGRESS.json/ticket/handoff sau một bước rồi dừng; lần next sau mới làm bước tiếp. Backlog không tự chạy khi chưa được giao next hoặc phạm vi khác rõ ràng. Ghi đúng một next action trong handoff.
+- Sau mỗi mục đạt QA `PASS`, cập nhật `PROGRESS.json`/ticket rồi tự tiếp mục kế trong cùng pha; cập nhật `HANDOFF.md` khi dừng ở human gate, hoàn tất pha hoặc chạy chế độ `step`. Không tự nhảy qua human gate hoặc milestone kế khi chưa có user approval/acceptance thật. Ghi đúng một next action trong handoff.
 - Hướng dẫn này bổ sung workflow, không thay Harness hoặc cấp quyền merge/main/deploy. Chỉ thị mới rõ ràng của user tiếp tục ưu tiên.
 
 ## Ngôn ngữ
@@ -113,19 +114,14 @@ docs/                   # lịch sử approval/evidence theo milestone — appen
 - Báo cáo cuối task ngắn gọn: thay đổi, kiểm tra, blocker/next step; khi cần user playtest phải kèm scope/cách thử/kết quả mong đợi đủ thực hiện.
 
 ## Sử dụng subagent
-- **Model subagent mặc định theo công cụ:**
-  - **Claude (Claude Code):** `haiku`
-  - **GPT (Codex):** `luna`
-  - **Antigravity:** `hydrogen` (`Model: "flash"`)
-- **Khi NÊN dùng subagent (model chính thiết kế spec/contract → giao subagent triển khai):**
-  - Phiên chính đã dài (`>300k` context) hoặc cần giữ phiên chính sạch; **và**
-  - Task có phạm vi/ranh giới rõ ràng, khối lượng viết mới hoặc sửa lặp lớn, ít rủi ro phá bất biến lõi (ví dụ: VFX, UI/HUD, view/asset binding, bộ unit test, refactor độc lập, cập nhật tài liệu nhiều file).
-  - Brief giao subagent phải ghi rõ: spec/file cần đọc, deliverables, ràng buộc (không tự đổi gameplay/balance/file khóa hash, không tự sửa `PROGRESS.json`/`HANDOFF.md` trừ khi được giao, lưu ý PowerShell 5.1 dùng `;`).
-- **Khi KHÔNG nên dùng subagent (model chính tự làm):**
-  - Task nhỏ/vừa (vài chục đến vài trăm dòng) để tránh lãng phí ~100k–150k token đọc lại ngữ cảnh.
-  - Sửa sâu logic simulation/combat lõi liên kết chặt nhiều bất biến đang mở trong phiên chính.
-  - Bước thiết kế kiến trúc, chốt spec, đánh giá visual/playtest hoặc cập nhật trạng thái/approval.
-- **Trách nhiệm model chính:** luôn điều phối, review diff, verify thực tế và cập nhật `PROGRESS.json`/`HANDOFF.md`; báo cáo xong của subagent không thay thế verify hay user approval.
+- **Phân vai & model mặc định theo công cụ:**
+  - **Orchestrator (model chính):** Antigravity `neon` · Claude Code `sonnet` · GPT/Codex `sol`
+  - **Coder subagent:** Antigravity `hydrogen` (`Model: "flash"`) · Claude Code `haiku` · GPT/Codex `luna`
+  - **Reviewer / QA subagent (độc lập):** Antigravity `neon` (`Model: "inherit"`) · Claude Code `sonnet` · GPT/Codex `sol`
+- **Trong luồng `feature-planning` (pha 2 orchestrated workflow, không áp dụng cho pha 0 `spike`):** Orchestrator chốt contract/brief → giao **Coder** triển khai → gọi **Reviewer/QA** đối chiếu độc lập (tối đa 2 vòng fix nếu `CHANGES_REQUIRED`) → Orchestrator chạy verify cuối và cập nhật `PROGRESS.json`/`HANDOFF.md`.
+- **Ngoài luồng `feature-planning`:** ưu tiên dùng Coder subagent khi phiên chính dài (`>300k` context) hoặc task rõ ranh giới, khối lượng viết/sửa lớn, ít rủi ro phá bất biến lõi; tránh spawn cho task rất nhỏ vài dòng.
+- **Brief giao Coder:** ghi rõ spec/file cần đọc, deliverables, ràng buộc (không tự đổi gameplay/balance/file khóa hash, không tự sửa `PROGRESS.json`/`HANDOFF.md` trừ khi được giao, lưu ý PowerShell 5.1 dùng `;`).
+- **Trách nhiệm Orchestrator (model chính):** luôn điều phối, đảm bảo verify thực tế, đánh giá nhánh chờ human và cập nhật `PROGRESS.json`/`HANDOFF.md`; báo cáo xong của Coder hay QA `PASS` không thay thế user approval.
 
 ## Deployment
 - Người dùng đã cho phép tự deploy sau khi hoàn tất công việc và các kiểm tra phù hợp PASS, không cần chờ xác nhận riêng.

@@ -207,3 +207,65 @@ test('P0 LF-bound source survives CRLF checkout and does not reintroduce global 
   f.write('P0_PLAN.md', content.replace(/\n/g, '\r\n'));
   const r = f.run(); assert.equal(r.action, 'execute_task'); assert.equal(r.milestone, 'DR-P1');
 });
+test('design task waiting human review does not block independent design sibling', t => {
+  const f = fixture(t);
+  f.ticket('DR-P1-SPEC-01', 'SPEC', 'NEEDS_REVIEW');
+  delete f.ms.tasks[0].completion;
+  f.ms.tasks[0].review = { ready: true, outputs: [f.proof('spec.md')] };
+  f.ticket('DR-P1-SPEC-02', 'SPEC', 'PLANNED');
+  f.ms.tasks.push({ id: 'DR-P1-SPEC-02', file: 'DR-P1-SPEC-02.md', dependsOn: [] });
+  const r = f.run();
+  assert.equal(r.phase, 'spec-plan');
+  assert.equal(r.action, 'execute_task');
+  assert.equal(r.task, 'DR-P1-SPEC-02');
+  assert.equal(r.waitingHuman.length, 1);
+  assert.equal(r.waitingHuman[0].id, 'DR-P1-SPEC-01');
+  assert.deepEqual(r.runnableTasks, ['DR-P1-SPEC-02']);
+});
+test('design task waiting human stops before audit_planning when no runnable sibling remains', t => {
+  const f = fixture(t);
+  f.ticket('DR-P1-SPEC-01', 'SPEC', 'NEEDS_REVIEW');
+  delete f.ms.tasks[0].completion;
+  f.ms.tasks[0].review = { ready: true, outputs: [f.proof('spec.md')] };
+  const r = f.run();
+  assert.equal(r.phase, 'spec-plan');
+  assert.equal(r.action, 'request_task_review');
+  assert.equal(r.canExecute, false);
+  assert.equal(r.task, 'DR-P1-SPEC-01');
+  assert.equal(r.waitingHuman.length, 1);
+});
+test('implement task deferred to waitingHuman lets independent sibling continue', t => {
+  const f = fixture(t);
+  f.ticket('DR-P1-CODE-01', 'CODE', 'AWAITING_USER');
+  f.ms.tasks[1].waitingHuman = { reason: 'Cần chốt ngưỡng cân bằng', question: 'Chọn cap 1.65 hay 1.85?', since: '2026-11-28' };
+  f.ticket('DR-P1-CODE-02', 'CODE', 'PLANNED');
+  f.ms.tasks.push({ id: 'DR-P1-CODE-02', file: 'DR-P1-CODE-02.md', dependsOn: ['DR-P1-SPEC-01'] });
+  const r = f.run();
+  assert.equal(r.phase, 'spec-implement');
+  assert.equal(r.action, 'execute_task');
+  assert.equal(r.task, 'DR-P1-CODE-02');
+  assert.equal(r.waitingHuman.length, 1);
+  assert.equal(r.waitingHuman[0].id, 'DR-P1-CODE-01');
+  assert.equal(r.waitingHuman[0].action, 'request_human_unblock');
+});
+test('when only waitingHuman task and its dependents remain, selector stops with request_human_unblock', t => {
+  const f = fixture(t);
+  f.ticket('DR-P1-CODE-01', 'CODE', 'AWAITING_USER');
+  f.ms.tasks[1].waitingHuman = { reason: 'Thiếu quyết định UX', question: 'Có hiển thị nút reset ở modal không?', since: '2026-11-28' };
+  f.ticket('DR-P1-VERIFY-01', 'VERIFY', 'PLANNED');
+  f.ms.tasks.push({ id: 'DR-P1-VERIFY-01', file: 'DR-P1-VERIFY-01.md', dependsOn: ['DR-P1-CODE-01'] });
+  const r = f.run();
+  assert.equal(r.phase, 'spec-implement');
+  assert.equal(r.action, 'request_human_unblock');
+  assert.equal(r.canExecute, false);
+  assert.equal(r.task, 'DR-P1-CODE-01');
+  assert.deepEqual(r.waitingHuman[0].blockedDependents, ['DR-P1-VERIFY-01']);
+});
+test('malformed waitingHuman metadata triggers repair_task instead of bypassing work', t => {
+  const f = fixture(t);
+  f.ticket('DR-P1-CODE-01', 'CODE', 'AWAITING_USER');
+  f.ms.tasks[1].waitingHuman = { reason: 'NONE', question: '', since: 'bad-date' };
+  const r = f.run();
+  assert.equal(r.action, 'repair_task');
+  assert.match(r.reasons[0], /waitingHuman/);
+});

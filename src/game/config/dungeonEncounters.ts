@@ -57,12 +57,12 @@ export const DUNGEON_FLASK = { cost: 40, reuseTicks: 30, instant: 0.35, overTime
 
 // DR-P2 Slice rev3 §2 and R08. The attack order is part of the encounter.
 export const DUNGEON_WARDEN = {
-  revision: 3, hp: 2400, radius: 32, speed: 120, minRange: 2 * D, gap: 24, replanTicks: 6,
+  revision: 3, hp: 4200, radius: 32, speed: 120, minRange: 2 * D, gap: 24, replanTicks: 6,
   maxMoveScale: 1.15, maxAreaScale: 1.15, dodgeMargin: D / 4, dodgeLeadTicks: 13,
   patterns: [
     { key: 'sweep', windup: 42, active: 9, recovery: 36, damage: 18, radius: 4 * D, halfAngle: 75 * Math.PI / 180 },
     { key: 'slam', windup: 54, active: 8, recovery: 42, damage: 24, radius: 2.5 * D, range: 3.5 * D },
-    { key: 'hook', windup: 51, recovery: 42, damage: 14, range: 7 * D, radius: 0.4 * D, speed: 6 * D },
+    { key: 'hook', windup: 34, recovery: 42, damage: 14, range: 8 * D, radius: 0.4 * D, speed: 13.5 * D },
   ],
   adds: { count: 5, hp: 40, damage: 3, radius: 14, thresholds: [75, 50, 25], interval: 240, cueTicks: 36,
     minRange: 4 * D, maxRange: 7 * D, columns: [4, 6, 7, 8, 12, 16, 18, 20], rows: [-9, -4, 0, 4, 9] },
@@ -70,7 +70,7 @@ export const DUNGEON_WARDEN = {
 
 // DR-P4 Delta P4-PT-03 (rev2), Void Archer (Sếu Khâm Liệm). Ticks are 60 Hz, lengths in world px (D = 32).
 export const DUNGEON_ARCHER = {
-  revision: 2, hp: 2400, radius: 32, speed: 220, minRange: 2 * D, maxRange: 6 * D, gap: 18, replanTicks: 6,
+  revision: 2, hp: 4200, radius: 32, speed: 220, minRange: 2 * D, maxRange: 6 * D, gap: 18, replanTicks: 6,
   maxMoveScale: 1.15, maxAreaScale: 1.15, dodgeMargin: D / 4, dodgeLeadTicks: 13, missesBeforeCord: 2,
   // Pulse and nail share the cast deadline; Sếu hops back 2D and opens the next beat after `hold`.
   nail: { windup: 42, damage: 12, radius: 0.75 * D, hold: 24, maxNails: [1, 2] as const, backstep: 2 * D, backstepTicks: 16 },
@@ -87,11 +87,11 @@ export const DUNGEON_ARCHER = {
 
 // DR-P4 K-B rev7 §2.6, Seal Binder (Ấn Truy). Marks (ấn tích) are harmless; all strikes are deadlines or short active windows.
 export const DUNGEON_BINDER = {
-  revision: 1, hp: 2400, radius: 32, speed: 120, minRange: 2 * D, maxRange: 6 * D, gap: 18, stuckGap: 24, replanTicks: 6,
+  revision: 1, hp: 4200, radius: 32, speed: 120, minRange: 2 * D, maxRange: 6 * D, gap: 18, stuckGap: 24, replanTicks: 6,
   maxMoveScale: 1.15, maxAreaScale: 1.15, dodgeMargin: D / 4, dodgeLeadTicks: 13,
   marks: { max: [4, 5], merge: 1.5 * D, hpPhase2: 50, burstAt: 3, crossSet: 3 },
   seal: { cue: [30, 28], stagger: 14, count: 3, radius: 1.5 * D, damage: 10, recovery: 36 },
-  ring: { windup: 48, active: 6, inner: 3 * D, outer: 5 * D, core: 3.5 * D, coreAt: 30, damage: 18, recovery: 42 },
+  ring: { windup: 48, active: 6, inner: 3.2 * D, outer: 11 * D, core: 3.5 * D, coreAt: 30, damage: 18, recovery: 42 },
   cross: { windup: 27, active: 6, stagger: 10, length: 3 * D, halfWidth: 0.4 * D, damage: 14, recovery: 36 },
   descend: { chase: 30, retry: 6, maxWait: 60, drop: 28, radius: 1.6 * D, damage: 26, recovery: 48, stuck: 120, stuckRadius: 0.6 * D,
     stuckScale: 1.5, body: D },
@@ -101,7 +101,7 @@ export const DUNGEON_BINDER = {
 
 // DR-P4 Delta P4-PT-03 (rev2), Abyss Regent (final Boss, two phases + Void Blink). hp is the depth-9/A0 base before mods.
 export const DUNGEON_REGENT = {
-  revision: 2, hp: 14000, radius: 32, speed: 140, minRange: 2 * D, maxRange: 6.5 * D, gap: 18, comboGap: 20, replanTicks: 6,
+  revision: 2, hp: 24000, radius: 32, speed: 140, minRange: 2 * D, maxRange: 6.5 * D, gap: 18, comboGap: 20, replanTicks: 6,
   maxMoveScale: 1.15, maxAreaScale: 1.15, dodgeMargin: D / 4, dodgeLeadTicks: 13,
   blink: { ticks: 20, minRangeP1: 3.5 * D, maxRangeP1: 5.5 * D, minRangeP2: 2.2 * D, maxRangeP2: 3.2 * D, minPlayerClearance: 2.0 * D },
   pierce: { windup: 44, blinkWindup: 38, comboWindup: 40, active: 8, aftershockDelay: 24, aftershockActive: 6, aftershockDamage: 14,

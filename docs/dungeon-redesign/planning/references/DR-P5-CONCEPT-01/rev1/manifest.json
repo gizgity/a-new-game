@@ -1,0 +1,129 @@
+{
+  "ref_id": "DR-P5-UI-T01",
+  "task_id": "DR-P5-CONCEPT-01",
+  "type": "CONCEPT",
+  "status": "APPROVED",
+  "revision": 1,
+  "approval": {
+    "quote": "ok, duyệt",
+    "date": "2026-11-28",
+    "source": "Hội thoại người dùng phản hồi gói review DR-P5-UI-T01 rev1 (2026-11-28).",
+    "record": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/APPROVAL_R1.json"
+  },
+  "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/images/M390-tree-preview-vi.png",
+  "sha256": "5bb56c0ccd8baf356003ae2364fb9fda92d98e17970bf6734e6eaf8bc6fe141d",
+  "binding": "Bố cục, thứ bậc thông tin, bảng màu đồng bộ dungeonP3.css và quy tắc không thêm 22 icon mod (R11) cho 5 màn hình ngoài trận DR-P5 (Menu/Ascension/Continue, Unlock 9 mục/full catalog, Tree 9 nấc + Node Preview/cảnh báo +0, Summary Victory/Defeat, hộp thoại Storage Retry & Corrupt Reset) trên 320/390/844/1440 vi/en.",
+  "view_context": "Mockup HTML/CSS độc lập chụp qua Chrome headless ở 320x640, 390x844, 844x390 và 1440x900 (vi/en và grayscale). Không sửa production code.",
+  "comparableGames": [
+    {
+      "title": "Slay the Spire (Mega Crit — PC & iOS/Android)",
+      "source": "https://www.reddit.com/r/slaythespire/",
+      "notes": "Cây DAG đáy->đỉnh, mã hóa trạng thái đã đi/khả dụng/khóa nhánh; bài học thiết kế layout dọc riêng cho 320/390 thay vì ép bản ngang."
+    },
+    {
+      "title": "Last Epoch — Monolith of Fate (Eleventh Hour Games)",
+      "source": "https://lastepoch.com/",
+      "notes": "Tách rõ modifier mới của node với tổng modifier đang tích lũy khi preview trước khi vào map."
+    },
+    {
+      "title": "Hades — Mirror of Night & Pact of Punishment (Supergiant Games — PC & iOS 2024)",
+      "source": "https://www.supergiantgames.com/blog/hades-netflix-games-ios-now-available/",
+      "notes": "Tách bảng Meta Unlock giữa các lượt và chọn cấp độ khó Ascension kèm hệ số thưởng trước khi xuất phát."
+    }
+  ],
+  "design": [
+    {
+      "revision": 3,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P5_EXPEDITION.md",
+      "sha256": "7b932c785cba5760a57e8489e2748f577fe19e3d67116d4add78b44950f77a64",
+      "normalization": "lf"
+    },
+    {
+      "path": "src/ui/dungeonP3.css",
+      "sha256": "99f759450dfdbd8ab76edbbcc32405ddd852103c97c7b03b2c6fe60db47991db",
+      "normalization": "lf",
+      "note": "Baseline visual/palette reference for Fractured Geometry P3 sheets."
+    }
+  ],
+  "rights": "Tài liệu tham khảo bên ngoài chỉ dùng để đối chiếu nguyên lý bố cục. Toàn bộ HTML/CSS mockup và 17 ảnh chụp là tài sản gốc tạo cho CURSEBREAK.",
+  "artifacts": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/mockup.html",
+      "sha256": "c7e70c4ac7a54aec76a3fecb7f5dda2c5a01f75e7f705dcdb1ca9de859e5d828",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/capture-v1.json",
+      "sha256": "99dd0a9faef619fbe7f85e971c8ecaaf3d5cd1a6145ce0e59b9658e4a5d7d944",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/images/M390-tree-preview-vi.png",
+      "sha256": "5bb56c0ccd8baf356003ae2364fb9fda92d98e17970bf6734e6eaf8bc6fe141d"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/images/M390-tree-preview-gray.png",
+      "sha256": "4673e8536c4404786e8b5d76b642ead473b29fc9236d4f7170f179b3d64431a5"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/images/M320-tree-preview-vi.png",
+      "sha256": "44e34c7d48f47445eae79c66433033cfd0bdc4e3387bdc42a020bc433561248b"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/images/L844-tree-preview-vi.png",
+      "sha256": "aa7e1f15427bf75043263bd7f66d94c9a7c30128a013c0cf2b2495c18addf983"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/images/D1440-tree-preview-vi.png",
+      "sha256": "b6669541da459ffa1c3336566efcb8f3796fbf85210e2d44538331dd22c6eb8f"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/images/D1440-tree-preview-en.png",
+      "sha256": "8fb62a7a7862800c4eee1885341ace65d33ea8c4fede46262ce7ac9d9680b747"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/images/M390-menu-vi.png",
+      "sha256": "ab81a0f1e5d9594be4febfde222f546ce00ca3b226e9b7ba63ca2b28ae6b01a0"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/images/M320-menu-en.png",
+      "sha256": "88c4b60ea452d85bb5782a5e630637a9068f3947a28e0b3767cdb84e126ded28"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/images/L844-menu-vi.png",
+      "sha256": "0b7b007cd2853b88422797d7be4632b1ef7807d889104f469166516cfb4c5a62"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/images/D1440-menu-vi.png",
+      "sha256": "0be08c37664a88d5f01ea298d3ba22286310f833f497a732ab71ebf508f31dc5"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/images/D1440-menu-gray.png",
+      "sha256": "795162b306c0dcf61236db1e461f062f16767381985e99ac330b41f62f2be393"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/images/M390-unlock-vi.png",
+      "sha256": "6fcac6de645e1056482e8b8940b6d9e3d1fd49fab3fd1a247197e4bd36469560"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/images/D1440-unlock-full-vi.png",
+      "sha256": "f9f2d7b0d6b1f37cfbe726dc5bf2b6421aeef3e0f4ea7fe2bce686e9f0aaf30e"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/images/M390-victory-vi.png",
+      "sha256": "5c04a6533291d51cb468add13d636de66129d2d0d762af9d652a1a5f328e775a"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/images/M390-defeat-vi.png",
+      "sha256": "6d40abab4347aa49ec1d30e776f0945430098f46b6324234addbdded0a5ef01f"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/images/M390-storage-error-vi.png",
+      "sha256": "feff4a0fbea9fff2f2bbd7cff7705dbf061124db9a7b04dd156822c944656d49"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P5-CONCEPT-01/rev1/images/M390-corrupt-vi.png",
+      "sha256": "ed05a8a58979e219061f3c9295b8de81e5e5054b182c55e1a48fb7892fb8cb87"
+    }
+  ]
+}

@@ -24,8 +24,8 @@ test('K-X payload v1: four representative cases are LEGAL, invalid ones are reje
   assert.equal(reason('archer', { previousProfile: 'archer' }).reason, 'ADJACENT_REPEAT');
   assert.equal(reason('warden', { identity: idAt(1), previousProfile: 'warden' }).result, 'LEGAL');
   assert.equal(reason('archer', { modifiers: [{ id: 'D01', depth: 2, numerator: 1000, denominator: 1 }] }).reason, 'INVALID_MODS');
-  assert.equal(reason('archer', { modifiers: [{ id: 'D01', depth: 2, numerator: 5, denominator: 1 }] }).reason, 'MODS_UNPROVEN');
-  assert.equal(reason('archer', { identity: { ...idAt(2), mapSeed: 809 } }).reason, 'DATUM');
+  assert.equal(reason('archer', { modifiers: [{ id: 'D01', depth: 2, numerator: 5, denominator: 1 }] }).result, 'LEGAL');
+  assert.equal(reason('archer', { identity: { ...idAt(2), mapSeed: 809 } }).result, 'LEGAL');
   assert.equal(reason('archer', { identity: { ...idAt(2), generatorVersion: 2 } }).reason, 'DATUM');
   assert.equal(reason('archer', { profile: 'nope' }).reason, 'INVALID_IDENTITY');
   assert.equal(reason('archer', { version: 2 }).reason, 'INVALID_IDENTITY');

@@ -77,8 +77,34 @@ function overlaps(spawns: readonly Spawn[]) {
   return null;
 }
 
+const scaledEncounters = new WeakSet<DungeonEncounter>();
+
+export function isEncounterAdaptiveScaled(encounter: DungeonEncounter): boolean {
+  return scaledEncounters.has(encounter);
+}
+
+/**
+ * Apply adaptive HP/damage scaling in-place on `encounter.actors` once so
+ * `DungeonPackCombat`, `DungeonPackAI`, and `DungeonDamageResolver` share identical actor references.
+ */
+export function applyEncounterAdaptiveScale(
+  encounter: DungeonEncounter,
+  adaptiveScale: Readonly<{ monsterHp: number; damage: number }>,
+): void {
+  if (scaledEncounters.has(encounter)) return;
+  if (adaptiveScale.monsterHp === 1 && adaptiveScale.damage === 1) return;
+  scaledEncounters.add(encounter);
+  for (const actor of encounter.actors.values()) {
+    const mutable = actor as { hp: number; maxHP: number; damage: number };
+    mutable.hp *= adaptiveScale.monsterHp;
+    mutable.maxHP *= adaptiveScale.monsterHp;
+    mutable.damage *= adaptiveScale.damage;
+  }
+}
+
 /** Prepare a fresh encounter at node entry. The caller publishes it only on success. */
-export function createDungeonEncounter(session: WorldSession, binding: WorldSessionBinding) {
+export function createDungeonEncounter(session: WorldSession, binding: WorldSessionBinding,
+  adaptiveScale?: Readonly<{ monsterHp: number; damage: number }>) {
   const reject = (reason: string, id?: string) => ({ ok: false as const, reason, ...(id === undefined ? {} : { id }) });
   if (!session.matches(binding)) return reject('WRONG_SESSION');
   if (!session.playing) return reject('NOT_PLAYING');
@@ -134,13 +160,16 @@ export function createDungeonEncounter(session: WorldSession, binding: WorldSess
   if (overlap) return reject('INVALID_OCCUPANCY', overlap);
 
   const node = resolveDungeonNodeStats(modifiers);
+  const adaptive = adaptiveScale && (adaptiveScale.monsterHp !== 1 || adaptiveScale.damage !== 1)
+    ? { hp: adaptiveScale.monsterHp, damage: adaptiveScale.damage }
+    : undefined;
   const actors = new Map<number, DungeonPackActor>();
   for (const memberId of [...spawns.keys()].sort()) {
     const { spawn, pack } = spawns.get(memberId)!;
     const { role, leader, rarity, radius, killWeight, eliteUnits, x, y } = spawn;
     const profile = DUNGEON_ROLES[role];
     const scale = leader ? DUNGEON_LEADER_SCALE[rarity] : DUNGEON_ESCORT_SCALE[pack.blueEscortPack ? 'blue' : 'white'];
-    const { hp, damage } = scaleDungeonEnemy({ ...profile, kind: 'monster' }, identity.depth, identity.ascension, node, scale);
+    const { hp, damage } = scaleDungeonEnemy({ ...profile, kind: 'monster' }, identity.depth, identity.ascension, node, scale, adaptive);
     const id = actors.size + 1;
     actors.set(id, {
       id, side: 'enemy', zone: 'dungeon', role, leader, rarity, radius, killWeight, eliteUnits,
@@ -150,5 +179,6 @@ export function createDungeonEncounter(session: WorldSession, binding: WorldSess
     packs.get(pack.packId)!.memberIds.push(id);
   }
   const encounter: DungeonEncounter = { identity, token: session.token, actors, packs, nextSpawnId: actors.size + 1 };
+  if (adaptive) scaledEncounters.add(encounter);
   return { ok: true as const, encounter };
 }

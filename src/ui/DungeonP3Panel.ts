@@ -1,5 +1,5 @@
 
-import { t, type Locale, type TranslationKey } from '../i18n';
+import { t, tf, type Locale, type TranslationKey } from '../i18n';
 import { DUNGEON_MAIN } from '../game/config/dungeonActions';
 import { DUNGEON_CLEAR } from '../game/config/dungeonEncounters';
 import { DUNGEON_BUILD, DUNGEON_REWARDS, type SkillId, type SupportId } from '../game/config/dungeonResolution';
@@ -24,6 +24,7 @@ type BuildEditor = {
 type Picker = { dialog: HTMLDialogElement; body: HTMLElement; position: () => void };
 type PanelRun = Pick<DungeonFixtureRun, 'state' | 'draftWindow' | 'lastError' | 'progressSnapshot' | 'claim' | 'edit' | 'nodeStats'> & {
   readonly buildWindow?: DungeonBuildCommand['window'] | null;
+  readonly bossShardsEarned?: number | null;
 };
 
 const errors: Record<string, TranslationKey> = {
@@ -187,8 +188,11 @@ export class DungeonP3Panel {
       kind === 'pause' ? 'pause' : pending?.kind === 'boss' ? 'p3DraftBoss' : 'p3DraftMid');
     if (kind !== 'map') {
       const pauseHint = run?.buildWindow === 'prepare' ? 'p2SkillReviewHint' : 'p3PauseHint';
+      const draftHint = pending && run?.bossShardsEarned && run.bossShardsEarned > 0
+        ? `${t('p3DraftHint')} · ${tf('p5BossShardsEarned', { shards: run.bossShardsEarned })}`
+        : t(pending ? 'p3DraftHint' : 'dungeonFixtureReceived');
       node('small', header).textContent = this.showBuild && build ? format('p3BuildShards', build.shards) :
-        t(kind === 'pause' ? pauseHint : pending ? 'p3DraftHint' : 'dungeonFixtureReceived');
+        kind === 'pause' ? t(pauseHint) : draftHint;
     }
     const close = button(header, '×', this.onClose, 'close');
     close.disabled = protectedBoss;

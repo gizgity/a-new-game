@@ -218,6 +218,41 @@ image: this.scene.add.image(rect.x, rect.y, tex.key, name).setOrigin(0).setScale
     }
     this.gateImage.setVisible(visible).setAlpha(this.gateClosing?.progress == null && this.gateFaces.some(f => protectedRects.some(r => intersects(f, r))) ? .18 : 1);
   }
+  isBehindWall(point: Point, bodyHeight = 24): boolean {
+    const py = point.y * q;
+    const occludes = (f: Rect) =>
+      point.x >= f.x - 10 && point.x <= f.x + f.width + 10 &&
+      py < f.y + f.height - 2 &&
+      py >= f.y - 4 &&
+      py - bodyHeight < f.y + f.height;
+    if (this.useRegion) {
+      for (const piece of this.regional) {
+        if (point.x < piece.rect.x - 10 || point.x > piece.rect.x + piece.rect.width + 10 ||
+          py >= piece.rect.y + piece.rect.height - 2 || py < piece.rect.y - 4) continue;
+        if (piece.occluders.some(occludes)) return true;
+      }
+      return false;
+    }
+    const cx = Math.floor(point.x / chunkSize);
+    const cy = Math.floor(point.y / chunkSize);
+    for (let dy = -1; dy <= 1; dy++) {
+      for (let dx = -1; dx <= 1; dx++) {
+        const key = (cx + dx) + ',' + (cy + dy);
+        const chunk = this.chunks.get(key);
+        if (chunk) {
+          if (chunk.faces.some(occludes)) return true;
+          continue;
+        }
+        const strips = this.strips.get(key);
+        if (!strips) continue;
+        for (const s of strips) {
+          const horizontal = s.side === 'N' || s.side === 'S';
+          if (occludes({ x: s.x, y: s.y * q - face, width: CELL, height: horizontal ? 76 : 12 })) return true;
+        }
+      }
+    }
+    return false;
+  }
   get counts() { return { chunks: this.chunks.size, regionalPieces: this.regional.length, chunkTextures: [...this.chunks.values()].reduce((n, c) => n + c.textureKeys.length, 0), gateCloseProgress: this.gateClosing?.progress ?? null }; }
   destroy() { for (const c of this.chunks.values()) this.drop(c); this.chunks.clear(); for (const p of this.regional) p.image.destroy(); this.regional.length = 0; this.gateClosing?.destroy(); this.gateImage.destroy(); }
 }

@@ -12,6 +12,8 @@ const explicit = value => typeof value === 'string' && value.trim()
   && !/^(NONE|N\/A|UNKNOWN|NOT APPROVED)$/i.test(value.trim());
 const approvalValid = a => Boolean(a && explicit(a.quote) && explicit(a.source)
   && /^\d{4}-\d{2}-\d{2}$/.test(a.date));
+const waitingHumanValid = w => Boolean(w && explicit(w.reason) && explicit(w.question)
+  && /^\d{4}-\d{2}-\d{2}$/.test(w.since));
 
 /** Read-only selector. The skill, not this script, executes the returned action. */
 export function inspectProgress(root) {
@@ -41,18 +43,23 @@ export function inspectProgress(root) {
       return [];
     });
   }
-  function result(ms, action, reasons, instruction, { task = null, needsUser = false } = {}) {
+  function result(ms, action, reasons, instruction, { task = null, needsUser = false, phase = 'repair', waitingHuman = [], runnableTasks = [] } = {}) {
     const id = task?.id ?? ms?.id ?? 'PROGRESS';
+    const waitingNote = waitingHuman.length
+      ? ` Nhánh chờ human (${waitingHuman.length}): ${waitingHuman.map(w => `${w.id} (${w.reason})`).join('; ')}.`
+      : '';
     return {
-      schemaVersion: 1, milestone: ms?.id ?? null, task: task?.id ?? null,
-      action, canExecute: !needsUser, planningOrder, orderSource, reasons,
-      suggestedPrompt: `$dungeon-planning ${instruction}\nPhạm vi: ${id}. ${reasons.length ? `Cần xử lý: ${reasons.join('; ')}. ` : ''}`
+      schemaVersion: 1, milestone: ms?.id ?? null, task: task?.id ?? null, phase,
+      action, canExecute: !needsUser, planningOrder, orderSource, runnableTasks, waitingHuman, reasons,
+      suggestedPrompt: `$feature-planning ${instruction}\nPhạm vi: ${id} (pha ${phase}). ${reasons.length ? `Cần xử lý: ${reasons.join('; ')}. ` : ''}${waitingNote} `
         + 'Giữ baseline đã duyệt, ghi artifact/evidence thật, cập nhật PROGRESS.json và handoff. '
-        + (needsUser ? 'Chỉ xin duyệt đúng revision/artifact đã đủ; không tự ghi approval.' : 'Làm đúng một bước này rồi kiểm lại; chưa chạy bước tiếp trong cùng lượt.'),
+        + (needsUser
+          ? 'Chỉ xin duyệt/unblock đúng revision/câu hỏi đã nêu; không tự ghi approval.'
+          : 'Thực hiện qua Orchestrator → Coder → Reviewer/QA; đạt QA PASS thì cập nhật PROGRESS.json và tự tiếp mục kế trong cùng pha cho tới khi chạm human gate.'),
     };
   }
-  const repair = (ms, reasons, instruction, task) => result(ms, task ? 'repair_task' : 'repair_planning', reasons,
-    instruction ?? `Sửa hồ sơ ${ms.id}: hoàn thiện phần thiếu và kiểm readiness trước khi đề nghị review.`, { task });
+  const repair = (ms, reasons, instruction, task, extra = {}) => result(ms, task ? 'repair_task' : 'repair_planning', reasons,
+    instruction ?? `Sửa hồ sơ ${ms.id}: hoàn thiện phần thiếu và kiểm readiness trước khi đề nghị review.`, { task, phase: 'repair', ...extra });
   try {
     if (!exists(ledgerPath)) return result(null, 'repair_progress', [`Thiếu ${ledgerPath}`], 'Khôi phục progress index từ milestone/ticket/approval có thật; không tự đánh dấu hoàn tất.');
     const data = JSON.parse(read(ledgerPath));
@@ -106,7 +113,8 @@ export function inspectProgress(root) {
       if (!exists(ms.plan)) {
         if (ms.acceptance) return repair(ms, [`Đã ghi acceptance nhưng plan ${ms.plan} không tồn tại`]);
         return result(ms, 'plan_milestone', [`Chưa có detailed plan ${ms.plan}`],
-          `Mở planning ${ms.id}: đọc draft intent, audit đúng source, viết specs/ticket chi tiết và dependency tối thiểu của milestone này; không yêu cầu plan xong mốc sau.`);
+          `Mở planning ${ms.id}: đọc draft intent, audit đúng source, viết specs/ticket chi tiết và dependency tối thiểu của milestone này; không yêu cầu plan xong mốc sau.`,
+          { phase: 'spec-plan' });
       }
       const issues = ms.planningAudit?.issues ?? [];
       if (issues.length) return repair(ms, issues.map(i => `${i.id}: ${i.detail} (${i.file}); đạt khi ${i.doneWhen}`),
@@ -154,29 +162,122 @@ export function inspectProgress(root) {
       if (ms.acceptance && pending.length) return repair(ms, ['Milestone có acceptance nhưng còn task chưa hoàn tất; kiểm lại record, không bỏ qua task']);
       const ready = pending.filter(t => t.dependsOn.every(id => done(tasks.get(id).status)))
         .sort((a, b) => Number(/IN.PROGRESS/.test(b.status)) - Number(/IN.PROGRESS/.test(a.status)));
-      function routeTask(task) {
+      function blockedDependentsOf(taskId) {
+        const blocked = new Set();
+        const queue = [taskId];
+        while (queue.length) {
+          const current = queue.shift();
+          for (const t of pending) {
+            if (t.dependsOn.includes(current) && !blocked.has(t.id)) {
+              blocked.add(t.id);
+              queue.push(t.id);
+            }
+          }
+        }
+        return [...blocked];
+      }
+      function classifyTask(task) {
         const gaps = (task.issues ?? []).map(i => typeof i === 'string' ? i : i.detail);
-        if (gaps.length || ['BLOCKED', 'PARTIAL'].includes(task.status)) return repair(ms,
-          gaps.length ? gaps : [`${task.file}: ${task.status}, cần bổ sung nguyên nhân/cách đóng cụ thể`],
-          `Sửa/hoàn thiện ${task.id}, đóng blocker bằng artifact có thật trước khi xin review.`, task);
+        const hasWaitingMeta = Object.prototype.hasOwnProperty.call(task, 'waitingHuman') && task.waitingHuman != null;
+        if (hasWaitingMeta && !waitingHumanValid(task.waitingHuman)) {
+          return {
+            kind: 'repair',
+            reasons: [`${task.file}: waitingHuman thiếu reason/question/since hợp lệ`],
+            instruction: `Bổ sung đầy đủ waitingHuman (reason, question, since YYYY-MM-DD) hoặc gỡ nhánh chờ cho ${task.id} trước khi tiếp tục.`,
+          };
+        }
+        if (gaps.length) {
+          return {
+            kind: 'repair',
+            reasons: gaps,
+            instruction: `Sửa/hoàn thiện ${task.id}, đóng blocker bằng artifact có thật trước khi xin review.`,
+          };
+        }
+        if (hasWaitingMeta && ['AWAITING_USER', 'BLOCKED'].includes(task.status)) {
+          return {
+            kind: 'waiting_human',
+            action: 'request_human_unblock',
+            reason: task.waitingHuman.reason,
+            question: task.waitingHuman.question,
+            outputs: (task.review?.outputs ?? []).map(p => p.path),
+            instruction: `Cần human quyết định/unblock ${task.id}: ${task.waitingHuman.question} (lý do: ${task.waitingHuman.reason}).`,
+          };
+        }
+        if (['BLOCKED', 'PARTIAL'].includes(task.status)) {
+          return {
+            kind: 'repair',
+            reasons: [`${task.file}: ${task.status}, cần bổ sung nguyên nhân/cách đóng cụ thể`],
+            instruction: `Sửa/hoàn thiện ${task.id}, đóng blocker bằng artifact có thật trước khi xin review.`,
+          };
+        }
         const reviewStatus = /REVIEW|AWAITING/.test(task.status);
         if (reviewStatus) {
           const missing = proofs(task.review?.outputs, `${task.id} review`);
           if (task.review?.ready !== true) missing.push('Chưa có readiness audit đủ điều kiện review');
-          if (missing.length) return repair(ms, missing, `Hoàn thiện review package ${task.id}; chưa xin duyệt khi thiếu artifact/evidence.`, task);
-          return result(ms, 'request_task_review', [], `Review ${task.id} theo các artifact ${task.review.outputs.map(p => p.path).join(', ')}; ghi đồng ý/sửa/từ chối đúng revision.`, { task, needsUser: true });
+          if (missing.length) {
+            return {
+              kind: 'repair',
+              reasons: missing,
+              instruction: `Hoàn thiện review package ${task.id}; chưa xin duyệt khi thiếu artifact/evidence.`,
+            };
+          }
+          return {
+            kind: 'waiting_human',
+            action: 'request_task_review',
+            reason: `Chờ human review/duyệt ${task.id}`,
+            question: `Duyệt ${task.id} theo ${task.review.outputs.map(p => p.path).join(', ')}`,
+            outputs: task.review.outputs.map(p => p.path),
+            instruction: `Review ${task.id} theo các artifact ${task.review.outputs.map(p => p.path).join(', ')}; ghi đồng ý/sửa/từ chối đúng revision.`,
+          };
         }
-        return result(ms, 'execute_task', [], `Thực hiện ticket ${task.id} (${task.kind}) tại ${task.file}, đúng dependencies và spec/target của milestone; không mở sibling.`, { task });
+        return {
+          kind: 'execute',
+          action: 'execute_task',
+          instruction: `Thực hiện ticket ${task.id} (${task.kind}) tại ${task.file}, đúng dependencies và spec/target của milestone.`,
+        };
       }
-      const design = ready.find(t => designKinds.has(t.kind));
-      if (design) return routeTask(design);
+      function routePool(pool, phase) {
+        const classified = pool.map(task => ({ task, info: classifyTask(task) }));
+        const waitingHuman = classified
+          .filter(c => c.info.kind === 'waiting_human')
+          .map(c => ({
+            id: c.task.id,
+            kind: c.task.kind,
+            status: c.task.status,
+            action: c.info.action,
+            reason: c.info.reason,
+            question: c.info.question,
+            outputs: c.info.outputs,
+            blockedDependents: blockedDependentsOf(c.task.id),
+          }));
+        const runnable = classified.filter(c => c.info.kind !== 'waiting_human');
+        const runnableTasks = runnable.map(c => c.task.id);
+        if (runnable.length) {
+          const chosen = runnable[0];
+          if (chosen.info.kind === 'repair') {
+            return repair(ms, chosen.info.reasons, chosen.info.instruction, chosen.task, { phase, waitingHuman, runnableTasks });
+          }
+          return result(ms, 'execute_task', [], chosen.info.instruction, { task: chosen.task, phase, waitingHuman, runnableTasks });
+        }
+        const waiting = classified[0];
+        const reasons = waiting.info.action === 'request_human_unblock'
+          ? [`${waiting.task.id}: ${waiting.info.reason} — ${waiting.info.question}`]
+          : [];
+        return result(ms, waiting.info.action, reasons, waiting.info.instruction, {
+          task: waiting.task, needsUser: true, phase, waitingHuman, runnableTasks: [],
+        });
+      }
+      const readyDesign = ready.filter(t => designKinds.has(t.kind));
+      if (readyDesign.length) return routePool(readyDesign, 'spec-plan');
       if (pending.some(t => designKinds.has(t.kind))) return repair(ms, ['Design tasks chưa hoàn tất nhưng không có task hợp lệ để chạy; kiểm dependency']);
       const auditGaps = proofs(ms.planningAudit?.outputs, `${ms.id} planning audit`);
       if (ms.planningAudit?.status !== 'PASS' || auditGaps.length) return result(ms, 'audit_planning', auditGaps,
-        `Audit readiness ${ms.id}: specs/targets/contracts/tickets/coverage trong milestone này; giải gap hoặc ghi repair prompt, không chờ planning mốc sau.`);
+        `Audit readiness ${ms.id}: specs/targets/contracts/tickets/coverage trong milestone này; giải gap hoặc ghi repair prompt, không chờ planning mốc sau.`,
+        { phase: 'spec-plan' });
 
       if (!exists(ms.lock)) return result(ms, 'prepare_lock', [`Chưa có ${ms.lock}`],
-        `Chuẩn bị lock riêng ${ms.id}: exact spec/target paths/revisions/hashes, dependencies và scope đủ; không khóa toàn rework.`);
+        `Chuẩn bị lock riêng ${ms.id}: exact spec/target paths/revisions/hashes, dependencies và scope đủ; không khóa toàn rework.`,
+        { phase: 'spec-lock' });
       const lock = JSON.parse(read(ms.lock));
       const lockGaps = proofs(lock.artifacts, `${ms.id} lock`);
       if (lock.milestone !== ms.id || !Number.isInteger(lock.revision) || lock.revision < 1) lockGaps.push('Lock ID/revision/scope không đúng milestone');
@@ -190,26 +291,30 @@ export function inspectProgress(root) {
       }
       if (lock.status === 'LOCKED' && !approvalValid(lock.approval)) lockGaps.push('Lock LOCKED nhưng chưa có user approval record');
       if (lockGaps.length) return result(ms, 'repair_lock', lockGaps,
-        `Sửa lock ${ms.id} tại ${ms.lock}: bổ sung/cập nhật đúng artifact và approval; nếu hash đổi thì STALE, trình lại delta có thể review thay vì tự khóa.`);
+        `Sửa lock ${ms.id} tại ${ms.lock}: bổ sung/cập nhật đúng artifact và approval; nếu hash đổi thì STALE, trình lại delta có thể review thay vì tự khóa.`,
+        { phase: 'spec-lock' });
       if (lock.status !== 'LOCKED') return result(ms, 'request_lock_approval', [],
-        `Review và quyết định khóa ${ms.id} revision ${lock.revision} tại ${ms.lock}; đây chỉ là lock milestone này.`, { needsUser: true });
+        `Review và quyết định khóa ${ms.id} revision ${lock.revision} tại ${ms.lock}; đây chỉ là lock milestone này.`,
+        { needsUser: true, phase: 'spec-lock' });
       if (pending.length) {
         if (ms.acceptance) return repair(ms, ['Milestone có acceptance nhưng còn task chưa hoàn tất']);
         if (!ready.length) return repair(ms, ['Không có task runnable; kiểm dependencies/status']);
-        return routeTask(ready[0]);
+        return routePool(ready, 'spec-implement');
       }
       const reviewGaps = proofs(ms.review?.outputs, `${ms.id} milestone review`);
       if (ms.review?.issues?.length) reviewGaps.push(...ms.review.issues);
       if (ms.review?.ready !== true || reviewGaps.length) return result(ms, 'prepare_milestone_review', reviewGaps,
-        `Hoàn thiện nghiệm thu ${ms.id}: actual-vs-target, technical checks và hướng dẫn playtest cụ thể; giải phần thiếu trước khi xin duyệt.`);
+        `Hoàn thiện nghiệm thu ${ms.id}: actual-vs-target, technical checks và hướng dẫn playtest cụ thể; giải phần thiếu trước khi xin duyệt.`,
+        { phase: 'milestone-review' });
       if (!ms.acceptance) return result(ms, 'request_milestone_acceptance', [],
-        `Review/nghiệm thu ${ms.id} theo ${ms.review.outputs.map(p => p.path).join(', ')}; ghi kết quả đúng scope.`, { needsUser: true });
+        `Review/nghiệm thu ${ms.id} theo ${ms.review.outputs.map(p => p.path).join(', ')}; ghi kết quả đúng scope.`,
+        { needsUser: true, phase: 'milestone-review' });
       const acceptanceGaps = proofs(ms.acceptance.outputs, `${ms.id} acceptance`);
       if (!approvalValid(ms.acceptance.approval)) acceptanceGaps.push('Thiếu user milestone acceptance record');
       if (acceptanceGaps.length) return repair(ms, acceptanceGaps, `Đối chiếu acceptance ${ms.id}, giữ mốc hiện tại tới khi có evidence đúng scope.`);
       // Only a genuinely accepted milestone allows selection of the following one.
     }
-    return result(null, 'complete', [], 'Toàn bộ milestone trong index đã nghiệm thu; báo kết quả và dừng, không tự mở scope mới.', { needsUser: true });
+    return result(null, 'complete', [], 'Toàn bộ milestone trong index đã nghiệm thu; báo kết quả và dừng, không tự mở scope mới.', { needsUser: true, phase: 'complete' });
   } catch (error) {
     return result(null, 'repair_progress', [error.message],
       `Sửa ${ledgerPath}/metadata bị sai theo artifact thật, kiểm schema/paths/dependencies; không bỏ gate hoặc đánh dấu hoàn tất để đi tiếp.`);
@@ -224,6 +329,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   } else {
     const report = inspectProgress(fileURLToPath(new URL('../../../', import.meta.url)));
     if (process.argv.includes('--json')) console.log(JSON.stringify(report, null, 2));
-    else console.log(`${report.planningOrder ? `P0: ${report.planningOrder.join(' → ')}\n` : ''}${report.milestone ?? 'REWORK'} / ${report.task ?? '-'}: ${report.action}\n${report.reasons.map(r => `- ${r}`).join('\n')}\n\nPrompt:\n${report.suggestedPrompt}`);
+    else {
+      const waitingLines = report.waitingHuman?.length
+        ? `\nWaiting human (${report.waitingHuman.length}):\n${report.waitingHuman.map(w => `- ${w.id} [${w.status}]: ${w.question}${w.blockedDependents.length ? ` (chặn: ${w.blockedDependents.join(', ')})` : ''}`).join('\n')}`
+        : '';
+      console.log(`${report.planningOrder ? `P0: ${report.planningOrder.join(' → ')}\n` : ''}${report.milestone ?? 'REWORK'} / ${report.task ?? '-'} [${report.phase}]: ${report.action}\n${report.reasons.map(r => `- ${r}`).join('\n')}${waitingLines}\n\nPrompt:\n${report.suggestedPrompt}`);
+    }
   }
 }
