@@ -125,9 +125,16 @@ Actual một phần (Archer 4 viewport; Regent/Binder một góc); user chọn c
 2. **Thưởng mảnh phân giải (`shards`) RNG theo độ sâu:** `D1–2: 1–2`, `D3–4: 2–3`, `D5–6: 2–4`, `D7–8: 3–5` (deterministic theo `rewardSeed` + `outcomeId`, idempotent khi reload, hiển thị `+{shards} mảnh phân giải` trên bảng thưởng Boss) ([dungeonExpedition.ts](src/game/config/dungeonExpedition.ts), [expeditionRun.ts](src/game/dungeon/expeditionRun.ts), [i18n.ts](src/i18n.ts), [DungeonP3Panel.ts](src/ui/DungeonP3Panel.ts)).
 3. **Seal Binder — Vành kép (`ring`):** tăng bán kính ngoài `5D → 11D` (352 px), lõi an toàn nhịp 1 `3,2D`, lõi nổ nhịp 2 `3,5D`, cập nhật witness 2 nhịp trong [binder.ts](src/game/dungeon/binder.ts).
 4. **Chain Warden — Quăng móc (`hook`):** giảm windup `51 → 34` tick, tăng tốc độ `6D → 13,5D` (`432 px/s`), tầm `7D → 8D` ([dungeonEncounters.ts](src/game/config/dungeonEncounters.ts)).
-- **Kiểm chứng:** `npm run typecheck`, `npm run build` (`156` modules), **514/514 unit tests** trên `.test-build/` sạch và **Reviewer/QA độc lập PASS**. Đã lưu [ACCEPTANCE.json](docs/dungeon-redesign/evidence/DR-P5-VERIFY-01/ACCEPTANCE.json) và cập nhật `DR-P5.acceptance` trong `PROGRESS.json`. Chưa commit.
+- **Kiểm chứng:** `npm run typecheck`, `npm run build` (`156` modules), **514/514 unit tests** trên `.test-build/` sạch và **Reviewer/QA độc lập PASS**. Đã lưu [ACCEPTANCE.json](docs/dungeon-redesign/evidence/DR-P5-VERIFY-01/ACCEPTANCE.json) và cập nhật `DR-P5.acceptance` trong `PROGRESS.json`.
 
-**NEXT ACTION DUY NHẤT:** Gọi `/dungeon-planning next` để tự động mở pha **`spec-plan`** cho milestone cuối cùng **`DR-P6` (Shell tích hợp, tutorial/UX, audio & hoàn thiện)** (không tự chạy trong lượt này).
+**MERGE & RELEASE LÊN `main` · 2026-11-28.** Theo chỉ thị người dùng (*"merge branch vào main, release đi, r sẽ làm tiếp trên nhánh main"*):
+- Đã commit toàn bộ DR-P5 + feature-planning (`749f9cb`) trên `codex/dungeon-skill-rework`, fast-forward merge vào `main` (`63f4f3b..749f9cb`) và giữ nhánh làm việc hiện tại là **`main`**.
+- Kiểm chứng trên `main`: `npm run typecheck` PASS, `npm run build` PASS (`156` modules), `node --test tests/*.test.mjs` **514/514 PASS**.
+- Đã push `origin/main` và GitHub Actions **Deploy game to GitHub Pages** (`#46126896906`) hoàn tất **SUCCESS** (56 s):
+  - Entry mặc định (Arena): https://gizgity.github.io/a-new-game/
+  - Bản Dungeon/Skill Rework (DR-P5): https://gizgity.github.io/a-new-game/?playtest=dungeon-p5
+
+**NEXT ACTION DUY NHẤT:** Trên nhánh **`main`**, gọi `/feature-planning next` (hoặc `/dungeon-planning next`) để tự động mở pha **`spec-plan`** cho milestone cuối cùng **`DR-P6` (Trải nghiệm full-run và nghiệm thu)** (không tự chạy trong lượt này).
 
 **DR-P4 · LOCKED rev1 · USER SPEC-LOCK APPROVAL · 2026-11-27** (“Duyệt khóa DR-P4 rev1”, Regent concept-only; [approval](docs/dungeon-redesign/planning/locks/DR-P4_LOCK_APPROVAL_R1.json)). Trước đó prepare_lock: [Lock DRAFT](docs/dungeon-redesign/planning/locks/DR-P4_LOCK.json) pin 19 artifact (K-B rev7, plan rev2, audit rev2, proof SPEC-02–05, bốn target kèm approval, baseline K-W/K-A/K-E), hash khớp; [hồ sơ duyệt](docs/dungeon-redesign/planning/locks/DR-P4_LOCK_REVIEW.md) và index SPEC_LOCK đã cập nhật. Status trả `request_lock_approval`. Chưa commit.
 
