@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>CONCEPT MOCKUP — DR-P6-UI-T01 rev1 (Settings, Pause, Tutorial & Tree 320px Fix)</title>
+<style>
+  :root {
+    --p5-bg: #0e0b12;
+    --p5-bg-deep: #08060b;
+    --p5-sheet: #201922;
+    --p5-sheet-2: #1a141d;
+    --p5-card: #1e171e;
+    --p5-text: #fff0d7;
+    --p5-muted: #d5c2b8;
+    --p5-gilt: #dcb377;
+    --p5-gilt-bright: #f4d398;
+    --p5-rule: #796049;
+    --p5-rule-hi: #937346;
+    --p5-top-bar: #d7a663;
+    --p5-primary: #81333c;
+    --p5-primary-rim: #cea472;
+    --p5-mint: #9dffe2;
+    --p5-mint-bg: #122825;
+    --p5-mint-rule: #46a88f;
+    --p5-coral: #ff8578;
+    --p5-coral-bg: #2c161c;
+    --p5-coral-rule: #c4565c;
+    --p5-amber: #ffe599;
+    --p5-amber-bg: #2e2314;
+    --p5-amber-rule: #d7a663;
+    --p5-violet: #c399ff;
+    --pad-x: max(10px, env(safe-area-inset-left));
+    --pad-r: max(10px, env(safe-area-inset-right));
+    --pad-t: max(10px, env(safe-area-inset-top));
+    --pad-b: max(10px, env(safe-area-inset-bottom));
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    background:
+      radial-gradient(circle at 20% 10%, #24192b88 0%, transparent 48%),
+      radial-gradient(circle at 84% 85%, #2a181e66 0%, transparent 45%),
+      linear-gradient(135deg, #0d0a12 0%, #15111c 50%, #0b0910 100%);
+    color: var(--p5-text);
+    font: 14px/1.35 system-ui, -apple-system, Segoe UI, sans-serif;
+    font-variant-numeric: tabular-nums;
+    overflow-x: hidden;
+  }
+  html.is-gray { filter: grayscale(1); }
+
+  /* Interactive switcher bar (hidden with ?bare=1 for clean viewport screenshots) */
+  .demo-nav {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+    padding: 6px 10px;
+    background: #09070df2;
+    border-bottom: 1px solid var(--p5-rule);
+  }
+  .demo-nav button {
+    min-height: 32px;
+    padding: 4px 9px;
+    font-size: 12px;
+    border: 1px solid var(--p5-rule);
+    background: #1d1620;
+    color: var(--p5-text);
+    cursor: pointer;
+  }
+  .demo-nav button[aria-current="true"] {
+    background: #3b242c;
+    border-color: var(--p5-gilt);
+    color: var(--p5-gilt-bright);
+    font-weight: 700;
+  }
+  .demo-sep {
+    width: 1px;
+    height: 20px;
+    background: var(--p5-rule);
+    margin: 0 2px;
+  }
+  body.bare .demo-nav { display: none; }
+
+  .concept-ribbon {
+    display: inline-block;
+    padding: 3px 8px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    background: #08060be6;
+    color: var(--p5-gilt);
+    border: 1px solid var(--p5-rule);
+    text-align: center;
+  }
+  .concept-ribbon-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 6px 8px;
+  }
+
+  /* Shared Fractured Geometry controls (>= 44x44 CSS px) */
+  .p5-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--p5-rule);
+    background: #251d27;
+    color: var(--p5-text);
+    font: 600 14px/1.15 system-ui, sans-serif;
+    cursor: pointer;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .p5-btn:focus-visible {
+    outline: 0;
+    box-shadow: inset 0 0 0 3px var(--p5-mint);
+  }
+  .p5-btn.primary {
+    border: 0;
+    background: var(--p5-primary);
+    color: #ffeed0;
+    font-weight: 700;
+    clip-path: polygon(7px 0, 100% 0, calc(100% - 3px) 50%, 100% 100%, 0 100%, 3px 50%);
+    box-shadow: inset 0 2px var(--p5-primary-rim);
+  }
+  .p5-btn.danger {
+    border: 1px solid var(--p5-coral-rule);
+    background: #4a1c24;
+    color: #ffe7e3;
+    font-weight: 700;
+  }
+  .p5-btn.ghost {
+    background: #19131c;
+    border-color: var(--p5-rule);
+    color: var(--p5-muted);
+  }
+  .p5-btn[aria-pressed="true"] {
+    background: #16302b;
+    border: 2px solid var(--p5-mint-rule);
+    color: var(--p5-mint);
+    font-weight: 700;
+  }
+  .p5-btn.toggle-off {
+    background: #1a141d;
+    border: 1px solid var(--p5-rule);
+    color: var(--p5-muted);
+  }
+
+  .p5-sheet {
+    width: min(740px, 100%);
+    max-width: 100%;
+    background: var(--p5-sheet);
+    border: 1px solid var(--p5-rule-hi);
+    border-top: 3px solid var(--p5-top-bar);
+    box-shadow: 0 14px 40px #030207cc;
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    min-width: 0;
+  }
+  .p5-sheet.modal-box {
+    width: min(460px, 100%);
+  }
+
+  .p5-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--p5-rule-hi);
+    min-width: 0;
+  }
+  .p5-header h1,
+  .p5-header h2 {
+    margin: 0;
+    font: 700 clamp(18px, 3vw, 26px)/1.1 "Times New Roman", Georgia, serif;
+    color: #fff1d8;
+    text-shadow: 0 2px #140a10;
+  }
+  .p5-sub {
+    margin: 2px 0 0;
+    color: var(--p5-muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  .p5-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+  }
+
+  .p5-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    background: #17121b;
+    border: 1px solid var(--p5-rule);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--p5-gilt-bright);
+    white-space: nowrap;
+  }
+  .p5-pill.mint { border-color: var(--p5-mint-rule); color: var(--p5-mint); background: var(--p5-mint-bg); }
+  .p5-pill.amber { border-color: var(--p5-amber-rule); color: var(--p5-amber); background: var(--p5-amber-bg); }
+  .p5-pill.coral { border-color: var(--p5-coral-rule); color: var(--p5-coral); background: var(--p5-coral-bg); }
+
+  /* ================= SIMULATED ARENA STAGE (used for Tutorial, Pause bg, Settings pause bg) ================= */
+  .arena-stage {
+    position: relative;
+    width: 100%;
+    height: 100dvh;
+    min-height: 100%;
+    overflow: hidden;
+    background: #070a10;
+    user-select: none;
+  }
+  .arena-stage.is-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  /* Stone dungeon corridor + room floor */
+  .arena-floor {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, #06090f 0%, #06090f 12%, transparent 12%, transparent 88%, #06090f 88%),
+      linear-gradient(180deg, #0a0f18 0%, #15202b 24%, #18232f 72%, #0a0f18 100%);
+  }
+  .arena-room {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(82vw, 660px);
+    height: min(76vh, 520px);
+    transform: translate(-50%, -50%);
+    background:
+      repeating-linear-gradient(0deg, #1b2733 0 62px, #121b24 62px 64px),
+      repeating-linear-gradient(90deg, #1b2733 0 62px, #121b24 62px 64px);
+    background-blend-mode: lighten;
+    border: 4px solid #354757;
+    box-shadow: inset 0 0 0 2px #0f161e, 0 0 60px #000000aa;
+  }
+  .arena-gate {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 112px;
+    height: 18px;
+    background: #273442;
+    border: 2px solid #796049;
+    display: grid;
+    place-items: center;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--p5-coral);
+  }
+  /* Player at exact center */
+  .arena-player {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    z-index: 2;
+  }
+  .arena-player-ring {
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 1.5px dashed #9dffe288;
+    background: radial-gradient(circle, #9dffe222 0%, transparent 70%);
+  }
+  .arena-player-body {
+    width: 30px;
+    height: 36px;
+    background: linear-gradient(180deg, #c9fff0 0%, #43b59c 48%, #1d3c39 100%);
+    clip-path: polygon(50% 0%, 88% 28%, 100% 78%, 50% 100%, 0% 78%, 12% 28%);
+    border: 1px solid #e9fff7;
+    box-shadow: 0 0 12px #46a88f99;
+  }
+  .arena-player-tag {
+    position: absolute;
+    top: 52px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--p5-mint);
+    background: #090d14cc;
+    padding: 1px 6px;
+    border: 1px solid #46a88f77;
+    white-space: nowrap;
+  }
+  /* Enemy & telegraph cues placed in lower/mid periphery (not center, not 4 corners) */
+  .arena-enemy {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 34%, #ff9d8e, #9b2d3b 70%, #3d121a);
+    border: 2px solid #ffc0b4;
+    box-shadow: 0 0 10px #c4565c88;
+    z-index: 2;
+  }
+  .arena-enemy.e1 { left: 26%; top: 64%; }
+  .arena-enemy.e2 { left: 68%; top: 62%; }
+  .arena-telegraph {
+    position: absolute;
+    left: 68%;
+    top: 62%;
+    width: 92px;
+    height: 92px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 2px solid #ff8578;
+    background: radial-gradient(circle, #ff857828 0%, #ff857844 75%, transparent 100%);
+    z-index: 1;
+  }
+  .arena-telegraph::after {
+    content: "CUE";
+    position: absolute;
+    bottom: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 9px;
+    font-weight: 800;
+    color: var(--p5-coral);
+    background: #140a10cc;
+    padding: 0 4px;
+  }
+
+  /* Combat HUD Corners (matching dungeonP3.css geometry) */
+  .hud-vitals {
+    position: absolute;
+    top: var(--pad-t);
+    left: var(--pad-x);
+    width: clamp(154px, calc(100vw - 172px), 250px);
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 6px 3px 3px;
+    background: linear-gradient(90deg, #110e16d9 0%, #100d1588 80%, transparent);
+    z-index: 4;
+  }
+  .hud-portrait {
+    width: 38px;
+    height: 46px;
+    flex: none;
+    background: linear-gradient(180deg, #64212d 0%, #26121b 100%);
+    border-top: 2px solid #dcb77c;
+    clip-path: polygon(7% 5%, 89% 0, 100% 68%, 46% 100%, 0 77%);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 13px;
+    color: #fff0d7;
+  }
+  .hud-hp-wrap { flex: 1; min-width: 0; }
+  .hud-hp-row { display: flex; align-items: baseline; gap: 4px; font-size: 12px; }
+  .hud-hp-row b { font: bold 22px/0.95 Georgia, serif; color: #fff0d7; }
+  .hud-hp-row span { color: var(--p5-coral); }
+  .hud-hp-bar {
+    width: 100%;
+    height: 8px;
+    margin-top: 4px;
+    border: 1px solid #d5ab74;
+    background: #321b24;
+    transform: skew(-12deg);
+    overflow: hidden;
+  }
+  .hud-hp-bar > i {
+    display: block;
+    width: 82%;
+    height: 100%;
+    background: linear-gradient(#ff9182 0 22%, #ed605b 25% 78%, #bd3944 80%);
+  }
+
+  .hud-chapter {
+    position: absolute;
+    top: var(--pad-t);
+    left: calc(var(--pad-x) + clamp(154px, calc(100vw - 172px), 250px) + 12px);
+    padding: 4px 8px;
+    background: linear-gradient(90deg, #100d16c2, transparent);
+    z-index: 4;
+  }
+  .hud-chapter b { display: block; font: bold 15px/1.15 Georgia, serif; color: #fff0d7; }
+  .hud-chapter small { font-size: 11px; color: #efdbca; font-weight: 600; }
+
+  .hud-tools {
+    position: absolute;
+    top: var(--pad-t);
+    right: var(--pad-r);
+    display: flex;
+    gap: 4px;
+    z-index: 4;
+  }
+  .hud-seal-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid #be9463;
+    background: radial-gradient(circle, #2e2230 0%, #16111a 100%);
+    color: #f8d49e;
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .hud-seal-btn.auto-on {
+    border-color: #9dffe2;
+    color: #a6e5f5;
+  }
+
+  /* Bottom-left controls */
+  .hud-joystick {
+    position: absolute;
+    left: calc(var(--pad-x) + 8px);
+    bottom: calc(var(--pad-b) + 34px);
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    border: 1px solid #bfa78a;
+    box-shadow: inset 0 0 0 4px #1b182177, inset 0 0 0 5px #816c5c88;
+    background: radial-gradient(circle, #352933aa 8%, #26202b88 60%, #14111999 63%);
+    display: grid;
+    place-items: center;
+    z-index: 4;
+  }
+  .hud-joystick::before {
+    content: "";
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #6b5655bb;
+    border: 1px solid #ab8b66;
+  }
+  .hud-keys-strip {
+    position: absolute;
+    left: max(var(--pad-x), 18%);
+    bottom: calc(var(--pad-b) + 12px);
+    font-size: 12px;
+    color: #f3dfbb;
+    background: #070c14c2;
+    padding: 3px 8px;
+    border: 1px solid #493b33;
+    z-index: 4;
+  }
+
+  /* Bottom-right combat buttons */
+  .hud-actions-touch {
+    position: absolute;
+    right: var(--pad-r);
+    bottom: var(--pad-b);
+    width: 150px;
+    height: 220px;
+    z-index: 4;
+  }
+  .hud-act-btn {
+    position: absolute;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 2px solid #be9463;
+    background: radial-gradient(circle, #291f2a 0%, #151019 100%);
+    color: #fff0d7;
+    display: grid;
+    place-items: center;
+    font-size: 9px;
+    font-weight: 800;
+    text-align: center;
+  }
+  .hud-actions-touch .act-main { right: 0; bottom: 50px; width: 64px; height: 64px; border-color: #f9d978; color: #b7f1da; font-size: 10px; }
+  .hud-actions-touch .act-aux1 { right: 60px; bottom: 118px; border-color: #88c5ff; color: #ace4f3; }
+  .hud-actions-touch .act-aux2 { right: 103px; bottom: 60px; border-color: #88c5ff; color: #ace4f3; }
+  .hud-actions-touch .act-dash { right: 60px; bottom: 0; border-color: #d3a3ff; color: #dcc3fe; }
+  .hud-actions-touch .act-flask { right: 0; bottom: 173px; border-color: #ff8780; color: #ffd3ab; }
+
+  .hud-actions-desktop {
+    position: absolute;
+    right: max(24px, var(--pad-r));
+    bottom: max(12px, var(--pad-b));
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    z-index: 4;
+  }
+  .hud-actions-desktop .hud-act-btn {
+    position: relative;
+    width: 48px;
+    height: 48px;
+  }
+
+  @media (max-width: 550px) {
+    .hud-chapter {
+      top: calc(var(--pad-t) + 56px);
+      left: var(--pad-x);
+    }
+  }
+  @media (orientation: landscape) and (max-height: 460px) {
+    .hud-joystick {
+      left: calc(var(--pad-x) + 18px);
+      bottom: calc(var(--pad-b) + 38px);
+    }
+    .hud-actions-touch {
+      bottom: calc(var(--pad-b) + 4px);
+      transform: scale(0.9);
+      transform-origin: bottom right;
+    }
+  }
+
+  /* ================= TUTORIAL HINT BANNER (DR-P6-UI-T01) ================= */
+  .tut-banner-slot {
+    position: absolute;
+    top: 66px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(560px, calc(100% - 20px));
+    z-index: 12;
+    pointer-events: auto;
+  }
+  @media (max-width: 550px) {
+    .tut-banner-slot {
+      top: 112px;
+      width: calc(100% - 20px);
+    }
+  }
+  @media (orientation: landscape) and (max-height: 460px) {
+    .tut-banner-slot {
+      top: 64px;
+      width: min(500px, calc(100% - 24px));
+    }
+    .tut-banner {
+      padding: 4px 8px;
+      gap: 2px;
+    }
+    .tut-banner .tut-title { font-size: 13px; line-height: 1.1; }
+    .tut-banner .tut-body { font-size: 11px; line-height: 1.2; }
+    .tut-banner .tut-check-row { display: none; }
+  }
+  .tut-banner {
+    background: #1b151ef0;
+    border: 1px solid var(--p5-rule-hi);
+    border-left: 4px solid var(--p5-mint-rule);
+    box-shadow: 0 10px 26px #030207cc;
+    padding: 8px 10px;
+    display: grid;
+    gap: 6px;
+  }
+  .tut-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+  }
+  .tut-meta-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .tut-step-pill {
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--p5-mint);
+    background: var(--p5-mint-bg);
+    border: 1px solid var(--p5-mint-rule);
+    white-space: nowrap;
+  }
+  .tut-progress {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .tut-pip {
+    width: 24px;
+    height: 7px;
+    border: 1px solid var(--p5-rule-hi);
+    background: #120d15;
+  }
+  .tut-pip.done {
+    background: var(--p5-gilt);
+    border-color: var(--p5-gilt-bright);
+  }
+  .tut-pip.active {
+    background: var(--p5-mint);
+    border-color: #ffffff;
+  }
+  .tut-skip-btn {
+    min-width: 64px;
+    min-height: 44px;
+    padding: 8px 12px;
+    flex: none;
+  }
+  .tut-title {
+    margin: 0;
+    font: 700 15px/1.15 Georgia, "Times New Roman", serif;
+    color: #fff1d8;
+  }
+  .tut-body {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.32;
+    color: var(--p5-text);
+  }
+  .tut-check-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    font-size: 11px;
+    color: var(--p5-muted);
+  }
+  .tut-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 6px;
+    border: 1px solid var(--p5-rule);
+    background: #141019;
+  }
+  .tut-chip.done {
+    border-color: var(--p5-mint-rule);
+    color: var(--p5-mint);
+    background: var(--p5-mint-bg);
+  }
+  .tut-concept-foot {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 6;
+    pointer-events: none;
+  }
+  @media (max-width: 550px) {
+    .tut-concept-foot { bottom: 6px; left: 10px; transform: none; }
+  }
+
+  /* ================= OVERLAY SHELL (Settings & Pause) ================= */
+  .overlay-shell {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    min-height: 100dvh;
+    padding: var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-x);
+    background: #08060bd4;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .overlay-shell.menu-bg {
+    background:
+      radial-gradient(circle at 20% 10%, #2b182d99 0%, transparent 48%),
+      radial-gradient(circle at 84% 85%, #2a181e88 0%, transparent 45%),
+      linear-gradient(135deg, #0d0a12f5 0%, #15111cf5 50%, #0b0910f5 100%);
+  }
+  .overlay-stack {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin: auto 0;
+    min-width: 0;
+  }
+
+  /* ================= SETTINGS PANEL (8 controls R10) ================= */
+  .settings-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    min-width: 0;
+  }
+  @media (min-width: 680px) {
+    .settings-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 10px;
+    }
+  }
+  .setting-row {
+    background: var(--p5-sheet-2);
+    border: 1px solid var(--p5-rule);
+    padding: 8px 9px;
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    align-content: center;
+  }
+  .setting-row.is-dimmed {
+    opacity: 0.65;
+    border-style: dashed;
+  }
+  .setting-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+  }
+  .setting-label {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--p5-text);
+    overflow-wrap: anywhere;
+  }
+  .setting-sub {
+    font-size: 11px;
+    color: var(--p5-muted);
+    overflow-wrap: anywhere;
+  }
+  .setting-val {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--p5-gilt-bright);
+    white-space: nowrap;
+    flex: none;
+  }
+  .seg-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .slider-row {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .slider-input {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    margin: 0;
+    accent-color: var(--p5-gilt);
+    background: transparent;
+    cursor: pointer;
+  }
+  .setting-toggle-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+  }
+  .setting-toggle-line > div {
+    flex: 1 1 150px;
+    min-width: 0;
+  }
+  .setting-toggle-btn {
+    min-width: 72px;
+    flex: none;
+  }
+  .settings-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 4px;
+    border-top: 1px solid #3c2f34;
+  }
+  .settings-footer .p5-btn.primary {
+    min-width: 140px;
+    flex: 1 1 140px;
+  }
+  .replay-feedback {
+    font-size: 11px;
+    color: var(--p5-mint);
+    background: var(--p5-mint-bg);
+    border: 1px solid var(--p5-mint-rule);
+    padding: 4px 8px;
+  }
+
+  /* Compact settings tweaks at 320px & 844x390 landscape */
+  @media (max-width: 360px) {
+    .p5-sheet { padding: 8px; gap: 7px; }
+    .setting-row { padding: 7px; gap: 5px; }
+    .p5-btn { padding: 8px 9px; font-size: 13px; }
+  }
+  @media (orientation: landscape) and (max-height: 460px) {
+    .overlay-shell { padding: 4px 10px; }
+    .overlay-stack { gap: 3px; }
+    .p5-sheet { padding: 6px 10px; gap: 5px; }
+    .p5-header { padding-bottom: 4px; }
+    .p5-header h1, .p5-header h2 { font-size: 18px; }
+    .p5-sub { display: none; }
+    .settings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; }
+    .setting-row { padding: 4px 7px; gap: 2px; }
+    .setting-label { font-size: 12px; }
+    .setting-sub { display: none; }
+    .slider-row { height: 44px; }
+    .settings-footer { padding-top: 4px; }
+    .concept-ribbon { padding: 2px 6px; font-size: 9px; }
+  }
+
+  /* ================= PAUSE OVERLAY ================= */
+  .pause-notice {
+    padding: 8px 10px;
+    background: var(--p5-amber-bg);
+    border: 1px solid var(--p5-amber-rule);
+    border-left: 4px solid var(--p5-amber);
+    color: var(--p5-amber);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .pause-run-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pause-actions {
+    display: grid;
+    gap: 8px;
+  }
+  .pause-row-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .pause-abandon-wrap {
+    display: grid;
+    gap: 4px;
+    padding-top: 6px;
+    border-top: 1px solid #3c2f34;
+  }
+  .pause-abandon-hint {
+    margin: 0;
+    font-size: 11px;
+    color: var(--p5-muted);
+    text-align: center;
+  }
+
+  /* ================= TREE 320px BADGE FIX ================= */
+  .tree-shell {
+    width: 100%;
+    min-height: 100dvh;
+    padding: var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-x);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .p5-tree-stage {
+    position: relative;
+    background: #141019;
+    border: 1px solid var(--p5-rule);
+    padding: 10px 8px;
+    overflow-x: hidden;
+  }
+  .p5-tree-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #3c2f34;
+    font-size: 11px;
+    color: var(--p5-muted);
+  }
+  .p5-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+  .p5-legend-swatch { width: 12px; height: 12px; border: 2px solid var(--p5-rule); display: inline-block; }
+  .p5-legend-swatch.cleared { background: #1b2b27; border-color: var(--p5-mint-rule); }
+  .p5-legend-swatch.available { background: #2d2130; border-color: var(--p5-amber); }
+  .p5-legend-swatch.locked { background: #131016; border-color: #4b4046; border-style: dashed; }
+  .p5-legend-swatch.final { background: #381824; border-color: var(--p5-gilt); }
+
+  .p5-tree-canvas {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 6px 0 4px;
+  }
+  .p5-tree-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .p5-tree-rows {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 14px;
+  }
+  .p5-tree-row {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    align-items: center;
+    gap: 6px;
+  }
+  .p5-tier-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--p5-gilt);
+    text-align: right;
+    padding-right: 2px;
+  }
+  .p5-tier-nodes {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  /* FIX DR-P5-VERIFY-01: increase top padding and lift state badge so MỞ / ĐÃ QUA / CUỐI never touch Boss name at 320px */
+  .p5-tree-node {
+    position: relative;
+    min-width: 72px;
+    max-width: 152px;
+    flex: 1 1 0;
+    min-height: 58px;
+    padding: 14px 5px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    background: #1c1620;
+    border: 1.5px solid var(--p5-rule);
+    color: var(--p5-text);
+    cursor: pointer;
+    text-align: center;
+  }
+  .p5-tree-node .p5-n-boss {
+    font: 700 12px/1.12 Georgia, serif;
+    color: #fff1d8;
+  }
+  .p5-tree-node .p5-n-meta {
+    font-size: 10px;
+    color: var(--p5-muted);
+    white-space: nowrap;
+  }
+  .p5-tree-node .p5-n-state {
+    position: absolute;
+    top: -8px;
+    right: 4px;
+    padding: 1px 4px;
+    font-size: 9px;
+    line-height: 1.1;
+    font-weight: 800;
+    background: #141019;
+    border: 1px solid var(--p5-rule);
+    color: var(--p5-gilt);
+    pointer-events: none;
+  }
+  .p5-tree-node.available {
+    background: #2c2030;
+    border: 2px solid var(--p5-amber);
+    box-shadow: 0 0 0 2px #d7a66338;
+  }
+  .p5-tree-node.available .p5-n-state { border-color: var(--p5-amber); color: var(--p5-amber); }
+  .p5-tree-node.selected {
+    background: #39222d;
+    border: 2px solid var(--p5-mint);
+    box-shadow: 0 0 0 3px #9dffe233;
+  }
+  .p5-tree-node.selected .p5-n-state { border-color: var(--p5-mint); color: var(--p5-mint); }
+  .p5-tree-node.final {
+    max-width: 220px;
+    min-height: 60px;
+    padding-top: 15px;
+    background: #301721;
+    border: 2px solid var(--p5-gilt);
+    box-shadow: inset 0 0 0 1px #81333c;
+  }
+  .p5-preview-card {
+    background: #1b151e;
+    border: 1px solid var(--p5-rule-hi);
+    border-top: 3px solid var(--p5-mint-rule);
+    padding: 10px;
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+  }
+  .p5-preview-card h3 { margin: 0; font: 700 17px/1.15 "Times New Roman", Georgia, serif; color: #fff1d8; }
+  .p5-sec-title { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--p5-gilt); }
+  .p5-mod-chip {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 9px;
+    font-size: 13px;
+    border: 1px solid var(--p5-mint-rule);
+    border-left-width: 4px;
+    background: var(--p5-mint-bg);
+  }
+  .p5-mod-tag {
+    display: inline-block;
+    padding: 1px 5px;
+    margin-right: 5px;
+    font-size: 10px;
+    font-weight: 800;
+    border: 1px solid currentColor;
+    color: var(--p5-mint);
+  }
+  .p5-btn-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 360px) {
+    .p5-tree-row { grid-template-columns: 24px minmax(0, 1fr); gap: 4px; }
+    .p5-tree-node { min-width: 66px; min-height: 58px; padding: 14px 3px 5px; }
+    .p5-tree-node .p5-n-boss { font-size: 11px; }
+    .p5-tree-node .p5-n-meta { font-size: 9px; }
+  }
+</style>
+</head>
+<body>
+<nav class="demo-nav" id="demoNav" aria-label="Mockup switcher"></nav>
+<main id="appRoot"></main>
+
+<script>
+const I18N = {
+  vi: {
+    ribbon: 'CONCEPT MOCKUP — DR-P6-UI-T01 rev1',
+    navSettings: '1. Cài đặt',
+    navPause: '2. Tạm dừng',
+    navTutorial: '3. Hướng dẫn (1–3)',
+    navTree320: '4. Sửa badge MỞ 320px',
+    ctxMenu: 'Nền: Menu',
+    ctxPause: 'Nền: Pause',
+    blurToggle: 'Lý do blur',
+    stepPrefix: 'Nhóm',
+    inputAuto: 'Input: Tự động',
+    inputTouch: 'Input: Touch',
+    inputDesktop: 'Input: Desktop',
+    grayToggle: 'Thang xám',
+    langToggle: 'VI / EN',
+
+    p6SettingsTitle: 'Cài đặt',
+    p6SettingsSubtitle: 'Âm thanh, điều khiển và hiển thị',
+    p6CtxMenuBadge: 'Từ Menu chính',
+    p6CtxPauseBadge: 'Trong trận · Đang tạm dừng',
+    p6SettingLocale: 'Ngôn ngữ',
+    p6SettingLocaleSub: 'Áp dụng tức thì toàn bộ giao diện',
+    p6LocaleVi: 'Tiếng Việt',
+    p6LocaleEn: 'English',
+    p6SettingAutoMain: 'Tự đánh kỹ năng chính',
+    p6SettingAutoMainSub: 'Chạm/giữ ngắm để điều khiển thủ công',
+    p6SettingMasterVol: 'Âm lượng tổng',
+    p6SettingMusicVol: 'Nhạc nền',
+    p6SettingSfxVol: 'Hiệu ứng (SFX)',
+    p6SettingMuted: 'Tắt toàn bộ âm thanh',
+    p6SettingMutedSub: 'Áp dụng cho cả nhạc nền và SFX',
+    p6SettingReduceShake: 'Giảm rung camera',
+    p6SettingReduceShakeSub: 'Giữ hit-flash và cảnh báo đòn',
+    p6SettingReplayTutorial: 'Xem lại hướng dẫn',
+    p6SettingReplayTutorialSub: 'Đặt lại 3 nhóm gợi ý từ Nhóm 1',
+    p6SettingTutorialResetDone: 'Đã bật lại hướng dẫn từ Nhóm 1.',
+    p6SettingBack: 'Quay lại',
+    p6On: 'Bật',
+    p6Off: 'Tắt',
+
+    p6PauseTitle: 'Tạm dừng',
+    p6PauseSub: 'Trạng thái trận đấu đã đóng băng · Ngăn bấm xuyên',
+    p6PauseRunMeta1: 'Nấc 04 / 09',
+    p6PauseRunMeta2: 'Boss: Chain Warden',
+    p6PauseRunMeta3: 'Ascension 1 · 48% cửa Boss',
+    p6PauseBlurNotice: 'Đã tự tạm dừng khi rời cửa sổ. Nhấn Tiếp tục để chơi tiếp.',
+    p6PauseManualNotice: 'Trò chơi đang tạm dừng. Nhấn Tiếp tục để vào lại nhịp chiến đấu.',
+    p6PauseContinue: 'Tiếp tục',
+    p6PauseSettings: 'Cài đặt',
+    p6PauseBuild: 'Kỹ năng & Trang bị',
+    p6PauseMap: 'Bản đồ',
+    p6PauseAbandon: 'Rời về Menu',
+    p6PauseAbandonHint: 'Tiến độ giữa bản đồ hiện tại sẽ không được giữ.',
+
+    p6TutStepLabel: 'Hướng dẫn {step}/3',
+    p6TutSkip: 'Bỏ qua',
+    p6TutGroup1Title: 'Di chuyển & Lướt (Dash)',
+    p6TutGroup1Touch: 'Kéo cần trái để di chuyển. Nhấn nút Lướt để né đòn và vượt nguy hiểm.',
+    p6TutGroup1Desktop: 'Dùng WASD để di chuyển và Space để Lướt né đòn.',
+    p6TutGroup1CheckA: 'Di chuyển ≥ 48px (36/48)',
+    p6TutGroup1CheckB: 'Lướt 0/1',
+    p6TutGroup2Title: 'Kỹ năng chính & 2 kỹ năng phụ',
+    p6TutGroup2Touch: 'Kỹ năng chính tự đánh theo mục tiêu gần (có thể bật/tắt Auto hoặc giữ vùng ngắm). Dùng 2 nút Phụ để tung chiêu thủ công.',
+    p6TutGroup2Desktop: 'Kỹ năng chính tự đánh (giữ Chuột trái để ngắm thủ công hoặc tắt Auto). Nhấn Q / E để dùng 2 kỹ năng phụ.',
+    p6TutGroup2CheckA: 'Dùng Phụ 1 / Phụ 2 hoặc Auto',
+    p6TutGroup3Title: 'Bình máu, Thưởng & Cây lộ trình',
+    p6TutGroup3Body: 'Hạ quái nạp điểm cho Bình hồi máu. Thu thập Thưởng giữa bản đồ và nâng cấp, ghép Hỗ trợ trên Cây lộ trình sau Boss.',
+    p6TutGroup3CheckA: 'Chạm Thưởng / Bình máu / Cây',
+
+    hudDepth: 'Độ sâu 01 / 09',
+    hudGate: 'Cửa Boss khóa · 12%',
+    hudKeys: 'W A S D · Di chuyển · Chuột ngắm · Space · Q · E · F',
+    hudPlayerTag: 'PLAYER (TRUNG TÂM)',
+    actMain: 'Chính',
+    actDash: 'Lướt',
+    actAux1: 'Phụ 1',
+    actAux2: 'Phụ 2',
+    actFlask: 'Bình',
+    toolMap: 'Bản đồ',
+    toolAuto: 'Auto',
+    toolPause: 'Dừng',
+
+    treeTitle: 'CÂY HÀNH TRÌNH · NẤC 1/9',
+    treeSub: 'Seed #1841061590 · Ascension 0 · Đã chốt 0 điểm',
+    treeMeta: 'Điểm Meta: 0',
+    treeBack: 'Về Menu',
+    treeBuild: 'Chỉnh Build',
+    legCleared: 'Đã vượt',
+    legAvail: 'Chọn được',
+    legLocked: 'Đã khóa nhánh',
+    legFinal: 'Boss cuối (Nấc 9)',
+    stAvail: 'MỞ',
+    stFinal: 'CUỐI',
+    fixTag: 'SỬA 320px: badge MỞ tách rõ khỏi chữ đầu tên Boss',
+    previewTitle: 'XEM TRƯỚC NẤC 1 · d1-0',
+    previewBoss: 'Boss: Chain Warden',
+    previewNew: 'Modifier mới của node này (1)',
+    modBuffTag: 'BUFF',
+    modB03Name: 'B03 · Lan rộng',
+    modB03Val: '+3.5% bán kính & bề rộng tia',
+    btnCancel: 'Hủy xem trước',
+    btnEnter: 'Vào Hầm (Khóa nhánh)'
+  },
+  en: {
+    ribbon: 'CONCEPT MOCKUP — DR-P6-UI-T01 rev1',
+    navSettings: '1. Settings',
+    navPause: '2. Pause',
+    navTutorial: '3. Tutorial (1–3)',
+    navTree320: '4. Tree 320px Badge Fix',
+    ctxMenu: 'Ctx: Menu',
+    ctxPause: 'Ctx: Pause',
+    blurToggle: 'Blur notice',
+    stepPrefix: 'Group',
+    inputAuto: 'Input: Auto',
+    inputTouch: 'Input: Touch',
+    inputDesktop: 'Input: Desktop',
+    grayToggle: 'Grayscale',
+    langToggle: 'VI / EN',
+
+    p6SettingsTitle: 'Settings',
+    p6SettingsSubtitle: 'Audio, controls & display',
+    p6CtxMenuBadge: 'From Main Menu',
+    p6CtxPauseBadge: 'In-Run · Paused',
+    p6SettingLocale: 'Language',
+    p6SettingLocaleSub: 'Updates all UI strings immediately',
+    p6LocaleVi: 'Tiếng Việt',
+    p6LocaleEn: 'English',
+    p6SettingAutoMain: 'Auto-cast main skill',
+    p6SettingAutoMainSub: 'Touch/hold aim overrides manually',
+    p6SettingMasterVol: 'Master volume',
+    p6SettingMusicVol: 'Music volume',
+    p6SettingSfxVol: 'Sound effects (SFX)',
+    p6SettingMuted: 'Mute all audio',
+    p6SettingMutedSub: 'Silences both Music and SFX buses',
+    p6SettingReduceShake: 'Reduce camera shake',
+    p6SettingReduceShakeSub: 'Keeps hit-flash and telegraphs',
+    p6SettingReplayTutorial: 'Replay tutorial',
+    p6SettingReplayTutorialSub: 'Resets 3-group hints from Group 1',
+    p6SettingTutorialResetDone: 'Tutorial reset to Group 1.',
+    p6SettingBack: 'Back',
+    p6On: 'On',
+    p6Off: 'Off',
+
+    p6PauseTitle: 'Paused',
+    p6PauseSub: 'Simulation frozen · Click-through blocked',
+    p6PauseRunMeta1: 'Tier 04 / 09',
+    p6PauseRunMeta2: 'Boss: Chain Warden',
+    p6PauseRunMeta3: 'Ascension 1 · 48% Boss gate',
+    p6PauseBlurNotice: 'Auto-paused on focus loss. Press Continue to resume.',
+    p6PauseManualNotice: 'Game paused. Press Continue to resume combat.',
+    p6PauseContinue: 'Continue',
+    p6PauseSettings: 'Settings',
+    p6PauseBuild: 'Skills & Build',
+    p6PauseMap: 'Map',
+    p6PauseAbandon: 'Return to Menu',
+    p6PauseAbandonHint: 'Mid-node progress will not be saved.',
+
+    p6TutStepLabel: 'Guide {step}/3',
+    p6TutSkip: 'Skip',
+    p6TutGroup1Title: 'Move & Dash',
+    p6TutGroup1Touch: 'Drag the left stick to move. Tap Dash to evade attacks.',
+    p6TutGroup1Desktop: 'Use WASD to move and Space to Dash.',
+    p6TutGroup1CheckA: 'Move ≥ 48px (36/48)',
+    p6TutGroup1CheckB: 'Dash 0/1',
+    p6TutGroup2Title: 'Main & Auxiliary Skills',
+    p6TutGroup2Touch: 'Main skill auto-fires at nearby foes (toggle Auto or drag aim). Use the 2 Aux buttons manually.',
+    p6TutGroup2Desktop: 'Main skill auto-fires (hold Left Click to manual aim or toggle Auto). Press Q / E for Aux skills.',
+    p6TutGroup2CheckA: 'Use Aux 1 / Aux 2 or Auto',
+    p6TutGroup3Title: 'Flask, Draft & Expedition Tree',
+    p6TutGroup3Body: 'Defeat foes to charge your Healing Flask. Claim mid-map Drafts and customize your Build on the Tree after Bosses.',
+    p6TutGroup3CheckA: 'Claim Draft / Use Flask / Tree',
+
+    hudDepth: 'Depth 01 / 09',
+    hudGate: 'Boss gate locked · 12%',
+    hudKeys: 'W A S D · Move · Mouse aim · Space · Q · E · F',
+    hudPlayerTag: 'PLAYER (CENTER)',
+    actMain: 'Main',
+    actDash: 'Dash',
+    actAux1: 'Aux 1',
+    actAux2: 'Aux 2',
+    actFlask: 'Flask',
+    toolMap: 'Map',
+    toolAuto: 'Auto',
+    toolPause: 'Pause',
+
+    treeTitle: 'EXPEDITION TREE · TIER 1/9',
+    treeSub: 'Seed #1841061590 · Ascension 0 · 0 banked pts',
+    treeMeta: 'Meta Points: 0',
+    treeBack: 'Menu',
+    treeBuild: 'Edit Build',
+    legCleared: 'Cleared',
+    legAvail: 'Available',
+    legLocked: 'Locked',
+    legFinal: 'Final Boss (Tier 9)',
+    stAvail: 'OPEN',
+    stFinal: 'FINAL',
+    fixTag: '320px FIX: OPEN badge cleared above Boss title',
+    previewTitle: 'PREVIEW TIER 1 · d1-0',
+    previewBoss: 'Boss: Chain Warden',
+    previewNew: 'New modifiers on this node (1)',
+    modBuffTag: 'BUFF',
+    modB03Name: 'B03 · Wide Reach',
+    modB03Val: '+3.5% radius & beam width',
+    btnCancel: 'Cancel Preview',
+    btnEnter: 'Enter Node (Lock Branch)'
+  }
+};
+
+const qs = new URLSearchParams(location.search);
+const state = {
+  screen: ['settings', 'pause', 'tutorial', 'tree320'].includes(qs.get('screen')) ? qs.get('screen') : 'settings',
+  lang: qs.get('lang') === 'en' ? 'en' : 'vi',
+  gray: qs.get('gray') === '1',
+  bare: qs.get('bare') === '1',
+  ctx: qs.get('ctx') === 'pause' ? 'pause' : 'menu',
+  blur: qs.get('blur') !== '0',
+  step: ['1', '2', '3'].includes(qs.get('step')) ? Number(qs.get('step')) : 1,
+  inputMode: ['touch', 'desktop'].includes(qs.get('input')) ? qs.get('input') : 'auto',
+  autoMain: true,
+  masterVol: 80,
+  musicVol: 45,
+  sfxVol: 80,
+  muted: false,
+  reduceShake: false,
+  replayAck: false
+};
+
+function t(k) {
+  return (I18N[state.lang] && I18N[state.lang][k]) || k;
+}
+
+function tf(k, vars) {
+  let s = t(k);
+  for (const [key, val] of Object.entries(vars)) {
+    s = s.replace(`{${key}}`, String(val));
+  }
+  return s;
+}
+
+function isTouchMode() {
+  if (state.inputMode === 'touch') return true;
+  if (state.inputMode === 'desktop') return false;
+  return window.innerWidth < 1024;
+}
+
+function syncDocumentFlags() {
+  document.documentElement.lang = state.lang;
+  document.documentElement.classList.toggle('is-gray', state.gray);
+  document.body.classList.toggle('bare', state.bare);
+}
+
+function renderNav() {
+  const nav = document.getElementById('demoNav');
+  if (state.bare) return;
+  const screens = [
+    ['settings', t('navSettings')],
+    ['pause', t('navPause')],
+    ['tutorial', t('navTutorial')],
+    ['tree320', t('navTree320')]
+  ];
+  let extra = '';
+  if (state.screen === 'settings') {
+    extra = `
+      <span class="demo-sep"></span>
+      <button type="button" data-act="toggle-ctx" aria-current="${state.ctx === 'pause'}">${state.ctx === 'pause' ? t('ctxPause') : t('ctxMenu')}</button>
+    `;
+  } else if (state.screen === 'pause') {
+    extra = `
+      <span class="demo-sep"></span>
+      <button type="button" data-act="toggle-blur" aria-current="${state.blur}">${t('blurToggle')}</button>
+    `;
+  } else if (state.screen === 'tutorial') {
+    extra = `
+      <span class="demo-sep"></span>
+      ${[1, 2, 3].map((n) => `<button type="button" data-step="${n}" aria-current="${state.step === n}">${t('stepPrefix')} ${n}/3</button>`).join('')}
+      <button type="button" data-act="cycle-input">${state.inputMode === 'auto' ? t('inputAuto') : state.inputMode === 'touch' ? t('inputTouch') : t('inputDesktop')}</button>
+    `;
+  }
+  nav.innerHTML = `
+    ${screens.map(([id, label]) => `<button type="button" data-screen="${id}" aria-current="${state.screen === id}">${label}</button>`).join('')}
+    ${extra}
+    <span class="demo-sep"></span>
+    <button type="button" data-act="toggle-lang">${t('langToggle')} (${state.lang.toUpperCase()})</button>
+    <button type="button" data-act="toggle-gray" aria-current="${state.gray}">${t('grayToggle')}</button>
+  `;
+}
+
+function renderCombatBackdrop(showHud, isTouch) {
+  const actionsHtml = isTouch
+    ? `<div class="hud-actions-touch">
+         <div class="hud-act-btn act-main">${t('actMain')}</div>
+         <div class="hud-act-btn act-aux1">${t('actAux1')}</div>
+         <div class="hud-act-btn act-aux2">${t('actAux2')}</div>
+         <div class="hud-act-btn act-dash">${t('actDash')}</div>
+         <div class="hud-act-btn act-flask">${t('actFlask')}</div>
+       </div>
+       <div class="hud-joystick" aria-hidden="true"></div>`
+    : `<div class="hud-keys-strip">${t('hudKeys')}</div>
+       <div class="hud-actions-desktop">
+         <div class="hud-act-btn">${t('actMain')}</div>
+         <div class="hud-act-btn">${t('actDash')}</div>
+         <div class="hud-act-btn">${t('actAux1')}</div>
+         <div class="hud-act-btn">${t('actAux2')}</div>
+         <div class="hud-act-btn">${t('actFlask')}</div>
+       </div>`;
+
+  const hudHtml = showHud
+    ? `<div class="hud-vitals">
+         <div class="hud-portrait">CB</div>
+         <div class="hud-hp-wrap">
+           <div class="hud-hp-row"><span>♥</span><b>100</b><small>/ 100</small></div>
+           <div class="hud-hp-bar"><i></i></div>
+         </div>
+       </div>
+       <div class="hud-chapter">
+         <b>${t('hudDepth')}</b>
+         <small>${t('hudGate')}</small>
+       </div>
+       <div class="hud-tools">
+         <div class="hud-seal-btn">${t('toolMap')}</div>
+         <div class="hud-seal-btn auto-on">${t('toolAuto')}</div>
+         <div class="hud-seal-btn">${t('toolPause')}</div>
+       </div>
+       ${actionsHtml}`
+    : '';
+
+  return `
+    <div class="arena-floor"></div>
+    <div class="arena-room">
+      <div class="arena-gate">SEAL</div>
+    </div>
+    <div class="arena-player" data-player-marker="true">
+      <div class="arena-player-ring"></div>
+      <div class="arena-player-body"></div>
+      <div class="arena-player-tag">${t('hudPlayerTag')}</div>
+    </div>
+    <div class="arena-telegraph" data-cue-marker="true"></div>
+    <div class="arena-enemy e1"></div>
+    <div class="arena-enemy e2"></div>
+    ${hudHtml}
+  `;
+}
+
+function renderSettings() {
+  const isPauseCtx = state.ctx === 'pause';
+  const dimCls = state.muted ? ' is-dimmed' : '';
+  const backdrop = isPauseCtx
+    ? `<div class="arena-stage is-backdrop" aria-hidden="true">${renderCombatBackdrop(true, isTouchMode())}</div>`
+    : '';
+
+  return `
+    ${backdrop}
+    <section class="overlay-shell ${isPauseCtx ? '' : 'menu-bg'}" data-input-block="">
+      <div class="overlay-stack">
+        <div class="p5-sheet" role="dialog" aria-modal="true" aria-label="${t('p6SettingsTitle')}">
+          <header class="p5-header">
+            <div style="min-width:0">
+              <h1>${t('p6SettingsTitle')}</h1>
+              <p class="p5-sub">${t('p6SettingsSubtitle')}</p>
+            </div>
+            <div class="p5-header-actions">
+              <span class="p5-pill ${isPauseCtx ? 'amber' : 'mint'}">${isPauseCtx ? t('p6CtxPauseBadge') : t('p6CtxMenuBadge')}</span>
+              <button type="button" class="p5-btn" data-act="close-settings" aria-label="${t('p6SettingBack')}">✕</button>
+            </div>
+          </header>
+
+          <div class="settings-grid">
+            <!-- 1. Locale -->
+            <div class="setting-row">
+              <div class="setting-head">
+                <span class="setting-label">1. ${t('p6SettingLocale')}</span>
+                <span class="setting-val">${state.lang.toUpperCase()}</span>
+              </div>
+              <div class="seg-two">
+                <button type="button" class="p5-btn" data-set-lang="vi" aria-pressed="${state.lang === 'vi'}">${t('p6LocaleVi')}</button>
+                <button type="button" class="p5-btn" data-set-lang="en" aria-pressed="${state.lang === 'en'}">${t('p6LocaleEn')}</button>
+              </div>
+            </div>
+
+            <!-- 2. Auto-main -->
+            <div class="setting-row">
+              <div class="setting-toggle-line">
+                <div>
+                  <div class="setting-label">2. ${t('p6SettingAutoMain')}</div>
+                  <div class="setting-sub">${t('p6SettingAutoMainSub')}</div>
+                </div>
+                <button type="button" class="p5-btn setting-toggle-btn ${state.autoMain ? '' : 'toggle-off'}" data-act="toggle-automain" aria-pressed="${state.autoMain}">
+                  ${state.autoMain ? t('p6On') : t('p6Off')}
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. Master volume -->
+            <div class="setting-row${dimCls}">
+              <div class="setting-head">
+                <span class="setting-label">3. ${t('p6SettingMasterVol')}</span>
+                <span class="setting-val">${state.masterVol}%</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="p5-btn" data-vol="masterVol" data-delta="-5" aria-label="${t('p6SettingMasterVol')} -">−</button>
+                <input class="slider-input" type="range" min="0" max="100" step="5" value="${state.masterVol}" data-range="masterVol" aria-label="${t('p6SettingMasterVol')}">
+                <button type="button" class="p5-btn" data-vol="masterVol" data-delta="5" aria-label="${t('p6SettingMasterVol')} +">+</button>
+              </div>
+            </div>
+
+            <!-- 4. Music volume -->
+            <div class="setting-row${dimCls}">
+              <div class="setting-head">
+                <span class="setting-label">4. ${t('p6SettingMusicVol')}</span>
+                <span class="setting-val">${state.musicVol}%</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="p5-btn" data-vol="musicVol" data-delta="-5" aria-label="${t('p6SettingMusicVol')} -">−</button>
+                <input class="slider-input" type="range" min="0" max="100" step="5" value="${state.musicVol}" data-range="musicVol" aria-label="${t('p6SettingMusicVol')}">
+                <button type="button" class="p5-btn" data-vol="musicVol" data-delta="5" aria-label="${t('p6SettingMusicVol')} +">+</button>
+              </div>
+            </div>
+
+            <!-- 5. SFX volume -->
+            <div class="setting-row${dimCls}">
+              <div class="setting-head">
+                <span class="setting-label">5. ${t('p6SettingSfxVol')}</span>
+                <span class="setting-val">${state.sfxVol}%</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="p5-btn" data-vol="sfxVol" data-delta="-5" aria-label="${t('p6SettingSfxVol')} -">−</button>
+                <input class="slider-input" type="range" min="0" max="100" step="5" value="${state.sfxVol}" data-range="sfxVol" aria-label="${t('p6SettingSfxVol')}">
+                <button type="button" class="p5-btn" data-vol="sfxVol" data-delta="5" aria-label="${t('p6SettingSfxVol')} +">+</button>
+              </div>
+            </div>
+
+            <!-- 6. Mute all -->
+            <div class="setting-row">
+              <div class="setting-toggle-line">
+                <div>
+                  <div class="setting-label">6. ${t('p6SettingMuted')}</div>
+                  <div class="setting-sub">${t('p6SettingMutedSub')}</div>
+                </div>
+                <button type="button" class="p5-btn setting-toggle-btn ${state.muted ? '' : 'toggle-off'}" data-act="toggle-muted" aria-pressed="${state.muted}">
+                  ${state.muted ? t('p6On') : t('p6Off')}
+                </button>
+              </div>
+            </div>
+
+            <!-- 7. Reduce camera shake -->
+            <div class="setting-row">
+              <div class="setting-toggle-line">
+                <div>
+                  <div class="setting-label">7. ${t('p6SettingReduceShake')}</div>
+                  <div class="setting-sub">${t('p6SettingReduceShakeSub')}</div>
+                </div>
+                <button type="button" class="p5-btn setting-toggle-btn ${state.reduceShake ? '' : 'toggle-off'}" data-act="toggle-shake" aria-pressed="${state.reduceShake}">
+                  ${state.reduceShake ? t('p6On') : t('p6Off')}
+                </button>
+              </div>
+            </div>
+
+            <!-- 8. Replay tutorial -->
+            <div class="setting-row">
+              <div class="setting-toggle-line">
+                <div>
+                  <div class="setting-label">8. ${t('p6SettingReplayTutorial')}</div>
+                  <div class="setting-sub">${t('p6SettingReplayTutorialSub')}</div>
+                </div>
+                <button type="button" class="p5-btn" data-act="replay-tut">${t('p6SettingReplayTutorial')}</button>
+              </div>
+              ${state.replayAck ? `<div class="replay-feedback">${t('p6SettingTutorialResetDone')}</div>` : ''}
+            </div>
+          </div>
+
+          <footer class="settings-footer">
+            <button type="button" class="p5-btn primary" data-act="close-settings">${t('p6SettingBack')}</button>
+          </footer>
+        </div>
+        <div class="concept-ribbon">${t('ribbon')}</div>
+      </div>
+    </section>
+  `;
+}
+
+function renderPause() {
+  const backdrop = `<div class="arena-stage is-backdrop" aria-hidden="true">${renderCombatBackdrop(true, isTouchMode())}</div>`;
+  return `
+    ${backdrop}
+    <section class="overlay-shell" data-input-block="">
+      <div class="overlay-stack">
+        <div class="p5-sheet modal-box" role="dialog" aria-modal="true" aria-label="${t('p6PauseTitle')}">
+          <header class="p5-header">
+            <div>
+              <h1>${t('p6PauseTitle')}</h1>
+              <p class="p5-sub">${t('p6PauseSub')}</p>
+            </div>
+          </header>
+
+          <div class="pause-run-meta">
+            <span class="p5-pill mint">${t('p6PauseRunMeta1')}</span>
+            <span class="p5-pill">${t('p6PauseRunMeta2')}</span>
+            <span class="p5-pill amber">${t('p6PauseRunMeta3')}</span>
+          </div>
+
+          <div class="pause-notice" role="status">
+            ${state.blur ? t('p6PauseBlurNotice') : t('p6PauseManualNotice')}
+          </div>
+
+          <div class="pause-actions">
+            <button type="button" class="p5-btn primary" data-act="pause-continue">${t('p6PauseContinue')}</button>
+            <button type="button" class="p5-btn" data-act="pause-settings">${t('p6PauseSettings')}</button>
+            <div class="pause-row-2">
+              <button type="button" class="p5-btn">${t('p6PauseBuild')}</button>
+              <button type="button" class="p5-btn">${t('p6PauseMap')}</button>
+            </div>
+          </div>
+
+          <div class="pause-abandon-wrap">
+            <button type="button" class="p5-btn danger">${t('p6PauseAbandon')}</button>
+            <p class="pause-abandon-hint">${t('p6PauseAbandonHint')}</p>
+          </div>
+        </div>
+        <div class="concept-ribbon">${t('ribbon')}</div>
+      </div>
+    </section>
+  `;
+}
+
+function renderTutorial() {
+  const touch = isTouchMode();
+  let title = '';
+  let body = '';
+  let chips = '';
+
+  if (state.step === 1) {
+    title = t('p6TutGroup1Title');
+    body = touch ? t('p6TutGroup1Touch') : t('p6TutGroup1Desktop');
+    chips = `<span class="tut-chip">${t('p6TutGroup1CheckA')}</span><span class="tut-chip">${t('p6TutGroup1CheckB')}</span>`;
+  } else if (state.step === 2) {
+    title = t('p6TutGroup2Title');
+    body = touch ? t('p6TutGroup2Touch') : t('p6TutGroup2Desktop');
+    chips = `<span class="tut-chip done">✓ 1/3</span><span class="tut-chip">${t('p6TutGroup2CheckA')}</span>`;
+  } else {
+    title = t('p6TutGroup3Title');
+    body = t('p6TutGroup3Body');
+    chips = `<span class="tut-chip done">✓ 1/3</span><span class="tut-chip done">✓ 2/3</span><span class="tut-chip">${t('p6TutGroup3CheckA')}</span>`;
+  }
+
+  const pips = [1, 2, 3].map((n) => {
+    const cls = n < state.step ? 'done' : n === state.step ? 'active' : '';
+    return `<span class="tut-pip ${cls}"></span>`;
+  }).join('');
+
+  return `
+    <section class="arena-stage">
+      ${renderCombatBackdrop(true, touch)}
+      <div class="tut-banner-slot" data-input-block="">
+        <aside class="tut-banner" role="region" aria-label="${tf('p6TutStepLabel', { step: state.step })}">
+          <div class="tut-top-row">
+            <div class="tut-meta-left">
+              <span class="tut-step-pill">${tf('p6TutStepLabel', { step: state.step })}</span>
+              <div class="tut-progress" aria-hidden="true">${pips}</div>
+            </div>
+            <button type="button" class="p5-btn ghost tut-skip-btn" data-act="tut-skip">${t('p6TutSkip')}</button>
+          </div>
+          <h2 class="tut-title">${title}</h2>
+          <p class="tut-body">${body}</p>
+          <div class="tut-check-row">${chips}</div>
+        </aside>
+      </div>
+      <div class="tut-concept-foot">
+        <div class="concept-ribbon">${t('ribbon')}</div>
+      </div>
+    </section>
+  `;
+}
+
+function renderTree320() {
+  const tiers = [
+    { label: 'D9', nodes: [{ boss: 'Abyss Regent', meta: '4 mod', state: t('stFinal'), cls: 'final' }] },
+    { label: 'D8', nodes: [{ boss: 'Void Archer', meta: '3 mod' }, { boss: 'Void Archer', meta: '2 mod' }, { boss: 'Chain Warden', meta: '3 mod' }] },
+    { label: 'D7', nodes: [{ boss: 'Seal Binder', meta: '1 mod' }, { boss: 'Seal Binder', meta: '3 mod' }] },
+    { label: 'D6', nodes: [{ boss: 'Chain Warden', meta: '3 mod' }, { boss: 'Chain Warden', meta: '1 mod' }] },
+    { label: 'D5', nodes: [{ boss: 'Void Archer', meta: '3 mod' }, { boss: 'Void Archer', meta: '2 mod' }, { boss: 'Seal Binder', meta: '2 mod' }] },
+    { label: 'D4', nodes: [{ boss: 'Seal Binder', meta: '1 mod' }, { boss: 'Chain Warden', meta: '2 mod' }] },
+    { label: 'D3', nodes: [{ boss: 'Chain Warden', meta: '2 mod' }, { boss: 'Void Archer', meta: '2 mod' }, { boss: 'Seal Binder', meta: '1 mod' }] },
+    { label: 'D2', nodes: [{ boss: 'Seal Binder', meta: '1 mod' }, { boss: 'Chain Warden', meta: '1 mod' }] },
+    {
+      label: 'D1',
+      nodes: [
+        { boss: 'Chain Warden', meta: '1 buff', state: t('stAvail'), cls: 'available selected' },
+        { boss: 'Void Archer', meta: '1 buff', state: t('stAvail'), cls: 'available' },
+        { boss: 'Seal Binder', meta: '1 buff', state: t('stAvail'), cls: 'available' }
+      ]
+    }
+  ];
+
+  const rowsHtml = tiers.map((tier) => {
+    const nodesHtml = tier.nodes.map((n) => `
+      <button type="button" class="p5-tree-node ${n.cls || ''}">
+        ${n.state ? `<span class="p5-n-state">${n.state}</span>` : ''}
+        <span class="p5-n-boss">${n.boss}</span>
+        <span class="p5-n-meta">${n.meta}</span>
+      </button>
+    `).join('');
+    return `
+      <div class="p5-tree-row">
+        <span class="p5-tier-label">${tier.label}</span>
+        <div class="p5-tier-nodes">${nodesHtml}</div>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <section class="tree-shell">
+      <div class="p5-sheet">
+        <header class="p5-header">
+          <div>
+            <h1>${t('treeTitle')}</h1>
+            <p class="p5-sub">${t('treeSub')}</p>
+          </div>
+          <div class="p5-header-actions">
+            <span class="p5-pill amber">${t('treeMeta')}</span>
+            <button type="button" class="p5-btn">${t('treeBack')}</button>
+            <button type="button" class="p5-btn">${t('treeBuild')}</button>
+          </div>
+        </header>
+
+        <div class="p5-pill mint" style="justify-content:center; white-space:normal; text-align:center;">
+          ${t('fixTag')}
+        </div>
+
+        <div class="p5-tree-stage">
+          <div class="p5-tree-legend">
+            <span class="p5-legend-item"><i class="p5-legend-swatch cleared"></i>${t('legCleared')}</span>
+            <span class="p5-legend-item"><i class="p5-legend-swatch available"></i>${t('legAvail')}</span>
+            <span class="p5-legend-item"><i class="p5-legend-swatch locked"></i>${t('legLocked')}</span>
+            <span class="p5-legend-item"><i class="p5-legend-swatch final"></i>${t('legFinal')}</span>
+          </div>
+          <div class="p5-tree-canvas">
+            <svg class="p5-tree-svg" viewBox="0 0 300 500" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="60" y1="455" x2="95" y2="395" stroke="#937346" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <line x1="150" y1="455" x2="95" y2="395" stroke="#937346" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <line x1="150" y1="455" x2="205" y2="395" stroke="#937346" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <line x1="240" y1="455" x2="205" y2="395" stroke="#937346" stroke-width="1.5" stroke-dasharray="4 4"/>
+            </svg>
+            <div class="p5-tree-rows">${rowsHtml}</div>
+          </div>
+        </div>
+
+        <div class="p5-preview-card">
+          <h3>${t('previewTitle')}</h3>
+          <div class="p5-sub">${t('previewBoss')}</div>
+          <h4 class="p5-sec-title">${t('previewNew')}</h4>
+          <div class="p5-mod-chip">
+            <span><span class="p5-mod-tag">${t('modBuffTag')}</span><b>${t('modB03Name')}</b></span>
+            <span style="color:var(--p5-mint);font-weight:700">${t('modB03Val')}</span>
+          </div>
+          <div class="p5-btn-row">
+            <button type="button" class="p5-btn ghost">${t('btnCancel')}</button>
+            <button type="button" class="p5-btn primary">${t('btnEnter')}</button>
+          </div>
+        </div>
+      </div>
+      <div class="concept-ribbon-wrap">
+        <div class="concept-ribbon">${t('ribbon')}</div>
+      </div>
+    </section>
+  `;
+}
+
+function computeAudit() {
+  const doc = document.documentElement;
+  const clientWidth = doc.clientWidth;
+  const scrollWidth = doc.scrollWidth;
+  const scrollHeight = doc.scrollHeight;
+  const controls = Array.from(document.querySelectorAll('button, input[type="range"]')).filter((el) => el.offsetParent !== null);
+  const smallTargets = [];
+  let minW = Infinity;
+  let minH = Infinity;
+  for (const el of controls) {
+    const r = el.getBoundingClientRect();
+    minW = Math.min(minW, r.width);
+    minH = Math.min(minH, r.height);
+    if (r.width < 43.9 || r.height < 43.9) {
+      smallTargets.push({
+        text: (el.textContent || el.getAttribute('aria-label') || '').trim(),
+        w: Number(r.width.toFixed(1)),
+        h: Number(r.height.toFixed(1))
+      });
+    }
+  }
+  const overlaps = [];
+  const banner = document.querySelector('.tut-banner');
+  if (banner) {
+    const br = banner.getBoundingClientRect();
+    const blockers = [
+      ['player', document.querySelector('[data-player-marker]')],
+      ['cue', document.querySelector('[data-cue-marker]')],
+      ['vitals', document.querySelector('.hud-vitals')],
+      ['chapter', document.querySelector('.hud-chapter')],
+      ['tools', document.querySelector('.hud-tools')],
+      ['joystick', document.querySelector('.hud-joystick')],
+      ['keys', document.querySelector('.hud-keys-strip')],
+      ['actionsTouch', document.querySelector('.hud-actions-touch')],
+      ['actionsDesktop', document.querySelector('.hud-actions-desktop')]
+    ];
+    for (const [label, el] of blockers) {
+      if (!el) continue;
+      const er = el.getBoundingClientRect();
+      const hit = !(br.right <= er.left || br.left >= er.right || br.bottom <= er.top || br.top >= er.bottom);
+      if (hit) overlaps.push({ label, banner: br, target: er });
+    }
+  }
+  const badgeGaps = [];
+  for (const node of document.querySelectorAll('.p5-tree-node')) {
+    const st = node.querySelector('.p5-n-state');
+    const boss = node.querySelector('.p5-n-boss');
+    if (st && boss) {
+      const sr = st.getBoundingClientRect();
+      const br = boss.getBoundingClientRect();
+      badgeGaps.push({
+        boss: boss.textContent.trim(),
+        state: st.textContent.trim(),
+        gapPx: Number((br.top - sr.bottom).toFixed(1))
+      });
+    }
+  }
+  return {
+    screen: state.screen,
+    lang: state.lang,
+    gray: state.gray,
+    clientWidth,
+    scrollWidth,
+    scrollHeight,
+    overflowX: scrollWidth > clientWidth,
+    controlCount: controls.length,
+    minW: Number(minW.toFixed(1)),
+    minH: Number(minH.toFixed(1)),
+    smallTargets,
+    overlaps,
+    badgeGaps
+  };
+}
+
+function render() {
+  syncDocumentFlags();
+  renderNav();
+  const root = document.getElementById('appRoot');
+  if (state.screen === 'settings') root.innerHTML = renderSettings();
+  else if (state.screen === 'pause') root.innerHTML = renderPause();
+  else if (state.screen === 'tutorial') root.innerHTML = renderTutorial();
+  else root.innerHTML = renderTree320();
+
+  if (qs.get('audit') === '1') {
+    let out = document.getElementById('auditOutput');
+    if (!out) {
+      out = document.createElement('script');
+      out.id = 'auditOutput';
+      out.type = 'application/json';
+      document.body.appendChild(out);
+    }
+    out.textContent = JSON.stringify(computeAudit());
+  }
+}
+
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  if (btn.dataset.screen) {
+    state.screen = btn.dataset.screen;
+    render();
+    return;
+  }
+  if (btn.dataset.step) {
+    state.step = Number(btn.dataset.step);
+    render();
+    return;
+  }
+  if (btn.dataset.setLang) {
+    state.lang = btn.dataset.setLang;
+    render();
+    return;
+  }
+  if (btn.dataset.vol) {
+    const k = btn.dataset.vol;
+    state[k] = Math.max(0, Math.min(100, state[k] + Number(btn.dataset.delta)));
+    render();
+    return;
+  }
+  const act = btn.dataset.act;
+  if (act === 'toggle-lang') { state.lang = state.lang === 'vi' ? 'en' : 'vi'; render(); }
+  else if (act === 'toggle-gray') { state.gray = !state.gray; render(); }
+  else if (act === 'toggle-ctx') { state.ctx = state.ctx === 'menu' ? 'pause' : 'menu'; render(); }
+  else if (act === 'toggle-blur') { state.blur = !state.blur; render(); }
+  else if (act === 'cycle-input') {
+    state.inputMode = state.inputMode === 'auto' ? 'touch' : state.inputMode === 'touch' ? 'desktop' : 'auto';
+    render();
+  } else if (act === 'toggle-automain') { state.autoMain = !state.autoMain; render(); }
+  else if (act === 'toggle-muted') { state.muted = !state.muted; render(); }
+  else if (act === 'toggle-shake') { state.reduceShake = !state.reduceShake; render(); }
+  else if (act === 'replay-tut') { state.replayAck = true; render(); }
+  else if (act === 'pause-settings') { state.screen = 'settings'; state.ctx = 'pause'; render(); }
+  else if (act === 'close-settings') { state.screen = state.ctx === 'pause' ? 'pause' : 'settings'; render(); }
+  else if (act === 'tut-skip') {
+    state.step = state.step < 3 ? state.step + 1 : 1;
+    render();
+  }
+});
+
+document.addEventListener('input', (e) => {
+  const input = e.target;
+  if (input && input.dataset && input.dataset.range) {
+    state[input.dataset.range] = Number(input.value);
+    render();
+  }
+});
+
+window.addEventListener('resize', () => {
+  if (state.screen === 'tutorial' && state.inputMode === 'auto') render();
+});
+
+render();
+</script>
+</body>
+</html>

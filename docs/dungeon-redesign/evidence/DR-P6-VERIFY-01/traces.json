@@ -1,0 +1,330 @@
+{
+  "date": "2026-11-28",
+  "lock": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P6_LOCK.json",
+    "revision": 1,
+    "sha256": "d4f8ebf068b830bff657dd20ba22a842170c54bbb4ccf975a5a2d7447f8723b5"
+  },
+  "build": {
+    "indexHtmlRawSha256": "8d9e422c06b531c6178ca52448794b1ceabaae240cf73328a741283bbeb3e6d6",
+    "indexHtmlLfSha256": "986aa3081b9e9615adc525f3282915f67eda7abc5a996782a123cc0cfdcef6e8"
+  },
+  "totalChecks": 8,
+  "passedChecks": 8,
+  "checks": [
+    {
+      "id": "FR-01_FR-06_FULL_9_NODE_AND_VICTORY",
+      "status": "PASS",
+      "detail": {
+        "nodesVisited": [
+          {
+            "depth": 1,
+            "nodeId": "d1-0",
+            "bossProfile": "binder",
+            "midDraftsClaimed": [
+              "P9"
+            ],
+            "postBossReward": "P8",
+            "totalDraftsInNode": 2,
+            "metaPointsAfter": 3
+          },
+          {
+            "depth": 2,
+            "nodeId": "d2-0",
+            "bossProfile": "warden",
+            "midDraftsClaimed": [
+              "P4"
+            ],
+            "postBossReward": "P7",
+            "totalDraftsInNode": 2,
+            "metaPointsAfter": 7
+          },
+          {
+            "depth": 3,
+            "nodeId": "d3-0",
+            "bossProfile": "binder",
+            "midDraftsClaimed": [
+              "A2"
+            ],
+            "postBossReward": "A5",
+            "totalDraftsInNode": 2,
+            "metaPointsAfter": 12
+          },
+          {
+            "depth": 4,
+            "nodeId": "d4-0",
+            "bossProfile": "archer",
+            "midDraftsClaimed": [
+              "P7"
+            ],
+            "postBossReward": "P8",
+            "totalDraftsInNode": 2,
+            "metaPointsAfter": 18
+          },
+          {
+            "depth": 5,
+            "nodeId": "d5-0",
+            "bossProfile": "binder",
+            "midDraftsClaimed": [
+              "P9"
+            ],
+            "postBossReward": "P9",
+            "totalDraftsInNode": 2,
+            "metaPointsAfter": 26
+          },
+          {
+            "depth": 6,
+            "nodeId": "d6-0",
+            "bossProfile": "archer",
+            "midDraftsClaimed": [
+              "P4"
+            ],
+            "postBossReward": "P9",
+            "totalDraftsInNode": 2,
+            "metaPointsAfter": 36
+          },
+          {
+            "depth": 7,
+            "nodeId": "d7-0",
+            "bossProfile": "warden",
+            "midDraftsClaimed": [
+              "P4"
+            ],
+            "postBossReward": "P7",
+            "totalDraftsInNode": 2,
+            "metaPointsAfter": 48
+          },
+          {
+            "depth": 8,
+            "nodeId": "d8-0",
+            "bossProfile": "archer",
+            "midDraftsClaimed": [
+              "P4"
+            ],
+            "postBossReward": "P8",
+            "totalDraftsInNode": 2,
+            "metaPointsAfter": 63
+          },
+          {
+            "depth": 9,
+            "nodeId": "d9-0",
+            "bossProfile": "regent",
+            "midDraftsClaimed": [
+              "P8"
+            ],
+            "totalDraftsInNode": 1,
+            "regentTransformFreezeMs": 1400,
+            "regentPhase2Triggered": true,
+            "addsWaves": [
+              {
+                "round": 0,
+                "hpRatio": 0.72,
+                "addsCount": 0,
+                "frozen": false,
+                "phase2": false
+              },
+              {
+                "round": 1,
+                "hpRatio": 0.44,
+                "addsCount": 0,
+                "frozen": true,
+                "phase2": true
+              },
+              {
+                "round": 2,
+                "hpRatio": 0.16,
+                "addsCount": 0,
+                "frozen": false,
+                "phase2": true
+              },
+              {
+                "round": 3,
+                "hpRatio": 0,
+                "addsCount": 0,
+                "frozen": false,
+                "phase2": true
+              }
+            ],
+            "bossDeathHoldMsConfig": 1150,
+            "metaPointsAfter": 108,
+            "maxUnlockedAscension": 1
+          }
+        ],
+        "finalMetaPoints": 108,
+        "maxUnlockedAscension": 1,
+        "unlockedItem": "A3",
+        "a1HasA3": true,
+        "ascensionClearTotalsCeil": [
+          108,
+          128,
+          144,
+          161,
+          175
+        ]
+      }
+    },
+    {
+      "id": "FR-02_FR-03_RELOAD_IN_NODE_AND_POST_BOSS_PENDING",
+      "status": "PASS",
+      "detail": {
+        "entryNode": "d1-0",
+        "claimId": "[\"dr-run-1\",\"d1-0\",\"boss\"]",
+        "offers": [
+          "A7",
+          "P7",
+          "P9"
+        ],
+        "metaPointsNoDoubleBank": 3,
+        "screenAfterClaim": "postBossTree"
+      }
+    },
+    {
+      "id": "FR-04_SIMULTANEOUS_DEATH_AND_DEFEAT",
+      "status": "PASS",
+      "detail": {
+        "metaAfterD1": 3,
+        "metaAfterD2Defeat": 3,
+        "screenAfterReload": "defeat",
+        "simultaneousDeath": true
+      }
+    },
+    {
+      "id": "FR-05_ABANDONED_AT_POST_BOSS_TREE",
+      "status": "PASS",
+      "detail": {
+        "metaPointsPreserved": 3,
+        "finalScreenAfterLeave": "menu"
+      }
+    },
+    {
+      "id": "FR-07_FR-08_STORAGE_RETRY_AND_CORRUPT_RECOVERY",
+      "status": "PASS",
+      "detail": {
+        "storageRetryRecoveredScreen": "postBossPending",
+        "corruptBackupPreservedFirst": true,
+        "resetCorruptOk": true
+      }
+    },
+    {
+      "id": "FR-09_U01_TO_U16_AUDIO_TUTORIAL_SETTINGS_PARITY",
+      "status": "PASS",
+      "detail": {
+        "legacyProfileCompatible": true,
+        "tutorial3GroupsCompleted": true,
+        "replayAndSkipVerified": true,
+        "musicHysteresis3sVerified": true,
+        "i18nKeysVerifiedCount": 32
+      }
+    },
+    {
+      "id": "V-10_C21_POWER_FEEL_OBSERVATION",
+      "status": "PASS",
+      "detail": {
+        "note": "Simulated AI kiting observation without hard-timers",
+        "scenarios": [
+          {
+            "label": "C21-A-standard-D5",
+            "depth": 5,
+            "ascension": 0,
+            "powerRating": 171,
+            "adaptiveScale": {
+              "expectedPower": 280,
+              "powerRatio": 0.61,
+              "monsterHp": 1,
+              "bossHp": 1,
+              "damage": 1
+            },
+            "fodderPackSize": 13,
+            "fodderCleared": true,
+            "fodderTicks": 167,
+            "fodderSec": 2.78,
+            "bossProfile": "warden",
+            "bossMaxHp": 9660,
+            "bossDefeated": true,
+            "bossTicks": 3923,
+            "bossSec": 65.38,
+            "dodgeSteps": 33
+          },
+          {
+            "label": "C21-B-weak-D4-D01-D02",
+            "depth": 4,
+            "ascension": 0,
+            "powerRating": 127,
+            "adaptiveScale": {
+              "expectedPower": 235,
+              "powerRatio": 0.54,
+              "monsterHp": 1,
+              "bossHp": 1,
+              "damage": 1
+            },
+            "fodderPackSize": 15,
+            "fodderCleared": false,
+            "fodderTicks": 1800,
+            "fodderSec": 30,
+            "bossProfile": "warden",
+            "bossMaxHp": 8315.16,
+            "bossDefeated": true,
+            "bossTicks": 2662,
+            "bossSec": 44.37,
+            "dodgeSteps": 23
+          },
+          {
+            "label": "C21-C-strong-D8",
+            "depth": 8,
+            "ascension": 0,
+            "powerRating": 1567,
+            "adaptiveScale": {
+              "expectedPower": 445,
+              "powerRatio": 3.52,
+              "monsterHp": 1.65,
+              "bossHp": 1.85,
+              "damage": 1.3
+            },
+            "fodderPackSize": 17,
+            "fodderCleared": true,
+            "fodderTicks": 604,
+            "fodderSec": 10.07,
+            "bossProfile": "warden",
+            "bossMaxHp": 29526,
+            "bossDefeated": true,
+            "bossTicks": 2023,
+            "bossSec": 33.72,
+            "dodgeSteps": 17
+          },
+          {
+            "label": "C21-C-strong-D9-regent",
+            "depth": 9,
+            "ascension": 0,
+            "powerRating": 1567,
+            "adaptiveScale": {
+              "expectedPower": 510,
+              "powerRatio": 3.07,
+              "monsterHp": 1.65,
+              "bossHp": 1.85,
+              "damage": 1.3
+            },
+            "fodderPackSize": 14,
+            "fodderCleared": true,
+            "fodderTicks": 333,
+            "fodderSec": 5.55,
+            "bossProfile": "regent",
+            "bossMaxHp": 44400,
+            "bossDefeated": true,
+            "bossTicks": 3203,
+            "bossSec": 53.38,
+            "dodgeSteps": 27
+          }
+        ]
+      }
+    },
+    {
+      "id": "V-11_LEGACY_SAVE_ISOLATION",
+      "status": "PASS",
+      "detail": {
+        "saveV1Untouched": true,
+        "pendingV2Untouched": true,
+        "accessCountOnLegacyKeys": 0
+      }
+    }
+  ]
+}

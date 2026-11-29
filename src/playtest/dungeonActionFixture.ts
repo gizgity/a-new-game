@@ -23,9 +23,9 @@ const playerId = -1;
 
 type SkillBinding = { main: DungeonSkillStats; aux: readonly [DungeonSkillStats | null, DungeonSkillStats | null] };
 
-export function mountDungeonActionControls(root: HTMLElement, pause: () => void, scenario: string | null,
+export function mountDungeonActionControls(root: HTMLElement, pause: (reason?: 'manual' | 'blur') => void, scenario: string | null,
   assetUrl: (path: string) => string, useLiveCombat = false, activateAudio?: () => void, skillReview = false,
-  reviewLoadout: string | null = null) {
+  reviewLoadout: string | null = null, onAutoToggle?: (auto: boolean) => void) {
   const hud = mountP3CombatHud(root, assetUrl, useLiveCombat);
   const { controls, cancel, joystick } = hud;
   const autoButton = root.querySelector<HTMLButtonElement>('[data-action-auto]')!;
@@ -37,6 +37,13 @@ export function mountDungeonActionControls(root: HTMLElement, pause: () => void,
   let insets: Insets = { top: 0, right: 0, bottom: 0, left: 0 };
   let touch = false;
   let health = '';
+  let lastCancelHidden: boolean | null = null;
+  let lastJoystickHeld: boolean | null = null;
+  let lastJoyLeft = '';
+  let lastJoyTop = '';
+  let lastStickX = '';
+  let lastStickY = '';
+  let lastHotHidden: boolean | null = null;
   let state: DungeonActions | null = null, world: ActionWorld | null = null, camera: WorldCamera | null = null;
   let resolver: DungeonDamageResolver | null = null, attacks = new DungeonMainAttacks();
   let run: DungeonFixtureRun | DungeonP2Run | null = null;
@@ -91,7 +98,11 @@ export function mountDungeonActionControls(root: HTMLElement, pause: () => void,
       return !cancel.hidden && safeDirectPoint(point, rect, rect, []);
     },
   });
-  autoButton.addEventListener('click', () => { input.auto = !input.auto; labels(); }, { signal: events.signal });
+  autoButton.addEventListener('click', () => {
+    input.auto = !input.auto;
+    labels();
+    onAutoToggle?.(input.auto);
+  }, { signal: events.signal });
   cancel.addEventListener('click', () => input.cancelPreviews(), { signal: events.signal });
 
   function modality(nextTouch: boolean) {
@@ -122,22 +133,40 @@ export function mountDungeonActionControls(root: HTMLElement, pause: () => void,
     camera = nextCamera;
     if (world) world = { ...world, player: point, facing, visible: camera.visibleRect,
       zone: session.insideBoss(point) ? 'boss' : 'dungeon' };
-    cancel.hidden = !input.hasPreview;
+    const cancelHidden = !input.hasPreview;
+    if (lastCancelHidden !== cancelHidden) {
+      lastCancelHidden = cancelHidden;
+      cancel.hidden = cancelHidden;
+    }
     const origin = input.joystickOrigin;
-    joystick.toggleAttribute('data-held', !!origin);
+    const held = !!origin;
+    if (lastJoystickHeld !== held) {
+      lastJoystickHeld = held;
+      joystick.toggleAttribute('data-held', held);
+    }
     if (origin) {
-      joystick.style.left = origin.x - camera.rect.x + 'px';
-      joystick.style.top = origin.y - camera.rect.y + 'px';
+      const left = origin.x - camera.rect.x + 'px';
+      const top = origin.y - camera.rect.y + 'px';
+      if (lastJoyLeft !== left) { lastJoyLeft = left; joystick.style.left = left; }
+      if (lastJoyTop !== top) { lastJoyTop = top; joystick.style.top = top; }
       const offset = input.joystickOffset;
-      joystick.style.setProperty('--p3-stick-x', 22 * offset.x + 'px');
-      joystick.style.setProperty('--p3-stick-y', 22 * offset.y + 'px');
+      const sx = 22 * offset.x + 'px';
+      const sy = 22 * offset.y + 'px';
+      if (lastStickX !== sx) { lastStickX = sx; joystick.style.setProperty('--p3-stick-x', sx); }
+      if (lastStickY !== sy) { lastStickY = sy; joystick.style.setProperty('--p3-stick-y', sy); }
     }
     const actionState = state?.snapshot();
     const resources = live?.progressSnapshot();
     hud.draw(actionState, input.auto, touch, resources);
     const maxHP = resources?.maxHP ?? run?.nodeStats.maxHP ?? 0;
     const hp = resources?.hp ?? actors.get(playerId)?.hp ?? maxHP;
-    if (hotMarker) hotMarker.hidden = !resources?.flask.hot || !resources.alive;
+    if (hotMarker) {
+      const hotHidden = !resources?.flask.hot || !resources.alive;
+      if (lastHotHidden !== hotHidden) {
+        lastHotHidden = hotHidden;
+        hotMarker.hidden = hotHidden;
+      }
+    }
     const newHealth = hp + '/' + maxHP;
     if (health !== newHealth) {
       hpValue.textContent = String(Math.ceil(hp));
@@ -166,8 +195,14 @@ export function mountDungeonActionControls(root: HTMLElement, pause: () => void,
     return skillFrame = presentation.frame(previews);
   }
   function clearMarkers() {
-    cancel.hidden = true;
-    joystick.removeAttribute('data-held');
+    if (lastCancelHidden !== true) {
+      lastCancelHidden = true;
+      cancel.hidden = true;
+    }
+    if (lastJoystickHeld !== false) {
+      lastJoystickHeld = false;
+      joystick.removeAttribute('data-held');
+    }
   }
   function labelSkills() {
     hud.updateSkills([loadout?.main.id ?? null, loadout?.aux[0]?.id ?? null, loadout?.aux[1]?.id ?? null]);
@@ -199,6 +234,7 @@ export function mountDungeonActionControls(root: HTMLElement, pause: () => void,
     start(session: WorldSession, nextCommand: () => CommandHeader, rewardSeed: number, failBossClaim: boolean,
       profileId: BossProfileId = 'warden', expedition?: DungeonP2ExpeditionConfig) {
       stop();
+      input.resetTelemetry();
       if (useLiveCombat) {
         run = live = new DungeonP2Run(session, nextCommand, rewardSeed, undefined, undefined, skillReview, reviewLoadout, profileId, expedition);
         state = live.combat.actions;
@@ -228,6 +264,7 @@ export function mountDungeonActionControls(root: HTMLElement, pause: () => void,
         lastFrame = input.sample(session.token, readAim()!);
         liveFrame = live.step(lastFrame, world);
         if (!liveFrame) return lastFrame;
+        input.markSamplesAdmitted(liveFrame.action.tick);
         if (liveFrame.entry || liveFrame.cancelPendingEchoes) input.cancelPreviews();
         const batch = liveFrame.batch, sources = live.auxiliary.snapshot(), ward = resolver.wardFor(playerId);
         const cues = [...dungeonMainCues(batch, liveFrame.beam), ...dungeonAuxCues(batch, sources.field, ward, live.player.point)];
@@ -269,6 +306,7 @@ export function mountDungeonActionControls(root: HTMLElement, pause: () => void,
       lastFrame = input.sample(session.token, aim);
       const result = state.step(lastFrame, world, loadout);
       if (!result) return lastFrame;
+      input.markSamplesAdmitted(result.tick);
       const committed = result.events.find(event => event.type === 'commit');
       const bound = committed && windup?.cast === committed.cast ? windup : stats;
       const active = state.snapshot().active;
@@ -334,6 +372,7 @@ export function mountDungeonActionControls(root: HTMLElement, pause: () => void,
     flushInput() { input.flush(); clearMarkers(); },
     setPlaying(playing: boolean) { live?.setPlaying(playing); input.setPlaying(playing); clearMarkers(); },
     setAuto(auto: boolean) { input.auto = auto; labels(); },
+    telemetry() { return input.telemetrySnapshot(); },
     stop,
     destroy() { stop(); input.destroy(); hud.destroy(); events.abort(); },
     inspect() {

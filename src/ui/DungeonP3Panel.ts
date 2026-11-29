@@ -1,14 +1,42 @@
 
-import { t, tf, type Locale, type TranslationKey } from '../i18n';
-import { DUNGEON_MAIN } from '../game/config/dungeonActions';
-import { DUNGEON_CLEAR } from '../game/config/dungeonEncounters';
-import { DUNGEON_BUILD, DUNGEON_REWARDS, type SkillId, type SupportId } from '../game/config/dungeonResolution';
+import { t, tf, type Locale, type TranslationKey } from '../i18n.js';
+import { DUNGEON_MAIN } from '../game/config/dungeonActions.js';
+import { DUNGEON_CLEAR } from '../game/config/dungeonEncounters.js';
+import { DUNGEON_BUILD, DUNGEON_REWARDS, type SkillId, type SupportId } from '../game/config/dungeonResolution.js';
+import type { BossProfileId } from '../game/dungeon/bossProfile.js';
 import { editDungeonBuild, type DungeonBuild, type DungeonBuildCommand, type DungeonBuildSlot, type DungeonSlotId,
-  type DungeonSocket, type DungeonSupportCopy } from '../game/dungeon/build';
-import type { DungeonFixtureRun } from '../game/dungeon/fixtureRun';
-import { D } from '../game/dungeon/geometry';
-import { resolveDungeonSkill, resolveDungeonSlotStats, type DungeonSkillStats } from '../game/dungeon/skillStats';
-import { format, itemInfo, itemName, p3Glyph, slotNames } from './DungeonP3Hud';
+  type DungeonSocket, type DungeonSupportCopy } from '../game/dungeon/build.js';
+import type { DungeonSettings } from '../game/dungeon/expeditionProfile.js';
+import type { DungeonFixtureRun } from '../game/dungeon/fixtureRun.js';
+import { D } from '../game/dungeon/geometry.js';
+import { resolveDungeonSkill, resolveDungeonSlotStats, type DungeonSkillStats } from '../game/dungeon/skillStats.js';
+import { format, itemInfo, itemName, p3Glyph, slotNames } from './DungeonP3Hud.js';
+import { renderDungeonSettings } from './DungeonSettingsView.js';
+
+export interface DungeonP3PauseContext {
+  depth: number;
+  totalDepth: number;
+  bossProfile: BossProfileId;
+  ascension: number;
+  gatePercent: number;
+  pausedByBlur: boolean;
+}
+
+export interface DungeonP3PauseConfig {
+  getContext: () => DungeonP3PauseContext | null;
+  getSettings: () => DungeonSettings;
+  onUpdateSettings: (partial: Partial<DungeonSettings>) => void;
+  onReplayTutorial: () => void;
+  onOpenMap: () => void;
+  onAbandon: () => void;
+}
+
+const BOSS_NAME_KEYS: Record<BossProfileId, TranslationKey> = {
+  warden: 'p5BossWarden',
+  archer: 'p5BossArcher',
+  binder: 'p5BossBinder',
+  regent: 'p5BossRegent',
+};
 
 type EditPayload<T = DungeonBuildCommand> = T extends DungeonBuildCommand
   ? Pick<T, Exclude<keyof T, 'token' | 'runId' | 'nodeId' | 'window' | 'expectedBuildRev'>> : never;
@@ -111,6 +139,8 @@ function statValue(key: TranslationKey, value: number) {
 export class DungeonP3Panel {
   private kind: PanelKind | null = null;
   private showBuild = false;
+  private showPauseSettings = false;
+  private tutorialResetFeedback = false;
   private award: ItemId | null = null;
   private showBag = false;
   private bagTab: BagTab = 'skills';
@@ -121,7 +151,8 @@ export class DungeonP3Panel {
 
   constructor(private readonly backdrop: HTMLElement, asset: (path: string) => string,
     private readonly onClose: () => void, private readonly onLocale: (locale: Locale) => void,
-    private readonly onEdit: () => void, private readonly showFixtureActions: (host: HTMLElement) => void) {
+    private readonly onEdit: () => void, private readonly showFixtureActions: (host: HTMLElement) => void,
+    private readonly pauseConfig?: DungeonP3PauseConfig) {
     this.glyph = p3Glyph(asset);
     this.sheet = node('article', backdrop, 'p3-sheet');
     this.sheet.tabIndex = -1;
@@ -147,6 +178,8 @@ export class DungeonP3Panel {
 
   reset() {
     this.showBuild = false;
+    this.showPauseSettings = false;
+    this.tutorialResetFeedback = false;
     this.showBag = false;
     this.bagTab = 'skills';
     this.award = null;
@@ -178,69 +211,103 @@ export class DungeonP3Panel {
     this.backdrop.setAttribute('role', 'dialog');
     this.backdrop.setAttribute('aria-modal', 'true');
     this.backdrop.setAttribute('aria-labelledby', 'p3-panel-title');
-    const pending = run?.state.pending;
-    const protectedBoss = kind === 'draft' && pending?.kind === 'boss';
-    const build = run?.state.build;
-    const header = node('header', this.sheet, 'p3-sheet-header');
-    const title = node('h2', header);
-    title.id = 'p3-panel-title';
-    title.textContent = t(this.showBuild && kind !== 'map' ? (this.showBag ? 'p3Bag' : 'p3Loadout') : kind === 'map' ? 'dungeonMap' :
-      kind === 'pause' ? 'pause' : pending?.kind === 'boss' ? 'p3DraftBoss' : 'p3DraftMid');
-    if (kind !== 'map') {
-      const pauseHint = run?.buildWindow === 'prepare' ? 'p2SkillReviewHint' : 'p3PauseHint';
-      const draftHint = pending && run?.bossShardsEarned && run.bossShardsEarned > 0
-        ? `${t('p3DraftHint')} · ${tf('p5BossShardsEarned', { shards: run.bossShardsEarned })}`
-        : t(pending ? 'p3DraftHint' : 'dungeonFixtureReceived');
-      node('small', header).textContent = this.showBuild && build ? format('p3BuildShards', build.shards) :
-        kind === 'pause' ? t(pauseHint) : draftHint;
-    }
-    const close = button(header, '×', this.onClose, 'close');
-    close.disabled = protectedBoss;
-    close.setAttribute('aria-label', t('p3Close'));
+    const rerender = (panel: DungeonP3Panel) => { panel.render(kind, run, token, mapHost); };
+    const isExpeditionPause = kind === 'pause' && !!this.pauseConfig && !this.showBuild;
+    this.sheet.className = isExpeditionPause
+      ? (this.showPauseSettings ? 'p3-sheet p6-settings-mode' : 'p3-sheet p6-pause-mode')
+      : 'p3-sheet';
 
-    function rerender(panel: DungeonP3Panel) { panel.render(kind, run, token, mapHost); }
-    const changeTab = (value: boolean) => {
-      this.showBuild = value;
-      this.sheet.scrollTop = 0;
-      rerender(this);
-    };
-    if (kind === 'map') {
-      const progress = run?.progressSnapshot(true);
-      const atlas = node('div', this.sheet, 'p3-atlas');
-      atlas.append(mapHost);
-      mapHost.hidden = false;
-      if (run && progress) {
-        const mapText = node('div', atlas);
-        node('b', mapText).textContent = format('p3Depth', run.state.depth, DUNGEON_REWARDS.finalDepth);
-        const status = mapHost.getAttribute('data-gate-label');
-        if (status) node('b', mapText).textContent = status;
-        meter(this.sheet, t('p3GateMeter'), progress.killed / progress.totalKill, DUNGEON_CLEAR.killPercent / 100);
-        meter(this.sheet, t('p3EliteMeter'), progress.earnedElite / progress.totalElite, DUNGEON_CLEAR.elitePercent / 100);
-      }
+    if (isExpeditionPause && this.showPauseSettings && this.pauseConfig) {
+      this.backdrop.setAttribute('aria-labelledby', 'p6-settings-title');
+      const closeSettings = () => {
+        this.showPauseSettings = false;
+        this.tutorialResetFeedback = false;
+        rerender(this);
+      };
+      renderDungeonSettings({
+        container: this.sheet,
+        settings: this.pauseConfig.getSettings(),
+        context: 'pause',
+        replayFeedback: this.tutorialResetFeedback,
+        onUpdate: partial => {
+          this.pauseConfig!.onUpdateSettings(partial);
+          rerender(this);
+        },
+        onReplayTutorial: () => {
+          this.tutorialResetFeedback = true;
+          this.pauseConfig!.onReplayTutorial();
+          rerender(this);
+        },
+        onClose: closeSettings,
+      });
+      const closeX = this.sheet.querySelector<HTMLButtonElement>('[data-p6-setting="close-x"]');
+      if (closeX) closeX.dataset.panelFocus = 'close';
     } else {
-      if (build) {
-        const tabs = node('nav', this.sheet, 'p3-tabs');
-        button(tabs, t(kind === 'pause' ? 'p3Settings' : 'p3Reward'), () => changeTab(false), 'tab-first')
-          .setAttribute('aria-current', String(!this.showBuild));
-        tabs.classList.add('p3-main-tabs');
-        for (const bag of [false, true]) {
-          button(tabs, t(bag ? 'p3Bag' : 'p3Loadout'), () => {
-            this.showBag = bag;
-            changeTab(true);
-          }, bag ? 'tab-bag' : 'tab-build').setAttribute('aria-current', String(this.showBuild && this.showBag === bag));
-        }
+      const pending = run?.state.pending;
+      const protectedBoss = kind === 'draft' && pending?.kind === 'boss';
+      const build = run?.state.build;
+      const header = node('header', this.sheet, 'p3-sheet-header');
+      const title = node('h2', header);
+      title.id = 'p3-panel-title';
+      title.textContent = t(this.showBuild && kind !== 'map' ? (this.showBag ? 'p3Bag' : 'p3Loadout') : kind === 'map' ? 'dungeonMap' :
+        kind === 'pause' ? (this.pauseConfig ? 'p6PauseTitle' : 'pause') : pending?.kind === 'boss' ? 'p3DraftBoss' : 'p3DraftMid');
+      if (kind !== 'map') {
+        const pauseHint = run?.buildWindow === 'prepare' ? 'p2SkillReviewHint' : (this.pauseConfig ? 'p6PauseSub' : 'p3PauseHint');
+        const draftHint = pending && run?.bossShardsEarned && run.bossShardsEarned > 0
+          ? `${t('p3DraftHint')} · ${tf('p5BossShardsEarned', { shards: run.bossShardsEarned })}`
+          : t(pending ? 'p3DraftHint' : 'dungeonFixtureReceived');
+        node('small', header).textContent = this.showBuild && build ? format('p3BuildShards', build.shards) :
+          kind === 'pause' ? t(pauseHint) : draftHint;
       }
-      if (this.showBuild && run && token) this.renderBuild(run, token, () => rerender(this));
-      else if (kind === 'draft' && run && token) this.renderReward(run, token, () => rerender(this));
-      else {
-        node('strong', this.sheet).textContent = t('language');
-        const locales = node('div', this.sheet, 'p3-locales');
-        for (const locale of ['vi', 'en'] as const) {
-          const choice = button(locales, t(locale === 'vi' ? 'p3Vietnamese' : 'p3English'), () => this.onLocale(locale), locale);
-          choice.setAttribute('aria-pressed', String(document.documentElement.lang === locale));
+      const close = button(header, '×', this.onClose, 'close');
+      close.disabled = protectedBoss;
+      close.setAttribute('aria-label', t('p3Close'));
+
+      const changeTab = (value: boolean) => {
+        this.showBuild = value;
+        this.showPauseSettings = false;
+        this.sheet.scrollTop = 0;
+        rerender(this);
+      };
+      if (kind === 'map') {
+        const progress = run?.progressSnapshot(true);
+        const atlas = node('div', this.sheet, 'p3-atlas');
+        atlas.append(mapHost);
+        mapHost.hidden = false;
+        if (run && progress) {
+          const mapText = node('div', atlas);
+          node('b', mapText).textContent = format('p3Depth', run.state.depth, DUNGEON_REWARDS.finalDepth);
+          const status = mapHost.getAttribute('data-gate-label');
+          if (status) node('b', mapText).textContent = status;
+          meter(this.sheet, t('p3GateMeter'), progress.killed / progress.totalKill, DUNGEON_CLEAR.killPercent / 100);
+          meter(this.sheet, t('p3EliteMeter'), progress.earnedElite / progress.totalElite, DUNGEON_CLEAR.elitePercent / 100);
         }
-        button(this.sheet, t('resume'), this.onClose, 'resume', 'p3-primary');
-        this.showFixtureActions(this.sheet);
+      } else {
+        if (build && (!isExpeditionPause || this.showBuild)) {
+          const tabs = node('nav', this.sheet, 'p3-tabs');
+          button(tabs, t(kind === 'pause' ? (this.pauseConfig ? 'p6PauseTitle' : 'p3Settings') : 'p3Reward'), () => changeTab(false), 'tab-first')
+            .setAttribute('aria-current', String(!this.showBuild));
+          tabs.classList.add('p3-main-tabs');
+          for (const bag of [false, true]) {
+            button(tabs, t(bag ? 'p3Bag' : 'p3Loadout'), () => {
+              this.showBag = bag;
+              changeTab(true);
+            }, bag ? 'tab-bag' : 'tab-build').setAttribute('aria-current', String(this.showBuild && this.showBag === bag));
+          }
+        }
+        if (this.showBuild && run && token) this.renderBuild(run, token, () => rerender(this));
+        else if (kind === 'draft' && run && token) this.renderReward(run, token, () => rerender(this));
+        else if (kind === 'pause' && this.pauseConfig) this.renderExpeditionPause(this.pauseConfig, () => rerender(this));
+        else {
+          node('strong', this.sheet).textContent = t('language');
+          const locales = node('div', this.sheet, 'p3-locales');
+          for (const locale of ['vi', 'en'] as const) {
+            const choice = button(locales, t(locale === 'vi' ? 'p3Vietnamese' : 'p3English'), () => this.onLocale(locale), locale);
+            choice.setAttribute('aria-pressed', String(document.documentElement.lang === locale));
+          }
+          button(this.sheet, t('resume'), this.onClose, 'resume', 'p3-primary');
+          this.showFixtureActions(this.sheet);
+        }
       }
     }
     this.sheet.scrollTop = scroll;
@@ -251,6 +318,54 @@ export class DungeonP3Panel {
       const tab = this.sheet.querySelector<HTMLElement>('[data-bag-tabs] [aria-current="true"]');
       (target ?? tab ?? this.sheet).focus({ preventScroll: true });
     }
+  }
+
+  private renderExpeditionPause(config: DungeonP3PauseConfig, redraw: () => void) {
+    const ctx = config.getContext();
+    if (ctx) {
+      const meta = node('div', this.sheet, 'pause-run-meta');
+      const d = String(ctx.depth).padStart(2, '0');
+      const total = String(ctx.totalDepth).padStart(2, '0');
+      node('span', meta, 'p5-pill mint').textContent = format('p3Depth', d, total);
+      node('span', meta, 'p5-pill').textContent = tf('p5PreviewBoss', { boss: t(BOSS_NAME_KEYS[ctx.bossProfile]) });
+      node('span', meta, 'p5-pill amber').textContent = tf('p6PauseAscGate', {
+        asc: ctx.ascension,
+        pct: ctx.gatePercent,
+      });
+    }
+
+    const notice = node('div', this.sheet, 'pause-notice');
+    notice.setAttribute('role', 'status');
+    notice.textContent = t(ctx?.pausedByBlur ? 'p6PauseBlurNotice' : 'p6PauseManualNotice');
+
+    const actions = node('div', this.sheet, 'pause-actions');
+    const contBtn = button(actions, t('p6PauseContinue'), this.onClose, 'resume', 'p5-btn primary');
+    contBtn.dataset.p6Pause = 'continue';
+
+    const settingsBtn = button(actions, t('p6PauseSettings'), () => {
+      this.showPauseSettings = true;
+      this.tutorialResetFeedback = false;
+      redraw();
+    }, 'pause-settings', 'p5-btn');
+    settingsBtn.dataset.p6Pause = 'settings';
+
+    const row2 = node('div', actions, 'pause-row-2');
+    const buildBtn = button(row2, t('p6PauseBuild'), () => {
+      this.showBuild = true;
+      this.showBag = false;
+      this.showPauseSettings = false;
+      this.sheet.scrollTop = 0;
+      redraw();
+    }, 'tab-build', 'p5-btn');
+    buildBtn.dataset.p6Pause = 'build';
+
+    const mapBtn = button(row2, t('p6PauseMap'), () => config.onOpenMap(), 'pause-map', 'p5-btn');
+    mapBtn.dataset.p6Pause = 'map';
+
+    const abandonWrap = node('div', this.sheet, 'pause-abandon-wrap');
+    const abandonBtn = button(abandonWrap, t('p6PauseAbandon'), () => config.onAbandon(), 'abandon', 'p5-btn danger');
+    abandonBtn.dataset.p6Pause = 'abandon';
+    node('p', abandonWrap, 'pause-abandon-hint').textContent = t('p6PauseAbandonHint');
   }
 
   private renderReward(run: PanelRun, token: string, redraw: () => void) {
@@ -313,7 +428,7 @@ export class DungeonP3Panel {
     else this.renderSlots(build, editor, run);
     if (!editor) node('p', this.sheet).textContent = t('p3ReadOnly');
     if (!(this.kind === 'draft' && run.state.pending?.kind === 'boss')) {
-      button(this.sheet, t('resume'), this.onClose, 'resume', 'p3-primary');
+      button(this.sheet, t(this.pauseConfig ? 'p6PauseContinue' : 'resume'), this.onClose, 'resume', 'p3-primary');
     }
   }
 

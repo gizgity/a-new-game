@@ -1,13 +1,13 @@
 
-import { t, tf, type TranslationKey } from '../i18n';
-import { FIXED_STEP } from '../game/movement';
-import { DUNGEON_DASH } from '../game/config/dungeonActions';
-import { DUNGEON_CLEAR, DUNGEON_FLASK } from '../game/config/dungeonEncounters';
-import type { DungeonActions } from '../game/dungeon/actions';
-import type { DungeonEncounterProgress } from '../game/dungeon/encounterProgress';
-import type { SkillId, SupportId } from '../game/config/dungeonResolution';
-import type { Point } from '../game/dungeon/geometry';
-import { elementRect } from '../game/dungeon/actionInput';
+import { t, tf, type TranslationKey } from '../i18n.js';
+import { FIXED_STEP } from '../game/movement.js';
+import { DUNGEON_DASH } from '../game/config/dungeonActions.js';
+import { DUNGEON_CLEAR, DUNGEON_FLASK } from '../game/config/dungeonEncounters.js';
+import type { DungeonActions } from '../game/dungeon/actions.js';
+import type { DungeonEncounterProgress } from '../game/dungeon/encounterProgress.js';
+import type { SkillId, SupportId } from '../game/config/dungeonResolution.js';
+import type { Point } from '../game/dungeon/geometry.js';
+import { elementRect } from '../game/dungeon/actionInput.js';
 
 export const slotNames = { main: 'dungeonMain', sub1: 'dungeonAux1', sub2: 'dungeonAux2' } as const;
 export const format = (key: TranslationKey, ...values: (number | string)[]) => tf(key, values);
@@ -81,10 +81,11 @@ export function mountP3CombatHud(root: HTMLElement, asset: (path: string) => str
   joystick.className = 'dungeon-joystick';
   joystick.setAttribute('aria-hidden', 'true');
 
-  let bounds: { element: HTMLElement; rect: ReturnType<typeof elementRect> }[] = [];
+  let bounds: { element: HTMLElement; rect: ReturnType<typeof elementRect>; overlap: boolean }[] = [];
   const readBounds = () => {
     bounds = [...root.querySelectorAll<HTMLElement>('[data-p3-world-overlay]'), ...buttons.map(({button}) => button)]
-      .map(element => ({ element, rect: elementRect(element) })).filter(({rect}) => rect.width > 0 && rect.height > 0);
+      .map(element => ({ element, rect: elementRect(element), overlap: element.hasAttribute('data-world-overlap') }))
+      .filter(({rect}) => rect.width > 0 && rect.height > 0);
   };
   const observer = new ResizeObserver(readBounds);
   observer.observe(root);
@@ -94,6 +95,13 @@ export function mountP3CombatHud(root: HTMLElement, asset: (path: string) => str
   let currentIds: readonly (SkillId | null)[] = [];
   let numberLocale = '';
   let decimal: Intl.NumberFormat;
+  let lastRingHidden: boolean | null = null;
+  const lastPetrified = [false, false, false, false, false];
+  const lastRecharging = [false, false, false, false, false];
+  const lastCdHidden = [true, true, true, true, true];
+  const lastCdPct = ['', '', '', '', ''];
+  const lastCaption = ['', '', '', '', ''];
+  let lastFlaskTitle = '';
   function updateSkills(ids: readonly (SkillId | null)[]) {
     currentIds = ids;
     buttons.forEach(({button, icon, key}, index) => {
@@ -103,16 +111,28 @@ export function mountP3CombatHud(root: HTMLElement, asset: (path: string) => str
       const label = t(key) + (index < 3 ? ' · ' + (id ? itemName(id as SkillId) : t('p3Empty')) : '');
       button.setAttribute('aria-label', label);
       button.title = index === 4 ? t('p3FlaskUnavailable') : label;
+      if (index === 4) lastFlaskTitle = button.title;
     });
     cancel.textContent = t('dungeonCancelAim');
   }
 
   function draw(state: ReturnType<DungeonActions['snapshot']> | undefined, auto: boolean, touch: boolean, resources?: P2Resources) {
-    ring.hidden = !auto || liveCombat && (!currentIds[0] || !state || state.cooldownRemaining[0] > 0);
+    const ringHidden = !auto || liveCombat && (!currentIds[0] || !state || state.cooldownRemaining[0] > 0);
+    if (lastRingHidden !== ringHidden) {
+      lastRingHidden = ringHidden;
+      ring.hidden = ringHidden;
+    }
     if (!state) {
-      for (const { button, cooldownRing } of buttons) {
-        button.removeAttribute('data-p2-petrified');
-        if (cooldownRing) cooldownRing.hidden = true;
+      for (let i = 0; i < buttons.length; i++) {
+        const { button, cooldownRing } = buttons[i];
+        if (lastPetrified[i]) {
+          lastPetrified[i] = false;
+          button.removeAttribute('data-p2-petrified');
+        }
+        if (cooldownRing && !lastCdHidden[i]) {
+          lastCdHidden[i] = true;
+          cooldownRing.hidden = true;
+        }
       }
       return;
     }
@@ -129,38 +149,69 @@ export function mountP3CombatHud(root: HTMLElement, asset: (path: string) => str
     const dashEmpty = state.dashCharges === 0;
     const dashRemaining = dashEmpty && state.dashRechargeAt !== null
       ? Math.max(0, state.dashRechargeAt - tick) / (DUNGEON_DASH.recharge / FIXED_STEP) : 0;
-    buttons.forEach(({button, caption, cooldownRing, key}, i) => {
+    for (let i = 0; i < buttons.length; i++) {
+      const { button, caption, cooldownRing, key } = buttons[i];
       const empty = i < 3 && !currentIds[i];
       const cooldown = values[i] ?? 0;
       const remaining = i === 4 ? reuse : i === 3 ? dashRemaining : empty ? 0 : state.cooldownRemaining[i];
       const recharging = cooldown > 0 || i === 3 && dashEmpty;
-      if (liveCombat) button.toggleAttribute('data-p2-petrified', empty || recharging || i === 4 && flaskLocked);
+      if (liveCombat) {
+        const petrified = empty || recharging || i === 4 && flaskLocked;
+        if (lastPetrified[i] !== petrified) {
+          lastPetrified[i] = petrified;
+          button.toggleAttribute('data-p2-petrified', petrified);
+        }
+      }
       if (cooldownRing) {
-        cooldownRing.hidden = remaining <= 0;
-        if (remaining > 0) cooldownRing.style.setProperty('--p3-cooldown-remaining', `${Math.min(remaining, 1) * 100}%`);
+        const cdHidden = remaining <= 0;
+        if (lastCdHidden[i] !== cdHidden) {
+          lastCdHidden[i] = cdHidden;
+          cooldownRing.hidden = cdHidden;
+        }
+        if (!cdHidden) {
+          const pct = `${Math.min(remaining, 1) * 100}%`;
+          if (lastCdPct[i] !== pct) {
+            lastCdPct[i] = pct;
+            cooldownRing.style.setProperty('--p3-cooldown-remaining', pct);
+          }
+        }
       }
       const label = i === 3 ? String(state.dashCharges) : i === 4 ? charge
         : !empty && cooldown ? format('p3Seconds', decimal.format(cooldown)) : '';
       const shortcut = shortcutKeys[i];
       const prefix = touch ? t(key) : shortcut ? t(shortcut) : shortcuts[i];
       const value = liveCombat && i === 4 ? label : label ? (touch && i !== 3 ? label : prefix + ' · ' + label) : prefix;
-      if (caption.textContent !== value) caption.textContent = value;
+      if (lastCaption[i] !== value) {
+        lastCaption[i] = value;
+        caption.textContent = value;
+      }
       if (i === 4 && resources) {
         const title = t('dungeonFlask') + ' · ' + label;
-        if (button.title !== title) {
+        if (lastFlaskTitle !== title) {
+          lastFlaskTitle = title;
           button.title = title;
           button.setAttribute('aria-label', title);
         }
       }
-      button.toggleAttribute('data-recharging', recharging);
-    });
+      if (lastRecharging[i] !== recharging) {
+        lastRecharging[i] = recharging;
+        button.toggleAttribute('data-recharging', recharging);
+      }
+    }
   }
 
   function markWorldOverlap(player: Point, margin: number) {
-    for (const {element, rect} of bounds) {
+    const marginSq = margin * margin;
+    for (let i = 0; i < bounds.length; i++) {
+      const entry = bounds[i];
+      const { element, rect } = entry;
       const x = Math.max(rect.x, Math.min(rect.x + rect.width, player.x));
       const y = Math.max(rect.y, Math.min(rect.y + rect.height, player.y));
-      element.toggleAttribute('data-world-overlap', (player.x - x) ** 2 + (player.y - y) ** 2 < margin ** 2);
+      const next = (player.x - x) ** 2 + (player.y - y) ** 2 < marginSq;
+      if (entry.overlap !== next) {
+        entry.overlap = next;
+        element.toggleAttribute('data-world-overlap', next);
+      }
     }
   }
 

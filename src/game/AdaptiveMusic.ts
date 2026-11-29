@@ -24,6 +24,8 @@ interface Voice { piece: Piece; source: AudioBufferSourceNode; gain: GainNode }
 export class AdaptiveMusic {
   private bus: GainNode;
   private duckBus: GainNode;
+  private overlayDuckBus: GainNode;
+  private overlayDucked = false;
   private cache = new Map<Piece, AudioBuffer>();
   private voices: Voice[] = [];
   private levels = new Map<Piece, number>();
@@ -48,7 +50,11 @@ export class AdaptiveMusic {
   private readonly contextChange = () => { if (this.context.state !== 'running') this.freeze(); };
   constructor(private readonly context: AudioContext, output: AudioNode, private readonly baseUrl: string) {
     this.bus = context.createGain(); this.bus.gain.value = MUSIC.gain;
-    this.duckBus = context.createGain(); this.bus.connect(this.duckBus); this.duckBus.connect(output);
+    this.duckBus = context.createGain();
+    this.overlayDuckBus = context.createGain();
+    this.bus.connect(this.duckBus);
+    this.duckBus.connect(this.overlayDuckBus);
+    this.overlayDuckBus.connect(output);
     document.addEventListener('visibilitychange', this.visibility);
     context.addEventListener('statechange', this.contextChange);
   }
@@ -63,6 +69,8 @@ export class AdaptiveMusic {
     this.position = 0; this.running = false; this.frozen = true;
     this.state = this.applied = 'silent'; this.resultClaimed = this.resultDone = false;
     this.duckBus.gain.cancelScheduledValues(this.context.currentTime); this.duckBus.gain.value = 1;
+    this.overlayDucked = false;
+    this.overlayDuckBus.gain.cancelScheduledValues(this.context.currentTime); this.overlayDuckBus.gain.value = 1;
   }
   /** Called by presentation frame/phase changes; clock is exclusively AudioContext.currentTime. */
   update(state: MusicState, frozen: boolean): void {
@@ -192,12 +200,20 @@ export class AdaptiveMusic {
     gain.setValueAtTime(10 ** (-MUSIC.duckDb / 20), now + .12);
     gain.linearRampToValueAtTime(1, now + .12 + MUSIC.release);
   }
+  setDucked(ducked: boolean): void {
+    if (this.disposed || this.overlayDucked === ducked) return;
+    this.overlayDucked = ducked;
+    const now = this.context.currentTime, gain = this.overlayDuckBus.gain;
+    gain.cancelAndHoldAtTime(now);
+    if (ducked) gain.linearRampToValueAtTime(10 ** (-3 / 20), now + .12);
+    else gain.linearRampToValueAtTime(1, now + .18);
+  }
   stats() { return { state: this.state, applied: this.applied, position: this.running ? this.context.currentTime - this.epoch : this.position,
     networkBytes: this.networkBytes, decodedBytes: [...this.cache.values()].reduce((n,b) => n + b.length * b.numberOfChannels * 4, 0),
     cacheEntries: this.cache.size, sources: this.voices.length, peakSources: this.peakSources, errors: this.errors, resultDone: this.resultDone }; }
   destroy(): void {
     this.reset(); this.disposed = true;
     document.removeEventListener('visibilitychange', this.visibility); this.context.removeEventListener('statechange', this.contextChange);
-    this.bus.disconnect(); this.duckBus.disconnect();
+    this.bus.disconnect(); this.duckBus.disconnect(); this.overlayDuckBus.disconnect();
   }
 }

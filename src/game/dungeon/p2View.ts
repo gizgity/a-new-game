@@ -29,6 +29,12 @@ const packArt = new Map(variants.map(variant => [variant.id, variant]));
 const reinforcement = packArt.get('grunt/escort-white')!;
 const FADE_ALPHA = .35;
 const hitTicks = 6, releaseTicks = 4, terminalTicks = 16;
+const MAX_SPRITE_POOL = 160;
+const P4_PIVOTS: Record<P4Profile, readonly [number, number]> = {
+  archer: [P4_ART.archer.pivot[0] / P4_ART.archer.box, P4_ART.archer.pivot[1] / P4_ART.archer.box],
+  binder: [P4_ART.binder.pivot[0] / P4_ART.binder.box, P4_ART.binder.pivot[1] / P4_ART.binder.box],
+  regent: [P4_ART.regent.pivot[0] / P4_ART.regent.box, P4_ART.regent.pivot[1] / P4_ART.regent.box],
+};
 const face = (point: Point) => artDirection(Math.atan2(point.y, point.x));
 
 export function queueDungeonP2Art(scene: Phaser.Scene, assetUrl: (path: string) => string, profile: BossProfileId = 'warden') {
@@ -61,17 +67,20 @@ function near({ x, y, width, height }: Rect, point: Point, xMargin: number, yMar
 
 export class DungeonP2View {
   private readonly sprites = new Map<number, VisibleActor>();
+  private readonly spritePool: Phaser.GameObjects.Image[] = [];
+  private readonly bodyPool: VisibleActor[] = [];
+  private readonly seen = new Set<number>();
   private readonly impacts = new Map<number, number>();
   private readonly releases = new Map<number, { tick: number; cue?: PackWindup }>();
   private readonly ended = new Map<number, End>();
-  private adds = new Map<number, Add>();
+  private readonly adds = new Map<number, Add>();
   private readonly threats: DungeonP2ThreatView;
   private readonly hits: DungeonP2HitView;
   private readonly bossVfx = new BossVfxPresentation();
   private readonly bossVfxView: DungeonBossVfxView;
   private hook: Phaser.GameObjects.Image | null = null;
   private readonly props = new Map<string, Phaser.GameObjects.Image>();
-  private propsSeen = new Set<string>();
+  private readonly propsSeen = new Set<string>();
   private lastNail: { point: Point; tick: number } | null = null;
   private tick = 0;
   private batch: Frame['batch'] | null = null;
@@ -127,7 +136,13 @@ export class DungeonP2View {
     };
     for (const kill of batch.kills) end(kill.target, false);
     for (const removal of batch.selfDetonations) end(removal.target, true);
-    this.adds = new Map((boss?.adds ?? []).map(add => [add.id, add]));
+    this.adds.clear();
+    if (boss?.adds) {
+      for (let i = 0; i < boss.adds.length; i++) {
+        const add = boss.adds[i];
+        this.adds.set(add.id, add);
+      }
+    }
     for (const [id, at] of this.impacts) if (this.tick - at >= hitTicks) this.impacts.delete(id);
     for (const [id, at] of this.releases) if (this.tick - at.tick >= releaseTicks) this.releases.delete(id);
     for (const [id, at] of this.ended) if (this.tick - at.tick >= terminalTicks) this.ended.delete(id);
@@ -146,8 +161,9 @@ export class DungeonP2View {
   render(live: DungeonP2Run, camera: WorldCamera, queries: WorldQueries, isBehindWall?: (point: Point) => boolean) {
     const inBoss = live.player.zone === 'boss';
     const viewport = camera.visibleRect;
-    const seen = new Set<number>();
-    this.propsSeen = new Set();
+    const seen = this.seen;
+    seen.clear();
+    this.propsSeen.clear();
     // The Regent transform advances on the encounter's own clock while the simulation tick stands still.
     if (live.frozen) this.boss = live.combat.bossSnapshot() ?? this.boss;
     this.threats.begin();
@@ -186,7 +202,14 @@ export class DungeonP2View {
     if (this.batch) this.threats.batch(this.batch, live.player.zone, queries, camera);
     this.threats.finish();
     for (const [id, body] of this.sprites) if (!seen.has(id)) {
-      body.sprite.destroy(); this.sprites.delete(id);
+      this.sprites.delete(id);
+      if (body.sprite.texture.key === packTexture && this.spritePool.length < MAX_SPRITE_POOL) {
+        body.sprite.setVisible(false);
+        this.spritePool.push(body.sprite);
+        this.bodyPool.push(body);
+      } else {
+        body.sprite.destroy();
+      }
     }
     for (const [key, prop] of this.props) if (!this.propsSeen.has(key)) {
       prop.destroy(); this.props.delete(key);
@@ -207,13 +230,29 @@ export class DungeonP2View {
     }
   }
 
-  private body(id: number, point: Point, facing: ArtDirection, texture: string, pivot: number[], camera: WorldCamera, seen: Set<number>,
+  private body(id: number, point: Point, facing: ArtDirection, texture: string, pivot: readonly number[], camera: WorldCamera, seen: Set<number>,
     isBehindWall?: (point: Point) => boolean) {
     seen.add(id);
     let body = this.sprites.get(id);
     if (!body) {
-      const sprite = this.scene.add.image(point.x, point.y * camera.q, texture).setOrigin(pivot[0], pivot[1]);
-      body = { sprite, point, facing, stride: 0, moving: false, tick: this.tick };
+      let sprite = texture === packTexture ? this.spritePool.pop() : undefined;
+      if (sprite) {
+        sprite.setOrigin(pivot[0], pivot[1]).setVisible(true);
+      } else {
+        sprite = this.scene.add.image(point.x, point.y * camera.q, texture).setOrigin(pivot[0], pivot[1]);
+      }
+      const pooledBody = this.bodyPool.pop();
+      if (pooledBody) {
+        pooledBody.sprite = sprite;
+        pooledBody.point = point;
+        pooledBody.facing = facing;
+        pooledBody.stride = 0;
+        pooledBody.moving = false;
+        pooledBody.tick = this.tick;
+        body = pooledBody;
+      } else {
+        body = { sprite, point, facing, stride: 0, moving: false, tick: this.tick };
+      }
       this.sprites.set(id, body);
     }
     if (this.tick !== body.tick) {
@@ -284,7 +323,7 @@ export class DungeonP2View {
     const art = P4_ART[profile];
     if (!this.scene.textures.exists(art.key)) return;
     const facing = face(p4Aim(boss));
-    const body = this.body(boss.bossSpawnId, boss.point, facing, art.key, art.pivot.map(value => value / art.box), camera, seen, isBehindWall);
+    const body = this.body(boss.bossSpawnId, boss.point, facing, art.key, P4_PIVOTS[profile], camera, seen, isBehindWall);
     const moving = body.moving && Math.floor(body.stride / 12) % 2 === 0;
     const frame = p4Frame(boss, { tick: this.tick, facing, moving, hit: this.impacts.has(boss.bossSpawnId) });
     if (body.sprite.frame.name !== frame) body.sprite.setFrame(frame, true, false);
@@ -333,6 +372,9 @@ export class DungeonP2View {
   destroy() {
     this.hits.destroy();
     for (const body of this.sprites.values()) body.sprite.destroy();
+    for (const sprite of this.spritePool) sprite.destroy();
+    this.spritePool.length = 0;
+    this.bodyPool.length = 0;
     for (const prop of this.props.values()) prop.destroy();
     this.threats.destroy();
     this.bossVfxView.destroy();

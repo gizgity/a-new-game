@@ -9,6 +9,7 @@ export interface CommandHeader { identity: MapIdentity; token: string; sequence:
 export type WorldSessionBinding = Pick<CommandHeader, 'identity' | 'token'>;
 export interface ProgressSnapshot { totalKill: number; totalElite: number; killed: number; earnedElite: number; alive: boolean; draftPending: boolean }
 const reject = (reason: string) => ({ ok: false as const, reason });
+const EMPTY_KNOWN: readonly number[] = [];
 let sessionCount = 0;
 export class WorldSession {
   readonly token = 'p1-session-' + ++sessionCount;
@@ -37,14 +38,19 @@ export class WorldSession {
   get eligible() { return this.killed * 100 >= DUNGEON_CLEAR.killPercent * this.definition.budget.totalKill; }
   get playing() { return this.phase === 'playing'; }
   get knownCount() { return this.discovered.length; }
-  knownSince(count: number): readonly number[] { return this.discovered.slice(count); }
+  knownSince(count: number): readonly number[] {
+    return count >= this.discovered.length ? EMPTY_KNOWN : this.discovered.slice(count);
+  }
   isKnown(index: number) { return this.known[index] === 1; }
   private transition(state: GateState) { this.state = state; this.queries.setGate(state); }
   setPlaying(playing: boolean) {
     if (this.phase === 'exited') return;
     this.phase = playing ? 'playing' : 'paused'; this.outstanding = null;
   }
-  exit() { this.phase = 'exited'; this.outstanding = null; this.discovered.length = 0; this.known.fill(0); this.seenBoss = false; }
+  exit() {
+    this.phase = 'exited'; this.outstanding = null; this.discovered.length = 0;
+    this.known.fill(0); this.seenBoss = false; this.lastCell = -1; this.lastMaskVersion = -1;
+  }
   private index(p: Point) { return Math.floor(p.y / CELL) * this.definition.grid.width + Math.floor(p.x / CELL); }
   reveal(player: Point) {
     if (!this.playing || !this.queries.canOccupy(player, 0, 'world')) return;

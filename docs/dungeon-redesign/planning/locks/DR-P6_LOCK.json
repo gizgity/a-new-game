@@ -1,0 +1,122 @@
+{
+  "milestone": "DR-P6",
+  "revision": 1,
+  "date": "2026-11-28",
+  "status": "LOCKED",
+  "readiness": "LOCKED",
+  "task": "DR-P6-LOCK-01",
+  "issues": [],
+  "approval": {
+    "quote": "Duyệt khóa DR-P6 rev1",
+    "date": "2026-11-28",
+    "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi trình manifest DR-P6 rev1.",
+    "scope": "Đúng 13 artifact trong DR-P6_LOCK.json rev1 (K-U rev4, Plan rev1, Audit rev1 PASS, 2 bằng chứng SPEC-01..02, target DR-P6-UI-T01 rev1 + APPROVAL_R1 + settings-390-vi.png, 5 baseline lock P1/P3/P2/P4/P5). Không phải runtime/playtest acceptance."
+  },
+  "scope": "K-U rev4: Adaptive Audio (7 track có sẵn, dungeonMusicState không đồng hồ 5 phút/Anomaly, hysteresis 3s, duck -3 dB Draft/Build, pause/blur freeze, volume/mute wiring cho AdaptiveMusic + DungeonP2Audio), Tutorial 3 nhóm + Skip + tutorialDismissed tương thích save v1, 8 điều khiển Settings R10 (reduceCameraShake), blur/visibility auto-pause + fresh-press, 32 key i18n vi/en, target UI DR-P6-UI-T01 rev1 ACCEPTED (Settings, Pause, Tutorial Banner, sửa badge MỞ 320px), protocol đo 6 viewport + input <=2 tick / p95 <=80ms + crowd 30-60/80/120 bit-identical, full-run 9 node (FR-01..FR-09), 3 kịch bản C21, tuyến ?playtest=dungeon-p6 bảo vệ main.ts và save Arena cũ.",
+  "precedence": [
+    "R01-R12 V1 và 5 lock DR-P1 rev2 (K-W), DR-P3 rev1 (K-A), DR-P2 rev1 (K-E), DR-P4 rev1 (K-B), DR-P5 rev1 (K-X) là baseline đã khóa và đã nghiệm thu.",
+    "K-U rev4 (DR-P6_EXPERIENCE.md) là đặc tả nguồn duy nhất của DR-P6, kèm 16 vector U-01..U-16 (SPEC-01) và 12 kịch bản V-01..V-12 (SPEC-02).",
+    "Target UI DR-P6-UI-T01 rev1 đã đạt USER VISUAL APPROVAL (ok duyệt 01, 2026-11-28)."
+  ],
+  "artifacts": [
+    {
+      "type": "SPEC",
+      "revision": 4,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P6_EXPERIENCE.md",
+      "sha256": "f62dc9b845230b4475c07ef064146071436b93d327dc9f28813f51b098a5b590",
+      "normalization": "lf"
+    },
+    {
+      "type": "PLAN",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/DR-P6_PLAN.md",
+      "sha256": "8832e9eba1319599828a0cc625ab98c67d81cc2cac1455dabc4793241e1e78be",
+      "normalization": "lf"
+    },
+    {
+      "type": "REVIEW",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/DR-P6_READINESS_AUDIT.md",
+      "sha256": "b09b84ce43bd9864fbc9c4b23d681301308b48a704714df377ccd5298bf6face",
+      "normalization": "lf"
+    },
+    {
+      "type": "REFERENCE",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/evidence/DR-P6-SPEC-01/README.md",
+      "sha256": "979d3f95d0a5f68c24f462eb1d270c2110ed6aafe307901a48633d0f90fbffcd",
+      "normalization": "lf"
+    },
+    {
+      "type": "REFERENCE",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/evidence/DR-P6-SPEC-02/README.md",
+      "sha256": "90e099bcb6dd7f41faa99ce04199c78092d02b15e82414f674582ff096cad247",
+      "normalization": "lf"
+    },
+    {
+      "type": "TARGET",
+      "id": "DR-P6-UI-T01",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/references/DR-P6-CONCEPT-01/rev1/manifest.json",
+      "sha256": "2550d7fd2f9ca4c706c4ff32fd820af13bbab8eb943540de0c9dc921bb272f84",
+      "normalization": "lf",
+      "approval": {
+        "quote": "ok duyệt 01",
+        "date": "2026-11-28",
+        "source": "Hội thoại người dùng phản hồi gói review DR-P6-UI-T01 rev1 (2026-11-28).",
+        "scope": "Settings Panel (Menu & Pause, 8 điều khiển R10), Pause Overlay (blur-pause notice & chống click-through), Tutorial 3-nhóm Hint Banner + Skip và sửa badge MỞ 320px trên 320/390/844/768x1024/1440 vi/en & thang xám."
+      }
+    },
+    {
+      "type": "APPROVAL",
+      "id": "DR-P6-UI-T01",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/references/DR-P6-CONCEPT-01/rev1/APPROVAL_R1.json",
+      "sha256": "b662789c1dd63228ed781dbbbba590bdc35031ba3560531f5abe872745380866",
+      "normalization": "lf"
+    },
+    {
+      "type": "TARGET_IMAGE",
+      "id": "DR-P6-UI-T01",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/references/DR-P6-CONCEPT-01/rev1/settings-390-vi.png",
+      "sha256": "2953ca517dfbea785d03a4cf48de387d29350670243a966adaac29633a4a561a"
+    },
+    {
+      "type": "BASELINE_LOCK",
+      "revision": 2,
+      "path": "docs/dungeon-redesign/planning/locks/DR-P1_LOCK_R2.json",
+      "sha256": "764a734a24a6f268b9503a4aa8b8758f45c558a85e03c00c3945dca3884061a3",
+      "normalization": "lf"
+    },
+    {
+      "type": "BASELINE_LOCK",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/locks/DR-P3_LOCK.json",
+      "sha256": "2cfb181524f23b5c62e5190ece8101a82aff6b9bea193564e2d4545d87e9f9b5",
+      "normalization": "lf"
+    },
+    {
+      "type": "BASELINE_LOCK",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/locks/DR-P2_LOCK.json",
+      "sha256": "85657da21cdc998e492096875883b33e209a77f9010a60470008d56ec7752f51",
+      "normalization": "lf"
+    },
+    {
+      "type": "BASELINE_LOCK",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/locks/DR-P4_LOCK.json",
+      "sha256": "a95acd0cddc5b021ebf0cd18269edde619f6d13f45254652909a0063ed92d3e2",
+      "normalization": "lf"
+    },
+    {
+      "type": "BASELINE_LOCK",
+      "revision": 1,
+      "path": "docs/dungeon-redesign/planning/locks/DR-P5_LOCK.json",
+      "sha256": "b28ee758cccd7d08d3072f08bf514f85e4f912fe8f8163a566455e936aa1e8ba",
+      "normalization": "lf"
+    }
+  ]
+}

@@ -11,7 +11,7 @@ Revision 46 · 2026-11-25 · DR-P1, DR-P3 và DR-P2 đã nghiệm thu. DR-P4 m�
 | DR-P3 | [Lock rev1](locks/DR-P3_LOCK.json) | **Rev1 LOCKED · USER SPEC-LOCK APPROVAL**, “Duyệt khóa DR-P3 rev1”, ngày 2026-11-20. [Approval rev1](locks/DR-P3_LOCK_APPROVAL_R1.json) · [DRAFT đã trình](locks/DR-P3_LOCK_R1_DRAFT.json) · [Hồ sơ duyệt và phạm vi](locks/DR-P3_LOCK_REVIEW.md). |
 | DR-P4 | [Lock rev1](locks/DR-P4_LOCK.json) | **Rev1 LOCKED · USER SPEC-LOCK APPROVAL**, “Duyệt khóa DR-P4 rev1”, ngày 2026-11-27. [Approval rev1](locks/DR-P4_LOCK_APPROVAL_R1.json). [K-B rev7](specs/DR-P4_BOSSES.md), bốn target đã duyệt, [audit rev2 PASS](DR-P4_READINESS_AUDIT_R2.md). [Bản chụp DRAFT](locks/DR-P4_LOCK_R1_DRAFT.json) · [Hồ sơ duyệt](locks/DR-P4_LOCK_REVIEW.md). |
 | DR-P5 | [Lock rev1](locks/DR-P5_LOCK.json) | **Rev1 LOCKED · USER SPEC-LOCK APPROVAL**, “Duyệt khóa DR-P5 rev1”, ngày 2026-11-28. [Approval rev1](locks/DR-P5_LOCK_APPROVAL_R1.json) · [DRAFT đã trình](locks/DR-P5_LOCK_R1_DRAFT.json) · [Hồ sơ duyệt](locks/DR-P5_LOCK_REVIEW.md). |
-| DR-P6 | locks/DR-P6_LOCK.json | Chưa planning |
+| DR-P6 | [Lock rev1](locks/DR-P6_LOCK.json) | **Rev1 LOCKED · USER SPEC-LOCK APPROVAL**, “Duyệt khóa DR-P6 rev1”, ngày 2026-11-28. [Approval rev1](locks/DR-P6_LOCK_APPROVAL_R1.json) · [DRAFT đã trình](locks/DR-P6_LOCK_R1_DRAFT.json) · [Hồ sơ duyệt](locks/DR-P6_LOCK_REVIEW.md). |
 
 **Rev2 là spec lock hiện hành của DR-P1.** PROGRESS.json dẫn manifest rev2. Rev1 tiếp tục là baseline của generator v2 và lưu approval lịch sử. Script kiểm spec, target, hashes và approval theo revision ghi trong ledger.
 

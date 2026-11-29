@@ -1,0 +1,117 @@
+{
+  "ref_id": "DR-P6-UI-T01",
+  "task_id": "DR-P6-CONCEPT-01",
+  "type": "CONCEPT",
+  "status": "AWAITING_USER_VISUAL_APPROVAL",
+  "revision": 1,
+  "approval": null,
+  "path": "docs/dungeon-redesign/planning/references/DR-P6-CONCEPT-01/rev1/tutorial-390-vi.png",
+  "sha256": "763318fef61321162e8e3c2c3de87be003f31f84f8a57ea5cbbf32cf0f0846c0",
+  "binding": "Bố cục, thứ bậc thông tin, bảng màu Fractured Geometry đồng bộ DR-P5-UI-T01 / dungeonP5.css / dungeonP3.css cho Settings Panel (8 điều khiển R10 trên nền Menu & Pause), Pause Overlay (kèm notice blur-pause & chặn click-through), Tutorial 3-nhóm Hint Banner + Skip >= 44x44 CSS px (touch & desktop) và bản sửa khoảng hở badge MỞ trên hàng 3 node ở 320px.",
+  "view_context": "Mockup HTML/CSS độc lập chụp qua Chrome headless (--remote-debugging-pipe + Emulation.setDeviceMetricsOverride) ở 320x568, 390x844, 844x390, 768x1024 và 1440x1000 (vi/en và grayscale). Không sửa production code.",
+  "comparableGames": [
+    {
+      "title": "Hades / Hades II (Supergiant Games — PC & iOS 2024)",
+      "source": "https://www.supergiantgames.com/blog/hades-netflix-games-ios-now-available/",
+      "notes": "Mở Settings ngay từ Title Menu lẫn Pause, tách thanh trượt Master/Music/SFX, toggle Screen Shake và đóng băng sạch khi Pause."
+    },
+    {
+      "title": "Vampire Survivors (poncle — PC, Android & iOS)",
+      "source": "https://vampire-survivors.fandom.com/wiki/Options",
+      "notes": "Tự tạm dừng khi mất focus (blur/visibilitychange), không tự resume khi quay lại tab, có nút tắt Screen Shake và tách Music/SFX."
+    },
+    {
+      "title": "Brotato (Blobfish — PC & Mobile)",
+      "source": "https://brotato.wiki.gg/wiki/Options",
+      "notes": "Hint điều khiển đặt gọn ở lane trên không che nhân vật trung tâm hay cụm nút góc dưới, phân biệt gợi ý touch và desktop."
+    }
+  ],
+  "design": [
+    {
+      "revision": 2,
+      "path": "docs/dungeon-redesign/planning/specs/DR-P6_EXPERIENCE.md",
+      "sha256": "67581b1fd55f3beadaa9591624df72f9142a45b7cad0289c18e87fd93577eaba",
+      "normalization": "lf"
+    },
+    {
+      "path": "src/ui/dungeonP5.css",
+      "sha256": "09ec27f9da894dfab3e0d859c476dc6323e917652bc14c7a8a42be3c2215d6c8",
+      "normalization": "lf",
+      "note": "Approved DR-P5-UI-T01 Fractured Geometry sheet & button tokens."
+    },
+    {
+      "path": "src/ui/dungeonP3.css",
+      "sha256": "99f759450dfdbd8ab76edbbcc32405ddd852103c97c7b03b2c6fe60db47991db",
+      "normalization": "lf",
+      "note": "Combat HUD corners, joystick and touch action arc layout baseline."
+    }
+  ],
+  "rights": "Tài liệu tham khảo bên ngoài chỉ dùng để đối chiếu nguyên lý bố cục. Toàn bộ HTML/CSS mockup và 11 ảnh PNG là tài sản gốc tạo cho CURSEBREAK.",
+  "artifacts": [
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P6-CONCEPT-01/rev1/README.md",
+      "sha256": "16b5e48fab237583df26bb340492cbdbd7f1e0860010f22fa4ef64030e637f34",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P6-CONCEPT-01/rev1/mockup.html",
+      "sha256": "d9aae948b221dbe9f26f2341c88516ab2190f5ba2893fe41129261d98477f469",
+      "normalization": "lf"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P6-CONCEPT-01/rev1/settings-320-vi.png",
+      "sha256": "8636438f5d00ba2ef06add222f34d94781b06aab5f255b0b2d164e8469c05802",
+      "normalization": "bytes"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P6-CONCEPT-01/rev1/settings-390-vi.png",
+      "sha256": "2953ca517dfbea785d03a4cf48de387d29350670243a966adaac29633a4a561a",
+      "normalization": "bytes"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P6-CONCEPT-01/rev1/settings-844-vi.png",
+      "sha256": "49f2dbce653e7e38ac7afedf79d2e82f5187665c286231b3748005e0faaa1dda",
+      "normalization": "bytes"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P6-CONCEPT-01/rev1/settings-1440-en.png",
+      "sha256": "e20e358fdfc25af6936b34001ed2100aca26f11806ed5f9d46062934a6cb3c9e",
+      "normalization": "bytes"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P6-CONCEPT-01/rev1/pause-390-vi.png",
+      "sha256": "6c45d8083e8b9d833d6c5279c9c6bda363341717d72bf0a485bcb37eeecf81b1",
+      "normalization": "bytes"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P6-CONCEPT-01/rev1/tutorial-390-vi.png",
+      "sha256": "763318fef61321162e8e3c2c3de87be003f31f84f8a57ea5cbbf32cf0f0846c0",
+      "normalization": "bytes"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P6-CONCEPT-01/rev1/tutorial-844-vi.png",
+      "sha256": "a64ae4b410fa45adde51982a98ce9651784b74ce13ac26374dbf7f216df0de2c",
+      "normalization": "bytes"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P6-CONCEPT-01/rev1/tutorial-768-vi.png",
+      "sha256": "429cf5e3aa50ae1d7bca292236094b7aecedee68f86c832ee1a87fd39de8f840",
+      "normalization": "bytes"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P6-CONCEPT-01/rev1/tutorial-1440-vi.png",
+      "sha256": "46855dd0c1f924a8aba4d820751b41f0b0ca58469bcaccf5e3281c53f8f698d4",
+      "normalization": "bytes"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P6-CONCEPT-01/rev1/grayscale-390.png",
+      "sha256": "3c0b175e0fa111a329faad00507d8fb2c3a8b3b971cdfcb618ab88777abbda18",
+      "normalization": "bytes"
+    },
+    {
+      "path": "docs/dungeon-redesign/planning/references/DR-P6-CONCEPT-01/rev1/tree-320-fix.png",
+      "sha256": "fc9133834f70b3a967abfee3ea2dd59b2fad2e411f3333610909391237f83ead",
+      "normalization": "bytes"
+    }
+  ]
+}

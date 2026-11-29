@@ -67,6 +67,7 @@ export type DungeonSettings = Readonly<{
   sfxVolume: number;
   muted: boolean;
   reduceCameraShake: boolean;
+  tutorialDismissed?: boolean;
 }>;
 
 export type DungeonProfileStats = Readonly<{
@@ -168,7 +169,12 @@ export function defaultDungeonSettings(): DungeonSettings {
     sfxVolume: 0.8,
     muted: false,
     reduceCameraShake: false,
+    tutorialDismissed: false,
   };
+}
+
+export function isTutorialDismissed(settings: DungeonSettings): boolean {
+  return settings.tutorialDismissed === true;
 }
 
 export function defaultDungeonProfile(): DungeonProfileV1 {
@@ -271,7 +277,8 @@ export function validateDungeonSettings(raw: unknown): raw is DungeonSettings {
     isUnitNumber(raw.musicVolume) &&
     isUnitNumber(raw.sfxVolume) &&
     typeof raw.muted === 'boolean' &&
-    typeof raw.reduceCameraShake === 'boolean'
+    typeof raw.reduceCameraShake === 'boolean' &&
+    (raw.tutorialDismissed === undefined || typeof raw.tutorialDismissed === 'boolean')
   );
 }
 

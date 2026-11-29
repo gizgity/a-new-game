@@ -1,0 +1,25 @@
+{
+  "ref_id": "DR-P6-UI-T01",
+  "task_id": "DR-P6-CONCEPT-01",
+  "revision": 1,
+  "status": "ACCEPTED",
+  "approval_type": "USER VISUAL APPROVAL",
+  "approval": {
+    "quote": "ok duyệt 01",
+    "date": "2026-11-28",
+    "source": "Hội thoại người dùng phản hồi gói review DR-P6-UI-T01 rev1 (2026-11-28)."
+  },
+  "scope": "Bố cục, thứ bậc thông tin, bảng màu đồng bộ dungeonP5.css/dungeonP3.css cho Settings Panel (Menu & Pause, 8 điều khiển R10), Pause Overlay (notice blur-pause & chống click-through), Tutorial 3-nhóm Hint Banner + Skip và sửa badge MỞ 320px trên 320/390/844/768x1024/1440 vi/en & thang xám.",
+  "artifacts": {
+    "readme": {
+      "path": "docs/dungeon-redesign/planning/references/DR-P6-CONCEPT-01/rev1/README.md"
+    },
+    "manifest": {
+      "path": "docs/dungeon-redesign/planning/references/DR-P6-CONCEPT-01/rev1/manifest.json"
+    },
+    "targetImage": {
+      "path": "docs/dungeon-redesign/planning/references/DR-P6-CONCEPT-01/rev1/settings-390-vi.png",
+      "sha256": "2953ca517dfbea785d03a4cf48de387d29350670243a966adaac29633a4a561a"
+    }
+  }
+}

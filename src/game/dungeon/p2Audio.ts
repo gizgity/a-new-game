@@ -1,3 +1,4 @@
+import { clamp } from './geometry.js';
 import { DungeonP2AudioCues, p2AudioCue, type P2AudioCue } from './p2AudioCues.js';
 
 type Clip = [offset: number, duration: number];
@@ -25,6 +26,8 @@ export class DungeonP2Audio {
   private lastPlayed = new Map<P2AudioCue, number>();
   private variants = new Map<P2AudioCue, number>();
   private duck: { time: number; from: number } | undefined;
+  private volume = 1;
+  private muted = false;
 
   constructor(assetUrl: (path: string) => string) {
     const load = async (file: string) => {
@@ -55,7 +58,7 @@ export class DungeonP2Audio {
     const input = context.createGain();
     const limiter = context.createWaveShaper();
     // Apply the audition's master curve after mixing. The pre-gain gives all eight PCM voices headroom.
-    input.gain.value = 1 / voiceLimit;
+    input.gain.value = (this.muted ? 0 : this.volume) / voiceLimit;
     limiter.curve = Float32Array.from({ length: 8193 }, (_, index) => {
       const value = index / 4096 - 1;
       return 0.84 * Math.tanh(value * voiceLimit * pcmScale * 1.22);
@@ -70,6 +73,22 @@ export class DungeonP2Audio {
       const buffer = await context.decodeAudioData(pack.pcm);
       if (!this.fetches.signal.aborted) this.samples = { buffer, clips: pack.clips };
     }).catch(() => {});
+  }
+
+  setVolume(volume: number): void {
+    this.volume = Number.isFinite(volume) ? clamp(volume, 0, 1) : 0;
+    this.applyMasterGain();
+  }
+
+  setMuted(muted: boolean): void {
+    this.muted = Boolean(muted);
+    if (this.muted) this.pending.length = 0;
+    this.applyMasterGain();
+  }
+
+  private applyMasterGain(): void {
+    if (!this.sound) return;
+    this.sound.input.gain.value = (this.muted ? 0 : this.volume) / voiceLimit;
   }
 
   reset(token?: string) {
@@ -88,7 +107,7 @@ export class DungeonP2Audio {
     const cues = this.pending;
     this.pending = [];
     const sound = this.sound, samples = this.samples;
-    if (!cues.length || !sound || !samples || sound.context.state !== 'running' || document.hidden) return;
+    if (this.muted || !cues.length || !sound || !samples || sound.context.state !== 'running' || document.hidden) return;
     const now = sound.context.currentTime;
     let sent = 0, ordinary = 0;
     // Stable sort preserves tick and event order within each priority across the entire render.

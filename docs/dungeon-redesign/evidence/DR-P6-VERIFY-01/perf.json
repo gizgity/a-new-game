@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-28",
+  "host": {
+    "cpu": "AMD Ryzen 5 3600 6-Core Processor",
+    "logicalCores": 12,
+    "memoryGB": 16,
+    "platform": "win32 x64 10.0.26300",
+    "browser": "HeadlessChrome/157.0.0.0",
+    "webglVendor": "Google Inc. (NVIDIA)",
+    "webglRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2060 (0x00001F08) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "note": "Headless Chrome Windows x64 with hardware NVIDIA RTX 2060 D3D11 ANGLE WebGL; physical mobile/tablet devices NOT CHECKED"
+  },
+  "errors": [],
+  "inputLatency": {
+    "desktop": {
+      "sampleCount": 48,
+      "eventToFrameMinMs": 1.4,
+      "eventToFrameAvgMs": 5.45,
+      "eventToFrameP95Ms": 7.5,
+      "eventToFrameMaxMs": 49.5,
+      "admissionSampleCount": 35,
+      "maxTickLag": 1,
+      "allAdmissionWithin2Ticks": true
+    },
+    "touch": {
+      "sampleCount": 46,
+      "eventToFrameMinMs": 4.6,
+      "eventToFrameAvgMs": 6.4,
+      "eventToFrameP95Ms": 7.1,
+      "eventToFrameMaxMs": 12.4,
+      "admissionSampleCount": 31,
+      "maxTickLag": 1,
+      "allAdmissionWithin2Ticks": true
+    }
+  },
+  "crowdBenchmarks60s": [
+    {
+      "tier": "normal_30_60",
+      "viewport": "1440x1000",
+      "durationSec": 43.54,
+      "simTicksElapsed": 2607,
+      "visibleSpritesAvg": 75.6,
+      "visibleSpritesPeak": 104,
+      "count": 6256,
+      "avgMs": 6.94,
+      "avgFps": 143.99,
+      "p95Ms": 6.96,
+      "p99Ms": 6.96,
+      "maxMs": 7.12
+    },
+    {
+      "tier": "crowd_80",
+      "viewport": "1440x1000",
+      "durationSec": 58.67,
+      "simTicksElapsed": 3520,
+      "visibleSpritesAvg": 14.7,
+      "visibleSpritesPeak": 61,
+      "count": 8446,
+      "avgMs": 6.95,
+      "avgFps": 143.96,
+      "p95Ms": 6.96,
+      "p99Ms": 6.97,
+      "maxMs": 7.66
+    },
+    {
+      "tier": "stress_120",
+      "viewport": "1920x1080",
+      "durationSec": 58.74,
+      "simTicksElapsed": 3524,
+      "visibleSpritesAvg": 10.3,
+      "visibleSpritesPeak": 69,
+      "count": 8454,
+      "avgMs": 6.95,
+      "avgFps": 143.92,
+      "p95Ms": 6.96,
+      "p99Ms": 6.97,
+      "maxMs": 7.65
+    }
+  ]
+}

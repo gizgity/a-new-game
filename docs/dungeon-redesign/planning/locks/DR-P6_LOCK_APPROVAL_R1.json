@@ -1,0 +1,17 @@
+{
+  "milestone": "DR-P6",
+  "revision": 1,
+  "status": "LOCKED",
+  "approval_type": "USER SPEC-LOCK APPROVAL",
+  "approval": {
+    "quote": "Duyệt khóa DR-P6 rev1",
+    "date": "2026-11-28",
+    "source": "Hội thoại hiện tại, phản hồi trực tiếp sau khi trình manifest DR-P6 rev1.",
+    "scope": "Đúng 13 artifact trong DR-P6_LOCK.json rev1 (K-U rev4, Plan rev1, Audit rev1 PASS, 2 bằng chứng SPEC-01..02, target DR-P6-UI-T01 rev1 + APPROVAL_R1 + settings-390-vi.png, 5 baseline lock P1/P3/P2/P4/P5). Không phải runtime/playtest acceptance."
+  },
+  "draft_snapshot": {
+    "path": "docs/dungeon-redesign/planning/locks/DR-P6_LOCK_R1_DRAFT.json",
+    "sha256": "12416fe651706a57a6dbc2b10d87933b0941f61c00196f78116fdada2a4e57f9",
+    "normalization": "lf"
+  }
+}

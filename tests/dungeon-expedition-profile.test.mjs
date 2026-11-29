@@ -135,6 +135,7 @@ test('X-01: Empty storage creates default DungeonProfileV1 with R10 settings', (
       sfxVolume: 0.8,
       muted: false,
       reduceCameraShake: false,
+      tutorialDismissed: false,
     },
     stats: {
       runsStarted: 0,

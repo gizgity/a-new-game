@@ -22,7 +22,7 @@ type ActionInputOptions = {
   readAim: () => AimContext | null;
   direct: (point: Point) => boolean;
   touchCancel: (point: Point) => boolean;
-  pause: () => void;
+  pause: (reason?: 'manual' | 'blur') => void;
   clearBuffer: () => void;
   activateAudio?: () => void;
 };
@@ -32,6 +32,19 @@ const position = (event: PointerEvent) => ({ x: event.clientX, y: event.clientY 
 const keySlot = (code: string): AuxSlot | null => code === 'KeyQ' ? 0 : code === 'KeyE' ? 1 : null;
 const project = (origin: Point, direction: Point, length: number): Point =>
   ({ x: origin.x + direction.x * length, y: origin.y + direction.y * length });
+
+export type InputTelemetryKind = 'move' | 'dash' | 'flask' | 'aux' | 'main' | 'aim';
+export type InputTelemetrySample = {
+  inputSeq: number;
+  kind: InputTelemetryKind;
+  enqueueTick: number;
+  enqueueMs: number;
+  simTick: number | null;
+  tickLag: number | null;
+};
+
+const MAX_TELEMETRY_SAMPLES = 256;
+const nowMs = () => typeof performance !== 'undefined' ? performance.now() : Date.now();
 
 export function elementRect(element: Element): Rect {
   const { x, y, width, height } = element.getBoundingClientRect();
@@ -50,6 +63,11 @@ export class DungeonActionInput {
   private suppressContextMenu = false;
   private playing = false;
   private sequence = 0;
+  private currentSimTick = 0;
+  private telemetrySeq = 0;
+  private readonly telemetryRing: InputTelemetrySample[] = [];
+  private telemetryCursor = 0;
+  private readonly pendingTelemetry: InputTelemetrySample[] = [];
   auto = true;
 
   constructor(private readonly options: ActionInputOptions) {
@@ -71,15 +89,15 @@ export class DungeonActionInput {
     window.addEventListener('blur', event => {
       if (event.target !== window) return;
       // Check after focus settles so a touch within the page cannot open the pause panel.
-      queueMicrotask(() => { if (!document.hasFocus()) this.pause(); });
+      queueMicrotask(() => { if (!document.hasFocus()) this.pause('blur'); });
     }, listener);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) this.pause(); }, listener);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) this.pause('blur'); }, listener);
   }
 
-  private pause() {
+  private pause(reason: 'manual' | 'blur' = 'manual') {
     if (!this.playing) return;
     this.setPlaying(false);
-    this.options.pause();
+    this.options.pause(reason);
   }
 
   setPlaying(playing: boolean) {
@@ -124,22 +142,84 @@ export class DungeonActionInput {
     return cancelled;
   }
 
+  setCurrentSimTick(tick: number) {
+    this.currentSimTick = tick;
+  }
+
+  private recordTelemetry(kind: InputTelemetryKind) {
+    const inputSeq = ++this.telemetrySeq;
+    const enqueueTick = this.currentSimTick;
+    const enqueueMs = nowMs();
+    let entry: InputTelemetrySample;
+    if (this.telemetryRing.length < MAX_TELEMETRY_SAMPLES) {
+      entry = { inputSeq, kind, enqueueTick, enqueueMs, simTick: null, tickLag: null };
+      this.telemetryRing.push(entry);
+    } else {
+      entry = this.telemetryRing[this.telemetryCursor];
+      entry.inputSeq = inputSeq;
+      entry.kind = kind;
+      entry.enqueueTick = enqueueTick;
+      entry.enqueueMs = enqueueMs;
+      entry.simTick = null;
+      entry.tickLag = null;
+      this.telemetryCursor = (this.telemetryCursor + 1) % MAX_TELEMETRY_SAMPLES;
+    }
+    if (this.pendingTelemetry.length < MAX_TELEMETRY_SAMPLES) {
+      this.pendingTelemetry.push(entry);
+    }
+  }
+
+  markSamplesAdmitted(simTick: number) {
+    this.currentSimTick = simTick;
+    for (let i = 0; i < this.pendingTelemetry.length; i++) {
+      const sample = this.pendingTelemetry[i];
+      if (sample.simTick === null) {
+        sample.simTick = simTick;
+        sample.tickLag = Math.max(0, simTick - sample.enqueueTick);
+      }
+    }
+    this.pendingTelemetry.length = 0;
+  }
+
+  resetTelemetry() {
+    this.currentSimTick = 0;
+    this.telemetrySeq = 0;
+    this.telemetryRing.length = 0;
+    this.telemetryCursor = 0;
+    this.pendingTelemetry.length = 0;
+  }
+
+  telemetrySnapshot() {
+    const start = this.telemetryRing.length < MAX_TELEMETRY_SAMPLES ? 0 : this.telemetryCursor;
+    const ordered: InputTelemetrySample[] = [];
+    for (let i = 0; i < this.telemetryRing.length; i++) {
+      const s = this.telemetryRing[(start + i) % this.telemetryRing.length];
+      ordered.push({ ...s });
+    }
+    return {
+      currentSimTick: this.currentSimTick,
+      totalEnqueued: this.telemetrySeq,
+      samples: ordered,
+    };
+  }
+
   private keyDown(event: KeyboardEvent) {
     if (!this.playing || event.repeat || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
     const code = event.code;
     if (code === 'Escape') {
-      if (!this.cancelPreviews()) this.pause();
+      if (!this.cancelPreviews()) this.pause('manual');
     } else if (moveKeys.includes(code) || code === 'Space' || code === 'KeyF' || keySlot(code) !== null) {
       if (this.keys.has(code)) return;
       this.keys.add(code);
-      if (code === 'Space') this.dash.add(code);
-      if (code === 'KeyF') this.flask.add(code);
+      if (code === 'Space') { this.dash.add(code); this.recordTelemetry('dash'); }
+      else if (code === 'KeyF') { this.flask.add(code); this.recordTelemetry('flask'); }
+      else if (moveKeys.includes(code)) this.recordTelemetry('move');
       const slot = keySlot(code);
       if (slot !== null) {
         const context = this.options.readAim();
         const spec = context?.auxReady?.[slot] === false ? null : context?.aux[slot];
-        if (spec?.id === 'A7') this.queue({ slot, id: spec.id, point: null });
-        else if (spec && this.cursor && this.options.direct(this.cursor)) this.keyPreviews.set(code, spec.id);
+        if (spec?.id === 'A7') { this.queue({ slot, id: spec.id, point: null }); this.recordTelemetry('aux'); }
+        else if (spec && this.cursor && this.options.direct(this.cursor)) { this.keyPreviews.set(code, spec.id); this.recordTelemetry('aux'); }
       }
     } else return;
     if (event.isTrusted) this.options.activateAudio?.();
@@ -154,6 +234,7 @@ export class DungeonActionInput {
     if (this.playing && id && slot !== null && this.cursor && this.options.direct(this.cursor) && context &&
         context.auxReady?.[slot] !== false && context.aux[slot]?.id === id) {
       this.queue({ slot, id, point: context.camera.screenToWorld(this.cursor) });
+      this.recordTelemetry('aux');
     }
   }
 
@@ -219,6 +300,13 @@ export class DungeonActionInput {
     }
     root.setPointerCapture(event.pointerId);
     this.pointers.set(event.pointerId, gesture);
+    const telKind: InputTelemetryKind =
+      gesture.kind === 'dash' ? 'dash'
+        : gesture.kind === 'flask' ? 'flask'
+          : gesture.kind === 'move' ? 'move'
+            : gesture.kind === 'ground' || gesture.kind === 'ward' ? 'aux'
+              : 'main';
+    this.recordTelemetry(telKind);
     if (event.isTrusted) this.options.activateAudio?.();
     event.preventDefault();
   }
@@ -247,6 +335,7 @@ export class DungeonActionInput {
       const context = this.options.readAim(), spec = context?.aux[gesture.slot];
       if (context && spec?.id === gesture.id && context.auxReady?.[gesture.slot] !== false) {
         this.queue({ slot: gesture.slot, id: spec.id, point: this.groundTouchPoint(gesture, context.player, spec.range) });
+        this.recordTelemetry('aux');
       }
     }
     this.release(event.pointerId);

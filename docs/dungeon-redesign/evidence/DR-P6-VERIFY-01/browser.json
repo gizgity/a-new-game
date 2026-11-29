@@ -1,0 +1,552 @@
+{
+  "date": "2026-11-28",
+  "browser": "HeadlessChrome/157.0.0.0",
+  "deviceNote": "Headless Chrome Windows x64 + CDP DevTools Touch Emulation; physical Android/iOS/Tablet & iOS Safari NOT CHECKED",
+  "errors": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "httpErrors": [],
+    "server404Count": 0,
+    "server404Paths": []
+  },
+  "anyOverflowX": false,
+  "anySmallTarget": false,
+  "badgeGap320": [
+    {
+      "nodeId": "d1-0",
+      "stateText": "MỞ",
+      "gapPx": 12.1
+    },
+    {
+      "nodeId": "d1-1",
+      "stateText": "MỞ",
+      "gapPx": 12.1
+    },
+    {
+      "nodeId": "d1-2",
+      "stateText": "MỞ",
+      "gapPx": 12.1
+    }
+  ],
+  "settingsTest": {
+    "enLang": "en",
+    "enTitle": "Settings",
+    "fb": "Tutorial reset to Group 1.",
+    "shakeAfterOn": 0,
+    "masterAfter": 0.75,
+    "musicAfter": 0.5,
+    "sfxAfter": 0.75,
+    "screenBack": "menu"
+  },
+  "tutorialLifecycle": {
+    "tutOverlapChecks": [
+      {
+        "label": "p6-combat-tut-320",
+        "tutStep": "move_dash",
+        "overlapsCenter": false,
+        "overlapsHud": []
+      },
+      {
+        "label": "p6-combat-tut-390",
+        "tutStep": "move_dash",
+        "overlapsCenter": false,
+        "overlapsHud": []
+      },
+      {
+        "label": "p6-combat-tut-844",
+        "tutStep": "move_dash",
+        "overlapsCenter": false,
+        "overlapsHud": []
+      },
+      {
+        "label": "p6-combat-tut-768",
+        "tutStep": "move_dash",
+        "overlapsCenter": false,
+        "overlapsHud": []
+      },
+      {
+        "label": "p6-combat-tut-1440",
+        "tutStep": "move_dash",
+        "overlapsCenter": false,
+        "overlapsHud": []
+      },
+      {
+        "label": "p6-combat-tut-1920",
+        "tutStep": "move_dash",
+        "overlapsCenter": false,
+        "overlapsHud": []
+      }
+    ],
+    "tutAfterGroup1": {
+      "status": "skills",
+      "stepAttr": "skills"
+    },
+    "tutAfterGroup2": "awaiting_group3"
+  },
+  "pauseBlurLifecycle": {
+    "afterBlur": {
+      "phase": "paused",
+      "pausedByBlur": true,
+      "blurNotice": "Đã tự tạm dừng khi rời cửa sổ. Nhấn Tiếp tục để chơi tiếp."
+    },
+    "afterFocusReturn": "paused",
+    "afterBackdropClick": "paused",
+    "pauseSettingsCheck": {
+      "shakeOn": 0,
+      "phaseAfterBack": "paused",
+      "hasContinueBtn": true,
+      "tutStatusAfterReplay": "move_dash"
+    },
+    "afterContinue": {
+      "phase": "playing",
+      "pausedByBlur": false,
+      "stepBeforeSkip": "move_dash",
+      "tutAfterSkip": "dismissed",
+      "dismissedPersisted": true
+    }
+  },
+  "cornerChecks": [
+    {
+      "viewport": "390x844",
+      "corner": "NW",
+      "hasCanvas": true,
+      "overflowX": false,
+      "playerCovered": []
+    },
+    {
+      "viewport": "390x844",
+      "corner": "NE",
+      "hasCanvas": true,
+      "overflowX": false,
+      "playerCovered": []
+    },
+    {
+      "viewport": "390x844",
+      "corner": "SW",
+      "hasCanvas": true,
+      "overflowX": false,
+      "playerCovered": []
+    },
+    {
+      "viewport": "390x844",
+      "corner": "SE",
+      "hasCanvas": true,
+      "overflowX": false,
+      "playerCovered": []
+    },
+    {
+      "viewport": "1440x1000",
+      "corner": "NW",
+      "hasCanvas": true,
+      "overflowX": false,
+      "playerCovered": []
+    },
+    {
+      "viewport": "1440x1000",
+      "corner": "NE",
+      "hasCanvas": true,
+      "overflowX": false,
+      "playerCovered": []
+    },
+    {
+      "viewport": "1440x1000",
+      "corner": "SW",
+      "hasCanvas": true,
+      "overflowX": false,
+      "playerCovered": []
+    },
+    {
+      "viewport": "1440x1000",
+      "corner": "SE",
+      "hasCanvas": true,
+      "overflowX": false,
+      "playerCovered": []
+    }
+  ],
+  "resizeCheck": {
+    "overflowX": false,
+    "width": 844,
+    "height": 390,
+    "aimPoint": null
+  },
+  "viewportChecks": [
+    {
+      "label": "p6-menu-390-vi",
+      "screen": "menu",
+      "lang": "vi",
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "shellClientWidth": 390,
+      "shellScrollWidth": 390,
+      "overflowX": false,
+      "controlCount": 9,
+      "minW": 60.4,
+      "minH": 44,
+      "smallTargets": []
+    },
+    {
+      "label": "p6-settings-320-vi",
+      "screen": "settings",
+      "lang": "vi",
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "shellClientWidth": 320,
+      "shellScrollWidth": 320,
+      "overflowX": false,
+      "controlCount": 26,
+      "minW": 44,
+      "minH": 44,
+      "smallTargets": []
+    },
+    {
+      "label": "p6-settings-390-vi",
+      "screen": "settings",
+      "lang": "vi",
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "shellClientWidth": 390,
+      "shellScrollWidth": 390,
+      "overflowX": false,
+      "controlCount": 26,
+      "minW": 44,
+      "minH": 44,
+      "smallTargets": []
+    },
+    {
+      "label": "p6-settings-844-vi",
+      "screen": "settings",
+      "lang": "vi",
+      "clientWidth": 844,
+      "scrollWidth": 844,
+      "shellClientWidth": 844,
+      "shellScrollWidth": 844,
+      "overflowX": false,
+      "controlCount": 26,
+      "minW": 44,
+      "minH": 44,
+      "smallTargets": []
+    },
+    {
+      "label": "p6-settings-768-vi",
+      "screen": "settings",
+      "lang": "vi",
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "shellClientWidth": 768,
+      "shellScrollWidth": 768,
+      "overflowX": false,
+      "controlCount": 26,
+      "minW": 44,
+      "minH": 44,
+      "smallTargets": []
+    },
+    {
+      "label": "p6-settings-1440-vi",
+      "screen": "settings",
+      "lang": "vi",
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "shellClientWidth": 1440,
+      "shellScrollWidth": 1440,
+      "overflowX": false,
+      "controlCount": 26,
+      "minW": 44,
+      "minH": 44,
+      "smallTargets": []
+    },
+    {
+      "label": "p6-settings-1920-vi",
+      "screen": "settings",
+      "lang": "vi",
+      "clientWidth": 1920,
+      "scrollWidth": 1920,
+      "shellClientWidth": 1920,
+      "shellScrollWidth": 1920,
+      "overflowX": false,
+      "controlCount": 26,
+      "minW": 44,
+      "minH": 44,
+      "smallTargets": []
+    },
+    {
+      "label": "p6-settings-1440-en-check",
+      "screen": "menu",
+      "lang": "vi",
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "shellClientWidth": 1440,
+      "shellScrollWidth": 1440,
+      "overflowX": false,
+      "controlCount": 9,
+      "minW": 65.7,
+      "minH": 44,
+      "smallTargets": []
+    },
+    {
+      "label": "p6-tree-320-vi",
+      "screen": "confirmNode",
+      "lang": "vi",
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "shellClientWidth": 320,
+      "shellScrollWidth": 320,
+      "overflowX": false,
+      "controlCount": 26,
+      "minW": 62.9,
+      "minH": 44,
+      "smallTargets": []
+    },
+    {
+      "label": "p6-tree-390-vi",
+      "screen": "confirmNode",
+      "lang": "vi",
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "shellClientWidth": 390,
+      "shellScrollWidth": 390,
+      "overflowX": false,
+      "controlCount": 24,
+      "minW": 67,
+      "minH": 44,
+      "smallTargets": []
+    },
+    {
+      "label": "p6-tree-844-vi",
+      "screen": "confirmNode",
+      "lang": "vi",
+      "clientWidth": 844,
+      "scrollWidth": 844,
+      "shellClientWidth": 844,
+      "shellScrollWidth": 844,
+      "overflowX": false,
+      "controlCount": 24,
+      "minW": 67,
+      "minH": 44,
+      "smallTargets": []
+    },
+    {
+      "label": "p6-tree-768-vi",
+      "screen": "confirmNode",
+      "lang": "vi",
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "shellClientWidth": 768,
+      "shellScrollWidth": 768,
+      "overflowX": false,
+      "controlCount": 24,
+      "minW": 67,
+      "minH": 44,
+      "smallTargets": []
+    },
+    {
+      "label": "p6-tree-1440-vi",
+      "screen": "confirmNode",
+      "lang": "vi",
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "shellClientWidth": 1440,
+      "shellScrollWidth": 1440,
+      "overflowX": false,
+      "controlCount": 24,
+      "minW": 67,
+      "minH": 44,
+      "smallTargets": []
+    },
+    {
+      "label": "p6-tree-1920-vi",
+      "screen": "confirmNode",
+      "lang": "vi",
+      "clientWidth": 1920,
+      "scrollWidth": 1920,
+      "shellClientWidth": 1920,
+      "shellScrollWidth": 1920,
+      "overflowX": false,
+      "controlCount": 24,
+      "minW": 67,
+      "minH": 44,
+      "smallTargets": []
+    },
+    {
+      "label": "p6-combat-tut-320",
+      "screen": "combat-tutorial-1",
+      "lang": "vi",
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "shellClientWidth": 0,
+      "shellScrollWidth": 0,
+      "overflowX": false,
+      "controlCount": 9,
+      "minW": 44,
+      "minH": 44,
+      "smallTargets": []
+    },
+    {
+      "label": "p6-combat-tut-390",
+      "screen": "combat-tutorial-1",
+      "lang": "vi",
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "shellClientWidth": 0,
+      "shellScrollWidth": 0,
+      "overflowX": false,
+      "controlCount": 9,
+      "minW": 44,
+      "minH": 44,
+      "smallTargets": []
+    },
+    {
+      "label": "p6-combat-tut-844",
+      "screen": "combat-tutorial-1",
+      "lang": "vi",
+      "clientWidth": 844,
+      "scrollWidth": 844,
+      "shellClientWidth": 0,
+      "shellScrollWidth": 0,
+      "overflowX": false,
+      "controlCount": 9,
+      "minW": 44,
+      "minH": 44,
+      "smallTargets": []
+    },
+    {
+      "label": "p6-combat-tut-768",
+      "screen": "combat-tutorial-1",
+      "lang": "vi",
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "shellClientWidth": 0,
+      "shellScrollWidth": 0,
+      "overflowX": false,
+      "controlCount": 9,
+      "minW": 44,
+      "minH": 44,
+      "smallTargets": []
+    },
+    {
+      "label": "p6-combat-tut-1440",
+      "screen": "combat-tutorial-1",
+      "lang": "vi",
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "shellClientWidth": 0,
+      "shellScrollWidth": 0,
+      "overflowX": false,
+      "controlCount": 9,
+      "minW": 44,
+      "minH": 44,
+      "smallTargets": []
+    },
+    {
+      "label": "p6-combat-tut-1920",
+      "screen": "combat-tutorial-1",
+      "lang": "vi",
+      "clientWidth": 1920,
+      "scrollWidth": 1920,
+      "shellClientWidth": 0,
+      "shellScrollWidth": 0,
+      "overflowX": false,
+      "controlCount": 9,
+      "minW": 44,
+      "minH": 44,
+      "smallTargets": []
+    },
+    {
+      "label": "p6-pause-390-vi",
+      "screen": "pause",
+      "lang": "vi",
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "shellClientWidth": 0,
+      "shellScrollWidth": 0,
+      "overflowX": false,
+      "controlCount": 14,
+      "minW": 44,
+      "minH": 44,
+      "smallTargets": []
+    },
+    {
+      "label": "p6-pause-1440-vi",
+      "screen": "pause",
+      "lang": "vi",
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "shellClientWidth": 0,
+      "shellScrollWidth": 0,
+      "overflowX": false,
+      "controlCount": 14,
+      "minW": 44,
+      "minH": 44,
+      "smallTargets": []
+    }
+  ],
+  "regressions": {
+    "dungeonP1": {
+      "href": "http://127.0.0.1:4175/a-new-game/?playtest=dungeon-p1&lang=vi",
+      "hasCanvas": true,
+      "p5Debug": false,
+      "p6Debug": false,
+      "screen": null,
+      "expectedDebug": false,
+      "status": "PASS"
+    },
+    "dungeonP2": {
+      "href": "http://127.0.0.1:4175/a-new-game/?playtest=dungeon-p2&lang=vi",
+      "hasCanvas": true,
+      "p5Debug": false,
+      "p6Debug": false,
+      "screen": null,
+      "expectedDebug": false,
+      "status": "PASS"
+    },
+    "dungeonP3": {
+      "href": "http://127.0.0.1:4175/a-new-game/?playtest=dungeon-p3&lang=vi",
+      "hasCanvas": true,
+      "p5Debug": false,
+      "p6Debug": false,
+      "screen": null,
+      "expectedDebug": false,
+      "status": "PASS"
+    },
+    "dungeonP4Regent": {
+      "href": "http://127.0.0.1:4175/a-new-game/?playtest=dungeon-p4&profile=regent&lang=vi",
+      "hasCanvas": true,
+      "p5Debug": false,
+      "p6Debug": false,
+      "screen": null,
+      "expectedDebug": false,
+      "status": "PASS"
+    },
+    "dungeonP5": {
+      "href": "http://127.0.0.1:4175/a-new-game/?playtest=dungeon-p5&lang=vi",
+      "hasCanvas": true,
+      "p5Debug": true,
+      "p6Debug": true,
+      "screen": "inNode",
+      "expectedDebug": true,
+      "status": "PASS"
+    },
+    "arenaDefault": {
+      "href": "http://127.0.0.1:4175/a-new-game/",
+      "hasCanvas": true,
+      "p5Debug": false,
+      "p6Debug": false,
+      "screen": null,
+      "expectedDebug": false,
+      "status": "PASS"
+    },
+    "defaultRootDrP6": {
+      "href": "http://127.0.0.1:4175/a-new-game/",
+      "hasP6Debug": true,
+      "experienceP6": true,
+      "screenState": "menu",
+      "status": "PASS"
+    },
+    "arenaLegacyParam": {
+      "href": "http://127.0.0.1:4175/a-new-game/?playtest=arena",
+      "hasCanvas": true,
+      "p5Debug": false,
+      "p6Debug": false,
+      "status": "PASS"
+    }
+  }
+}

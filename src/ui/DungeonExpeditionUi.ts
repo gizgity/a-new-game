@@ -16,12 +16,14 @@ import {
   formatModifierValue,
   isExpeditionModifierId,
 } from '../game/dungeon/expeditionModifiers.js';
+import type { DungeonTutorialSnapshot } from '../game/dungeon/dungeonTutorial.js';
 import {
   DUNGEON_PROFILE_CORRUPT_KEY,
   DUNGEON_PROFILE_KEY,
   pointsForAscension,
   type AscensionLevel,
   type DungeonProfileV1,
+  type DungeonSettings,
   type ExpeditionEntrySnapshot,
   type ExpeditionRunRecord,
 } from '../game/dungeon/expeditionProfile.js';
@@ -32,6 +34,7 @@ import {
   type ExpeditionNode,
 } from '../game/dungeon/expeditionTree.js';
 import { getLocale, setLocale, t, tf, type Locale, type TranslationKey } from '../i18n.js';
+import { renderDungeonSettings, renderDungeonTutorialBanner } from './DungeonSettingsView.js';
 
 export type ExpeditionUiSubview = 'menu' | 'unlock' | 'tree' | 'summary';
 
@@ -41,7 +44,13 @@ export interface DungeonExpeditionUiOptions {
   onEnterNode?: (entry: ExpeditionEntrySnapshot) => void;
   onOpenBuildEditor?: () => void;
   onLocaleChange?: (locale: Locale) => void;
+  onSettingsChange?: (settings: DungeonSettings) => void;
+  onReplayTutorial?: () => void;
+  onSkipTutorial?: () => void;
+  getTutorialSnapshot?: () => DungeonTutorialSnapshot | null;
+  isTouchContext?: () => boolean;
   onResumePendingBossReward?: () => void;
+  onStartRun?: () => void;
 }
 
 const BOSS_NAME_KEYS: Record<BossProfileId, TranslationKey> = {
@@ -176,12 +185,20 @@ export class DungeonExpeditionUi {
   private readonly onEnterNode?: (entry: ExpeditionEntrySnapshot) => void;
   private readonly onOpenBuildEditor?: () => void;
   private readonly onLocaleChange?: (locale: Locale) => void;
+  private readonly onSettingsChange?: (settings: DungeonSettings) => void;
+  private readonly onReplayTutorial?: () => void;
+  private readonly onSkipTutorial?: () => void;
+  private readonly getTutorialSnapshot?: () => DungeonTutorialSnapshot | null;
+  private readonly isTouchContext?: () => boolean;
   private readonly onResumePendingBossReward?: () => void;
+  private readonly onStartRun?: () => void;
 
   private readonly shell: HTMLElement;
   private subview: ExpeditionUiSubview = 'menu';
   private selectedAscension: AscensionLevel = 0;
   private previewedNodeId: string | null = null;
+  private settingsOpen = false;
+  private tutorialResetFeedback = false;
   private edgeFrameId: number | null = null;
   private treeCanvas: HTMLElement | null = null;
   private treeSvg: SVGSVGElement | null = null;
@@ -203,6 +220,13 @@ export class DungeonExpeditionUi {
     event.stopPropagation();
     if (event.key !== 'Escape') return;
     if (this.controller.getStatus() === 'corrupt' || this.controller.hasPendingCommit()) return;
+    if (this.settingsOpen) {
+      event.preventDefault();
+      this.settingsOpen = false;
+      this.tutorialResetFeedback = false;
+      this.render();
+      return;
+    }
     if (this.subview === 'tree' && this.previewedNodeId !== null) {
       event.preventDefault();
       this.previewedNodeId = null;
@@ -221,7 +245,13 @@ export class DungeonExpeditionUi {
     this.onEnterNode = options.onEnterNode;
     this.onOpenBuildEditor = options.onOpenBuildEditor;
     this.onLocaleChange = options.onLocaleChange;
+    this.onSettingsChange = options.onSettingsChange;
+    this.onReplayTutorial = options.onReplayTutorial;
+    this.onSkipTutorial = options.onSkipTutorial;
+    this.getTutorialSnapshot = options.getTutorialSnapshot;
+    this.isTouchContext = options.isTouchContext;
     this.onResumePendingBossReward = options.onResumePendingBossReward;
+    this.onStartRun = options.onStartRun;
 
     this.shell = el('div', options.container, 'p5-shell');
     this.shell.dataset.p5Ui = 'true';
@@ -269,9 +299,21 @@ export class DungeonExpeditionUi {
     return !this.shell.hidden;
   }
 
+  isOverlayBlocked(): boolean {
+    return (
+      this.settingsOpen ||
+      this.controller.hasPendingCommit() ||
+      this.controller.getStatus() === 'corrupt'
+    );
+  }
+
   setSubview(view: ExpeditionUiSubview): void {
     this.subview = view;
     if (view !== 'tree') this.previewedNodeId = null;
+    if (view !== 'menu') {
+      this.settingsOpen = false;
+      this.tutorialResetFeedback = false;
+    }
     this.render();
   }
 
@@ -343,18 +385,24 @@ export class DungeonExpeditionUi {
     }
 
     if (effectiveView === 'unlock') {
+      this.settingsOpen = false;
       this.shell.dataset.p5Screen = 'unlock';
       this.renderUnlockCatalog(profile);
     } else if (effectiveView === 'tree' && activeRun) {
+      this.settingsOpen = false;
       this.shell.dataset.p5Screen = this.previewedNodeId ? 'confirmNode' : activeRun.phase;
       this.renderTreeView(profile, activeRun);
       this.scheduleDrawEdges();
     } else if (effectiveView === 'summary' && activeRun) {
+      this.settingsOpen = false;
       this.shell.dataset.p5Screen = activeRun.phase;
       this.renderSummaryView(profile, activeRun);
     } else {
-      this.shell.dataset.p5Screen = 'menu';
+      this.shell.dataset.p5Screen = this.settingsOpen ? 'settings' : 'menu';
       this.renderMenuView(profile);
+      if (this.settingsOpen) {
+        this.renderSettingsModal(profile);
+      }
     }
 
     if (this.controller.hasPendingCommit()) {
@@ -459,19 +507,7 @@ export class DungeonExpeditionUi {
 
     const actionBox = el('div', grid, 'p5-panel-box');
     el('p', actionBox, 'p5-sec-title', t('p5SettingsTitle'));
-    const settings = profile.settings;
-    el(
-      'p',
-      actionBox,
-      'p5-sub',
-      tf('p5SettingsSummary', {
-        auto: settings.autoMain ? t('p5On') : t('p5Off'),
-        master: Math.round(settings.masterVolume * 100),
-        music: Math.round(settings.musicVolume * 100),
-        sfx: Math.round(settings.sfxVolume * 100),
-        shake: settings.reduceCameraShake ? t('p5On') : t('p5Off'),
-      }),
-    );
+    el('p', actionBox, 'p5-sub', t('p6SettingsSubtitle'));
 
     const btnRow = el('div', actionBox, 'p5-btn-row single');
     const startBtn = btn(
@@ -482,6 +518,7 @@ export class DungeonExpeditionUi {
         if (res.ok) {
           this.previewedNodeId = null;
           this.subview = 'tree';
+          this.onStartRun?.();
         }
         this.render();
       },
@@ -504,6 +541,18 @@ export class DungeonExpeditionUi {
     );
     unlockBtn.dataset.p5Action = 'open-unlocks';
 
+    const settingsBtn = btn(
+      btnRow,
+      t('p6SettingsTitle'),
+      () => {
+        this.settingsOpen = true;
+        this.tutorialResetFeedback = false;
+        this.render();
+      },
+      'p5-btn',
+    );
+    settingsBtn.dataset.p5Action = 'open-settings';
+
     const langBtn = btn(
       btnRow,
       t('p5LangToggle'),
@@ -514,12 +563,55 @@ export class DungeonExpeditionUi {
         if (res.ok) {
           setLocale(nextLocale);
           this.onLocaleChange?.(nextLocale);
+          this.onSettingsChange?.(res.profile.settings);
         }
         this.render();
       },
       'p5-btn ghost',
     );
     langBtn.dataset.p5Action = 'toggle-locale';
+  }
+
+  private renderSettingsModal(profile: DungeonProfileV1): void {
+    const backdrop = el('div', this.shell, 'p5-dialog-backdrop');
+    backdrop.dataset.inputBlock = '';
+    backdrop.dataset.p6SettingsModal = 'menu';
+    const dialog = el('section', backdrop, 'p5-sheet p6-settings-sheet');
+    dialog.setAttribute('role', 'dialog');
+    dialog.setAttribute('aria-modal', 'true');
+    dialog.setAttribute('aria-labelledby', 'p6-settings-title');
+
+    renderDungeonSettings({
+      container: dialog,
+      settings: profile.settings,
+      context: 'menu',
+      replayFeedback: this.tutorialResetFeedback,
+      onUpdate: partial => {
+        const res = this.controller.updateSettings(partial);
+        if (res.ok) {
+          if (partial.locale) {
+            setLocale(res.profile.settings.locale);
+            this.onLocaleChange?.(res.profile.settings.locale);
+          }
+          this.onSettingsChange?.(res.profile.settings);
+        }
+        this.render();
+      },
+      onReplayTutorial: () => {
+        const res = this.controller.updateSettings({ tutorialDismissed: false });
+        if (res.ok) {
+          this.tutorialResetFeedback = true;
+          this.onReplayTutorial?.();
+          this.onSettingsChange?.(res.profile.settings);
+        }
+        this.render();
+      },
+      onClose: () => {
+        this.settingsOpen = false;
+        this.tutorialResetFeedback = false;
+        this.render();
+      },
+    });
   }
 
   private renderUnlockCatalog(profile: DungeonProfileV1): void {
@@ -660,6 +752,24 @@ export class DungeonExpeditionUi {
       !reachableSet.has(this.previewedNodeId)
     ) {
       this.previewedNodeId = null;
+    }
+
+    if (run.phase === 'postBossTree' && !this.settingsOpen && !this.controller.hasPendingCommit()) {
+      const tut = this.getTutorialSnapshot?.();
+      if (tut && !tut.dismissed && !tut.group3Done) {
+        const bannerSlot = el('div', sheet, 'tut-banner-slot is-tree');
+        bannerSlot.dataset.inputBlock = '';
+        renderDungeonTutorialBanner({
+          container: bannerSlot,
+          step: 'flask_draft_tree',
+          snapshot: tut,
+          touch: this.isTouchContext?.() ?? false,
+          onSkip: () => {
+            this.onSkipTutorial?.();
+            this.render();
+          },
+        });
+      }
     }
 
     const workspace = el(
@@ -987,6 +1097,7 @@ export class DungeonExpeditionUi {
           if (started.ok) {
             this.previewedNodeId = null;
             this.subview = 'tree';
+            this.onStartRun?.();
           }
         }
         this.render();

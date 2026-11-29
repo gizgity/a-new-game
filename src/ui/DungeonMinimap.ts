@@ -14,6 +14,16 @@ export class DungeonMinimap {
   private readonly gate = document.createElementNS(ns, 'image');
   private token = '';
   private count = -1;
+  private lastEntryKnown: boolean | null = null;
+  private lastBossDiscovered: boolean | null = null;
+  private lastGate = '';
+  private lastPlayerTransform = '';
+  private lastPlayerX = NaN;
+  private lastPlayerY = NaN;
+  private lastPlayerAngle = NaN;
+  private lastTitle = '';
+  private lastPlayerAria = '';
+  private lastEntryAria = '';
   constructor(host: HTMLElement, private readonly legend: HTMLElement, private readonly assetUrl: (path: string) => string) {
     this.svg.setAttribute('viewBox', '0 0 112 112');
     this.svg.setAttribute('role', 'img');
@@ -37,8 +47,9 @@ export class DungeonMinimap {
   update(s: WorldSession, p: Point, angle: number, reloaded = false) {
     const { layout, grid } = s.definition, scale = Math.min(96 / layout.width, 96 / layout.height);
     const ox = 8 + (96 - layout.width * scale) / 2, oy = 8 + (96 - layout.height * scale) / 2;
-    const point = (p: Point) => 'translate(' + (ox + p.x * scale) + ' ' + (oy + p.y * scale) + ')';
-    if (this.token !== s.token || this.count !== s.knownCount) {
+    const point = (pt: Point) => 'translate(' + (ox + pt.x * scale) + ' ' + (oy + pt.y * scale) + ')';
+    const tokenChanged = this.token !== s.token;
+    if (tokenChanged || this.count !== s.knownCount) {
       this.token = s.token; this.count = s.knownCount;
       // Merge contiguous revealed cells in each row for a compact path. No unknown topology in the DOM.
       const segments: string[] = [];
@@ -51,22 +62,70 @@ export class DungeonMinimap {
         segments.push('M' + x + ' ' + y + 'h' + width + 'v' + CELL + 'h-' + width + 'z');
       }
       this.terrain.setAttribute('d', segments.join('')); this.terrain.setAttribute('transform', 'translate(' + ox + ' ' + oy + ') scale(' + scale + ')');
+      if (tokenChanged) {
+        this.lastEntryKnown = null;
+        this.lastBossDiscovered = null;
+        this.lastGate = '';
+        this.lastPlayerTransform = '';
+      }
     }
     const entryId = Math.floor(layout.entry.y / CELL) * grid.width + Math.floor(layout.entry.x / CELL);
-    if (s.isKnown(entryId)) { this.entry.setAttribute('transform', point(layout.entry)); if (!this.entry.parentNode) this.svg.insertBefore(this.entry, this.player.parentNode ? this.player : null); }
-    else this.entry.remove();
-    if (s.bossDiscovered) {
-      this.gate.setAttribute('href', this.assetUrl(glyphBase + s.gate + '.svg')); this.gate.setAttribute('transform', point(layout.gate));
-      if (!this.gate.parentNode) this.svg.insertBefore(this.gate, this.player.parentNode ? this.player : null);
-    } else this.gate.remove();
-    this.player.setAttribute('transform', point(p) + ' rotate(' + angle * 180 / Math.PI + ')');
+    const entryKnown = s.isKnown(entryId);
+    if (entryKnown !== this.lastEntryKnown) {
+      this.lastEntryKnown = entryKnown;
+      if (entryKnown) {
+        this.entry.setAttribute('transform', point(layout.entry));
+        if (!this.entry.parentNode) this.svg.insertBefore(this.entry, this.player.parentNode ? this.player : null);
+      } else {
+        this.entry.remove();
+      }
+    }
+    if (s.bossDiscovered !== this.lastBossDiscovered || (s.bossDiscovered && s.gate !== this.lastGate)) {
+      this.lastBossDiscovered = s.bossDiscovered;
+      this.lastGate = s.gate;
+      if (s.bossDiscovered) {
+        this.gate.setAttribute('href', this.assetUrl(glyphBase + s.gate + '.svg'));
+        this.gate.setAttribute('transform', point(layout.gate));
+        if (!this.gate.parentNode) this.svg.insertBefore(this.gate, this.player.parentNode ? this.player : null);
+      } else {
+        this.gate.remove();
+      }
+    }
+    const moved =
+      Number.isNaN(this.lastPlayerX) ||
+      Math.abs(p.x - this.lastPlayerX) > 0.5 ||
+      Math.abs(p.y - this.lastPlayerY) > 0.5 ||
+      Math.abs(angle - this.lastPlayerAngle) > 0.01;
+    if (moved) {
+      this.lastPlayerX = p.x;
+      this.lastPlayerY = p.y;
+      this.lastPlayerAngle = angle;
+      const transform = point(p) + ' rotate(' + angle * 180 / Math.PI + ')';
+      if (this.lastPlayerTransform !== transform) {
+        this.lastPlayerTransform = transform;
+        this.player.setAttribute('transform', transform);
+      }
+    }
     if (!this.player.parentNode) this.svg.append(this.player);
     const key: TranslationKey = !s.playing ? 'mapPaused' : reloaded ? 'mapReload' : s.bossDiscovered ? gateLabel[s.gate] :
       s.eligible ? 'mapEligibleUndiscovered' : s.knownCount ? 'mapPartial' : 'mapUnexplored';
     const label = t(key);
     if (this.legend.textContent !== label) this.legend.textContent = label;
-    this.title.textContent = t('dungeonMap') + ' · ' + label;
-    this.player.setAttribute('aria-label', t('mapPlayer')); this.entry.setAttribute('aria-label', t('mapEntry'));
+    const title = t('dungeonMap') + ' · ' + label;
+    if (this.lastTitle !== title) {
+      this.lastTitle = title;
+      this.title.textContent = title;
+    }
+    const playerAria = t('mapPlayer');
+    if (this.lastPlayerAria !== playerAria) {
+      this.lastPlayerAria = playerAria;
+      this.player.setAttribute('aria-label', playerAria);
+    }
+    const entryAria = t('mapEntry');
+    if (this.lastEntryAria !== entryAria) {
+      this.lastEntryAria = entryAria;
+      this.entry.setAttribute('aria-label', entryAria);
+    }
   }
   destroy() { this.svg.remove(); this.legend.textContent = ''; }
 }

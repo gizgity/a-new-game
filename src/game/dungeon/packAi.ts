@@ -12,9 +12,14 @@ import type { WorldQueries, Zone } from './queries.js';
 
 type Phase = 'dormant' | 'chase' | 'wait' | 'windup' | 'recovery' | 'return' | 'dead';
 type Request = { key: PackWindup['key']; since: number };
+type GuardEntry = { direction: Point; halfAngle: number; reduction: number };
+type DefenseCache = { scale?: number; guards: GuardEntry[]; reduction: number };
+type EscortDefenseCache = { scale?: number; guards: DungeonDefense['guards']; reduction: number };
 type Brain = {
   phase: Phase; facing: Point; lastInteraction: number; request: Request | null; windup: PackWindup | null;
   recoveryUntil: number; roleReady: number; affixReady: number;
+  guardDefense?: DefenseCache; escortDefense?: EscortDefenseCache;
+  bulwarkGuard?: GuardEntry; directionalGuard?: GuardEntry;
 };
 type Pack = {
   actors: DungeonPackActor[]; leader: DungeonPackActor; affix?: PackActiveAffix;
@@ -30,30 +35,10 @@ type Bid = { item: Candidate; offer: NonNullable<PackAttackOffers['role']>; sinc
 
 const wakeable = (phase: Phase) => phase === 'dormant' || phase === 'return';
 const live = (actor: DungeonPackActor) => actor.hp > 0;
-
-// Sample live neighbours before any actor updates its position.
-function neighbourhood(actors: ReadonlyMap<number, DungeonPackActor>) {
-  const size = AI.relay, cells = new Map<string, DungeonPackActor[]>();
-  const cell = (coordinate: number) => Math.floor(coordinate / size);
-  const key = (x: number, y: number) => `${x},${y}`;
-  for (const actor of actors.values()) {
-    if (!live(actor)) continue;
-    const id = key(cell(actor.point.x), cell(actor.point.y));
-    const bucket = cells.get(id);
-    if (bucket) bucket.push(actor);
-    else cells.set(id, [actor]);
-  }
-  return (point: Point, range: number) => {
-    const neighbours: DungeonPackActor[] = [];
-    for (let y = cell(point.y - range); y <= cell(point.y + range); y++) {
-      for (let x = cell(point.x - range); x <= cell(point.x + range); x++) {
-        const bucket = cells.get(key(x, y));
-        if (bucket) neighbours.push(...bucket);
-      }
-    }
-    return neighbours;
-  };
-}
+const cellCoord = (coordinate: number) => Math.floor(coordinate / AI.relay);
+const cellKey = (cx: number, cy: number) => ((cx & 0xffff) << 16) | (cy & 0xffff);
+const orderBids = (a: Bid, b: Bid) => a.since - b.since || a.item.actor.id - b.item.actor.id;
+const orderWindups = (a: PackWindup, b: PackWindup) => a.attackId - b.attackId;
 
 export class DungeonPackAI {
   private readonly brains = new Map<number, Brain>();
@@ -61,6 +46,23 @@ export class DungeonPackAI {
   private readonly rallyLeaders: DungeonPackActor[] = [];
   private readonly nav = new PackNavigation();
   private readonly playerHits = new Set<number>();
+  private readonly gridCells = new Map<number, DungeonPackActor[]>();
+  private readonly usedBuckets: DungeonPackActor[][] = [];
+  private readonly bucketPool: DungeonPackActor[][] = [];
+  private readonly neighboursScratch: DungeonPackActor[] = [];
+  private readonly movedActors: DungeonPackActor[] = [];
+  private readonly movedStates: Brain[] = [];
+  private readonly movedPoints: Point[] = [];
+  private readonly contenderActors: DungeonPackActor[] = [];
+  private readonly contenderStates: Brain[] = [];
+  private readonly candidatesScratch: Candidate[] = [];
+  private readonly candidatePool: Candidate[] = [];
+  private readonly specialScratch: Bid[] = [];
+  private readonly rolesScratch: Bid[] = [];
+  private readonly bidPool: Bid[] = [];
+  private readonly directScratch: DungeonPackActor[] = [];
+  private readonly sleepingPacksScratch = new Set<string>();
+  private readonly occupiedScratch: Record<PackAttackSlot, number> = { melee: 0, ranged: 0, special: 0 };
   private readonly separationRange: number;
   private tick: number | null = null;
   private dungeonActive = false;
@@ -104,6 +106,26 @@ export class DungeonPackAI {
     return targets;
   }
 
+  aggroSummary(): { aggroCount: number; blueLeaderAggro: boolean; amberLeaderAggro: boolean } {
+    if (!this.dungeonActive) return { aggroCount: 0, blueLeaderAggro: false, amberLeaderAggro: false };
+    let aggroCount = 0;
+    let blueLeaderAggro = false;
+    let amberLeaderAggro = false;
+    for (const pack of this.packs.values()) {
+      for (const actor of pack.actors) {
+        if (!live(actor)) continue;
+        const brain = this.brains.get(actor.id);
+        if (!brain || wakeable(brain.phase) || brain.phase === 'dead') continue;
+        aggroCount++;
+        if (actor.leader) {
+          if (actor.rarity === 'blue') blueLeaderAggro = true;
+          else if (actor.rarity === 'amber') amberLeaderAggro = true;
+        }
+      }
+    }
+    return { aggroCount, blueLeaderAggro, amberLeaderAggro };
+  }
+
   defenseFor(actor: DungeonPackActor, tick: number): DungeonDefense | undefined {
     const state = this.brains.get(actor.id)!;
     const pack = this.packs.get(actor.packId)!;
@@ -111,15 +133,49 @@ export class DungeonPackAI {
     const bulwark = actor.role === 'bulwark' && !state.windup && tick >= state.recoveryUntil;
     const directional = actor.leader && pack.directionalGuard && tick % GUARD.directional.cycle < GUARD.directional.activeTicks;
     if (!bulwark && !directional && !escort) return actor.defense;
-    const guards = [...(actor.defense?.guards ?? [])];
+    const baseGuards = actor.defense?.guards;
+    const reduction = Math.max(actor.defense?.reduction ?? 0, escort ? GUARD.escort : 0);
+    if (!bulwark && !directional) {
+      let cache = state.escortDefense;
+      if (!cache) {
+        cache = state.escortDefense = { scale: actor.defense?.scale, guards: baseGuards, reduction };
+      } else {
+        cache.scale = actor.defense?.scale;
+        cache.guards = baseGuards;
+        cache.reduction = reduction;
+      }
+      return cache;
+    }
+    let cache = state.guardDefense;
+    if (!cache) {
+      cache = state.guardDefense = { scale: actor.defense?.scale, guards: [], reduction };
+    } else {
+      cache.scale = actor.defense?.scale;
+      cache.guards.length = 0;
+      cache.reduction = reduction;
+    }
+    if (baseGuards) {
+      for (let i = 0; i < baseGuards.length; i++) cache.guards.push(baseGuards[i]);
+    }
     if (bulwark) {
-      guards.push({ direction: state.facing, ...GUARD.bulwark });
+      let guard = state.bulwarkGuard;
+      if (!guard) {
+        guard = state.bulwarkGuard = { direction: state.facing, halfAngle: GUARD.bulwark.halfAngle, reduction: GUARD.bulwark.reduction };
+      } else {
+        guard.direction = state.facing;
+      }
+      cache.guards.push(guard);
     }
     if (directional) {
-      const { halfAngle, reduction } = GUARD.directional;
-      guards.push({ direction: state.facing, halfAngle, reduction });
+      let guard = state.directionalGuard;
+      if (!guard) {
+        guard = state.directionalGuard = { direction: state.facing, halfAngle: GUARD.directional.halfAngle, reduction: GUARD.directional.reduction };
+      } else {
+        guard.direction = state.facing;
+      }
+      cache.guards.push(guard);
     }
-    return { scale: actor.defense?.scale, guards, reduction: Math.max(actor.defense?.reduction ?? 0, escort ? GUARD.escort : 0) };
+    return cache;
   }
 
   cancelDeadWindups() {
@@ -179,6 +235,45 @@ export class DungeonPackAI {
     return cancelled;
   }
 
+  private buildGrid() {
+    for (let i = 0; i < this.usedBuckets.length; i++) {
+      const bucket = this.usedBuckets[i];
+      bucket.length = 0;
+      this.bucketPool.push(bucket);
+    }
+    this.usedBuckets.length = 0;
+    this.gridCells.clear();
+    for (const actor of this.encounter.actors.values()) {
+      if (!live(actor)) continue;
+      const id = cellKey(cellCoord(actor.point.x), cellCoord(actor.point.y));
+      let bucket = this.gridCells.get(id);
+      if (!bucket) {
+        bucket = this.bucketPool.pop() ?? [];
+        this.gridCells.set(id, bucket);
+        this.usedBuckets.push(bucket);
+      }
+      bucket.push(actor);
+    }
+  }
+
+  private queryNearby(point: Point, range: number): readonly DungeonPackActor[] {
+    const out = this.neighboursScratch;
+    out.length = 0;
+    const minY = cellCoord(point.y - range);
+    const maxY = cellCoord(point.y + range);
+    const minX = cellCoord(point.x - range);
+    const maxX = cellCoord(point.x + range);
+    for (let y = minY; y <= maxY; y++) {
+      for (let x = minX; x <= maxX; x++) {
+        const bucket = this.gridCells.get(cellKey(x, y));
+        if (bucket) {
+          for (let i = 0; i < bucket.length; i++) out.push(bucket[i]);
+        }
+      }
+    }
+    return out;
+  }
+
   step(frame: Frame) {
     const { token, tick, player } = frame;
     if (!frame.playing || token !== this.encounter.token || !Number.isSafeInteger(tick) || tick < 0 ||
@@ -194,14 +289,20 @@ export class DungeonPackAI {
     this.tick = tick;
     const cancelled = target ? [] : this.isolate(token);
     this.dungeonActive = target !== null;
-    const nearby = neighbourhood(this.encounter.actors);
-    if (target) this.alert(target, tick, nearby);
+    this.buildGrid();
+    if (target) this.alert(target, tick);
     this.playerHits.clear();
 
-    const moved: { actor: DungeonPackActor; state: Brain; point: Point }[] = [];
+    this.movedActors.length = 0;
+    this.movedStates.length = 0;
+    this.movedPoints.length = 0;
+    this.contenderActors.length = 0;
+    this.contenderStates.length = 0;
     const due: PackWindup[] = [];
-    const contenders: { actor: DungeonPackActor; state: Brain }[] = [];
-    const occupied = { melee: 0, ranged: 0, special: 0 };
+    const occupied = this.occupiedScratch;
+    occupied.melee = 0;
+    occupied.ranged = 0;
+    occupied.special = 0;
     for (const actor of this.encounter.actors.values()) {
       const state = this.brains.get(actor.id)!;
       if (!live(actor)) {
@@ -225,25 +326,64 @@ export class DungeonPackAI {
         state.request = null;
         this.nav.clear(actor.id);
       }
-      const point = this.move(actor, state, frame, target, nearby);
-      if (point !== actor.point) moved.push({ actor, state, point });
-      if (target && !wakeable(state.phase)) contenders.push({ actor, state });
+      const point = this.move(actor, state, frame, target);
+      if (point !== actor.point) {
+        this.movedActors.push(actor);
+        this.movedStates.push(state);
+        this.movedPoints.push(point);
+      }
+      if (target && !wakeable(state.phase)) {
+        this.contenderActors.push(actor);
+        this.contenderStates.push(state);
+      }
     }
-    for (const { actor, state, point } of moved) {
+    for (let i = 0; i < this.movedActors.length; i++) {
+      const actor = this.movedActors[i];
+      const state = this.movedStates[i];
+      const point = this.movedPoints[i];
       const length = distance(actor.point, point);
       if (length) state.facing = { x: (point.x - actor.point.x) / length, y: (point.y - actor.point.y) / length };
       actor.point = point;
       if (state.phase === 'return' && distance(actor.point, actor.spawn) <= AI.homeTolerance) this.sleep(actor, state);
     }
-    const started = target ? this.admit(contenders.map(({ actor, state }) => ({ actor, state, offers: attackOffers(actor,
-      target, state.facing, this.areaScale, tick >= state.roleReady,
-      tick >= state.affixReady ? this.packs.get(actor.packId)!.affix : undefined, this.queries) })), occupied, tick) : [];
-    return { started, due: due.sort((a, b) => a.attackId - b.attackId), cancelled };
+    this.movedActors.length = 0;
+    this.movedStates.length = 0;
+    this.movedPoints.length = 0;
+    let started: PackWindup[];
+    if (target) {
+      const candidates = this.candidatesScratch;
+      candidates.length = 0;
+      for (let i = 0; i < this.contenderActors.length; i++) {
+        const actor = this.contenderActors[i];
+        const state = this.contenderStates[i];
+        const offers = attackOffers(actor, target, state.facing, this.areaScale, tick >= state.roleReady,
+          tick >= state.affixReady ? this.packs.get(actor.packId)!.affix : undefined, this.queries);
+        let candidate = this.candidatePool.pop();
+        if (candidate) {
+          candidate.actor = actor;
+          candidate.state = state;
+          candidate.offers = offers;
+        } else {
+          candidate = { actor, state, offers };
+        }
+        candidates.push(candidate);
+      }
+      started = this.admit(candidates, occupied, tick);
+      for (let i = 0; i < candidates.length; i++) this.candidatePool.push(candidates[i]);
+      candidates.length = 0;
+    } else {
+      started = [];
+    }
+    this.contenderActors.length = 0;
+    this.contenderStates.length = 0;
+    return { started, due: due.length > 1 ? due.sort(orderWindups) : due, cancelled };
   }
 
-  private alert(target: Point, tick: number, nearby: ReturnType<typeof neighbourhood>) {
-    const direct: DungeonPackActor[] = [];
-    const sleepingPacks = new Set<string>();
+  private alert(target: Point, tick: number) {
+    const direct = this.directScratch;
+    const sleepingPacks = this.sleepingPacksScratch;
+    direct.length = 0;
+    sleepingPacks.clear();
     for (const [id, pack] of this.packs) {
       let source: DungeonPackActor | null = null;
       let asleep = false, active = false, wake = false;
@@ -270,14 +410,19 @@ export class DungeonPackAI {
         else sleepingPacks.add(id);
       }
     }
-    for (const source of direct) {
-      for (const other of nearby(source.point, AI.relay)) {
+    for (let i = 0; i < direct.length; i++) {
+      const source = direct[i];
+      const neighbours = this.queryNearby(source.point, AI.relay);
+      for (let j = 0; j < neighbours.length; j++) {
+        const other = neighbours[j];
         if (source.zone !== other.zone || !sleepingPacks.has(other.packId) ||
             distance(source.point, other.point) > AI.relay || !this.queries.lineOfSight(source.point, other.point, source.zone)) continue;
         this.wake(this.packs.get(other.packId)!, tick);
         sleepingPacks.delete(other.packId);
       }
     }
+    direct.length = 0;
+    sleepingPacks.clear();
   }
 
   private wake(pack: Pack, tick: number) {
@@ -295,7 +440,7 @@ export class DungeonPackAI {
     this.nav.clear(actor.id);
   }
 
-  private move(actor: DungeonPackActor, state: Brain, frame: Frame, target: Point | null, nearby: ReturnType<typeof neighbourhood>) {
+  private move(actor: DungeonPackActor, state: Brain, frame: Frame, target: Point | null) {
     const returning = state.phase === 'return';
     if (!returning && !target) return actor.point;
     if (returning && distance(actor.point, actor.spawn) <= AI.homeTolerance) {
@@ -316,32 +461,55 @@ export class DungeonPackAI {
 
     const pack = this.packs.get(actor.packId)!;
     const escort = !actor.leader && actor.rarity === 'blue' && pack.escortSpeed && live(pack.leader) && pack.leader.zone === actor.zone;
-    const rally = !escort && this.rallyLeaders.some(leader => leader !== actor && leader.zone === actor.zone && live(leader) &&
-      distance(actor.point, leader.point) <= AI.rallyRange && this.queries.lineOfSight(leader.point, actor.point, actor.zone));
+    let rally = false;
+    if (!escort) {
+      for (let i = 0; i < this.rallyLeaders.length; i++) {
+        const leader = this.rallyLeaders[i];
+        if (leader !== actor && leader.zone === actor.zone && live(leader) &&
+            distance(actor.point, leader.point) <= AI.rallyRange && this.queries.lineOfSight(leader.point, actor.point, actor.zone)) {
+          rally = true;
+          break;
+        }
+      }
+    }
     const haste = (actor.leader && pack.swift ? AI.swift : 0) + (escort ? AI.escortSpeed : rally ? AI.rally : 0);
     const slow = Math.max(0, Math.min(1, frame.slowFor?.(actor) ?? 0));
     const maxStep = actor.moveSpeed * (1 + haste) * (1 - slow) * FIXED_STEP;
-    return packMovement(actor, waypoint, maxStep, nearby(actor.point, this.separationRange), this.queries);
+    return packMovement(actor, waypoint, maxStep, this.queryNearby(actor.point, this.separationRange), this.queries);
+  }
+
+  private createBid(item: Candidate, offer: Bid['offer'], tick: number): Bid {
+    const since = item.state.request?.key === offer.key ? item.state.request.since : tick;
+    const bid = this.bidPool.pop();
+    if (bid) {
+      bid.item = item;
+      bid.offer = offer;
+      bid.since = since;
+      return bid;
+    }
+    return { item, offer, since };
+  }
+
+  private grantWindup(item: Candidate, offer: Bid['offer'], occupied: Record<PackAttackSlot, number>, tick: number, started: PackWindup[]) {
+    const { actor, state } = item;
+    occupied[offer.slot]++;
+    const windup = createPackWindup(actor, offer, this.nextCast(), tick);
+    state.windup = windup;
+    state.request = null;
+    state.phase = 'windup';
+    state.facing = windup.direction;
+    this.nav.clear(actor.id);
+    started.push(windup);
   }
 
   private admit(candidates: Candidate[], occupied: Record<PackAttackSlot, number>, tick: number) {
     const started: PackWindup[] = [];
-    const bid = (item: Candidate, offer: Bid['offer']): Bid => ({ item, offer,
-      since: item.state.request?.key === offer.key ? item.state.request.since : tick });
-    const grant = ({ item: { actor, state }, offer }: Bid) => {
-      occupied[offer.slot]++;
-      const windup = createPackWindup(actor, offer, this.nextCast(), tick);
-      state.windup = windup;
-      state.request = null;
-      state.phase = 'windup';
-      state.facing = windup.direction;
-      this.nav.clear(actor.id);
-      started.push(windup);
-    };
-    const order = (a: Bid, b: Bid) => a.since - b.since || a.item.actor.id - b.item.actor.id;
-    const special: Bid[] = [];
-    const roles: Bid[] = [];
-    for (const item of candidates) {
+    const special = this.specialScratch;
+    const roles = this.rolesScratch;
+    special.length = 0;
+    roles.length = 0;
+    for (let i = 0; i < candidates.length; i++) {
+      const item = candidates[i];
       const { affix, role } = item.offers;
       const offer = affix ?? role;
       if (!offer) {
@@ -349,28 +517,36 @@ export class DungeonPackAI {
         item.state.phase = 'chase';
         continue;
       }
-      (offer.slot === 'special' ? special : roles).push(bid(item, offer));
+      (offer.slot === 'special' ? special : roles).push(this.createBid(item, offer, tick));
     }
-    for (const entry of special.sort(order)) {
-      if (occupied.special < AI.slots.special) grant(entry);
+    if (special.length > 1) special.sort(orderBids);
+    for (let i = 0; i < special.length; i++) {
+      const entry = special[i];
+      if (occupied.special < AI.slots.special) this.grantWindup(entry.item, entry.offer, occupied, tick, started);
       else {
         const { item, offer, since } = entry;
         const role = item.offers.role;
-        if (role && role.slot !== 'special') roles.push(bid(item, role));
+        if (role && role.slot !== 'special') roles.push(this.createBid(item, role, tick));
         else {
           item.state.request = { key: offer.key, since };
           item.state.phase = 'wait';
         }
       }
+      this.bidPool.push(entry);
     }
-    for (const entry of roles.sort(order)) {
+    special.length = 0;
+    if (roles.length > 1) roles.sort(orderBids);
+    for (let i = 0; i < roles.length; i++) {
+      const entry = roles[i];
       const { item, offer, since } = entry;
-      if (occupied[offer.slot] < AI.slots[offer.slot]) grant(entry);
+      if (occupied[offer.slot] < AI.slots[offer.slot]) this.grantWindup(item, offer, occupied, tick, started);
       else {
         item.state.request = { key: offer.key, since };
         item.state.phase = 'wait';
       }
+      this.bidPool.push(entry);
     }
+    roles.length = 0;
     return started;
   }
 }

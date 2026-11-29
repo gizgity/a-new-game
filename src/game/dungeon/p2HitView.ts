@@ -23,22 +23,27 @@ const formats = {
   en: new Intl.NumberFormat('en', { maximumFractionDigits: 1 }),
 };
 const placementOffsets = [[0, 0], [0, 11], [0, -10], [-12, 10], [12, 10]] as const;
+const sortEnemyHits = (a: [number, Impact], b: [number, Impact]) => b[1].point.y - a[1].point.y || a[0] - b[0];
 
 function intersects(a: ScreenBox, b: ScreenBox) {
   return a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
 }
 
-function artBounds(sprite: Sprite, camera: WorldCamera) {
+function fillArtBounds(out: ScreenBox, sprite: Sprite, camera: WorldCamera) {
   const { frame, displayOriginX, displayOriginY, scaleX, scaleY } = sprite;
   const { x, y } = camera.worldToScreen({
     x: sprite.x + (frame.x - displayOriginX) * scaleX,
     y: (sprite.y + (frame.y - displayOriginY) * scaleY) / camera.q,
   });
-  return { x, y, width: frame.cutWidth * scaleX * camera.zoom, height: frame.cutHeight * scaleY * camera.zoom };
+  out.x = x;
+  out.y = y;
+  out.width = frame.cutWidth * scaleX * camera.zoom;
+  out.height = frame.cutHeight * scaleY * camera.zoom;
+  return out;
 }
 
-function artAnchor(sprite: Sprite, camera: WorldCamera) {
-  const box = artBounds(sprite, camera);
+function artAnchor(sprite: Sprite, camera: WorldCamera, scratch: ScreenBox) {
+  const box = fillArtBounds(scratch, sprite, camera);
   return camera.screenToWorld({ x: box.x + box.width / 2, y: box.y });
 }
 
@@ -51,11 +56,18 @@ function visible(point: Point, camera: WorldCamera) {
 export class DungeonP2HitView {
   private readonly impacts = new Map<number, Impact>();
   private readonly pending = new Map<number, Map<number, Impact>>();
+  private readonly pendingPool: Map<number, Impact>[] = [];
   private readonly labels: Label[] = [];
   private readonly numbers: NumberCue[] = [];
   private readonly overlays: Sprite[] = [];
   private readonly masks = new Map<string, string>();
   private readonly usedMasks = new Set<string>();
+  private readonly enemyHitsScratch: [number, Impact][] = [];
+  private readonly displayedScratch: ScreenBox[] = [];
+  private readonly displayedBoxPool: ScreenBox[] = [];
+  private readonly playerBoxScratch: ScreenBox = { x: 0, y: 0, width: 0, height: 0 };
+  private readonly candidateBoxScratch: ScreenBox = { x: 0, y: 0, width: 0, height: 0 };
+  private readonly anchorBoxScratch: ScreenBox = { x: 0, y: 0, width: 0, height: 0 };
   private readonly touch = matchMedia('(pointer: coarse)');
   private usedOverlays = 0;
 
@@ -65,7 +77,10 @@ export class DungeonP2HitView {
     player: boolean, camera: WorldCamera) {
     if (damage <= 0 || !player && !visible(point, camera)) return;
     let hits = this.pending.get(tick);
-    if (!hits) this.pending.set(tick, hits = new Map());
+    if (!hits) {
+      hits = this.pendingPool.pop() ?? new Map();
+      this.pending.set(tick, hits);
+    }
     const existing = hits.get(id);
     if (existing) {
       existing.damage += damage;
@@ -78,7 +93,7 @@ export class DungeonP2HitView {
   render(tick: number, playerId: number, player: Sprite, camera: WorldCamera, actorSprite: (id: number) => Sprite | undefined) {
     if (!this.impacts.size && !this.numbers.length && !this.pending.size && !this.usedOverlays) return;
     const now = tick * tickMs;
-    const playerBox = artBounds(player, camera);
+    const playerBox = fillArtBounds(this.playerBoxScratch, player, camera);
     const font = this.touch.matches || camera.rect.width < 1000 ? 17 : 21;
     const format = formats[document.documentElement.lang === 'en' ? 'en' : 'vi'];
     for (let i = this.numbers.length - 1; i >= 0; i--) {
@@ -89,15 +104,31 @@ export class DungeonP2HitView {
         this.numbers.splice(i, 1);
       }
     }
+    const enemies = this.enemyHitsScratch;
     for (const hits of this.pending.values()) {
-      const enemies = [...hits].filter(([id, hit]) => id !== playerId && visible(hit.point, camera));
-      for (const [id, hit] of hits) this.impacts.set(id, { ...hit, tick });
+      enemies.length = 0;
+      for (const entry of hits) {
+        const id = entry[0], hit = entry[1];
+        if (id !== playerId && visible(hit.point, camera)) enemies.push(entry);
+        const current = this.impacts.get(id);
+        if (current) {
+          current.tick = tick;
+          current.damage = hit.damage;
+          current.direction = hit.direction;
+          current.point = hit.point;
+          current.fatal = hit.fatal;
+        } else {
+          hit.tick = tick;
+          this.impacts.set(id, hit);
+        }
+      }
       const duration = enemies.length > 4 ? 340 : 650;
-      enemies.sort((a, b) => b[1].point.y - a[1].point.y || a[0] - b[0]);
-      for (const [id, hit] of enemies) {
+      if (enemies.length > 1) enemies.sort(sortEnemyHits);
+      for (let i = 0; i < enemies.length; i++) {
         if (this.numbers.length >= numberLimit) break;
+        const [id, hit] = enemies[i];
         const sprite = actorSprite(id);
-        const anchor = sprite ? artAnchor(sprite, camera) : { x: hit.point.x, y: hit.point.y - 42 / camera.q };
+        const anchor = sprite ? artAnchor(sprite, camera, this.anchorBoxScratch) : { x: hit.point.x, y: hit.point.y - 42 / camera.q };
         const sign = hit.damage < .1 ? '>−' : '−';
         const value = sign + format.format(Math.max(.1, hit.damage));
         const fontSize = font + 'px';
@@ -113,27 +144,57 @@ export class DungeonP2HitView {
         }
         const screen = camera.worldToScreen(anchor);
         let start = now;
-        let resting = this.numberBox(screen, text.width, text.height, camera, playerBox);
+        this.fillNumberBox(this.candidateBoxScratch, screen.x, screen.y, text.width, text.height, camera, playerBox);
+        const resting: ScreenBox = {
+          x: this.candidateBoxScratch.x,
+          y: this.candidateBoxScratch.y,
+          width: this.candidateBoxScratch.width,
+          height: this.candidateBoxScratch.height,
+        };
         for (let wave = 0; wave < 4; wave++) {
           start = now + wave * duration;
-          const free = placementOffsets.map(([x, y]) => this.numberBox(
-            { x: screen.x + x, y: screen.y - y }, text.width, text.height, camera, playerBox,
-          )).find(box => !this.numbers.some(other =>
-            start < other.start + other.duration && other.start < start + duration && intersects(box, other.resting)));
-          if (free) { resting = free; break; }
+          let found = false;
+          for (let o = 0; o < placementOffsets.length; o++) {
+            const [ox, oy] = placementOffsets[o];
+            this.fillNumberBox(this.candidateBoxScratch, screen.x + ox, screen.y - oy, text.width, text.height, camera, playerBox);
+            let overlaps = false;
+            for (let j = 0; j < this.numbers.length; j++) {
+              const other = this.numbers[j];
+              if (start < other.start + other.duration && other.start < start + duration &&
+                  intersects(this.candidateBoxScratch, other.resting)) {
+                overlaps = true;
+                break;
+              }
+            }
+            if (!overlaps) {
+              resting.x = this.candidateBoxScratch.x;
+              resting.y = this.candidateBoxScratch.y;
+              resting.width = this.candidateBoxScratch.width;
+              resting.height = this.candidateBoxScratch.height;
+              found = true;
+              break;
+            }
+          }
+          if (found) break;
         }
         this.numbers.push({ id, anchor, point: hit.point, follow: !hit.fatal, start, duration, text, resting,
           offset: { x: resting.x - screen.x, y: resting.y - screen.y } });
       }
+      hits.clear();
+      this.pendingPool.push(hits);
     }
+    enemies.length = 0;
     this.pending.clear();
 
-    const displayed: ScreenBox[] = [];
-    for (const number of this.numbers) {
+    const displayed = this.displayedScratch;
+    displayed.length = 0;
+    let usedDisplayedBoxes = 0;
+    for (let i = 0; i < this.numbers.length; i++) {
+      const number = this.numbers[i];
       const age = now - number.start;
       const sprite = number.follow ? actorSprite(number.id) : undefined;
       if (sprite) {
-        number.anchor = artAnchor(sprite, camera);
+        number.anchor = artAnchor(sprite, camera, this.anchorBoxScratch);
         number.point = { x: sprite.x, y: sprite.y / camera.q };
       }
       if (age < 0 || !visible(number.point, camera)) { number.text.setVisible(false); continue; }
@@ -143,17 +204,36 @@ export class DungeonP2HitView {
       const width = number.text.width * scale, height = number.text.height * scale;
       const bottom = screen.y + number.offset.y + number.text.height + 3 - rise;
       const center = screen.x + number.offset.x + number.text.width / 2;
-      let box: ScreenBox | undefined;
-      for (const [x, y] of placementOffsets) {
-        const slot = this.numberBox({ x: center + x, y: bottom - y }, width, height, camera, playerBox, false);
-        if (!displayed.some(other => intersects(slot, other))) { box = slot; break; }
+      let foundBox = false;
+      for (let o = 0; o < placementOffsets.length; o++) {
+        const [ox, oy] = placementOffsets[o];
+        this.fillNumberBox(this.candidateBoxScratch, center + ox, bottom - oy, width, height, camera, playerBox, false);
+        let overlaps = false;
+        for (let j = 0; j < displayed.length; j++) {
+          if (intersects(this.candidateBoxScratch, displayed[j])) {
+            overlaps = true;
+            break;
+          }
+        }
+        if (!overlaps) { foundBox = true; break; }
       }
-      if (!box) { number.text.setVisible(false); continue; }
-      displayed.push(box);
-      const world = camera.screenToWorld({ x: box.x + box.width / 2, y: box.y + box.height });
+      if (!foundBox) { number.text.setVisible(false); continue; }
+      let stored = this.displayedBoxPool[usedDisplayedBoxes];
+      if (!stored) {
+        stored = { x: 0, y: 0, width: 0, height: 0 };
+        this.displayedBoxPool[usedDisplayedBoxes] = stored;
+      }
+      usedDisplayedBoxes++;
+      stored.x = this.candidateBoxScratch.x;
+      stored.y = this.candidateBoxScratch.y;
+      stored.width = this.candidateBoxScratch.width;
+      stored.height = this.candidateBoxScratch.height;
+      displayed.push(stored);
+      const world = camera.screenToWorld({ x: stored.x + stored.width / 2, y: stored.y + stored.height });
       number.text.setPosition(world.x, world.y * camera.q).setScale(scale / camera.zoom)
         .setAlpha(Math.min(1, (number.duration - age) / (number.duration * .3))).setVisible(true);
     }
+    displayed.length = 0;
 
     this.usedOverlays = 0;
     this.usedMasks.clear();
@@ -173,13 +253,19 @@ export class DungeonP2HitView {
     }
   }
 
-  private numberBox(point: Point, width: number, height: number, camera: WorldCamera, player: ScreenBox, reserveRise = true) {
+  private fillNumberBox(out: ScreenBox, px: number, py: number, width: number, height: number, camera: WorldCamera,
+    player: ScreenBox, reserveRise = true) {
     const rect = camera.rect;
-    const x = Math.max(rect.x + 2, Math.min(rect.x + rect.width - width - 2, point.x - width / 2));
-    let y = Math.min(rect.y + rect.height - height - 2, point.y - 3 - height);
+    const x = Math.max(rect.x + 2, Math.min(rect.x + rect.width - width - 2, px - width / 2));
+    let y = Math.min(rect.y + rect.height - height - 2, py - 3 - height);
     const space = reserveRise ? 20 : 2;
-    if (intersects({ x, y: y - space, width, height: height + space }, player)) y = player.y - height - 4;
-    return { x, y: Math.max(rect.y + 2, y), width, height };
+    if (x < player.x + player.width && x + width > player.x && y - space < player.y + player.height && y + height > player.y) {
+      y = player.y - height - 4;
+    }
+    out.x = x;
+    out.y = Math.max(rect.y + 2, y);
+    out.width = width;
+    out.height = height;
   }
 
   private react(sprite: Sprite, hit: Impact, age: number, player: boolean, zoom: number) {
