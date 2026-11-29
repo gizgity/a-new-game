@@ -1,39 +1,39 @@
 import Phaser from 'phaser';
-import { setLocale, t, type Locale, type TranslationKey } from '../i18n';
-import { AdaptiveMusic } from '../game/AdaptiveMusic';
-import { preloadActorArt } from '../game/ActorArt';
-import { FIXED_STEP } from '../game/movement';
-import { DUNGEON_CLEAR, DUNGEON_FLASK } from '../game/config/dungeonEncounters';
-import { DUNGEON_REWARDS } from '../game/config/dungeonResolution';
-import { checkBossEntry } from '../game/dungeon/bossEntry';
-import { WorldCamera, type Rect } from '../game/dungeon/camera';
-import { computeEffectiveMusicGain, DungeonMusicTracker, type DungeonMusicSnapshot } from '../game/dungeon/dungeonMusic';
-import { DungeonTutorialTracker } from '../game/dungeon/dungeonTutorial';
-import { DungeonEnvironment, loadDungeonMetadata, queueDungeonArt } from '../game/dungeon/environment';
+import { setLocale, t, type Locale, type TranslationKey } from '../../i18n';
+import { AdaptiveMusic } from '../AdaptiveMusic';
+import { preloadActorArt } from '../ActorArt';
+import { FIXED_STEP } from '../movement';
+import { DUNGEON_CLEAR, DUNGEON_FLASK } from '../config/dungeonEncounters';
+import { DUNGEON_REWARDS } from '../config/dungeonResolution';
+import { checkBossEntry } from './bossEntry';
+import { WorldCamera, type Rect } from './camera';
+import { computeEffectiveMusicGain, DungeonMusicTracker, type DungeonMusicSnapshot } from './dungeonMusic';
+import { DungeonTutorialTracker } from './dungeonTutorial';
+import { DungeonEnvironment, loadDungeonMetadata, queueDungeonArt } from './environment';
 import {
   defaultDungeonSettings,
   defaultStorageAccess,
   isTutorialDismissed,
   type DungeonSettings,
   type ExpeditionEntrySnapshot,
-} from '../game/dungeon/expeditionProfile';
-import { ExpeditionController, type NodeOutcomeEnvelope } from '../game/dungeon/expeditionRun';
-import { collectPathModifiers } from '../game/dungeon/expeditionTree';
-import { clamp, type Point } from '../game/dungeon/geometry';
-import { DungeonP2Audio } from '../game/dungeon/p2Audio';
-import type { MapIdentity } from '../game/dungeon/roster';
-import { WorldSession } from '../game/dungeon/session';
-import { resolveDungeonNodeStats } from '../game/dungeon/skillStats';
-import { DungeonSkillView, queueDungeonSkillArt } from '../game/dungeon/skillView';
-import { DungeonView } from '../game/dungeon/view';
-import { DungeonExpeditionUi } from '../ui/DungeonExpeditionUi';
-import { DungeonMinimap } from '../ui/DungeonMinimap';
-import { DungeonP3Panel } from '../ui/DungeonP3Panel';
-import { renderDungeonTutorialBanner } from '../ui/DungeonSettingsView';
-import { format as formatP3, mountDungeonActionControls, p3Glyph } from './dungeonActionFixture';
-import '../ui/dungeon.css';
-import '../ui/dungeonP3.css';
-import '../ui/dungeonP5.css';
+} from './expeditionProfile';
+import { ExpeditionController, type NodeOutcomeEnvelope } from './expeditionRun';
+import { collectPathModifiers } from './expeditionTree';
+import { clamp, type Point } from './geometry';
+import { DungeonP2Audio } from './p2Audio';
+import type { MapIdentity } from './roster';
+import { WorldSession } from './session';
+import { resolveDungeonNodeStats } from './skillStats';
+import { DungeonSkillView, queueDungeonSkillArt } from './skillView';
+import { DungeonView } from './view';
+import { DungeonExpeditionUi } from '../../ui/DungeonExpeditionUi';
+import { DungeonMinimap } from '../../ui/DungeonMinimap';
+import { DungeonP3Panel } from '../../ui/DungeonP3Panel';
+import { renderDungeonTutorialBanner } from '../../ui/DungeonSettingsView';
+import { format as formatP3, mountDungeonActionControls, p3Glyph } from '../../ui/DungeonActionControls';
+import '../../ui/dungeon.css';
+import '../../ui/dungeonP3.css';
+import '../../ui/dungeonP5.css';
 
 type CombatPhase = 'idle' | 'loading' | 'playing' | 'paused' | 'draft' | 'map' | 'error' | 'settling' | 'exited';
 type OverlayMode = 'ui' | 'combat' | 'bossReward' | 'buildEditor';
@@ -1156,7 +1156,7 @@ export function mountDungeonExpeditionFixture(
       if (!output.ok) throw Error(output.reason);
       const [kit, p2View] = await Promise.all([
         loadDungeonMetadata(assetUrl, fetches.signal),
-        import('../game/dungeon/p2View'),
+        import('./p2View'),
       ]);
       if (ticket !== generation) return;
       digest = output.digest;
@@ -1411,6 +1411,6 @@ export function mountDungeonExpeditionFixture(
 }
 
 async function generateWorldFromIdentity(identity: MapIdentity, modifiers: ExpeditionEntrySnapshot['modifiers']) {
-  const { generateWorld } = await import('../game/dungeon/world');
+  const { generateWorld } = await import('./world');
   return generateWorld(identity, modifiers);
 }

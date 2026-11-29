@@ -503,17 +503,14 @@ test('V-03: DungeonActionInput -> simulation admission lag is <= 2 ticks across 
   }
 });
 
-test('V-11: entry routing makes DR-P6 rework default, keeps ?playtest=arena and dungeon-p1..p5', () => {
-  const entrySource = readFileSync(new URL('../src/entry.ts', import.meta.url), 'utf8');
-  assert.match(entrySource, /playtest === 'arena'/);
-  assert.match(entrySource, /void import\('\.\/main'\)/);
-  assert.match(entrySource, /experienceP6:\s*playtest !== 'dungeon-p5'/);
-  assert.match(entrySource, /playtest === 'dungeon-p1'/);
-  assert.match(entrySource, /playtest === 'dungeon-p3' \|\| playtest === 'dungeon-p2' \|\| playtest === 'dungeon-p4'/);
+test('V-11: main.ts boots DR-P6 rework directly without legacy entry routing', () => {
+  const mainSource = readFileSync(new URL('../src/main.ts', import.meta.url), 'utf8');
+  assert.match(mainSource, /mountDungeonExpeditionFixture/);
+  assert.match(mainSource, /experienceP6:\s*true/);
 
-  const fixtureSource = readFileSync(new URL('../src/playtest/dungeonExpeditionFixture.ts', import.meta.url), 'utf8');
-  assert.match(fixtureSource, /__DR_P6_DEBUG__/);
-  assert.match(fixtureSource, /__DR_P5_DEBUG__/);
+  const appSource = readFileSync(new URL('../src/game/dungeon/expeditionApp.ts', import.meta.url), 'utf8');
+  assert.match(appSource, /__DR_P6_DEBUG__/);
+  assert.match(appSource, /__DR_P5_DEBUG__/);
 });
 
 test('V-11 & session: legacy Arena saves stay untouched and WorldSession.knownSince early-outs cleanly', () => {
