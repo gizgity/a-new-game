@@ -8,6 +8,7 @@
 - `ART_BIBLE.md`: chuẩn visual **Fractured Geometry / Neon Occult** và các reference/approval trong `docs/dungeon-redesign/`.
 - Chỉ dẫn mới nhất của người dùng được ưu tiên khi có xung đột giữa các tài liệu này và yêu cầu của người dùng.
 - Không tự ý thay đổi project goal, task goal, scope hoặc quyết định đã khóa; chỉ thay đổi khi người dùng yêu cầu.
+- **Không suy diễn, không tự ý quyết định:** Hiểu đúng nghĩa đen chỉ dẫn của người dùng; nếu chưa rõ hoặc còn điểm mơ hồ thì bắt buộc phải hỏi lại. **KHÔNG BAO GIỜ** tự ý quyết định, tự suy diễn ý định, hay tự ý triển khai/cài đặt/sửa đổi khi chưa có sự đồng ý hoặc yêu cầu trực tiếp từ người dùng.
 
 ## Design & Verification Harness
 - **Một prompt = một thay đổi**, ghi rõ scope/anti-scope, outcome kiểm được, task ID, revision, approval, evidence.
