@@ -162,6 +162,18 @@ Thiết kế lại toàn diện lớp đồ họa, VFX, nhân vật, môi trư�
 - [x] **4e** VFX quái thường (Volatile tự nổ lửa + shockwave, Bulwark shield deflect glint, hostile bolts cho Archer/Boss, role-colored death dissolves)
 - [x] **Verify kỹ thuật:** `typecheck` · `npm test` 261/261 · `build` PASS + smoke browser D1–D9 (Dev Panel `F9` vào từng Boss). **Chờ User visual + playtest acceptance.**
 
+### `H-P4` rev3 — Làm lại hoàn toàn độ nổi 2.5D & Animation cho 4 Boss (`User approved: 2026-12-01`)
+- **Feedback User (`2026-12-01`):** Dàn Boss HD-2D quá phẳng/lép do thân hình lớn hơn Player/Quái nhiều lần; Warden không di chuyển bình thường (đơ/giật như bị cancel animation liên tục); Binder tạm ra hình concept nhưng phẳng và đơ; mật độ sprite Boss cần tăng tương đương Player (`~116+` frame).
+- **3 Quyết định User đã chốt (`2026-12-01`):**
+  1. **Độ nổi 2.5D kết hợp:** **Seal Binder** dùng **3D Pixel-Art Mesh thật trong Three.js** (`NearestFilter` pixel PBR textures, khớp 100% concept Ấn Truy, animation 60fps mượt); **Warden, Archer, Regent** dùng **2.5D Volumetric Relief (`displacementMap` + sculpted multi-part height/normal maps + rear thickness shell + rim-light/AO)**.
+  2. **Mở rộng đầy đủ sprite & animation ngang Player:** `idle_0..3` (4f), `walk_0..3` (4f), đòn đánh nhiều nhịp (`windup_0..1`, `active_0..1`, `recovery_0..1`), `death_0..2` cho cả 4 hướng; sửa triệt để lỗi Warden di chuyển (thêm `movingHoldSec` hysteresis ở render layer chống hủy `walk` khi `replanTicks`, `stableFacing` cho mọi Boss, không để `isHit` cắt ngang chu kỳ đi/đánh; giữ nguyên 100% lõi mô phỏng & digest).
+  3. **Trình tự duyệt:** Làm trọn bộ cả 4 Boss 1 lượt rồi bàn giao User playtest & duyệt cùng lúc.
+- **Checklist `H-P4` rev3:**
+  - [x] **R3-1 — Seal Binder 3D Pixel Mesh (`ThreeBinderModel.ts`):** dựng đầy đủ khối 3D đúng concept (lõi kim cương, giếng obsidian, chóp dưới viền đồng, 3 phiến đá vát cạnh + sọc đỏ + ấn 4 ô + nắp sau), dán pixel texture `NearestFilter` + normal/roughness, animation mượt 60fps cho mọi pha (`idle`, `rise`, `slam`, `open`, `open_active`, `stuck`, `hit`, `death`) (`2026-12-01`).
+  - [x] **R3-2 — Mở rộng sprite & 2.5D Relief Maps cho Warden, Archer, Regent (`build-boss-hd2d.mjs` + `build-boss-relief.mjs`):** mở rộng lên **169f (Warden) / 214f (Archer) / 325f (Regent)** (`idle_0..3`, `walk_0..3`, `windup/active/recovery` 2 nhịp, `death_0..2`), khóa foot baseline chống nhảy dọc, sinh bộ **sculpted multi-part 2.5D normal map + height/displacement map** tạo khối giáp/chi rõ nét (`2026-12-01`).
+  - [x] **R3-3 — Nâng cấp `ThreeAtlasLoader.ts` & `ThreeActorLayer.ts`:** hỗ trợ `displacementMap` (`PlaneGeometry(1,1,24,24)` cho Boss, `displacementScale 0.62`, `normalScale 2.4`), rear dark-obsidian thickness shell (`bossBackCard`), Boss animation state machine (`src/game/bossAnim.ts`) + sửa dứt điểm lỗi giật/cancel animation của Warden (`movingHoldSec = 0.22s` + `stableFacing` cho mọi Boss, giữ nguyên sim digest) (`2026-12-01`).
+  - [x] **R3-4 — Verify & Bàn giao Playtest:** `npm run typecheck`, `npm test` (261/261 PASS), `npm run build` PASS, cập nhật `HANDOFF.md` kèm checklist playtest 4 Boss (`2026-12-01`).
+
 ---
 
 ## 5. Milestone `H-P3` — Player Animation + GPU Combat VFX & Telegraphs (`DONE` / `ACCEPTED` `2026-12-01`)

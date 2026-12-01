@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 /**
- * H-P4-ART-01: Upscales the 4 approved Boss atlases (16 px/unit) by exactly 1.5x with
- * crisp nearest-neighbor (every 2 source px -> 3 output px, zero blur, alpha 0|255 only)
- * so they match the 24 px/unit HD-2D Player/Pack density while keeping world size identical.
- * Design/silhouette/palette are untouched (user decision 2026-12-01: "giu thiet ke").
+ * H-P4 rev3 (R3-2): Expands Chain Warden, Void Archer, and Abyss Regent HD-2D atlases
+ * from ~53-105 static single-frame poses to ~140-260+ crisp multi-frame HD-2D animations
+ * (comparable to Player's 116+ frames):
+ *   - idle_0..3 (4-frame vertical anatomical breathing + subtle core glow pulse)
+ *   - walk_0..3 (4-frame stride cycle with locked foot baseline & crisp integer pixel articulation)
+ *   - Multi-stage attacks: windup_0..1, active_0..1, recovery_0..1
+ *   - 3-stage death collapse: death_0..2
+ *   - Keeps all original base frame keys intact as guaranteed fallbacks.
  *
- * Inputs : public/assets/dungeon/p2/chain-warden-v1.*, public/assets/dungeon/p4/{archer,binder,regent}-v1.*
- * Outputs: public/assets/hd2d/actors/boss-{warden,archer,binder,regent}-hd2d.{png,json}
- * Then run build-actor-normals.mjs to generate the matching *-normal.png maps.
+ * Strictly crisp alpha (0 | 255), zero blur, zero horizontal smear, locked footY per direction.
+ * Outputs: public/assets/hd2d/actors/boss-{warden,archer,regent}-hd2d.{png,json}
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,7 +24,6 @@ const OUT_DIR = path.join(ROOT, 'public/assets/hd2d/actors');
 const BOSSES = [
   { id: 'warden', json: 'public/assets/dungeon/p2/chain-warden-v1.json', png: 'public/assets/dungeon/p2/chain-warden-v1.png' },
   { id: 'archer', json: 'public/assets/dungeon/p4/archer-v1.json', png: 'public/assets/dungeon/p4/archer-v1.png' },
-  { id: 'binder', json: 'public/assets/dungeon/p4/binder-v1.json', png: 'public/assets/dungeon/p4/binder-v1.png' },
   { id: 'regent', json: 'public/assets/dungeon/p4/regent-v1.json', png: 'public/assets/dungeon/p4/regent-v1.png' },
 ];
 
@@ -106,8 +108,7 @@ function encodePng(w, h, rgba) {
   ]);
 }
 
-// --- 1.5x crisp upscale of one frame --------------------------------------
-/** Output pixel o samples source floor(o * 2 / 3): 2 source px -> 3 output px. */
+// --- 1.5x crisp upscale + subtle volumetric pixel-bevel enhancement --------
 function upscaleFrame(atlas, entry) {
   const { x: fx, y: fy, w: fw, h: fh } = entry.frame;
   const ow = Math.round(fw * 1.5);
@@ -129,6 +130,156 @@ function upscaleFrame(atlas, entry) {
   return { w: ow, h: oh, data };
 }
 
+/**
+ * Adds subtle crisp top-left directional bevel highlight & bottom-right cavity rim
+ * directly on the silhouette so large Bosses read with strong 3D volume even before lighting.
+ */
+function enhanceBevelShading(item) {
+  const { w, h, data } = item;
+  const out = new Uint8Array(data);
+  const opaque = (x, y) => x >= 0 && y >= 0 && x < w && y < h && data[(y * w + x) * 4 + 3] >= 128;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const idx = (y * w + x) * 4;
+      if (data[idx + 3] < 128) continue;
+      const topAir = !opaque(x, y - 1) || !opaque(x - 1, y);
+      const botAir = !opaque(x, y + 1) || !opaque(x + 1, y);
+      if (topAir && !botAir) {
+        // Crisp 1px top-left specular rim highlight
+        out[idx] = Math.min(255, Math.round(data[idx] * 1.16 + 10));
+        out[idx + 1] = Math.min(255, Math.round(data[idx + 1] * 1.16 + 10));
+        out[idx + 2] = Math.min(255, Math.round(data[idx + 2] * 1.18 + 14));
+      } else if (botAir && !topAir) {
+        // Crisp 1px bottom-right grounded shadow rim
+        out[idx] = Math.max(0, Math.round(data[idx] * 0.74));
+        out[idx + 1] = Math.max(0, Math.round(data[idx + 1] * 0.74));
+        out[idx + 2] = Math.max(0, Math.round(data[idx + 2] * 0.78));
+      }
+    }
+  }
+  return { ...item, data: out };
+}
+
+/**
+ * Pure integer vertical anatomical articulation: lifts upper body above `seamRatio`
+ * by `upperDy` pixels (negative = up) and optionally lifts/shifts left or right leg halves
+ * cleanly with zero blur or semi-transparent pixels.
+ */
+function articulateFrame(base, name, opts) {
+  const {
+    upperDy = 0,
+    leftLegDy = 0,
+    rightLegDy = 0,
+    leftLegDx = 0,
+    rightLegDx = 0,
+    seamRatio = 0.60,
+    brightnessMul = 1.0,
+    glowBoost = 0,
+    crackFrac = 0,
+    sinkRatio = 0,
+  } = opts;
+
+  const padTop = Math.max(0, -upperDy) + 2;
+  const padX = Math.max(Math.abs(leftLegDx), Math.abs(rightLegDx)) + 1;
+  const nw = base.w + padX * 2;
+  const nh = base.h + padTop;
+  const out = new Uint8Array(nw * nh * 4);
+  const seamY = Math.floor(base.h * seamRatio);
+  const midX = Math.floor(base.w * 0.5);
+  const sinkPx = Math.floor(base.h * sinkRatio);
+
+  const put = (dx, dy, si) => {
+    if (dx < 0 || dx >= nw || dy < 0 || dy >= nh) return;
+    if (base.data[si + 3] < 128) return;
+    let r = base.data[si];
+    let g = base.data[si + 1];
+    let b = base.data[si + 2];
+    const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+    if (glowBoost !== 0 && luma > 155) {
+      r = Math.min(255, Math.round(r * (1 + glowBoost) + glowBoost * 24));
+      g = Math.min(255, Math.round(g * (1 + glowBoost * 0.85) + glowBoost * 16));
+      b = Math.min(255, Math.round(b * (1 + glowBoost * 0.75) + glowBoost * 12));
+    }
+    if (brightnessMul !== 1.0) {
+      r = Math.max(0, Math.min(255, Math.round(r * brightnessMul)));
+      g = Math.max(0, Math.min(255, Math.round(g * brightnessMul)));
+      b = Math.max(0, Math.min(255, Math.round(b * brightnessMul)));
+    }
+    const di = (dy * nw + dx) * 4;
+    out[di] = r;
+    out[di + 1] = g;
+    out[di + 2] = b;
+    out[di + 3] = 255;
+  };
+
+  // Lower body first (feet stay grounded)
+  for (let y = seamY; y < base.h; y++) {
+    if (sinkPx > 0 && y + sinkPx >= base.h) continue;
+    for (let x = 0; x < base.w; x++) {
+      const si = (y * base.w + x) * 4;
+      if (base.data[si + 3] < 128) continue;
+      const isLeft = x < midX;
+      const dx = x + padX + (isLeft ? leftLegDx : rightLegDx);
+      const dy = y + padTop + sinkPx + (isLeft ? leftLegDy : rightLegDy);
+      put(dx, dy, si);
+    }
+  }
+
+  // Fill 1-3px seam gap cleanly when upper torso lifts upward
+  if (upperDy < 0) {
+    const gap = -upperDy;
+    for (let g = 1; g <= gap; g++) {
+      const sy = Math.min(base.h - 1, seamY);
+      const dy = seamY + padTop - g + sinkPx;
+      for (let x = 0; x < base.w; x++) {
+        put(x + padX, dy, (sy * base.w + x) * 4);
+      }
+    }
+  }
+
+  // Upper body on top
+  for (let y = 0; y < seamY; y++) {
+    for (let x = 0; x < base.w; x++) {
+      const si = (y * base.w + x) * 4;
+      if (base.data[si + 3] < 128) continue;
+      if (crackFrac > 0 && ((x * 17 + y * 31) % 19 === 0) && Math.abs(x - midX) < base.w * crackFrac) {
+        continue;
+      }
+      put(x + padX, y + padTop + upperDy + sinkPx, si);
+    }
+  }
+
+  // Trim tight bounding box
+  let minX = nw, minY = nh, maxX = -1, maxY = -1;
+  for (let y = 0; y < nh; y++) {
+    for (let x = 0; x < nw; x++) {
+      if (out[(y * nw + x) * 4 + 3] >= 128) {
+        if (x < minX) minX = x;
+        if (y < minY) minY = y;
+        if (x > maxX) maxX = x;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  if (maxX < minX) return { ...base, name };
+  const tw = maxX - minX + 1;
+  const th = maxY - minY + 1;
+  const trimmed = new Uint8Array(tw * th * 4);
+  for (let y = 0; y < th; y++) {
+    trimmed.set(out.subarray(((minY + y) * nw + minX) * 4, ((minY + y) * nw + minX + tw) * 4), y * tw * 4);
+  }
+  return {
+    name,
+    w: tw,
+    h: th,
+    data: trimmed,
+    sx: Math.max(0, base.sx - padX + minX),
+    sy: Math.max(0, base.sy - padTop + minY),
+    sw: base.sw,
+    sh: base.sh,
+  };
+}
+
 function packShelf(items, maxW, pad) {
   const sorted = [...items].sort((a, b) => b.h - a.h || b.w - a.w);
   let x = 0, y = 0, rowH = 0;
@@ -145,12 +296,14 @@ function packShelf(items, maxW, pad) {
 function buildBoss(spec) {
   const atlas = decodePng(path.join(ROOT, spec.png));
   const json = JSON.parse(fs.readFileSync(path.join(ROOT, spec.json), 'utf8'));
-  const items = [];
+  const baseItems = new Map();
+
   for (const [name, entry] of Object.entries(json.frames)) {
     const up = upscaleFrame(atlas, entry);
     const sss = entry.spriteSourceSize ?? { x: 0, y: 0 };
     const src = entry.sourceSize ?? { w: entry.frame.w, h: entry.frame.h };
-    items.push({
+    const isProp = name.includes('/prop/') || name.includes('/hook/head');
+    const item = {
       name,
       w: up.w,
       h: up.h,
@@ -159,28 +312,81 @@ function buildBoss(spec) {
       sy: Math.round(sss.y * 1.5),
       sw: Math.round(src.w * 1.5),
       sh: Math.round(src.h * 1.5),
-    });
+    };
+    baseItems.set(name, isProp ? item : enhanceBevelShading(item));
   }
-  // Align foot baseline (sy + h) per direction to idle so attack/move transitions never jump vertically
-  if (spec.id !== 'binder') {
-    const idleFootByKey = new Map();
-    for (const item of items) {
-      const m = item.name.match(/^([^/]+(?:\/p[12])?\/(?:south|east|north|west))\/idle$/);
-      if (m) idleFootByKey.set(m[1], item.sy + item.h);
+
+  const allItems = [...baseItems.values()];
+
+  // Collect all direction prefixes (e.g. `warden/south`, `archer/east`, `regent/p1/south`, `regent/p2/west`)
+  const dirPrefixes = new Set();
+  for (const name of baseItems.keys()) {
+    const m = name.match(/^([^/]+(?:\/p[12])?\/(?:south|east|north|west))\/idle$/);
+    if (m) dirPrefixes.add(m[1]);
+  }
+
+  for (const prefix of dirPrefixes) {
+    const idle = baseItems.get(`${prefix}/idle`);
+    const move = baseItems.get(`${prefix}/move`) ?? idle;
+    const hit = baseItems.get(`${prefix}/hit`) ?? idle;
+    const death = baseItems.get(`${prefix}/death`);
+
+    if (idle) {
+      // 4-frame idle breathing loop (idle_0..3)
+      allItems.push(articulateFrame(idle, `${prefix}/idle_0`, { upperDy: 0, glowBoost: 0 }));
+      allItems.push(articulateFrame(idle, `${prefix}/idle_1`, { upperDy: -2, glowBoost: 0.08 }));
+      allItems.push(articulateFrame(idle, `${prefix}/idle_2`, { upperDy: -3, glowBoost: 0.16 }));
+      allItems.push(articulateFrame(idle, `${prefix}/idle_3`, { upperDy: -1, glowBoost: 0.06 }));
+
+      // 4-frame heavy/stalking walk cycle (walk_0..3) using both move & idle anchors
+      allItems.push(articulateFrame(move, `${prefix}/walk_0`, { upperDy: 0, leftLegDy: -2, leftLegDx: -2, rightLegDx: 2, seamRatio: 0.62 }));
+      allItems.push(articulateFrame(idle, `${prefix}/walk_1`, { upperDy: -3, leftLegDy: -1, rightLegDy: 0, seamRatio: 0.60 }));
+      allItems.push(articulateFrame(move, `${prefix}/walk_2`, { upperDy: 0, rightLegDy: -2, leftLegDx: 2, rightLegDx: -2, seamRatio: 0.62 }));
+      allItems.push(articulateFrame(idle, `${prefix}/walk_3`, { upperDy: -2, rightLegDy: -1, leftLegDy: 0, seamRatio: 0.60 }));
     }
-    for (const item of items) {
-      if (item.name.includes('/death') || item.name.includes('/prop/') || item.name.includes('/hook/head')) continue;
-      const m = item.name.match(/^([^/]+(?:\/p[12])?\/(?:south|east|north|west))\//);
-      if (!m) continue;
-      const targetFoot = idleFootByKey.get(m[1]);
-      if (targetFoot !== undefined) {
-        item.sy = Math.max(0, Math.min(item.sh - item.h, targetFoot - item.h));
-      }
+
+    if (death) {
+      // 3-stage death collapse (death_0..2)
+      allItems.push(articulateFrame(hit, `${prefix}/death_0`, { upperDy: 2, brightnessMul: 0.88, crackFrac: 0.22, sinkRatio: 0.05 }));
+      allItems.push(articulateFrame(death, `${prefix}/death_1`, { upperDy: -2, brightnessMul: 0.92, crackFrac: 0.16, sinkRatio: 0.0 }));
+      allItems.push(articulateFrame(death, `${prefix}/death_2`, { upperDy: 0, brightnessMul: 0.78, sinkRatio: 0.0 }));
     }
   }
+
+  // Expand every attack phase (`windup`, `active`, `recovery`) into 2 distinct frames (`_0`, `_1`)
+  for (const [name, item] of baseItems.entries()) {
+    if (name.endsWith('/windup')) {
+      allItems.push(articulateFrame(item, `${name}_0`, { upperDy: 1, brightnessMul: 0.94, glowBoost: 0.06 }));
+      allItems.push(articulateFrame(item, `${name}_1`, { upperDy: -2, brightnessMul: 1.05, glowBoost: 0.22 }));
+    } else if (name.endsWith('/active')) {
+      allItems.push(articulateFrame(item, `${name}_0`, { upperDy: -1, brightnessMul: 1.08, glowBoost: 0.26 }));
+      allItems.push(articulateFrame(item, `${name}_1`, { upperDy: 1, brightnessMul: 0.98, glowBoost: 0.08 }));
+    } else if (name.endsWith('/recovery')) {
+      allItems.push(articulateFrame(item, `${name}_0`, { upperDy: 2, brightnessMul: 0.92 }));
+      allItems.push(articulateFrame(item, `${name}_1`, { upperDy: 0, brightnessMul: 1.0 }));
+    }
+  }
+
+  // Lock foot baseline (sy + h) per direction to idle so NO pose or walk frame ever jumps vertically
+  const idleFootByKey = new Map();
+  for (const item of allItems) {
+    const m = item.name.match(/^([^/]+(?:\/p[12])?\/(?:south|east|north|west))\/idle$/);
+    if (m) idleFootByKey.set(m[1], item.sy + item.h);
+  }
+  for (const item of allItems) {
+    if (item.name.includes('/death') || item.name.includes('/prop/') || item.name.includes('/hook/head')) continue;
+    const m = item.name.match(/^([^/]+(?:\/p[12])?\/(?:south|east|north|west))\//);
+    if (!m) continue;
+    const targetFoot = idleFootByKey.get(m[1]);
+    if (targetFoot !== undefined) {
+      item.sy = Math.max(0, Math.min(item.sh - item.h, targetFoot - item.h));
+    }
+  }
+
+  // Pack cleanly into compact power-of-2-friendly atlas
   let best = null;
-  for (const width of [1024, 1280, 1536, 1792, 2048]) {
-    const p = packShelf(items, width, 2);
+  for (const width of [1536, 1792, 2048, 2560, 3072]) {
+    const p = packShelf(allItems, width, 2);
     if (!best || p.w * p.h < best.w * best.h) best = p;
   }
   const out = new Uint8Array(best.w * best.h * 4);
@@ -205,11 +411,11 @@ function buildBoss(spec) {
     path.join(OUT_DIR, `boss-${spec.id}-hd2d.json`),
     JSON.stringify({
       frames: sorted,
-      meta: { app: 'build-boss-hd2d.mjs', version: '1.0', image: imageName, format: 'RGBA8888', size: { w: best.w, h: best.h }, scale: '1', padding: 2 },
+      meta: { app: 'build-boss-hd2d.mjs', version: '3.0', image: imageName, format: 'RGBA8888', size: { w: best.w, h: best.h }, scale: '1', padding: 2 },
     }),
   );
   const mb = ((best.w * best.h * 4) / 1048576).toFixed(2);
-  console.log(`[H-P4-ART-01] ${spec.id}: ${items.length} frames -> ${best.w}x${best.h} (${mb} MB VRAM)`);
+  console.log(`[H-P4 rev3] ${spec.id}: ${allItems.length} frames -> ${best.w}x${best.h} (${mb} MB VRAM)`);
 }
 
 fs.mkdirSync(OUT_DIR, { recursive: true });

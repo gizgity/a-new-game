@@ -52,6 +52,7 @@ export interface LoadedAtlas {
   readonly key: AtlasKey;
   readonly texture: THREE.Texture;
   readonly normalTexture?: THREE.Texture;
+  readonly heightTexture?: THREE.Texture;
   readonly frames: ReadonlyMap<string, AtlasFrameEntry>;
   readonly materials: AtlasMaterials;
   getFrame(name: string): AtlasFrameEntry | undefined;
@@ -83,6 +84,8 @@ export interface AtlasBucketMaterialParams {
   readonly depthWrite: boolean;
   readonly isHit: boolean;
   readonly normalMap?: THREE.Texture;
+  readonly heightMap?: THREE.Texture;
+  readonly isBoss?: boolean;
 }
 
 export type AtlasMaterialFactory = (
@@ -108,6 +111,8 @@ interface AtlasSpec {
   readonly jsonPath: string;
   readonly imagePath: string;
   readonly normalImagePath?: string;
+  readonly heightImagePath?: string;
+  readonly isBoss?: boolean;
   readonly pixelsPerWorldUnit: number;
 }
 
@@ -150,22 +155,31 @@ const LEGACY_PACK_SPEC: AtlasSpec = {
 };
 
 function bossSpecForProfile(bossProfile: BossProfileId): AtlasSpec {
-  // HD-2D Boss atlases: approved legacy art upscaled 1.5x crisp (16 -> 24 px/unit) + 2.5D normal maps.
+  // HD-2D Boss atlases: multi-frame HD-2D (24 px/unit) + sculpted 2.5D normal & height displacement maps.
   if (bossProfile === 'warden') {
     return {
       key: 'chain-warden-v1',
       jsonPath: 'assets/hd2d/actors/boss-warden-hd2d.json',
       imagePath: 'assets/hd2d/actors/boss-warden-hd2d.png',
       normalImagePath: 'assets/hd2d/actors/boss-warden-hd2d-normal.png',
+      heightImagePath: 'assets/hd2d/actors/boss-warden-hd2d-height.png',
+      isBoss: true,
       pixelsPerWorldUnit: 24,
     };
   }
   const { key } = P4_ART[bossProfile];
+  const is3dBinder = bossProfile === 'binder';
   return {
     key,
     jsonPath: `assets/hd2d/actors/boss-${bossProfile}-hd2d.json`,
     imagePath: `assets/hd2d/actors/boss-${bossProfile}-hd2d.png`,
     normalImagePath: `assets/hd2d/actors/boss-${bossProfile}-hd2d-normal.png`,
+    ...(is3dBinder
+      ? {}
+      : {
+          heightImagePath: `assets/hd2d/actors/boss-${bossProfile}-hd2d-height.png`,
+          isBoss: true,
+        }),
     pixelsPerWorldUnit: 24,
   };
 }
@@ -319,20 +333,28 @@ async function loadJson(url: string, signal: AbortSignal): Promise<RawAtlasJson>
 
 function createDefaultMaterial(
   texture: THREE.Texture,
-  { opacity, transparent, depthWrite, isHit, normalMap }: AtlasBucketMaterialParams,
+  { opacity, transparent, depthWrite, isHit, normalMap, heightMap, isBoss }: AtlasBucketMaterialParams,
 ): THREE.Material {
+  const nScale = isBoss ? 2.4 : 1.85;
   return new THREE.MeshStandardMaterial({
     map: texture,
     ...(normalMap
       ? {
           normalMap,
-          normalScale: new THREE.Vector2(1.85, 1.85),
+          normalScale: new THREE.Vector2(nScale, nScale),
+        }
+      : {}),
+    ...(heightMap
+      ? {
+          displacementMap: heightMap,
+          displacementScale: 0.62,
+          displacementBias: -0.04,
         }
       : {}),
     alphaTest: 0.5,
     side: THREE.DoubleSide,
-    roughness: 0.58,
-    metalness: 0.12,
+    roughness: isBoss ? 0.46 : 0.58,
+    metalness: isBoss ? 0.24 : 0.12,
     transparent,
     opacity,
     depthWrite,
@@ -341,7 +363,7 @@ function createDefaultMaterial(
 }
 
 /**
- * Builds the WebGPU MeshStandardNodeMaterial factory with explicit alpha-cutout shadow masking & 2.5D normal maps.
+ * Builds the WebGPU MeshStandardNodeMaterial factory with explicit alpha-cutout shadow masking & 2.5D normal/displacement maps.
  */
 export async function createWebGPUActorMaterialFactory(): Promise<AtlasMaterialFactory> {
   const [{ MeshStandardNodeMaterial }, { texture: tslTexture }] = await Promise.all([
@@ -349,21 +371,29 @@ export async function createWebGPUActorMaterialFactory(): Promise<AtlasMaterialF
     import('three/tsl'),
   ]);
 
-  return (tex, { opacity, transparent, depthWrite, isHit, normalMap }) => {
+  return (tex, { opacity, transparent, depthWrite, isHit, normalMap, heightMap, isBoss }) => {
+    const nScale = isBoss ? 2.4 : 1.85;
     const mat = new MeshStandardNodeMaterial({
       map: tex,
       ...(normalMap
         ? {
             normalMap,
-            normalScale: new THREE.Vector2(1.85, 1.85),
+            normalScale: new THREE.Vector2(nScale, nScale),
+          }
+        : {}),
+      ...(heightMap
+        ? {
+            displacementMap: heightMap,
+            displacementScale: 0.62,
+            displacementBias: -0.04,
           }
         : {}),
       alphaTest: 0.5,
       side: THREE.DoubleSide,
       shadowSide: THREE.DoubleSide,
       forceSinglePass: true,
-      roughness: 0.58,
-      metalness: 0.12,
+      roughness: isBoss ? 0.46 : 0.58,
+      metalness: isBoss ? 0.24 : 0.12,
       transparent,
       opacity,
       depthWrite,
@@ -378,6 +408,8 @@ function createAtlasMaterials(
   texture: THREE.Texture,
   materialFactory: AtlasMaterialFactory = createDefaultMaterial,
   normalMap?: THREE.Texture,
+  heightMap?: THREE.Texture,
+  isBoss = false,
 ): AtlasMaterials {
   const normalBuckets: THREE.Material[] = [];
   const hitBuckets: THREE.Material[] = [];
@@ -387,10 +419,10 @@ function createAtlasMaterials(
     const transparent = i > 0;
     const depthWrite = i === 0;
     normalBuckets.push(
-      materialFactory(texture, { opacity, transparent, depthWrite, isHit: false, normalMap }),
+      materialFactory(texture, { opacity, transparent, depthWrite, isHit: false, normalMap, heightMap, isBoss }),
     );
     hitBuckets.push(
-      materialFactory(texture, { opacity, transparent, depthWrite, isHit: true, normalMap }),
+      materialFactory(texture, { opacity, transparent, depthWrite, isHit: true, normalMap, heightMap, isBoss }),
     );
   }
 
@@ -422,6 +454,7 @@ function disposeLoadedAtlas(atlas: LoadedAtlas): void {
   atlas.materials.depth.dispose();
   atlas.texture.dispose();
   atlas.normalTexture?.dispose();
+  atlas.heightTexture?.dispose();
 }
 
 /**
@@ -523,11 +556,16 @@ export class ThreeAtlasLoader {
         spec.normalImagePath && !options?.loadImage
           ? imageLoader(assetUrl(spec.normalImagePath), signal).catch(() => null)
           : Promise.resolve(null);
+      const heightPromise =
+        spec.heightImagePath && !options?.loadImage
+          ? imageLoader(assetUrl(spec.heightImagePath), signal).catch(() => null)
+          : Promise.resolve(null);
 
-      const [json, image, normalImage] = await Promise.all([
+      const [json, image, normalImage, heightImage] = await Promise.all([
         jsonLoader(assetUrl(spec.jsonPath), signal),
         imageLoader(assetUrl(spec.imagePath), signal),
         normalPromise,
+        heightPromise,
       ]);
 
       if (signal.aborted) {
@@ -553,14 +591,32 @@ export class ThreeAtlasLoader {
         normalTexture.needsUpdate = true;
       }
 
+      let heightTexture: THREE.Texture | undefined;
+      if (heightImage) {
+        heightTexture = textureFactory(heightImage);
+        heightTexture.magFilter = THREE.LinearFilter;
+        heightTexture.minFilter = THREE.LinearFilter;
+        heightTexture.generateMipmaps = false;
+        heightTexture.colorSpace = THREE.NoColorSpace;
+        heightTexture.flipY = true;
+        heightTexture.needsUpdate = true;
+      }
+
       let materials: AtlasMaterials | undefined;
       try {
         const frames = parseAtlasFrames(json, spec.pixelsPerWorldUnit);
-        materials = createAtlasMaterials(texture, materialFactory, normalTexture);
+        materials = createAtlasMaterials(
+          texture,
+          materialFactory,
+          normalTexture,
+          heightTexture,
+          Boolean(spec.isBoss),
+        );
         const entry: LoadedAtlas = {
           key: spec.key,
           texture,
           normalTexture,
+          heightTexture,
           frames,
           materials,
           getFrame: name => frames.get(name),
@@ -583,6 +639,7 @@ export class ThreeAtlasLoader {
         }
         texture.dispose();
         normalTexture?.dispose();
+        heightTexture?.dispose();
         throw err;
       }
     };

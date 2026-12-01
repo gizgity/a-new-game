@@ -34,14 +34,15 @@ import {
 import {
   atlas as bossTexture,
   bodyPivotNormalized as bossPivot,
-  facings as bossFrames,
   projectile as wardenProjectile,
 } from '../../../docs/dungeon-redesign/art/DR-P2-ART-02/bindings-v1.json';
 import { atlases as hd2dActorAtlases } from '../../../docs/hd2d-redesign/art/H-P2-ART-02/bindings-v1.json';
 import { playerAnim, skillVisualHoldSec } from '../../game/playerAnim';
+import { bossAnim } from '../../game/bossAnim';
 import type { SkillId } from '../../game/config/dungeonResolution';
 import type { DungeonRenderFrame } from '../types';
 import type { ThreeCombatFeel } from './ThreeCombatFeel';
+import { ThreeBinderModel } from './ThreeBinderModel';
 import {
   OCCLUDE_FADE_SPEED,
   OCCLUDE_HOLD_SEC,
@@ -172,6 +173,7 @@ interface ActorCard {
   readonly anchor: THREE.Group;
   readonly mesh: THREE.Mesh<THREE.PlaneGeometry, THREE.Material>;
   readonly uvAttr: THREE.BufferAttribute;
+  readonly baseUvs: Float32Array | null;
   atlasKey: AtlasKey | null;
   frameName: string;
   isHit: boolean;
@@ -247,6 +249,9 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
   private readonly playerCard: ActorCard;
   private readonly turretCard: ActorCard;
   private readonly bossCard: ActorCard;
+  private readonly bossBackCard: ActorCard;
+  private readonly bossBackMat: THREE.MeshStandardMaterial;
+  private binderModel: ThreeBinderModel | null = null;
   private readonly hookCard: ActorCard;
   private readonly actorPool: ActorCard[] = [];
   private readonly propPool: ActorCard[] = [];
@@ -287,6 +292,8 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
   private prevBossX = Number.NaN;
   private prevBossY = Number.NaN;
   private lastBossFacing: ArtDirection | null = null;
+  private bossMovingHoldSec = 0;
+  private bossStride = 0;
   private batch: P2StepFrame['batch'] | null = null;
   private lastNail: { x: number; y: number; tick: number } | null = null;
   private activePoolCount = 0;
@@ -335,7 +342,8 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
 
     this.playerCard = this.createCard(playerAtlas, true, true);
     this.turretCard = this.createCard(turretAtlas, true, true);
-    this.bossCard = this.createCard(bossAtlas, true, true);
+    // Boss card uses a 24x24 subdivided mesh so displacementMap extrudes real 3D bas-relief geometry!
+    this.bossCard = this.createCard(bossAtlas, true, true, 24);
     this.hookCard = this.createCard(bossAtlas, false, false);
 
     for (let i = 0; i < MAX_ACTOR_CARDS; i++) {
@@ -355,6 +363,20 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
         sy: 1,
         lean: 0,
       });
+    }
+
+    this.bossBackCard = this.createCard(bossAtlas, false, false, 1);
+    this.bossBackMat = new THREE.MeshStandardMaterial({
+      map: bossAtlas.texture,
+      color: 0x161424,
+      alphaTest: 0.5,
+      side: THREE.DoubleSide,
+      roughness: 0.9,
+      metalness: 0.1,
+    });
+    this.bossBackCard.mesh.material = this.bossBackMat;
+    if (bossProfile === 'binder') {
+      this.binderModel = new ThreeBinderModel(this.group);
     }
 
     this.contactShadowTex = createContactShadowTexture();
@@ -379,17 +401,24 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
   }
 
   get visibleCount(): number {
-    return this.activePoolCount + (this.bossCard.anchor.visible ? 1 : 0);
+    const bossVisible = this.bossCard.anchor.visible || (this.binderModel?.root.visible ?? false);
+    return this.activePoolCount + (bossVisible ? 1 : 0);
   }
 
   private artForPackActor(actor: Pick<DungeonPackActor, 'role' | 'leader' | 'rarity'>): PackArt {
     return this.packArtById.get(`${actor.role}/${actor.leader ? 'leader' : 'escort'}-${actor.rarity}`)!;
   }
 
-  private createCard(defaultAtlas: LoadedAtlas, castShadow: boolean, receiveShadow: boolean): ActorCard {
-    const geometry = new THREE.PlaneGeometry(1, 1);
+  private createCard(
+    defaultAtlas: LoadedAtlas,
+    castShadow: boolean,
+    receiveShadow: boolean,
+    segments = 1,
+  ): ActorCard {
+    const geometry = new THREE.PlaneGeometry(1, 1, segments, segments);
     const uvAttr = geometry.attributes.uv as THREE.BufferAttribute;
     uvAttr.setUsage(THREE.DynamicDrawUsage);
+    const baseUvs = segments > 1 ? new Float32Array(uvAttr.array as Float32Array) : null;
 
     const mesh = new THREE.Mesh<THREE.PlaneGeometry, THREE.Material>(
       geometry,
@@ -411,6 +440,7 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
       anchor,
       mesh,
       uvAttr,
+      baseUvs,
       atlasKey: defaultAtlas.key,
       frameName: '',
       isHit: false,
@@ -436,14 +466,26 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
 
     if (card.atlasKey !== atlas.key || card.frameName !== frameName) {
       const uv = card.uvAttr.array as Float32Array;
-      uv[0] = entry.u0;
-      uv[1] = entry.v1;
-      uv[2] = entry.u1;
-      uv[3] = entry.v1;
-      uv[4] = entry.u0;
-      uv[5] = entry.v0;
-      uv[6] = entry.u1;
-      uv[7] = entry.v0;
+      if (card.baseUvs) {
+        const base = card.baseUvs;
+        const u0 = entry.u0;
+        const du = entry.u1 - entry.u0;
+        const v0 = entry.v0;
+        const dv = entry.v1 - entry.v0;
+        for (let i = 0; i < uv.length; i += 2) {
+          uv[i] = u0 + base[i] * du;
+          uv[i + 1] = v0 + base[i + 1] * dv;
+        }
+      } else {
+        uv[0] = entry.u0;
+        uv[1] = entry.v1;
+        uv[2] = entry.u1;
+        uv[3] = entry.v1;
+        uv[4] = entry.u0;
+        uv[5] = entry.v0;
+        uv[6] = entry.u1;
+        uv[7] = entry.v0;
+      }
       card.uvAttr.needsUpdate = true;
       card.frameName = frameName;
     }
@@ -672,6 +714,8 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
     this.activePoolCount = 0;
     this.activePropCount = 0;
     this.bossCard.anchor.visible = false;
+    this.bossBackCard.anchor.visible = false;
+    this.binderModel?.hide();
     this.hookCard.anchor.visible = false;
 
     const live = frame.live;
@@ -1128,6 +1172,76 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
     }
   }
 
+  private applyBossBackShell(
+    atlas: LoadedAtlas,
+    frameName: string,
+    pivotX: number,
+    pivotY: number,
+    scaleX: number,
+    scaleY: number,
+    alpha: number,
+    rx: number,
+    ry: number,
+    bobY: number,
+  ): void {
+    const entry = atlas.getFrame(frameName);
+    if (!entry) {
+      this.bossBackCard.anchor.visible = false;
+      return;
+    }
+    const card = this.bossBackCard;
+    if (card.atlasKey !== atlas.key || card.frameName !== frameName) {
+      const uv = card.uvAttr.array as Float32Array;
+      uv[0] = entry.u0;
+      uv[1] = entry.v1;
+      uv[2] = entry.u1;
+      uv[3] = entry.v1;
+      uv[4] = entry.u0;
+      uv[5] = entry.v0;
+      uv[6] = entry.u1;
+      uv[7] = entry.v0;
+      card.uvAttr.needsUpdate = true;
+      card.atlasKey = atlas.key;
+      card.frameName = frameName;
+    }
+    if (this.bossBackMat.map !== atlas.texture) {
+      this.bossBackMat.map = atlas.texture;
+      this.bossBackMat.needsUpdate = true;
+    }
+    const transparent = alpha < 0.99;
+    this.bossBackMat.transparent = transparent;
+    this.bossBackMat.opacity = alpha;
+    this.bossBackMat.depthWrite = !transparent;
+
+    card.anchor.position.set(rx * SCALE, bobY, ry * SCALE - 0.24);
+    card.mesh.position.set(
+      frameOffsetX3d(entry, pivotX, scaleX),
+      frameOffsetY3d(entry, pivotY, scaleY),
+      0,
+    );
+    card.mesh.scale.set(entry.width3d * scaleX, entry.height3d * scaleY, 1);
+    card.anchor.visible = true;
+  }
+
+  private stepBossMovementState(
+    motion: MotionState,
+    inMovePhase: boolean,
+    dtSec: number,
+  ): boolean {
+    if (motion.moving) {
+      this.bossMovingHoldSec = 0.22;
+      this.bossStride = motion.stride;
+      return true;
+    }
+    if (inMovePhase && this.bossMovingHoldSec > 0) {
+      this.bossMovingHoldSec = Math.max(0, this.bossMovingHoldSec - dtSec);
+      this.bossStride += 42 * dtSec;
+      return this.bossMovingHoldSec > 0;
+    }
+    this.bossMovingHoldSec = 0;
+    return false;
+  }
+
   private renderBoss(frame: DungeonRenderFrame, boss: BossSnapshot, dtSec: number): void {
     const profile = p4Profile(boss);
     if (profile) {
@@ -1141,27 +1255,24 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
     const aimVec = attack?.aim ?? boss.facing;
     const facing = attack ? facingFromVector(aimVec) : stableFacing(this.lastBossFacing, aimVec);
     this.lastBossFacing = facing;
-    const frames = bossFrames[facing];
     const motion = this.updateMotion(boss.bossSpawnId, point);
     const isHit = !dead && this.impacts.has(boss.bossSpawnId);
-
-    // Do not cancel Warden's walk cycle into frames.hit on every player hit (white hit-flash shader already shows impact)
-    const frameName = dead
-      ? frames.death
-      : attack && (phase === 'windup' || phase === 'active' || phase === 'recovery')
-        ? frames.actions[attack.pattern][phase]
-        : motion.moving
-          ? Math.floor(motion.stride / 22) % 2 === 0
-            ? frames.move
-            : frames.idle
-          : isHit
-            ? frames.hit
-            : frames.idle;
+    const moving = this.stepBossMovementState(motion, phase === 'approach', dtSec);
 
     const deathElapsed = dead ? Math.max(0, this.tick - (boss.terminal?.tick ?? this.tick)) : 0;
-    const deathProgress = Math.min(1, deathElapsed / BOSS_DEATH_SETTLE_TICKS);
-    const scaleX = dead ? 1 + 0.04 * deathProgress : 1;
-    const scaleY = dead ? 1 - 0.08 * deathProgress : 1;
+    const anim = bossAnim({
+      boss,
+      tick: this.tick,
+      clock: this.animClock,
+      facing,
+      moving,
+      stride: this.bossStride,
+      dead,
+      deathElapsed,
+      deathSettleTicks: BOSS_DEATH_SETTLE_TICKS,
+      hit: isHit,
+    });
+    const frameName = atlas.getFrame(anim.frame) ? anim.frame : anim.fallback;
     const deathAlpha = dead ? p4Alpha(boss, this.tick, BOSS_DEATH_TICKS) : 1;
 
     const occluded =
@@ -1180,22 +1291,35 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
     const py0 = Number.isNaN(this.prevBossY) ? point.y : this.prevBossY;
     const rx = px0 + (point.x - px0) * this.renderAlpha;
     const ry = py0 + (point.y - py0) * this.renderAlpha;
+    const bobY = anim.bob * SCALE;
     if (deathAlpha > 0.02) {
-      this.bossCard.anchor.position.set(rx * SCALE, 0, ry * SCALE);
+      this.bossCard.anchor.position.set(rx * SCALE, bobY, ry * SCALE);
       this.bossCard.anchor.visible = this.applyCard(
         this.bossCard,
         atlas,
         frameName,
         bossPivot[0],
         bossPivot[1],
-        scaleX,
-        scaleY,
+        anim.sx,
+        anim.sy,
         isHit,
         effectiveAlpha,
         false,
       );
       if (this.bossCard.anchor.visible) {
-        this.pushContactShadow(rx, ry, 2.8 * scaleX, 1.8 * scaleY);
+        this.applyBossBackShell(
+          atlas,
+          frameName,
+          bossPivot[0],
+          bossPivot[1],
+          anim.sx,
+          anim.sy,
+          effectiveAlpha,
+          rx,
+          ry,
+          bobY,
+        );
+        this.pushContactShadow(rx, ry, 2.9 * anim.sx, 1.9 * anim.sy);
       }
     }
 
@@ -1244,22 +1368,25 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
     const atlas = this.atlases.get(art.key as AtlasKey);
     if (!atlas) return;
 
-    const facing = facingFromVector(p4Aim(boss));
+    const hasLockedAim = Boolean(boss.archer?.attack?.aim ?? boss.regent?.attack?.aim);
+    const aimVec = p4Aim(boss);
+    const facing = hasLockedAim
+      ? facingFromVector(aimVec)
+      : stableFacing(this.lastBossFacing, aimVec);
+    this.lastBossFacing = facing;
     const motion = this.updateMotion(boss.bossSpawnId, boss.point);
-    const moving = motion.moving && Math.floor(motion.stride / 12) % 2 === 0;
     const dead = boss.hp <= 0 || boss.terminal?.outcome === 'bossDefeated';
     const isHit = !dead && this.impacts.has(boss.bossSpawnId);
-    const frameName = p4Frame(boss, {
-      tick: this.tick,
-      facing,
-      moving,
-      hit: isHit,
-    });
+    const inMovePhase =
+      boss.archer?.phase === 'approach' ||
+      boss.archer?.phase === 'step' ||
+      boss.regent?.phase === 'approach' ||
+      boss.regent?.phase === 'blink' ||
+      boss.binder?.phase === 'approach';
+    const moving = this.stepBossMovementState(motion, inMovePhase, dtSec);
 
     const deathElapsed = dead ? Math.max(0, this.tick - (boss.terminal?.tick ?? this.tick)) : 0;
     const deathProgress = Math.min(1, deathElapsed / BOSS_DEATH_SETTLE_TICKS);
-    const scaleX = dead ? 1 + 0.04 * deathProgress : 1;
-    const scaleY = dead ? 1 - 0.08 * deathProgress : 1;
     const alpha = p4Alpha(boss, this.tick, BOSS_DEATH_TICKS);
     const pivot = P4_PIVOTS[profile];
 
@@ -1273,22 +1400,71 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
     const py0 = Number.isNaN(this.prevBossY) ? boss.point.y : this.prevBossY;
     const rx = px0 + (boss.point.x - px0) * this.renderAlpha;
     const ry = py0 + (boss.point.y - py0) * this.renderAlpha;
-    if (alpha > 0.02) {
-      this.bossCard.anchor.position.set(rx * SCALE, 0, ry * SCALE);
+
+    if (profile === 'binder') {
+      if (!this.binderModel) {
+        this.binderModel = new ThreeBinderModel(this.group);
+      }
+      this.binderModel.update(boss, {
+        x: rx * SCALE,
+        z: ry * SCALE,
+        alpha: effectiveAlpha,
+        isHit,
+        dead,
+        deathProgress,
+        tick: this.tick,
+        dtSec,
+      });
+      if (alpha > 0.02) {
+        this.pushContactShadow(rx, ry, 2.75, 1.85);
+      }
+    } else if (alpha > 0.02) {
+      const anim = bossAnim({
+        boss,
+        tick: this.tick,
+        clock: this.animClock,
+        facing,
+        moving,
+        stride: this.bossStride,
+        dead,
+        deathElapsed,
+        deathSettleTicks: BOSS_DEATH_SETTLE_TICKS,
+        hit: isHit,
+      });
+      const frameName = atlas.getFrame(anim.frame)
+        ? anim.frame
+        : atlas.getFrame(anim.fallback)
+          ? anim.fallback
+          : p4Frame(boss, { tick: this.tick, facing, moving, hit: false });
+      const bobY = anim.bob * SCALE;
+
+      this.bossCard.anchor.position.set(rx * SCALE, bobY, ry * SCALE);
       this.bossCard.anchor.visible = this.applyCard(
         this.bossCard,
         atlas,
         frameName,
         pivot[0],
         pivot[1],
-        scaleX,
-        scaleY,
+        anim.sx,
+        anim.sy,
         isHit,
         effectiveAlpha,
         false,
       );
       if (this.bossCard.anchor.visible) {
-        this.pushContactShadow(rx, ry, 2.6 * scaleX, 1.7 * scaleY);
+        this.applyBossBackShell(
+          atlas,
+          frameName,
+          pivot[0],
+          pivot[1],
+          anim.sx,
+          anim.sy,
+          effectiveAlpha,
+          rx,
+          ry,
+          bobY,
+        );
+        this.pushContactShadow(rx, ry, 2.7 * anim.sx, 1.8 * anim.sy);
       }
     }
 
@@ -1398,6 +1574,10 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
     for (let i = 0; i < this.ghosts.length; i++) this.ghosts[i].card.mesh.geometry.dispose();
     this.turretCard.mesh.geometry.dispose();
     this.bossCard.mesh.geometry.dispose();
+    this.bossBackCard.mesh.geometry.dispose();
+    this.bossBackMat.dispose();
+    this.binderModel?.dispose();
+    this.binderModel = null;
     this.hookCard.mesh.geometry.dispose();
     for (let i = 0; i < this.actorPool.length; i++) {
       this.actorPool[i].mesh.geometry.dispose();
