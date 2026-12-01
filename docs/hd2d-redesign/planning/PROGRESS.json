@@ -1,0 +1,403 @@
+{
+  "schemaVersion": 1,
+  "workflowRevision": 2,
+  "initiative": "hd2d-redesign",
+  "baseline": {
+    "path": "docs/spikes/hd2d-redesign/BASELINE.md",
+    "approval": {
+      "quote": "duyệt",
+      "date": "2026-11-29",
+      "source": "chat-session-hd2d-redesign"
+    }
+  },
+  "orderSource": {
+    "path": "docs/hd2d-redesign/planning/P0_PLAN.md",
+    "normalization": "lf",
+    "revision": 1,
+    "orderSection": 6,
+    "dependencySection": 5,
+    "sha256": "807dae1de12a0ae8d0d41bca3cc2be08d7f287b29e6cc1dd249ca65284acee15",
+    "approval": {
+      "quote": "duyệt",
+      "date": "2026-11-29",
+      "source": "chat-session-hd2d-redesign"
+    }
+  },
+  "milestones": [
+    {
+      "id": "H-P1",
+      "plan": "docs/hd2d-redesign/planning/H-P1_PLAN.md",
+      "lock": "docs/hd2d-redesign/planning/locks/H-P1_LOCK.json",
+      "requiredSpecs": [
+        "docs/hd2d-redesign/planning/specs/H-P1_RENDER_ADAPTER.md",
+        "docs/hd2d-redesign/planning/specs/H-P1_THREE_PIPELINE.md"
+      ],
+      "requiredTargets": [],
+      "planningAudit": {
+        "status": "PASS",
+        "outputs": [
+          {
+            "path": "docs/hd2d-redesign/planning/H-P1_READINESS_AUDIT.md",
+            "normalization": "lf",
+            "sha256": "0054b5c52d597cd81557d67c633629b8b69687cd9e51810be610c94222822ef1"
+          }
+        ],
+        "issues": []
+      },
+      "tasks": [
+        {
+          "id": "H-P1-SPEC-01",
+          "file": "docs/hd2d-redesign/planning/tickets/H-P1-SPEC-01.md",
+          "dependsOn": [],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "docs/hd2d-redesign/planning/specs/H-P1_RENDER_ADAPTER.md",
+                "normalization": "lf",
+                "sha256": "bb6c4f1b0b004be15480650aca58854400706a7048265954299bc2c079f8168b"
+              }
+            ]
+          }
+        },
+        {
+          "id": "H-P1-SPEC-02",
+          "file": "docs/hd2d-redesign/planning/tickets/H-P1-SPEC-02.md",
+          "dependsOn": ["H-P1-SPEC-01"],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "docs/hd2d-redesign/planning/specs/H-P1_THREE_PIPELINE.md",
+                "normalization": "lf",
+                "sha256": "df9a1ecae26e375c9848882f5dd17dbe7e182d8b9b0da74eb3c98d71ead41ea1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "H-P1-CODE-01",
+          "file": "docs/hd2d-redesign/planning/tickets/H-P1-CODE-01.md",
+          "dependsOn": ["H-P1-SPEC-01"],
+          "completion": { "technical": "PASS", "outputs": [] }
+        },
+        {
+          "id": "H-P1-CODE-02",
+          "file": "docs/hd2d-redesign/planning/tickets/H-P1-CODE-02.md",
+          "dependsOn": ["H-P1-CODE-01", "H-P1-SPEC-02"],
+          "completion": { "technical": "PASS", "outputs": [] }
+        },
+        {
+          "id": "H-P1-CODE-03",
+          "file": "docs/hd2d-redesign/planning/tickets/H-P1-CODE-03.md",
+          "dependsOn": ["H-P1-CODE-02"],
+          "completion": { "technical": "PASS", "outputs": [] }
+        },
+        {
+          "id": "H-P1-VERIFY-01",
+          "file": "docs/hd2d-redesign/planning/tickets/H-P1-VERIFY-01.md",
+          "dependsOn": ["H-P1-CODE-03"],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "docs/hd2d-redesign/evidence/H-P1-VERIFY-01/README.md",
+                "normalization": "lf",
+                "sha256": "d652acd6c040521d1bbb0e68e71db6382b98c7e001a1bba277ed55b3b3269c0d"
+              }
+            ]
+          }
+        }
+      ],
+      "review": {
+        "ready": true,
+        "outputs": [
+          {
+            "path": "docs/hd2d-redesign/evidence/H-P1-VERIFY-01/README.md",
+            "normalization": "lf",
+            "sha256": "d652acd6c040521d1bbb0e68e71db6382b98c7e001a1bba277ed55b3b3269c0d"
+          }
+        ],
+        "issues": []
+      },
+      "acceptance": {
+        "outputs": [
+          {
+            "path": "docs/hd2d-redesign/evidence/H-P1-VERIFY-01/ACCEPTANCE.json",
+            "normalization": "lf",
+            "sha256": "7e31d4159be896029aee63c9836f44f41bdf95cfc1708fe28d0bdf181ec6fb03"
+          }
+        ],
+        "approval": {
+          "quote": "Nghiệm thu H-P1",
+          "date": "2026-11-29",
+          "source": "chat-session-hd2d-redesign (real mobile Wi-Fi playtest)"
+        }
+      }
+    },
+    {
+      "id": "H-P2",
+      "plan": "docs/hd2d-redesign/planning/H-P2_PLAN.md",
+      "lock": "docs/hd2d-redesign/planning/locks/H-P2_LOCK.json",
+      "requiredSpecs": [
+        "docs/hd2d-redesign/planning/specs/H-P2_ENV_PBR_SPEC.md",
+        "docs/hd2d-redesign/planning/specs/H-P2_ACTORS_ATLAS_SPEC.md"
+      ],
+      "requiredTargets": [
+        "docs/hd2d-redesign/planning/references/H-P2-CONCEPT-01/README.md",
+        "docs/hd2d-redesign/planning/references/H-P2-CONCEPT-02/README.md"
+      ],
+      "planningAudit": {
+        "status": "PASS",
+        "outputs": [
+          {
+            "path": "docs/hd2d-redesign/planning/H-P2_READINESS_AUDIT.md",
+            "normalization": "lf",
+            "sha256": "4392d6edd57a8ff03bceb638a9936d3e36ed1824a84d9392772783e1b6cdccd6"
+          }
+        ],
+        "issues": []
+      },
+      "tasks": [
+        {
+          "id": "H-P2-SPEC-01",
+          "file": "docs/hd2d-redesign/planning/tickets/H-P2-SPEC-01.md",
+          "dependsOn": [],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "docs/hd2d-redesign/planning/specs/H-P2_ENV_PBR_SPEC.md",
+                "normalization": "lf",
+                "sha256": "403a9322414e214112c47e2ce5bec3d93ab15bde273142c18c3e093bf2768aa2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "H-P2-SPEC-02",
+          "file": "docs/hd2d-redesign/planning/tickets/H-P2-SPEC-02.md",
+          "dependsOn": ["H-P2-SPEC-01"],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "docs/hd2d-redesign/planning/specs/H-P2_ACTORS_ATLAS_SPEC.md",
+                "normalization": "lf",
+                "sha256": "a1bc8d0d7af1605e2e0176daed3fa3037129f8fc981534dbb60776d9ee1d6eb4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "H-P2-CONCEPT-01",
+          "file": "docs/hd2d-redesign/planning/tickets/H-P2-CONCEPT-01.md",
+          "dependsOn": ["H-P2-SPEC-01"],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "docs/hd2d-redesign/planning/references/H-P2-CONCEPT-01/README.md",
+                "normalization": "lf",
+                "sha256": "0f7cd13fbcb337a6abb23cd3bc91f5f59e9cce808c8fb09670d3db1d96e928d9"
+              },
+              {
+                "path": "docs/hd2d-redesign/planning/references/H-P2-CONCEPT-01/env-concept-v1.png",
+                "normalization": "bytes",
+                "sha256": "8f6b43d9c66da6a34b68ddbeede7dc58a1887169e33f20358ff37dfb88e81b32"
+              },
+              {
+                "path": "docs/hd2d-redesign/planning/references/H-P2-CONCEPT-01/env-runtime-mockup-v1.png",
+                "normalization": "bytes",
+                "sha256": "7b13c5897b25cb77ac4709a9b8ca9617171f10cf3d29c55bbfff95ffc3bd0d86"
+              }
+            ]
+          },
+          "approval": {
+            "quote": "AWAITING VISUAL APPROVAL - approved",
+            "date": "2026-11-29",
+            "source": "chat-session-hd2d-redesign"
+          }
+        },
+        {
+          "id": "H-P2-CONCEPT-02",
+          "file": "docs/hd2d-redesign/planning/tickets/H-P2-CONCEPT-02.md",
+          "dependsOn": ["H-P2-SPEC-02"],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "docs/hd2d-redesign/planning/references/H-P2-CONCEPT-02/README.md",
+                "normalization": "lf",
+                "sha256": "1114fe2a49e53a9ce9f6cabf1ebf0fd4fb3a5751122bc0adce4503f25803c4ec"
+              },
+              {
+                "path": "docs/hd2d-redesign/planning/references/H-P2-CONCEPT-02/actors-concept-v1.png",
+                "normalization": "bytes",
+                "sha256": "3c3ab802beeab38457f1f67b8583fb6f5b2b5989a0939c3f99eaaa1b03527f4c"
+              },
+              {
+                "path": "docs/hd2d-redesign/planning/references/H-P2-CONCEPT-02/actors-crowd-mockup-v1.png",
+                "normalization": "bytes",
+                "sha256": "5c9d3c50da2e7ee78377f10c8d6eeb8b8f205b8cfc3a4301efaa7ffb723c6c80"
+              }
+            ]
+          },
+          "approval": {
+            "quote": "lgtm",
+            "date": "2026-11-30",
+            "source": "chat-session-hd2d-redesign"
+          }
+        },
+        {
+          "id": "H-P2-ART-01",
+          "file": "docs/hd2d-redesign/planning/tickets/H-P2-ART-01.md",
+          "dependsOn": ["H-P2-CONCEPT-01"],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "docs/hd2d-redesign/art/H-P2-ART-01/README.md",
+                "normalization": "lf",
+                "sha256": "d2dab8a22eec413b77e3eca609c5b8e0a26aedf72abd1d37f4562857e54a065c"
+              },
+              {
+                "path": "docs/hd2d-redesign/art/H-P2-ART-01/MANIFEST.md",
+                "normalization": "lf",
+                "sha256": "eea2259ba2327cac20b978e99d4132aa40e6c825bcd972e513f8c3055cdce97e"
+              }
+            ]
+          }
+        },
+        {
+          "id": "H-P2-ART-02",
+          "file": "docs/hd2d-redesign/planning/tickets/H-P2-ART-02.md",
+          "dependsOn": ["H-P2-CONCEPT-02"],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "public/assets/hd2d/actors/player-hd2d.png",
+                "normalization": "bytes",
+                "sha256": "7d0e625dd1b25bff77098f9d244241e4d259718cc93ce665a0ba9dc6eb4b188f"
+              },
+              {
+                "path": "public/assets/hd2d/actors/player-hd2d.json",
+                "normalization": "lf",
+                "sha256": "b05393a477ddb78aaef7fb585fd272e9fccbe2b9acc2799cd6fbc9da8f27ff7e"
+              },
+              {
+                "path": "public/assets/hd2d/actors/pack-actors-hd2d.png",
+                "normalization": "bytes",
+                "sha256": "ca836f511863a4d00fde08ee35ebd5499c71c0dd618e448e136b99117c34d5c4"
+              },
+              {
+                "path": "public/assets/hd2d/actors/pack-actors-hd2d.json",
+                "normalization": "lf",
+                "sha256": "08f97f51bd03e332577074bff2ccc0a24d52bbadaa8adb81552254c61a35ca15"
+              },
+              {
+                "path": "docs/hd2d-redesign/art/H-P2-ART-02/bindings-v1.json",
+                "normalization": "lf",
+                "sha256": "7bc1f260a36d806cc6c8f87956353d8e050cdf1cc77d8d0e2e482c990c73e62b"
+              }
+            ]
+          }
+        },
+        {
+          "id": "H-P2-CODE-01",
+          "file": "docs/hd2d-redesign/planning/tickets/H-P2-CODE-01.md",
+          "dependsOn": ["H-P2-ART-01"],
+          "completion": { "technical": "PASS", "outputs": [] }
+        },
+        {
+          "id": "H-P2-CODE-02",
+          "file": "docs/hd2d-redesign/planning/tickets/H-P2-CODE-02.md",
+          "dependsOn": ["H-P2-ART-02", "H-P2-CODE-01"],
+          "completion": { "technical": "PASS", "outputs": [] }
+        },
+        {
+          "id": "H-P2-VERIFY-01",
+          "file": "docs/hd2d-redesign/planning/tickets/H-P2-VERIFY-01.md",
+          "dependsOn": ["H-P2-CODE-02"],
+          "completion": {
+            "technical": "PASS",
+            "outputs": [
+              {
+                "path": "docs/hd2d-redesign/evidence/H-P2-VERIFY-01/README.md",
+                "normalization": "lf",
+                "sha256": "da64b8654eb73241b7cb2a0a23e231ade88e35c71a6f58757f5d8181c04bd1ea"
+              }
+            ]
+          }
+        }
+      ],
+      "review": {
+        "ready": false,
+        "outputs": [
+          {
+            "path": "docs/hd2d-redesign/evidence/H-P2-VERIFY-01/README.md",
+            "normalization": "lf",
+            "sha256": "da64b8654eb73241b7cb2a0a23e231ade88e35c71a6f58757f5d8181c04bd1ea"
+          },
+          {
+            "path": "docs/hd2d-redesign/evidence/H-P2-VERIFY-01/PLAYTEST_FEEDBACK_2026-11-30.md",
+            "normalization": "lf",
+            "sha256": "e32ea347d79c6ceac38af96a76e6dfb287fe93b3e35f2ac99f96a3a41b6ea0f1"
+          }
+        ],
+        "issues": [
+          "WALLS: Tường nhìn chắp vá/không rõ ràng — cần tham khảo thêm game khác làm lại; tường Nam nên là tường bị ẩn/cắt mờ 1 phần để thấy nhân vật chứ không phải bản chất thấp sẵn.",
+          "STYLE_25D_BLOOM: Quái & nhân vật còn phẳng, chưa có cảm giác 2.5D và lệch độ sắc nét với môi trường — cần đồng bộ 1 chuẩn Pixel Art toàn bộ (nhân vật, quái, môi trường, UI/UX) và giảm Bloom (chỉ dùng mạnh lúc skill bùng nổ).",
+          "DEV_PANEL: Chưa nghiệm thu được skill do chưa trang bị được — cần bảng điều khiển Dev mở bằng phím tắt để config nhanh (trang bị skill, bật/tắt AI quái đứng yên/hành động, vào/ra phòng Boss, các tham số test khác).",
+          "PERFORMANCE: Thường xuyên giật lag — cần profile và tối ưu dứt điểm."
+        ]
+      },
+      "acceptance": null
+    },
+    {
+      "id": "H-P3",
+      "plan": "docs/hd2d-redesign/planning/H-P3_PLAN.md",
+      "lock": "docs/hd2d-redesign/planning/locks/H-P3_LOCK.json",
+      "requiredSpecs": [],
+      "requiredTargets": [],
+      "planningAudit": { "status": "NOT_RUN", "outputs": [], "issues": [] },
+      "tasks": [],
+      "review": { "ready": false, "outputs": [], "issues": [] },
+      "acceptance": null
+    },
+    {
+      "id": "H-P4",
+      "plan": "docs/hd2d-redesign/planning/H-P4_PLAN.md",
+      "lock": "docs/hd2d-redesign/planning/locks/H-P4_LOCK.json",
+      "requiredSpecs": [],
+      "requiredTargets": [],
+      "planningAudit": { "status": "NOT_RUN", "outputs": [], "issues": [] },
+      "tasks": [],
+      "review": { "ready": false, "outputs": [], "issues": [] },
+      "acceptance": null
+    },
+    {
+      "id": "H-P5",
+      "plan": "docs/hd2d-redesign/planning/H-P5_PLAN.md",
+      "lock": "docs/hd2d-redesign/planning/locks/H-P5_LOCK.json",
+      "requiredSpecs": [],
+      "requiredTargets": [],
+      "planningAudit": { "status": "NOT_RUN", "outputs": [], "issues": [] },
+      "tasks": [],
+      "review": { "ready": false, "outputs": [], "issues": [] },
+      "acceptance": null
+    },
+    {
+      "id": "H-P6",
+      "plan": "docs/hd2d-redesign/planning/H-P6_PLAN.md",
+      "lock": "docs/hd2d-redesign/planning/locks/H-P6_LOCK.json",
+      "requiredSpecs": [],
+      "requiredTargets": [],
+      "planningAudit": { "status": "NOT_RUN", "outputs": [], "issues": [] },
+      "tasks": [],
+      "review": { "ready": false, "outputs": [], "issues": [] },
+      "acceptance": null
+    }
+  ]
+}

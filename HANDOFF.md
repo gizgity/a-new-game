@@ -4,30 +4,19 @@
 Xây dựng game HTML5 action roguelike hoàn chỉnh ở quy mô MVP, mobile-first + desktop-equivalent trên browser (điện thoại dọc/ngang, tablet và desktop keyboard/mouse), cùng gameplay depth, combat precision và visual quality. Ưu tiên free-tier, KISS, hiệu năng và khả năng mở rộng vừa đủ.
 
 ## TASK GOAL
-Hoàn tất dọn dẹp repository sau release bản Dungeon Rework (DR-P1..DR-P6): gỡ bỏ hoàn toàn phiên bản Arena cũ, gộp entry chính vào `src/main.ts`, và audit lại toàn bộ tài liệu gốc cho khớp thực tế hiện tại.
+Triển khai initiative `hd2d-redesign` (đã merge từ `spike/hd2d-redesign` sang `main`): thiết kế lại toàn diện CURSEBREAK sang phong cách **HD-2D Pixel (Three.js 2.5D + Unified Art/VFX/HUD/UX + Dual-Target Web/PC)** theo quy trình tối giản `feature-planning` (`H-P1`..`H-P7`).
 
-## CURRENT — REPO CLEANUP & DOCS AUDIT · 2026-11-29
+## CURRENT — `hd2d-redesign` · `H-P4` rev2 (`AWAITING PLAYTEST`) · 2026-12-01
 
-### 1. Dọn dẹp code, assets, tools và tests cũ
-- **Entry duy nhất:** `index.html` → [src/main.ts](src/main.ts) bootstrap trực tiếp `mountDungeonExpeditionFixture` (`experienceP6: true`) từ [src/game/dungeon/expeditionApp.ts](src/game/dungeon/expeditionApp.ts) (di chuyển từ `src/playtest/dungeonExpeditionFixture.ts`).
-- **UI Controls:** di chuyển `src/playtest/dungeonActionFixture.ts` → [src/ui/DungeonActionControls.ts](src/ui/DungeonActionControls.ts).
-- **Xóa bỏ hoàn toàn bản cũ & harness trung gian:**
-  - Xóa `audition.html`, `design-harness.html`, `harness-preview.html`, `src/entry.ts`, `src/style.css`, `src/playtest/`, `src/harness/`.
-  - Xóa toàn bộ code Arena cũ trong `src/game/`, `src/game/config/`, `src/ui/` và 31 file test Arena cũ trong `tests/` (chỉ giữ `tests/dungeon-*.test.mjs`).
-  - Tách sạch [ActorArt.ts](src/game/ActorArt.ts), [ActorPose.ts](src/game/ActorPose.ts), [movement.ts](src/game/movement.ts) khỏi `combat.ts` cũ.
-  - Xóa assets thừa (`public/assets/arena/`, `public/assets/vfx/`, 4 file SVG HUD cũ trong `public/assets/ui/`) và `tools/pack-arrival-edge.py`.
-  - Cập nhật [vite.config.ts](vite.config.ts) (bỏ multi-page harness) và [package.json](package.json) (`npm test` biên dịch đúng các module Dungeon + chạy `node --test tests/*.test.mjs`).
-
-### 2. Audit tài liệu gốc & `docs/`
-- Xóa các thư mục tài liệu lịch sử của bản Arena cũ trong `docs/` (`q1..q13`, `combat-v2`, `art-reference`, `early-run-balance`, v.v.); giữ nguyên [docs/dungeon-redesign/](docs/dungeon-redesign/).
-- Viết lại [GAME_BRIEF.md](GAME_BRIEF.md), [ART_BIBLE.md](ART_BIBLE.md), [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md) đúng với kiến trúc và gameplay Dungeon Expedition hiện tại.
-
-### 3. Kiểm chứng kỹ thuật
-- `npm run typecheck`: **PASS**.
-- `npm test`: **246/246** unit tests Dungeon **PASS** (`0 fail`, đã cập nhật test `V-11` trong [dungeon-crowd-perf.test.mjs](tests/dungeon-crowd-perf.test.mjs) theo `src/main.ts`).
-- `npm run build`: **PASS** (`96` modules, `dist/` build sạch).
-- **Chưa commit / chưa redeploy bản dọn dẹp.**
-- **Phần DR-P6 chưa kiểm (`NOT CHECKED`):** thiết bị Android/iOS vật lý, iOS Safari, Tablet thật, Desktop chuột–phím thật, cảm nhận nghe nhạc & rung thực tế, **Visual Approval (bản tích hợp)** và **User Playtest Acceptance DR-P6**.
+- **Source of Truth của initiative:** [docs/hd2d-redesign/PLAN.md](docs/hd2d-redesign/PLAN.md).
+- **`H-P1`..`H-P3` (`DONE` / `ACCEPTED`):** Render Adapter, Three.js WebGPU/WebGL2, 60 FPS crowd 200 quái, PBR env + Tường Nam cutaway, Dev Panel `F9`, Player 116-frame sprite sheet + normal map + nội suy mượt 120/144Hz.
+- **`H-P4` rev2 (Hoàn tất Nhóm 1 + Nhóm 2, kỹ thuật PASS — chờ User playtest `2026-12-01`):**
+  - **Nhóm 1 — Làm lại toàn bộ hệ VFX tách biệt bản sắc (`ThreeVfxMasks.ts` 16 mask riêng + `ThreeSkillVfx.ts` nối trực tiếp `BossVfxPresentation`):**
+    - Đủ 100% 6 loại VFX quái thường (`Grunt` cào đỏ `claw`, `Bulwark` nứt xanh `crack`+`hex`, `Volatile` nổ lửa `flame`+`crack`, `Affix` cột vàng `pillar` / tia `beam`, đạn `Archer`/`Spines`), đủ 30 loại VFX + trạng thái liên tục của 4 Boss từ `p4BossVfxView.ts`, và tách riêng hình dạng `A1..A8` cho Player (`A3` lục giác `hex`, `A5` trụ lửa + `crack`, `A7` khiên bát giác `octa`).
+  - **Nhóm 2 — Sửa Warden & dựng Seal Binder 3D bằng Blender 5.3.0:**
+    - **Warden:** khóa `footY = 198` cho mọi pose (`build-boss-hd2d.mjs`), thêm `stableFacing` hysteresis chống lật hướng 45° khi đi vòng quanh Player, không cắt ngang chu kỳ đi sang `frames.hit` khi bị đánh (giữ white hit-flash shader), và nhịp bước nặng `stride / 22`.
+    - **Seal Binder (Blender 5.3.0 local đã cài sẵn!):** dựng 3D đá vát cạnh đúng 100% silhouette gốc (`docs/hd2d-redesign/art/H-P4-ART-02/scripts/bake_binder_blender.py` + `pack-binder-blender.mjs`), bake đủ 10 pose + `binder/seal` sang [boss-binder-hd2d.png](public/assets/hd2d/actors/boss-binder-hd2d.png) (`1280×479`) và **true 3D tangent-space normal map** [boss-binder-hd2d-normal.png](public/assets/hd2d/actors/boss-binder-hd2d-normal.png) (xóa bản primitive `ThreeBinderMonolith.ts`).
+  - **Verify:** `npm run typecheck`, `npm test` (`261/261` PASS), `npm run build` PASS.
 
 ## NEXT ACTION
-Người dùng kiểm tra diff / playtest bản hiện tại và xác nhận commit + deploy lên `main` (hoặc giao task cân bằng / tính năng tiếp theo). Checklist playtest DR-P6 tham chiếu tại [DR-P6-VERIFY-01/README.md](docs/dungeon-redesign/evidence/DR-P6-VERIFY-01/README.md).
+**Chờ User playtest/duyệt `H-P4` rev2** (chạy `npm run dev` → mở `?renderer=three`, bật `F9` kiểm tra): (1) Seal Binder bản Blender 3D + normal map thật; (2) Warden đi vòng & ra đòn không còn giật/cancel animation; (3) VFX quái thường & 4 Boss đã hiện đầy đủ, hết trùng lặp. Sau khi duyệt, chốt chuyển sang `H-P5` (hoặc dùng Blender đã cài sẵn làm thêm frame đi bộ quái/Boss nếu User muốn).

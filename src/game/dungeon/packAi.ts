@@ -94,6 +94,11 @@ export class DungeonPackAI {
     return state ? { ...state, phase: live(this.encounter.actors.get(actorId)!) ? state.phase : 'dead' as const } : null;
   }
 
+  /** Zero-allocation read-only view for renderers (do not mutate). */
+  peekState(actorId: number): Readonly<Brain> | undefined {
+    return this.brains.get(actorId);
+  }
+
   actionTargets(activeOnly = false): ActionTarget[] {
     const targets: ActionTarget[] = [];
     for (const actor of this.encounter.actors.values()) {

@@ -39,6 +39,7 @@ export class DungeonPackCombat {
   private readonly dungeonActors: Map<number, DungeonDamageActor>;
   private dungeonPlayerId: number | undefined;
   private warden: BossEncounter | null = null;
+  devFreezeAi = false;
 
   constructor(private readonly encounter: DungeonEncounter, private readonly queries: WorldQueries, private readonly node: DungeonNodeStats,
     readonly profileId: BossProfileId = 'warden', readonly adaptiveScale: AdaptiveBossScale = DEFAULT_ADAPTIVE_SCALE) {
@@ -105,6 +106,14 @@ export class DungeonPackCombat {
     this.closeBoss();
   }
 
+  devLeaveBoss(tick: number) {
+    if (this.warden) {
+      this.warden.close(tick, 'discarded');
+      this.warden = null;
+    }
+    this.closeBoss();
+  }
+
   private closeBoss() {
     this.resolver.discardZoneAttacks('boss');
     this.actions.leaveZone();
@@ -137,6 +146,7 @@ export class DungeonPackCombat {
       cancelPendingEchoes: frame.cancelPendingEchoes,
       playerProtection: { owner: player.id, dash: frame.protection },
       beforeContacts: () => {
+        if (this.devFreezeAi) return;
         if (warden) {
           warden.begin(tick, player, actor => Math.max(frame.slowFor?.(actor) ?? 0, this.resolver.slowFor(actor.id, tick)));
           return;
@@ -154,7 +164,9 @@ export class DungeonPackCombat {
         const member = this.encounter.actors.get(actor.id);
         return member ? this.ai.defenseFor(member, contactTick) : undefined;
       },
-      atDeadline: () => warden ? warden.atDeadline(tick, player) : due.flatMap(windup => {
+      atDeadline: () => {
+        if (this.devFreezeAi) return [];
+        return warden ? warden.atDeadline(tick, player) : due.flatMap(windup => {
         if (!this.ai.finishWindup(token, tick, windup, 'commit')) {
           cues.cancelled.push(this.cue(windup, 'cancel'));
           return [];
@@ -167,7 +179,8 @@ export class DungeonPackCombat {
           selfDetonations.push({ token, tick, zone: actor.zone, target: actor.id, attackId: cue.attackId, kind: 'selfDetonated', owner: null });
         }
         return this.emissions(cue, actor);
-      }),
+      });
+      },
     });
     if (!batch) return null;
     if (!warden) {

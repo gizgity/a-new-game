@@ -17,11 +17,10 @@
 - Agent phải đối chiếu actual với approved target ở trạng thái và scale chơi thật; kỹ thuật PASS, user visual approval và user playtest acceptance là ba kết quả khác nhau.
 
 ## Feature Planning — Planning trước implementation
-- Trước planning/resume scope dùng workflow theo pha, dùng `.agents/skills/feature-planning/SKILL.md`; đọc `docs/dungeon-redesign/planning/WORKFLOW.md`, `SPEC_LOCK.md`, draft/ticket được giao và mục CURRENT của `HANDOFF.md`.
-- **Pha 0 (`$feature-planning spike <slug>` — trước P0):** vùng khám phá/brainstorm tương tác 1-1 cho ý tưởng/feature/rework mới trước khi mở P0; cho phép thử nghiệm tự do trong `docs/spikes/<slug>/` và sandbox tạm, không chạm `PROGRESS.json` hay production của initiative đang chạy. Kết thúc bằng quyết định user: `PROMOTE → P0`, `PARK`, hoặc `DROP`.
-- **Flow theo milestone:** planning → khóa specs → implement → nghiệm thu từng milestone, xong mốc đó mới chuyển mốc kế. CODE/ART production/integration cần lock của milestone hiện tại còn hiệu lực, spec/target đúng revision và dependencies đủ. Thay spec sau lock phải nêu delta/impact, đánh dấu phần affected STALE và cập nhật theo approval; không tự đổi gameplay/Bible/DDR.
-- **`$feature-planning next`** (hoặc `run`) vận hành như **orchestrated workflow theo pha**: tự kiểm tiến độ bằng `node docs/dungeon-redesign/planning/next.mjs next --json`, chạy liên tục từng mục/ticket trong pha hiện tại theo chu trình **Orchestrator (`neon`/`sonnet`/`sol`) → Coder (`hydrogen`/`haiku`/`luna`) → Reviewer/QA (`neon`/`sonnet`/`sol`)**. Nếu 1 mục bị block cần human nhưng không ảnh hưởng mục độc lập khác, đưa vào nhánh chờ (`waitingHuman`) và tiếp tục làm các mục không phụ thuộc. Specs/visual/playtest vẫn cần user approval đúng scope; QA `PASS` không thay user approval.
-- Sau mỗi mục đạt QA `PASS`, cập nhật `PROGRESS.json`/ticket rồi tự tiếp mục kế trong cùng pha; cập nhật `HANDOFF.md` khi dừng ở human gate, hoàn tất pha hoặc chạy chế độ `step`. Ghi đúng một next action trong handoff.
+- Dùng `.agents/skills/feature-planning/SKILL.md`: quy trình tối giản chỉ gồm **2 file trạng thái** là `HANDOFF.md` (snapshot + 1 `NEXT ACTION`) và `docs/<initiative>/PLAN.md` (quyết định đã chốt, roadmap milestone, spec + checklist của milestone hiện tại).
+- **Spike (tùy chọn, `$feature-planning spike <slug>`):** brainstorm/thử nghiệm 1-1 tại `docs/spikes/<slug>/` và sandbox tạm trước khi mở plan chính thức.
+- **Flow theo milestone:** Plan trong `PLAN.md` → **User duyệt** → Implement & tự verify → **User playtest/duyệt visual** → chuyển milestone kế. Không dùng `PROGRESS.json`, `next.mjs`, `SPEC_LOCK.md`/hash `sha256` hay tách `tickets/*.md` cho luồng đang chạy/mới.
+- **Không spawn subagent để viết doc/plan và không spawn subagent QA riêng.** Agent chính tự lập plan, tự đối chiếu kết quả với `PLAN.md`, cập nhật checklist + `HANDOFF.md`, và dừng ở các cổng cần User duyệt (plan, visual, playtest).
 
 ## Ngôn ngữ
 - Ngôn ngữ mặc định của repository là tiếng Việt. Trao đổi, tài liệu, báo cáo, task notes và handoff dùng tiếng Việt.
@@ -76,8 +75,8 @@ docs/dungeon-redesign/  # hồ sơ planning, specs, locks, references và eviden
 - **Nghiên cứu game tương tự trước khi trình duyệt thiết kế.** Với thiết kế mới hoặc redesign gameplay, layout, HUD/UI hay visual, đối chiếu ít nhất **ba game** gần vấn đề cần giải về thể loại, tương tác hoặc nền tảng.
 
 ## Kiểm thử
-- Chạy typecheck/build/test sau thay đổi implementation liên quan.
-- Focused tests cho gameplay logic rủi ro cao; playtest ngắn sau milestone gameplay.
+- Chạy `npm run typecheck`, `npm test`, `npm run build` sau thay đổi implementation liên quan.
+- **Chỉ viết automated test cho core gameplay/simulation logic** (combat math, AI, state transitions, luật world/session/progression, bất biến mô phỏng). **Không viết unit/automated test cho UI, DOM, HUD, layout, styling hay visual/asset manifests** — kiểm các phần đó bằng playtest/đối chiếu hình ảnh.
 - Không tự xây comprehensive QA, E2E suite, replay framework hay CI phức tạp.
 - Không chạy build/test nếu chỉ sửa Markdown; kiểm tra diff và tính nhất quán của tài liệu.
 
@@ -92,13 +91,9 @@ docs/dungeon-redesign/  # hồ sơ planning, specs, locks, references và eviden
 - Báo cáo cuối task ngắn gọn: thay đổi, kiểm tra, blocker/next step.
 
 ## Sử dụng subagent
-- **Phân vai & model mặc định theo công cụ:**
-  - **Orchestrator (model chính):** Antigravity `neon` · Claude Code `sonnet` · GPT/Codex `sol`
-  - **Coder subagent:** Antigravity `hydrogen` (`Model: "flash"`) · Claude Code `haiku` · GPT/Codex `luna`
-  - **Reviewer / QA subagent (độc lập):** Antigravity `neon` (`Model: "inherit"`) · Claude Code `sonnet` · GPT/Codex `sol`
-- **Trong luồng `feature-planning` (pha 2 orchestrated workflow, không áp dụng cho pha 0 `spike`):** Orchestrator chốt contract/brief → giao **Coder** triển khai → gọi **Reviewer/QA** đối chiếu độc lập (tối đa 2 vòng fix nếu `CHANGES_REQUIRED`) → Orchestrator chạy verify cuối và cập nhật `PROGRESS.json`/`HANDOFF.md`.
-- **Ngoài luồng `feature-planning`:** ưu tiên dùng Coder subagent khi phiên chính dài (`>300k` context) hoặc task rõ ranh giới, khối lượng viết/sửa lớn, ít rủi ro phá bất biến lõi; tránh spawn cho task rất nhỏ vài dòng.
-- **Brief giao Coder:** ghi rõ spec/file cần đọc, deliverables, ràng buộc (không tự đổi gameplay/balance/file khóa hash, không tự sửa `PROGRESS.json`/`HANDOFF.md` trừ khi được giao, lưu ý PowerShell 5.1 dùng `;`).
+- **Không dùng subagent cho planning/viết doc và không dùng subagent Reviewer/QA riêng.** Agent chính tự viết plan/spec, tự đối chiếu diff/AC và chạy verify kỹ thuật.
+- **Coder subagent (tùy chọn, Antigravity `Model: "flash"` / Claude `haiku` / Codex `luna`):** chỉ gọi khi phiên chính dài (`>300k` context) hoặc có tác vụ **code lớn, ranh giới rõ** / nhiều module code độc lập làm song song; tránh spawn cho task nhỏ hoặc việc viết tài liệu.
+- **Brief giao Coder (khi có dùng):** ghi rõ file cần đọc, deliverables, ràng buộc (không tự đổi gameplay/balance/scope, không tự sửa `HANDOFF.md`/`PLAN.md` trừ khi được giao, lưu ý PowerShell 5.1 dùng `;`).
 
 ## Deployment
 - Người dùng đã cho phép tự deploy sau khi hoàn tất công việc và các kiểm tra phù hợp PASS, không cần chờ xác nhận riêng.

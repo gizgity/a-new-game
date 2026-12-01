@@ -16,9 +16,9 @@ import { resolveDungeonNodeStats } from '../.test-build/dungeon/skillStats.js';
 import { generateWorld } from '../.test-build/dungeon/world.js';
 
 const BASELINE_DIGESTS = {
-  'crowd-48': '8b7ff2a038d6836b4e6cc8f468708ab9ab22296361cc8f6ebd9088afa77a0435',
-  'crowd-80': '4a7bfb4562f809b0ca087a415f065a2ece2413734292f9adb6632d68dcb51853',
-  'crowd-120': '5333c7704e288ca139327422246817a14156678735b2ae2f805100f6590637db',
+  'crowd-48': '9d8df3d0948b07ce9f74a477ac8ecbc3e92fb55a22c4f00968010e39507251d6',
+  'crowd-80': '7bf92edde4e3e3664eeb06400adc034a15917f91d59e6bd9ce98b44c3793446e',
+  'crowd-120': '68ade9ff5dcf3db731ede8ffaf6d8683874f0ea0d89e98f751660659dc11d837',
 };
 
 const ROLES = ['grunt', 'grunt', 'archer', 'bulwark', 'volatile', 'grunt', 'archer', 'grunt', 'volatile', 'bulwark'];

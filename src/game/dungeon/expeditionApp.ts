@@ -1,15 +1,14 @@
-import Phaser from 'phaser';
 import { setLocale, t, type Locale, type TranslationKey } from '../../i18n';
 import { AdaptiveMusic } from '../AdaptiveMusic';
-import { preloadActorArt } from '../ActorArt';
 import { FIXED_STEP } from '../movement';
 import { DUNGEON_CLEAR, DUNGEON_FLASK } from '../config/dungeonEncounters';
 import { DUNGEON_REWARDS } from '../config/dungeonResolution';
+import { createDungeonRendererAdapter, resolveRendererKind } from '../../render/createAdapter';
+import type { DungeonRendererAdapter } from '../../render/types';
 import { checkBossEntry } from './bossEntry';
 import { WorldCamera, type Rect } from './camera';
 import { computeEffectiveMusicGain, DungeonMusicTracker, type DungeonMusicSnapshot } from './dungeonMusic';
 import { DungeonTutorialTracker } from './dungeonTutorial';
-import { DungeonEnvironment, loadDungeonMetadata, queueDungeonArt } from './environment';
 import {
   defaultDungeonSettings,
   defaultStorageAccess,
@@ -24,9 +23,8 @@ import { DungeonP2Audio } from './p2Audio';
 import type { MapIdentity } from './roster';
 import { WorldSession } from './session';
 import { resolveDungeonNodeStats } from './skillStats';
-import { DungeonSkillView, queueDungeonSkillArt } from './skillView';
-import { DungeonView } from './view';
 import { DungeonExpeditionUi } from '../../ui/DungeonExpeditionUi';
+import { DungeonDevPanel } from '../../ui/DungeonDevPanel';
 import { DungeonMinimap } from '../../ui/DungeonMinimap';
 import { DungeonP3Panel } from '../../ui/DungeonP3Panel';
 import { renderDungeonTutorialBanner } from '../../ui/DungeonSettingsView';
@@ -132,10 +130,9 @@ export function mountDungeonExpeditionFixture(
   let phase: CombatPhase = 'idle';
   let generation = 0;
   let sequence = 0;
-  let game: Phaser.Game | undefined;
   let session: WorldSession | undefined;
   let camera: WorldCamera | undefined;
-  let view: DungeonView | undefined;
+  let adapter: DungeonRendererAdapter | undefined;
   let map: DungeonMinimap | undefined;
   let fetches: AbortController | undefined;
   let digest = '';
@@ -146,6 +143,12 @@ export function mountDungeonExpeditionFixture(
   let wasFrozen = false;
   let notice: { key: TranslationKey; until: number; flask: boolean } | undefined;
   let p: Point = { x: 0, y: 0 };
+  const prevP = { x: 0, y: 0 };
+  const renderP = { x: 0, y: 0 };
+  const snapRenderP = (pt: Point) => {
+    prevP.x = renderP.x = pt.x;
+    prevP.y = renderP.y = pt.y;
+  };
   let angle = Math.PI / 2;
   let playRect: Rect = { x: 0, y: 0, width: 1, height: 1 };
   let aimPoint: Point | null = null;
@@ -172,6 +175,9 @@ export function mountDungeonExpeditionFixture(
   let frameDeltaCursor = 0;
   let frameDeltaTotal = 0;
   let lastFrameTimestampMs = 0;
+  let emaSimMs = 0;
+  let emaRenderMs = 0;
+  let emaUiMs = 0;
 
   const p2Audio = new DungeonP2Audio(assetUrl);
   const musicTracker = new DungeonMusicTracker();
@@ -810,6 +816,7 @@ export function mountDungeonExpeditionFixture(
   function setPhase(next: CombatPhase) {
     phase = next;
     root.dataset.phase = phase;
+    adapter?.setPaused(next !== 'playing');
     if (next !== 'paused' && next !== 'map') {
       pausedByBlur = false;
       returnToPauseFromMap = false;
@@ -831,11 +838,23 @@ export function mountDungeonExpeditionFixture(
     syncMusic();
   }
 
-  function drawWorld(deltaMs = 0) {
-    if (!view || !camera || !session) return;
-    const skillFrame = actionControls.render(session, camera, p, facing());
-    view.render(camera, session.gate, p, angle, lastMove, aimPoint, undefined, deltaMs, skillFrame,
-      actionControls.live ?? undefined, session.queries);
+  function drawWorld(deltaMs = 0, visualPlayer: Point = p, renderAlpha = 1) {
+    if (!adapter || !camera || !session) return;
+    const skillFrame = actionControls.render(session, camera, visualPlayer, facing());
+    adapter.render({
+      camera,
+      session,
+      gate: session.gate,
+      player: visualPlayer,
+      angle,
+      moving: lastMove,
+      aim: aimPoint,
+      deltaMs,
+      renderAlpha,
+      skillFrame,
+      live: actionControls.live ?? undefined,
+      queries: session.queries,
+    });
   }
 
   function layout(refreshModality = false) {
@@ -862,7 +881,7 @@ export function mountDungeonExpeditionFixture(
     locate(host, playRect);
     locate(dialog, playRect);
     camera?.resize(playRect, p);
-    game?.scale?.resize(playRect.width, playRect.height);
+    adapter?.resize(playRect);
     drawWorld();
     renderTutorialBanner(true);
     return true;
@@ -878,15 +897,11 @@ export function mountDungeonExpeditionFixture(
     actionControls.stop();
     session?.exit();
     session = undefined;
-    view?.destroy();
-    view = undefined;
+    adapter?.destroy();
+    adapter = undefined;
     map?.destroy();
     map = undefined;
     camera = undefined;
-    if (game) {
-      game.destroy(true);
-      game = undefined;
-    }
     host.replaceChildren();
     mapHost.replaceChildren();
     legend.textContent = '';
@@ -955,7 +970,7 @@ export function mountDungeonExpeditionFixture(
       syncMusic();
       return;
     }
-    if (phase !== 'playing' || !session || !camera || !view || !map) return;
+    if (phase !== 'playing' || !session || !camera || !adapter || !map) return;
     if (dt > 0) {
       if (frameDeltasRing.length < MAX_FRAME_SAMPLES) {
         frameDeltasRing.push(dt);
@@ -966,14 +981,14 @@ export function mountDungeonExpeditionFixture(
       frameDeltaTotal++;
     }
     lastFrameTimestampMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
-    const elapsed = dropDelta ? 0 : Math.min(0.1, dt / 1000);
+    const elapsed = dropDelta ? 0 : Math.min(0.05, dt / 1000);
     dropDelta = false;
     if (bossDeathHold) {
       bossDeathHold.elapsedMs += elapsed * 1000;
       dtBank += elapsed;
       while (dtBank + 1e-10 >= FIXED_STEP) {
         dtBank -= FIXED_STEP;
-        view.advanceDeathHold();
+        adapter.advanceDeathHold();
       }
       if (bossDeathHold.elapsedMs >= bossDeathHold.durationMs) {
         finalizeNodeOutcome(bossDeathHold.outcome);
@@ -1024,6 +1039,7 @@ export function mountDungeonExpeditionFixture(
       return { point: current.queries.move(p, delta, 16, 'world'), zone: current.insideBoss(p) ? 'boss' as const : 'dungeon' as const };
     }
 
+    const tSimStart = typeof performance !== 'undefined' ? performance.now() : 0;
     while (dtBank + 1e-10 >= FIXED_STEP) {
       if (freezing()) { syncFreeze(); break; }
       stepped = true;
@@ -1038,7 +1054,7 @@ export function mountDungeonExpeditionFixture(
       const liveFrame = actionControls.liveFrame;
       if (live) {
         if (liveFrame) {
-          view.advanceP2(live, liveFrame, camera);
+          adapter.advanceP2(live, liveFrame, camera);
           for (const evt of liveFrame.action.events) {
             if (evt.type === 'dash') dashCountDelta++;
             else if (evt.type === 'commit' && (evt.slot === 0 || evt.slot === 1)) usedSubSkill = true;
@@ -1046,8 +1062,14 @@ export function mountDungeonExpeditionFixture(
           if (liveFrame.flaskOutcome === 'used') usedFlask = true;
           if (liveFrame.snapshot.draftPending) draftPending = true;
         }
-        if (liveFrame?.entry) camera.snap(live.player.point);
-        else walked += Math.hypot(live.player.point.x - p.x, live.player.point.y - p.y);
+        if (liveFrame?.entry) {
+          camera.snap(live.player.point);
+          snapRenderP(live.player.point);
+        } else {
+          prevP.x = p.x;
+          prevP.y = p.y;
+          walked += Math.hypot(live.player.point.x - p.x, live.player.point.y - p.y);
+        }
         p = live.player.point;
         if (live.status !== 'playing') {
           if (live.status === 'postBoss' || live.status === 'victory' || live.status === 'defeat') {
@@ -1071,11 +1093,17 @@ export function mountDungeonExpeditionFixture(
       session.reveal(p);
       if (freezing()) syncFreeze();
     }
+    const tSimEnd = typeof performance !== 'undefined' ? performance.now() : 0;
     p2Audio.flush();
     if (stepped || !wantsMove) lastMove = walked > 0.1;
-    view.advancePlayerWalk(walked);
-    camera.update(p, aimPoint, elapsed, phase === 'playing');
-    drawWorld(elapsed * 1000);
+    adapter.advancePlayerWalk(walked);
+    const alpha = phase === 'playing' && !freezing() ? Math.max(0, Math.min(1, dtBank / FIXED_STEP)) : 1;
+    renderP.x = prevP.x + (p.x - prevP.x) * alpha;
+    renderP.y = prevP.y + (p.y - prevP.y) * alpha;
+    camera.update(renderP, aimPoint, elapsed, phase === 'playing');
+    const tRenderStart = typeof performance !== 'undefined' ? performance.now() : 0;
+    drawWorld(elapsed * 1000, renderP, alpha);
+    const tRenderEnd = typeof performance !== 'undefined' ? performance.now() : 0;
     map.update(session, p, angle);
     updateP3();
     tutorialTracker.advance({
@@ -1092,6 +1120,13 @@ export function mountDungeonExpeditionFixture(
     persistTutorialDismissedIfNeeded();
     renderTutorialBanner();
     syncMusic();
+    const tUiEnd = typeof performance !== 'undefined' ? performance.now() : 0;
+    const simSample = Math.max(0, tSimEnd - tSimStart);
+    const renderSample = Math.max(0, tRenderEnd - tRenderStart);
+    const uiSample = Math.max(0, tUiEnd - tRenderEnd);
+    emaSimMs = emaSimMs === 0 ? simSample : emaSimMs * 0.88 + simSample * 0.12;
+    emaRenderMs = emaRenderMs === 0 ? renderSample : emaRenderMs * 0.88 + renderSample * 0.12;
+    emaUiMs = emaUiMs === 0 ? uiSample : emaUiMs * 0.88 + uiSample * 0.12;
   }
 
   async function enterNode(entry: ExpeditionEntrySnapshot) {
@@ -1154,78 +1189,65 @@ export function mountDungeonExpeditionFixture(
       const output = await generateWorldFromIdentity(activeIdentity, entry.modifiers);
       if (ticket !== generation) return;
       if (!output.ok) throw Error(output.reason);
-      const [kit, p2View] = await Promise.all([
-        loadDungeonMetadata(assetUrl, fetches.signal),
-        import('./p2View'),
-      ]);
-      if (ticket !== generation) return;
       digest = output.digest;
       const d = output.definition;
-      const mount = document.createElement('div');
-      host.replaceChildren(mount);
+      const rendererKind = resolveRendererKind();
+      const nextAdapter = await createDungeonRendererAdapter(rendererKind);
+      if (ticket !== generation) {
+        nextAdapter.destroy();
+        return;
+      }
+      adapter = nextAdapter;
+      session = new WorldSession(d);
+      sequence = 0;
+      p2Audio.reset(session.token);
+      const normal = d.layout.entryHeading;
+      p = { ...d.layout.entry };
+    snapRenderP(p);
+      angle = Math.atan2(normal.y, normal.x);
 
-      class ExpeditionScene extends Phaser.Scene {
-        preload() {
-          queueDungeonArt(this, kit, assetUrl);
-          preloadActorArt(this, assetUrl);
-          queueDungeonSkillArt(this, assetUrl, true);
-          p2View.queueDungeonP2Art(this, assetUrl, entry.bossProfile);
-        }
-
-        create() {
-          if (ticket !== generation) return;
-          try {
-            if (!this.textures.exists('occult-actors')) throw Error('Missing actor atlas');
-            session = new WorldSession(d);
-            sequence = 0;
-            p2Audio.reset(session.token);
-            const normal = d.layout.entryHeading;
-            p = { ...d.layout.entry };
-            angle = Math.atan2(normal.y, normal.x);
-            const skillView = new DungeonSkillView(this, true);
-            camera = new WorldCamera(playRect, p);
-            view = new DungeonView(this, d, new DungeonEnvironment(this, d, kit, session.token), skillView, p2View.DungeonP2View);
-            map = new DungeonMinimap(mapHost, legend, assetUrl);
-            actionControls.start(session, worldCommand, activeRun!.rewardSeed, false, entry.bossProfile, {
-              runId: activeRun!.runId,
-              catalog: activeRun!.catalogSnapshot,
-              initialBuild: entry.build,
-              adaptiveScale: entry.adaptiveScale,
-            });
-            const settings = controller.getProfile()?.settings;
-            if (settings) {
-              actionControls.setAuto(settings.autoMain);
-              shakeScale = settings.reduceCameraShake ? 0 : 1;
-            }
-            lastError = '';
-            tutorialTracker.advance({ screen: 'inNode', playing: true });
-            setPhase('playing');
-            session.reveal(p);
-            drawWorld();
-            map.update(session, p, angle);
-          } catch (err) {
-            fail(err);
-          }
-        }
-
-        update(_time: number, delta: number) {
+      await adapter.mount({
+        host,
+        playRect,
+        world: d,
+        sessionToken: session.token,
+        bossProfile: entry.bossProfile,
+        initialPlayer: d.layout.entry,
+        assetUrl,
+        signal: fetches.signal,
+        onFrame: delta => {
           if (ticket === generation) tick(delta);
-        }
+        },
+        onError: err => {
+          if (ticket === generation) fail(err);
+        },
+      });
+      if (ticket !== generation) {
+        nextAdapter.destroy();
+        return;
       }
 
-      game = new Phaser.Game({
-        type: Phaser.AUTO,
-        parent: mount,
-        width: playRect.width,
-        height: playRect.height,
-        scene: ExpeditionScene,
-        banner: false,
-        backgroundColor: '#060910',
-        pixelArt: true,
-        audio: { noAudio: true },
-        input: { keyboard: false, mouse: false, touch: false },
-        scale: { mode: Phaser.Scale.NONE, autoCenter: Phaser.Scale.NO_CENTER },
+      camera = new WorldCamera(playRect, p);
+      camera.setProjection(adapter.projection);
+      map = new DungeonMinimap(mapHost, legend, assetUrl);
+      actionControls.start(session, worldCommand, activeRun!.rewardSeed, false, entry.bossProfile, {
+        runId: activeRun!.runId,
+        catalog: activeRun!.catalogSnapshot,
+        initialBuild: entry.build,
+        adaptiveScale: entry.adaptiveScale,
       });
+      const settings = controller.getProfile()?.settings;
+      if (settings) {
+        actionControls.setAuto(settings.autoMain);
+        shakeScale = settings.reduceCameraShake ? 0 : 1;
+      }
+      lastError = '';
+      tutorialTracker.advance({ screen: 'inNode', playing: true });
+      setPhase('playing');
+      session.reveal(p);
+      drawWorld();
+      map.update(session, p, angle);
+      devPanel.refresh();
     } catch (err) {
       if (ticket === generation) fail(err);
     }
@@ -1317,8 +1339,12 @@ export function mountDungeonExpeditionFixture(
       frameDeltasMs.push(frameDeltasRing[(start + i) % frameDeltasRing.length]);
     }
     const inputTel = actionControls.telemetry();
+    const rendererKind = adapter?.kind ?? resolveRendererKind();
+    const rendererBackend = adapter?.backend ?? 'uninitialized';
     return {
       experienceP6: Boolean(fixtureOptions.experienceP6),
+      rendererKind,
+      rendererBackend,
       simTick: simTickCount,
       liveTick: actionControls.liveFrame?.action.tick ?? null,
       frameDeltaCount: frameDeltaTotal,
@@ -1327,53 +1353,112 @@ export function mountDungeonExpeditionFixture(
       enqueueTick: inputTel.currentSimTick,
       inputLatencySamples: inputTel.samples,
       totalInputEnqueued: inputTel.totalEnqueued,
-      visibleSprites: view?.counts.visibleSprites ?? 0,
+      visibleSprites: adapter?.counts().visibleSprites ?? 0,
     };
   };
 
   const debugHook = {
     telemetry: readTelemetry,
-    inspect: () => ({
-      experienceP6: Boolean(fixtureOptions.experienceP6),
-      overlayMode,
-      phase,
-      pausedByBlur,
-      closingOverlayPending,
-      shakeScale,
-      simTick: simTickCount,
-      tutorial: tutorialTracker.snapshot(),
-      tutorialVisibleStep:
-        overlayMode === 'combat'
-          ? tutorialTracker.visibleStep(phase !== 'playing' || closingOverlayPending, 'inNode')
-          : tutorialTracker.visibleStep(expeditionUi.isOverlayBlocked(), controller.getScreenState()),
-      screenState: controller.getScreenState(),
-      hasPendingCommit: controller.hasPendingCommit(),
-      profile: controller.getProfile(),
-      activeRun: controller.getActiveRun(),
-      entry: activeEntry,
-      digest,
-      lastError,
-      camera: camera ? { center: camera.center, zoom: camera.zoom, shakeScale } : null,
-      session: session
-        ? {
-            token: session.token,
-            gate: session.gate,
-            knownCount: session.knownCount,
-            bossDiscovered: session.bossDiscovered,
-          }
-        : null,
-      combat: overlayMode === 'combat' ? actionControls.inspect() : null,
-      telemetry: readTelemetry(),
-    }),
+    inspect: () => {
+      const rendererKind = adapter?.kind ?? resolveRendererKind();
+      const rendererBackend = adapter?.backend ?? 'uninitialized';
+      return {
+        experienceP6: Boolean(fixtureOptions.experienceP6),
+        rendererKind,
+        rendererBackend,
+        renderer: {
+          kind: rendererKind,
+          backend: rendererBackend,
+          counts: adapter?.counts() ?? null,
+        },
+        inspectSkills: adapter?.inspectSkills?.() ?? null,
+        overlayMode,
+        phase,
+        pausedByBlur,
+        closingOverlayPending,
+        shakeScale,
+        simTick: simTickCount,
+        tutorial: tutorialTracker.snapshot(),
+        tutorialVisibleStep:
+          overlayMode === 'combat'
+            ? tutorialTracker.visibleStep(phase !== 'playing' || closingOverlayPending, 'inNode')
+            : tutorialTracker.visibleStep(expeditionUi.isOverlayBlocked(), controller.getScreenState()),
+        screenState: controller.getScreenState(),
+        hasPendingCommit: controller.hasPendingCommit(),
+        profile: controller.getProfile(),
+        activeRun: controller.getActiveRun(),
+        entry: activeEntry,
+        digest,
+        lastError,
+        camera: camera ? { center: camera.center, zoom: camera.zoom, shakeScale } : null,
+        session: session
+          ? {
+              token: session.token,
+              gate: session.gate,
+              knownCount: session.knownCount,
+              bossDiscovered: session.bossDiscovered,
+            }
+          : null,
+        combat: overlayMode === 'combat' ? actionControls.inspect() : null,
+        telemetry: readTelemetry(),
+      };
+    },
   };
   (window as unknown as Record<string, unknown>).__DR_P5_DEBUG__ = debugHook;
   (window as unknown as Record<string, unknown>).__DR_P6_DEBUG__ = debugHook;
+
+  const devPanel = new DungeonDevPanel(root, {
+    getLive: () => actionControls.live ?? undefined,
+    getAdapter: () => adapter,
+    getBossProfile: () => activeEntry?.bossProfile ?? null,
+    getPerf: () => {
+      const len = frameDeltasRing.length;
+      if (len === 0) return { fps: 0, avgFrameMs: 0, p95FrameMs: 0, simMs: emaSimMs, renderMs: emaRenderMs, uiMs: emaUiMs };
+      const count = Math.min(len, 120);
+      const samples: number[] = [];
+      let sum = 0;
+      for (let i = 0; i < count; i++) {
+        const idx = (frameDeltaCursor - 1 - i + len) % len;
+        const v = frameDeltasRing[idx];
+        samples.push(v);
+        sum += v;
+      }
+      samples.sort((a, b) => a - b);
+      const avg = sum / count;
+      const p95 = samples[Math.min(samples.length - 1, Math.floor(samples.length * 0.95))];
+      return {
+        fps: avg > 0 ? 1000 / avg : 0,
+        avgFrameMs: avg,
+        p95FrameMs: p95,
+        simMs: emaSimMs,
+        renderMs: emaRenderMs,
+        uiMs: emaUiMs,
+      };
+    },
+    onSyncAfterAction: () => {
+      const live = actionControls.live;
+      if (!live || !session || !camera) return;
+      actionControls.refreshBuild();
+      p = { ...live.player.point };
+    snapRenderP(p);
+      camera.snap(p);
+      session.reveal(p);
+      updateP3();
+      drawWorld(0);
+      map?.update(session, p, angle);
+    },
+    onSwitchBossProfile: profile => {
+      if (!activeEntry) return;
+      void enterNode({ ...activeEntry, bossProfile: profile });
+    },
+  });
 
   const destroy = () => {
     stopWorld();
     phase = 'exited';
     stopMusicPump();
     events.abort();
+    devPanel.dispose();
     expeditionUi.destroy();
     adaptiveMusic?.destroy();
     adaptiveMusic = undefined;
