@@ -1,0 +1,77 @@
+{
+  "milestone": "H-P2",
+  "revision": 1,
+  "status": "LOCKED",
+  "normalization": "lf",
+  "issues": [],
+  "artifacts": [
+    {
+      "type": "PLAN",
+      "path": "docs/hd2d-redesign/planning/H-P2_PLAN.md",
+      "normalization": "lf",
+      "sha256": "9716d4f679321c3d83e6d03fd41484285998156898db271704bf71655904250d",
+      "revision": 1
+    },
+    {
+      "type": "SPEC",
+      "path": "docs/hd2d-redesign/planning/specs/H-P2_ENV_PBR_SPEC.md",
+      "normalization": "lf",
+      "sha256": "403a9322414e214112c47e2ce5bec3d93ab15bde273142c18c3e093bf2768aa2",
+      "revision": 1
+    },
+    {
+      "type": "SPEC",
+      "path": "docs/hd2d-redesign/planning/specs/H-P2_ACTORS_ATLAS_SPEC.md",
+      "normalization": "lf",
+      "sha256": "a1bc8d0d7af1605e2e0176daed3fa3037129f8fc981534dbb60776d9ee1d6eb4",
+      "revision": 1
+    },
+    {
+      "type": "TARGET",
+      "path": "docs/hd2d-redesign/planning/references/H-P2-CONCEPT-01/README.md",
+      "normalization": "lf",
+      "sha256": "0f7cd13fbcb337a6abb23cd3bc91f5f59e9cce808c8fb09670d3db1d96e928d9",
+      "revision": 1
+    },
+    {
+      "type": "TARGET",
+      "path": "docs/hd2d-redesign/planning/references/H-P2-CONCEPT-01/env-concept-v1.png",
+      "normalization": "bytes",
+      "sha256": "8f6b43d9c66da6a34b68ddbeede7dc58a1887169e33f20358ff37dfb88e81b32",
+      "revision": 1
+    },
+    {
+      "type": "TARGET",
+      "path": "docs/hd2d-redesign/planning/references/H-P2-CONCEPT-01/env-runtime-mockup-v1.png",
+      "normalization": "bytes",
+      "sha256": "7b13c5897b25cb77ac4709a9b8ca9617171f10cf3d29c55bbfff95ffc3bd0d86",
+      "revision": 1
+    },
+    {
+      "type": "TARGET",
+      "path": "docs/hd2d-redesign/planning/references/H-P2-CONCEPT-02/README.md",
+      "normalization": "lf",
+      "sha256": "1114fe2a49e53a9ce9f6cabf1ebf0fd4fb3a5751122bc0adce4503f25803c4ec",
+      "revision": 1
+    },
+    {
+      "type": "TARGET",
+      "path": "docs/hd2d-redesign/planning/references/H-P2-CONCEPT-02/actors-concept-v1.png",
+      "normalization": "bytes",
+      "sha256": "3c3ab802beeab38457f1f67b8583fb6f5b2b5989a0939c3f99eaaa1b03527f4c",
+      "revision": 1
+    },
+    {
+      "type": "TARGET",
+      "path": "docs/hd2d-redesign/planning/references/H-P2-CONCEPT-02/actors-crowd-mockup-v1.png",
+      "normalization": "bytes",
+      "sha256": "5c9d3c50da2e7ee78377f10c8d6eeb8b8f205b8cfc3a4301efaa7ffb723c6c80",
+      "revision": 1
+    }
+  ],
+  "approval": {
+    "quote": "lgtm",
+    "date": "2026-11-30",
+    "source": "chat-session-hd2d-redesign"
+  }
+}

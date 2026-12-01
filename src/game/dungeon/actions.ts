@@ -114,6 +114,7 @@ export class DungeonActions {
   private rechargeAt: number | null = null;
   private dash: { start: number; due: number; direction: Point } | null = null;
   private terminal = false;
+  devZeroDashCooldown = false;
 
   constructor(readonly token: string, private readonly nextCast = () => ++this.castSequence) {}
 
@@ -146,6 +147,11 @@ export class DungeonActions {
     this.auxCooldowns[0] = this.auxCooldowns[1] = this.mainCooldown;
     this.charges = DUNGEON_DASH.charges;
     this.terminal = true;
+  }
+
+  devRefillDash() {
+    this.charges = DUNGEON_DASH.charges;
+    this.rechargeAt = null;
   }
 
   stickyPoint(world: ActionWorld, range: number) {
@@ -190,8 +196,10 @@ export class DungeonActions {
       const moving = frame.move.x !== 0 || frame.move.y !== 0;
       const direction = { ...(moving ? frame.move : world.facing) };
       this.dash = { start: tick, due: tick + ticks(DUNGEON_DASH.duration), direction };
-      this.charges--;
-      this.rechargeAt ??= tick + ticks(DUNGEON_DASH.recharge);
+      if (!this.devZeroDashCooldown) {
+        this.charges--;
+        this.rechargeAt ??= tick + ticks(DUNGEON_DASH.recharge);
+      }
       events.push({ type: 'dash', direction, cancelPendingEchoes: true });
     } else {
       this.chooseAux(frame.aux, world, boundAux, events);

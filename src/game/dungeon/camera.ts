@@ -2,6 +2,11 @@ import { D, type Point } from './geometry.js';
 
 export interface Rect extends Point { width: number; height: number }
 export interface Insets { top: number; right: number; bottom: number; left: number }
+export interface CameraProjection {
+  worldToScreen(world2D: Point, center: Point, zoom: number, rect: Rect): Point;
+  screenToWorld(screen: Point, center: Point, zoom: number, rect: Rect): Point;
+  visibleRect(center: Point, zoom: number, rect: Rect): Rect;
+}
 const Q = .75;
 export function fixtureLanes(width: number, height: number, touch: boolean, insets: Insets) {
   const margin = touch ? 8 : 24, x = insets.left + margin, y = insets.top + 8;
@@ -36,6 +41,7 @@ export class WorldCamera {
   zoom: number;
   rect: Rect;
   private resumed = false;
+  private projection: CameraProjection | null = null;
   constructor(rect: Rect, player: Point) {
     this.center = { ...player };
     this.rect = rect;
@@ -49,6 +55,9 @@ export class WorldCamera {
     this.zoom = this.scale(rect); this.rect = rect; this.snap(player);
   }
   snap(player: Point) { this.center = { ...player }; this.resumed = true; }
+  setProjection(projection: CameraProjection | null) {
+    this.projection = projection;
+  }
   update(player: Point, aim: Point | null, dt: number, playing: boolean) {
     if (!playing) { this.resumed = true; return; }
     const elapsed = this.resumed ? 0 : Math.max(0, Math.min(.1, dt)); this.resumed = false;
@@ -61,18 +70,21 @@ export class WorldCamera {
     this.center = { x: step(this.center.x, player.x, aim?.x ?? 0, limitX), y: step(this.center.y, player.y, aim?.y ?? 0, limitY) };
   }
   worldToScreen(p: Point): Point {
+    if (this.projection) return this.projection.worldToScreen(p, this.center, this.zoom, this.rect);
     return {
 x: this.rect.x + this.rect.width / 2 + (p.x - this.center.x) * this.zoom,
       y: this.rect.y + this.rect.height / 2 + (p.y - this.center.y) * this.zoom * Q
 };
   }
   screenToWorld(p: Point): Point {
+    if (this.projection) return this.projection.screenToWorld(p, this.center, this.zoom, this.rect);
     return {
 x: this.center.x + (p.x - this.rect.x - this.rect.width / 2) / this.zoom,
       y: this.center.y + (p.y - this.rect.y - this.rect.height / 2) / (this.zoom * Q)
 };
   }
   get visibleRect(): Rect {
+    if (this.projection) return this.projection.visibleRect(this.center, this.zoom, this.rect);
     const origin = this.screenToWorld(this.rect);
     return { ...origin, width: this.rect.width / this.zoom, height: this.rect.height / (this.zoom * Q) };
   }

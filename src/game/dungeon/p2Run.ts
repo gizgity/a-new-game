@@ -54,6 +54,8 @@ export class DungeonP2Run {
   private currentBuild: DungeonRewardState['build'] | null = null;
   private currentSkills: Skills | null = null;
   private windup: { cast: number; skills: Skills } | null = null;
+  devGodMode = false;
+  devZeroCooldown = false;
 
   constructor(private readonly session: WorldSession, private readonly nextCommand: () => CommandHeader, rewardSeed: number,
     private readonly prepare: (checkpoint: Checkpoint) => void = () => {}, private readonly trigger = triggerDungeonReward,
@@ -127,7 +129,10 @@ export class DungeonP2Run {
     const a = first?.timing ?? null, b = second?.timing ?? null;
     if (!main || !('interval' in main.timing) || a && !('cooldown' in a) || b && !('cooldown' in b)) throw new Error('Invalid dungeon loadout');
     this.currentBuild = this.state.build;
-    return this.currentSkills = { main, aux: [first, second], loadout: { main: main.timing, aux: [a, b] } } satisfies Skills;
+    const auxLoadout: readonly [typeof a, typeof b] = this.devZeroCooldown
+      ? [a ? { ...a, cooldown: 0.15 } : null, b ? { ...b, cooldown: 0.15 } : null]
+      : [a, b];
+    return this.currentSkills = { main, aux: [first, second], loadout: { main: main.timing, aux: auxLoadout } } satisfies Skills;
   }
 
   progressSnapshot(_alive?: boolean) {
@@ -210,9 +215,120 @@ export class DungeonP2Run {
       player: this.player, emissions, protection: action.protection, cancelPendingEchoes,
       slowFor: actor => this.auxiliary.slowFor(actor, this.session.queries) }, this.auxiliary);
     if (!output.ok || !('batch' in output)) return null;
+    if (this.devGodMode && this.player.hp < this.nodeStats.maxHP) {
+      this.progress.devHealFull(this.player);
+    }
     if (output.entry) this.windup = null;
     if (output.verdict) this.retryClear(this.nextCommand(), output.verdict.clearId);
     return { ...output, action, beam, active, cancelPendingEchoes };
+  }
+
+  /** Dev Control Panel: toggle 0-cooldown mode (aux skills + dash) and invalidate cached skill loadout. */
+  setDevZeroCooldown(enabled: boolean) {
+    this.devZeroCooldown = enabled;
+    this.combat.actions.devZeroDashCooldown = enabled;
+    if (enabled) this.combat.actions.devRefillDash();
+    this.currentSkills = null;
+  }
+
+  /** Dev Control Panel: equip any active skill into main/sub1/sub2 immediately. */
+  devSetSkill(slotId: DungeonSlotId, skillId: SkillId | null) {
+    const build = this.state.build;
+    const ownedActives =
+      skillId && !build.ownedActives.includes(skillId)
+        ? [...build.ownedActives, skillId]
+        : build.ownedActives;
+    const nextSlots = build.slots.map(slot => {
+      if (slot.slotId === slotId) return { ...slot, activeId: skillId };
+      if (skillId && slot.activeId === skillId) return { ...slot, activeId: null };
+      return slot;
+    });
+    const nextCopies = build.copies.map(copy => {
+      if (copy.location !== 'bag' && copy.location.slotId === slotId) {
+        const compat = skillId ? (DUNGEON_SUPPORT[copy.supportId] as readonly SkillId[]).includes(skillId) : false;
+        if (!compat) return { ...copy, location: 'bag' as const };
+      }
+      return copy;
+    });
+    this.progress.devApplyBuild({ ...build, ownedActives, slots: nextSlots, copies: nextCopies });
+    this.currentSkills = null;
+  }
+
+  /** Dev Control Panel: toggle a support gem on a slot (main/sub1/sub2). */
+  devToggleSupport(slotId: DungeonSlotId, supportId: SupportId) {
+    const build = this.state.build;
+    const slot = build.slots.find(s => s.slotId === slotId);
+    if (!slot?.activeId) return;
+    const compat = (DUNGEON_SUPPORT[supportId] as readonly SkillId[]).includes(slot.activeId);
+    if (!compat) return;
+
+    const existingIdx = build.copies.findIndex(
+      c => c.supportId === supportId && c.location !== 'bag' && c.location.slotId === slotId,
+    );
+    let nextCopies: DungeonBuild['copies'];
+    if (existingIdx >= 0) {
+      nextCopies = build.copies.map((c, idx) =>
+        idx === existingIdx ? { ...c, location: 'bag' as const } : c,
+      );
+    } else {
+      const maxSockets = slotId === 'main' ? 3 : 2;
+      const used = new Set(
+        build.copies
+          .filter(c => c.location !== 'bag' && c.location.slotId === slotId)
+          .map(c => (c.location !== 'bag' ? c.location.socketIndex : -1)),
+      );
+      let freeIdx = -1;
+      for (let i = 0; i < maxSockets; i++) {
+        if (!used.has(i)) { freeIdx = i; break; }
+      }
+      const evictSocket = freeIdx < 0 ? maxSockets - 1 : -1;
+      const targetSocket = freeIdx >= 0 ? freeIdx : maxSockets - 1;
+      const bagIdx = build.copies.findIndex(c => c.supportId === supportId && c.location === 'bag');
+      const mapped = build.copies.map((c, idx) => {
+        if (evictSocket >= 0 && c.location !== 'bag' && c.location.slotId === slotId && c.location.socketIndex === evictSocket) {
+          return { ...c, location: 'bag' as const };
+        }
+        if (idx === bagIdx) {
+          return { ...c, location: { slotId, socketIndex: targetSocket } as const };
+        }
+        return c;
+      });
+      nextCopies =
+        bagIdx >= 0
+          ? mapped
+          : [
+              ...mapped,
+              {
+                copyId: `dev:${supportId}:${Date.now()}`,
+                supportId,
+                location: { slotId, socketIndex: targetSocket } as const,
+              },
+            ];
+    }
+    this.progress.devApplyBuild({ ...build, copies: nextCopies });
+    this.currentSkills = null;
+  }
+
+  devHealFull() {
+    this.progress.devHealFull(this.player);
+  }
+
+  devClearPacks() {
+    for (const actor of this.encounter.actors.values()) {
+      if (actor.hp > 0) actor.hp = 0;
+    }
+  }
+
+  devEnterBoss() {
+    this.windup = null;
+    this.auxiliary.cleanup();
+    return this.progress.devEnterBoss(this.combat, this.player, this.binding);
+  }
+
+  devLeaveBoss() {
+    this.windup = null;
+    this.auxiliary.cleanup();
+    this.progress.devLeaveBoss(this.combat, this.player);
   }
 
   retryClear(header: CommandHeader, clearId: string) {

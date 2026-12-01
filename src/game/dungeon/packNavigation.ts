@@ -9,9 +9,11 @@ const directions = [{ x: 1, y: 0 }, { x: diagonal, y: diagonal }, { x: 0, y: 1 }
   { x: -1, y: 0 }, { x: -diagonal, y: -diagonal }, { x: 0, y: -1 }, { x: diagonal, y: -diagonal }];
 
 type Route = { points: readonly Point[]; length: number };
-type Navigation = { key: string; route: Route | null; from: Point; index: number };
+type Navigation = { key: string; route: Route | null; from: Point; index: number; age: number };
 type Goal = { kind: 'return' | 'melee' | 'archer'; target: Point; range: number };
 type Body = Pick<DungeonPackActor, 'id' | 'point' | 'radius'> & { zone: 'dungeon' | 'boss' };
+
+const REPLAN_STAGGER = 12;
 
 const delta = (a: Point, b: Point) => ({ x: b.x - a.x, y: b.y - a.y });
 export function limited(vector: Point, max: number): Point {
@@ -20,8 +22,7 @@ export function limited(vector: Point, max: number): Point {
 }
 
 function clear(actor: Body, to: Point, queries: WorldQueries) {
-  const sweep = queries.sweepDisc(actor.point, to, actor.radius, actor.zone);
-  return sweep.ok && sweep.hit === null;
+  return queries.isClearSweep(actor.point, to, actor.radius, actor.zone);
 }
 
 function routeTo(actor: Body, to: Point, queries: WorldQueries): Route | null {
@@ -39,18 +40,34 @@ function position(actor: Body, goal: Goal, queries: WorldQueries): Route | null 
   const fromTarget = delta(target, actor.point), gap = Math.hypot(fromTarget.x, fromTarget.y);
   if (kind === 'melee' && gap > EPS) {
     const radial = along(target, { x: fromTarget.x / gap, y: fromTarget.y / gap }, range - EPS);
-    if (canShootFrom(radial) && clear(actor, radial, queries)) return { points: [radial], length: distance(actor.point, radial) };
+    if (canShootFrom(radial) && clear(actor, radial, queries)) {
+      return { points: [radial], length: distance(actor.point, radial) };
+    }
   }
+
+  // 1. Fast direct-LOS check across the 8 surrounding spots (zero pathfinding!)
   const radius = kind === 'archer' ? DUNGEON_PACK_AI.archerPosition : range - EPS;
-  let best: Route | null = null;
-  for (const direction of directions) {
-    const candidate = along(target, direction, radius);
+  let bestDirect: Route | null = null;
+  let nearestCandidate: Point | null = null;
+  let nearestDist = Infinity;
+
+  for (let i = 0; i < directions.length; i++) {
+    const candidate = along(target, directions[i], radius);
     if (!canShootFrom(candidate)) continue;
-    if (best && distance(actor.point, candidate) >= best.length - 1e-9) continue;
-    const route = routeTo(actor, candidate, queries);
-    if (route && (!best || route.length < best.length - 1e-9)) best = route;
+    const d = distance(actor.point, candidate);
+    if (d < nearestDist && queries.canOccupy(candidate, actor.radius, actor.zone)) {
+      nearestDist = d;
+      nearestCandidate = candidate;
+    }
+    if (bestDirect && d >= bestDirect.length - 1e-9) continue;
+    if (queries.canOccupy(candidate, actor.radius, actor.zone) && clear(actor, candidate, queries)) {
+      bestDirect = { points: [candidate], length: d };
+    }
   }
-  return best ?? routeTo(actor, target, queries);
+  if (bestDirect) return bestDirect;
+
+  // 2. Behind walls/corners: run at most ONE pathfind to target (shared goal BFS!) or nearest valid spot
+  return routeTo(actor, target, queries) ?? (nearestCandidate ? routeTo(actor, nearestCandidate, queries) : null);
 }
 
 export class PackNavigation {
@@ -60,23 +77,42 @@ export class PackNavigation {
 
   waypoint(actor: Body, goal: Goal, queries: WorldQueries): Point | null {
     const { kind, target, range } = goal;
-    const key = `${kind}/${Math.floor(target.x / CELL)},${Math.floor(target.y / CELL)}/${actor.radius}/${actor.zone}/${queries.maskVersion}`;
+    const distToTarget = distance(actor.point, target);
+    const far = kind !== 'return' && distToTarget > range + 2 * CELL;
+    const qStep = far ? CELL * 2 : CELL;
+    const key = `${kind}/${Math.floor(target.x / qStep)},${Math.floor(target.y / qStep)}/${actor.radius}/${actor.zone}/${queries.maskVersion}`;
     let cached = this.routes.get(actor.id);
-    if (cached?.key === key) {
-      if (!cached.route) {
-        if (kind !== 'return' || distance(cached.from, actor.point) < EPS) return null;
-      } else {
-        const points = cached.route.points;
-        while (cached.index < points.length && distance(actor.point, points[cached.index]) <= EPS) cached.index++;
-        const next = points[cached.index];
-        const end = points.at(-1) ?? actor.point;
-        const gap = distance(end, target);
-        const viable = kind === 'return' || gap <= range && queries.lineOfSight(end, target, actor.zone);
-        if (viable && (!next || clear(actor, next, queries))) return next ?? null;
+
+    if (cached) {
+      cached.age++;
+      const sameKey = cached.key === key;
+      // Far chasing monsters keep following a valid route for up to REPLAN_STAGGER ticks even across cell borders
+      const allowStaggerReuse = far && !sameKey && cached.route !== null && (cached.age + (actor.id % REPLAN_STAGGER)) % REPLAN_STAGGER !== 0;
+
+      if (sameKey || allowStaggerReuse) {
+        if (!cached.route) {
+          if (kind !== 'return' || distance(cached.from, actor.point) < EPS) return null;
+        } else {
+          const points = cached.route.points;
+          while (cached.index < points.length && distance(actor.point, points[cached.index]) <= EPS) cached.index++;
+          const next = points[cached.index];
+          if (next && clear(actor, next, queries)) {
+            if (allowStaggerReuse || kind === 'return') return next;
+            const end = points[points.length - 1] ?? actor.point;
+            const gap = distance(end, target);
+            // Hysteresis margin (+1.5 CELL) stops 1px player movement from thrashing the cache every tick
+            if (gap <= range + CELL * 1.5 && queries.lineOfSight(end, target, actor.zone)) {
+              return next;
+            }
+          } else if (!next && sameKey && kind === 'return') {
+            return null;
+          }
+        }
       }
     }
+
     const route = position(actor, goal, queries);
-    cached = { key, route, from: actor.point, index: 0 };
+    cached = { key, route, from: actor.point, index: 0, age: 0 };
     this.routes.set(actor.id, cached);
     return route?.points[0] ?? null;
   }

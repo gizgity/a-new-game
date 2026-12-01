@@ -128,4 +128,10 @@ export class WorldSession {
     this.lastSequence = header.sequence; this.transition('cleared');
     return { ok: true as const };
   }
+  /** Dev Control Panel helper: force gate state for instant boss room testing. */
+  devSetGate(next: GateState) {
+    this.outstanding = null;
+    this.armed = true;
+    this.transition(next);
+  }
 }

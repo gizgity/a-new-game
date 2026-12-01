@@ -1,0 +1,32 @@
+{
+  "milestone": "H-P1",
+  "revision": 1,
+  "status": "LOCKED",
+  "normalization": "lf",
+  "issues": [],
+  "artifacts": [
+    {
+      "type": "PLAN",
+      "path": "docs/hd2d-redesign/planning/H-P1_PLAN.md",
+      "sha256": "5897d093573cbe9895665ed1c12b6875c6311db0a5dabcdbd3f6b9988cbb6900",
+      "revision": 1
+    },
+    {
+      "type": "SPEC",
+      "path": "docs/hd2d-redesign/planning/specs/H-P1_RENDER_ADAPTER.md",
+      "sha256": "bb6c4f1b0b004be15480650aca58854400706a7048265954299bc2c079f8168b",
+      "revision": 1
+    },
+    {
+      "type": "SPEC",
+      "path": "docs/hd2d-redesign/planning/specs/H-P1_THREE_PIPELINE.md",
+      "sha256": "df9a1ecae26e375c9848882f5dd17dbe7e182d8b9b0da74eb3c98d71ead41ea1",
+      "revision": 1
+    }
+  ],
+  "approval": {
+    "quote": "Duyệt khóa H-P1 rev1",
+    "date": "2026-11-29",
+    "source": "chat-session-hd2d-redesign"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "milestone": "H-P1",
+  "branch": "spike/hd2d-redesign",
+  "status": "ACCEPTED",
+  "lock": {
+    "path": "docs/hd2d-redesign/planning/locks/H-P1_LOCK.json",
+    "revision": 1
+  },
+  "reviewReport": {
+    "path": "docs/hd2d-redesign/evidence/H-P1-VERIFY-01/README.md",
+    "normalization": "lf",
+    "sha256": "d652acd6c040521d1bbb0e68e71db6382b98c7e001a1bba277ed55b3b3269c0d"
+  },
+  "playtestRefinements": [
+    "Physical PointLight candela calibration + Player light raised (y=3.8) and Selective Bloom threshold 1.35 to remove Player glare",
+    "Occult glowing crystal braziers on full-height pillars + 6 nearest room PointLights covering full viewport",
+    "Matte obsidian PBR stone roughness [0.80..0.96] (roughness 0.92-0.94, metalness 0.04-0.05) removing mirror glare",
+    "Dynamic full-viewport DirectionalLight shadow frustum (half-extent 26..48, far 110)",
+    "Replaced wall Bayer dither with Hades-style cutaway south walls (0.85 height) and airtight 8-neighbor greedy grid walls + corner pillars"
+  ],
+  "technicalChecks": {
+    "typecheck": "PASS",
+    "test": "PASS (249/249)",
+    "build": "PASS"
+  },
+  "approval": {
+    "quote": "Nghiệm thu H-P1",
+    "date": "2026-11-29",
+    "source": "chat-session-hd2d-redesign (real mobile Wi-Fi playtest)"
+  }
+}

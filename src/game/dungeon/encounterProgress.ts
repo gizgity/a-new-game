@@ -398,4 +398,53 @@ export class DungeonEncounterProgress {
     if (window) return window;
     return this.skillReview && !this.session.playing && (this.phase === 'dungeon' || this.phase === 'boss') ? 'prepare' : null;
   }
+
+  /** Dev Control Panel helper: replace active build immediately without draft window. */
+  devApplyBuild(build: DungeonRewardState['build']) {
+    this.rewards = { ...this.rewards, build: structuredClone(build) };
+  }
+
+  /** Dev Control Panel helper: refill player HP & flask charges. */
+  devHealFull(player: DungeonPlayerDamageActor) {
+    player.hp = this.stats.maxHP;
+    this.publishedHP = this.stats.maxHP;
+    this.counts = { ...this.counts, charge: CLEAR.maxCharge };
+    this.flask = { reuseReadyTick: 0, hot: null };
+  }
+
+  /** Dev Control Panel helper: teleport immediately into Boss room and start Boss encounter. */
+  devEnterBoss(combat: DungeonPackCombat, player: DungeonPlayerDamageActor, binding: WorldSessionBinding) {
+    if (this.phase === 'boss') return true;
+    const bossSpawnId = this.nextSpawnId;
+    const prepared = combat.prepareBoss({
+      ...binding,
+      requestId: 'dev-boss',
+      tick: Math.max(0, this.lastTick),
+      bossSpawnId,
+      maskVersion: this.session.queries.maskVersion,
+      layout: this.session.definition.layout,
+    });
+    if (!prepared) return false;
+    combat.enterBoss(prepared);
+    this.spawns.set(bossSpawnId, { role: 'boss', rarity: null, zone: 'boss', add: false, killWeight: 0, eliteUnits: 0 });
+    this.nextSpawnId++;
+    this.phase = 'boss';
+    this.verdict = null;
+    this.entry = this.movedTo = null;
+    this.session.devSetGate('engaged');
+    player.zone = 'boss';
+    player.point = { ...this.session.definition.layout.bossEntry };
+    return true;
+  }
+
+  /** Dev Control Panel helper: exit Boss room cleanly back to Dungeon entry. */
+  devLeaveBoss(combat: DungeonPackCombat, player: DungeonPlayerDamageActor) {
+    combat.devLeaveBoss(Math.max(0, this.lastTick));
+    this.phase = 'dungeon';
+    this.verdict = null;
+    this.entry = this.movedTo = null;
+    this.session.devSetGate('open');
+    player.zone = 'dungeon';
+    player.point = { ...this.session.definition.layout.entry };
+  }
 }

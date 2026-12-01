@@ -1,0 +1,1230 @@
+{
+  "schemaVersion": 2,
+  "revision": 1,
+  "contract": "K-A2",
+  "atlases": {
+    "player": {
+      "atlas": "player-hd2d",
+      "imagePath": "assets/hd2d/actors/player-hd2d.png",
+      "jsonPath": "assets/hd2d/actors/player-hd2d.json",
+      "pixelsPerWorldUnit": 24,
+      "worldScale": 0.6666666666666666,
+      "artPpuRef": 48,
+      "player": {
+        "sourceSizePx": [
+          144,
+          144
+        ],
+        "pivotPx": [
+          72,
+          90
+        ],
+        "pivotNormalized": [
+          0.5,
+          0.625
+        ],
+        "idleHeightPx": 60,
+        "directions": [
+          "south",
+          "east",
+          "north",
+          "west"
+        ],
+        "poses": [
+          "idle",
+          "move",
+          "light1",
+          "light2",
+          "light3",
+          "heavy",
+          "shoot",
+          "charged",
+          "windup",
+          "attack",
+          "recovery",
+          "dash",
+          "dash-exit",
+          "hit",
+          "death",
+          "pulse",
+          "channel",
+          "cast",
+          "deploy"
+        ],
+        "frameTemplate": "player/{dir}/{pose}"
+      },
+      "turret": {
+        "sourceSizePx": [
+          72,
+          60
+        ],
+        "pivotPx": [
+          36,
+          42
+        ],
+        "pivotNormalized": [
+          0.5,
+          0.7
+        ],
+        "frameCount": 16,
+        "frameTemplate": "turret/{index}"
+      }
+    },
+    "pack": {
+      "atlas": "pack-actors-hd2d",
+      "imagePath": "assets/hd2d/actors/pack-actors-hd2d.png",
+      "jsonPath": "assets/hd2d/actors/pack-actors-hd2d.json",
+      "pixelsPerWorldUnit": 24,
+      "worldScale": 0.6666666666666666,
+      "artPpuRef": 48,
+      "sourceSizePx": [
+        216,
+        216
+      ],
+      "pivotPx": [
+        108,
+        144
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.6666666666666666
+      ],
+      "variants": [
+        {
+          "id": "grunt/escort-white",
+          "role": "grunt",
+          "variant": "escort-white",
+          "idleHeight": 54,
+          "soleOffset": 20.25,
+          "reinforcementScale": 1.1111111111111112,
+          "directions": {
+            "south": {
+              "idle": "grunt/escort-white/south/idle",
+              "move": "grunt/escort-white/south/move",
+              "windup": "grunt/escort-white/south/windup",
+              "attack": "grunt/escort-white/south/attack",
+              "recovery": "grunt/escort-white/south/recovery",
+              "hit": "grunt/escort-white/south/hit",
+              "death": "grunt/escort-white/south/death"
+            },
+            "east": {
+              "idle": "grunt/escort-white/east/idle",
+              "move": "grunt/escort-white/east/move",
+              "windup": "grunt/escort-white/east/windup",
+              "attack": "grunt/escort-white/east/attack",
+              "recovery": "grunt/escort-white/east/recovery",
+              "hit": "grunt/escort-white/east/hit",
+              "death": "grunt/escort-white/east/death"
+            },
+            "north": {
+              "idle": "grunt/escort-white/north/idle",
+              "move": "grunt/escort-white/north/move",
+              "windup": "grunt/escort-white/north/windup",
+              "attack": "grunt/escort-white/north/attack",
+              "recovery": "grunt/escort-white/north/recovery",
+              "hit": "grunt/escort-white/north/hit",
+              "death": "grunt/escort-white/north/death"
+            },
+            "west": {
+              "idle": "grunt/escort-white/west/idle",
+              "move": "grunt/escort-white/west/move",
+              "windup": "grunt/escort-white/west/windup",
+              "attack": "grunt/escort-white/west/attack",
+              "recovery": "grunt/escort-white/west/recovery",
+              "hit": "grunt/escort-white/west/hit",
+              "death": "grunt/escort-white/west/death"
+            }
+          }
+        },
+        {
+          "id": "grunt/escort-blue",
+          "role": "grunt",
+          "variant": "escort-blue",
+          "idleHeight": 54,
+          "soleOffset": 20.25,
+          "directions": {
+            "south": {
+              "idle": "grunt/escort-blue/south/idle",
+              "move": "grunt/escort-blue/south/move",
+              "windup": "grunt/escort-blue/south/windup",
+              "attack": "grunt/escort-blue/south/attack",
+              "recovery": "grunt/escort-blue/south/recovery",
+              "hit": "grunt/escort-blue/south/hit",
+              "death": "grunt/escort-blue/south/death"
+            },
+            "east": {
+              "idle": "grunt/escort-blue/east/idle",
+              "move": "grunt/escort-blue/east/move",
+              "windup": "grunt/escort-blue/east/windup",
+              "attack": "grunt/escort-blue/east/attack",
+              "recovery": "grunt/escort-blue/east/recovery",
+              "hit": "grunt/escort-blue/east/hit",
+              "death": "grunt/escort-blue/east/death"
+            },
+            "north": {
+              "idle": "grunt/escort-blue/north/idle",
+              "move": "grunt/escort-blue/north/move",
+              "windup": "grunt/escort-blue/north/windup",
+              "attack": "grunt/escort-blue/north/attack",
+              "recovery": "grunt/escort-blue/north/recovery",
+              "hit": "grunt/escort-blue/north/hit",
+              "death": "grunt/escort-blue/north/death"
+            },
+            "west": {
+              "idle": "grunt/escort-blue/west/idle",
+              "move": "grunt/escort-blue/west/move",
+              "windup": "grunt/escort-blue/west/windup",
+              "attack": "grunt/escort-blue/west/attack",
+              "recovery": "grunt/escort-blue/west/recovery",
+              "hit": "grunt/escort-blue/west/hit",
+              "death": "grunt/escort-blue/west/death"
+            }
+          }
+        },
+        {
+          "id": "grunt/leader-white",
+          "role": "grunt",
+          "variant": "leader-white",
+          "idleHeight": 60.5,
+          "soleOffset": 20.25,
+          "directions": {
+            "south": {
+              "idle": "grunt/leader-white/south/idle",
+              "move": "grunt/leader-white/south/move",
+              "windup": "grunt/leader-white/south/windup",
+              "attack": "grunt/leader-white/south/attack",
+              "recovery": "grunt/leader-white/south/recovery",
+              "hit": "grunt/leader-white/south/hit",
+              "death": "grunt/leader-white/south/death"
+            },
+            "east": {
+              "idle": "grunt/leader-white/east/idle",
+              "move": "grunt/leader-white/east/move",
+              "windup": "grunt/leader-white/east/windup",
+              "attack": "grunt/leader-white/east/attack",
+              "recovery": "grunt/leader-white/east/recovery",
+              "hit": "grunt/leader-white/east/hit",
+              "death": "grunt/leader-white/east/death"
+            },
+            "north": {
+              "idle": "grunt/leader-white/north/idle",
+              "move": "grunt/leader-white/north/move",
+              "windup": "grunt/leader-white/north/windup",
+              "attack": "grunt/leader-white/north/attack",
+              "recovery": "grunt/leader-white/north/recovery",
+              "hit": "grunt/leader-white/north/hit",
+              "death": "grunt/leader-white/north/death"
+            },
+            "west": {
+              "idle": "grunt/leader-white/west/idle",
+              "move": "grunt/leader-white/west/move",
+              "windup": "grunt/leader-white/west/windup",
+              "attack": "grunt/leader-white/west/attack",
+              "recovery": "grunt/leader-white/west/recovery",
+              "hit": "grunt/leader-white/west/hit",
+              "death": "grunt/leader-white/west/death"
+            }
+          }
+        },
+        {
+          "id": "grunt/leader-blue",
+          "role": "grunt",
+          "variant": "leader-blue",
+          "idleHeight": 66,
+          "soleOffset": 20.25,
+          "directions": {
+            "south": {
+              "idle": "grunt/leader-blue/south/idle",
+              "move": "grunt/leader-blue/south/move",
+              "windup": "grunt/leader-blue/south/windup",
+              "attack": "grunt/leader-blue/south/attack",
+              "recovery": "grunt/leader-blue/south/recovery",
+              "hit": "grunt/leader-blue/south/hit",
+              "death": "grunt/leader-blue/south/death",
+              "activeAffix": {
+                "spines": {
+                  "windup": "grunt/leader-blue/south/affixWindup",
+                  "commit": "grunt/leader-blue/south/affixWindup"
+                },
+                "delayedMarks": {
+                  "windup": "grunt/leader-blue/south/affixWindup",
+                  "commit": "grunt/leader-blue/south/affixWindup"
+                },
+                "snareLine": {
+                  "windup": "grunt/leader-blue/south/affixWindup",
+                  "commit": "grunt/leader-blue/south/affixWindup"
+                }
+              }
+            },
+            "east": {
+              "idle": "grunt/leader-blue/east/idle",
+              "move": "grunt/leader-blue/east/move",
+              "windup": "grunt/leader-blue/east/windup",
+              "attack": "grunt/leader-blue/east/attack",
+              "recovery": "grunt/leader-blue/east/recovery",
+              "hit": "grunt/leader-blue/east/hit",
+              "death": "grunt/leader-blue/east/death",
+              "activeAffix": {
+                "spines": {
+                  "windup": "grunt/leader-blue/east/affixWindup",
+                  "commit": "grunt/leader-blue/east/affixWindup"
+                },
+                "delayedMarks": {
+                  "windup": "grunt/leader-blue/east/affixWindup",
+                  "commit": "grunt/leader-blue/east/affixWindup"
+                },
+                "snareLine": {
+                  "windup": "grunt/leader-blue/east/affixWindup",
+                  "commit": "grunt/leader-blue/east/affixWindup"
+                }
+              }
+            },
+            "north": {
+              "idle": "grunt/leader-blue/north/idle",
+              "move": "grunt/leader-blue/north/move",
+              "windup": "grunt/leader-blue/north/windup",
+              "attack": "grunt/leader-blue/north/attack",
+              "recovery": "grunt/leader-blue/north/recovery",
+              "hit": "grunt/leader-blue/north/hit",
+              "death": "grunt/leader-blue/north/death",
+              "activeAffix": {
+                "spines": {
+                  "windup": "grunt/leader-blue/north/affixWindup",
+                  "commit": "grunt/leader-blue/north/affixWindup"
+                },
+                "delayedMarks": {
+                  "windup": "grunt/leader-blue/north/affixWindup",
+                  "commit": "grunt/leader-blue/north/affixWindup"
+                },
+                "snareLine": {
+                  "windup": "grunt/leader-blue/north/affixWindup",
+                  "commit": "grunt/leader-blue/north/affixWindup"
+                }
+              }
+            },
+            "west": {
+              "idle": "grunt/leader-blue/west/idle",
+              "move": "grunt/leader-blue/west/move",
+              "windup": "grunt/leader-blue/west/windup",
+              "attack": "grunt/leader-blue/west/attack",
+              "recovery": "grunt/leader-blue/west/recovery",
+              "hit": "grunt/leader-blue/west/hit",
+              "death": "grunt/leader-blue/west/death",
+              "activeAffix": {
+                "spines": {
+                  "windup": "grunt/leader-blue/west/affixWindup",
+                  "commit": "grunt/leader-blue/west/affixWindup"
+                },
+                "delayedMarks": {
+                  "windup": "grunt/leader-blue/west/affixWindup",
+                  "commit": "grunt/leader-blue/west/affixWindup"
+                },
+                "snareLine": {
+                  "windup": "grunt/leader-blue/west/affixWindup",
+                  "commit": "grunt/leader-blue/west/affixWindup"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "grunt/leader-amber",
+          "role": "grunt",
+          "variant": "leader-amber",
+          "idleHeight": 72,
+          "soleOffset": 20.25,
+          "directions": {
+            "south": {
+              "idle": "grunt/leader-amber/south/idle",
+              "move": "grunt/leader-amber/south/move",
+              "windup": "grunt/leader-amber/south/windup",
+              "attack": "grunt/leader-amber/south/attack",
+              "recovery": "grunt/leader-amber/south/recovery",
+              "hit": "grunt/leader-amber/south/hit",
+              "death": "grunt/leader-amber/south/death",
+              "activeAffix": {
+                "spines": {
+                  "windup": "grunt/leader-amber/south/affixWindup",
+                  "commit": "grunt/leader-amber/south/affixWindup"
+                },
+                "delayedMarks": {
+                  "windup": "grunt/leader-amber/south/affixWindup",
+                  "commit": "grunt/leader-amber/south/affixWindup"
+                },
+                "snareLine": {
+                  "windup": "grunt/leader-amber/south/affixWindup",
+                  "commit": "grunt/leader-amber/south/affixWindup"
+                }
+              }
+            },
+            "east": {
+              "idle": "grunt/leader-amber/east/idle",
+              "move": "grunt/leader-amber/east/move",
+              "windup": "grunt/leader-amber/east/windup",
+              "attack": "grunt/leader-amber/east/attack",
+              "recovery": "grunt/leader-amber/east/recovery",
+              "hit": "grunt/leader-amber/east/hit",
+              "death": "grunt/leader-amber/east/death",
+              "activeAffix": {
+                "spines": {
+                  "windup": "grunt/leader-amber/east/affixWindup",
+                  "commit": "grunt/leader-amber/east/affixWindup"
+                },
+                "delayedMarks": {
+                  "windup": "grunt/leader-amber/east/affixWindup",
+                  "commit": "grunt/leader-amber/east/affixWindup"
+                },
+                "snareLine": {
+                  "windup": "grunt/leader-amber/east/affixWindup",
+                  "commit": "grunt/leader-amber/east/affixWindup"
+                }
+              }
+            },
+            "north": {
+              "idle": "grunt/leader-amber/north/idle",
+              "move": "grunt/leader-amber/north/move",
+              "windup": "grunt/leader-amber/north/windup",
+              "attack": "grunt/leader-amber/north/attack",
+              "recovery": "grunt/leader-amber/north/recovery",
+              "hit": "grunt/leader-amber/north/hit",
+              "death": "grunt/leader-amber/north/death",
+              "activeAffix": {
+                "spines": {
+                  "windup": "grunt/leader-amber/north/affixWindup",
+                  "commit": "grunt/leader-amber/north/affixWindup"
+                },
+                "delayedMarks": {
+                  "windup": "grunt/leader-amber/north/affixWindup",
+                  "commit": "grunt/leader-amber/north/affixWindup"
+                },
+                "snareLine": {
+                  "windup": "grunt/leader-amber/north/affixWindup",
+                  "commit": "grunt/leader-amber/north/affixWindup"
+                }
+              }
+            },
+            "west": {
+              "idle": "grunt/leader-amber/west/idle",
+              "move": "grunt/leader-amber/west/move",
+              "windup": "grunt/leader-amber/west/windup",
+              "attack": "grunt/leader-amber/west/attack",
+              "recovery": "grunt/leader-amber/west/recovery",
+              "hit": "grunt/leader-amber/west/hit",
+              "death": "grunt/leader-amber/west/death",
+              "activeAffix": {
+                "spines": {
+                  "windup": "grunt/leader-amber/west/affixWindup",
+                  "commit": "grunt/leader-amber/west/affixWindup"
+                },
+                "delayedMarks": {
+                  "windup": "grunt/leader-amber/west/affixWindup",
+                  "commit": "grunt/leader-amber/west/affixWindup"
+                },
+                "snareLine": {
+                  "windup": "grunt/leader-amber/west/affixWindup",
+                  "commit": "grunt/leader-amber/west/affixWindup"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "archer/escort-white",
+          "role": "archer",
+          "variant": "escort-white",
+          "idleHeight": 57,
+          "soleOffset": 21.375,
+          "directions": {
+            "south": {
+              "idle": "archer/escort-white/south/idle",
+              "move": "archer/escort-white/south/move",
+              "windup": "archer/escort-white/south/windup",
+              "attack": "archer/escort-white/south/attack",
+              "recovery": "archer/escort-white/south/recovery",
+              "hit": "archer/escort-white/south/hit",
+              "death": "archer/escort-white/south/death"
+            },
+            "east": {
+              "idle": "archer/escort-white/east/idle",
+              "move": "archer/escort-white/east/move",
+              "windup": "archer/escort-white/east/windup",
+              "attack": "archer/escort-white/east/attack",
+              "recovery": "archer/escort-white/east/recovery",
+              "hit": "archer/escort-white/east/hit",
+              "death": "archer/escort-white/east/death"
+            },
+            "north": {
+              "idle": "archer/escort-white/north/idle",
+              "move": "archer/escort-white/north/move",
+              "windup": "archer/escort-white/north/windup",
+              "attack": "archer/escort-white/north/attack",
+              "recovery": "archer/escort-white/north/recovery",
+              "hit": "archer/escort-white/north/hit",
+              "death": "archer/escort-white/north/death"
+            },
+            "west": {
+              "idle": "archer/escort-white/west/idle",
+              "move": "archer/escort-white/west/move",
+              "windup": "archer/escort-white/west/windup",
+              "attack": "archer/escort-white/west/attack",
+              "recovery": "archer/escort-white/west/recovery",
+              "hit": "archer/escort-white/west/hit",
+              "death": "archer/escort-white/west/death"
+            }
+          }
+        },
+        {
+          "id": "archer/escort-blue",
+          "role": "archer",
+          "variant": "escort-blue",
+          "idleHeight": 57,
+          "soleOffset": 21.375,
+          "directions": {
+            "south": {
+              "idle": "archer/escort-blue/south/idle",
+              "move": "archer/escort-blue/south/move",
+              "windup": "archer/escort-blue/south/windup",
+              "attack": "archer/escort-blue/south/attack",
+              "recovery": "archer/escort-blue/south/recovery",
+              "hit": "archer/escort-blue/south/hit",
+              "death": "archer/escort-blue/south/death"
+            },
+            "east": {
+              "idle": "archer/escort-blue/east/idle",
+              "move": "archer/escort-blue/east/move",
+              "windup": "archer/escort-blue/east/windup",
+              "attack": "archer/escort-blue/east/attack",
+              "recovery": "archer/escort-blue/east/recovery",
+              "hit": "archer/escort-blue/east/hit",
+              "death": "archer/escort-blue/east/death"
+            },
+            "north": {
+              "idle": "archer/escort-blue/north/idle",
+              "move": "archer/escort-blue/north/move",
+              "windup": "archer/escort-blue/north/windup",
+              "attack": "archer/escort-blue/north/attack",
+              "recovery": "archer/escort-blue/north/recovery",
+              "hit": "archer/escort-blue/north/hit",
+              "death": "archer/escort-blue/north/death"
+            },
+            "west": {
+              "idle": "archer/escort-blue/west/idle",
+              "move": "archer/escort-blue/west/move",
+              "windup": "archer/escort-blue/west/windup",
+              "attack": "archer/escort-blue/west/attack",
+              "recovery": "archer/escort-blue/west/recovery",
+              "hit": "archer/escort-blue/west/hit",
+              "death": "archer/escort-blue/west/death"
+            }
+          }
+        },
+        {
+          "id": "archer/leader-white",
+          "role": "archer",
+          "variant": "leader-white",
+          "idleHeight": 64,
+          "soleOffset": 21.375,
+          "directions": {
+            "south": {
+              "idle": "archer/leader-white/south/idle",
+              "move": "archer/leader-white/south/move",
+              "windup": "archer/leader-white/south/windup",
+              "attack": "archer/leader-white/south/attack",
+              "recovery": "archer/leader-white/south/recovery",
+              "hit": "archer/leader-white/south/hit",
+              "death": "archer/leader-white/south/death"
+            },
+            "east": {
+              "idle": "archer/leader-white/east/idle",
+              "move": "archer/leader-white/east/move",
+              "windup": "archer/leader-white/east/windup",
+              "attack": "archer/leader-white/east/attack",
+              "recovery": "archer/leader-white/east/recovery",
+              "hit": "archer/leader-white/east/hit",
+              "death": "archer/leader-white/east/death"
+            },
+            "north": {
+              "idle": "archer/leader-white/north/idle",
+              "move": "archer/leader-white/north/move",
+              "windup": "archer/leader-white/north/windup",
+              "attack": "archer/leader-white/north/attack",
+              "recovery": "archer/leader-white/north/recovery",
+              "hit": "archer/leader-white/north/hit",
+              "death": "archer/leader-white/north/death"
+            },
+            "west": {
+              "idle": "archer/leader-white/west/idle",
+              "move": "archer/leader-white/west/move",
+              "windup": "archer/leader-white/west/windup",
+              "attack": "archer/leader-white/west/attack",
+              "recovery": "archer/leader-white/west/recovery",
+              "hit": "archer/leader-white/west/hit",
+              "death": "archer/leader-white/west/death"
+            }
+          }
+        },
+        {
+          "id": "archer/leader-blue",
+          "role": "archer",
+          "variant": "leader-blue",
+          "idleHeight": 69.5,
+          "soleOffset": 21.375,
+          "directions": {
+            "south": {
+              "idle": "archer/leader-blue/south/idle",
+              "move": "archer/leader-blue/south/move",
+              "windup": "archer/leader-blue/south/windup",
+              "attack": "archer/leader-blue/south/attack",
+              "recovery": "archer/leader-blue/south/recovery",
+              "hit": "archer/leader-blue/south/hit",
+              "death": "archer/leader-blue/south/death",
+              "activeAffix": {
+                "spines": {
+                  "windup": "archer/leader-blue/south/affixWindup",
+                  "commit": "archer/leader-blue/south/affixWindup"
+                },
+                "delayedMarks": {
+                  "windup": "archer/leader-blue/south/affixWindup",
+                  "commit": "archer/leader-blue/south/affixWindup"
+                },
+                "snareLine": {
+                  "windup": "archer/leader-blue/south/affixWindup",
+                  "commit": "archer/leader-blue/south/affixWindup"
+                }
+              }
+            },
+            "east": {
+              "idle": "archer/leader-blue/east/idle",
+              "move": "archer/leader-blue/east/move",
+              "windup": "archer/leader-blue/east/windup",
+              "attack": "archer/leader-blue/east/attack",
+              "recovery": "archer/leader-blue/east/recovery",
+              "hit": "archer/leader-blue/east/hit",
+              "death": "archer/leader-blue/east/death",
+              "activeAffix": {
+                "spines": {
+                  "windup": "archer/leader-blue/east/affixWindup",
+                  "commit": "archer/leader-blue/east/affixWindup"
+                },
+                "delayedMarks": {
+                  "windup": "archer/leader-blue/east/affixWindup",
+                  "commit": "archer/leader-blue/east/affixWindup"
+                },
+                "snareLine": {
+                  "windup": "archer/leader-blue/east/affixWindup",
+                  "commit": "archer/leader-blue/east/affixWindup"
+                }
+              }
+            },
+            "north": {
+              "idle": "archer/leader-blue/north/idle",
+              "move": "archer/leader-blue/north/move",
+              "windup": "archer/leader-blue/north/windup",
+              "attack": "archer/leader-blue/north/attack",
+              "recovery": "archer/leader-blue/north/recovery",
+              "hit": "archer/leader-blue/north/hit",
+              "death": "archer/leader-blue/north/death",
+              "activeAffix": {
+                "spines": {
+                  "windup": "archer/leader-blue/north/affixWindup",
+                  "commit": "archer/leader-blue/north/affixWindup"
+                },
+                "delayedMarks": {
+                  "windup": "archer/leader-blue/north/affixWindup",
+                  "commit": "archer/leader-blue/north/affixWindup"
+                },
+                "snareLine": {
+                  "windup": "archer/leader-blue/north/affixWindup",
+                  "commit": "archer/leader-blue/north/affixWindup"
+                }
+              }
+            },
+            "west": {
+              "idle": "archer/leader-blue/west/idle",
+              "move": "archer/leader-blue/west/move",
+              "windup": "archer/leader-blue/west/windup",
+              "attack": "archer/leader-blue/west/attack",
+              "recovery": "archer/leader-blue/west/recovery",
+              "hit": "archer/leader-blue/west/hit",
+              "death": "archer/leader-blue/west/death",
+              "activeAffix": {
+                "spines": {
+                  "windup": "archer/leader-blue/west/affixWindup",
+                  "commit": "archer/leader-blue/west/affixWindup"
+                },
+                "delayedMarks": {
+                  "windup": "archer/leader-blue/west/affixWindup",
+                  "commit": "archer/leader-blue/west/affixWindup"
+                },
+                "snareLine": {
+                  "windup": "archer/leader-blue/west/affixWindup",
+                  "commit": "archer/leader-blue/west/affixWindup"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "archer/leader-amber",
+          "role": "archer",
+          "variant": "leader-amber",
+          "idleHeight": 76.5,
+          "soleOffset": 21.375,
+          "directions": {
+            "south": {
+              "idle": "archer/leader-amber/south/idle",
+              "move": "archer/leader-amber/south/move",
+              "windup": "archer/leader-amber/south/windup",
+              "attack": "archer/leader-amber/south/attack",
+              "recovery": "archer/leader-amber/south/recovery",
+              "hit": "archer/leader-amber/south/hit",
+              "death": "archer/leader-amber/south/death",
+              "activeAffix": {
+                "spines": {
+                  "windup": "archer/leader-amber/south/affixWindup",
+                  "commit": "archer/leader-amber/south/affixWindup"
+                },
+                "delayedMarks": {
+                  "windup": "archer/leader-amber/south/affixWindup",
+                  "commit": "archer/leader-amber/south/affixWindup"
+                },
+                "snareLine": {
+                  "windup": "archer/leader-amber/south/affixWindup",
+                  "commit": "archer/leader-amber/south/affixWindup"
+                }
+              }
+            },
+            "east": {
+              "idle": "archer/leader-amber/east/idle",
+              "move": "archer/leader-amber/east/move",
+              "windup": "archer/leader-amber/east/windup",
+              "attack": "archer/leader-amber/east/attack",
+              "recovery": "archer/leader-amber/east/recovery",
+              "hit": "archer/leader-amber/east/hit",
+              "death": "archer/leader-amber/east/death",
+              "activeAffix": {
+                "spines": {
+                  "windup": "archer/leader-amber/east/affixWindup",
+                  "commit": "archer/leader-amber/east/affixWindup"
+                },
+                "delayedMarks": {
+                  "windup": "archer/leader-amber/east/affixWindup",
+                  "commit": "archer/leader-amber/east/affixWindup"
+                },
+                "snareLine": {
+                  "windup": "archer/leader-amber/east/affixWindup",
+                  "commit": "archer/leader-amber/east/affixWindup"
+                }
+              }
+            },
+            "north": {
+              "idle": "archer/leader-amber/north/idle",
+              "move": "archer/leader-amber/north/move",
+              "windup": "archer/leader-amber/north/windup",
+              "attack": "archer/leader-amber/north/attack",
+              "recovery": "archer/leader-amber/north/recovery",
+              "hit": "archer/leader-amber/north/hit",
+              "death": "archer/leader-amber/north/death",
+              "activeAffix": {
+                "spines": {
+                  "windup": "archer/leader-amber/north/affixWindup",
+                  "commit": "archer/leader-amber/north/affixWindup"
+                },
+                "delayedMarks": {
+                  "windup": "archer/leader-amber/north/affixWindup",
+                  "commit": "archer/leader-amber/north/affixWindup"
+                },
+                "snareLine": {
+                  "windup": "archer/leader-amber/north/affixWindup",
+                  "commit": "archer/leader-amber/north/affixWindup"
+                }
+              }
+            },
+            "west": {
+              "idle": "archer/leader-amber/west/idle",
+              "move": "archer/leader-amber/west/move",
+              "windup": "archer/leader-amber/west/windup",
+              "attack": "archer/leader-amber/west/attack",
+              "recovery": "archer/leader-amber/west/recovery",
+              "hit": "archer/leader-amber/west/hit",
+              "death": "archer/leader-amber/west/death",
+              "activeAffix": {
+                "spines": {
+                  "windup": "archer/leader-amber/west/affixWindup",
+                  "commit": "archer/leader-amber/west/affixWindup"
+                },
+                "delayedMarks": {
+                  "windup": "archer/leader-amber/west/affixWindup",
+                  "commit": "archer/leader-amber/west/affixWindup"
+                },
+                "snareLine": {
+                  "windup": "archer/leader-amber/west/affixWindup",
+                  "commit": "archer/leader-amber/west/affixWindup"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "bulwark/escort-white",
+          "role": "bulwark",
+          "variant": "escort-white",
+          "idleHeight": 75,
+          "soleOffset": 28.125,
+          "directions": {
+            "south": {
+              "idle": "bulwark/escort-white/south/idle",
+              "move": "bulwark/escort-white/south/move",
+              "windup": "bulwark/escort-white/south/windup",
+              "attack": "bulwark/escort-white/south/attack",
+              "recovery": "bulwark/escort-white/south/recovery",
+              "hit": "bulwark/escort-white/south/hit",
+              "death": "bulwark/escort-white/south/death"
+            },
+            "east": {
+              "idle": "bulwark/escort-white/east/idle",
+              "move": "bulwark/escort-white/east/move",
+              "windup": "bulwark/escort-white/east/windup",
+              "attack": "bulwark/escort-white/east/attack",
+              "recovery": "bulwark/escort-white/east/recovery",
+              "hit": "bulwark/escort-white/east/hit",
+              "death": "bulwark/escort-white/east/death"
+            },
+            "north": {
+              "idle": "bulwark/escort-white/north/idle",
+              "move": "bulwark/escort-white/north/move",
+              "windup": "bulwark/escort-white/north/windup",
+              "attack": "bulwark/escort-white/north/attack",
+              "recovery": "bulwark/escort-white/north/recovery",
+              "hit": "bulwark/escort-white/north/hit",
+              "death": "bulwark/escort-white/north/death"
+            },
+            "west": {
+              "idle": "bulwark/escort-white/west/idle",
+              "move": "bulwark/escort-white/west/move",
+              "windup": "bulwark/escort-white/west/windup",
+              "attack": "bulwark/escort-white/west/attack",
+              "recovery": "bulwark/escort-white/west/recovery",
+              "hit": "bulwark/escort-white/west/hit",
+              "death": "bulwark/escort-white/west/death"
+            }
+          }
+        },
+        {
+          "id": "bulwark/escort-blue",
+          "role": "bulwark",
+          "variant": "escort-blue",
+          "idleHeight": 75,
+          "soleOffset": 28.125,
+          "directions": {
+            "south": {
+              "idle": "bulwark/escort-blue/south/idle",
+              "move": "bulwark/escort-blue/south/move",
+              "windup": "bulwark/escort-blue/south/windup",
+              "attack": "bulwark/escort-blue/south/attack",
+              "recovery": "bulwark/escort-blue/south/recovery",
+              "hit": "bulwark/escort-blue/south/hit",
+              "death": "bulwark/escort-blue/south/death"
+            },
+            "east": {
+              "idle": "bulwark/escort-blue/east/idle",
+              "move": "bulwark/escort-blue/east/move",
+              "windup": "bulwark/escort-blue/east/windup",
+              "attack": "bulwark/escort-blue/east/attack",
+              "recovery": "bulwark/escort-blue/east/recovery",
+              "hit": "bulwark/escort-blue/east/hit",
+              "death": "bulwark/escort-blue/east/death"
+            },
+            "north": {
+              "idle": "bulwark/escort-blue/north/idle",
+              "move": "bulwark/escort-blue/north/move",
+              "windup": "bulwark/escort-blue/north/windup",
+              "attack": "bulwark/escort-blue/north/attack",
+              "recovery": "bulwark/escort-blue/north/recovery",
+              "hit": "bulwark/escort-blue/north/hit",
+              "death": "bulwark/escort-blue/north/death"
+            },
+            "west": {
+              "idle": "bulwark/escort-blue/west/idle",
+              "move": "bulwark/escort-blue/west/move",
+              "windup": "bulwark/escort-blue/west/windup",
+              "attack": "bulwark/escort-blue/west/attack",
+              "recovery": "bulwark/escort-blue/west/recovery",
+              "hit": "bulwark/escort-blue/west/hit",
+              "death": "bulwark/escort-blue/west/death"
+            }
+          }
+        },
+        {
+          "id": "bulwark/leader-white",
+          "role": "bulwark",
+          "variant": "leader-white",
+          "idleHeight": 84,
+          "soleOffset": 28.125,
+          "directions": {
+            "south": {
+              "idle": "bulwark/leader-white/south/idle",
+              "move": "bulwark/leader-white/south/move",
+              "windup": "bulwark/leader-white/south/windup",
+              "attack": "bulwark/leader-white/south/attack",
+              "recovery": "bulwark/leader-white/south/recovery",
+              "hit": "bulwark/leader-white/south/hit",
+              "death": "bulwark/leader-white/south/death"
+            },
+            "east": {
+              "idle": "bulwark/leader-white/east/idle",
+              "move": "bulwark/leader-white/east/move",
+              "windup": "bulwark/leader-white/east/windup",
+              "attack": "bulwark/leader-white/east/attack",
+              "recovery": "bulwark/leader-white/east/recovery",
+              "hit": "bulwark/leader-white/east/hit",
+              "death": "bulwark/leader-white/east/death"
+            },
+            "north": {
+              "idle": "bulwark/leader-white/north/idle",
+              "move": "bulwark/leader-white/north/move",
+              "windup": "bulwark/leader-white/north/windup",
+              "attack": "bulwark/leader-white/north/attack",
+              "recovery": "bulwark/leader-white/north/recovery",
+              "hit": "bulwark/leader-white/north/hit",
+              "death": "bulwark/leader-white/north/death"
+            },
+            "west": {
+              "idle": "bulwark/leader-white/west/idle",
+              "move": "bulwark/leader-white/west/move",
+              "windup": "bulwark/leader-white/west/windup",
+              "attack": "bulwark/leader-white/west/attack",
+              "recovery": "bulwark/leader-white/west/recovery",
+              "hit": "bulwark/leader-white/west/hit",
+              "death": "bulwark/leader-white/west/death"
+            }
+          }
+        },
+        {
+          "id": "bulwark/leader-blue",
+          "role": "bulwark",
+          "variant": "leader-blue",
+          "idleHeight": 91.5,
+          "soleOffset": 28.125,
+          "directions": {
+            "south": {
+              "idle": "bulwark/leader-blue/south/idle",
+              "move": "bulwark/leader-blue/south/move",
+              "windup": "bulwark/leader-blue/south/windup",
+              "attack": "bulwark/leader-blue/south/attack",
+              "recovery": "bulwark/leader-blue/south/recovery",
+              "hit": "bulwark/leader-blue/south/hit",
+              "death": "bulwark/leader-blue/south/death",
+              "activeAffix": {
+                "spines": {
+                  "windup": "bulwark/leader-blue/south/affixWindup",
+                  "commit": "bulwark/leader-blue/south/affixWindup"
+                },
+                "delayedMarks": {
+                  "windup": "bulwark/leader-blue/south/affixWindup",
+                  "commit": "bulwark/leader-blue/south/affixWindup"
+                },
+                "snareLine": {
+                  "windup": "bulwark/leader-blue/south/affixWindup",
+                  "commit": "bulwark/leader-blue/south/affixWindup"
+                }
+              }
+            },
+            "east": {
+              "idle": "bulwark/leader-blue/east/idle",
+              "move": "bulwark/leader-blue/east/move",
+              "windup": "bulwark/leader-blue/east/windup",
+              "attack": "bulwark/leader-blue/east/attack",
+              "recovery": "bulwark/leader-blue/east/recovery",
+              "hit": "bulwark/leader-blue/east/hit",
+              "death": "bulwark/leader-blue/east/death",
+              "activeAffix": {
+                "spines": {
+                  "windup": "bulwark/leader-blue/east/affixWindup",
+                  "commit": "bulwark/leader-blue/east/affixWindup"
+                },
+                "delayedMarks": {
+                  "windup": "bulwark/leader-blue/east/affixWindup",
+                  "commit": "bulwark/leader-blue/east/affixWindup"
+                },
+                "snareLine": {
+                  "windup": "bulwark/leader-blue/east/affixWindup",
+                  "commit": "bulwark/leader-blue/east/affixWindup"
+                }
+              }
+            },
+            "north": {
+              "idle": "bulwark/leader-blue/north/idle",
+              "move": "bulwark/leader-blue/north/move",
+              "windup": "bulwark/leader-blue/north/windup",
+              "attack": "bulwark/leader-blue/north/attack",
+              "recovery": "bulwark/leader-blue/north/recovery",
+              "hit": "bulwark/leader-blue/north/hit",
+              "death": "bulwark/leader-blue/north/death",
+              "activeAffix": {
+                "spines": {
+                  "windup": "bulwark/leader-blue/north/affixWindup",
+                  "commit": "bulwark/leader-blue/north/affixWindup"
+                },
+                "delayedMarks": {
+                  "windup": "bulwark/leader-blue/north/affixWindup",
+                  "commit": "bulwark/leader-blue/north/affixWindup"
+                },
+                "snareLine": {
+                  "windup": "bulwark/leader-blue/north/affixWindup",
+                  "commit": "bulwark/leader-blue/north/affixWindup"
+                }
+              }
+            },
+            "west": {
+              "idle": "bulwark/leader-blue/west/idle",
+              "move": "bulwark/leader-blue/west/move",
+              "windup": "bulwark/leader-blue/west/windup",
+              "attack": "bulwark/leader-blue/west/attack",
+              "recovery": "bulwark/leader-blue/west/recovery",
+              "hit": "bulwark/leader-blue/west/hit",
+              "death": "bulwark/leader-blue/west/death",
+              "activeAffix": {
+                "spines": {
+                  "windup": "bulwark/leader-blue/west/affixWindup",
+                  "commit": "bulwark/leader-blue/west/affixWindup"
+                },
+                "delayedMarks": {
+                  "windup": "bulwark/leader-blue/west/affixWindup",
+                  "commit": "bulwark/leader-blue/west/affixWindup"
+                },
+                "snareLine": {
+                  "windup": "bulwark/leader-blue/west/affixWindup",
+                  "commit": "bulwark/leader-blue/west/affixWindup"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "bulwark/leader-amber",
+          "role": "bulwark",
+          "variant": "leader-amber",
+          "idleHeight": 100.5,
+          "soleOffset": 28.125,
+          "directions": {
+            "south": {
+              "idle": "bulwark/leader-amber/south/idle",
+              "move": "bulwark/leader-amber/south/move",
+              "windup": "bulwark/leader-amber/south/windup",
+              "attack": "bulwark/leader-amber/south/attack",
+              "recovery": "bulwark/leader-amber/south/recovery",
+              "hit": "bulwark/leader-amber/south/hit",
+              "death": "bulwark/leader-amber/south/death",
+              "activeAffix": {
+                "spines": {
+                  "windup": "bulwark/leader-amber/south/affixWindup",
+                  "commit": "bulwark/leader-amber/south/affixWindup"
+                },
+                "delayedMarks": {
+                  "windup": "bulwark/leader-amber/south/affixWindup",
+                  "commit": "bulwark/leader-amber/south/affixWindup"
+                },
+                "snareLine": {
+                  "windup": "bulwark/leader-amber/south/affixWindup",
+                  "commit": "bulwark/leader-amber/south/affixWindup"
+                }
+              }
+            },
+            "east": {
+              "idle": "bulwark/leader-amber/east/idle",
+              "move": "bulwark/leader-amber/east/move",
+              "windup": "bulwark/leader-amber/east/windup",
+              "attack": "bulwark/leader-amber/east/attack",
+              "recovery": "bulwark/leader-amber/east/recovery",
+              "hit": "bulwark/leader-amber/east/hit",
+              "death": "bulwark/leader-amber/east/death",
+              "activeAffix": {
+                "spines": {
+                  "windup": "bulwark/leader-amber/east/affixWindup",
+                  "commit": "bulwark/leader-amber/east/affixWindup"
+                },
+                "delayedMarks": {
+                  "windup": "bulwark/leader-amber/east/affixWindup",
+                  "commit": "bulwark/leader-amber/east/affixWindup"
+                },
+                "snareLine": {
+                  "windup": "bulwark/leader-amber/east/affixWindup",
+                  "commit": "bulwark/leader-amber/east/affixWindup"
+                }
+              }
+            },
+            "north": {
+              "idle": "bulwark/leader-amber/north/idle",
+              "move": "bulwark/leader-amber/north/move",
+              "windup": "bulwark/leader-amber/north/windup",
+              "attack": "bulwark/leader-amber/north/attack",
+              "recovery": "bulwark/leader-amber/north/recovery",
+              "hit": "bulwark/leader-amber/north/hit",
+              "death": "bulwark/leader-amber/north/death",
+              "activeAffix": {
+                "spines": {
+                  "windup": "bulwark/leader-amber/north/affixWindup",
+                  "commit": "bulwark/leader-amber/north/affixWindup"
+                },
+                "delayedMarks": {
+                  "windup": "bulwark/leader-amber/north/affixWindup",
+                  "commit": "bulwark/leader-amber/north/affixWindup"
+                },
+                "snareLine": {
+                  "windup": "bulwark/leader-amber/north/affixWindup",
+                  "commit": "bulwark/leader-amber/north/affixWindup"
+                }
+              }
+            },
+            "west": {
+              "idle": "bulwark/leader-amber/west/idle",
+              "move": "bulwark/leader-amber/west/move",
+              "windup": "bulwark/leader-amber/west/windup",
+              "attack": "bulwark/leader-amber/west/attack",
+              "recovery": "bulwark/leader-amber/west/recovery",
+              "hit": "bulwark/leader-amber/west/hit",
+              "death": "bulwark/leader-amber/west/death",
+              "activeAffix": {
+                "spines": {
+                  "windup": "bulwark/leader-amber/west/affixWindup",
+                  "commit": "bulwark/leader-amber/west/affixWindup"
+                },
+                "delayedMarks": {
+                  "windup": "bulwark/leader-amber/west/affixWindup",
+                  "commit": "bulwark/leader-amber/west/affixWindup"
+                },
+                "snareLine": {
+                  "windup": "bulwark/leader-amber/west/affixWindup",
+                  "commit": "bulwark/leader-amber/west/affixWindup"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "volatile/escort-white",
+          "role": "volatile",
+          "variant": "escort-white",
+          "idleHeight": 54,
+          "soleOffset": 20.25,
+          "directions": {
+            "south": {
+              "idle": "volatile/escort-white/south/idle",
+              "move": "volatile/escort-white/south/move",
+              "windup": "volatile/escort-white/south/windup",
+              "attack": "volatile/escort-white/south/attack",
+              "hit": "volatile/escort-white/south/hit",
+              "death": "volatile/escort-white/south/death",
+              "recovery": null,
+              "terminal": {
+                "selfDetonated": "volatile/escort-white/south/selfDetonated",
+                "killed": "volatile/escort-white/south/death"
+              }
+            },
+            "east": {
+              "idle": "volatile/escort-white/east/idle",
+              "move": "volatile/escort-white/east/move",
+              "windup": "volatile/escort-white/east/windup",
+              "attack": "volatile/escort-white/east/attack",
+              "hit": "volatile/escort-white/east/hit",
+              "death": "volatile/escort-white/east/death",
+              "recovery": null,
+              "terminal": {
+                "selfDetonated": "volatile/escort-white/east/selfDetonated",
+                "killed": "volatile/escort-white/east/death"
+              }
+            },
+            "north": {
+              "idle": "volatile/escort-white/north/idle",
+              "move": "volatile/escort-white/north/move",
+              "windup": "volatile/escort-white/north/windup",
+              "attack": "volatile/escort-white/north/attack",
+              "hit": "volatile/escort-white/north/hit",
+              "death": "volatile/escort-white/north/death",
+              "recovery": null,
+              "terminal": {
+                "selfDetonated": "volatile/escort-white/north/selfDetonated",
+                "killed": "volatile/escort-white/north/death"
+              }
+            },
+            "west": {
+              "idle": "volatile/escort-white/west/idle",
+              "move": "volatile/escort-white/west/move",
+              "windup": "volatile/escort-white/west/windup",
+              "attack": "volatile/escort-white/west/attack",
+              "hit": "volatile/escort-white/west/hit",
+              "death": "volatile/escort-white/west/death",
+              "recovery": null,
+              "terminal": {
+                "selfDetonated": "volatile/escort-white/west/selfDetonated",
+                "killed": "volatile/escort-white/west/death"
+              }
+            }
+          }
+        },
+        {
+          "id": "volatile/escort-blue",
+          "role": "volatile",
+          "variant": "escort-blue",
+          "idleHeight": 54,
+          "soleOffset": 20.25,
+          "directions": {
+            "south": {
+              "idle": "volatile/escort-blue/south/idle",
+              "move": "volatile/escort-blue/south/move",
+              "windup": "volatile/escort-blue/south/windup",
+              "attack": "volatile/escort-blue/south/attack",
+              "hit": "volatile/escort-blue/south/hit",
+              "death": "volatile/escort-blue/south/death",
+              "recovery": null,
+              "terminal": {
+                "selfDetonated": "volatile/escort-blue/south/selfDetonated",
+                "killed": "volatile/escort-blue/south/death"
+              }
+            },
+            "east": {
+              "idle": "volatile/escort-blue/east/idle",
+              "move": "volatile/escort-blue/east/move",
+              "windup": "volatile/escort-blue/east/windup",
+              "attack": "volatile/escort-blue/east/attack",
+              "hit": "volatile/escort-blue/east/hit",
+              "death": "volatile/escort-blue/east/death",
+              "recovery": null,
+              "terminal": {
+                "selfDetonated": "volatile/escort-blue/east/selfDetonated",
+                "killed": "volatile/escort-blue/east/death"
+              }
+            },
+            "north": {
+              "idle": "volatile/escort-blue/north/idle",
+              "move": "volatile/escort-blue/north/move",
+              "windup": "volatile/escort-blue/north/windup",
+              "attack": "volatile/escort-blue/north/attack",
+              "hit": "volatile/escort-blue/north/hit",
+              "death": "volatile/escort-blue/north/death",
+              "recovery": null,
+              "terminal": {
+                "selfDetonated": "volatile/escort-blue/north/selfDetonated",
+                "killed": "volatile/escort-blue/north/death"
+              }
+            },
+            "west": {
+              "idle": "volatile/escort-blue/west/idle",
+              "move": "volatile/escort-blue/west/move",
+              "windup": "volatile/escort-blue/west/windup",
+              "attack": "volatile/escort-blue/west/attack",
+              "hit": "volatile/escort-blue/west/hit",
+              "death": "volatile/escort-blue/west/death",
+              "recovery": null,
+              "terminal": {
+                "selfDetonated": "volatile/escort-blue/west/selfDetonated",
+                "killed": "volatile/escort-blue/west/death"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
