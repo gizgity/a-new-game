@@ -1,29 +1,29 @@
-/* DR-P5 Expedition UI — synced with target DR-P5-UI-T01 rev1 and dungeonP3.css palette */
+/* H-P5: Fractured Occult Crisp Expedition UI — synced with K-U1 HD-2D tokens */
 
 .p5-shell {
-  --p5-bg: #0e0b12;
-  --p5-bg-deep: #08060b;
-  --p5-sheet: #201922;
-  --p5-sheet-2: #1a141d;
-  --p5-card: #1e171e;
-  --p5-text: #fff0d7;
-  --p5-muted: #d5c2b8;
-  --p5-gilt: #dcb377;
-  --p5-gilt-bright: #f4d398;
-  --p5-rule: #796049;
-  --p5-rule-hi: #937346;
-  --p5-top-bar: #d7a663;
-  --p5-primary: #81333c;
-  --p5-primary-rim: #cea472;
-  --p5-mint: #9dffe2;
-  --p5-mint-bg: #122825;
-  --p5-mint-rule: #46a88f;
-  --p5-coral: #ff8578;
-  --p5-coral-bg: #2c161c;
-  --p5-coral-rule: #c4565c;
-  --p5-amber: #ffe599;
-  --p5-amber-bg: #2e2314;
-  --p5-amber-rule: #d7a663;
+  --p5-bg: var(--hd-bg, #070b14);
+  --p5-bg-deep: var(--hd-bg-deep, #04070e);
+  --p5-sheet: var(--hd-surface, #0e1628);
+  --p5-sheet-2: #0a1020;
+  --p5-card: var(--hd-surface-2, #131e36);
+  --p5-text: var(--hd-text, #eaf3ff);
+  --p5-muted: var(--hd-muted, #93aac8);
+  --p5-gilt: var(--hd-cyan, #63d9f5);
+  --p5-gilt-bright: var(--hd-mint, #9dffe2);
+  --p5-rule: var(--hd-border, rgba(99, 217, 245, 0.28));
+  --p5-rule-hi: rgba(99, 217, 245, 0.52);
+  --p5-top-bar: var(--hd-cyan, #63d9f5);
+  --p5-primary: linear-gradient(135deg, #2d1b38 0%, #5c223e 55%, #8a2c44 100%);
+  --p5-primary-rim: rgba(255, 207, 102, 0.65);
+  --p5-mint: var(--hd-mint, #9dffe2);
+  --p5-mint-bg: #0e2829;
+  --p5-mint-rule: #46c8a8;
+  --p5-coral: var(--hd-crimson, #ff5c77);
+  --p5-coral-bg: #2c1320;
+  --p5-coral-rule: #d94866;
+  --p5-amber: var(--hd-amber, #ffcf66);
+  --p5-amber-bg: #261f14;
+  --p5-amber-rule: #e6b85c;
   --p5-pad-x: max(10px, env(safe-area-inset-left));
   --p5-pad-r: max(10px, env(safe-area-inset-right));
   --p5-pad-t: max(10px, env(safe-area-inset-top));
@@ -44,11 +44,11 @@
   pointer-events: auto;
   touch-action: pan-y;
   background:
-    radial-gradient(circle at 20% 10%, #24192b88 0%, transparent 48%),
-    radial-gradient(circle at 84% 85%, #2a181e66 0%, transparent 45%),
-    linear-gradient(135deg, #0d0a12f2 0%, #15111cf5 50%, #0b0910f5 100%);
+    radial-gradient(circle at 18% 12%, rgba(99, 217, 245, 0.14) 0%, transparent 46%),
+    radial-gradient(circle at 84% 85%, rgba(184, 107, 255, 0.13) 0%, transparent 44%),
+    linear-gradient(155deg, rgba(7, 11, 20, 0.96) 0%, rgba(11, 17, 32, 0.97) 52%, rgba(5, 8, 16, 0.98) 100%);
   color: var(--p5-text);
-  font: 14px/1.35 system-ui, -apple-system, Segoe UI, sans-serif;
+  font: 14px/1.35 var(--hd-font, system-ui, -apple-system, Segoe UI, sans-serif);
   font-variant-numeric: tabular-nums;
 }
 
@@ -72,52 +72,59 @@
   min-width: 44px;
   padding: 8px 14px;
   border: 1px solid var(--p5-rule);
-  background: #251d27;
+  background: var(--hd-surface-2, #131e36);
   color: var(--p5-text);
-  font: 600 14px/1.15 system-ui, sans-serif;
+  font: 600 14px/1.15 var(--hd-font, system-ui, sans-serif);
   cursor: pointer;
   text-align: center;
   overflow-wrap: anywhere;
+  clip-path: var(--hd-chamfer-sm);
+  transition: border-color .14s ease, background-color .14s ease, box-shadow .14s ease;
+}
+
+.p5-btn:hover:not([disabled]) {
+  border-color: var(--hd-cyan, #63d9f5);
+  background: var(--hd-surface-hi, #1a2a47);
 }
 
 .p5-btn:focus-visible {
   outline: 0;
-  box-shadow: inset 0 0 0 3px var(--p5-mint);
+  box-shadow: inset 0 0 0 2px var(--p5-mint);
 }
 
 .p5-btn.primary {
-  border: 0;
+  border: 1px solid var(--p5-primary-rim);
   background: var(--p5-primary);
-  color: #ffeed0;
+  color: #fff6e0;
   font-weight: 700;
-  clip-path: polygon(7px 0, 100% 0, calc(100% - 3px) 50%, 100% 100%, 0 100%, 3px 50%);
-  box-shadow: inset 0 2px var(--p5-primary-rim);
+  clip-path: var(--hd-chamfer-sm);
+  box-shadow: inset 0 1px 0 rgba(255, 229, 153, 0.45), var(--hd-glow-amber);
 }
 
 .p5-btn.danger {
   border: 1px solid var(--p5-coral-rule);
-  background: #4a1c24;
-  color: #ffe7e3;
+  background: #471625;
+  color: #ffe7ec;
   font-weight: 700;
 }
 
 .p5-btn.ghost {
-  background: #19131c;
+  background: rgba(11, 18, 34, 0.85);
   border-color: var(--p5-rule);
   color: var(--p5-muted);
 }
 
 .p5-btn[disabled] {
-  opacity: 0.52;
+  opacity: 0.48;
   cursor: not-allowed;
 }
 
 .p5-sheet {
   width: min(1180px, 100%);
-  background: var(--p5-sheet);
-  border: 1px solid var(--p5-rule-hi);
-  border-top: 3px solid var(--p5-top-bar);
-  box-shadow: 0 14px 40px #030207aa;
+  background: linear-gradient(168deg, #0f182c 0%, #090e1c 100%);
+  border: 1px solid var(--p5-rule);
+  border-top: 2px solid var(--p5-top-bar);
+  box-shadow: var(--hd-shadow);
   padding: 12px;
   display: grid;
   gap: 10px;
@@ -146,7 +153,7 @@
 .p5-header h1,
 .p5-header h2 {
   margin: 0;
-  font: 700 clamp(19px, 3vw, 28px)/1.1 "Times New Roman", Georgia, serif;
+  font: 700 clamp(19px, 3vw, 28px)/1.1 "Times New Roman", var(--hd-font, system-ui, sans-serif);
   color: #fff1d8;
   text-shadow: 0 2px #140a10;
 }
@@ -170,7 +177,7 @@
   align-items: center;
   gap: 5px;
   padding: 4px 9px;
-  background: #17121b;
+  background: #0c1324;
   border: 1px solid var(--p5-rule);
   font-size: 12px;
   font-weight: 700;
@@ -298,7 +305,7 @@
 
 .p5-tree-stage {
   position: relative;
-  background: #141019;
+  background: #090e1c;
   border: 1px solid var(--p5-rule);
   padding: 10px 8px;
   overflow-x: hidden;
@@ -421,7 +428,7 @@
 }
 
 .p5-tree-node .p5-n-boss {
-  font: 700 12px/1.12 Georgia, serif;
+  font: 700 12px/1.12 var(--hd-font, system-ui, sans-serif);
   color: #fff1d8;
 }
 
@@ -439,7 +446,7 @@
   font-size: 9px;
   line-height: 1.1;
   font-weight: 800;
-  background: #141019;
+  background: #090e1c;
   border: 1px solid var(--p5-rule);
   color: var(--p5-gilt);
   pointer-events: none;
@@ -459,7 +466,7 @@
 .p5-tree-node.available {
   background: #2c2030;
   border: 2px solid var(--p5-amber);
-  box-shadow: 0 0 0 2px #d7a66338;
+  box-shadow: 0 0 0 2px #63d9f538;
 }
 
 .p5-tree-node.available .p5-n-state {
@@ -512,7 +519,7 @@
 
 .p5-preview-card h3 {
   margin: 0;
-  font: 700 17px/1.15 "Times New Roman", Georgia, serif;
+  font: 700 17px/1.15 "Times New Roman", var(--hd-font, system-ui, sans-serif);
   color: #fff1d8;
 }
 
@@ -557,7 +564,7 @@
 /* MENU & ASCENSION */
 .p5-menu-hero {
   padding: 14px 12px;
-  background: linear-gradient(110deg, #2b121e 0%, #1d1522cc 62%, #141019 100%);
+  background: linear-gradient(110deg, #2b121e 0%, #1d1522cc 62%, #090e1c 100%);
   border: 1px solid var(--p5-rule-hi);
   border-left: 4px solid var(--p5-top-bar);
   display: grid;
@@ -574,7 +581,7 @@
 
 .p5-menu-hero h1 {
   margin: 0;
-  font: 700 clamp(24px, 4vw, 34px)/1.05 "Times New Roman", Georgia, serif;
+  font: 700 clamp(24px, 4vw, 34px)/1.05 "Times New Roman", var(--hd-font, system-ui, sans-serif);
   color: #fff1d8;
   letter-spacing: 0.03em;
 }
@@ -593,7 +600,7 @@
 }
 
 .p5-panel-box {
-  background: #1a141d;
+  background: #0a1020;
   border: 1px solid var(--p5-rule);
   padding: 10px;
   display: grid;
@@ -614,7 +621,7 @@
 }
 
 .p5-continue-title {
-  font: 700 16px/1.15 Georgia, serif;
+  font: 700 16px/1.15 var(--hd-font, system-ui, sans-serif);
   color: #fff1d8;
 }
 
@@ -701,7 +708,7 @@
 }
 
 .p5-unlock-card {
-  background: #1a141d;
+  background: #0a1020;
   border: 1px solid var(--p5-rule);
   border-left-width: 3px;
   padding: 9px;
@@ -733,7 +740,7 @@
 }
 
 .p5-unlock-head b {
-  font: 700 15px/1.15 Georgia, serif;
+  font: 700 15px/1.15 var(--hd-font, system-ui, sans-serif);
   color: #fff1d8;
 }
 
@@ -777,7 +784,7 @@
 
 .p5-summary-banner h1 {
   margin: 0;
-  font: 700 clamp(22px, 3.8vw, 30px)/1.05 "Times New Roman", Georgia, serif;
+  font: 700 clamp(22px, 3.8vw, 30px)/1.05 "Times New Roman", var(--hd-font, system-ui, sans-serif);
 }
 
 .p5-summary-banner.victory h1 {
@@ -901,9 +908,9 @@
   min-height: 44px;
   min-width: 44px;
   padding: 8px 12px;
-  border: 1px solid #796049;
-  background: #251d27;
-  color: #fff0d7;
+  border: 1px solid rgba(99, 217, 245, 0.28);
+  background: #131e36;
+  color: #eaf3ff;
   font: 600 14px/1.15 system-ui, sans-serif;
   cursor: pointer;
   text-align: center;
@@ -932,9 +939,9 @@
 }
 
 .dungeon-actions-fixture .p3-sheet .p5-btn.ghost {
-  background: #19131c;
-  border-color: #796049;
-  color: #d5c2b8;
+  background: #0b1222;
+  border-color: rgba(99, 217, 245, 0.28);
+  color: #93aac8;
 }
 
 .dungeon-actions-fixture .p3-sheet .p5-btn[aria-pressed="true"],
@@ -947,9 +954,9 @@
 
 .dungeon-actions-fixture .p3-sheet .p5-btn.toggle-off,
 .p5-btn.toggle-off {
-  background: #1a141d;
-  border: 1px solid #796049;
-  color: #d5c2b8;
+  background: #0a1020;
+  border: 1px solid rgba(99, 217, 245, 0.28);
+  color: #93aac8;
 }
 
 .settings-grid {
@@ -967,8 +974,8 @@
 }
 
 .setting-row {
-  background: #1a141d;
-  border: 1px solid #796049;
+  background: #0a1020;
+  border: 1px solid rgba(99, 217, 245, 0.28);
   padding: 8px 9px;
   display: grid;
   gap: 6px;
@@ -992,20 +999,20 @@
 .setting-label {
   font-weight: 700;
   font-size: 13px;
-  color: #fff0d7;
+  color: #eaf3ff;
   overflow-wrap: anywhere;
 }
 
 .setting-sub {
   font-size: 11px;
-  color: #d5c2b8;
+  color: #93aac8;
   overflow-wrap: anywhere;
 }
 
 .setting-val {
   font-size: 12px;
   font-weight: 800;
-  color: #f4d398;
+  color: #9dffe2;
   white-space: nowrap;
   flex: none;
 }
@@ -1029,7 +1036,7 @@
   min-width: 0;
   height: 44px;
   margin: 0;
-  accent-color: #dcb377;
+  accent-color: #63d9f5;
   background: transparent;
   cursor: pointer;
 }
@@ -1096,7 +1103,7 @@
 .pause-notice {
   padding: 8px 10px;
   background: #2e2314;
-  border: 1px solid #d7a663;
+  border: 1px solid #63d9f5;
   border-left: 4px solid #ffe599;
   color: #ffe599;
   font-size: 12.5px;
@@ -1125,7 +1132,7 @@
 .pause-abandon-hint {
   margin: 0;
   font-size: 11px;
-  color: #d5c2b8;
+  color: #93aac8;
   text-align: center;
 }
 
@@ -1153,13 +1160,13 @@
 
 .tut-banner {
   background: #1b151ef0;
-  border: 1px solid #937346;
+  border: 1px solid rgba(99, 217, 245, 0.45);
   border-left: 4px solid #46a88f;
   box-shadow: 0 10px 26px #030207cc;
   padding: 8px 10px;
   display: grid;
   gap: 6px;
-  color: #fff0d7;
+  color: #eaf3ff;
 }
 
 .tut-top-row {
@@ -1197,13 +1204,13 @@
 .tut-pip {
   width: 24px;
   height: 7px;
-  border: 1px solid #937346;
+  border: 1px solid rgba(99, 217, 245, 0.45);
   background: #120d15;
 }
 
 .tut-pip.done {
-  background: #dcb377;
-  border-color: #f4d398;
+  background: #63d9f5;
+  border-color: #9dffe2;
 }
 
 .tut-pip.active {
@@ -1228,7 +1235,7 @@
   margin: 0;
   font-size: 13px;
   line-height: 1.32;
-  color: #fff0d7;
+  color: #eaf3ff;
 }
 
 .tut-check-row {
@@ -1237,7 +1244,7 @@
   gap: 6px;
   align-items: center;
   font-size: 11px;
-  color: #d5c2b8;
+  color: #93aac8;
 }
 
 .tut-chip {
@@ -1245,8 +1252,8 @@
   align-items: center;
   gap: 4px;
   padding: 2px 6px;
-  border: 1px solid #796049;
-  background: #141019;
+  border: 1px solid rgba(99, 217, 245, 0.28);
+  background: #090e1c;
 }
 
 .tut-chip.done {

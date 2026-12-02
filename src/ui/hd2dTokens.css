@@ -1,0 +1,40 @@
+/* K-U1 — Fractured Occult Crisp UI Design Tokens (HD-2D Redesign, H-P5) */
+
+:root {
+  --hd-bg: #070b14;
+  --hd-bg-deep: #04070e;
+  --hd-glass: rgba(9, 14, 26, 0.90);
+  --hd-glass-soft: rgba(9, 14, 26, 0.72);
+  --hd-surface: #0e1628;
+  --hd-surface-2: #131e36;
+  --hd-surface-hi: #1a2a47;
+
+  --hd-border: rgba(99, 217, 245, 0.28);
+  --hd-border-soft: rgba(99, 217, 245, 0.16);
+  --hd-border-hi: rgba(157, 255, 226, 0.58);
+
+  --hd-cyan: #63d9f5;
+  --hd-mint: #9dffe2;
+  --hd-violet: #b86bff;
+  --hd-amber: #ffcf66;
+  --hd-crimson: #ff5c77;
+  --hd-crimson-deep: #8b233a;
+
+  --hd-text: #eaf3ff;
+  --hd-text-bright: #ffffff;
+  --hd-muted: #93aac8;
+
+  --hd-font: 'Segoe UI', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --hd-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --hd-chamfer-sm: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+  --hd-chamfer-md: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  --hd-chamfer-lg: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  --hd-octa: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
+
+  --hd-shadow: 0 10px 30px rgba(2, 5, 12, 0.72);
+  --hd-glow-cyan: 0 0 14px rgba(99, 217, 245, 0.24);
+  --hd-glow-mint: 0 0 14px rgba(157, 255, 226, 0.28);
+  --hd-glow-amber: 0 0 14px rgba(255, 207, 102, 0.28);
+  --hd-glow-crimson: 0 0 16px rgba(255, 92, 119, 0.32);
+}

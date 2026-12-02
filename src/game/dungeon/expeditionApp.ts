@@ -1,4 +1,4 @@
-import { setLocale, t, type Locale, type TranslationKey } from '../../i18n';
+import { getLocale, setLocale, t, type Locale, type TranslationKey } from '../../i18n';
 import { AdaptiveMusic } from '../AdaptiveMusic';
 import { FIXED_STEP } from '../movement';
 import { DUNGEON_CLEAR, DUNGEON_FLASK } from '../config/dungeonEncounters';
@@ -6,6 +6,7 @@ import { DUNGEON_REWARDS } from '../config/dungeonResolution';
 import { createDungeonRendererAdapter, resolveRendererKind } from '../../render/createAdapter';
 import type { DungeonRendererAdapter } from '../../render/types';
 import { checkBossEntry } from './bossEntry';
+import type { BossProfileId } from './bossProfile';
 import { WorldCamera, type Rect } from './camera';
 import { computeEffectiveMusicGain, DungeonMusicTracker, type DungeonMusicSnapshot } from './dungeonMusic';
 import { DungeonTutorialTracker } from './dungeonTutorial';
@@ -29,6 +30,7 @@ import { DungeonMinimap } from '../../ui/DungeonMinimap';
 import { DungeonP3Panel } from '../../ui/DungeonP3Panel';
 import { renderDungeonTutorialBanner } from '../../ui/DungeonSettingsView';
 import { format as formatP3, mountDungeonActionControls, p3Glyph } from '../../ui/DungeonActionControls';
+import '../../ui/hd2dTokens.css';
 import '../../ui/dungeon.css';
 import '../../ui/dungeonP3.css';
 import '../../ui/dungeonP5.css';
@@ -86,6 +88,30 @@ export function mountDungeonExpeditionFixture(
   progress.innerHTML = '<b></b><small></small>';
   const depthLine = progress.querySelector('b')!;
   const statusLine = progress.querySelector('small')!;
+
+  // H-P5: Dedicated Top-Center Fractured Occult Boss Health Bar (dirty-checked in updateP3)
+  const bossBar = root.appendChild(document.createElement('div'));
+  bossBar.className = 'hd-boss-bar';
+  bossBar.dataset.p3WorldOverlay = '';
+  bossBar.setAttribute('role', 'status');
+  bossBar.hidden = true;
+  bossBar.innerHTML =
+    '<div class="hd-boss-head"><b class="hd-boss-name"></b><span class="hd-boss-hp"></span></div>' +
+    '<div class="hd-boss-track">' +
+      '<i class="hd-boss-trail"></i>' +
+      '<i class="hd-boss-fill"></i>' +
+      '<em class="hd-boss-tick" style="left:25%"></em>' +
+      '<em class="hd-boss-tick hd-boss-tick-mid" style="left:50%"></em>' +
+      '<em class="hd-boss-tick" style="left:75%"></em>' +
+    '</div>';
+  const bossNameEl = bossBar.querySelector<HTMLElement>('.hd-boss-name')!;
+  const bossHpEl = bossBar.querySelector<HTMLElement>('.hd-boss-hp')!;
+  const bossTrailEl = bossBar.querySelector<HTMLElement>('.hd-boss-trail')!;
+  const bossFillEl = bossBar.querySelector<HTMLElement>('.hd-boss-fill')!;
+  let lastBossBarVisible = false;
+  let lastBossBarKey = '';
+  let lastBossBarPct = '';
+  let lastBossBarHp = '';
 
   const tools = root.appendChild(document.createElement('nav'));
   tools.className = 'p3-tools';
@@ -413,6 +439,8 @@ export function mountDungeonExpeditionFixture(
     actionControls.controls.hidden = !visible;
     if (joystick) joystick.hidden = !visible;
     if (!visible) {
+      bossBar.hidden = true;
+      lastBossBarVisible = false;
       feedback.hidden = true;
       tutBannerSlot.hidden = true;
       tutBannerSlot.replaceChildren();
@@ -740,6 +768,49 @@ export function mountDungeonExpeditionFixture(
     const depthText = formatP3('p3Depth', String(depthNum).padStart(2, '0'), String(DUNGEON_REWARDS.finalDepth).padStart(2, '0'));
     if (depthLine.textContent !== depthText) depthLine.textContent = depthText;
     const boss = actionControls.liveFrame?.boss;
+    const bossActive = Boolean(boss && !boss.terminal && boss.hp > 0);
+    if (lastBossBarVisible !== bossActive) {
+      lastBossBarVisible = bossActive;
+      bossBar.hidden = !bossActive;
+    }
+    if (bossActive && boss) {
+      const bProfile: BossProfileId = boss.archer
+        ? 'archer'
+        : boss.binder
+          ? 'binder'
+          : boss.regent
+            ? 'regent'
+            : 'warden';
+      const bPhase2 = Boolean(boss.regent?.phase2);
+      const bKey = `${bProfile}:${bPhase2 ? 2 : 1}:${getLocale()}`;
+      if (lastBossBarKey !== bKey) {
+        lastBossBarKey = bKey;
+        bossBar.dataset.boss = bProfile;
+        bossBar.toggleAttribute('data-phase2', bPhase2);
+        const nameKey =
+          bProfile === 'archer'
+            ? 'p5BossArcher'
+            : bProfile === 'binder'
+              ? 'p5BossBinder'
+              : bProfile === 'regent'
+                ? 'p5BossRegent'
+                : 'p5BossWarden';
+        bossNameEl.textContent = t(nameKey);
+      }
+      const hpCeil = Math.max(0, Math.ceil(boss.hp));
+      const hpMax = Math.max(1, Math.ceil(boss.maxHP));
+      const hpStr = `${hpCeil} / ${hpMax}`;
+      if (lastBossBarHp !== hpStr) {
+        lastBossBarHp = hpStr;
+        bossHpEl.textContent = hpStr;
+      }
+      const pct = `${(clamp(boss.hp / Math.max(1, boss.maxHP), 0, 1) * 100).toFixed(2)}%`;
+      if (lastBossBarPct !== pct) {
+        lastBossBarPct = pct;
+        bossFillEl.style.width = pct;
+        bossTrailEl.style.width = pct;
+      }
+    }
     const percent = (live ? Math.floor : Math.round)(state.killed * 100 / state.totalKill) + '%';
     const gateStatus = gateDetail ? percent + ' · ' + gateDetail : gateName + ' · ' + percent;
     const value = boss && !boss.terminal ? gateName + ' · ' + Math.ceil(boss.hp) + '/' + boss.maxHP : gateStatus;

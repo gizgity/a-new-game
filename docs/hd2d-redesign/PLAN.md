@@ -2,7 +2,7 @@
 
 - **Branch:** `spike/hd2d-redesign` *(cách ly khỏi `main`, không đụng `docs/dungeon-redesign/`)*
 - **Baseline Approval:** User `"duyệt"` (`2026-11-29`) · **P0 Roadmap Approval:** User `"duyệt"` (`2026-11-29`)
-- **Active Milestone:** `H-P4` (chờ lập plan & User duyệt; `H-P3` đã `DONE` / `ACCEPTED` `2026-12-01`)
+- **Active Milestone:** `H-P5` (chờ User duyệt plan; `H-P4` đã `DONE` / `ACCEPTED` `2026-12-02`, riêng rework VFX skill Boss để lượt sau)
 - **Tài liệu tham chiếu sâu (giữ nguyên làm nguồn chi tiết khi cần):**
   - Brainstorm & Audit gốc: [SPIKE.md](../spikes/hd2d-redesign/SPIKE.md) · [BASELINE.md](../spikes/hd2d-redesign/BASELINE.md)
   - Spec kỹ thuật `H-P1` & `H-P2` rev1: [H-P1_RENDER_ADAPTER.md](planning/specs/H-P1_RENDER_ADAPTER.md) · [H-P1_THREE_PIPELINE.md](planning/specs/H-P1_THREE_PIPELINE.md) · [H-P2_ENV_PBR_SPEC.md](planning/specs/H-P2_ENV_PBR_SPEC.md) · [H-P2_ACTORS_ATLAS_SPEC.md](planning/specs/H-P2_ACTORS_ATLAS_SPEC.md)
@@ -58,8 +58,8 @@ Thiết kế lại toàn diện lớp đồ họa, VFX, nhân vật, môi trư�
 | **H-P1** | Render Adapter (`src/render/`), Three.js WebGPU/WebGL2 Foundation, Camera raycast `Y=0`, Vertical Slice phòng 1 (`?renderer=three`) | — | User Playtest | `DONE` (`ACCEPTED` 2026-11-29) |
 | **H-P2** | Unified HD-2D Environment Kit (PBR sàn/tường/trụ/cổng/nghi lễ/đài lửa) + Core Actors (Player + 4 Pack roles + 2.5D Normal Maps + Ground Contact Shadows) + Performance 60 FPS + Dev Control Panel (`F9`) | `H-P1` | Visual Approval + Playtest | `DONE` (`ACCEPTED` 2026-12-01) |
 | **H-P3** | Mở rộng khung hình animation Player hiện tại (`Idle 4f`, `Walk 4f`, combo `light1..3/heavy/attack`, `shoot/cast/dash` + afterimage + nội suy mượt 60/120/144Hz) + GPU Combat VFX (`A1..A8`, Support/Dash/Flask, đòn quái) + Combat Feel + P0 Telegraph Readability | `H-P1`, `H-P2` | Plan duyệt + Visual Approval + Playtest | `DONE` (`ACCEPTED` 2026-12-01) |
-| **H-P4** | 4 Bosses HD-2D Art (Chain Warden, Void Archer, Seal Binder, Abyss Regent) + Signature Boss VFX / arena props / phase transitions cho D1–D9 + Mở rộng khung hình animation cho 4 loại quái thường (`Grunt`/`Archer`/`Volatile`/`Bulwark`) | `H-P2`, `H-P3` | Visual Approval (4 Boss + Pack anim) + Playtest D1–D9 | `IN_PROGRESS` (PLANNING) |
-| **H-P5** | Fractured Occult Crisp HUD (vitals, skill bar, boss bar, minimap, mobile touch) & Full Expedition UX (menu, cây 9 nấc, reward/build, pause, settings, tutorial) `vi`/`en` | `H-P1`, `H-P2` | Visual Approval (Mobile + Desktop 4 góc) + Playtest | `TODO` |
+| **H-P4** | 4 Bosses HD-2D Art (Chain Warden, Void Archer, Seal Binder, Abyss Regent) + Signature Boss VFX / arena props / phase transitions cho D1–D9 + Mở rộng khung hình animation cho 4 loại quái thường (`Grunt`/`Archer`/`Volatile`/`Bulwark`) | `H-P2`, `H-P3` | Visual Approval (4 Boss + Pack anim) + Playtest D1–D9 | `DONE` (`ACCEPTED` 2026-12-02; VFX skill Boss để rework sau) |
+| **H-P5** | Fractured Occult Crisp HUD (vitals, skill bar, boss bar, minimap, mobile touch) & Full Expedition UX (menu, cây 9 nấc, reward/build, pause, settings, tutorial) `vi`/`en` | `H-P1`, `H-P2` | Visual Approval (Mobile + Desktop 4 góc) + Playtest | `IN_PROGRESS` (PLANNING) |
 | **H-P6** | Gỡ bỏ hoàn toàn `phaser` (11 files + pkg), cập nhật `ART_BIBLE.md`/DDR, Dual-Target Web + PC Packaging (chốt Electron/Tauri v2) | `H-P3..H-P5` | Chốt PC wrapper + Nghiệm thu Web & PC | `TODO` |
 | **H-P7** | Random Environment Props (obstacle, vách, cửa, phòng nhỏ, đồ trang trí) sinh theo `mapSeed` — xem [mục 6](#6-milestone-h-p7--random-environment-props-chờ-user-duyệt-khi-đến-lượt) | `H-P6` | Plan duyệt + Visual Approval + Playtest | `TODO` (chờ chốt chi tiết sau `H-P6`) |
 
@@ -173,6 +173,54 @@ Thiết kế lại toàn diện lớp đồ họa, VFX, nhân vật, môi trư�
   - [x] **R3-2 — Mở rộng sprite & 2.5D Relief Maps cho Warden, Archer, Regent (`build-boss-hd2d.mjs` + `build-boss-relief.mjs`):** mở rộng lên **169f (Warden) / 214f (Archer) / 325f (Regent)** (`idle_0..3`, `walk_0..3`, `windup/active/recovery` 2 nhịp, `death_0..2`), khóa foot baseline chống nhảy dọc, sinh bộ **sculpted multi-part 2.5D normal map + height/displacement map** tạo khối giáp/chi rõ nét (`2026-12-01`).
   - [x] **R3-3 — Nâng cấp `ThreeAtlasLoader.ts` & `ThreeActorLayer.ts`:** hỗ trợ `displacementMap` (`PlaneGeometry(1,1,24,24)` cho Boss, `displacementScale 0.62`, `normalScale 2.4`), rear dark-obsidian thickness shell (`bossBackCard`), Boss animation state machine (`src/game/bossAnim.ts`) + sửa dứt điểm lỗi giật/cancel animation của Warden (`movingHoldSec = 0.22s` + `stableFacing` cho mọi Boss, giữ nguyên sim digest) (`2026-12-01`).
   - [x] **R3-4 — Verify & Bàn giao Playtest:** `npm run typecheck`, `npm test` (261/261 PASS), `npm run build` PASS, cập nhật `HANDOFF.md` kèm checklist playtest 4 Boss (`2026-12-01`).
+- **Nghiệm thu `H-P4` (`2026-12-02`):** Hoàn tất rev4 (Seal Binder 2.5D từ 4 tranh concept gốc, nâng độ nổi 2.5D & 2 lớp lưng obsidian cho cả 4 Boss, sửa `bossStride` đơn điệu cho Warden, thêm Regent Void Blink 3 nhịp, tắt occlusion fade làm biến mất Boss, thêm nút `DEV` mobile chỉ mở trong `import.meta.env.DEV`). **User duyệt `H-P4` (`ACCEPTED` `2026-12-02`)**; ghi nhận phần rework VFX skill Boss sẽ làm ở lượt sau.
+
+---
+
+## 4B. Active Milestone: `H-P5` — Fractured Occult Crisp HUD & Full Expedition UX (`PLANNING` — chờ User duyệt)
+
+### Hiện trạng (Audit `2026-12-02`)
+- Toàn bộ UI hiện tại (`src/ui/dungeon.css`, `dungeonP3.css`, `dungeonP5.css`, `DungeonP3Hud.ts`, `DungeonP3Panel.ts`, `DungeonExpeditionUi.ts`, `DungeonMinimap.ts`, `DungeonSettingsView.ts`) vẫn đang dùng **bảng màu nâu-vàng cổ điển của bản DR-P3/DR-P5 cũ** (`#201922`, `#796049`, `#dcb377`, `#81333c`, `Georgia, serif`, nút tròn đá `petrified-button-v1.webp`) → **lạc tông hoàn toàn** với thế giới HD-2D Obsidian / Neon Occult (`#070B14`, cyan `#63D9F5`, mint `#9DFFE2`, violet `#B86BFF`, amber `#FFB84D`, crimson `#FF4D6D`).
+- Chưa có hệ design tokens thống nhất (`K-U1`) dùng chung giữa Combat HUD và Expedition UX; các nút combat tròn đá và thanh máu Boss chưa có tạo hình khung vát góc obsidian mảnh & tín hiệu trạng thái sắc nét.
+- Toàn bộ logic/i18n `vi`/`en` (`t()`/`tf()`), touch target ≥ `44px`, `data-input-block`, safe-area insets và luồng 9 nấc D1–D9 đã chạy ổn định → **`H-P5` chỉ nâng cấp lớp visual/layout/UX, không đụng lõi gameplay/save**.
+
+### Đối chiếu 3 Game tham khảo
+- **Octopath Traveler II:** Khung đen obsidian bán trong suốt, viền mảnh phát sáng tiết chế, góc vát tinh tế, chữ rõ nét trên nền 3D tối mà không che cảnh chiến đấu.
+- **Hades:** Thanh máu Boss nổi bật có vạch chia mốc pha (75%/50%/25%) và màu bản sắc từng Boss; thẻ chọn Reward/Skill vát góc sắc cạnh, phân tầng thông tin rõ ràng.
+- **Curse of the Dead Gods / Dead Cells:** HUD chiến đấu tối giản bám gọn 4 biên (không che nhân vật ở 4 góc trên mobile portrait 320/390, landscape 844 và desktop 1440+), minimap độ tương phản cao, cooldown đọc được cả khi grayscale.
+
+### Contract `K-U1` (Design Tokens Fractured Occult Crisp UI)
+- **Palette đồng bộ HD-2D:**
+  - Nền kính obsidian: `--hd-bg: rgba(8, 12, 22, 0.90)` · `--hd-surface: #0d1424` · `--hd-surface-hi: #141f35`
+  - Viền & nhấn: `--hd-border: rgba(99, 217, 245, 0.30)` · `--hd-cyan: #63d9f5` · `--hd-mint: #9dffe2` · `--hd-violet: #b86bff` · `--hd-amber: #ffcf66` · `--hd-crimson: #ff5c77`
+  - Chữ: `--hd-text: #eaf3ff` · `--hd-muted: #93a8c7` (font không chân hiện đại hỗ trợ dấu tiếng Việt sắc nét, `tabular-nums` cho mọi chỉ số).
+- **Hình học:** Khung vát góc obsidian (`clip-path` chamfer `6–10px`), viền sáng mảnh `1px`, đỉnh khung nhấn vạch sáng `2px` theo vai trò (Player Mint, Boss Crimson/Violet, Reward Amber).
+
+### Phạm vi
+- **IN (4 nhóm việc):**
+  1. **5a — Design Tokens & Unified Theme (`src/ui/hd2dTokens.css` + đồng bộ `dungeon.css` / `dungeonP3.css` / `dungeonP5.css`):** thiết lập hệ token `K-U1` Fractured Occult Obsidian, font tiếng Việt sắc nét, kiểu nút/thẻ/khung vát góc dùng chung toàn app.
+  2. **5b — Combat HUD (`DungeonP3Hud.ts`, `DungeonActionControls.ts`, `DungeonMinimap.ts`, `dungeonP3.css`):**
+     - **Vitals:** khung HP obsidian vát góc, thanh máu có hiệu ứng trượt trễ sát thương (damage-drain bar), chỉ báo máu thấp rõ, cụm Flask/Hot-heal gọn.
+     - **Boss Health Bar:** nâng cấp thanh máu Boss vát góc có tên Boss, vạch chia mốc pha (`75% / 50% / 25%`), viền phát sáng theo màu bản sắc 4 Boss (Warden/Archer/Binder/Regent).
+     - **Skill Bar & Mobile Touch Controls:** nút vát góc bát giác/obsidian mảnh thay nút đá tròn cũ, cooldown sweep sắc nét + số giây đọc rõ cả grayscale, phím tắt desktop (`LMB / Q / E / Space / F`), cụm chạm mobile giữ nguyên vùng an toàn 4 góc.
+     - **Minimap:** khung vát góc obsidian đồng bộ, tương phản rõ phòng/cổng/người chơi.
+  3. **5c — Full Expedition UX (`DungeonExpeditionUi.ts`, `DungeonP3Panel.ts`, `DungeonSettingsView.ts`, `dungeonP5.css`):**
+     - Đồng bộ giao diện **Menu chính / Hub, Cây hành trình 9 nấc (D1–D9), Chọn thưởng (Reward Draft), Bảng Build/Skill & Support, Pause, Settings, Tutorial banner, Màn kết quả Victory/Defeat**.
+     - Đảm bảo 100% i18n `vi`/`en` qua `t()`/`tf()`, touch target ≥ `44px`, không tràn ngang ở `320px / 390px / 844px / 1440px`, focus keyboard đầy đủ.
+  4. **5d — Verify kỹ thuật & Bàn giao Playtest:** `npm run typecheck`, `npm test` (261/261 PASS), `npm run build` PASS + kiểm tra responsive Mobile (320/390/844) & Desktop (1440+) 4 góc.
+- **OUT:** đổi luật gameplay/balance/save; thêm màn hình/tính năng mới ngoài Expedition hiện có; gỡ Phaser (`H-P6`); rework VFX skill Boss (để lượt riêng).
+
+### Câu hỏi User cần chốt TRƯỚC khi implement `H-P5`
+1. **Icon kỹ năng (`A1..A8`, `Dash`, `Flask`):** giữ & làm sắc nét bộ **SVG geometric occult glyphs** hiện có trên khung obsidian vát góc mới (nhanh, sắc nét mọi DPI, 0 rủi ro quota AI), hay tạo bộ **pixel-art skill icons** mới?
+2. **Vị trí thanh máu Boss (Boss Bar):** đặt **mép trên giữa** (kiểu Dead Cells/Hades, gọn dưới thanh chapter) hay **mép dưới giữa** (trên desktop phía trên skill bar, mobile mép trên)?
+3. **Trình tự duyệt:** làm liền **5a→5d** rồi bàn giao duyệt 1 lượt cuối trên dev server (giống `H-P3`/`H-P4`), hay duyệt Combat HUD trước rồi mới làm Expedition UX?
+
+### Checklist `H-P5` (chốt sau khi User duyệt)
+- [x] **Bước 0 — User duyệt plan & 3 câu hỏi `H-P5`:** `User approved: 2026-12-02` — (1) giữ & nâng cấp SVG geometric glyphs trên khung obsidian vát góc; (2) Boss Bar mép trên giữa (Mobile & Desktop); (3) làm liền mạch 5a→5d rồi duyệt 1 lượt.
+- [x] **5a** Design Tokens `K-U1` (`src/ui/hd2dTokens.css`) + đồng bộ hệ màu/font tiếng Việt/khung vát góc obsidian (`dungeon.css`, `dungeonP3.css`, `dungeonP5.css`) (`2026-12-02`)
+- [x] **5b** Combat HUD: Vitals vát góc obsidian + **Top-Center Boss Health Bar** (`.hd-boss-bar` trong `expeditionApp.ts` + `dungeonP3.css`: tên Boss i18n, HP số, damage-drain trail, vạch chia mốc pha 25%/50%/75%, bảng màu riêng 4 Boss Warden/Archer/Binder/Regent + pha 2) + Skill Bar bát giác obsidian & Mobile Touch/Joystick + Minimap khung cyan obsidian (`2026-12-02`)
+- [x] **5c** Full Expedition UX (`dungeonP5.css` + `dungeonP3.css`): đồng bộ Menu chính, Cây 9 nấc D1–D9, Reward Draft, Build Panel, Pause, Settings, Tutorial, Victory/Defeat sang Fractured Occult Obsidian (`vi`/`en`, touch ≥ 44px) (`2026-12-02`)
+- [x] **5d** Verify `npm run typecheck` · `npm test` (`261/261` PASS) · `npm run build` PASS (`2026-12-02`). **Chờ User visual + playtest acceptance.**
 
 ---
 
