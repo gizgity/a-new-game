@@ -54,9 +54,9 @@ function ensureStyles(): void {
   style.textContent = `
 .cb-dev-panel {
   position: fixed;
-  top: 12px;
-  right: 12px;
-  width: 312px;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  right: calc(env(safe-area-inset-right, 0px) + 12px);
+  width: min(312px, calc(100vw - 24px));
   max-height: calc(100vh - 24px);
   overflow-y: auto;
   z-index: 9999;
@@ -70,6 +70,25 @@ function ensureStyles(): void {
   user-select: none;
 }
 .cb-dev-panel[hidden] { display: none; }
+.cb-dev-fab {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9998;
+  background: rgba(9, 13, 24, 0.84);
+  border: 1px solid rgba(99, 217, 245, 0.55);
+  color: #63d9f5;
+  font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.06em;
+  padding: 7px 12px;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+.cb-dev-fab[hidden] { display: none; }
 .cb-dev-head {
   display: flex;
   align-items: center;
@@ -157,6 +176,8 @@ export class DungeonDevPanel {
   private readonly el: HTMLElement;
   private readonly body: HTMLElement;
   private readonly perfEl: HTMLElement;
+  private readonly enabled = Boolean(import.meta.env?.DEV);
+  private readonly toggleBtn: HTMLButtonElement | null = null;
   private open = false;
   private perfTimer: ReturnType<typeof setInterval> | null = null;
   private supportSlot: DungeonSlotId = 'main';
@@ -166,9 +187,23 @@ export class DungeonDevPanel {
     private readonly root: HTMLElement,
     private readonly host: DungeonDevPanelHost,
   ) {
+    this.el = document.createElement('aside');
+    this.perfEl = document.createElement('div');
+    this.body = document.createElement('div');
+    this.onKeyDown = (e: KeyboardEvent) => {
+      if (e.code === 'F9') {
+        e.preventDefault();
+        this.setOpen(!this.open);
+      }
+    };
+
+    // Completely disabled outside Vite dev environment (production / GitHub Pages).
+    if (!this.enabled) {
+      return;
+    }
+
     ensureStyles();
 
-    this.el = document.createElement('aside');
     this.el.className = 'cb-dev-panel';
     this.el.dataset.inputBlock = '';
     this.el.hidden = true;
@@ -188,12 +223,16 @@ export class DungeonDevPanel {
     this.body = this.el.querySelector('.cb-dev-body')!;
     this.root.appendChild(this.el);
 
-    this.onKeyDown = (e: KeyboardEvent) => {
-      if (e.code === 'F9') {
-        e.preventDefault();
-        this.setOpen(!this.open);
-      }
-    };
+    const fab = document.createElement('button');
+    fab.type = 'button';
+    fab.className = 'cb-dev-fab';
+    fab.dataset.inputBlock = '';
+    fab.textContent = 'DEV';
+    fab.title = 'Dev Panel (F9)';
+    fab.addEventListener('click', () => this.setOpen(!this.open));
+    this.root.appendChild(fab);
+    this.toggleBtn = fab;
+
     window.addEventListener('keydown', this.onKeyDown);
 
     if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('dev') === '1') {
@@ -206,9 +245,12 @@ export class DungeonDevPanel {
   }
 
   setOpen(next: boolean): void {
-    if (this.open === next) return;
+    if (!this.enabled || this.open === next) return;
     this.open = next;
     this.el.hidden = !next;
+    if (this.toggleBtn) {
+      this.toggleBtn.hidden = next;
+    }
     if (next) {
       this.renderControls();
       this.updatePerf();
@@ -543,11 +585,13 @@ export class DungeonDevPanel {
   }
 
   dispose(): void {
+    if (!this.enabled) return;
     window.removeEventListener('keydown', this.onKeyDown);
     if (this.perfTimer !== null) {
       clearInterval(this.perfTimer);
       this.perfTimer = null;
     }
+    this.toggleBtn?.remove();
     this.el.remove();
   }
 }

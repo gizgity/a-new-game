@@ -168,18 +168,13 @@ function bossSpecForProfile(bossProfile: BossProfileId): AtlasSpec {
     };
   }
   const { key } = P4_ART[bossProfile];
-  const is3dBinder = bossProfile === 'binder';
   return {
     key,
     jsonPath: `assets/hd2d/actors/boss-${bossProfile}-hd2d.json`,
     imagePath: `assets/hd2d/actors/boss-${bossProfile}-hd2d.png`,
     normalImagePath: `assets/hd2d/actors/boss-${bossProfile}-hd2d-normal.png`,
-    ...(is3dBinder
-      ? {}
-      : {
-          heightImagePath: `assets/hd2d/actors/boss-${bossProfile}-hd2d-height.png`,
-          isBoss: true,
-        }),
+    heightImagePath: `assets/hd2d/actors/boss-${bossProfile}-hd2d-height.png`,
+    isBoss: true,
     pixelsPerWorldUnit: 24,
   };
 }
@@ -335,7 +330,7 @@ function createDefaultMaterial(
   texture: THREE.Texture,
   { opacity, transparent, depthWrite, isHit, normalMap, heightMap, isBoss }: AtlasBucketMaterialParams,
 ): THREE.Material {
-  const nScale = isBoss ? 2.4 : 1.85;
+  const nScale = isBoss ? 2.8 : 1.85;
   return new THREE.MeshStandardMaterial({
     map: texture,
     ...(normalMap
@@ -347,14 +342,14 @@ function createDefaultMaterial(
     ...(heightMap
       ? {
           displacementMap: heightMap,
-          displacementScale: 0.62,
-          displacementBias: -0.04,
+          displacementScale: 0.92,
+          displacementBias: -0.06,
         }
       : {}),
     alphaTest: 0.5,
     side: THREE.DoubleSide,
-    roughness: isBoss ? 0.46 : 0.58,
-    metalness: isBoss ? 0.24 : 0.12,
+    roughness: isBoss ? 0.44 : 0.58,
+    metalness: isBoss ? 0.22 : 0.12,
     transparent,
     opacity,
     depthWrite,
@@ -372,7 +367,7 @@ export async function createWebGPUActorMaterialFactory(): Promise<AtlasMaterialF
   ]);
 
   return (tex, { opacity, transparent, depthWrite, isHit, normalMap, heightMap, isBoss }) => {
-    const nScale = isBoss ? 2.4 : 1.85;
+    const nScale = isBoss ? 2.8 : 1.85;
     const mat = new MeshStandardNodeMaterial({
       map: tex,
       ...(normalMap
@@ -384,16 +379,16 @@ export async function createWebGPUActorMaterialFactory(): Promise<AtlasMaterialF
       ...(heightMap
         ? {
             displacementMap: heightMap,
-            displacementScale: 0.62,
-            displacementBias: -0.04,
+            displacementScale: 0.92,
+            displacementBias: -0.06,
           }
         : {}),
       alphaTest: 0.5,
       side: THREE.DoubleSide,
       shadowSide: THREE.DoubleSide,
       forceSinglePass: true,
-      roughness: isBoss ? 0.46 : 0.58,
-      metalness: isBoss ? 0.24 : 0.12,
+      roughness: isBoss ? 0.44 : 0.58,
+      metalness: isBoss ? 0.22 : 0.12,
       transparent,
       opacity,
       depthWrite,

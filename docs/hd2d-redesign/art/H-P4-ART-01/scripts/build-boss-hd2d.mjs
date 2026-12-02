@@ -131,30 +131,47 @@ function upscaleFrame(atlas, entry) {
 }
 
 /**
- * Adds subtle crisp top-left directional bevel highlight & bottom-right cavity rim
- * directly on the silhouette so large Bosses read with strong 3D volume even before lighting.
+ * Enhances 2.5D sculptural volume directly on the crisp pixel sprite:
+ *   - Cylindrical directional light gradient (top-left warm key light -> bottom-right cool shadow)
+ *     so pale-robed Bosses (Void Archer, Abyss Regent) gain deep 3D curvature instead of looking flat.
+ *   - Crisp 1px top-left specular bevel rim & bottom-right grounded dark obsidian rim.
  */
 function enhanceBevelShading(item) {
   const { w, h, data } = item;
   const out = new Uint8Array(data);
   const opaque = (x, y) => x >= 0 && y >= 0 && x < w && y < h && data[(y * w + x) * 4 + 3] >= 128;
+  const invW = 1 / Math.max(1, w - 1);
+  const invH = 1 / Math.max(1, h - 1);
   for (let y = 0; y < h; y++) {
+    const ny = y * invH * 2 - 1; // -1 top .. +1 bottom
     for (let x = 0; x < w; x++) {
       const idx = (y * w + x) * 4;
       if (data[idx + 3] < 128) continue;
+      const nx = x * invW * 2 - 1; // -1 left .. +1 right
+      // Cylindrical 3/4 shading: top-left brighter, bottom-right deeper cool shadow
+      const dirDot = -nx * 0.62 - ny * 0.48;
+      const luma = (0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2]) / 255;
+      // Stronger sculptural contrast on bright/pale surfaces (e.g. Archer's shroud)
+      const volStrength = luma > 0.52 ? 0.22 : 0.13;
+      const shade = 1 + dirDot * volStrength;
+      let r = data[idx] * shade;
+      let g = data[idx + 1] * shade;
+      let b = data[idx + 2] * (shade + (dirDot < 0 ? 0.04 : 0));
+
       const topAir = !opaque(x, y - 1) || !opaque(x - 1, y);
       const botAir = !opaque(x, y + 1) || !opaque(x + 1, y);
       if (topAir && !botAir) {
-        // Crisp 1px top-left specular rim highlight
-        out[idx] = Math.min(255, Math.round(data[idx] * 1.16 + 10));
-        out[idx + 1] = Math.min(255, Math.round(data[idx + 1] * 1.16 + 10));
-        out[idx + 2] = Math.min(255, Math.round(data[idx + 2] * 1.18 + 14));
+        r = r * 1.15 + 10;
+        g = g * 1.15 + 10;
+        b = b * 1.18 + 14;
       } else if (botAir && !topAir) {
-        // Crisp 1px bottom-right grounded shadow rim
-        out[idx] = Math.max(0, Math.round(data[idx] * 0.74));
-        out[idx + 1] = Math.max(0, Math.round(data[idx + 1] * 0.74));
-        out[idx + 2] = Math.max(0, Math.round(data[idx + 2] * 0.78));
+        r *= 0.68;
+        g *= 0.68;
+        b *= 0.74;
       }
+      out[idx] = Math.max(0, Math.min(255, Math.round(r)));
+      out[idx + 1] = Math.max(0, Math.min(255, Math.round(g)));
+      out[idx + 2] = Math.max(0, Math.min(255, Math.round(b)));
     }
   }
   return { ...item, data: out };
@@ -168,24 +185,20 @@ function enhanceBevelShading(item) {
 function articulateFrame(base, name, opts) {
   const {
     upperDy = 0,
-    leftLegDy = 0,
-    rightLegDy = 0,
-    leftLegDx = 0,
-    rightLegDx = 0,
-    seamRatio = 0.60,
+    upperDx = 0,
+    flipLower = false,
+    seamRatio = 0.62,
     brightnessMul = 1.0,
     glowBoost = 0,
-    crackFrac = 0,
     sinkRatio = 0,
   } = opts;
 
   const padTop = Math.max(0, -upperDy) + 2;
-  const padX = Math.max(Math.abs(leftLegDx), Math.abs(rightLegDx)) + 1;
+  const padX = Math.abs(upperDx) + 2;
   const nw = base.w + padX * 2;
   const nh = base.h + padTop;
   const out = new Uint8Array(nw * nh * 4);
   const seamY = Math.floor(base.h * seamRatio);
-  const midX = Math.floor(base.w * 0.5);
   const sinkPx = Math.floor(base.h * sinkRatio);
 
   const put = (dx, dy, si) => {
@@ -212,16 +225,14 @@ function articulateFrame(base, name, opts) {
     out[di + 3] = 255;
   };
 
-  // Lower body first (feet stay grounded)
+  // Lower body (optionally mirrored horizontally so left/right stride alternates cleanly!)
   for (let y = seamY; y < base.h; y++) {
     if (sinkPx > 0 && y + sinkPx >= base.h) continue;
     for (let x = 0; x < base.w; x++) {
-      const si = (y * base.w + x) * 4;
+      const sx = flipLower ? base.w - 1 - x : x;
+      const si = (y * base.w + sx) * 4;
       if (base.data[si + 3] < 128) continue;
-      const isLeft = x < midX;
-      const dx = x + padX + (isLeft ? leftLegDx : rightLegDx);
-      const dy = y + padTop + sinkPx + (isLeft ? leftLegDy : rightLegDy);
-      put(dx, dy, si);
+      put(x + padX, y + padTop + sinkPx, si);
     }
   }
 
@@ -232,20 +243,17 @@ function articulateFrame(base, name, opts) {
       const sy = Math.min(base.h - 1, seamY);
       const dy = seamY + padTop - g + sinkPx;
       for (let x = 0; x < base.w; x++) {
-        put(x + padX, dy, (sy * base.w + x) * 4);
+        put(x + padX + upperDx, dy, (sy * base.w + x) * 4);
       }
     }
   }
 
-  // Upper body on top
+  // Upper body on top (weapons/armor/handedness NEVER flipped!)
   for (let y = 0; y < seamY; y++) {
     for (let x = 0; x < base.w; x++) {
       const si = (y * base.w + x) * 4;
       if (base.data[si + 3] < 128) continue;
-      if (crackFrac > 0 && ((x * 17 + y * 31) % 19 === 0) && Math.abs(x - midX) < base.w * crackFrac) {
-        continue;
-      }
-      put(x + padX, y + padTop + upperDy + sinkPx, si);
+      put(x + padX + upperDx, y + padTop + upperDy + sinkPx, si);
     }
   }
 
@@ -338,18 +346,20 @@ function buildBoss(spec) {
       allItems.push(articulateFrame(idle, `${prefix}/idle_2`, { upperDy: -3, glowBoost: 0.16 }));
       allItems.push(articulateFrame(idle, `${prefix}/idle_3`, { upperDy: -1, glowBoost: 0.06 }));
 
-      // 4-frame heavy/stalking walk cycle (walk_0..3) using both move & idle anchors
-      allItems.push(articulateFrame(move, `${prefix}/walk_0`, { upperDy: 0, leftLegDy: -2, leftLegDx: -2, rightLegDx: 2, seamRatio: 0.62 }));
-      allItems.push(articulateFrame(idle, `${prefix}/walk_1`, { upperDy: -3, leftLegDy: -1, rightLegDy: 0, seamRatio: 0.60 }));
-      allItems.push(articulateFrame(move, `${prefix}/walk_2`, { upperDy: 0, rightLegDy: -2, leftLegDx: 2, rightLegDx: -2, seamRatio: 0.62 }));
-      allItems.push(articulateFrame(idle, `${prefix}/walk_3`, { upperDy: -2, rightLegDy: -1, leftLegDy: 0, seamRatio: 0.60 }));
+      // 4-frame alternating walk cycle (walk_0..3):
+      // walk_0 = leg A forward (original move) -> walk_1 = passing upright (idle lifted)
+      // walk_2 = leg B forward (mirrored lower legs, upper body/weapons intact!) -> walk_3 = passing upright
+      allItems.push(articulateFrame(move, `${prefix}/walk_0`, { upperDy: 0, upperDx: -1, flipLower: false, seamRatio: 0.64 }));
+      allItems.push(articulateFrame(idle, `${prefix}/walk_1`, { upperDy: -3, upperDx: 0, flipLower: false, seamRatio: 0.62 }));
+      allItems.push(articulateFrame(move, `${prefix}/walk_2`, { upperDy: 0, upperDx: 1, flipLower: true, seamRatio: 0.64 }));
+      allItems.push(articulateFrame(idle, `${prefix}/walk_3`, { upperDy: -2, upperDx: 0, flipLower: false, seamRatio: 0.62 }));
     }
 
     if (death) {
       // 3-stage death collapse (death_0..2)
-      allItems.push(articulateFrame(hit, `${prefix}/death_0`, { upperDy: 2, brightnessMul: 0.88, crackFrac: 0.22, sinkRatio: 0.05 }));
-      allItems.push(articulateFrame(death, `${prefix}/death_1`, { upperDy: -2, brightnessMul: 0.92, crackFrac: 0.16, sinkRatio: 0.0 }));
-      allItems.push(articulateFrame(death, `${prefix}/death_2`, { upperDy: 0, brightnessMul: 0.78, sinkRatio: 0.0 }));
+      allItems.push(articulateFrame(hit, `${prefix}/death_0`, { upperDy: 2, brightnessMul: 0.88, sinkRatio: 0.05 }));
+      allItems.push(articulateFrame(death, `${prefix}/death_1`, { upperDy: -2, brightnessMul: 0.90, sinkRatio: 0.0 }));
+      allItems.push(articulateFrame(death, `${prefix}/death_2`, { upperDy: 0, brightnessMul: 0.74, sinkRatio: 0.0 }));
     }
   }
 

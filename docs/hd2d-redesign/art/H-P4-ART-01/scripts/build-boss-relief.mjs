@@ -227,12 +227,12 @@ function buildBossRelief(id) {
         const dome = Math.sqrt(t * (2 - t));
         // Cylindrical horizontal curvature so giant Boss chests & shoulders round out in 3D
         const nxCenter = (lx - halfW) / halfW;
-        const cyl = Math.sqrt(Math.max(0, 1 - nxCenter * nxCenter * 0.72));
-        // Armor plate separation (bright raised plates vs dark recessed crevices)
-        const plateDetail = (luma[idx] - lumaSmooth[idx]) * 0.55 + luma[idx] * 0.38;
+        const cyl = Math.sqrt(Math.max(0, 1 - nxCenter * nxCenter * 0.82));
+        // Armor plate & cloak fold separation (bright raised plates vs dark recessed crevices)
+        const plateDetail = (luma[idx] - lumaSmooth[idx]) * 0.72 + luma[idx] * 0.42;
 
-        hNorm[idx] = dome * 0.62 + cyl * 0.22 + plateDetail * 0.42 + crownBias;
-        hDispRaw[idx] = Math.max(0, Math.min(1, dome * 0.58 + cyl * 0.24 + lumaSmooth[idx] * 0.14 + crownBias * 0.5));
+        hNorm[idx] = dome * 0.56 + cyl * 0.30 + plateDetail * 0.48 + crownBias;
+        hDispRaw[idx] = Math.max(0, Math.min(1, dome * 0.54 + cyl * 0.32 + lumaSmooth[idx] * 0.14 + crownBias * 0.55));
       }
     }
 
@@ -240,7 +240,7 @@ function buildBossRelief(id) {
     const hDisp = boxBlur(hDispRaw, fw, fh, 2);
 
     // 3. Write height map + high-relief Sobel normal map
-    const strength = 4.2;
+    const strength = 5.2;
     for (let ly = 0; ly < fh; ly++) {
       const ym = Math.max(0, ly - 1);
       const yp = Math.min(fh - 1, ly + 1);
@@ -280,6 +280,6 @@ function buildBossRelief(id) {
   );
 }
 
-for (const id of ['warden', 'archer', 'regent']) {
+for (const id of ['warden', 'archer', 'binder', 'regent']) {
   buildBossRelief(id);
 }

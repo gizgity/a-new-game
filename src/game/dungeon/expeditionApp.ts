@@ -1449,7 +1449,20 @@ export function mountDungeonExpeditionFixture(
     },
     onSwitchBossProfile: profile => {
       if (!activeEntry) return;
-      void enterNode({ ...activeEntry, bossProfile: profile });
+      const targetDepth =
+        profile === 'regent'
+          ? DUNGEON_REWARDS.finalDepth
+          : activeEntry.depth === DUNGEON_REWARDS.finalDepth
+            ? 1
+            : activeEntry.depth;
+      const depthChanged = targetDepth !== activeEntry.depth;
+      void enterNode({
+        ...activeEntry,
+        depth: targetDepth,
+        modifiers: depthChanged ? [] : activeEntry.modifiers,
+        bossProfile: profile,
+        previousBossProfile: null,
+      });
     },
   });
 

@@ -27,6 +27,12 @@ export interface BossAnimOut {
   sx: number;
   sy: number;
   lean: number;
+  /** Cosmetic alpha multiplier (e.g. Regent Void Blink dissolve/materialize). */
+  alphaMul: number;
+  /** Optional cosmetic world override during teleport transit (render-only). */
+  posOverrideX: number;
+  posOverrideY: number;
+  hasPosOverride: boolean;
 }
 
 const OUT: BossAnimOut = {
@@ -36,6 +42,10 @@ const OUT: BossAnimOut = {
   sx: 1,
   sy: 1,
   lean: 0,
+  alphaMul: 1,
+  posOverrideX: 0,
+  posOverrideY: 0,
+  hasPosOverride: false,
 };
 
 const ARCHER_KEY = { nail: 'nail', lunge: 'beak', wing: 'sweep', volley: 'cord', cord: 'cord' } as const;
@@ -72,6 +82,8 @@ export function bossAnim(input: BossAnimInput): BossAnimOut {
   out.sx = 1;
   out.sy = 1;
   out.lean = 0;
+  out.alphaMul = 1;
+  out.hasPosOverride = false;
 
   const { boss, tick, clock, facing, moving, stride, dead, deathElapsed, deathSettleTicks, hit } = input;
   const profile: P4Profile | null = p4Profile(boss);
@@ -107,12 +119,12 @@ export function bossAnim(input: BossAnimInput): BossAnimOut {
     }
 
     if (moving) {
-      // Heavy stomping 4-frame walk cycle (~96 sim px per full 4-step cycle -> ~5-6 FPS at Warden speed 120)
-      const i = walkFrameIndex(stride, 96);
+      // Alternating 4-frame heavy stomp walk cycle (~68 sim px per cycle -> crisp 7 FPS at speed 120)
+      const i = walkFrameIndex(stride, 68);
       out.frame = `${dir}/walk_${i}`;
       out.fallback = i % 2 === 0 ? `${dir}/move` : `${dir}/idle`;
-      // Subtle vertical stomp lift on passing frames (1, 3), grounded on contact frames (0, 2)
-      out.bob = i === 1 || i === 3 ? 2.5 : 0;
+      out.bob = i === 1 || i === 3 ? 3.0 : 0;
+      out.lean = i === 0 ? -0.025 : i === 2 ? 0.025 : 0;
       return out;
     }
 
@@ -221,7 +233,48 @@ export function bossAnim(input: BossAnimInput): BossAnimOut {
       return out;
     }
 
-    if (moving || view.phase === 'blink') {
+    if (view.phase === 'blink' && view.blink) {
+      const span = Math.max(1, view.blink.endTick - view.blink.startTick);
+      const p = Math.max(0, Math.min(1, (tick - view.blink.startTick) / span));
+      out.frame = `${setDir}/move`;
+      out.fallback = `${setDir}/move`;
+      if (p < 0.48) {
+        // Phase A: Collapse into vertical void rift at `from`
+        const t = p / 0.48;
+        const ease = t * t;
+        out.sx = Math.max(0.16, 1 - 0.84 * ease);
+        out.sy = 1 + 0.52 * ease;
+        out.bob = 14 * ease;
+        out.alphaMul = Math.max(0.18, 1 - 0.82 * ease);
+        out.posOverrideX = view.blink.from.x;
+        out.posOverrideY = view.blink.from.y;
+        out.hasPosOverride = true;
+      } else if (p < 0.56) {
+        // Phase B: Brief void transit flash
+        out.sx = 0.14;
+        out.sy = 1.55;
+        out.bob = 16;
+        out.alphaMul = 0.06;
+        out.posOverrideX = view.blink.to.x;
+        out.posOverrideY = view.blink.to.y;
+        out.hasPosOverride = true;
+      } else {
+        // Phase C: Materialize & settle at `to`
+        const t = (p - 0.56) / 0.44;
+        const ease = 1 - (1 - t) * (1 - t);
+        const settle = Math.sin(t * Math.PI) * 0.08;
+        out.sx = 0.16 + 0.84 * ease + settle;
+        out.sy = 1.52 - 0.52 * ease - settle * 0.6;
+        out.bob = 14 * (1 - ease);
+        out.alphaMul = 0.22 + 0.78 * ease;
+        out.posOverrideX = view.blink.to.x;
+        out.posOverrideY = view.blink.to.y;
+        out.hasPosOverride = true;
+      }
+      return out;
+    }
+
+    if (moving) {
       const i = walkFrameIndex(stride, 104);
       out.frame = `${setDir}/walk_${i}`;
       out.fallback = i % 2 === 0 ? `${setDir}/move` : `${setDir}/idle`;
@@ -236,9 +289,56 @@ export function bossAnim(input: BossAnimInput): BossAnimOut {
     return out;
   }
 
-  // 4. Binder fallback (3D ThreeBinderModel handles primary rendering)
-  const fallback = p4Frame(boss, { tick, facing, moving, hit });
-  out.frame = fallback;
-  out.fallback = fallback;
+  // 4. Seal Binder (2.5D concept-faithful HD-2D + smooth vertical float/rise/slam/open/stuck motion)
+  const bView = boss.binder!;
+  const fallback = p4Frame(boss, { tick, facing, moving, hit: false });
+  if (dead) {
+    const stage = deathStage(deathElapsed, deathSettleTicks);
+    const p = Math.min(1, deathElapsed / Math.max(1, deathSettleTicks));
+    out.frame = `binder/death_${stage}`;
+    out.fallback = fallback;
+    out.sx = 1 + 0.05 * p;
+    out.sy = 1 - 0.10 * p;
+    return out;
+  }
+  if (bView.stuck && tick < bView.stuck.until) {
+    out.frame = 'binder/stuck';
+    out.fallback = 'binder/stuck';
+    out.lean = Math.sin(clock * 20) * 0.025;
+    out.bob = -4;
+    return out;
+  }
+  const bAtk = bView.attack;
+  const bPhase = bView.phase;
+  if (bAtk && (bPhase === 'windup' || bPhase === 'active')) {
+    if (bAtk.pattern === 'descend') {
+      const sub = phaseSubIndex(tick, boss.phaseStart, boss.phaseEnd, 2);
+      if (bPhase === 'active') {
+        out.frame = `binder/slam_${sub}`;
+        out.fallback = 'binder/slam';
+        out.bob = sub === 0 ? 6 : -3;
+        out.sx = sub === 1 ? 1.05 : 0.98;
+        out.sy = sub === 1 ? 0.94 : 1.03;
+      } else {
+        out.frame = `binder/rise_${sub}`;
+        out.fallback = 'binder/rise';
+        out.bob = 14 + sub * 10 + Math.sin(clock * 8) * 2;
+      }
+      return out;
+    }
+    if (bAtk.pattern === 'ring' || bAtk.pattern === 'cross' || bAtk.pattern === 'burst') {
+      const striking = bAtk.strikes.some(s => tick >= s.from && tick < s.until);
+      const sub = Math.floor(clock * 7) % 2;
+      out.frame = striking ? `binder/open_active_${sub}` : `binder/open_${sub}`;
+      out.fallback = striking ? 'binder/open_active' : 'binder/open';
+      out.bob = 8 + Math.sin(clock * (striking ? 14 : 4.2)) * 2.5;
+      return out;
+    }
+  }
+  const i = idleFrameIndex(clock, 4.0);
+  out.frame = `binder/idle_${i}`;
+  out.fallback = 'binder/idle';
+  out.bob = 5.5 + Math.sin(clock * 2.8) * 4.0;
+  out.lean = Math.sin(clock * 1.5) * 0.02;
   return out;
 }
