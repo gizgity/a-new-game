@@ -834,6 +834,7 @@ export class DungeonExpeditionUi {
         const nodeBtn = el('button', nodesWrap, classes.join(' '));
         nodeBtn.type = 'button';
         nodeBtn.dataset.node = node.nodeId;
+        nodeBtn.dataset.boss = node.bossProfile;
         nodeBtn.disabled = !interactive;
         if (st === 'selected') {
           nodeBtn.setAttribute('aria-pressed', 'true');
@@ -843,6 +844,9 @@ export class DungeonExpeditionUi {
         if (badge) {
           el('span', nodeBtn, 'p5-n-state', badge);
         }
+        const sigilWrap = el('span', nodeBtn, 'p5-n-sigil');
+        sigilWrap.setAttribute('aria-hidden', 'true');
+        sigilWrap.innerHTML = bossSigilSvg(node.bossProfile, st === 'cleared');
         el('span', nodeBtn, 'p5-n-boss', t(BOSS_NAME_KEYS[node.bossProfile]));
 
         let metaText: string;
@@ -1242,47 +1246,70 @@ export class DungeonExpeditionUi {
 
     const svgNs = 'http://www.w3.org/2000/svg';
     svg.replaceChildren();
-    for (const edge of this.edgeSpecs) {
+
+    const priority: Record<string, number> = {
+      locked: 0,
+      reachable: 1,
+      cleared: 2,
+      available: 3,
+      selected: 4,
+    };
+    const sortedEdges = [...this.edgeSpecs].sort(
+      (a, b) => (priority[a.state] ?? 1) - (priority[b.state] ?? 1),
+    );
+
+    for (const edge of sortedEdges) {
       const p1 = pos.get(edge.from);
       const p2 = pos.get(edge.to);
       if (!p1 || !p2) continue;
 
-      let stroke = '#6e5a4f';
-      let width = '1.6';
-      let dash = '4 3';
-      let op = '0.7';
-      if (edge.state === 'cleared') {
-        stroke = '#6bf3d0';
-        width = '2.6';
-        dash = '';
-        op = '0.95';
-      } else if (edge.state === 'selected') {
-        stroke = '#9dffe2';
-        width = '2.8';
-        dash = '';
-        op = '1';
-      } else if (edge.state === 'available') {
-        stroke = '#ffe599';
-        width = '2.4';
-        dash = '';
-        op = '0.95';
-      } else if (edge.state === 'locked') {
-        stroke = '#453a40';
-        width = '1.2';
-        dash = '2 4';
-        op = '0.45';
+      // Graceful S-curve Cubic Bezier path (Slay the Spire / Occult star-map style)
+      const midY = (p1.y + p2.y) * 0.5;
+      const d = `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} C ${p1.x.toFixed(1)} ${midY.toFixed(1)}, ${p2.x.toFixed(1)} ${midY.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+
+      // Soft outer glow halo for cleared / available / selected routes
+      if (edge.state === 'cleared' || edge.state === 'available' || edge.state === 'selected') {
+        const glow = document.createElementNS(svgNs, 'path');
+        glow.setAttribute('d', d);
+        glow.setAttribute('fill', 'none');
+        glow.setAttribute('class', `p5-edge-glow is-${edge.state}`);
+        svg.append(glow);
       }
 
-      const line = document.createElementNS(svgNs, 'line');
-      line.setAttribute('x1', p1.x.toFixed(1));
-      line.setAttribute('y1', p1.y.toFixed(1));
-      line.setAttribute('x2', p2.x.toFixed(1));
-      line.setAttribute('y2', p2.y.toFixed(1));
-      line.setAttribute('stroke', stroke);
-      line.setAttribute('stroke-width', width);
-      if (dash) line.setAttribute('stroke-dasharray', dash);
-      line.setAttribute('opacity', op);
-      svg.append(line);
+      const path = document.createElementNS(svgNs, 'path');
+      path.setAttribute('d', d);
+      path.setAttribute('fill', 'none');
+      path.setAttribute('class', `p5-edge-path is-${edge.state}`);
+      svg.append(path);
+
+      // Animated flowing energy sparks along available / selected paths (from -> to)
+      if (edge.state === 'available' || edge.state === 'selected') {
+        const flow = document.createElementNS(svgNs, 'path');
+        flow.setAttribute('d', d);
+        flow.setAttribute('fill', 'none');
+        flow.setAttribute('class', `p5-edge-flow is-${edge.state}`);
+        svg.append(flow);
+      }
     }
+  }
+}
+
+function bossSigilSvg(profile: BossProfileId, cleared: boolean): string {
+  if (cleared) {
+    return '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>';
+  }
+  switch (profile) {
+    case 'warden':
+      // Heavy chain-hook & cage crest
+      return '<svg viewBox="0 0 24 24"><path d="M6 5h12v6l-6 4-6-4V5zm3 3v3m6-3v3M12 15v5m-3-2l3 2 3-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/></svg>';
+    case 'archer':
+      // Winged crane beak & nail crest
+      return '<svg viewBox="0 0 24 24"><path d="M12 3l3 7 6 2-6 2-3 7-3-7-6-2 6-2 3-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"/></svg>';
+    case 'binder':
+      // Diamond crystal inside fractured seal square
+      return '<svg viewBox="0 0 24 24"><path d="M4 4h16v16H4V4zm8 3l5 5-5 5-5-5 5-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"/></svg>';
+    case 'regent':
+      // Grand abyssal crown & void star
+      return '<svg viewBox="0 0 24 24"><path d="M3 17l2-9 4 4 3-7 3 7 4-4 2 9H3zm9-4l2 2-2 2-2-2 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"/></svg>';
   }
 }

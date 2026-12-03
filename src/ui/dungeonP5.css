@@ -303,21 +303,32 @@
   }
 }
 
+/* --- H-P5 rev2: Slay-the-Spire x Fractured Occult Expedition Map --- */
 .p5-tree-stage {
   position: relative;
-  background: #090e1c;
+  background:
+    radial-gradient(ellipse 68% 22% at 50% 4%, rgba(184, 107, 255, 0.20) 0%, transparent 72%),
+    radial-gradient(ellipse 72% 28% at 50% 94%, rgba(99, 217, 245, 0.14) 0%, transparent 72%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(99, 217, 245, 0.03) 0 1px,
+      transparent 1px 44px
+    ),
+    linear-gradient(180deg, #0b1022 0%, #070b15 55%, #091120 100%);
   border: 1px solid var(--p5-rule);
-  padding: 10px 8px;
+  border-top: 2px solid var(--hd-violet, #b86bff);
+  padding: 12px 10px 18px;
   overflow-x: hidden;
+  box-shadow: inset 0 0 42px rgba(3, 6, 14, 0.82);
 }
 
 .p5-tree-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 10px;
-  padding-bottom: 8px;
-  margin-bottom: 8px;
-  border-bottom: 1px solid #3c2f34;
+  gap: 6px 12px;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(99, 217, 245, 0.18);
   font-size: 11px;
   color: var(--p5-muted);
 }
@@ -329,39 +340,39 @@
 }
 
 .p5-legend-swatch {
-  width: 12px;
-  height: 12px;
-  border: 2px solid var(--p5-rule);
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--p5-rule);
+  clip-path: var(--hd-octa);
   display: inline-block;
 }
 
 .p5-legend-swatch.cleared {
-  background: #1b2b27;
-  border-color: var(--p5-mint-rule);
+  background: #10322e;
+  border-color: var(--p5-mint);
 }
 
 .p5-legend-swatch.available {
-  background: #2d2130;
+  background: #2f2314;
   border-color: var(--p5-amber);
 }
 
 .p5-legend-swatch.locked {
-  background: #131016;
-  border-color: #4b4046;
-  border-style: dashed;
+  background: #0d1220;
+  border-color: #425372;
 }
 
 .p5-legend-swatch.final {
-  background: #381824;
-  border-color: var(--p5-gilt);
+  background: #2b143b;
+  border-color: var(--hd-violet, #b86bff);
 }
 
 .p5-tree-canvas {
   position: relative;
   width: 100%;
-  max-width: 560px;
+  max-width: 580px;
   margin: 0 auto;
-  padding: 4px 0;
+  padding: 8px 0 6px;
 }
 
 .p5-tree-svg {
@@ -371,13 +382,76 @@
   height: 100%;
   pointer-events: none;
   z-index: 1;
+  overflow: visible;
+}
+
+/* Curved Bezier route styles & animated energy flow */
+.p5-edge-glow {
+  stroke-linecap: round;
+  opacity: 0.34;
+}
+.p5-edge-glow.is-cleared { stroke: #6bf3d0; stroke-width: 9; }
+.p5-edge-glow.is-available { stroke: #ffcf66; stroke-width: 10; opacity: 0.38; }
+.p5-edge-glow.is-selected { stroke: #9dffe2; stroke-width: 11; opacity: 0.48; }
+
+.p5-edge-path {
+  stroke-linecap: round;
+  transition: opacity .2s ease;
+}
+.p5-edge-path.is-locked {
+  stroke: #3c4d6e;
+  stroke-width: 1.6;
+  stroke-dasharray: 3 6;
+  opacity: 0.38;
+}
+.p5-edge-path.is-reachable {
+  stroke: #63d9f5;
+  stroke-width: 2.3;
+  stroke-dasharray: 6 6;
+  opacity: 0.72;
+}
+.p5-edge-path.is-cleared {
+  stroke: #6bf3d0;
+  stroke-width: 3.4;
+  opacity: 0.96;
+}
+.p5-edge-path.is-available {
+  stroke: #ffcf66;
+  stroke-width: 3.0;
+  opacity: 0.92;
+}
+.p5-edge-path.is-selected {
+  stroke: #9dffe2;
+  stroke-width: 3.6;
+  opacity: 1;
+}
+
+.p5-edge-flow {
+  stroke-linecap: round;
+  stroke-dasharray: 10 18;
+  animation: p5-edge-march 1.15s linear infinite;
+}
+.p5-edge-flow.is-available {
+  stroke: #fff7d6;
+  stroke-width: 3.0;
+  opacity: 0.95;
+}
+.p5-edge-flow.is-selected {
+  stroke: #ffffff;
+  stroke-width: 3.6;
+  opacity: 1;
+}
+
+@keyframes p5-edge-march {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -28; }
 }
 
 .p5-tree-rows {
   position: relative;
   z-index: 2;
   display: grid;
-  gap: 14px;
+  gap: 22px;
 }
 
 .p5-tree-row {
@@ -387,49 +461,79 @@
   gap: 6px;
 }
 
+/* Subtle organic Slay-the-Spire winding stagger across tiers */
+.p5-tree-row:nth-child(even) .p5-tier-nodes { padding-inline: 10px 0; }
+.p5-tree-row:nth-child(odd) .p5-tier-nodes { padding-inline: 0 10px; }
+.p5-tree-row:first-child .p5-tier-nodes { padding-inline: 0; }
+
 .p5-tier-label {
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--p5-gilt);
+  font: 800 11px/1 var(--hd-mono, monospace);
+  color: var(--hd-cyan, #63d9f5);
   text-align: right;
-  padding-right: 2px;
+  padding-right: 4px;
+  opacity: 0.85;
 }
 
 .p5-tier-nodes {
   display: flex;
   justify-content: space-around;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
 }
 
 .p5-shell .p5-tree-node {
+  --node-accent: var(--hd-cyan, #63d9f5);
   position: relative;
-  min-width: 72px;
-  max-width: 152px;
+  min-width: 74px;
+  max-width: 144px;
   flex: 1 1 0;
-  min-height: 58px;
-  padding: 14px 5px 5px;
+  min-height: 68px;
+  padding: 12px 6px 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  background: #1c1620;
-  border: 1.5px solid var(--p5-rule);
+  gap: 3px;
+  background: linear-gradient(165deg, rgba(18, 30, 54, 0.96) 0%, rgba(9, 14, 26, 0.98) 100%);
+  border: 1.5px solid rgba(99, 217, 245, 0.36);
   color: var(--p5-text);
   cursor: pointer;
   text-align: center;
+  clip-path: var(--hd-chamfer-sm);
+  box-shadow: 0 6px 16px rgba(2, 5, 12, 0.72);
+  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+
+.p5-shell .p5-tree-node[data-boss="warden"] { --node-accent: #ff7b47; }
+.p5-shell .p5-tree-node[data-boss="archer"] { --node-accent: #c399ff; }
+.p5-shell .p5-tree-node[data-boss="binder"] { --node-accent: #ff5c77; }
+.p5-shell .p5-tree-node[data-boss="regent"] { --node-accent: #b86bff; }
+
+.p5-shell .p5-tree-node:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.03);
+  border-color: var(--hd-mint, #9dffe2);
+  box-shadow: 0 8px 22px rgba(2, 5, 12, 0.85), 0 0 16px rgba(99, 217, 245, 0.28);
 }
 
 .p5-tree-node:focus-visible {
   outline: 0;
-  box-shadow: inset 0 0 0 3px var(--p5-mint);
+  box-shadow: inset 0 0 0 2px var(--p5-mint);
 }
 
+.p5-n-sigil {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  color: var(--node-accent);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--node-accent) 45%, transparent));
+}
+.p5-n-sigil svg { width: 22px; height: 22px; display: block; }
+
 .p5-tree-node .p5-n-boss {
-  font: 700 12px/1.12 var(--hd-font, system-ui, sans-serif);
-  color: #fff1d8;
+  font: 700 11.5px/1.12 var(--hd-font, system-ui, sans-serif);
+  color: #ffffff;
 }
 
 .p5-tree-node .p5-n-meta {
@@ -440,78 +544,96 @@
 
 .p5-tree-node .p5-n-state {
   position: absolute;
-  top: -8px;
+  top: 2px;
   right: 4px;
   padding: 1px 4px;
-  font-size: 9px;
-  line-height: 1.1;
-  font-weight: 800;
-  background: #090e1c;
-  border: 1px solid var(--p5-rule);
-  color: var(--p5-gilt);
+  font: 800 8.5px/1.1 var(--hd-mono, monospace);
+  text-transform: uppercase;
+  background: rgba(7, 11, 20, 0.88);
+  border: 1px solid rgba(99, 217, 245, 0.35);
+  color: var(--hd-cyan, #63d9f5);
   pointer-events: none;
 }
 
 .p5-tree-node.cleared {
-  background: #162623;
+  background: linear-gradient(165deg, rgba(16, 48, 46, 0.94) 0%, rgba(8, 22, 24, 0.96) 100%);
   border-color: var(--p5-mint-rule);
+  box-shadow: 0 4px 14px rgba(2, 5, 12, 0.65), 0 0 12px rgba(107, 243, 208, 0.22);
   cursor: default;
 }
-
+.p5-tree-node.cleared .p5-n-sigil { color: var(--p5-mint); }
 .p5-tree-node.cleared .p5-n-state {
   border-color: var(--p5-mint-rule);
   color: var(--p5-mint);
 }
 
 .p5-tree-node.available {
-  background: #2c2030;
+  background: linear-gradient(165deg, rgba(44, 34, 18, 0.96) 0%, rgba(16, 20, 34, 0.98) 100%);
   border: 2px solid var(--p5-amber);
-  box-shadow: 0 0 0 2px #63d9f538;
+  animation: p5-node-pulse 1.9s ease-in-out infinite;
 }
-
 .p5-tree-node.available .p5-n-state {
   border-color: var(--p5-amber);
   color: var(--p5-amber);
 }
 
-.p5-tree-node.selected {
-  background: #39222d;
-  border: 2px solid var(--p5-mint);
-  box-shadow: 0 0 0 3px #9dffe233;
+@keyframes p5-node-pulse {
+  0%, 100% {
+    box-shadow: 0 6px 18px rgba(2, 5, 12, 0.78), 0 0 0 1px rgba(255, 207, 102, 0.45), 0 0 14px rgba(255, 207, 102, 0.28);
+  }
+  50% {
+    box-shadow: 0 8px 22px rgba(2, 5, 12, 0.86), 0 0 0 3px rgba(255, 207, 102, 0.78), 0 0 24px rgba(255, 207, 102, 0.52);
+  }
 }
 
+.p5-tree-node.selected {
+  background: linear-gradient(165deg, rgba(20, 56, 56, 0.98) 0%, rgba(12, 24, 42, 0.98) 100%);
+  border: 2px solid var(--p5-mint);
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 8px 24px rgba(2, 5, 12, 0.9), 0 0 0 3px rgba(157, 255, 226, 0.42), 0 0 22px rgba(157, 255, 226, 0.40);
+}
 .p5-tree-node.selected .p5-n-state {
   border-color: var(--p5-mint);
   color: var(--p5-mint);
 }
 
 .p5-tree-node.locked {
-  background: #130f16;
-  border: 1.5px dashed #473c42;
-  opacity: 0.52;
+  background: rgba(10, 14, 24, 0.78);
+  border: 1px dashed rgba(99, 120, 158, 0.32);
+  opacity: 0.44;
+  box-shadow: none;
   cursor: not-allowed;
 }
-
+.p5-tree-node.locked .p5-n-sigil { opacity: 0.5; filter: grayscale(0.9); }
 .p5-tree-node.locked .p5-n-boss {
   text-decoration: line-through;
-  color: #a7969e;
+  color: #6e7f9e;
 }
 
-.p5-tree-node.final {
-  max-width: 220px;
-  min-height: 60px;
-  padding-top: 15px;
-  background: #301721;
-  border: 2px solid var(--p5-gilt);
-  box-shadow: inset 0 0 0 1px #81333c;
+/* Summit D9 Final Boss Medallion */
+.p5-shell .p5-tree-node.final {
+  max-width: 240px;
+  min-height: 76px;
+  padding: 14px 14px 8px;
+  background: linear-gradient(165deg, rgba(56, 20, 74, 0.96) 0%, rgba(18, 12, 34, 0.98) 100%);
+  border: 2px solid var(--hd-violet, #b86bff);
+  clip-path: var(--hd-chamfer-md);
+  box-shadow: 0 8px 26px rgba(2, 5, 12, 0.88), 0 0 22px rgba(184, 107, 255, 0.34);
+}
+.p5-shell .p5-tree-node.final .p5-n-sigil { width: 28px; height: 28px; color: #ffcf66; }
+.p5-shell .p5-tree-node.final .p5-n-sigil svg { width: 26px; height: 26px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .p5-edge-flow, .p5-tree-node.available { animation: none; }
 }
 
 /* Preview drawer/panel */
 .p5-preview-card {
-  background: #1b151e;
+  background: linear-gradient(165deg, #10192f 0%, #090e1c 100%);
   border: 1px solid var(--p5-rule-hi);
-  border-top: 3px solid var(--p5-mint-rule);
-  padding: 10px;
+  border-top: 2px solid var(--p5-mint-rule);
+  clip-path: var(--hd-chamfer-sm);
+  padding: 12px;
   display: grid;
   gap: 9px;
   min-width: 0;
@@ -519,8 +641,8 @@
 
 .p5-preview-card h3 {
   margin: 0;
-  font: 700 17px/1.15 "Times New Roman", var(--hd-font, system-ui, sans-serif);
-  color: #fff1d8;
+  font: 800 17px/1.15 var(--hd-font, system-ui, sans-serif);
+  color: #ffffff;
 }
 
 .p5-sec-title {

@@ -324,7 +324,9 @@
 .p3-touch .dungeon-joystick::after { width: 7px; height: 7px; border: 1.5px solid var(--hd-cyan, #63d9f5); }
 
 /* --- Responsive Breakpoints (320/390 Portrait, 844 Landscape, 1024+ Desktop) --- */
-@media (max-width: 780px) {
+.p3-touch .p3-chapter { display: none; }
+@media (max-width: 780px), (pointer: coarse) {
+  .p3-chapter { display: none; }
   .hd-boss-bar {
     top: calc(var(--p3-top) + 60px);
     width: min(340px, calc(100vw - 24px));
@@ -334,8 +336,7 @@
 @media (max-width: 550px) {
   .p3-tools { gap: 4px; }
   .p3-tools .p3-reward { position: absolute !important; top: 50px; right: 0; }
-  .p3-chapter { top: calc(var(--p3-top) + 60px); left: var(--p3-left); }
-  .hd-boss-bar { top: calc(var(--p3-top) + 106px); width: calc(100vw - 20px); }
+  .hd-boss-bar { top: calc(var(--p3-top) + 60px); width: calc(100vw - 20px); }
   [data-p3-keys] { left: var(--p3-left); bottom: calc(var(--p3-bottom) + 56px); }
 }
 @media (min-width: 1024px) {
