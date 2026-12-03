@@ -37,7 +37,7 @@ const AUX_SKILLS: readonly { id: SkillId | null; label: string }[] = [
   { id: 'A8', label: 'A8 Tháp' },
 ];
 
-const ALL_SUPPORTS: readonly SupportId[] = ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9'];
+const ALL_SUPPORTS: readonly SupportId[] = ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9', 'P10', 'P11', 'P12', 'P13', 'P14', 'P15'];
 const BOSS_PROFILES: readonly { id: BossProfileId; label: string }[] = [
   { id: 'warden', label: 'Warden' },
   { id: 'archer', label: 'Archer' },

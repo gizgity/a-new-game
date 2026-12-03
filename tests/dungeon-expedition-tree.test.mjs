@@ -59,12 +59,12 @@ function makeBuild(main, sub1 = null, sub2 = null, shards = 0) {
   };
 }
 
-test('Config constants match R04/R05/K-X rev4 contracts', () => {
+test('Config constants match R04/R05/K-X rev4 + M3 contracts', () => {
   assert.deepEqual(INITIAL_ACTIVE_IDS, ['A1', 'A2', 'A5', 'A7']);
-  assert.deepEqual(INITIAL_SUPPORT_IDS, ['P4', 'P7', 'P8', 'P9']);
-  assert.equal(UNLOCK_ITEM_IDS.length, 9);
+  assert.deepEqual(INITIAL_SUPPORT_IDS, ['P4', 'P7', 'P8', 'P9', 'P10', 'P13']);
+  assert.equal(UNLOCK_ITEM_IDS.length, 13);
   const totalCost = UNLOCK_ITEM_IDS.reduce((sum, id) => sum + UNLOCK_CATALOG[id], 0);
-  assert.equal(totalCost, 365);
+  assert.equal(totalCost, 520);
   assert.deepEqual(BASE_BOSS_POINTS, [3, 4, 5, 6, 8, 10, 12, 15, 20]);
   assert.equal(BASE_CLEAR_BONUS, 25);
   assert.deepEqual(ASCENSION_POINT_PERCENT, [100, 115, 130, 145, 160]);

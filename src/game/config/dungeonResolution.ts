@@ -33,6 +33,12 @@ export const DUNGEON_SUPPORT = {
   P7: ['A1', 'A2', 'A3', 'A4', 'A8'],
   P8: ['A5', 'A6', 'A7', 'A8'],
   P9: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8'],
+  P10: ['A2', 'A8'],
+  P11: ['A2', 'A8'],
+  P12: ['A2', 'A8'],
+  P13: ['A1', 'A2', 'A3', 'A4', 'A5'],
+  P14: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6'],
+  P15: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A8'],
 } as const satisfies Record<string, readonly SkillId[]>;
 export type SupportId = keyof typeof DUNGEON_SUPPORT;
 
@@ -112,9 +118,82 @@ export const DUNGEON_SUPPORT_LEVEL_CHANGES: Record<SupportId, readonly SupportCh
     { all: { damage: 0.58 }, main: { rate: -0.09 }, aux: { cooldown: 0.11 }, skills: { A6: { slow: 0.21 }, A7: { shield: 0.40 } } },
     { all: { damage: 0.66 }, main: { rate: -0.07 }, aux: { cooldown: 0.08 }, skills: { A6: { slow: 0.23 }, A7: { shield: 0.45 } } },
   ],
+  P10: [
+    { all: { damage: -0.20 } },
+    { all: { damage: -0.16 } },
+    { all: { damage: -0.12 } },
+    { all: { damage: -0.08 } },
+    { all: { damage: -0.04 } },
+  ],
+  P11: [
+    { all: { damage: -0.15 } },
+    { all: { damage: -0.11 } },
+    { all: { damage: -0.08 } },
+    { all: { damage: -0.04 } },
+    { all: { damage: 0 } },
+  ],
+  P12: [
+    { all: { projectiles: 4, damage: -0.45 } },
+    { all: { projectiles: 4, damage: -0.41 } },
+    { all: { projectiles: 5, damage: -0.38 } },
+    { all: { projectiles: 5, damage: -0.34 } },
+    { all: { projectiles: 6, damage: -0.30 } },
+  ],
+  P13: [
+    { main: { rate: -0.10 }, aux: { cooldown: 0.10 } },
+    { main: { rate: -0.08 }, aux: { cooldown: 0.08 } },
+    { main: { rate: -0.06 }, aux: { cooldown: 0.06 } },
+    { main: { rate: -0.04 }, aux: { cooldown: 0.04 } },
+    { main: { rate: -0.02 }, aux: { cooldown: 0.02 } },
+  ],
+  P14: [
+    { all: { damage: -0.08 } },
+    { all: { damage: -0.06 } },
+    { all: { damage: -0.04 } },
+    { all: { damage: -0.02 } },
+    { all: { damage: 0 } },
+  ],
+  P15: [
+    { all: { damage: -0.10 } },
+    { all: { damage: -0.08 } },
+    { all: { damage: -0.05 } },
+    { all: { damage: -0.02 } },
+    { all: { damage: 0 } },
+  ],
 };
 
 export const DUNGEON_SUPPORT_ECHO_DAMAGE = [0.40, 0.46, 0.52, 0.58, 0.65] as const;
+export const DUNGEON_SUPPORT_FORK_DAMAGE = [0.65, 0.70, 0.75, 0.80, 0.85] as const;
+export const DUNGEON_SUPPORT_RETURN_DAMAGE = [0.60, 0.66, 0.72, 0.78, 0.85] as const;
+export const DUNGEON_SUPPORT_FRACTURE_SCALE = [0.75, 0.85, 0.95, 1.05, 1.15] as const;
+export const DUNGEON_SUPPORT_SHATTER = {
+  chillSlow: [0.20, 0.22, 0.25, 0.27, 0.30],
+  chilledBonus: [0.12, 0.15, 0.18, 0.21, 0.24],
+  burstPct: [0.28, 0.32, 0.36, 0.40, 0.44],
+} as const;
+export const DUNGEON_SUPPORT_CONDUCT = {
+  shockBonus: [0.15, 0.18, 0.21, 0.24, 0.27],
+  arcScale: [0.40, 0.45, 0.50, 0.55, 0.60],
+} as const;
+
+export const DUNGEON_COMBO = {
+  forkAngle: 35 * Math.PI / 180,
+  forkRange: 5 * D,
+  novaProjectiles: 8,
+  fractureMaxStacks: 3,
+  fractureTicks: 300,
+  fractureRadius: 2.4 * D,
+  chillTicks: 150,
+  shatterRadius: 2.6 * D,
+  shatterDamageCap: 180,
+  shatterMaxDepth: 2,
+  shockTicks: 180,
+  shockCap: 0.30,
+  conductMaxTargets: 2,
+  conductRange: 4.5 * D,
+  conductTotemRange: 3.5 * D,
+  conductIcdTicks: 30,
+} as const;
 
 export const DUNGEON_SUPPORT_CHANGES: Record<SupportId, SupportChanges> = {
   P1: DUNGEON_SUPPORT_LEVEL_CHANGES.P1[0],
@@ -126,6 +205,12 @@ export const DUNGEON_SUPPORT_CHANGES: Record<SupportId, SupportChanges> = {
   P7: DUNGEON_SUPPORT_LEVEL_CHANGES.P7[0],
   P8: DUNGEON_SUPPORT_LEVEL_CHANGES.P8[0],
   P9: DUNGEON_SUPPORT_LEVEL_CHANGES.P9[0],
+  P10: DUNGEON_SUPPORT_LEVEL_CHANGES.P10[0],
+  P11: DUNGEON_SUPPORT_LEVEL_CHANGES.P11[0],
+  P12: DUNGEON_SUPPORT_LEVEL_CHANGES.P12[0],
+  P13: DUNGEON_SUPPORT_LEVEL_CHANGES.P13[0],
+  P14: DUNGEON_SUPPORT_LEVEL_CHANGES.P14[0],
+  P15: DUNGEON_SUPPORT_LEVEL_CHANGES.P15[0],
 };
 
 export const DUNGEON_NODE_CAPS = {
@@ -135,7 +220,7 @@ export const DUNGEON_NODE_CAPS = {
 
 export const DUNGEON_CAPS = {
   damageMin: 0.25, damageMax: 3, rateMin: -0.30, rateMax: 0.75, size: 0.60, duration: 0.60, cooldownMin: 0.50,
-  projectiles: 5, pierce: 5, hops: 3, shield: 0.60, slow: 0.60, bossSlow: 0.20, bossSlowFactor: 0.35,
+  projectiles: 5, novaProjectiles: 8, pierce: 5, hops: 3, shield: 0.60, slow: 0.60, bossSlow: 0.20, bossSlowFactor: 0.35,
   flaskHealMin: 0.70, flaskHealMax: 1.25, flaskChargeMin: 0.65, flaskChargeMax: 1.50,
 } as const;
 
@@ -157,8 +242,10 @@ export const DUNGEON_BUILD = {
   salvageShards: 2, midClearShards: 1, maxSupportLevel: 5,
 } as const;
 
+export const LEGACY_INITIAL_SUPPORT_IDS = ['P4', 'P7', 'P8', 'P9'] as const satisfies readonly SupportId[];
+
 export const DUNGEON_REWARDS = {
-  initialActives: ['A1', 'A2', 'A5', 'A7'], initialSupports: ['P4', 'P7', 'P8', 'P9'], finalDepth: 9,
+  initialActives: ['A1', 'A2', 'A5', 'A7'], initialSupports: ['P4', 'P7', 'P8', 'P9', 'P10', 'P13'], finalDepth: 9,
 } as const satisfies { initialActives: readonly SkillId[]; initialSupports: readonly SupportId[]; finalDepth: number };
 
 export const DUNGEON_SCALING = {

@@ -35,6 +35,16 @@ const COLOR = {
   flask: 0x7dffa0,
   hurt: 0xff4a5e,
   dash: 0xcff6ff,
+  // M3 PoE Combo palettes (Fracture, Shatter, Conduct)
+  fractureCore: 0xfff0c2,
+  fractureAmber: 0xff8c2b,
+  fractureCrimson: 0xff2f45,
+  frostCore: 0xebfcff,
+  frostCyan: 0x5ce1ff,
+  frostDeep: 0x228dff,
+  shockCore: 0xf4f2ff,
+  shockViolet: 0x9c7cff,
+  shockBlue: 0x5a7dff,
   // Boss palettes (matching p4BossVfxView.ts)
   wardenOrange: 0xff7b47,
   wardenEmber: 0xc94318,
@@ -178,6 +188,12 @@ export class ThreeSkillVfx implements ThreeAdapterLayer {
       case 'A2':
       case 'A4':
         return COLOR.bolt;
+      case 'fracture':
+        return COLOR.fractureAmber;
+      case 'shatter':
+        return COLOR.frostCyan;
+      case 'conduct':
+        return COLOR.shockViolet;
       default:
         return COLOR.slash;
     }
@@ -606,8 +622,112 @@ export class ThreeSkillVfx implements ThreeAdapterLayer {
         }
       } else if (effect.kind === 'fieldTail') {
         this.drawVortex(effect.field.center.x, effect.field.center.y, effect.field.radius, fade, false);
+      } else if (effect.kind === 'fractureStack') {
+        const cx = effect.point.x * SCALE;
+        const cz = effect.point.y * SCALE;
+        const ratio = effect.stacks / effect.maxStacks;
+        const s = (24 + 14 * ratio + 12 * age) * SCALE;
+        this.put('crack', cx, 0.14, cz, effect.stacks * 1.1, s, s, COLOR.fractureAmber, 1.7 * fade);
+        for (let p = 0; p < effect.stacks; p++) {
+          const ang = this.clock * 4 + (p / effect.stacks) * Math.PI * 2;
+          const r = 16 * SCALE;
+          this.putBill('diamond', cx + Math.cos(ang) * r, 0.52 + 0.12 * p, cz + Math.sin(ang) * r, ang, 10 * SCALE, 15 * SCALE, COLOR.fractureCore, 2.3 * fade);
+        }
+        if (fresh) this.burst(effect.point.x, effect.point.y, 4, 75, COLOR.fractureAmber, 0.24, 3.5, 2.2);
+      } else if (effect.kind === 'fractureBurst') {
+        const cx = effect.point.x * SCALE;
+        const cz = effect.point.y * SCALE;
+        const R = effect.radius * SCALE;
+        const ease = 1 - (1 - Math.min(1, age * 2.2)) ** 3;
+        // Temperature ramp: white-hot core -> molten amber hex -> crimson fissure cracks
+        this.put('crack', cx, 0.11, cz, effect.stacks * 0.9, 2.1 * R * (0.45 + 0.55 * ease), 2.1 * R * (0.45 + 0.55 * ease), COLOR.fractureCrimson, 2.3 * fade);
+        this.put('hex', cx, 0.18, cz, age * 1.2, 2.1 * R * (0.3 + 0.78 * ease), 2.1 * R * (0.3 + 0.78 * ease), COLOR.fractureAmber, 2.7 * fade);
+        this.put('glow', cx, 0.2, cz, 0, 1.8 * R * (0.5 + 0.5 * ease), 1.8 * R * (0.5 + 0.5 * ease), COLOR.fractureCore, 2.2 * fade * fade);
+        for (let k = 0; k < 6; k++) {
+          const ang = (k / 6) * Math.PI * 2 + effect.stacks * 0.5;
+          const dist = R * (0.2 + 0.85 * ease);
+          this.putBill('diamond', cx + Math.cos(ang) * dist, 0.35 + 0.55 * Math.sin(age * Math.PI), cz + Math.sin(ang) * dist, ang + age * 4, 14 * SCALE, 22 * SCALE, k % 2 === 0 ? COLOR.fractureAmber : COLOR.fractureCrimson, 2.6 * fade);
+        }
+        if (fresh) {
+          this.burst(effect.point.x, effect.point.y, 18, 165, COLOR.fractureAmber, 0.45, 5, 3.0, 0, 0, Math.PI * 2, -2.0);
+          this.burst(effect.point.x, effect.point.y, 12, 125, COLOR.fractureCrimson, 0.55, 4.5, 2.8, 0, 0, Math.PI * 2, -2.4);
+          this.feel?.hit(0.32);
+        }
+      } else if (effect.kind === 'shatterBurst') {
+        const cx = effect.point.x * SCALE;
+        const cz = effect.point.y * SCALE;
+        const R = effect.radius * SCALE;
+        const ease = 1 - (1 - Math.min(1, age * 2.5)) ** 3;
+        // Crystalline dendritic frost star + Beer-Lambert deep ice ring + flying ice facets
+        this.put('frost', cx, 0.13, cz, effect.depth * 0.5 + age * 0.25, 2.05 * R * (0.35 + 0.68 * ease), 2.05 * R * (0.35 + 0.68 * ease), COLOR.frostCyan, 2.6 * fade);
+        this.put('hex', cx, 0.16, cz, -age * 0.8, 2.0 * R * (0.4 + 0.65 * ease), 2.0 * R * (0.4 + 0.65 * ease), COLOR.frostDeep, 1.9 * fade);
+        this.put('glow', cx, 0.22, cz, 0, 1.4 * R, 1.4 * R, COLOR.frostCore, 2.2 * fade * fade);
+        for (let k = 0; k < 8; k++) {
+          const ang = (k / 8) * Math.PI * 2 + effect.depth * 0.4;
+          const dist = R * (0.18 + 0.9 * ease);
+          const lift = 0.25 + 0.65 * Math.sin(age * Math.PI);
+          this.putBill('diamond', cx + Math.cos(ang) * dist, lift, cz + Math.sin(ang) * dist, ang - age * 5, 12 * SCALE, 20 * SCALE, k % 2 === 0 ? COLOR.frostCore : COLOR.frostCyan, 2.5 * fade);
+        }
+        if (fresh) {
+          this.burst(effect.point.x, effect.point.y, 16, 155, COLOR.frostCyan, 0.45, 4.5, 2.9);
+          this.burst(effect.point.x, effect.point.y, 10, 110, COLOR.frostCore, 0.35, 3.5, 2.6);
+          this.feel?.hit(effect.depth > 1 ? 0.26 : 0.2);
+        }
+      } else if (effect.kind === 'conductArc') {
+        this.drawLightningBolt(effect.from.x, effect.from.y, effect.to.x, effect.to.y, effect.seed, fade);
+        if (fresh) {
+          this.burst(effect.to.x, effect.to.y, 9, 135, COLOR.shockViolet, 0.28, 3.5, 2.8);
+          this.burst(effect.to.x, effect.to.y, 5, 95, COLOR.shockCore, 0.2, 3, 2.6);
+          this.feel?.hit(0.14);
+        }
+      } else if (effect.kind === 'forkSplit') {
+        const s = (26 + 22 * age) * SCALE;
+        this.putBill('diamond', effect.point.x * SCALE, 0.38, effect.point.y * SCALE, Math.atan2(effect.direction.y, effect.direction.x), s, s * 0.7, COLOR.bolt, 2.3 * fade);
+        if (fresh) this.burst(effect.point.x, effect.point.y, 6, 130, COLOR.bolt, 0.22, 3, 2.4, effect.direction.x, effect.direction.y, 1.4);
+      } else if (effect.kind === 'returnTurn') {
+        const s = (22 + 30 * age) * SCALE;
+        this.put('hex', effect.point.x * SCALE, 0.24, effect.point.y * SCALE, age * 3, s, s, COLOR.bolt, 2.1 * fade);
+        if (fresh) this.burst(effect.point.x, effect.point.y, 6, 110, COLOR.bolt, 0.22, 3, 2.3);
       }
     }
+  }
+
+  /** Jagged multi-segment lightning bolt with fine white core, violet-blue halo, and side forks. */
+  private drawLightningBolt(x0: number, y0: number, x1: number, y1: number, seed: number, fade: number): void {
+    const dx = x1 - x0;
+    const dy = y1 - y0;
+    const len = Math.hypot(dx, dy);
+    if (len < 1) return;
+    const nx = -dy / len;
+    const ny = dx / len;
+    const reroll = Math.floor(this.clock * 30);
+    const hash = (k: number) => {
+      const h = Math.sin((seed + k * 19 + reroll * 13) * 12.9898) * 43758.5453;
+      return h - Math.floor(h) - 0.5;
+    };
+    const segs = 5;
+    let px = x0;
+    let py = y0;
+    for (let i = 1; i <= segs; i++) {
+      const t = i / segs;
+      const env = i === segs ? 0 : Math.sin(t * Math.PI);
+      const jag = hash(i) * Math.min(34, len * 0.24) * env;
+      const qx = x0 + dx * t + nx * jag;
+      const qy = y0 + dy * t + ny * jag;
+      this.putSegment('beam', px, py, qx, qy, 0.34, 15 * (0.5 + 0.5 * fade), COLOR.shockBlue, 1.5 * fade);
+      this.putSegment('beam', px, py, qx, qy, 0.35, 9 * (0.5 + 0.5 * fade), COLOR.shockViolet, 2.3 * fade);
+      this.putSegment('beam', px, py, qx, qy, 0.36, 3.2, COLOR.shockCore, 3.1 * fade);
+      if (i === 2 || i === 3) {
+        const sign = i === 2 ? 1 : -1;
+        const fx = qx + (dx * 0.22 + nx * sign * len * 0.2) * (0.7 + 0.5 * Math.abs(hash(i + 10)));
+        const fy = qy + (dy * 0.22 + ny * sign * len * 0.2) * (0.7 + 0.5 * Math.abs(hash(i + 14)));
+        this.putSegment('beam', qx, qy, fx, fy, 0.34, 5.5, COLOR.shockViolet, 1.5 * fade);
+        this.putSegment('beam', qx, qy, fx, fy, 0.35, 2.0, COLOR.shockCore, 2.0 * fade);
+      }
+      px = qx;
+      py = qy;
+    }
+    this.put('glow', x1 * SCALE, 0.3, y1 * SCALE, 0, 34 * SCALE, 34 * SCALE, COLOR.shockViolet, 2.0 * fade);
   }
 
   private drawVortex(cxSim: number, cySim: number, radiusSim: number, strength: number, emitParticles: boolean): void {

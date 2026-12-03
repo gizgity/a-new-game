@@ -213,7 +213,8 @@ export class DungeonP2Run {
     emissions.push(...this.auxiliary.step(action, bound.aux, this.player.id, world));
     const output = this.progress.stepCombat(this.binding, this.combat, { token: frame.token, tick: action.tick, playing: true,
       player: this.player, emissions, protection: action.protection, cancelPendingEchoes,
-      slowFor: actor => this.auxiliary.slowFor(actor, this.session.queries) }, this.auxiliary);
+      slowFor: actor => this.auxiliary.slowFor(actor, this.session.queries),
+      auxSources: this.auxiliary.snapshot() }, this.auxiliary);
     if (!output.ok || !('batch' in output)) return null;
     if (this.devGodMode && this.player.hp < this.nodeStats.maxHP) {
       this.progress.devHealFull(this.player);

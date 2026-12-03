@@ -1,7 +1,8 @@
 import { DUNGEON_AUX, DUNGEON_MAIN } from '../config/dungeonActions.js';
 import {
   DUNGEON_BUILD, DUNGEON_CAPS, DUNGEON_EFFECTS, DUNGEON_HIT, DUNGEON_LEVEL, DUNGEON_NODE_CAPS, DUNGEON_SCALING,
-  DUNGEON_SUPPORT, DUNGEON_SUPPORT_ECHO_DAMAGE, DUNGEON_SUPPORT_LEVEL_CHANGES,
+  DUNGEON_SUPPORT, DUNGEON_SUPPORT_CONDUCT, DUNGEON_SUPPORT_ECHO_DAMAGE, DUNGEON_SUPPORT_FORK_DAMAGE,
+  DUNGEON_SUPPORT_FRACTURE_SCALE, DUNGEON_SUPPORT_LEVEL_CHANGES, DUNGEON_SUPPORT_RETURN_DAMAGE, DUNGEON_SUPPORT_SHATTER,
   type DungeonSkillBuckets, type SkillId, type SupportId,
 } from '../config/dungeonResolution.js';
 import type { AuxTiming, MainId, MainTiming } from './actions.js';
@@ -52,7 +53,7 @@ export function resolveDungeonNodeStats(modifiers: readonly Modifier[]) {
 export type DungeonNodeStats = ReturnType<typeof resolveDungeonNodeStats>;
 const unmodified = resolveDungeonNodeStats([]);
 
-export function capDungeonSkillBuckets(buckets: DungeonSkillBuckets) {
+export function capDungeonSkillBuckets(buckets: DungeonSkillBuckets, nova = false) {
   const caps = DUNGEON_CAPS;
   return {
     damage: clamp(1 + buckets.damage, caps.damageMin, caps.damageMax),
@@ -60,7 +61,7 @@ export function capDungeonSkillBuckets(buckets: DungeonSkillBuckets) {
     size: 1 + Math.min(caps.size, buckets.size),
     cooldown: Math.max(caps.cooldownMin, 1 + buckets.cooldown),
     duration: 1 + Math.min(caps.duration, buckets.duration),
-    projectiles: Math.min(caps.projectiles, buckets.projectiles),
+    projectiles: Math.min(nova ? caps.novaProjectiles : caps.projectiles, buckets.projectiles),
     pierce: Math.min(caps.pierce, buckets.pierce), hops: Math.min(caps.hops, buckets.hops),
     shield: 1 + buckets.shield, slow: buckets.slow,
   };
@@ -68,6 +69,15 @@ export function capDungeonSkillBuckets(buckets: DungeonSkillBuckets) {
 
 export type DungeonVolleyStats = Readonly<{
   speed: number; range: number; count: number; pierce: number; hops: number;
+  forkDamage?: number; returnDamage?: number; nova?: boolean;
+}>;
+export type DungeonComboStats = Readonly<{
+  fractureScale: number;
+  chillSlow: number;
+  chilledBonus: number;
+  shatterPct: number;
+  shockBonus: number;
+  conductArcScale: number;
 }>;
 export type DungeonSkillStats = Readonly<{
   timing: Readonly<MainTiming | AuxTiming>;
@@ -82,6 +92,7 @@ export type DungeonSkillStats = Readonly<{
   volley: DungeonVolleyStats | null;
   echo: boolean;
   echoDamage: number;
+  combo: DungeonComboStats;
 }>;
 
 export function resolveDungeonSkill(skill: SkillId, level: number, supports: readonly SupportSpec[] = [],
@@ -107,18 +118,38 @@ export function resolveDungeonSkill(skill: SkillId, level: number, supports: rea
     shield: 0, slow: 0,
   };
   let echoDamage = 0;
+  let forkDamage = 0;
+  let returnDamage = 0;
+  let nova = false;
+  let fractureScale = 0;
+  let chillSlow = 0;
+  let chilledBonus = 0;
+  let shatterPct = 0;
+  let shockBonus = 0;
+  let conductArcScale = 0;
   // Apply in catalog order so equip order cannot change floating-point sums.
   for (const entry of [...normalized].sort((a, b) => a.supportId < b.supportId ? -1 : a.supportId > b.supportId ? 1 : 0)) {
-    const { all, main: mainChanges, aux, skills } = DUNGEON_SUPPORT_LEVEL_CHANGES[entry.supportId][entry.level - 1];
+    const idx = entry.level - 1;
+    const { all, main: mainChanges, aux, skills } = DUNGEON_SUPPORT_LEVEL_CHANGES[entry.supportId][idx];
     for (const changes of [all, main ? mainChanges : aux, skills?.[skill]]) {
       if (!changes) continue;
       for (const stat of Object.keys(changes) as (keyof DungeonSkillBuckets)[]) buckets[stat] += changes[stat]!;
     }
-    if (entry.supportId === 'P5') {
-      echoDamage = DUNGEON_SUPPORT_ECHO_DAMAGE[entry.level - 1];
+    if (entry.supportId === 'P5') echoDamage = DUNGEON_SUPPORT_ECHO_DAMAGE[idx];
+    else if (entry.supportId === 'P10') forkDamage = DUNGEON_SUPPORT_FORK_DAMAGE[idx];
+    else if (entry.supportId === 'P11') returnDamage = DUNGEON_SUPPORT_RETURN_DAMAGE[idx];
+    else if (entry.supportId === 'P12') nova = true;
+    else if (entry.supportId === 'P13') fractureScale = DUNGEON_SUPPORT_FRACTURE_SCALE[idx];
+    else if (entry.supportId === 'P14') {
+      chillSlow = DUNGEON_SUPPORT_SHATTER.chillSlow[idx];
+      chilledBonus = DUNGEON_SUPPORT_SHATTER.chilledBonus[idx];
+      shatterPct = DUNGEON_SUPPORT_SHATTER.burstPct[idx];
+    } else if (entry.supportId === 'P15') {
+      shockBonus = DUNGEON_SUPPORT_CONDUCT.shockBonus[idx];
+      conductArcScale = DUNGEON_SUPPORT_CONDUCT.arcScale[idx];
     }
   }
-  const capped = capDungeonSkillBuckets(buckets);
+  const capped = capDungeonSkillBuckets(buckets, nova);
   const effect = DUNGEON_EFFECTS[skill];
   const radius = (effect.radius ?? 0) * capped.size;
   const interval = (main ? DUNGEON_MAIN[skill].interval : effect.interval ?? 0) / (skill === 'A6' ? 1 : capped.rate);
@@ -133,9 +164,13 @@ export function resolveDungeonSkill(skill: SkillId, level: number, supports: rea
     shield: skill === 'A7' ? maxHP * Math.min(DUNGEON_CAPS.shield, DUNGEON_LEVEL.shield[tier] * capped.shield) : 0,
     slow, bossSlow: Math.min(DUNGEON_CAPS.bossSlow, slow * DUNGEON_CAPS.bossSlowFactor),
     echo: echoDamage > 0, echoDamage,
+    combo: { fractureScale, chillSlow, chilledBonus, shatterPct, shockBonus, conductArcScale },
     volley: projectile ? {
       speed: DUNGEON_HIT.projectileSpeed, range: DUNGEON_HIT.projectileRange,
       count: capped.projectiles, pierce: capped.pierce, hops: capped.hops,
+      ...(forkDamage > 0 && { forkDamage }),
+      ...(returnDamage > 0 && { returnDamage }),
+      ...(nova && { nova: true }),
     } : null,
   };
 }

@@ -14,10 +14,17 @@ export const UNLOCK_CATALOG = {
   P3: 45,
   P5: 40,
   P6: 25,
+  P11: 35,
+  P12: 40,
+  P14: 35,
+  P15: 45,
 } as const;
 
 export type UnlockItemId = keyof typeof UNLOCK_CATALOG;
-export const UNLOCK_ITEM_IDS = ['A3', 'A4', 'A6', 'A8', 'P1', 'P2', 'P3', 'P5', 'P6'] as const satisfies readonly UnlockItemId[];
+export const UNLOCK_ITEM_IDS = [
+  'A3', 'A4', 'A6', 'A8',
+  'P1', 'P2', 'P3', 'P5', 'P6', 'P11', 'P12', 'P14', 'P15',
+] as const satisfies readonly UnlockItemId[];
 
 export const BASE_BOSS_POINTS = [3, 4, 5, 6, 8, 10, 12, 15, 20] as const;
 export const BASE_CLEAR_BONUS = 25;

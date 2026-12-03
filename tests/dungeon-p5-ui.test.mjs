@@ -199,7 +199,7 @@ test('DR-P5 UI: renders menu, unlock, tree, preview, postBossTree abandon, summa
     // Open Unlock catalog
     findByAction(shell, 'open-unlocks').click();
     assert.equal(shell.dataset.p5Screen, 'unlock');
-    assert.equal(shell.queryAll(n => typeof n.dataset?.unlockId === 'string').length, 9);
+    assert.equal(shell.queryAll(n => typeof n.dataset?.unlockId === 'string').length, 13);
     findByAction(shell, 'back-menu').click();
     assert.equal(shell.dataset.p5Screen, 'menu');
 

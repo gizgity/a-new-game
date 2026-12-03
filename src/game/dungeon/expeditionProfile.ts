@@ -6,7 +6,7 @@ import {
   UNLOCK_ITEM_IDS,
   type UnlockItemId,
 } from '../config/dungeonExpedition.js';
-import { DUNGEON_EFFECTS, DUNGEON_SUPPORT, type SkillId, type SupportId } from '../config/dungeonResolution.js';
+import { DUNGEON_EFFECTS, DUNGEON_SUPPORT, LEGACY_INITIAL_SUPPORT_IDS, type SkillId, type SupportId } from '../config/dungeonResolution.js';
 import { isBossProfileId, type BossProfileId } from './bossProfile.js';
 import type { DungeonBuild } from './build.js';
 import type { AdaptivePowerScale } from './expeditionPower.js';
@@ -341,7 +341,7 @@ function validateCatalogSnapshot(raw: unknown): raw is CatalogSnapshot {
   if (new Set(raw.supports).size !== raw.supports.length) return false;
   return (
     INITIAL_ACTIVE_IDS.every(id => (raw.actives as readonly SkillId[]).includes(id)) &&
-    INITIAL_SUPPORT_IDS.every(id => (raw.supports as readonly SupportId[]).includes(id))
+    LEGACY_INITIAL_SUPPORT_IDS.every(id => (raw.supports as readonly SupportId[]).includes(id))
   );
 }
 

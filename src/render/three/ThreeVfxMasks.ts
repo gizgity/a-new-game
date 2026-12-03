@@ -16,7 +16,8 @@ export type VfxKind =
   | 'crack'
   | 'claw'
   | 'pillar'
-  | 'diamond';
+  | 'diamond'
+  | 'frost';
 
 export const VFX_KINDS: readonly VfxKind[] = [
   'glow',
@@ -35,6 +36,7 @@ export const VFX_KINDS: readonly VfxKind[] = [
   'claw',
   'pillar',
   'diamond',
+  'frost',
 ];
 
 export const VFX_CAPS: Record<VfxKind, number> = {
@@ -43,17 +45,18 @@ export const VFX_CAPS: Record<VfxKind, number> = {
   crescent: 64,
   spark: 1024,
   swirl: 64,
-  beam: 128,
+  beam: 160,
   bolt: 160,
   rune: 48,
   flame: 160,
   hex: 96,
   octa: 32,
   square: 64,
-  crack: 48,
+  crack: 64,
   claw: 64,
   pillar: 64,
-  diamond: 128,
+  diamond: 160,
+  frost: 64,
 };
 
 export const BILLBOARD_KINDS = new Set<VfxKind>(['spark', 'flame', 'pillar', 'diamond']);
@@ -227,7 +230,7 @@ export function buildVfxTextures(): Record<VfxKind, THREE.DataTexture> {
       const vFade = smooth(0, 0.08, v) * (1 - smooth(0.55, 1.0, v));
       return Math.min(1, (col * 0.75 + core * 0.55) * vFade);
     }),
-    // Crisp crystalline diamond shard billboard (Warden chain links, Regent storm shards)
+    // Crisp crystalline diamond shard billboard (Warden chain links, Regent storm shards, Shatter ice)
     diamond: mask(64, 64, (u, v) => {
       const ax = Math.abs((u - 0.5) * 2);
       const ay = Math.abs((v - 0.5) * 2);
@@ -236,6 +239,30 @@ export function buildVfxTextures(): Record<VfxKind, THREE.DataTexture> {
       const edge = 1 - smooth(0.62, 0.98, d);
       const core = (1 - smooth(0, 0.45, d)) * 0.5;
       return Math.min(1, edge + core);
+    }),
+    // 6-fold crystalline dendritic frost star + hexagonal rime ring (P14 Chill -> Shatter)
+    frost: mask(128, 128, (u, v) => {
+      const x = (u - 0.5) * 2;
+      const y = (v - 0.5) * 2;
+      const r = Math.hypot(x, y);
+      if (r > 0.98) return 0;
+      const hex = ngonRadius(x, y, 6);
+      const rim = (1 - smooth(0, 0.055, Math.abs(hex - 0.84))) * 0.85;
+      // Fold angle into 60-degree crystal symmetry sector
+      const seg = Math.PI / 3;
+      const a = Math.abs((((Math.atan2(y, x) % seg) + seg) % seg) - seg * 0.5);
+      const stemDist = r * Math.sin(a);
+      const stem = (1 - smooth(0, 0.032 + 0.015 * (1 - r), stemDist)) * (1 - smooth(0.84, 0.98, r));
+      // 60-degree side barbs along each crystal stem
+      const alongStem = r * Math.cos(a);
+      const barb1 = Math.abs(alongStem - 0.42 - stemDist * 0.65);
+      const barb2 = Math.abs(alongStem - 0.68 - stemDist * 0.65);
+      const barbs = Math.max(
+        1 - smooth(0, 0.028, barb1),
+        1 - smooth(0, 0.024, barb2),
+      ) * smooth(0.24, 0.36, r) * (1 - smooth(0.76, 0.92, r));
+      const core = (1 - smooth(0, 0.22, r)) * 0.85;
+      return Math.min(1, Math.max(rim, stem, barbs * 0.9, core));
     }),
   };
 }

@@ -3,20 +3,26 @@ import type { DungeonActions } from './actions.js';
 import type { DungeonDamageResolver, DungeonEmission } from './damageResolver.js';
 import { along, clipBeamLength, unitVector, type HitQueries } from './hitGeometry.js';
 import type { SkillCue } from './skillCueArt.js';
-import type { DungeonSkillStats } from './skillStats.js';
+import type { DungeonComboStats, DungeonSkillStats } from './skillStats.js';
 
 type ActionStep = NonNullable<ReturnType<DungeonActions['step']>>;
 type DamageBatch = NonNullable<ReturnType<DungeonDamageResolver['step']>>;
 type BeamCue = Extract<SkillCue, { kind: 'beam' }>;
 
+function activeCombo(combo: DungeonComboStats): DungeonComboStats | undefined {
+  return combo.fractureScale > 0 || combo.chillSlow > 0 || combo.shatterPct > 0 || combo.shockBonus > 0 || combo.conductArcScale > 0
+    ? combo : undefined;
+}
+
 /** Translate one action tick into main attacks for the shared damage batch. */
 export class DungeonMainAttacks {
-  private beam: { cast: number; damage: number; width: number; length: number } | null = null;
+  private beam: { cast: number; damage: number; width: number; length: number; combo?: DungeonComboStats } | null = null;
 
   step(action: ActionStep, stats: DungeonSkillStats, owner: number, queries: HitQueries) {
     const emissions: DungeonEmission[] = [];
     let pulse = false;
     let cancelPendingEchoes = false;
+    const combo = activeCombo(stats.combo);
     for (const event of action.events) {
       if (event.type === 'dash') cancelPendingEchoes = event.cancelPendingEchoes;
       if (event.type === 'channelPulse') {
@@ -25,7 +31,8 @@ export class DungeonMainAttacks {
       }
       if (event.type !== 'commit' || !event.direction || event.id !== stats.timing.id || !('interval' in stats.timing)) continue;
       const { id, cast, origin, direction, zone } = event;
-      const base = { cast, emission: 0, owner, source: id, side: 'player' as const, origin, zone, damage: stats.damage };
+      const base = { cast, emission: 0, owner, source: id, side: 'player' as const, origin, zone, damage: stats.damage,
+        ...(combo && { combo }) };
       switch (id) {
         case 'A1':
           emissions.push({ ...base, kind: 'impact',
@@ -42,7 +49,7 @@ export class DungeonMainAttacks {
             shape: { kind: 'disk', radius: stats.radius } });
           break;
         case 'A4':
-          this.beam = { cast, damage: stats.damage, width: stats.beamWidth, length: stats.timing.range };
+          this.beam = { cast, damage: stats.damage, width: stats.beamWidth, length: stats.timing.range, combo };
           break;
       }
     }
@@ -52,11 +59,12 @@ export class DungeonMainAttacks {
     if (channel && this.beam?.cast === channel.cast) {
       const { origin, zone, cast } = channel;
       const direction = unitVector(channel.direction);
-      const { length, width, damage } = this.beam;
+      const { length, width, damage, combo: beamCombo } = this.beam;
       const clipped = clipBeamLength(origin, direction, length, zone, queries);
       if (clipped > 0) beam = { kind: 'beam', from: origin, to: along(origin, direction, clipped), width, hit: pulse };
       if (pulse) emissions.push({ kind: 'impact', cast, emission: action.tick, owner, source: 'A4', side: 'player',
-        origin, zone, damage, shape: { kind: 'beam', direction: channel.direction, width, length } });
+        origin, zone, damage, shape: { kind: 'beam', direction: channel.direction, width, length },
+        ...(beamCombo && { combo: beamCombo }) });
     } else {
       this.beam = null;
     }

@@ -1,6 +1,6 @@
 import { DUNGEON_AFFIX_ATTACKS, DUNGEON_HOSTILE_PROJECTILE } from '../config/dungeonEncounters.js';
 import { DungeonActions, type ActionFrame, type ActionLoadout, type ActionWorld } from './actions.js';
-import { DungeonDamageResolver, type DungeonAttackEmission, type DungeonDamageActor, type DungeonEmission,
+import { DungeonDamageResolver, type DungeonAttackEmission, type DungeonAuxSources, type DungeonDamageActor, type DungeonEmission,
   type DungeonPlayerDamageActor } from './damageResolver.js';
 import type { DungeonEncounter, DungeonPackActor } from './encounters.js';
 import { applyEncounterAdaptiveScale } from './encounters.js';
@@ -24,6 +24,7 @@ type Frame = Readonly<{
   protection?: ActionResult['protection'];
   cancelPendingEchoes?: boolean;
   slowFor?: (actor: DungeonDamageActor) => number;
+  auxSources?: DungeonAuxSources;
 }>;
 type PackVolley = Readonly<{ speed: number; radius: number; halfAngle: number; count: number; range: number }>;
 type Cue = PackWindup & { phase: 'windup' | 'commit' | 'cancel'; projectile?: PackVolley; clippedLength?: number };
@@ -145,6 +146,8 @@ export class DungeonPackCombat {
       token, tick, playing, actors, queries: this.queries, emissions: frame.emissions?.filter(shot => !warden || shot.zone === 'boss'),
       cancelPendingEchoes: frame.cancelPendingEchoes,
       playerProtection: { owner: player.id, dash: frame.protection },
+      auxSources: frame.auxSources,
+      externalSlowFor: frame.slowFor,
       beforeContacts: () => {
         if (this.devFreezeAi) return;
         if (warden) {
@@ -153,7 +156,7 @@ export class DungeonPackCombat {
         }
         if (player.zone !== 'dungeon') cues.cancelled.push(...this.isolateDungeon(token));
         const ai = this.ai.step({ token, tick, playing, player: { point: player.point, zone: player.zone, alive: true },
-          slowFor: frame.slowFor });
+          slowFor: actor => Math.max(frame.slowFor?.(actor) ?? 0, this.resolver.slowFor(actor.id, tick)) });
         if (!ai) throw new Error('Pack AI and damage clocks are out of sync');
         due = ai.due;
         cues.started.push(...ai.started.map(windup => this.cue(windup, 'windup')));

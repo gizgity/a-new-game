@@ -4,14 +4,14 @@
 
 - **Mục tiêu tổng thể:** Nâng chiều sâu chiến thuật và giá trị chơi lại của CURSEBREAK thông qua:
   1. Cân bằng lại **Expedition Tree** để không còn đường đi thuần Buff miễn phí (mọi đường từ Depth 2+ đều đan xen Buff & Debuff theo mô hình Risk–Reward).
-  2. Cho phép **nâng cấp cả Hỗ trợ (Support Lv1..Lv5)** song song với Active Skill và tái cân bằng **kinh tế Shard**.
-  3. Nâng cấp **tương tác Skill ↔ Support & Combo 2 nút kiểu Path of Exile** (trạng thái tương tác dùng chung + Support biến hình hành vi chiêu).
-  4. Mở rộng bộ **Active Skill (+4 → tổng 12)** và **Support (+6 → tổng 15)**, đồng bộ VFX 3D, UI/i18n (`vi`/`en`) và cân bằng số liệu bằng `balance-check` + `rpg` + `game-balance-analysis`.
+  2. Cho phép **nâng cấp cả Hỗ trợ (Support Lv1..Lv5)** song song với Active Skill và tái cân bằng **kinh tế Shard** (phương án A: `+1` mảnh giữa tầng + `+1` mảnh Boss node Mạo hiểm, giữ chuẩn Roguelite reset cấp/mảnh khi chết).
+  3. Nâng cấp **tương tác Skill ↔ Support & Combo 2 nút kiểu Path of Exile** (trạng thái tương tác dùng chung + 6 Support biến hình hành vi chiêu `P10..P15`).
+  4. Mở rộng bộ **Active Skill (+4 → tổng 12)** và chạy Full Balance Pass cuối bằng `balance-check` + `rpg` + `game-balance-analysis`.
 - **Đối chiếu 3 game đã chốt:** Path of Exile (PoE 1 & 2 — Support Gem lên cấp + giảm penalty, tag synergy, biến hình đạn/kỹ năng, combo Prime→Detonate & Conduit), Hades (nâng cấp diminishing returns, cộng hưởng trạng thái), Slay the Spire (Risk–Reward trên DAG map, không tồn tại path toàn thưởng miễn phí).
 - **Skill agent áp dụng:** `balance-check`, `rpg`, `game-balance-analysis`, `design-system`, `roguelike`, `game-feel`.
 - **Ràng buộc bất biến (Contracts):**
   - Mọi text UI đi qua `t(key)` / `tf(key, vars)` trong `src/i18n.ts` (đủ cả `vi` và `en`).
-  - Save backward-compatible: dữ liệu lưu cũ không có trường mới (như `DungeonSupportCopy.level`) phải tự chuẩn hóa an toàn về giá trị mặc định (`level = 1`).
+  - Save backward-compatible: run cũ lưu trước bản cập nhật không bị đánh dấu corrupt.
   - Mobile-first + Desktop-equivalent: mọi UI mới đều gọn, không che canvas và dễ bấm bằng cảm ứng lẫn chuột.
   - Chỉ viết automated test cho **core gameplay/simulation/tree/build logic**; không viết unit test DOM/CSS/layout.
 - **Anti-scope:** Không làm lại hệ thống Boss AI, không đổi renderer 3D hay sinh lại art/environment props kit, không thêm hệ thống trang bị gear/inventory ngoài hệ thống Active + Support + Shard hiện tại.
@@ -23,77 +23,73 @@
 | ID | Milestone | Phạm vi chính | Phụ thuộc | Trạng thái |
 |---|---|---|---|---|
 | **M1** | Expedition Tree Risk–Reward (Buff/Debuff đan xen) | Chặn path thuần Buff từ Depth 2+, cặp đánh đổi An toàn (`1B+1D`) vs Mạo hiểm (`2B+2D`), badge `+B / -D` trên Tree UI, test bất biến 250 seed (`b1caa51`) | — | `DONE` *(User accepted `2026-12-03`)* |
-| **M2** | Nâng cấp Hỗ trợ (`Support Lv1..5`) & Kinh tế Shard | Thêm `level` cho `DungeonSupportCopy`, lệnh `upgradeSupport`, bảng scale cấp giảm penalty cho `P1..P9`, hoàn trả Shard theo cấp khi salvage, +1 Shard mid-clear & +1 Shard Boss node Mạo hiểm, cập nhật Build/Draft/PostBoss UI | M1 | `IN_PROGRESS` |
-| **M3** | Hệ thống Combo kiểu PoE & +6 Support mới (`P10..P15`) | 3 trạng thái tương tác (**Ấn Nứt / Fracture**, **Hàn Băng / Shatter**, **Sốc Điện / Shock**) + 6 Support biến hình (*Phân Tách / Fork*, *Hồi Đạn / Return*, *Vòng Đạn / Nova*, *Ấn Nứt*, *Hàn Băng*, *Khuếch Đại Vùng / Conduct*) + VFX & cân bằng | M2 | `TODO` |
+| **M2** | Nâng cấp Hỗ trợ (`Support Lv1..5`) & Kinh tế Shard | `DungeonSupportCopy.level`, lệnh `upgradeSupport`, scale `P1..P9` Lv1..5 + `P5` echoDamage, hoàn trả salvage chống exploit, `+1` mảnh giữa tầng & `+1` mảnh Boss Mạo hiểm, Build Panel UI (`eef93c3`) | M1 | `DONE` *(User accepted `2026-12-03`)* |
+| **M3** | Hệ thống Combo kiểu PoE & +6 Support mới (`P10..P15`) | 3 trạng thái tương tác (**Ấn Nứt / Fracture**, **Hàn Băng / Shatter**, **Sốc Điện / Shock + Conduct**) + 6 Support biến hình (`P10..P15` có đủ Lv1..5) + 3D VFX + SVG glyphs + unlock catalog | M2 | `IMPLEMENTED` *(chờ User playtest)* |
 | **M4** | Mở rộng Active Skill (+4: `A9..A12`) & Full Balance Pass | +2 Main (*Lưỡi Xoáy*, *Cầu Lôi*), +2 Aux (*Nguyền Lây Lan*, *Lôi Ấn Bẫy*), VFX 3D, unlock catalog, mô phỏng DPS/TTK toàn hệ thống (`balance-check` + `game-balance-analysis`) | M3 | `TODO` |
 
 ---
 
-## 3. Active Milestone: `M2` — Nâng cấp Hỗ trợ (`Support Lv1..Lv5`) & Kinh tế Shard
+## 3. Active Milestone: `M3` — Hệ thống Combo kiểu PoE & +6 Hỗ trợ biến hình mới (`P10..P15`)
 
-- **User approved:** `2026-12-03` (`"làm theo recommend, duyệt"` — chốt phương án A cho kinh tế Shard: `+1` Shard khi nhận thưởng giữa tầng + `+1` Shard thưởng Boss trên node Mạo hiểm `2B+2D`, giữ chuẩn Roguelite reset cấp/shard khi chết hoặc bắt đầu hành trình mới).
+- **User approved:** `2026-12-03` (`yes`)
 
-### 3.1. Mô hình dữ liệu & Tương thích ngược
-1. **`DungeonSupportCopy`** (`src/game/dungeon/build.ts`):
-   - Thêm thuộc tính `level?: number` (`1..5`, mặc định `1` qua helper `supportCopyLevel(copy)`).
-   - Mọi viên Support mới sinh từ `rollDungeonStarter` / `claimDungeonReward` đều khởi tạo `level: 1`.
-   - `validateDungeonBuild` trong `src/game/dungeon/expeditionProfile.ts` chấp nhận cả `level === undefined` (save cũ) lẫn số nguyên `1..5` → **không làm hỏng save đang chạy**.
-2. **Lệnh mới trong `DungeonBuildCommand`:**
-   - `{ kind: 'upgradeSupport'; copyId: string }`
-   - Cho phép nâng cấp cả Support **đang gắn trong socket** lẫn **trong túi** (kiểm tra `not-owned`, `max-level` ở Lv5, `insufficient-shards`).
-3. **API `resolveDungeonSkill` (`src/game/dungeon/skillStats.ts`):**
-   - Chấp nhận đầu vào hỗ trợ kiểu `readonly (SupportId | { supportId: SupportId; level?: number })[]` để 100% test/caller cũ dùng `SupportId[]` tiếp tục hoạt động (mặc định `level = 1`).
-   - `resolveDungeonSlotStats` truyền đầy đủ `{ supportId, level }` của từng bản sao đang lắp vào slot.
-   - Bổ sung `echoDamage: number` trên `DungeonSkillStats` (`0` khi không có `P5`, `0.40..0.65` theo cấp `P5`), truyền qua `DungeonMainAttacks` / `DungeonAuxSkills` → `DungeonDamageResolver` và `computeCombatPower`.
+### 3.1. Ba cơ chế Trạng thái & Combo dùng chung (trong `DungeonDamageResolver`)
+Thiết kế hoàn toàn deterministic, có giới hạn chống vòng lặp vô hạn và hiển thị VFX 3D rõ ràng:
 
-### 3.2. Kinh tế Shard (Faucet / Sink & Chống Infinite Loop)
-- **Nguồn thu dự kiến 1 run 9 tầng:** `16–28` mảnh từ 8 Boss (`avg ~22`) + `8–12` mảnh từ phân giải Support dư → tổng **`~26–38` mảnh**.
-- **Chi phí nâng cấp Active (`DUNGEON_BUILD.upgradeCosts` — giữ nguyên):** `[2, 4, 6, 8]` (tổng `20` mảnh lên Lv5).
-- **Chi phí nâng cấp Support (`DUNGEON_BUILD.supportUpgradeCosts`):** **`[1, 2, 4, 6]`** (Lv1→2: `1`, Lv2→3: `2`, Lv3→4: `4`, Lv4→5: `6`; tổng `13` mảnh lên Lv5).
-  - Tạo quyết định thật ngay từ Depth 1–2: bỏ `1` mảnh nâng Support hay tích `2` mảnh nâng Active?
-- **Hoàn trả khi phân giải Support (`supportSalvageShards(level)`):**
-  - Công thức: `DUNGEON_BUILD.salvageShards + Math.ceil(investedShards(level) * 0.5)`:
-    - Lv1 (`đã đầu tư 0`): **`2`** mảnh *(giữ nguyên 100% hành vi cũ)*
-    - Lv2 (`đã đầu tư 1`): **`3`** mảnh *(lãi ròng `0`, đổi build sớm không bị phạt)*
-    - Lv3 (`đã đầu tư 3`): **`4`** mảnh *(lãi ròng `-1`)*
-    - Lv4 (`đã đầu tư 7`): **`6`** mảnh *(lãi ròng `-3`)*
-    - Lv5 (`đã đầu tư 13`): **`9`** mảnh *(lãi ròng `-6`)*
-  - **Kiểm chứng chống exploit:** `salvage(L) - invested(L) <= salvage(1)` với mọi `L ∈ [1..5]` → tuyệt đối không tồn tại vòng lặp sinh mảnh vô hạn.
+1. **Ấn Nứt (Fracture — Prime & Detonate):**
+   - Đòn đánh từ kỹ năng gắn **`P13` (Ấn Nứt)** tích **`+1` tầng Ấn Nứt** lên mục tiêu (tối đa `3` tầng, tồn tại `5.0s = 300 ticks`).
+   - **Kích nổ tự động** khi đạt tầng `3`, HOẶC **kích nổ combo 2-nút sớm** khi bất kỳ kỹ năng Aux sát thương (`A5 Chấn nổ`, `A6 Vùng trì hãm`, `A8 Trụ`) đánh trúng mục tiêu đang mang `>= 1` tầng Ấn Nứt!
+   - Khi nổ: xóa toàn bộ tầng (`stacks ∈ 1..3`), nổ AoE bán kính **`2.4D`** tại vị trí mục tiêu gây sát thương **`sourceDamage × fractureScale(level) × (stacks / 3)`** (`fractureScale = [0.75, 0.85, 0.95, 1.05, 1.15]`).
+   - *Chống vòng lặp:* vụ nổ Ấn Nứt đánh dấu `comboProc = true`, không tự tích thêm Ấn Nứt.
 
-### 3.3. Bảng scale cấp độ cho `P1..P9` (Lv1 giữ nguyên 100%, Lv2..Lv5 mạnh hơn + giảm penalty kiểu PoE)
+2. **Hàn Lạnh → Vỡ Băng (Chill → Shatter):**
+   - Kẻ địch đang bị làm chậm bởi **`A6 Vùng trì hãm`** HOẶC trúng đòn có **`P14` (Hàn Băng)** nhận trạng thái **Hàn Lạnh** (`slow = 20%..30%` trên quái thường, cap `20%` trên Boss, tồn tại `2.5s = 150 ticks`).
+   - Kỹ năng gắn **`P14`** gây thêm **`+12%..+24%` sát thương** lên mục tiêu đang Hàn Lạnh (cộng hưởng trực tiếp với `A6 Vùng trì hãm`!).
+   - Khi mục tiêu bị tiêu diệt lúc đang **Hàn Lạnh** bởi kỹ năng có `P14` (hoặc đang trong `A6` gắn `P14`): kích nổ **Vỡ Băng (Shatter)** bán kính **`2.6D`** gây sát thương **`min(180, target.maxHP × shatterPct(level))`** (`28%..44%` Max HP mục tiêu; cap `180` tránh 1-shot Boss từ add chết cạnh).
+   - *Chống vòng lặp:* cho phép nổ dây chuyền *Herald of Ice* giữa các quái đang Hàn Lạnh nhưng giới hạn tối đa **`maxShatterDepth = 2`** trong cùng 1 tick.
 
-| ID | Tên | Lv1 *(giữ nguyên)* | Lv2 (`+1`) | Lv3 (`+2`) | Lv4 (`+4`) | Lv5 (`+6`) |
-|---|---|---|---|---|---|---|
-| **P1** | Đa tiễn | `+2` đạn, `-40%` dmg | `+2` đạn, `-35%` dmg | `+2` đạn, `-30%` dmg | **`+3`** đạn, `-28%` dmg | **`+3`** đạn, `-22%` dmg |
-| **P2** | Xuyên | `+2` xuyên, `-10%` dmg | `+2` xuyên, `-5%` dmg | **`+3`** xuyên, **`0%`** dmg | `+3` xuyên, `+5%` dmg | **`+4`** xuyên, `+10%` dmg |
-| **P3** | Xích | `+2` nảy, `-25%` dmg | `+2` nảy, `-20%` dmg | `+2` nảy, `-15%` dmg | **`+3`** nảy, `-12%` dmg | **`+3`** nảy, `-6%` dmg |
-| **P4** | Mở rộng | `+25%` size, `-15%` dmg *(A6 `-5%`)* | `+30%` size, `-11%` dmg *(A6 `-4%`)* | `+35%` size, `-7%` dmg *(A6 `-3%`)* | `+40%` size, `-3%` dmg *(A6 `-2%`)* | `+45%` size, **`0%`** dmg *(A6 `0%`)* |
-| **P5** | Dư chấn | Echo `40%`, `-20%` rate / `+20%` CD | Echo `46%`, `-17%` rate / `+17%` CD | Echo `52%`, `-14%` rate / `+14%` CD | Echo `58%`, `-11%` rate / `+11%` CD | Echo **`65%`**, `-8%` rate / `+8%` CD |
-| **P6** | Kéo dài | `+50%` dur, `+15%` CD | `+55%` dur, `+11%` CD | `+60%` dur, `+7%` CD | `+60%` dur, `+2%` CD | `+60%` dur, **`-5%`** CD |
-| **P7** | Nhanh | `+25%` rate, `-10%` dmg | `+30%` rate, `-8%` dmg | `+35%` rate, `-6%` dmg | `+40%` rate, `-3%` dmg | `+45%` rate, **`0%`** dmg |
-| **P8** | Rút hồi chiêu | `-25%` CD, `-10%` dmg *(A6 `-5%`, A7 `-10%`)* | `-28%` CD, `-7%` dmg *(A6 `-4%`, A7 `-7%`)* | `-32%` CD, `-4%` dmg *(A6 `-3%`, A7 `-4%`)* | `-36%` CD, `-2%` dmg *(A6 `-2%`, A7 `-2%`)* | `-40%` CD, **`0%`** dmg *(A6 `0%`, A7 `0%`)* |
-| **P9** | Tập trung | `+35%` dmg *(A6 `+15%`, A7 `+25%`)*, `-15%` rate / `+20%` CD | `+42%` dmg *(A6 `+17%`, A7 `+30%`)*, `-13%` rate / `+17%` CD | `+50%` dmg *(A6 `+19%`, A7 `+35%`)*, `-11%` rate / `+14%` CD | `+58%` dmg *(A6 `+21%`, A7 `+40%`)*, `-9%` rate / `+11%` CD | `+66%` dmg *(A6 `+23%`, A7 `+45%`)*, `-7%` rate / `+8%` CD |
+3. **Sốc Điện & Khuếch Đại Vùng (Shock + Conduct — Conduit 2-nút):**
+   - Đòn đánh gắn **`P15` (Khuếch Đại)** gây trạng thái **Sốc Điện** (`+15%..+27%` sát thương nhận vào từ **MỌI nguồn** trong `3.0s = 180 ticks`, không cộng dồn chồng nhau mà giữ mức cao nhất, cap `+30%`).
+   - **Tương tác 2-nút kiểu PoE (*Conduct*):** khi nhân vật đứng trong hoặc bắn đạn/tia cắt ngang **`A6 Vùng trì hãm`** hoặc đứng trong bán kính `3.5D` quanh **`A8 Trụ xuyên kích`**, đòn đánh có `P15` phóng thêm **tia sét cộng hưởng** nhảy trúng tối đa `2` mục tiêu gần điểm trúng (`40%..60%` sát thương nguồn; cooldown nội bộ **`0.5s = 30 ticks`** để `A4` beam không spam mỗi tick).
 
-*(Mọi giá trị sau khi cộng node modifier vẫn đi qua `DUNGEON_CAPS`: `damage [0.25..3]`, `rate [-0.30..+0.75]`, `size <= +0.60`, `duration <= +0.60`, `cooldown >= 0.50`, `projectiles <= 5`, `pierce <= 5`, `hops <= 3`, `shield <= 0.60`, `slow <= 0.60`.)*
+### 3.2. Sáu Hỗ trợ biến hình & combo mới (`P10..P15`, đủ `Lv1..Lv5`)
 
-### 3.4. Giao diện Build / Draft / PostBoss (`src/ui/DungeonP3Panel.ts` & `src/i18n.ts`)
-- Hiển thị `Lv.N` ngay trên mỗi Support trong socket, chi tiết kỹ năng, danh sách chọn lắp và tab Túi.
-- **Hai lối nâng cấp tiện tay (Mobile & Desktop):**
-  1. Bấm vào **Support đang lắp trong socket** → ngoài nút *Tháo*, có ngay nút **Nâng cấp Lv.N+1 (X mảnh)** kèm preview thay đổi chỉ số thực tế (`renderDelta`).
-  2. Trong tab **Nâng cấp (`Upgrades`)** → tách rõ 2 mục: **Kỹ năng đang lắp** (Main/Sub1/Sub2) và **Hỗ trợ sở hữu** (ưu tiên các viên đang lắp lên đầu, có preview thay đổi chỉ số nếu đang gắn).
-- **Bảo vệ chống phân giải nhầm:** khi phân giải trong tab Hỗ trợ, luôn chọn bản sao **cấp thấp nhất** trong túi (nếu có nhiều bản), hiển thị chính xác số mảnh hoàn trả (`+X mảnh`), và khi chọn lắp từ túi vào socket thì luôn ưu tiên bản **cấp cao nhất** trong túi.
+| ID | Tên (`vi` / `en`) | Tương thích | Biến hình cơ chế | Lv1 | Lv2 | Lv3 | Lv4 | Lv5 |
+|---|---|---|---|---|---|---|---|---|
+| **P10** | **Phân Tách** *(Fork)* | `A2, A8` | Đạn trúng mục tiêu đầu tiên tách thành **2 đạn con góc ±35°** bay tiếp `5D` (mỗi đạn gốc chỉ tách 1 lần; phối hợp được với `P1`, `P2`, `P3`). | `-20%` dmg, con `65%` | `-16%` dmg, con `70%` | `-12%` dmg, con `75%` | `-8%` dmg, con `80%` | `-4%` dmg, con `85%` |
+| **P11** | **Hồi Đạn** *(Return)* | `A2, A8` | Đạn bay hết tầm hoặc chạm tường **quay ngược về nguồn bắn** (reset `visited` 1 lần để trúng lại mục tiêu trên đường về). | `-15%` dmg, về `60%` | `-11%` dmg, về `66%` | `-8%` dmg, về `72%` | `-4%` dmg, về `78%` | `0%` dmg, về `85%` |
+| **P12** | **Vòng Đạn** *(Nova)* | `A2, A8` | Chuyển bắn thẳng thành **vòng tròn 360°** quanh người/trụ (nâng cap đạn riêng cho Nova lên `8` viên). | `+4` đạn 360°, `-45%` dmg | `+4` đạn 360°, `-41%` dmg | `+5` đạn 360°, `-38%` dmg | `+5` đạn 360°, `-34%` dmg | `+6` đạn 360°, `-30%` dmg |
+| **P13** | **Ấn Nứt** *(Fracture)* | `A1, A2, A3, A4, A5` | Tích `+1` tầng Ấn Nứt (max 3); đạt 3 tầng hoặc bị `A5/A6/A8` đánh trúng sẽ **kích nổ AoE `2.4D`**. | Nổ `75%`, `-10%` nhịp | Nổ `85%`, `-8%` nhịp | Nổ `95%`, `-6%` nhịp | Nổ `105%`, `-4%` nhịp | Nổ `115%`, `-2%` nhịp |
+| **P14** | **Hàn Băng** *(Shatter)* | `A1, A2, A3, A4, A5, A6` | Gây **Hàn Lạnh** (`20%..30%` slow `2.5s`), tăng dmg lên quái chậm và **nổ Vỡ Băng AoE `2.6D`** khi giết quái chậm. | `+12%` vs chậm, nổ `28%`, `-8%` dmg | `+15%` vs chậm, nổ `32%`, `-6%` dmg | `+18%` vs chậm, nổ `36%`, `-4%` dmg | `+21%` vs chậm, nổ `40%`, `-2%` dmg | `+24%` vs chậm, nổ `44%`, `0%` dmg |
+| **P15** | **Khuếch Đại** *(Conduct)* | `A1, A2, A3, A4, A5, A6, A8` | Gây **Sốc Điện** (`+15%..+27%` dmg nhận `3s`); kích hoạt **tia sét cộng hưởng** (ICD `0.5s`) khi phối hợp với `A6` hoặc `A8`. | Sốc `+15%`, sét `40%`, `-10%` dmg | Sốc `+18%`, sét `45%`, `-8%` dmg | Sốc `+21%`, sét `50%`, `-5%` dmg | Sốc `+24%`, sét `55%`, `-2%` dmg | Sốc `+27%`, sét `60%`, `0%` dmg |
 
-### 3.5. Checklist thực hiện `M2`
-- [x] Bổ sung `supportUpgradeCosts`, `supportSalvageShards`, `DUNGEON_SUPPORT_LEVEL_CHANGES` (`P1..P9`, Lv1..Lv5) và `DUNGEON_SUPPORT_ECHO_DAMAGE` trong `src/game/config/dungeonResolution.ts` (+ `HIGH_STAKES_BOSS_BONUS_SHARDS` trong `dungeonExpedition.ts`).
-- [x] Cập nhật `DungeonSupportCopy`, `supportCopyLevel`, lệnh `upgradeSupport` và công thức hoàn trả mảnh trong `src/game/dungeon/build.ts`, `src/game/dungeon/rewards.ts` (+1 Shard mid-clear), `src/game/dungeon/expeditionProfile.ts` và `src/game/dungeon/expeditionRun.ts` (+1 Shard Boss Mạo hiểm).
-- [x] Cập nhật `resolveDungeonSkill`, `resolveDungeonSlotStats` (`src/game/dungeon/skillStats.ts`), `mainAttacks.ts`, `auxSkills.ts`, `damageResolver.ts` (`echoDamage` theo cấp `P5`) và `expeditionPower.ts`.
-- [x] Cập nhật `src/ui/DungeonP3Panel.ts`, `src/ui/DungeonExpeditionUi.ts` và `src/i18n.ts` (`vi` + `en`) để hiển thị cấp Support, nâng cấp trực tiếp từ socket & tab Nâng cấp, preview diff chỉ số và nhãn thưởng mảnh.
-- [x] Bổ sung core unit tests trong `tests/dungeon-build.test.mjs`, `tests/dungeon-rewards.test.mjs` và `tests/dungeon-expedition-profile.test.mjs` (upgrade Support Lv1→5, cap & biên 0/max, salvage anti-exploit, `P5` echoDamage theo cấp, tương thích ngược save cũ không có `level`, +1 Shard mid-clear & High-Stakes Boss).
-- [x] Chạy `npm run typecheck`, `npm test`, `npm run build` đều PASS; deploy & bàn giao playtest cho User.
+### 3.3. Pool khởi đầu, Unlock Catalog & Tương thích ngược Save
+- **Mở sẵn ngay từ đầu (`INITIAL_SUPPORT_IDS`):** bổ sung **`P10` (Phân Tách)** và **`P13` (Ấn Nứt)** cùng `P4, P7, P8, P9` (`6` Support khởi đầu) để người chơi trải nghiệm ngay combo PoE (cả cận chiến lẫn bắn đạn) từ run đầu tiên!
+- **Bổ sung vào Cửa hàng Mở khóa (`UNLOCK_CATALOG`):**
+  - `P11` (Hồi Đạn): `35` Meta Points
+  - `P12` (Vòng Đạn): `40` Meta Points
+  - `P14` (Hàn Băng): `35` Meta Points
+  - `P15` (Khuếch Đại): `45` Meta Points
+- **Backward Compatibility (`expeditionProfile.ts`):** `validateCatalogSnapshot` kiểm tra subset 4 support gốc `['P4', 'P7', 'P8', 'P9']` để mọi save cũ đang chạy dở vẫn load sạch không bị corrupt; run mới tự động nhận đủ `6` support khởi đầu mới.
 
-### 3.6. Checklist Playtest `M2` (dành cho User sau khi hoàn tất code)
-1. Vào màn **Chuẩn bị / Draft / Sau Boss** (Desktop & Mobile), kiểm tra socket trên ô kỹ năng hiển thị tên Support + `Lv.1`.
-2. Sau khi có mảnh (hạ Boss 1 hoặc phân giải 1 Support trong túi), thử nâng cấp Support theo cả 2 cách:
-   - Cách 1: bấm trực tiếp vào viên Support đang gắn trên ô Main/Sub → bấm **Nâng cấp Lv.2 (1 mảnh)** → kiểm tra preview diff hiển thị đúng chỉ số tăng (VD: sát thương giảm phạt, tốc đánh/kích thước/số đạn tăng).
-   - Cách 2: mở tab **Nâng cấp** → kiểm tra đủ 2 phần **Kỹ năng** và **Hỗ trợ**, bấm nâng cấp và kiểm tra trừ đúng số mảnh.
-3. Thử phân giải 1 Support Lv1 (`+2` mảnh) và 1 Support đã nâng Lv2/Lv3 (`+3`/`+4` mảnh) trong túi; xác nhận không có lỗi khi tải lại trang (persistence).
+### 3.4. VFX 3D, Glyphs & UI
+- **`public/assets/dungeon/p3/glyphs-v1.svg`:** thêm 6 biểu tượng vector `#p10`..`#p15` đồng bộ phong cách Fractured Geometry.
+- **`src/game/dungeon/p2SkillVfx.ts` & `src/render/three/ThreeSkillVfx.ts`:**
+  - Hiệu ứng nổ **Ấn Nứt** (vòng nứt hổ phách-đỏ + tia mảnh vỡ + hitstop nhẹ).
+  - Hiệu ứng nổ **Vỡ Băng** (lục giác/vòng băng xanh cyan + mảnh tinh thể tỏa 360°).
+  - Hiệu ứng **Sét Cộng Hưởng** (tia chớp tím-trắng nối tới mục tiêu phụ) + đường đạn `Fork` / `Return` / `Nova` hiển thị mượt từ `batch.paths` sẵn có.
+- **`src/ui/DungeonP3Panel.ts`, `src/ui/DungeonExpeditionUi.ts`, `src/i18n.ts` (`vi` + `en`):** đủ tên, mô tả rõ combo, hiển thị chỉ số mới trong chi tiết kỹ năng & diff nâng cấp (`Phân tách`, `Hồi đạn`, `Vòng đạn`, `Ấn nứt`, `Vỡ băng`, `Sốc điện`).
+
+### 3.5. Checklist thực hiện `M3`
+- [x] Bổ sung `P10..P15` (tương thích, scale Lv1..5, hằng số Fracture/Shatter/Shock/Conduct/Fork/Return/Nova) vào `src/game/config/dungeonResolution.ts` & `src/game/config/dungeonExpedition.ts`.
+- [x] Mở rộng `DungeonSkillStats` (`skillStats.ts`), `mainAttacks.ts`, `auxSkills.ts`, `expeditionPower.ts` để truyền đầy đủ metadata combo (`fork`, `return`, `nova`, `fracture`, `shatter`, `conduct`).
+- [x] Cài đặt cơ chế `Fork`, `Return`, `Nova`, `Fracture` (tích tầng + nổ tự động/kích nổ bằng Aux), `Chill → Shatter` (slow + bonus dmg + nổ vỡ băng có `maxDepth=2` & cap `180`), `Shock` (`+15..27%` dmg taken, cap `+30%`) và `Conduct` (tia sét cộng hưởng qua `A6`/`A8` có ICD `0.5s`) trong `src/game/dungeon/damageResolver.ts` + nối nguồn `A6`/`A8` trong `p2Run.ts` / `packCombat.ts`.
+- [x] Thêm 6 vector glyph `#p10..#p15` vào `public/assets/dungeon/p3/glyphs-v1.svg`, thêm 3D VFX nổ Ấn Nứt / Vỡ Băng (mask tinh thể `frost` 6 cánh) / Sét Cộng Hưởng (tia sét gấp khúc phân nhánh 30 Hz) trong `p2SkillVfx.ts`, `ThreeVfxMasks.ts` & `ThreeSkillVfx.ts`, cập nhật UI & i18n (`vi` + `en`) và tương thích ngược `validateCatalogSnapshot` / `rewards.ts`.
+- [x] Viết core unit tests (`tests/dungeon-m3-combos.test.mjs`) cho toàn bộ 6 Support `P10..P15`, 3 cơ chế combo và save backward-compat.
+- [x] Chạy `npm run typecheck`, `npm test` (273/273 PASS), `npm run build` PASS; deploy & bàn giao playtest cho User.
+
+### 3.6. Checklist Playtest `M3` (dành cho User sau khi hoàn tất code)
+1. **Run mới (ngay Depth 1):** kiểm tra trong Draft có thể gặp **`P10 Phân Tách`** (cho `A2`) và **`P13 Ấn Nứt`** (cho `A1/A2/A5`), và cửa hàng Mở khóa có thêm **`P11 Hồi Đạn`, `P12 Vòng Đạn`, `P14 Hàn Băng`, `P15 Khuếch Đại`**.
+2. **Thử combo `A2 + P10 (Phân Tách)` / `P11 (Hồi Đạn)` / `P12 (Vòng Đạn)`:** xác nhận đạn tách 2 tia chữ V khi trúng mục tiêu, quay ngược về khi chạm tầm/tường, hoặc bắn tỏa 360° mượt mà.
+3. **Thử combo 2-nút `Main + P13 (Ấn Nứt)` → `A5 Chấn nổ`:** đánh tích ấn rồi thả A5 thấy nổ AoE màu hổ phách-đỏ rõ rệt.
+4. **Thử combo `A6 Vùng trì hãm` + `P14 (Hàn Băng)` / `P15 (Khuếch Đại)`:** thấy quái chết nổ băng xanh lan ra xung quanh, và đánh/bắn qua vùng `A6` hoặc gần trụ `A8` phóng tia sét cộng hưởng rõ nét.

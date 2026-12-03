@@ -1,12 +1,12 @@
 import { DUNGEON_POST_HIT_PROTECTION } from '../config/dungeonActions.js';
 import { DUNGEON_AFFIX_ATTACKS } from '../config/dungeonEncounters.js';
-import { DUNGEON_CAPS, DUNGEON_HIT, DUNGEON_NODE_CAPS } from '../config/dungeonResolution.js';
+import { DUNGEON_CAPS, DUNGEON_COMBO, DUNGEON_HIT, DUNGEON_NODE_CAPS } from '../config/dungeonResolution.js';
 import { FIXED_STEP } from '../movement.js';
 import { distance, type Point } from './geometry.js';
 import { along, clipBeamLength, impactContains, rayCircleFraction, unitVector, volleyDirection, type HitQueries, type ImpactShape } from './hitGeometry.js';
 import type { Zone } from './queries.js';
 import type { Rarity, Role } from './roster.js';
-import type { DungeonVolleyStats } from './skillStats.js';
+import type { DungeonComboStats, DungeonVolleyStats } from './skillStats.js';
 
 type Side = 'player' | 'enemy';
 type Guard = Readonly<{ direction: Point; halfAngle: number; reduction: number }>;
@@ -24,9 +24,15 @@ export type DungeonDamageActor = {
   readonly add?: boolean;
   readonly active?: boolean;
   readonly defense?: DungeonDefense;
+  readonly maxHP?: number;
   hp: number;
 };
 export type DungeonPlayerDamageActor = Omit<DungeonDamageActor, 'point' | 'zone'> & { readonly side: 'player'; point: Point; zone: Zone };
+export type DungeonComboSpec = Partial<DungeonComboStats>;
+export type DungeonAuxSources = Readonly<{
+  field?: Readonly<{ center: Point; zone: Zone; radius: number; shatterPct?: number }> | null;
+  totem?: Readonly<{ center: Point; zone: Zone }> | null;
+}>;
 
 // All producers use stable cast and emission ordinals in the same session.
 type EmissionBase = Readonly<{
@@ -35,10 +41,12 @@ type EmissionBase = Readonly<{
 type Impact = EmissionBase & Readonly<{
   kind: 'impact'; shape: ImpactShape; damage: number; echo?: 'snapshot' | 'player'; echoDamage?: number;
   slow?: Readonly<{ amount: number; ticks: number; lifetime: number }>;
+  combo?: DungeonComboSpec; comboProc?: boolean;
 }>;
 type Volley = EmissionBase & Readonly<{
   kind: 'volley'; direction: Point; projectile: DungeonVolleyStats; damage: number; echo?: 'snapshot'; echoDamage?: number;
   radius?: number; halfAngle?: number; contactLOS?: boolean;
+  combo?: DungeonComboSpec; comboProc?: boolean;
 }>;
 type Ward = EmissionBase & Readonly<{ kind: 'ward'; capacity: number; duration: number }>;
 export type DungeonEmission = Impact | Volley | Ward;
@@ -54,6 +62,8 @@ export type DamageFrame = Readonly<{
   emissions?: readonly DungeonEmission[];
   cancelPendingEchoes?: boolean;
   playerProtection?: Readonly<{ owner: number; dash?: DungeonDashProtection | null }>;
+  auxSources?: DungeonAuxSources;
+  externalSlowFor?: (actor: DungeonDamageActor) => number;
   beforeContacts?: () => void;
   atDeadline?: () => readonly DungeonAttackEmission[];
   defenseFor?: (actor: DungeonDamageActor, tick: number, contact?: Readonly<{ time: number; echo: boolean; hop: number }>) => DungeonDefense | undefined;
@@ -64,18 +74,24 @@ type Family = {
   id: string;
   echo: boolean;
   visited: Set<number>;
+  nextIndex: number;
 };
 type Projectile = {
   family: Family & { attack: Volley };
   index: number;
   point: Point;
   previous: Point;
+  originPoint: Point;
   direction: Point;
   remaining: number;
   pierce: number;
   hops: number;
   stopped: boolean;
   hop: number;
+  damageScale: number;
+  forked: boolean;
+  returning: boolean;
+  returnVisited?: Set<number>;
   seeking?: number;
   seekSpeed?: number;
   stepDistance: number;
@@ -106,6 +122,16 @@ export type DungeonKillEvent = Readonly<{
   killId: string; tick: number; target: number; cast: number; family: string; source: string; owner: number;
   role: DungeonDamageActor['role']; rarity: Rarity | null; zone: Zone; add: boolean;
 }>;
+export type DungeonComboEvent =
+  | Readonly<{ kind: 'fractureStack'; tick: number; target: number; point: Point; stacks: number; maxStacks: number }>
+  | Readonly<{ kind: 'fractureBurst'; tick: number; target: number; point: Point; radius: number; stacks: number; damage: number }>
+  | Readonly<{ kind: 'shatterBurst'; tick: number; target: number; point: Point; radius: number; damage: number; depth: number }>
+  | Readonly<{ kind: 'conductArc'; tick: number; from: Point; to: Point; target: number; damage: number }>
+  | Readonly<{ kind: 'fork'; tick: number; point: Point; direction: Point }>
+  | Readonly<{ kind: 'returnTurn'; tick: number; point: Point }>;
+type FractureState = { stacks: number; until: number; scale: number; owner: number; zone: Zone };
+type ShockState = { bonus: number; until: number };
+type ChillState = { slow: number; until: number };
 type ProjectileEnd = Readonly<{ family: string; projectile: number; fraction: number; reason: 'wall' | 'range' | 'hit' }>;
 type AreaEmission = Readonly<{
   family: string; source: string; origin: Point; shape: Extract<ImpactShape, { kind: 'cone' | 'disk' }>;
@@ -135,16 +161,21 @@ function snapshot(emission: DungeonEmission): DungeonEmission {
   if (!atLeastZero(emission.damage)) throw new RangeError('Invalid dungeon damage');
   if (emission.kind === 'volley') {
     const { projectile } = emission;
-    const maxCount = emission.side === 'player' ? DUNGEON_CAPS.projectiles : DUNGEON_AFFIX_ATTACKS.spines.count + DUNGEON_NODE_CAPS.D04;
+    const maxCount = emission.side === 'player'
+      ? (projectile.nova ? DUNGEON_CAPS.novaProjectiles : DUNGEON_CAPS.projectiles)
+      : DUNGEON_AFFIX_ATTACKS.spines.count + DUNGEON_NODE_CAPS.D04;
     if (!atLeastZero(projectile.speed) || projectile.speed === 0 || !atLeastZero(projectile.range) || projectile.range === 0 ||
         !countBetween(projectile.count, 1, maxCount) ||
         !countBetween(projectile.pierce, 0, DUNGEON_CAPS.pierce) || !countBetween(projectile.hops, 0, DUNGEON_CAPS.hops) ||
+        !atLeastZero(projectile.forkDamage ?? 0) || !atLeastZero(projectile.returnDamage ?? 0) ||
         !atLeastZero(emission.radius ?? 0) || !atLeastZero(emission.halfAngle ?? 0) || (emission.halfAngle ?? 0) > Math.PI) {
       throw new RangeError('Invalid dungeon volley');
     }
-    return { ...emission, origin, direction: unitVector(emission.direction), projectile: { ...projectile } };
+    return { ...emission, origin, direction: unitVector(emission.direction), projectile: { ...projectile },
+      ...(emission.combo ? { combo: { ...emission.combo } } : {}) };
   }
   const { shape } = emission;
+  const comboProp = emission.combo ? { combo: { ...emission.combo } } : {};
   if (emission.slow) {
     const { amount, ticks, lifetime } = emission.slow;
     if (shape.kind !== 'beam' || emission.echo || emission.damage !== 0 || !atLeastZero(amount) || amount > 1 ||
@@ -153,23 +184,23 @@ function snapshot(emission: DungeonEmission): DungeonEmission {
     }
   }
   switch (shape.kind) {
-    case 'direct': return { ...emission, origin, shape: { ...shape, targets: [...shape.targets] } };
+    case 'direct': return { ...emission, origin, shape: { ...shape, targets: [...shape.targets] }, ...comboProp };
     case 'disk':
       if (!atLeastZero(shape.radius)) throw new RangeError('Invalid dungeon disk');
-      return { ...emission, origin, shape: { ...shape } };
+      return { ...emission, origin, shape: { ...shape }, ...comboProp };
     case 'cone':
       if (!atLeastZero(shape.radius) || !atLeastZero(shape.halfAngle) || shape.halfAngle > Math.PI) {
         throw new RangeError('Invalid dungeon cone');
       }
       return { ...emission, origin, shape: { ...shape, direction: unitVector(shape.direction) },
-        ...(emission.slow ? { slow: { ...emission.slow } } : {}) };
+        ...(emission.slow ? { slow: { ...emission.slow } } : {}), ...comboProp };
     case 'ring':
       if (!atLeastZero(shape.inner) || !atLeastZero(shape.outer) || shape.inner > shape.outer) throw new RangeError('Invalid dungeon ring');
-      return { ...emission, origin, shape: { ...shape } };
+      return { ...emission, origin, shape: { ...shape }, ...comboProp };
     case 'cross':
     case 'beam':
       if (!atLeastZero(shape.length) || !atLeastZero(shape.width)) throw new RangeError('Invalid dungeon beam');
-      return { ...emission, origin, shape: { ...shape, direction: unitVector(shape.direction) } };
+      return { ...emission, origin, shape: { ...shape, direction: unitVector(shape.direction) }, ...comboProp };
   }
 }
 
@@ -202,6 +233,10 @@ export class DungeonDamageResolver {
   private echoes: { due: number; attack: Attack }[] = [];
   private lanes: Lane[] = [];
   private readonly slows = new Map<number, SlowContact[]>();
+  private readonly chills = new Map<number, ChillState>();
+  private readonly fractures = new Map<number, FractureState>();
+  private readonly shocks = new Map<number, ShockState>();
+  private readonly conductReadyAt = new Map<number, number>();
   private readonly protectedUntil = new Map<number, number>();
   private readonly perfectDash = new Map<number, number>();
   private readonly wards = new Map<number, WardState>();
@@ -219,13 +254,33 @@ export class DungeonDamageResolver {
     for (const slow of this.slows.get(actorId) ?? []) {
       if (tick >= slow.tick && tick < slow.until) amount = Math.max(amount, slow.amount);
     }
+    const chill = this.chills.get(actorId);
+    if (chill && tick < chill.until) amount = Math.max(amount, chill.slow);
     return amount;
+  }
+
+  fractureStacksFor(actorId: number, tick: number) {
+    const state = this.fractures.get(actorId);
+    return state && tick < state.until ? state.stacks : 0;
+  }
+
+  shockFor(actorId: number, tick: number) {
+    const state = this.shocks.get(actorId);
+    return state && tick < state.until ? state.bonus : 0;
+  }
+
+  chillFor(actorId: number, tick: number) {
+    const state = this.chills.get(actorId);
+    return state && tick < state.until ? state.slow : 0;
   }
 
   discardZoneAttacks(zone: Zone) {
     this.projectiles = this.projectiles.filter(({ family }) => family.attack.zone !== zone);
     this.lanes = this.lanes.filter(({ family }) => family.attack.zone !== zone);
     this.echoes = this.echoes.filter(({ attack }) => attack.zone !== zone);
+    for (const [actorId, state] of this.fractures) {
+      if (state.zone === zone) this.fractures.delete(actorId);
+    }
   }
 
   wardFor(actorId: number): Readonly<WardState> | null {
@@ -239,6 +294,10 @@ export class DungeonDamageResolver {
     this.echoes.length = 0;
     this.lanes.length = 0;
     this.slows.clear();
+    this.chills.clear();
+    this.fractures.clear();
+    this.shocks.clear();
+    this.conductReadyAt.clear();
     this.protectedUntil.clear();
     this.perfectDash.clear();
     this.wards.clear();
@@ -264,6 +323,15 @@ export class DungeonDamageResolver {
       if (active.length && actors.has(actorId)) this.slows.set(actorId, active);
       else this.slows.delete(actorId);
     }
+    for (const [actorId, chill] of this.chills) {
+      if (!actors.has(actorId) || tick >= chill.until) this.chills.delete(actorId);
+    }
+    for (const [actorId, fracture] of this.fractures) {
+      if (!actors.has(actorId) || tick >= fracture.until) this.fractures.delete(actorId);
+    }
+    for (const [actorId, shock] of this.shocks) {
+      if (!actors.has(actorId) || tick >= shock.until) this.shocks.delete(actorId);
+    }
     this.lanes = this.lanes.filter(lane => tick < lane.until);
     const contacts: TimedContact[] = [];
     const spawned: Projectile[] = [];
@@ -271,6 +339,7 @@ export class DungeonDamageResolver {
     const blocks: BlockedContact[] = [];
     const slowContacts: SlowContact[] = [];
     const kills: DungeonKillEvent[] = [];
+    const combos: DungeonComboEvent[] = [];
     const endings: ProjectileEnd[] = [];
     const areas: AreaEmission[] = [];
     const families: { id: string; cast: number; emission: number; echo: boolean; source: string; owner: number;
@@ -292,7 +361,8 @@ export class DungeonDamageResolver {
         }
         return;
       }
-      const family = { id, attack: emission, echo: false, visited: new Set<number>() };
+      const nextIndex = emission.kind === 'volley' ? emission.projectile.count : 0;
+      const family: Family = { id, attack: emission, echo: false, visited: new Set<number>(), nextIndex };
       this.emit(family, frame, contacts, spawned, areas);
       families.push({ id, cast: emission.cast, emission: emission.emission, echo: false, source: emission.source, owner: emission.owner,
         ...(this.vfxGeometry && emission.source === 'A8' && emission.kind === 'volley' &&
@@ -307,7 +377,8 @@ export class DungeonDamageResolver {
       if (origin && owner && live(owner) && owner.zone === attack.zone && queries.canOccupy(origin, 0, attack.zone) &&
           queries.lineOfSight(owner.point, origin, attack.zone)) {
         const id = this.familyId(attack, true);
-        this.emit({ id, attack: { ...attack, origin }, echo: true, visited: new Set() }, frame, contacts, spawned, areas);
+        const nextIndex = attack.kind === 'volley' ? attack.projectile.count : 0;
+        this.emit({ id, attack: { ...attack, origin }, echo: true, visited: new Set(), nextIndex }, frame, contacts, spawned, areas);
         families.push({ id, cast: attack.cast, emission: attack.emission, echo: true, source: attack.source, owner: attack.owner });
       }
       return false;
@@ -318,10 +389,34 @@ export class DungeonDamageResolver {
       const { family, projectile, fraction } = contact;
       if (projectile && (projectile.stopped || turns.has(projectile))) return;
       if (contact.kind !== 'hit') {
+        const returnDamage = projectile ? (projectile.family.attack.projectile.returnDamage ?? 0) : 0;
+        if (projectile && !projectile.returning && returnDamage > 0) {
+          const hitDist = Math.max(0, fraction * projectile.stepDistance - (contact.kind === 'wall' ? 1 : 0));
+          const turnPoint = along(projectile.previous, projectile.direction, hitDist);
+          const ownerActor = projectile.family.attack.source === 'A8' ? null : actors.get(projectile.family.attack.owner);
+          const home = ownerActor && live(ownerActor) && ownerActor.zone === projectile.family.attack.zone
+            ? ownerActor.point : projectile.originPoint;
+          const dx = home.x - turnPoint.x, dy = home.y - turnPoint.y;
+          const dist = Math.hypot(dx, dy);
+          const dir = dist > 1e-3
+            ? { x: dx / dist, y: dy / dist }
+            : { x: -projectile.direction.x, y: -projectile.direction.y };
+          projectile.point = turnPoint;
+          projectile.direction = dir;
+          projectile.returning = true;
+          projectile.returnVisited = new Set<number>();
+          projectile.damageScale *= returnDamage;
+          projectile.pierce = projectile.family.attack.projectile.pierce;
+          projectile.remaining = Math.max(dist, projectile.family.attack.projectile.range);
+          projectile.hop++;
+          turns.add(projectile);
+          combos.push({ kind: 'returnTurn', tick, point: turnPoint });
+          return;
+        }
         this.end(contact.projectile, fraction, contact.kind, endings);
         return;
       }
-      if (!this.eligible(family, contact.target)) return;
+      if (!this.eligible(family, contact.target, projectile)) return;
       if (family.attack.kind === 'impact' && family.attack.slow) {
         const { id } = contact.target;
         const { amount, ticks } = family.attack.slow;
@@ -333,12 +428,41 @@ export class DungeonDamageResolver {
         slowContacts.push(slow);
         return;
       }
-      this.hit(contact, projectile?.seeking !== undefined ? projectile.hop : 0, frame, hits, kills, blocks);
+      this.hit(contact, projectile?.seeking !== undefined ? projectile.hop : 0, frame, hits, kills, blocks, combos);
       if (!projectile) return;
       projectile.seeking = undefined;
       projectile.seekSpeed = undefined;
+      const forkDamage = projectile.family.attack.projectile.forkDamage ?? 0;
+      if (!projectile.forked && forkDamage > 0) {
+        const baseAngle = Math.atan2(projectile.direction.y, projectile.direction.x);
+        const childScale = projectile.damageScale * forkDamage;
+        for (const sign of [-1, 1] as const) {
+          const angle = baseAngle + sign * DUNGEON_COMBO.forkAngle;
+          spawned.push({
+            family: projectile.family,
+            index: projectile.family.nextIndex++,
+            point: contact.point,
+            previous: contact.point,
+            originPoint: projectile.originPoint,
+            direction: { x: Math.cos(angle), y: Math.sin(angle) },
+            remaining: DUNGEON_COMBO.forkRange,
+            pierce: projectile.pierce,
+            hops: projectile.hops,
+            hop: projectile.hop + 1,
+            damageScale: childScale,
+            forked: true,
+            returning: projectile.returning,
+            returnVisited: projectile.returning ? new Set(projectile.returnVisited) : undefined,
+            stepDistance: 0,
+            stopped: false,
+          });
+        }
+        combos.push({ kind: 'fork', tick, point: contact.point, direction: projectile.direction });
+        this.end(projectile, fraction, 'hit', endings);
+        return;
+      }
       if (family.attack.source === 'A2' && projectile.hops > 0) {
-        const next = this.chainTarget(family, contact.point, frame);
+        const next = this.chainTarget(family, contact.point, frame, projectile);
         if (next) {
           const swept = distance(projectile.previous, projectile.point);
           projectile.point = contact.point;
@@ -358,7 +482,7 @@ export class DungeonDamageResolver {
       if (projectile.pierce > 0) {
         projectile.pierce--;
       } else {
-        if (family.attack.source !== 'A2') this.chain(contact, projectile.hops, frame, hits, kills, blocks);
+        if (family.attack.source !== 'A2') this.chain(contact, projectile.hops, frame, hits, kills, blocks, combos);
         this.end(projectile, fraction, 'hit', endings);
       }
     };
@@ -383,7 +507,7 @@ export class DungeonDamageResolver {
     });
     this.projectiles = this.projectiles.filter(projectile => !projectile.stopped).concat(spawned);
     const playerAlive = [...actors.values()].some(actor => actor.side === 'player' && actor.hp > 0);
-    return { token: this.token, tick, hits, kills, blocks, slowContacts, families, endings, areas, lanes, paths,
+    return { token: this.token, tick, hits, kills, blocks, slowContacts, combos, families, endings, areas, lanes, paths,
       playerAlive, projectiles: this.projectiles.length };
   }
 
@@ -391,9 +515,10 @@ export class DungeonDamageResolver {
     return JSON.stringify([this.token, emission.cast, emission.emission, echo]);
   }
 
-  private eligible(family: Family, actor: DungeonDamageActor) {
+  private eligible(family: Family, actor: DungeonDamageActor, projectile?: Projectile) {
+    const visited = projectile?.returning && projectile.returnVisited ? projectile.returnVisited : family.visited;
     return live(actor) && actor.side !== family.attack.side && actor.zone === family.attack.zone &&
-      !family.visited.has(actor.id) && !this.dead.has(actor.id);
+      !visited.has(actor.id) && !this.dead.has(actor.id);
   }
 
   private emit(family: Family, frame: DamageFrame, contacts: TimedContact[], spawned: Projectile[], areas: AreaEmission[]) {
@@ -414,15 +539,18 @@ export class DungeonDamageResolver {
       }
       return;
     }
-    const volleyFamily = { ...family, attack };
-    const { count, range, pierce, hops } = attack.projectile;
+    const volleyFamily = family as Family & { attack: Volley };
+    const { count, range, pierce, hops, nova } = attack.projectile;
     const heading = Math.atan2(attack.direction.y, attack.direction.x);
     const halfAngle = attack.halfAngle ?? DUNGEON_HIT.fanHalfAngle;
     for (let index = 0; index < count; index++) {
+      const direction = nova
+        ? { x: Math.cos(heading + (2 * Math.PI * index) / count), y: Math.sin(heading + (2 * Math.PI * index) / count) }
+        : volleyDirection(heading, halfAngle, count, index);
       spawned.push({
-        family: volleyFamily, index, point: attack.origin, previous: attack.origin,
-        direction: volleyDirection(heading, halfAngle, count, index),
-        remaining: range, pierce, hops, hop: 0, stepDistance: 0, stopped: false,
+        family: volleyFamily, index, point: attack.origin, previous: attack.origin, originPoint: attack.origin,
+        direction, remaining: range, pierce, hops, hop: 0, damageScale: 1, forked: false, returning: false,
+        stepDistance: 0, stopped: false,
       });
     }
   }
@@ -447,7 +575,7 @@ export class DungeonDamageResolver {
     const { family, point: from } = projectile;
     const { zone, radius = 0 } = family.attack;
     const target = projectile.seeking === undefined ? undefined : frame.actors.get(projectile.seeking);
-    if (target && this.eligible(family, target)) {
+    if (target && this.eligible(family, target, projectile)) {
       const dx = target.point.x - from.x, dy = target.point.y - from.y;
       if (dx || dy) projectile.direction = unitVector({x: dx, y: dy});
     }
@@ -458,7 +586,7 @@ export class DungeonDamageResolver {
     const wallAt = wall.ok ? wall.hit?.fraction : 0;
     const timeScale = length / travel;
     for (const target of targets) {
-      if (!this.eligible(family, target)) continue;
+      if (!this.eligible(family, target, projectile)) continue;
       const fraction = rayCircleFraction(from, end, target.point, target.radius + radius);
       if (fraction === null || (wallAt !== undefined && fraction + 1e-10 >= wallAt)) continue;
       const point = along(from, projectile.direction, length * fraction);
@@ -482,11 +610,11 @@ export class DungeonDamageResolver {
     endings.push({ family: projectile.family.id, projectile: projectile.index, fraction, reason });
   }
 
-  private chainTarget(family: Family, point: Point, frame: DamageFrame) {
+  private chainTarget(family: Family, point: Point, frame: DamageFrame, projectile?: Projectile) {
     let nearest: DungeonDamageActor | null = null;
     let nearestDistance = DUNGEON_HIT.chainRange;
     for (const actor of frame.actors.values()) {
-      if (!this.eligible(family, actor)) continue;
+      if (!this.eligible(family, actor, projectile)) continue;
       const separation = distance(point, actor.point);
       if (separation > nearestDistance || (nearest && separation === nearestDistance && actor.id >= nearest.id) ||
           !frame.queries.lineOfSight(point, actor.point, family.attack.zone)) continue;
@@ -496,22 +624,148 @@ export class DungeonDamageResolver {
     return nearest;
   }
 
-  private chain(contact: Contact, budget: number, frame: DamageFrame, hits: DungeonHitEvent[], kills: DungeonKillEvent[], blocks: BlockedContact[]) {
-    const { family } = contact;
+  private chain(contact: Contact, budget: number, frame: DamageFrame, hits: DungeonHitEvent[], kills: DungeonKillEvent[],
+    blocks: BlockedContact[], combos: DungeonComboEvent[]) {
+    const { family, projectile } = contact;
     let point = contact.point;
     for (let hop = 1; hop <= budget; hop++) {
-      const nearest = this.chainTarget(family, point, frame);
+      const nearest = this.chainTarget(family, point, frame, projectile);
       if (!nearest) break;
-      this.hit({ ...contact, point, target: nearest }, hop, frame, hits, kills, blocks);
+      this.hit({ ...contact, point, target: nearest }, hop, frame, hits, kills, blocks, combos);
       point = nearest.point;
     }
   }
 
-  private hit(contact: Contact, hop: number, frame: DamageFrame, hits: DungeonHitEvent[], kills: DungeonKillEvent[], blocks: BlockedContact[]) {
+  private isChilled(actor: DungeonDamageActor, frame: DamageFrame): boolean {
+    const chill = this.chills.get(actor.id);
+    if (chill && frame.tick < chill.until) return true;
+    return (frame.externalSlowFor?.(actor) ?? 0) > 0;
+  }
+
+  private isConductive(attack: Attack, contactPoint: Point, frame: DamageFrame): boolean {
+    const sources = frame.auxSources;
+    if (!sources) return false;
+    const ownerActor = frame.actors.get(attack.owner);
+    if (sources.field && sources.field.zone === attack.zone) {
+      const { center, radius } = sources.field;
+      if (ownerActor && distance(ownerActor.point, center) <= radius + 1e-6) return true;
+      if (distance(attack.origin, center) <= radius + 1e-6) return true;
+      if (distance(contactPoint, center) <= radius + 1e-6) return true;
+      if (rayCircleFraction(attack.origin, contactPoint, center, radius) !== null) return true;
+    }
+    if (sources.totem && sources.totem.zone === attack.zone) {
+      if (attack.source === 'A8') return true;
+      const { center } = sources.totem;
+      if (ownerActor && distance(ownerActor.point, center) <= DUNGEON_COMBO.conductTotemRange + 1e-6) return true;
+      if (distance(attack.origin, center) <= DUNGEON_COMBO.conductTotemRange + 1e-6) return true;
+    }
+    return false;
+  }
+
+  private resolveShatterPct(target: DungeonDamageActor, frame: DamageFrame, explicitPct: number): number {
+    if (explicitPct > 0) return explicitPct;
+    const field = frame.auxSources?.field;
+    if (field && field.shatterPct && field.shatterPct > 0 && field.zone === target.zone &&
+        distance(target.point, field.center) <= field.radius + 1e-6 &&
+        frame.queries.lineOfSight(field.center, target.point, field.zone)) {
+      return field.shatterPct;
+    }
+    return 0;
+  }
+
+  private applyComboDamage(
+    target: DungeonDamageActor,
+    offered: number,
+    originPoint: Point,
+    family: Family,
+    fraction: number,
+    comboSource: string,
+    frame: DamageFrame,
+    hits: DungeonHitEvent[],
+    kills: DungeonKillEvent[],
+    combos: DungeonComboEvent[],
+    shatterPct: number,
+    shatterDepth: number,
+  ) {
+    if (!live(target) || this.dead.has(target.id) || offered <= 0) return;
+    const { tick } = frame;
+    const { cast, emission, owner } = family.attack;
+    const time = tick - 1 + fraction;
+    const wasChilled = this.isChilled(target, frame);
+    const shock = this.shocks.get(target.id);
+    const shockMult = shock && tick < shock.until ? 1 + Math.min(DUNGEON_COMBO.shockCap, shock.bonus) : 1;
+    const afterDefense = offered * shockMult * damageScale(target, originPoint, frame.defenseFor?.(target, tick, { time, echo: false, hop: 0 }) ?? target.defense);
+    const ward = this.wards.get(target.id);
+    const absorbed = ward ? Math.min(ward.capacity, afterDefense) : 0;
+    if (ward) {
+      ward.capacity -= absorbed;
+      if (ward.capacity <= 0) this.wards.delete(target.id);
+    }
+    const hpBefore = target.hp;
+    target.hp = Math.max(0, target.hp - (afterDefense - absorbed));
+    hits.push({
+      tick, fraction, cast, emission, family: family.id, projectile: null,
+      owner, source: comboSource, target: target.id, echo: false, hop: 0, offered, damage: hpBefore - target.hp,
+      absorbed, hpBefore, hpAfter: target.hp,
+      ...(this.vfxGeometry && { point: target.point }),
+    });
+    if (target.hp > 0) return;
+    this.dead.add(target.id);
+    this.wards.delete(target.id);
+    this.fractures.delete(target.id);
+    this.shocks.delete(target.id);
+    this.chills.delete(target.id);
+    kills.push({
+      killId: JSON.stringify([this.token, target.id]), tick, target: target.id, cast, family: family.id, source: comboSource, owner,
+      role: target.role, rarity: target.rarity ?? null, zone: target.zone, add: target.add === true,
+    });
+    const activeShatter = this.resolveShatterPct(target, frame, shatterPct);
+    if (wasChilled && activeShatter > 0 && shatterDepth < DUNGEON_COMBO.shatterMaxDepth) {
+      this.triggerShatter(target, hpBefore, activeShatter, shatterDepth, family, fraction, frame, hits, kills, combos);
+    }
+  }
+
+  private triggerShatter(
+    killed: DungeonDamageActor,
+    hpBefore: number,
+    shatterPct: number,
+    depth: number,
+    family: Family,
+    fraction: number,
+    frame: DamageFrame,
+    hits: DungeonHitEvent[],
+    kills: DungeonKillEvent[],
+    combos: DungeonComboEvent[],
+  ) {
+    const maxHP = Math.max(killed.maxHP ?? 0, hpBefore);
+    const burstDmg = Math.min(DUNGEON_COMBO.shatterDamageCap, maxHP * shatterPct);
+    if (burstDmg <= 0) return;
+    const center = { ...killed.point };
+    const radius = DUNGEON_COMBO.shatterRadius;
+    combos.push({ kind: 'shatterBurst', tick: frame.tick, target: killed.id, point: center, radius, damage: burstDmg, depth: depth + 1 });
+    const inShape = impactContains({ kind: 'disk', radius }, center, killed.zone, frame.queries);
+    const victims: DungeonDamageActor[] = [];
+    for (const actor of frame.actors.values()) {
+      if (actor.id !== killed.id && live(actor) && !this.dead.has(actor.id) &&
+          actor.side !== family.attack.side && actor.zone === killed.zone && inShape(actor.id, actor.point)) {
+        victims.push(actor);
+      }
+    }
+    for (const victim of victims) {
+      this.applyComboDamage(victim, burstDmg, center, family, fraction, 'shatter', frame, hits, kills, combos, shatterPct, depth + 1);
+    }
+  }
+
+  private hit(contact: Contact, hop: number, frame: DamageFrame, hits: DungeonHitEvent[], kills: DungeonKillEvent[],
+    blocks: BlockedContact[], combos: DungeonComboEvent[]) {
     const { family, target } = contact;
     const { tick } = frame;
-    const { cast, emission, source, owner, damage } = family.attack;
-    family.visited.add(target.id);
+    const { cast, emission, source, owner, damage, combo, comboProc } = family.attack;
+    if (contact.projectile?.returning && contact.projectile.returnVisited) {
+      contact.projectile.returnVisited.add(target.id);
+    } else {
+      family.visited.add(target.id);
+    }
     const time = tick - 1 + contact.fraction;
     const playerProtection = target.side === 'player' && frame.playerProtection?.owner === target.id ? frame.playerProtection : null;
     if (playerProtection) {
@@ -527,8 +781,15 @@ export class DungeonDamageResolver {
         return;
       }
     }
-    const offered = damage * (family.echo ? (family.attack.echoDamage ?? DUNGEON_HIT.echoDamage) : 1);
-    const afterDefense = offered * damageScale(target, contact.point, frame.defenseFor?.(target, tick, { time, echo: family.echo, hop }) ?? target.defense);
+    const isPlayerHitEnemy = family.attack.side === 'player' && target.side === 'enemy';
+    const wasChilled = isPlayerHitEnemy && this.isChilled(target, frame);
+    const baseOffered = damage * (family.echo ? (family.attack.echoDamage ?? DUNGEON_HIT.echoDamage) : 1) *
+      (contact.projectile?.damageScale ?? 1);
+    const chillMult = wasChilled && combo?.chilledBonus ? 1 + combo.chilledBonus : 1;
+    const offered = baseOffered * chillMult;
+    const shock = isPlayerHitEnemy ? this.shocks.get(target.id) : undefined;
+    const shockMult = shock && tick < shock.until ? 1 + Math.min(DUNGEON_COMBO.shockCap, shock.bonus) : 1;
+    const afterDefense = offered * shockMult * damageScale(target, contact.point, frame.defenseFor?.(target, tick, { time, echo: family.echo, hop }) ?? target.defense);
     if (playerProtection && afterDefense > 0) this.protectedUntil.set(target.id, time + DUNGEON_POST_HIT_PROTECTION / FIXED_STEP);
     const ward = this.wards.get(target.id);
     const absorbed = ward ? Math.min(ward.capacity, afterDefense) : 0;
@@ -544,12 +805,103 @@ export class DungeonDamageResolver {
       absorbed, hpBefore, hpAfter: target.hp,
       ...(this.vfxGeometry && contact.projectile && (source === 'A2' || source === 'A8') && { point: contact.point }),
     });
-    if (target.hp > 0) return;
-    this.dead.add(target.id);
-    this.wards.delete(target.id);
-    kills.push({
-      killId: JSON.stringify([this.token, target.id]), tick, target: target.id, cast, family: family.id, source, owner,
-      role: target.role, rarity: target.rarity ?? null, zone: target.zone, add: target.add === true,
-    });
+    const killed = target.hp <= 0;
+    const preFracture = isPlayerHitEnemy ? this.fractures.get(target.id) : undefined;
+    const hadPreFracture = !!(preFracture && tick < preFracture.until && preFracture.stacks > 0);
+    if (killed) {
+      this.dead.add(target.id);
+      this.wards.delete(target.id);
+      this.fractures.delete(target.id);
+      this.shocks.delete(target.id);
+      this.chills.delete(target.id);
+      kills.push({
+        killId: JSON.stringify([this.token, target.id]), tick, target: target.id, cast, family: family.id, source, owner,
+        role: target.role, rarity: target.rarity ?? null, zone: target.zone, add: target.add === true,
+      });
+    }
+    if (!isPlayerHitEnemy || offered <= 0) return;
+
+    // 1. Chill application (P14)
+    const chilledForShatter = wasChilled || (combo?.chillSlow ?? 0) > 0;
+    if (!killed && combo?.chillSlow && combo.chillSlow > 0) {
+      const appliedSlow = target.role === 'boss' ? Math.min(DUNGEON_CAPS.bossSlow, combo.chillSlow) : combo.chillSlow;
+      const prev = this.chills.get(target.id);
+      const nextSlow = prev && tick < prev.until ? Math.max(prev.slow, appliedSlow) : appliedSlow;
+      this.chills.set(target.id, { slow: nextSlow, until: tick + DUNGEON_COMBO.chillTicks });
+    }
+
+    // 2. Shock application (P15)
+    if (!killed && combo?.shockBonus && combo.shockBonus > 0) {
+      const prev = this.shocks.get(target.id);
+      const nextBonus = Math.min(DUNGEON_COMBO.shockCap, prev && tick < prev.until ? Math.max(prev.bonus, combo.shockBonus) : combo.shockBonus);
+      this.shocks.set(target.id, { bonus: nextBonus, until: tick + DUNGEON_COMBO.shockTicks });
+    }
+
+    // 3. Conduct lightning arcs (P15 + A6/A8 conduit, ICD 30 ticks)
+    if (!comboProc && combo?.conductArcScale && combo.conductArcScale > 0 &&
+        tick >= (this.conductReadyAt.get(owner) ?? -Infinity) && this.isConductive(family.attack, contact.point, frame)) {
+      const candidates: { actor: DungeonDamageActor; dist: number }[] = [];
+      for (const actor of frame.actors.values()) {
+        if (actor.id === target.id || !live(actor) || this.dead.has(actor.id) ||
+            actor.side !== 'enemy' || actor.zone !== target.zone) continue;
+        const dist = distance(target.point, actor.point);
+        if (dist <= DUNGEON_COMBO.conductRange && frame.queries.lineOfSight(target.point, actor.point, target.zone)) {
+          candidates.push({ actor, dist });
+        }
+      }
+      if (candidates.length > 0) {
+        candidates.sort((a, b) => a.dist - b.dist || a.actor.id - b.actor.id);
+        this.conductReadyAt.set(owner, tick + DUNGEON_COMBO.conductIcdTicks);
+        const arcDmg = baseOffered * combo.conductArcScale;
+        const count = Math.min(DUNGEON_COMBO.conductMaxTargets, candidates.length);
+        for (let i = 0; i < count; i++) {
+          const secondary = candidates[i].actor;
+          combos.push({ kind: 'conductArc', tick, from: { ...target.point }, to: { ...secondary.point }, target: secondary.id, damage: arcDmg });
+          this.applyComboDamage(secondary, arcDmg, target.point, family, contact.fraction, 'conduct', frame, hits, kills, combos, combo.shatterPct ?? 0, 0);
+        }
+      }
+    }
+
+    // 4. Fracture (P13 Prime & Detonate — auto at 3 stacks OR early detonate by A5/A6/A8)
+    if (!comboProc) {
+      const isAuxDetonator = source === 'A5' || source === 'A6' || source === 'A8';
+      const addsStack = (combo?.fractureScale ?? 0) > 0;
+      let stacks = hadPreFracture ? preFracture!.stacks : 0;
+      let scale = hadPreFracture ? preFracture!.scale : 0;
+      if (addsStack) {
+        stacks = Math.min(DUNGEON_COMBO.fractureMaxStacks, stacks + 1);
+        scale = Math.max(scale, combo!.fractureScale!);
+      }
+      const shouldDetonate = stacks >= DUNGEON_COMBO.fractureMaxStacks || (hadPreFracture && isAuxDetonator);
+      if (shouldDetonate && stacks > 0 && scale > 0) {
+        this.fractures.delete(target.id);
+        const burstDmg = baseOffered * scale * (stacks / DUNGEON_COMBO.fractureMaxStacks);
+        const center = { ...target.point };
+        const radius = DUNGEON_COMBO.fractureRadius;
+        combos.push({ kind: 'fractureBurst', tick, target: target.id, point: center, radius, stacks, damage: burstDmg });
+        const inShape = impactContains({ kind: 'disk', radius }, center, target.zone, frame.queries);
+        const victims: DungeonDamageActor[] = [];
+        for (const actor of frame.actors.values()) {
+          if (live(actor) && !this.dead.has(actor.id) && actor.side !== family.attack.side &&
+              actor.zone === target.zone && inShape(actor.id, actor.point)) {
+            victims.push(actor);
+          }
+        }
+        for (const victim of victims) {
+          this.applyComboDamage(victim, burstDmg, center, family, contact.fraction, 'fracture', frame, hits, kills, combos, combo?.shatterPct ?? 0, 0);
+        }
+      } else if (addsStack && !killed) {
+        this.fractures.set(target.id, { stacks, until: tick + DUNGEON_COMBO.fractureTicks, scale, owner, zone: target.zone });
+        combos.push({ kind: 'fractureStack', tick, target: target.id, point: { ...target.point }, stacks, maxStacks: DUNGEON_COMBO.fractureMaxStacks });
+      }
+    }
+
+    // 5. Shatter on kill (P14 or inside A6+P14)
+    if (killed && chilledForShatter) {
+      const activeShatter = this.resolveShatterPct(target, frame, combo?.shatterPct ?? 0);
+      if (activeShatter > 0) {
+        this.triggerShatter(target, hpBefore, activeShatter, 0, family, contact.fraction, frame, hits, kills, combos);
+      }
+    }
   }
 }

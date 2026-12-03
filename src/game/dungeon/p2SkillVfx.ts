@@ -16,7 +16,13 @@ type Effect =
   | { kind: 'chain'; from: Point; to: Point; echo: boolean }
   | { kind: 'wardRelease'; point: Point }
   | { kind: 'turretLand'; point: Point }
-  | { kind: 'fieldTail'; field: NonNullable<Sources['field']> };
+  | { kind: 'fieldTail'; field: NonNullable<Sources['field']> }
+  | { kind: 'fractureStack'; point: Point; stacks: number; maxStacks: number }
+  | { kind: 'fractureBurst'; point: Point; radius: number; stacks: number }
+  | { kind: 'shatterBurst'; point: Point; radius: number; depth: number }
+  | { kind: 'conductArc'; from: Point; to: Point; seed: number }
+  | { kind: 'forkSplit'; point: Point; direction: Point }
+  | { kind: 'returnTurn'; point: Point };
 
 type TimedEffect = { effect: Effect; start: number; until: number; shownAt: number | null };
 const maxEffects = 96;
@@ -103,6 +109,22 @@ export class P2SkillVfxPresentation {
       } else {
         const to = actors.get(hit.target)?.point;
         if (to) add({ kind: 'chain', from: hit.point, to, echo: hit.echo }, 8);
+      }
+    }
+    for (let i = 0; i < batch.combos.length; i++) {
+      const combo = batch.combos[i];
+      if (combo.kind === 'fractureStack') {
+        add({ kind: 'fractureStack', point: combo.point, stacks: combo.stacks, maxStacks: combo.maxStacks }, 18);
+      } else if (combo.kind === 'fractureBurst') {
+        add({ kind: 'fractureBurst', point: combo.point, radius: combo.radius, stacks: combo.stacks }, 26);
+      } else if (combo.kind === 'shatterBurst') {
+        add({ kind: 'shatterBurst', point: combo.point, radius: combo.radius, depth: combo.depth }, 24);
+      } else if (combo.kind === 'conductArc') {
+        add({ kind: 'conductArc', from: combo.from, to: combo.to, seed: tick * 17 + i * 31 + combo.target }, 12);
+      } else if (combo.kind === 'fork') {
+        add({ kind: 'forkSplit', point: combo.point, direction: combo.direction }, 10);
+      } else if (combo.kind === 'returnTurn') {
+        add({ kind: 'returnTurn', point: combo.point }, 10);
       }
     }
   }

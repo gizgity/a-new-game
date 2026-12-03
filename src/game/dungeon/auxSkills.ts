@@ -5,13 +5,13 @@ import type { Point } from './geometry.js';
 import { impactContains, type HitQueries } from './hitGeometry.js';
 import type { Zone } from './queries.js';
 import type { SkillCue } from './skillCueArt.js';
-import type { DungeonSkillStats, DungeonVolleyStats } from './skillStats.js';
+import type { DungeonComboStats, DungeonSkillStats, DungeonVolleyStats } from './skillStats.js';
 
 type ActionStep = NonNullable<ReturnType<DungeonActions['step']>>;
 type DamageBatch = NonNullable<ReturnType<DungeonDamageResolver['step']>>;
 type Source = {
   cast: number; owner: number; origin: Point; zone: Zone; damage: number;
-  expiresAt: number; next: number; interval: number; emission: number;
+  expiresAt: number; next: number; interval: number; emission: number; combo?: DungeonComboStats;
 };
 type Field = Source & { radius: number; slow: number; bossSlow: number };
 type Totem = Source & { projectile: DungeonVolleyStats; direction: Point | null };
@@ -19,6 +19,11 @@ type AuxWorld = Pick<ActionWorld, 'queries' | 'visible' | 'targets'>;
 type SlotStats = readonly [DungeonSkillStats | null, DungeonSkillStats | null];
 
 const tickEpsilon = 1e-9;
+
+function activeCombo(combo: DungeonComboStats): DungeonComboStats | undefined {
+  return combo.fractureScale > 0 || combo.chillSlow > 0 || combo.shatterPct > 0 || combo.shockBonus > 0 || combo.conductArcScale > 0
+    ? combo : undefined;
+}
 
 function sourceSchedule(tick: number, stats: DungeonSkillStats) {
   const interval = stats.interval / FIXED_STEP;
@@ -45,7 +50,7 @@ export class DungeonAuxSkills {
     const { field, totem } = this;
     return {
       field: field && { cast: field.cast, center: field.origin, zone: field.zone, radius: field.radius,
-        expiresAt: field.expiresAt, next: field.next },
+        expiresAt: field.expiresAt, next: field.next, shatterPct: field.combo?.shatterPct ?? 0 },
       totem: totem && { cast: totem.cast, center: totem.origin, zone: totem.zone, direction: totem.direction,
         expiresAt: totem.expiresAt, next: totem.next },
     };
@@ -67,6 +72,7 @@ export class DungeonAuxSkills {
       const stats = statsBySlot[event.slot];
       if (stats?.timing.id !== event.id) continue;
       const { id, cast, zone, point } = event;
+      const combo = activeCombo(stats.combo);
       const base = { cast, owner, zone, side: 'player' as const, source: id, emission: 0 };
       if (id === 'A7') {
         emissions.push({ ...base, origin: event.origin, kind: 'ward', capacity: stats.shield, duration: stats.duration });
@@ -75,13 +81,14 @@ export class DungeonAuxSkills {
         if (id === 'A5') {
           emissions.push({ ...base, origin, kind: 'impact', damage: stats.damage,
             shape: { kind: 'disk', radius: stats.radius },
-            echo: stats.echo ? 'snapshot' : undefined, echoDamage: stats.echo ? stats.echoDamage : undefined });
+            echo: stats.echo ? 'snapshot' : undefined, echoDamage: stats.echo ? stats.echoDamage : undefined,
+            ...(combo && { combo }) });
         } else if (id === 'A6') {
           this.field = { cast, owner, origin, zone, damage: stats.damage, ...sourceSchedule(action.tick, stats),
-            radius: stats.radius, slow: stats.slow, bossSlow: stats.bossSlow };
+            radius: stats.radius, slow: stats.slow, bossSlow: stats.bossSlow, combo };
         } else if (id === 'A8' && stats.volley) {
           this.totem = { cast, owner, origin, zone, damage: stats.damage, ...sourceSchedule(action.tick, stats),
-            projectile: { ...stats.volley }, direction: null };
+            projectile: { ...stats.volley }, direction: null, combo };
         }
       }
     }
@@ -94,20 +101,21 @@ export class DungeonAuxSkills {
       const emission = ++field.emission;
       if (world.queries.canOccupy(field.origin, 0, field.zone)) {
         emissions.push({ kind: 'impact', cast: field.cast, emission, owner: field.owner, source: 'A6', side: 'player',
-          origin: field.origin, zone: field.zone, damage: field.damage, shape: { kind: 'disk', radius: field.radius } });
+          origin: field.origin, zone: field.zone, damage: field.damage, shape: { kind: 'disk', radius: field.radius },
+          ...(field.combo && { combo: field.combo }) });
       }
     }
     if (totem && due(totem, tick)) {
       totem.next += totem.interval;
       const emission = ++totem.emission;
-      const { cast, owner, origin, zone, damage, projectile } = totem;
+      const { cast, owner, origin, zone, damage, projectile, combo } = totem;
       const target = world.queries.canOccupy(origin, 0, zone)
         ? selectDungeonTarget({ ...world, player: origin, zone }, projectile.range) : null;
       if (target) {
         const direction = directionFrom(origin, target.point) ?? totem.direction ?? { x: 1, y: 0 };
         totem.direction = direction;
         emissions.push({ kind: 'volley', cast, emission, owner, source: 'A8', side: 'player', origin, zone, damage,
-          direction, projectile });
+          direction, projectile, ...(combo && { combo }) });
       }
     }
     if (field && tick + tickEpsilon >= field.expiresAt) this.field = null;

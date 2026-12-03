@@ -1,5 +1,5 @@
 import { DUNGEON_AUX, DUNGEON_MAIN } from '../config/dungeonActions.js';
-import { DUNGEON_BUILD, DUNGEON_EFFECTS, DUNGEON_REWARDS, DUNGEON_SUPPORT, type SkillId, type SupportId } from '../config/dungeonResolution.js';
+import { DUNGEON_BUILD, DUNGEON_EFFECTS, DUNGEON_REWARDS, DUNGEON_SUPPORT, LEGACY_INITIAL_SUPPORT_IDS, type SkillId, type SupportId } from '../config/dungeonResolution.js';
 import type { DungeonBuild, DungeonBuildContext } from './build.js';
 import { WorldRandom, streamSeed } from './random.js';
 import { supportsDungeonSkill } from './skillStats.js';
@@ -59,7 +59,7 @@ function validRewardRun({ schemaVersion, runId, rewardSeed, catalog }: DungeonRe
   return new Set(actives).size === actives.length && new Set(supports).size === supports.length &&
     actives.every(id => Object.hasOwn(DUNGEON_EFFECTS, id)) && supports.every(id => Object.hasOwn(DUNGEON_SUPPORT, id)) &&
     DUNGEON_REWARDS.initialActives.every(id => actives.includes(id)) &&
-    DUNGEON_REWARDS.initialSupports.every(id => supports.includes(id));
+    LEGACY_INITIAL_SUPPORT_IDS.every(id => supports.includes(id));
 }
 
 /** Called at run creation. On reload, restore the saved build instead. */

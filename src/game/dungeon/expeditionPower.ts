@@ -21,8 +21,20 @@ export type AdaptivePowerScale = Readonly<{
 const round2 = (value: number) => Math.round(value * 100) / 100;
 
 function computeCoverage(skillId: SkillId, stats: DungeonSkillStats): number {
+  const comboBonus =
+    (stats.combo.fractureScale > 0 ? 0.14 : 0) +
+    (stats.combo.shatterPct > 0 ? 0.12 : 0) +
+    (stats.combo.shockBonus > 0 ? 0.14 : 0);
   if (stats.volley !== null) {
-    return 1 + 0.12 * (stats.volley.count - 1) + 0.06 * stats.volley.pierce + 0.09 * stats.volley.hops;
+    return (
+      1 +
+      0.12 * (stats.volley.count - 1) +
+      0.06 * stats.volley.pierce +
+      0.09 * stats.volley.hops +
+      (stats.volley.forkDamage ? 0.14 : 0) +
+      (stats.volley.returnDamage ? 0.14 : 0) +
+      comboBonus
+    );
   }
   const baseEffect = DUNGEON_EFFECTS[skillId];
   let sizeRatio = 1;
@@ -31,7 +43,7 @@ function computeCoverage(skillId: SkillId, stats: DungeonSkillStats): number {
   } else if (baseEffect.beamWidth) {
     sizeRatio = stats.beamWidth / baseEffect.beamWidth;
   }
-  return 1 + 0.25 * (sizeRatio - 1);
+  return 1 + 0.25 * (sizeRatio - 1) + comboBonus;
 }
 
 /**

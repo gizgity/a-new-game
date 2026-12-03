@@ -130,6 +130,10 @@ const UNLOCK_NAME_KEYS: Record<UnlockItemId, TranslationKey> = {
   P3: 'p5UnlockP3Name',
   P5: 'p5UnlockP5Name',
   P6: 'p5UnlockP6Name',
+  P11: 'p5UnlockP11Name',
+  P12: 'p5UnlockP12Name',
+  P14: 'p5UnlockP14Name',
+  P15: 'p5UnlockP15Name',
 };
 
 const UNLOCK_DESC_KEYS: Record<UnlockItemId, TranslationKey> = {
@@ -142,6 +146,10 @@ const UNLOCK_DESC_KEYS: Record<UnlockItemId, TranslationKey> = {
   P3: 'p5UnlockP3Desc',
   P5: 'p5UnlockP5Desc',
   P6: 'p5UnlockP6Desc',
+  P11: 'p5UnlockP11Desc',
+  P12: 'p5UnlockP12Desc',
+  P14: 'p5UnlockP14Desc',
+  P15: 'p5UnlockP15Desc',
 };
 
 const ASCENSIONS: readonly AscensionLevel[] = [0, 1, 2, 3, 4];

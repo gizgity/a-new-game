@@ -130,12 +130,20 @@ function describe(stats: DungeonSkillStats | null) {
     ['p3Radius', stats.radius / D], ['p3Duration', stats.duration], ['p3Shield', stats.shield], ['p3Slow', stats.slow],
     ['p3Projectiles', stats.volley?.count ?? 0], ['p3Pierce', stats.volley?.pierce ?? 0],
     ['p3Hops', stats.volley?.hops ?? 0], ['p3Echo', stats.echoDamage],
+    ['p3Fork', stats.volley?.forkDamage ?? 0], ['p3Return', stats.volley?.returnDamage ?? 0],
+    ['p3Nova', stats.volley?.nova ? 1 : 0], ['p3Fracture', stats.combo.fractureScale],
+    ['p3Shatter', stats.combo.shatterPct], ['p3Shock', stats.combo.shockBonus],
+    ['p3Conduct', stats.combo.conductArcScale],
   ];
   return values;
 }
 
 function statValue(key: TranslationKey, value: number) {
-  if (key === 'p3Echo') return value ? Math.round(value * 100) + '%' : '–';
+  if (key === 'p3Nova') return value ? '360°' : '–';
+  if (key === 'p3Echo' || key === 'p3Fork' || key === 'p3Return' || key === 'p3Fracture' ||
+      key === 'p3Shatter' || key === 'p3Shock' || key === 'p3Conduct') {
+    return value ? (key === 'p3Shock' ? '+' : '') + Math.round(value * 100) + '%' : '–';
+  }
   const percent = key === 'p3Slow' || key === 'p3BossSlow';
   const number = new Intl.NumberFormat(document.documentElement.lang, {maximumFractionDigits: 2});
   const formatted = number.format(percent ? value * 100 : value);
