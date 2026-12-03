@@ -703,25 +703,34 @@ export class ThreeSkillVfx implements ThreeAdapterLayer {
         break;
       }
 
-      // --- CHAIN WARDEN (Ember / Steel / Ivory) ---
+      // --- CHAIN WARDEN (Molten Forge / Steel Chains / Volcanic Slam) ---
       case 'wardenSweep': {
         const ox = effect.origin.x * SCALE;
         const oz = effect.origin.y * SCALE;
+        const R = effect.radius * SCALE;
         const dir = Math.atan2(effect.direction.y, effect.direction.x);
-        const sweep = dir + (age * 1.4 - 0.6) * effect.halfAngle;
-        const s = (2 * effect.radius * SCALE) / 0.78;
-        this.put('crescent', ox, 0.24, oz, -sweep, s, s, COLOR.wardenOrange, 2.7 * fade);
-        this.put('crescent', ox, 0.25, oz, -sweep, s * 0.92, s * 0.92, COLOR.wardenCore, 1.4 * fade * fade);
-        // Steel chain links whipping along the arc
-        for (let l = 0; l < 5; l++) {
-          const a = sweep - l * 0.28;
-          const lx = ox + Math.cos(a) * effect.radius * 0.82 * SCALE;
-          const lz = oz + Math.sin(a) * effect.radius * 0.82 * SCALE;
-          this.putBill('diamond', lx, 0.4, lz, a, 16 * SCALE, 10 * SCALE, COLOR.wardenSteel, 2.2 * fade);
+        const sweep = dir + (age * 1.5 - 0.65) * effect.halfAngle;
+        const s = (2 * R) / 0.78;
+        // Triple-layered molten forge crescent arc (deep red -> blazing orange -> white-hot blade)
+        this.put('crescent', ox, 0.20, oz, -sweep + 0.12, s * 1.04, s * 1.04, COLOR.wardenEmber, 2.2 * fade);
+        this.put('crescent', ox, 0.28, oz, -sweep, s, s, COLOR.wardenOrange, 2.9 * fade);
+        this.put('crescent', ox, 0.34, oz, -sweep - 0.04, s * 0.90, s * 0.90, COLOR.wardenCore, 2.0 * fade * fade);
+        // 9 whipping 3D steel chain links + fiery trail along the arc
+        for (let l = 0; l < 9; l++) {
+          const a = sweep - l * 0.20;
+          const dist = R * (0.58 + 0.34 * (l % 2 === 0 ? 1 : 0.85));
+          const lx = ox + Math.cos(a) * dist;
+          const lz = oz + Math.sin(a) * dist;
+          const ly = 0.32 + Math.sin(l * 0.9 + age * 8) * 0.16;
+          this.putBill('diamond', lx, ly, lz, a, 18 * SCALE, 11 * SCALE, l % 2 === 0 ? COLOR.wardenSteel : COLOR.wardenOrange, 2.4 * fade);
+          if (l % 2 === 0) {
+            this.putBill('flame', lx, ly + 0.25, lz, 0.1 * Math.sin(this.clock * 24 + l), 22 * SCALE, 32 * SCALE, COLOR.wardenOrange, 1.8 * fade);
+          }
         }
         if (fresh) {
-          this.burst(effect.origin.x, effect.origin.y, 16, 160, COLOR.wardenOrange, 0.45, 5, 2.8, effect.direction.x, effect.direction.y, effect.halfAngle * 2);
-          this.feel?.hit(0.35);
+          this.burst(effect.origin.x, effect.origin.y, 22, 175, COLOR.wardenOrange, 0.52, 5.5, 3.0, effect.direction.x, effect.direction.y, effect.halfAngle * 2, -1.8);
+          this.burst(effect.origin.x, effect.origin.y, 12, 95, COLOR.wardenCore, 0.72, 4, 2.5, effect.direction.x, effect.direction.y, effect.halfAngle * 1.8, -3.2);
+          this.feel?.hit(0.42);
         }
         break;
       }
@@ -729,65 +738,121 @@ export class ThreeSkillVfx implements ThreeAdapterLayer {
         const ox = effect.origin.x * SCALE;
         const oz = effect.origin.y * SCALE;
         const R = effect.radius * SCALE;
-        this.put('crack', ox, 0.12, oz, 0.2, 2.1 * R, 2.1 * R, COLOR.wardenEmber, 2.4 * fade);
-        this.put('ring', ox, 0.18, oz, 0, 2.2 * R * (0.25 + 0.8 * age), 2.2 * R * (0.25 + 0.8 * age), COLOR.wardenOrange, 2.7 * fade);
-        this.putBill('flame', ox, R * 0.55, oz, 0, R * 1.1, R * 1.5, COLOR.wardenOrange, 2.3 * fade);
+        const ease = 1 - (1 - Math.min(1, age * 2.4)) ** 3;
+        const rise = Math.min(1, age * 2.0);
+        const flameFade = age < 0.10 ? age / 0.10 : Math.max(0, 1 - (age - 0.10) / 0.90);
+        // Deep crater cracks + ground glow + double 3D shockwave rings
+        this.put('crack', ox, 0.10, oz, 0.2, 2.25 * R * (0.45 + 0.55 * ease), 2.25 * R * (0.45 + 0.55 * ease), COLOR.wardenEmber, 2.5 * fade);
+        this.put('glow', ox, 0.15, oz, 0, 2.3 * R, 2.3 * R, COLOR.wardenOrange, 1.9 * fade * fade);
+        this.put('ring', ox, 0.18, oz, 0, 2.3 * R * (0.22 + 0.86 * ease), 2.3 * R * (0.22 + 0.86 * ease), COLOR.wardenOrange, 2.8 * fade);
+        this.put('ring', ox, 0.42 + 0.55 * age, oz, 0, 1.85 * R * (0.30 + 0.78 * ease), 1.85 * R * (0.30 + 0.78 * ease), COLOR.wardenCore, 2.0 * fade * fade);
+        // Central volcanic fire geyser + 8 radial erupting 3D flame plumes (A5-grade 3D volume!)
+        const pH = R * (1.35 + 1.55 * rise);
+        const pW = R * (0.85 + 0.30 * (1 - age));
+        this.putBill('flame', ox, pH * 0.44, oz, 0.06 * Math.sin(this.clock * 28), pW, pH, COLOR.wardenOrange, 2.7 * flameFade);
+        this.putBill('flame', ox, pH * 0.36, oz, -0.05 * Math.cos(this.clock * 32), pW * 0.54, pH * 0.76, COLOR.wardenCore, 3.0 * flameFade * flameFade);
+        for (let t = 0; t < 8; t++) {
+          const ang = (t / 8) * Math.PI * 2 + age * 0.65;
+          const dist = R * (0.32 + 0.52 * ease) * (t % 2 === 0 ? 1 : 0.72);
+          const th = R * (0.95 + 1.05 * rise);
+          this.putBill('flame', ox + Math.cos(ang) * dist, th * 0.40 + 0.12, oz + Math.sin(ang) * dist, Math.sin(this.clock * 24 + t) * 0.16, R * 0.46, th, t % 2 === 0 ? COLOR.wardenEmber : COLOR.wardenOrange, 2.4 * flameFade);
+        }
         if (fresh) {
-          this.burst(effect.origin.x, effect.origin.y, 24, 170, COLOR.wardenOrange, 0.55, 5.5, 3.0, 0, 0, Math.PI * 2, -2.0);
-          this.feel?.hit(0.5);
+          this.burst(effect.origin.x, effect.origin.y, 28, 185, COLOR.wardenOrange, 0.72, 6, 3.1, 0, 0, Math.PI * 2, -2.6);
+          this.burst(effect.origin.x, effect.origin.y, 18, 85, COLOR.wardenCore, 1.05, 4.8, 2.7, 0, 0, Math.PI * 2, -3.6);
+          this.feel?.hit(0.58);
         }
         break;
       }
       case 'wardenHookLaunch': {
-        this.put('ring', effect.origin.x * SCALE, 0.24, effect.origin.y * SCALE, 0, (16 + 34 * age) * 2 * SCALE, (16 + 34 * age) * 2 * SCALE, COLOR.wardenOrange, 2.2 * fade);
-        if (fresh) this.burst(effect.origin.x, effect.origin.y, 10, 140, COLOR.wardenCore, 0.3, 4, 2.6, effect.direction.x, effect.direction.y, 0.9);
+        const ox = effect.origin.x * SCALE;
+        const oz = effect.origin.y * SCALE;
+        const s = (18 + 42 * age) * 2 * SCALE;
+        this.put('ring', ox, 0.24, oz, 0, s, s, COLOR.wardenOrange, 2.5 * fade);
+        this.put('ring', ox, 0.34, oz, 0, s * 0.65, s * 0.65, COLOR.wardenCore, 2.2 * fade * fade);
+        this.putBill('spark', ox, 0.55, oz, age * 5, 42 * SCALE, 42 * SCALE, COLOR.wardenCore, 2.6 * fade);
+        if (fresh) this.burst(effect.origin.x, effect.origin.y, 14, 165, COLOR.wardenOrange, 0.38, 4.5, 2.8, effect.direction.x, effect.direction.y, 0.85, -1.5);
         break;
       }
       case 'wardenHookTrail': {
-        this.putSegment('beam', effect.from.x, effect.from.y, effect.to.x, effect.to.y, 0.28, 12, COLOR.wardenOrange, 2.0 * fade);
-        const steps = 6;
+        this.putSegment('beam', effect.from.x, effect.from.y, effect.to.x, effect.to.y, 0.28, 18, COLOR.wardenEmber, 1.9 * fade);
+        this.putSegment('beam', effect.from.x, effect.from.y, effect.to.x, effect.to.y, 0.30, 8, COLOR.wardenCore, 2.4 * fade);
+        const steps = 10;
         for (let k = 1; k < steps; k++) {
           const u = k / steps;
-          this.putBill('diamond', (effect.from.x + (effect.to.x - effect.from.x) * u) * SCALE, 0.35, (effect.from.y + (effect.to.y - effect.from.y) * u) * SCALE, u * 3, 14 * SCALE, 10 * SCALE, COLOR.wardenSteel, 2.0 * fade);
+          const x = (effect.from.x + (effect.to.x - effect.from.x) * u) * SCALE;
+          const z = (effect.from.y + (effect.to.y - effect.from.y) * u) * SCALE;
+          const y = 0.34 + Math.sin(u * Math.PI) * 0.18;
+          this.putBill('diamond', x, y, z, u * 4 + this.clock * 3, 16 * SCALE, 11 * SCALE, k % 2 === 0 ? COLOR.wardenSteel : COLOR.wardenOrange, 2.3 * fade);
         }
         break;
       }
       case 'wardenHookImpact': {
+        const ox = effect.point.x * SCALE;
+        const oz = effect.point.y * SCALE;
         const col = effect.hitPlayer ? COLOR.wardenOrange : COLOR.wardenSteel;
-        const s = (16 + 44 * age) * 2 * SCALE;
-        this.put('ring', effect.point.x * SCALE, 0.2, effect.point.y * SCALE, 0, s, s, col, 2.4 * fade);
+        const s = (18 + 52 * age) * 2 * SCALE;
+        this.put('ring', ox, 0.20, oz, 0, s, s, col, 2.6 * fade);
+        this.put('crack', ox, 0.12, oz, 0.5, s * 0.85, s * 0.85, COLOR.wardenEmber, 2.0 * fade);
+        this.putBill('flame', ox, 0.75 + 0.5 * age, oz, 0, 36 * SCALE, 62 * SCALE, col, 2.4 * fade);
+        this.putBill('spark', ox, 0.65, oz, age * 6, 48 * SCALE, 48 * SCALE, COLOR.wardenCore, 2.6 * fade * fade);
         if (fresh) {
-          this.burst(effect.point.x, effect.point.y, 14, 150, col, 0.4, 4.5, 2.8);
-          this.feel?.hit(0.38);
+          this.burst(effect.point.x, effect.point.y, 18, 165, col, 0.48, 5, 2.9, 0, 0, Math.PI * 2, -2.4);
+          this.feel?.hit(0.42);
         }
         break;
       }
 
-      // --- VOID ARCHER (Gold / Violet / Ivory) ---
+      // --- VOID ARCHER (Piercing Sky-Lances / Ethereal Violet-Gold Feathers / Gale) ---
       case 'archerNail': {
         const ox = effect.origin.x * SCALE;
         const oz = effect.origin.y * SCALE;
         const R = effect.radius * SCALE;
-        this.putBill('pillar', ox, 2.6, oz, 0, 1.0, 5.2, COLOR.archerGold, 2.5 * fade);
-        this.putBill('pillar', ox, 2.4, oz, 0, 0.4, 4.8, COLOR.archerIvory, 2.6 * fade * fade);
-        this.put('ring', ox, 0.16, oz, 0, 2 * R * (0.25 + 0.9 * age), 2 * R * (0.25 + 0.9 * age), COLOR.archerGold, 2.2 * fade);
+        const ease = 1 - (1 - Math.min(1, age * 2.5)) ** 3;
+        // 3-tier descending golden-violet sky-lance + expanding hex rune + orbiting feather sparks
+        this.putBill('pillar', ox, 3.1, oz, 0, 1.55 * (1 - 0.35 * age), 6.2, COLOR.archerViolet, 2.2 * fade);
+        this.putBill('pillar', ox, 2.9, oz, 0, 0.95 * (1 - 0.25 * age), 5.8, COLOR.archerGold, 2.8 * fade);
+        this.putBill('pillar', ox, 2.7, oz, 0, 0.38, 5.4, COLOR.archerIvory, 3.0 * fade * fade);
+        this.put('hex', ox, 0.14, oz, age * 1.4, 2.1 * R * (0.3 + 0.75 * ease), 2.1 * R * (0.3 + 0.75 * ease), COLOR.archerGold, 2.5 * fade);
+        this.put('ring', ox, 0.22 + 0.45 * age, oz, 0, 2.0 * R * (0.25 + 0.9 * ease), 2.0 * R * (0.25 + 0.9 * ease), COLOR.archerViolet, 2.1 * fade);
+        for (let f = 0; f < 4; f++) {
+          const a = (f / 4) * Math.PI * 2 + age * 3.5;
+          const dist = R * (0.4 + 0.65 * ease);
+          this.putBill('diamond', ox + Math.cos(a) * dist, 0.55 + age * 1.5, oz + Math.sin(a) * dist, a, 16 * SCALE, 24 * SCALE, COLOR.archerIvory, 2.4 * fade);
+        }
         if (fresh) {
-          this.burst(effect.origin.x, effect.origin.y, 12, 130, COLOR.archerGold, 0.45, 4, 2.8);
-          this.feel?.hit(0.28);
+          this.burst(effect.origin.x, effect.origin.y, 18, 150, COLOR.archerGold, 0.55, 4.5, 2.9, 0, 0, Math.PI * 2, -2.6);
+          this.burst(effect.origin.x, effect.origin.y, 10, 95, COLOR.archerViolet, 0.72, 4, 2.5, 0, 0, Math.PI * 2, -3.2);
+          this.feel?.hit(0.34);
         }
         break;
       }
       case 'archerLungeStreak': {
-        this.putSegment('beam', effect.from.x, effect.from.y, effect.to.x, effect.to.y, 0.26, 22, COLOR.archerGold, 2.2 * fade);
-        this.putSegment('beam', effect.from.x, effect.from.y, effect.to.x, effect.to.y, 0.27, 8, COLOR.archerIvory, 2.4 * fade);
+        this.putSegment('beam', effect.from.x, effect.from.y, effect.to.x, effect.to.y, 0.24, 34, COLOR.archerViolet, 1.9 * fade);
+        this.putSegment('beam', effect.from.x, effect.from.y, effect.to.x, effect.to.y, 0.28, 18, COLOR.archerGold, 2.6 * fade);
+        this.putSegment('beam', effect.from.x, effect.from.y, effect.to.x, effect.to.y, 0.31, 7, COLOR.archerIvory, 2.9 * fade);
+        for (let k = 1; k <= 5; k++) {
+          const u = k / 6;
+          const x = (effect.from.x + (effect.to.x - effect.from.x) * u) * SCALE;
+          const z = (effect.from.y + (effect.to.y - effect.from.y) * u) * SCALE;
+          this.putBill('diamond', x, 0.45 + Math.sin(u * Math.PI) * 0.4, z, u * 4, 18 * SCALE, 26 * SCALE, COLOR.archerGold, 2.2 * fade);
+        }
         break;
       }
       case 'archerSnagBurst': {
-        const s = (24 + 54 * age) * 2 * SCALE;
-        this.put('hex', effect.point.x * SCALE, 0.18, effect.point.y * SCALE, age * 1.4, s, s, COLOR.archerGold, 2.5 * fade);
+        const ox = effect.point.x * SCALE;
+        const oz = effect.point.y * SCALE;
+        const R = (28 + 64 * age) * SCALE;
+        this.put('hex', ox, 0.16, oz, age * 1.8, 2 * R, 2 * R, COLOR.archerGold, 2.7 * fade);
+        this.put('hex', ox, 0.24 + 0.4 * age, oz, -age * 2.2, 1.65 * R, 1.65 * R, COLOR.archerViolet, 2.2 * fade);
+        this.putBill('pillar', ox, 2.2, oz, 0, 1.1 * fade, 4.4, COLOR.archerGold, 2.5 * fade);
+        for (let k = 0; k < 6; k++) {
+          const a = (k / 6) * Math.PI * 2 + age * 1.4;
+          this.putBill('flame', ox + Math.cos(a) * R * 0.7, 0.65 + 0.55 * age, oz + Math.sin(a) * R * 0.7, 0, 26 * SCALE, 48 * SCALE, k % 2 === 0 ? COLOR.archerGold : COLOR.archerViolet, 2.3 * fade);
+        }
         if (fresh) {
-          this.burst(effect.point.x, effect.point.y, 16, 150, COLOR.archerGold, 0.48, 5, 2.8);
-          this.feel?.hit(0.4);
+          this.burst(effect.point.x, effect.point.y, 22, 165, COLOR.archerGold, 0.58, 5, 3.0, 0, 0, Math.PI * 2, -2.8);
+          this.feel?.hit(0.46);
         }
         break;
       }
@@ -795,176 +860,367 @@ export class ThreeSkillVfx implements ThreeAdapterLayer {
         const dir = Math.atan2(effect.direction.y, effect.direction.x);
         const cx = (effect.origin.x + Math.cos(dir) * effect.radius * 0.55) * SCALE;
         const cz = (effect.origin.y + Math.sin(dir) * effect.radius * 0.55) * SCALE;
-        const s = effect.radius * 1.6 * SCALE;
-        this.put('claw', cx, 0.25, cz, -dir, s, s, COLOR.archerGold, 2.5 * fade);
-        this.put('claw', cx, 0.26, cz, -dir, s * 0.85, s * 0.85, COLOR.archerViolet, 1.6 * fade);
+        const s = effect.radius * 1.75 * SCALE;
+        // 3 stacked 3D claw arcs rising in elevation + feather glint
+        this.put('claw', cx, 0.20, cz, -dir + 0.08, s * 1.08, s * 1.08, COLOR.archerViolet, 2.2 * fade);
+        this.put('claw', cx, 0.36, cz, -dir, s, s, COLOR.archerGold, 2.8 * fade);
+        this.put('claw', cx, 0.52, cz, -dir - 0.06, s * 0.82, s * 0.82, COLOR.archerIvory, 2.0 * fade * fade);
+        if (fresh) {
+          this.burst(effect.origin.x + Math.cos(dir) * effect.radius * 0.5, effect.origin.y + Math.sin(dir) * effect.radius * 0.5, 16, 155, COLOR.archerGold, 0.45, 4.5, 2.8, effect.direction.x, effect.direction.y, 1.6, -2.0);
+          this.feel?.hit(0.32);
+        }
         break;
       }
       case 'archerGust': {
-        this.putSegment('beam', effect.from.x, effect.from.y, effect.to.x, effect.to.y, 0.22, 24, COLOR.archerViolet, 1.6 * fade);
-        this.put('swirl', effect.to.x * SCALE, 0.25, effect.to.y * SCALE, -this.clock * 4, 48 * SCALE, 48 * SCALE, COLOR.archerGold, 1.5 * fade);
+        const tx = effect.to.x * SCALE;
+        const tz = effect.to.y * SCALE;
+        this.putSegment('beam', effect.from.x, effect.from.y, effect.to.x, effect.to.y, 0.24, 28, COLOR.archerViolet, 1.9 * fade);
+        // 3-tier 3D rising wind vortex (mini A6 in violet-gold!)
+        for (let k = 0; k < 3; k++) {
+          const y = 0.25 + k * 0.45 + age * 0.5;
+          const sz = (36 + k * 14) * SCALE;
+          this.put('swirl', tx, y, tz, (k % 2 === 0 ? -1 : 1) * this.clock * 5.2 + k, sz, sz, k === 1 ? COLOR.archerGold : COLOR.archerViolet, 2.0 * fade);
+        }
         break;
       }
       case 'archerVolleyFlash': {
-        this.putBill('spark', effect.origin.x * SCALE, 0.5, effect.origin.y * SCALE, age * 4, 34 * SCALE, 34 * SCALE, COLOR.archerIvory, 2.4 * fade);
+        const ox = effect.origin.x * SCALE;
+        const oz = effect.origin.y * SCALE;
+        this.putBill('spark', ox, 0.55, oz, age * 4, 42 * SCALE, 42 * SCALE, COLOR.archerIvory, 2.7 * fade);
+        this.put('hex', ox, 0.28, oz, age * 2, 48 * SCALE, 48 * SCALE, COLOR.archerGold, 2.0 * fade);
         break;
       }
       case 'archerVolleyImpact': {
+        const ox = effect.point.x * SCALE;
+        const oz = effect.point.y * SCALE;
         const col = effect.hitPlayer ? COLOR.archerGold : COLOR.archerViolet;
-        this.putBill('spark', effect.point.x * SCALE, 0.45, effect.point.y * SCALE, age * 5, 24 * SCALE, 24 * SCALE, col, 2.2 * fade);
-        if (fresh) this.burst(effect.point.x, effect.point.y, 7, 120, col, 0.3, 3.5, 2.5);
+        this.putBill('spark', ox, 0.48, oz, age * 5, 30 * SCALE, 30 * SCALE, COLOR.archerIvory, 2.5 * fade);
+        this.put('ring', ox, 0.18, oz, 0, (14 + 26 * age) * 2 * SCALE, (14 + 26 * age) * 2 * SCALE, col, 2.1 * fade);
+        if (fresh) this.burst(effect.point.x, effect.point.y, 9, 130, col, 0.35, 3.8, 2.6, 0, 0, Math.PI * 2, -1.8);
         break;
       }
       case 'archerCordSnap': {
-        const end = along(effect.origin, unitVector(effect.direction), effect.length);
-        this.putSegment('beam', effect.origin.x, effect.origin.y, end.x, end.y, 0.26, effect.width * 0.9, COLOR.archerGold, 2.7 * fade);
-        this.putSegment('beam', effect.origin.x, effect.origin.y, end.x, end.y, 0.27, effect.width * 0.32, COLOR.archerIvory, 2.8 * fade);
+        const dir = unitVector(effect.direction);
+        const end = along(effect.origin, dir, effect.length);
+        const drawCord = (fx: number, fy: number, tx: number, ty: number, w: number) => {
+          this.putSegment('beam', fx, fy, tx, ty, 0.24, w * 1.25, COLOR.archerViolet, 2.1 * fade);
+          this.putSegment('beam', fx, fy, tx, ty, 0.28, w * 0.85, COLOR.archerGold, 2.9 * fade);
+          this.putSegment('beam', fx, fy, tx, ty, 0.31, w * 0.30, COLOR.archerIvory, 3.0 * fade);
+          for (let n = 1; n <= 5; n++) {
+            const u = n / 6;
+            const nx = (fx + (tx - fx) * u) * SCALE;
+            const nz = (fy + (ty - fy) * u) * SCALE;
+            this.putBill('diamond', nx, 0.42 + Math.sin(u * Math.PI) * 0.35, nz, age * 6 + n, 18 * SCALE, 26 * SCALE, COLOR.archerIvory, 2.4 * fade);
+          }
+        };
+        drawCord(effect.origin.x, effect.origin.y, end.x, end.y, effect.width);
         if (effect.extra) {
-          this.putSegment('beam', effect.extra.from.x, effect.extra.from.y, effect.extra.to.x, effect.extra.to.y, 0.26, effect.extra.width * 0.9, COLOR.archerGold, 2.7 * fade);
+          drawCord(effect.extra.from.x, effect.extra.from.y, effect.extra.to.x, effect.extra.to.y, effect.extra.width);
         }
-        if (fresh) this.feel?.hit(0.36);
+        if (fresh) {
+          this.burst(end.x, end.y, 14, 150, COLOR.archerGold, 0.45, 4.5, 2.9, 0, 0, Math.PI * 2, -2.2);
+          this.feel?.hit(0.42);
+        }
         break;
       }
 
-      // --- SEAL BINDER (Crimson / Amber / Ivory — Square Seals + Pillars + Cracks) ---
+      // --- SEAL BINDER (Crimson-Amber Occult Monolith / Rotating Seal Pillars / Cross Fissure) ---
       case 'binderSeal': {
         const ox = effect.origin.x * SCALE;
         const oz = effect.origin.y * SCALE;
         const R = effect.radius * SCALE;
-        this.putBill('pillar', ox, 2.4, oz, 0, 1.1, 4.8, COLOR.binderCrimson, 2.5 * fade);
-        this.put('square', ox, 0.16, oz, age * 1.4, 2 * R * (0.45 + 0.55 * age), 2 * R * (0.45 + 0.55 * age), COLOR.binderCrimson, 2.4 * fade);
-        if (fresh) this.burst(effect.origin.x, effect.origin.y, 12, 120, COLOR.binderAmber, 0.42, 4, 2.6, 0, 0, Math.PI * 2, -2.0);
+        const ease = 1 - (1 - Math.min(1, age * 2.4)) ** 3;
+        // Counter-rotating double square seal runes + 3-tier crimson-amber obelisk + rising keystone crystal
+        this.put('square', ox, 0.14, oz, age * 1.6, 2.1 * R * (0.4 + 0.65 * ease), 2.1 * R * (0.4 + 0.65 * ease), COLOR.binderCrimson, 2.5 * fade);
+        this.put('square', ox, 0.19, oz, -age * 2.2, 1.55 * R * (0.5 + 0.5 * ease), 1.55 * R * (0.5 + 0.5 * ease), COLOR.binderAmber, 2.2 * fade);
+        this.putBill('pillar', ox, 2.7, oz, 0, 1.45 * (1 - 0.25 * age), 5.4, COLOR.binderCrimson, 2.6 * fade);
+        this.putBill('pillar', ox, 2.5, oz, 0, 0.55, 5.0, COLOR.binderAmber, 2.8 * fade * fade);
+        this.putBill('diamond', ox, 1.1 + 1.8 * ease, oz, age * 4, 24 * SCALE, 32 * SCALE, COLOR.binderIvory, 2.6 * fade);
+        if (fresh) {
+          this.burst(effect.origin.x, effect.origin.y, 16, 135, COLOR.binderAmber, 0.52, 4.5, 2.8, 0, 0, Math.PI * 2, -2.5);
+          this.feel?.hit(0.28);
+        }
         break;
       }
       case 'binderDescendSlam': {
         const ox = effect.origin.x * SCALE;
         const oz = effect.origin.y * SCALE;
         const R = effect.radius * SCALE;
-        this.putBill('pillar', ox, 2.8, oz, 0, 1.5, 5.6, COLOR.binderCrimson, 2.7 * fade);
-        this.put('crack', ox, 0.12, oz, 0.3, 2.2 * R, 2.2 * R, COLOR.binderCrimson, 2.6 * fade);
-        this.put('square', ox, 0.18, oz, age, 2.1 * R * (0.25 + 0.85 * age), 2.1 * R * (0.25 + 0.85 * age), COLOR.binderAmber, 2.5 * fade);
+        const ease = 1 - (1 - Math.min(1, age * 2.3)) ** 3;
+        const rise = Math.min(1, age * 2.0);
+        const flameFade = age < 0.10 ? age / 0.10 : Math.max(0, 1 - (age - 0.10) / 0.90);
+        // Deep crimson crater + 3 staggered rising square shockwaves + 8 radial crimson flame/crystal plumes!
+        this.put('crack', ox, 0.10, oz, 0.3, 2.35 * R * (0.45 + 0.55 * ease), 2.35 * R * (0.45 + 0.55 * ease), COLOR.binderCrimson, 2.7 * fade);
+        this.put('glow', ox, 0.14, oz, 0, 2.3 * R, 2.3 * R, COLOR.binderCrimson, 1.9 * fade * fade);
+        for (let sq = 0; sq < 3; sq++) {
+          const y = 0.16 + sq * 0.26 + age * 0.45;
+          const sc = (2.15 - sq * 0.28) * R * (0.25 + 0.85 * ease);
+          this.put('square', ox, y, oz, (sq % 2 === 0 ? 1 : -1) * age * 1.4 + sq * 0.4, sc, sc, sq === 1 ? COLOR.binderAmber : COLOR.binderCrimson, (2.6 - sq * 0.35) * fade);
+        }
+        this.putBill('pillar', ox, 3.2, oz, 0, 1.8 * (1 - 0.2 * age), 6.4, COLOR.binderCrimson, 2.8 * flameFade);
+        this.putBill('pillar', ox, 2.9, oz, 0, 0.72, 5.8, COLOR.binderIvory, 2.9 * flameFade * flameFade);
+        for (let k = 0; k < 8; k++) {
+          const a = (k / 8) * Math.PI * 2 + age * 0.7;
+          const dist = R * (0.34 + 0.54 * ease);
+          const th = R * (0.9 + 1.1 * rise);
+          this.putBill('flame', ox + Math.cos(a) * dist, th * 0.42 + 0.12, oz + Math.sin(a) * dist, Math.sin(this.clock * 22 + k) * 0.14, R * 0.42, th, k % 2 === 0 ? COLOR.binderCrimson : COLOR.binderAmber, 2.4 * flameFade);
+          if (k % 2 === 0) {
+            this.putBill('diamond', ox + Math.cos(a) * dist * 1.08, 0.5 + 1.9 * ease, oz + Math.sin(a) * dist * 1.08, a, 18 * SCALE, 26 * SCALE, COLOR.binderIvory, 2.3 * fade);
+          }
+        }
         if (fresh) {
-          this.burst(effect.origin.x, effect.origin.y, 26, 175, COLOR.binderCrimson, 0.6, 5.5, 3.0, 0, 0, Math.PI * 2, -2.4);
-          this.feel?.hit(0.55);
+          this.burst(effect.origin.x, effect.origin.y, 30, 185, COLOR.binderCrimson, 0.72, 6, 3.1, 0, 0, Math.PI * 2, -2.6);
+          this.burst(effect.origin.x, effect.origin.y, 16, 95, COLOR.binderAmber, 0.95, 4.8, 2.8, 0, 0, Math.PI * 2, -3.5);
+          this.feel?.hit(0.6);
         }
         break;
       }
       case 'binderStuckBurst': {
-        const s = (20 + 44 * age) * 2 * SCALE;
-        this.put('crack', effect.point.x * SCALE, 0.14, effect.point.y * SCALE, 0.4, s, s, COLOR.binderAmber, 2.2 * fade);
-        this.put('hex', effect.point.x * SCALE, 0.18, effect.point.y * SCALE, age, s * 0.85, s * 0.85, COLOR.binderIvory, 2.0 * fade);
+        const ox = effect.point.x * SCALE;
+        const oz = effect.point.y * SCALE;
+        const s = (24 + 54 * age) * 2 * SCALE;
+        this.put('crack', ox, 0.12, oz, 0.4, s, s, COLOR.binderAmber, 2.4 * fade);
+        this.put('square', ox, 0.20, oz, age * 1.5, s * 0.9, s * 0.9, COLOR.binderCrimson, 2.3 * fade);
+        this.put('hex', ox, 0.28 + 0.3 * age, oz, -age * 1.6, s * 0.75, s * 0.75, COLOR.binderIvory, 2.0 * fade);
+        if (fresh) this.burst(effect.point.x, effect.point.y, 16, 145, COLOR.binderAmber, 0.5, 4.5, 2.7, 0, 0, Math.PI * 2, -2.2);
         break;
       }
       case 'binderRing': {
-        const r = (effect.inner + (effect.outer - effect.inner) * 0.5) * 2 * SCALE;
-        this.put('ring', effect.origin.x * SCALE, 0.18, effect.origin.y * SCALE, 0, r / 0.86, r / 0.86, COLOR.binderCrimson, 2.6 * fade);
-        this.put('square', effect.origin.x * SCALE, 0.16, effect.origin.y * SCALE, age * 0.9, r, r, COLOR.binderAmber, 1.9 * fade);
-        if (fresh) this.feel?.hit(0.36);
+        const ox = effect.origin.x * SCALE;
+        const oz = effect.origin.y * SCALE;
+        const midR = (effect.inner + effect.outer) * 0.5 * SCALE;
+        const d = midR * 2;
+        this.put('ring', ox, 0.18, oz, 0, d / 0.86, d / 0.86, COLOR.binderCrimson, 2.7 * fade);
+        this.put('square', ox, 0.20, oz, age * 1.1, d, d, COLOR.binderAmber, 2.2 * fade);
+        // 12 radial crimson-amber seal pillars erupting along the ring perimeter!
+        for (let k = 0; k < 12; k++) {
+          const a = (k / 12) * Math.PI * 2 + age * 0.4;
+          const px = ox + Math.cos(a) * midR;
+          const pz = oz + Math.sin(a) * midR;
+          this.putBill('pillar', px, 1.55 + 0.45 * age, pz, 0, 0.75, 3.2, k % 2 === 0 ? COLOR.binderCrimson : COLOR.binderAmber, 2.3 * fade);
+        }
+        if (fresh) {
+          this.burst(effect.origin.x, effect.origin.y, 20, 160, COLOR.binderCrimson, 0.52, 5, 2.9, 0, 0, Math.PI * 2, -2.4);
+          this.feel?.hit(0.42);
+        }
         break;
       }
       case 'binderRingCore': {
-        const s = 2 * effect.radius * (0.25 + 0.8 * age) * SCALE;
-        this.put('square', effect.origin.x * SCALE, 0.18, effect.origin.y * SCALE, -age * 1.2, s, s, COLOR.binderCrimson, 2.7 * fade);
-        if (fresh) this.burst(effect.origin.x, effect.origin.y, 16, 150, COLOR.binderAmber, 0.48, 5, 2.8);
+        const ox = effect.origin.x * SCALE;
+        const oz = effect.origin.y * SCALE;
+        const R = effect.radius * SCALE;
+        const s = 2 * R * (0.25 + 0.85 * age);
+        this.put('square', ox, 0.18, oz, -age * 1.5, s, s, COLOR.binderCrimson, 2.8 * fade);
+        this.put('square', ox, 0.24, oz, age * 1.8, s * 0.72, s * 0.72, COLOR.binderAmber, 2.4 * fade);
+        this.putBill('pillar', ox, 2.8, oz, 0, 1.5 * (1 - 0.2 * age), 5.6, COLOR.binderCrimson, 2.7 * fade);
+        this.putBill('pillar', ox, 2.6, oz, 0, 0.65, 5.2, COLOR.binderIvory, 2.8 * fade * fade);
+        if (fresh) {
+          this.burst(effect.origin.x, effect.origin.y, 22, 165, COLOR.binderAmber, 0.56, 5.2, 3.0, 0, 0, Math.PI * 2, -2.8);
+          this.feel?.hit(0.45);
+        }
         break;
       }
       case 'binderCross': {
         const dir = unitVector(effect.direction);
         const perp = { x: -dir.y, y: dir.x };
         const half = effect.length * 0.5;
-        this.putSegment('beam', effect.origin.x - dir.x * half, effect.origin.y - dir.y * half, effect.origin.x + dir.x * half, effect.origin.y + dir.y * half, 0.22, effect.width, COLOR.binderCrimson, 2.6 * fade);
-        this.putSegment('beam', effect.origin.x - perp.x * half, effect.origin.y - perp.y * half, effect.origin.x + perp.x * half, effect.origin.y + perp.y * half, 0.22, effect.width, COLOR.binderCrimson, 2.6 * fade);
-        this.putSegment('beam', effect.origin.x - dir.x * half, effect.origin.y - dir.y * half, effect.origin.x + dir.x * half, effect.origin.y + dir.y * half, 0.23, effect.width * 0.3, COLOR.binderIvory, 2.6 * fade);
-        this.putSegment('beam', effect.origin.x - perp.x * half, effect.origin.y - perp.y * half, effect.origin.x + perp.x * half, effect.origin.y + perp.y * half, 0.23, effect.width * 0.3, COLOR.binderIvory, 2.6 * fade);
-        if (fresh) this.feel?.hit(0.4);
+        // Triple-layered beams along both arms + 8 erupting vertical crimson flame-pillars!
+        for (const axis of [dir, perp]) {
+          const fx = effect.origin.x - axis.x * half;
+          const fy = effect.origin.y - axis.y * half;
+          const tx = effect.origin.x + axis.x * half;
+          const ty = effect.origin.y + axis.y * half;
+          this.putSegment('beam', fx, fy, tx, ty, 0.20, effect.width * 1.3, COLOR.binderCrimson, 2.2 * fade);
+          this.putSegment('beam', fx, fy, tx, ty, 0.25, effect.width * 0.85, COLOR.binderAmber, 2.8 * fade);
+          this.putSegment('beam', fx, fy, tx, ty, 0.28, effect.width * 0.30, COLOR.binderIvory, 2.9 * fade);
+          for (const sign of [-1, 1]) {
+            for (const frac of [0.42, 0.82]) {
+              const px = (effect.origin.x + axis.x * half * frac * sign) * SCALE;
+              const pz = (effect.origin.y + axis.y * half * frac * sign) * SCALE;
+              this.putBill('flame', px, 0.85 + 0.5 * age, pz, 0, 30 * SCALE, 58 * SCALE, COLOR.binderCrimson, 2.4 * fade);
+            }
+          }
+        }
+        this.putBill('diamond', effect.origin.x * SCALE, 0.85, effect.origin.y * SCALE, age * 4, 34 * SCALE, 44 * SCALE, COLOR.binderIvory, 2.8 * fade);
+        if (fresh) {
+          this.burst(effect.origin.x, effect.origin.y, 18, 165, COLOR.binderCrimson, 0.5, 5, 2.9, 0, 0, Math.PI * 2, -2.5);
+          this.feel?.hit(0.45);
+        }
         break;
       }
       case 'binderBurst': {
         const ox = effect.origin.x * SCALE;
         const oz = effect.origin.y * SCALE;
         const R = effect.radius * SCALE;
-        this.putBill('pillar', ox, 2.5, oz, 0, 1.2, 5.0, COLOR.binderCrimson, 2.6 * fade);
-        this.put('square', ox, 0.16, oz, age * 1.6, 2 * R, 2 * R, COLOR.binderAmber, 2.3 * fade);
-        for (let k = 0; k < 6; k++) {
-          const a = (k / 6) * Math.PI * 2 + age * 1.5;
-          this.putBill('diamond', ox + Math.cos(a) * R * age, 0.5 + age * 1.2, oz + Math.sin(a) * R * age, a, 16 * SCALE, 16 * SCALE, COLOR.binderIvory, 2.2 * fade);
+        this.putBill('pillar', ox, 2.8, oz, 0, 1.45, 5.6, COLOR.binderCrimson, 2.7 * fade);
+        this.putBill('pillar', ox, 2.6, oz, 0, 0.55, 5.2, COLOR.binderIvory, 2.8 * fade * fade);
+        this.put('square', ox, 0.16, oz, age * 1.8, 2.1 * R, 2.1 * R, COLOR.binderAmber, 2.4 * fade);
+        this.put('square', ox, 0.22, oz, -age * 1.4, 1.55 * R, 1.55 * R, COLOR.binderCrimson, 2.1 * fade);
+        for (let k = 0; k < 8; k++) {
+          const a = (k / 8) * Math.PI * 2 + age * 2.2;
+          const dist = R * (0.35 + 0.85 * age);
+          this.putBill('diamond', ox + Math.cos(a) * dist, 0.55 + age * 1.8, oz + Math.sin(a) * dist, a, 18 * SCALE, 24 * SCALE, k % 2 === 0 ? COLOR.binderIvory : COLOR.binderAmber, 2.4 * fade);
         }
-        if (fresh) this.burst(effect.origin.x, effect.origin.y, 14, 140, COLOR.binderCrimson, 0.45, 4.5, 2.8);
+        if (fresh) {
+          this.burst(effect.origin.x, effect.origin.y, 20, 155, COLOR.binderCrimson, 0.55, 5, 2.9, 0, 0, Math.PI * 2, -2.6);
+          this.feel?.hit(0.38);
+        }
         break;
       }
 
-      // --- ABYSS REGENT (Violet / Indigo / Gold / Core) ---
+      // --- ABYSS REGENT (Royal Void-Violet Cataclysm / Cosmic Pillars / Phase-2 Nova) ---
       case 'regentBlinkArrive': {
-        this.putSegment('beam', effect.from.x, effect.from.y, effect.to.x, effect.to.y, 0.26, 24, COLOR.regentViolet, 2.2 * fade);
-        this.put('octa', effect.from.x * SCALE, 0.16, effect.from.y * SCALE, age * 2, 76 * SCALE, 76 * SCALE, COLOR.regentIndigo, 1.9 * fade);
-        this.put('octa', effect.to.x * SCALE, 0.18, effect.to.y * SCALE, -age * 2, 86 * SCALE, 86 * SCALE, COLOR.regentGold, 2.4 * fade);
-        if (fresh) this.burst(effect.to.x, effect.to.y, 14, 140, COLOR.regentViolet, 0.4, 4.5, 2.7);
+        const fx = effect.from.x * SCALE;
+        const fz = effect.from.y * SCALE;
+        const tx = effect.to.x * SCALE;
+        const tz = effect.to.y * SCALE;
+        // Dimensional rift pillars at BOTH departure & arrival + connecting void tear beam
+        this.putSegment('beam', effect.from.x, effect.from.y, effect.to.x, effect.to.y, 0.26, 30, COLOR.regentViolet, 2.2 * fade);
+        this.putSegment('beam', effect.from.x, effect.from.y, effect.to.x, effect.to.y, 0.29, 10, COLOR.regentCore, 2.6 * fade);
+        this.putBill('pillar', fx, 2.2, fz, 0, 1.1 * fade, 4.4, COLOR.regentIndigo, 2.2 * fade);
+        this.putBill('pillar', tx, 2.8, tz, 0, 1.45 * fade, 5.6, COLOR.regentViolet, 2.7 * fade);
+        this.putBill('pillar', tx, 2.6, tz, 0, 0.52 * fade, 5.2, COLOR.regentGold, 2.8 * fade * fade);
+        this.put('octa', fx, 0.16, fz, age * 2.4, 82 * SCALE, 82 * SCALE, COLOR.regentIndigo, 2.0 * fade);
+        this.put('octa', tx, 0.18, tz, -age * 2.4, 96 * SCALE, 96 * SCALE, COLOR.regentGold, 2.6 * fade);
+        this.put('swirl', tx, 0.45 + 0.5 * age, tz, this.clock * 6, 78 * SCALE, 78 * SCALE, COLOR.regentViolet, 2.2 * fade);
+        if (fresh) {
+          this.burst(effect.to.x, effect.to.y, 20, 155, COLOR.regentViolet, 0.5, 4.8, 2.9, 0, 0, Math.PI * 2, -2.5);
+          this.burst(effect.to.x, effect.to.y, 10, 90, COLOR.regentGold, 0.65, 4, 2.6, 0, 0, Math.PI * 2, -3.2);
+        }
         break;
       }
       case 'regentPierceBeam':
       case 'regentPierceAftershock': {
         const isAfter = effect.kind === 'regentPierceAftershock';
-        const end = along(effect.origin, unitVector(effect.direction), effect.length);
-        this.putSegment('beam', effect.origin.x, effect.origin.y, end.x, end.y, 0.24, effect.width * (isAfter ? 1.15 : 0.9), isAfter ? COLOR.regentGold : COLOR.regentViolet, 2.7 * fade);
-        this.putSegment('beam', effect.origin.x, effect.origin.y, end.x, end.y, 0.25, effect.width * 0.35, COLOR.regentCore, 2.8 * fade);
-        if (fresh) this.feel?.hit(isAfter ? 0.42 : 0.32);
+        const dir = unitVector(effect.direction);
+        const end = along(effect.origin, dir, effect.length);
+        const mainCol = isAfter ? COLOR.regentGold : COLOR.regentViolet;
+        // Triple-layered cosmic void lance + 6 erupting vertical plumes marching down the lane!
+        this.putSegment('beam', effect.origin.x, effect.origin.y, end.x, end.y, 0.22, effect.width * (isAfter ? 1.45 : 1.25), COLOR.regentIndigo, 2.1 * fade);
+        this.putSegment('beam', effect.origin.x, effect.origin.y, end.x, end.y, 0.26, effect.width * (isAfter ? 1.05 : 0.85), mainCol, 2.9 * fade);
+        this.putSegment('beam', effect.origin.x, effect.origin.y, end.x, end.y, 0.30, effect.width * 0.34, COLOR.regentCore, 3.0 * fade);
+        for (let k = 1; k <= 6; k++) {
+          const u = k / 7;
+          const px = (effect.origin.x + (end.x - effect.origin.x) * u) * SCALE;
+          const pz = (effect.origin.y + (end.y - effect.origin.y) * u) * SCALE;
+          this.putBill('flame', px, 0.78 + 0.55 * age, pz, Math.sin(this.clock * 26 + k) * 0.14, 28 * SCALE, 56 * SCALE, k % 2 === 0 ? mainCol : COLOR.regentCore, 2.4 * fade);
+        }
+        if (fresh) {
+          this.burst(end.x, end.y, 14, 150, mainCol, 0.45, 4.5, 2.8, 0, 0, Math.PI * 2, -2.2);
+          this.feel?.hit(isAfter ? 0.46 : 0.36);
+        }
         break;
       }
       case 'regentFanCast': {
-        this.putBill('spark', effect.origin.x * SCALE, 0.55, effect.origin.y * SCALE, age * 4, 44 * SCALE, 44 * SCALE, COLOR.regentGold, 2.5 * fade);
+        const ox = effect.origin.x * SCALE;
+        const oz = effect.origin.y * SCALE;
+        this.putBill('spark', ox, 0.60, oz, age * 5, 52 * SCALE, 52 * SCALE, COLOR.regentGold, 2.7 * fade);
+        this.put('octa', ox, 0.25, oz, -age * 2.5, 64 * SCALE, 64 * SCALE, COLOR.regentViolet, 2.2 * fade);
         break;
       }
       case 'regentSealsPillar': {
         const ox = effect.origin.x * SCALE;
         const oz = effect.origin.y * SCALE;
         const R = effect.radius * SCALE;
-        this.putBill('pillar', ox, 2.8, oz, 0, 1.3, 5.6, COLOR.regentViolet, 2.6 * fade);
-        this.put('octa', ox, 0.16, oz, age * 1.3, 2 * R * (0.35 + 0.7 * age), 2 * R * (0.35 + 0.7 * age), COLOR.regentGold, 2.4 * fade);
-        if (fresh) this.burst(effect.origin.x, effect.origin.y, 14, 135, COLOR.regentGold, 0.45, 4.5, 2.7);
+        const ease = 1 - (1 - Math.min(1, age * 2.4)) ** 3;
+        // 3-tier towering abyssal void pillar + counter-rotating double octa + 4 spiraling golden diamonds
+        this.putBill('pillar', ox, 3.2, oz, 0, 1.75 * (1 - 0.25 * age), 6.4, COLOR.regentIndigo, 2.3 * fade);
+        this.putBill('pillar', ox, 3.0, oz, 0, 1.15 * (1 - 0.2 * age), 6.0, COLOR.regentViolet, 2.8 * fade);
+        this.putBill('pillar', ox, 2.8, oz, 0, 0.46, 5.6, COLOR.regentGold, 2.9 * fade * fade);
+        this.put('octa', ox, 0.15, oz, age * 1.6, 2.15 * R * (0.35 + 0.7 * ease), 2.15 * R * (0.35 + 0.7 * ease), COLOR.regentGold, 2.6 * fade);
+        this.put('octa', ox, 0.22, oz, -age * 2.1, 1.65 * R * (0.45 + 0.6 * ease), 1.65 * R * (0.45 + 0.6 * ease), COLOR.regentViolet, 2.2 * fade);
+        for (let k = 0; k < 4; k++) {
+          const a = (k / 4) * Math.PI * 2 + age * 4.2;
+          this.putBill('diamond', ox + Math.cos(a) * R * 0.65, 0.6 + age * 2.2, oz + Math.sin(a) * R * 0.65, a, 16 * SCALE, 24 * SCALE, COLOR.regentGold, 2.5 * fade);
+        }
+        if (fresh) {
+          this.burst(effect.origin.x, effect.origin.y, 18, 150, COLOR.regentGold, 0.55, 4.8, 2.9, 0, 0, Math.PI * 2, -2.8);
+          this.feel?.hit(0.32);
+        }
         break;
       }
       case 'regentSlam': {
         const ox = effect.origin.x * SCALE;
         const oz = effect.origin.y * SCALE;
         const R = effect.radius * SCALE;
-        this.putBill('pillar', ox, 3.0, oz, 0, 1.7, 6.0, COLOR.regentViolet, 2.8 * fade);
-        this.put('crack', ox, 0.12, oz, 0.1, 2.2 * R, 2.2 * R, COLOR.regentViolet, 2.7 * fade);
-        this.put('ring', ox, 0.18, oz, 0, 2.1 * R * (0.25 + 0.8 * age), 2.1 * R * (0.25 + 0.8 * age), COLOR.regentGold, 2.6 * fade);
+        const ease = 1 - (1 - Math.min(1, age * 2.3)) ** 3;
+        const rise = Math.min(1, age * 2.0);
+        const flameFade = age < 0.10 ? age / 0.10 : Math.max(0, 1 - (age - 0.10) / 0.90);
+        // Abyssal Singularity Slam: deep crack + cosmic vortex pillar + 2 rising swirl rings + 8 radial void flames!
+        this.put('crack', ox, 0.10, oz, 0.1, 2.35 * R * (0.45 + 0.55 * ease), 2.35 * R * (0.45 + 0.55 * ease), COLOR.regentViolet, 2.8 * fade);
+        this.put('glow', ox, 0.14, oz, 0, 2.4 * R, 2.4 * R, COLOR.regentViolet, 2.0 * fade * fade);
+        this.put('octa', ox, 0.18, oz, age * 1.4, 2.2 * R * (0.25 + 0.85 * ease), 2.2 * R * (0.25 + 0.85 * ease), COLOR.regentGold, 2.7 * fade);
+        this.put('swirl', ox, 0.35 + 0.7 * age, oz, -this.clock * 5.2, 1.8 * R, 1.8 * R, COLOR.regentViolet, 2.2 * fade);
+        this.put('swirl', ox, 0.85 + 1.1 * age, oz, this.clock * 6.4, 1.3 * R, 1.3 * R, COLOR.regentGold, 1.9 * fade * fade);
+        this.putBill('pillar', ox, 3.4, oz, 0, 2.0 * (1 - 0.2 * age), 6.8, COLOR.regentViolet, 2.9 * flameFade);
+        this.putBill('pillar', ox, 3.1, oz, 0, 0.78, 6.2, COLOR.regentCore, 3.0 * flameFade * flameFade);
+        for (let t = 0; t < 8; t++) {
+          const ang = (t / 8) * Math.PI * 2 + age * 0.8;
+          const dist = R * (0.34 + 0.54 * ease);
+          const th = R * (0.95 + 1.15 * rise);
+          this.putBill('flame', ox + Math.cos(ang) * dist, th * 0.44 + 0.12, oz + Math.sin(ang) * dist, Math.sin(this.clock * 24 + t) * 0.15, R * 0.44, th, t % 2 === 0 ? COLOR.regentViolet : COLOR.regentGold, 2.5 * flameFade);
+        }
         if (fresh) {
-          this.burst(effect.origin.x, effect.origin.y, 26, 175, COLOR.regentViolet, 0.6, 5.5, 3.0, 0, 0, Math.PI * 2, -2.4);
-          this.feel?.hit(0.55);
+          this.burst(effect.origin.x, effect.origin.y, 32, 190, COLOR.regentViolet, 0.75, 6, 3.2, 0, 0, Math.PI * 2, -2.8);
+          this.burst(effect.origin.x, effect.origin.y, 18, 95, COLOR.regentGold, 1.0, 4.8, 2.9, 0, 0, Math.PI * 2, -3.6);
+          this.feel?.hit(0.62);
         }
         break;
       }
       case 'regentSlamRing': {
-        const r = (effect.inner + (effect.outer - effect.inner) * 0.5) * 2 * SCALE;
-        this.put('octa', effect.origin.x * SCALE, 0.18, effect.origin.y * SCALE, age, r, r, COLOR.regentViolet, 2.5 * fade);
+        const ox = effect.origin.x * SCALE;
+        const oz = effect.origin.y * SCALE;
+        const midR = (effect.inner + effect.outer) * 0.5 * SCALE;
+        const d = midR * 2;
+        this.put('octa', ox, 0.18, oz, age * 1.2, d, d, COLOR.regentViolet, 2.7 * fade);
+        this.put('octa', ox, 0.22, oz, -age * 1.4, d * 0.94, d * 0.94, COLOR.regentGold, 2.2 * fade);
+        for (let k = 0; k < 12; k++) {
+          const a = (k / 12) * Math.PI * 2 + age * 0.5;
+          this.putBill('pillar', ox + Math.cos(a) * midR, 1.65 + 0.5 * age, oz + Math.sin(a) * midR, 0, 0.78, 3.4, k % 2 === 0 ? COLOR.regentViolet : COLOR.regentGold, 2.4 * fade);
+        }
+        if (fresh) this.feel?.hit(0.42);
         break;
       }
       case 'regentStormLaunch': {
         for (let i = 0; i < effect.shards.length; i++) {
           const sh = effect.shards[i];
-          this.putBill('diamond', sh.origin.x * SCALE, 0.55, sh.origin.y * SCALE, age * 6, 24 * SCALE, 24 * SCALE, COLOR.regentCore, 2.5 * fade);
+          const sx = sh.origin.x * SCALE;
+          const sz = sh.origin.y * SCALE;
+          this.put('octa', sx, 0.24, sz, age * 3 + i, 34 * SCALE, 34 * SCALE, COLOR.regentViolet, 2.2 * fade);
+          this.putBill('diamond', sx, 0.60, sz, age * 7 + i, 26 * SCALE, 32 * SCALE, COLOR.regentCore, 2.7 * fade);
+          this.putBill('spark', sx, 0.65, sz, -age * 5, 34 * SCALE, 34 * SCALE, COLOR.regentGold, 2.4 * fade);
         }
         break;
       }
       case 'regentShardBreak': {
-        this.putBill('diamond', effect.point.x * SCALE, 0.45, effect.point.y * SCALE, age * 8, 22 * SCALE, 22 * SCALE, COLOR.regentViolet, 2.4 * fade);
-        if (fresh) this.burst(effect.point.x, effect.point.y, 8, 130, COLOR.regentGold, 0.32, 4, 2.6);
+        const ox = effect.point.x * SCALE;
+        const oz = effect.point.y * SCALE;
+        this.putBill('diamond', ox, 0.50, oz, age * 8, 26 * SCALE, 26 * SCALE, COLOR.regentViolet, 2.5 * fade);
+        this.putBill('spark', ox, 0.55, oz, -age * 6, 32 * SCALE, 32 * SCALE, COLOR.regentGold, 2.4 * fade);
+        if (fresh) this.burst(effect.point.x, effect.point.y, 10, 145, COLOR.regentGold, 0.38, 4.2, 2.8, 0, 0, Math.PI * 2, -2.0);
         break;
       }
       case 'regentTransformSurge': {
         const ox = effect.point.x * SCALE;
         const oz = effect.point.y * SCALE;
-        for (let b = 0; b < 3; b++) {
-          const bt = Math.max(0, Math.min(1, (age - b * 0.16) / 0.68));
+        // Phase-2 Royal Awakening: towering cosmic pillar + 4 staggered rising octa shockwaves + 10 radial void flames!
+        this.putBill('pillar', ox, 3.8, oz, 0, 2.4 * (1 - 0.15 * age), 7.6, COLOR.regentViolet, 2.9 * fade);
+        this.putBill('pillar', ox, 3.5, oz, 0, 1.0, 7.0, COLOR.regentGold, 3.0 * fade * fade);
+        for (let b = 0; b < 4; b++) {
+          const bt = Math.max(0, Math.min(1, (age - b * 0.13) / 0.62));
           if (bt <= 0 || bt >= 1) continue;
-          const s = (32 + 125 * bt) * 2 * SCALE;
-          this.put('octa', ox, 0.18 + b * 0.05, oz, bt * 2, s, s, b === 1 ? COLOR.regentGold : COLOR.regentViolet, 2.7 * (1 - bt));
+          const s = (34 + 140 * bt) * 2 * SCALE;
+          this.put('octa', ox, 0.18 + b * 0.18 + bt * 0.4, oz, (b % 2 === 0 ? 1 : -1) * bt * 2.4, s, s, b % 2 === 1 ? COLOR.regentGold : COLOR.regentViolet, 2.9 * (1 - bt));
+        }
+        for (let k = 0; k < 10; k++) {
+          const a = (k / 10) * Math.PI * 2 + age * 1.4;
+          const dist = (38 + 92 * age) * SCALE;
+          this.putBill('flame', ox + Math.cos(a) * dist, 1.1 + 0.8 * age, oz + Math.sin(a) * dist, Math.sin(this.clock * 26 + k) * 0.16, 36 * SCALE, 74 * SCALE, k % 2 === 0 ? COLOR.regentViolet : COLOR.regentGold, 2.6 * fade);
         }
         if (fresh) {
-          this.burst(effect.point.x, effect.point.y, 34, 185, COLOR.regentViolet, 0.85, 6, 3.2, 0, 0, Math.PI * 2, -2.6);
-          this.feel?.hit(0.75);
+          this.burst(effect.point.x, effect.point.y, 40, 200, COLOR.regentViolet, 0.95, 6.2, 3.3, 0, 0, Math.PI * 2, -2.8);
+          this.burst(effect.point.x, effect.point.y, 24, 115, COLOR.regentGold, 1.15, 5, 3.0, 0, 0, Math.PI * 2, -3.6);
+          this.feel?.hit(0.8);
         }
         break;
       }
@@ -979,17 +1235,24 @@ export class ThreeSkillVfx implements ThreeAdapterLayer {
               : effect.profile === 'archer'
                 ? COLOR.archerGold
                 : COLOR.wardenOrange;
-        this.putBill('pillar', ox, 3.0, oz, 0, 2.0 * fade, 6.4, dCol, 2.8 * fade);
-        this.put('crack', ox, 0.14, oz, age, 160 * SCALE, 160 * SCALE, dCol, 2.4 * fade);
-        for (let b = 0; b < 3; b++) {
-          const bt = Math.max(0, Math.min(1, (age - b * 0.18) / 0.64));
+        this.putBill('pillar', ox, 3.6, oz, 0, 2.4 * fade, 7.2, dCol, 2.9 * fade);
+        this.putBill('pillar', ox, 3.2, oz, 0, 0.95 * fade, 6.4, 0xfff2d0, 3.0 * fade * fade);
+        this.put('crack', ox, 0.14, oz, age, 180 * SCALE, 180 * SCALE, dCol, 2.6 * fade);
+        for (let b = 0; b < 4; b++) {
+          const bt = Math.max(0, Math.min(1, (age - b * 0.15) / 0.62));
           if (bt <= 0 || bt >= 1) continue;
-          const s = (36 + 130 * bt) * 2 * SCALE;
-          this.put('ring', ox, 0.2 + b * 0.05, oz, 0, s, s, b === 1 ? 0xffe8b0 : dCol, 2.9 * (1 - bt));
+          const s = (36 + 145 * bt) * 2 * SCALE;
+          this.put('ring', ox, 0.2 + b * 0.16 + bt * 0.35, oz, 0, s, s, b % 2 === 1 ? 0xffe8b0 : dCol, 2.9 * (1 - bt));
+        }
+        for (let k = 0; k < 8; k++) {
+          const a = (k / 8) * Math.PI * 2 + age * 1.1;
+          const dist = (30 + 96 * age) * SCALE;
+          this.putBill('flame', ox + Math.cos(a) * dist, 1.0 + 0.9 * age, oz + Math.sin(a) * dist, 0, 36 * SCALE, 72 * SCALE, k % 2 === 0 ? dCol : 0xffe8b0, 2.5 * fade);
         }
         if (fresh) {
-          this.burst(effect.point.x, effect.point.y, 44, 200, dCol, 1.15, 6.5, 3.4, 0, 0, Math.PI * 2, -2.6);
-          this.feel?.hit(0.85);
+          this.burst(effect.point.x, effect.point.y, 48, 210, dCol, 1.25, 6.8, 3.4, 0, 0, Math.PI * 2, -2.8);
+          this.burst(effect.point.x, effect.point.y, 24, 110, 0xfff0c8, 1.4, 5.2, 3.0, 0, 0, Math.PI * 2, -3.6);
+          this.feel?.hit(0.88);
         }
         break;
       }
