@@ -25,7 +25,7 @@
 | **M1** | Expedition Tree Risk–Reward (Buff/Debuff đan xen) | Chặn path thuần Buff từ Depth 2+, cặp đánh đổi An toàn (`1B+1D`) vs Mạo hiểm (`2B+2D`), badge `+B / -D` trên Tree UI, test bất biến 250 seed (`b1caa51`) | — | `DONE` *(User accepted `2026-12-03`)* |
 | **M2** | Nâng cấp Hỗ trợ (`Support Lv1..5`) & Kinh tế Shard | `DungeonSupportCopy.level`, lệnh `upgradeSupport`, scale `P1..P9` Lv1..5 + `P5` echoDamage, hoàn trả salvage chống exploit, `+1` mảnh giữa tầng & `+1` mảnh Boss Mạo hiểm, Build Panel UI (`eef93c3`) | M1 | `DONE` *(User accepted `2026-12-03`)* |
 | **M3** | Hệ thống Combo kiểu PoE & +6 Support mới (`P10..P15`) | 3 trạng thái tương tác (**Ấn Nứt / Fracture**, **Hàn Băng / Shatter**, **Sốc Điện / Shock + Conduct**) + 6 Support biến hình (`P10..P15` có đủ Lv1..5) + 3D VFX + SVG glyphs + unlock catalog (`b45e4d8`) | M2 | `DONE` *(User accepted `2026-12-03`)* |
-| **M4** | Mở rộng Active Skill (+4: `A9..A12`) & Full Balance Pass | +2 Main (*Lưỡi Xoáy*, *Cầu Lôi*), +2 Aux (*Nguyền Lây Lan*, *Lôi Ấn Bẫy*), 3D VFX, SVG glyphs, unlock catalog, mô phỏng DPS/TTK toàn hệ thống (`balance-check` + `game-balance-analysis`) | M3 | `IMPLEMENTED` *(chờ User playtest)* |
+| **M4** | Mở rộng Active Skill (+4: `A9..A12`) & Full Balance Pass | +2 Main (*Lưỡi Xoáy*, *Cầu Lôi*), +2 Aux (*Nguyền Lây Lan*, *Lôi Ấn Bẫy*), Channeling đứng yên `A4/A9` (`1.0×→1.8×`), 3D VFX, SVG glyphs, unlock catalog, Full Balance Pass (`3b1f12f`, `df81c9c`) | M3 | `DONE` *(User accepted `2026-12-03`)* |
 
 ---
 
