@@ -4,12 +4,12 @@ import { WorldCamera, fixtureLanes } from '../.test-build/hd2d/src/game/dungeon/
 import { resolveRendererKind } from '../.test-build/hd2d/src/render/createAdapter.js';
 import { SCALE, ThreeCameraRig } from '../.test-build/hd2d/src/render/three/ThreeCameraRig.js';
 
-test('resolveRendererKind parses renderer query param with phaser fallback', () => {
+test('resolveRendererKind always resolves to three (sole HD-2D renderer since H-P6)', () => {
   assert.equal(resolveRendererKind('?renderer=three'), 'three');
   assert.equal(resolveRendererKind('?foo=1&renderer=three'), 'three');
-  assert.equal(resolveRendererKind(''), 'phaser');
-  assert.equal(resolveRendererKind('?renderer=phaser'), 'phaser');
-  assert.equal(resolveRendererKind('?renderer=unknown'), 'phaser');
+  assert.equal(resolveRendererKind(''), 'three');
+  assert.equal(resolveRendererKind('?renderer=phaser'), 'three');
+  assert.equal(resolveRendererKind('?renderer=unknown'), 'three');
 });
 
 test('WorldCamera.setProjection uses orthographic q=0.75 when null and delegates when set', () => {

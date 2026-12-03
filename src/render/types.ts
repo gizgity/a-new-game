@@ -5,15 +5,18 @@ import type { DungeonP2Run } from '../game/dungeon/p2Run';
 import type { GateState, WorldQueries } from '../game/dungeon/queries';
 import type { WorldDefinition, WorldSession } from '../game/dungeon/session';
 import type { DungeonSkillFrame } from '../game/dungeon/skillPresentation';
-import type { FixtureCue } from '../game/dungeon/view';
 
 export type { CameraProjection };
 
-export type RendererKind = 'phaser' | 'three';
+export interface FixtureCue {
+  readonly origin: Point;
+  readonly angle: number;
+  readonly imminent: boolean;
+}
+
+export type RendererKind = 'three';
 
 export type RendererBackend =
-  | 'phaser-webgl'
-  | 'phaser-canvas'
   | 'webgpu'
   | 'webgl2'
   | 'uninitialized';

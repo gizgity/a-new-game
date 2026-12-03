@@ -2,7 +2,7 @@
 
 - **Branch:** `spike/hd2d-redesign` *(cách ly khỏi `main`, không đụng `docs/dungeon-redesign/`)*
 - **Baseline Approval:** User `"duyệt"` (`2026-11-29`) · **P0 Roadmap Approval:** User `"duyệt"` (`2026-11-29`)
-- **Active Milestone:** `H-P6` (chờ User duyệt plan & chốt PC wrapper; `H-P5` đã `DONE` / `ACCEPTED` `2026-12-03`)
+- **Active Milestone:** `H-P6` (`AWAITING PLAYTEST` — đã gỡ bỏ hoàn toàn `phaser` & chuyển Three.js HD-2D làm renderer mặc định duy nhất cho Web; PC packaging bỏ qua theo quyết định User `2026-12-03`)
 - **Tài liệu tham chiếu sâu (giữ nguyên làm nguồn chi tiết khi cần):**
   - Brainstorm & Audit gốc: [SPIKE.md](../spikes/hd2d-redesign/SPIKE.md) · [BASELINE.md](../spikes/hd2d-redesign/BASELINE.md)
   - Spec kỹ thuật `H-P1` & `H-P2` rev1: [H-P1_RENDER_ADAPTER.md](planning/specs/H-P1_RENDER_ADAPTER.md) · [H-P1_THREE_PIPELINE.md](planning/specs/H-P1_THREE_PIPELINE.md) · [H-P2_ENV_PBR_SPEC.md](planning/specs/H-P2_ENV_PBR_SPEC.md) · [H-P2_ACTORS_ATLAS_SPEC.md](planning/specs/H-P2_ACTORS_ATLAS_SPEC.md)
@@ -60,7 +60,7 @@ Thiết kế lại toàn diện lớp đồ họa, VFX, nhân vật, môi trư�
 | **H-P3** | Mở rộng khung hình animation Player hiện tại (`Idle 4f`, `Walk 4f`, combo `light1..3/heavy/attack`, `shoot/cast/dash` + afterimage + nội suy mượt 60/120/144Hz) + GPU Combat VFX (`A1..A8`, Support/Dash/Flask, đòn quái) + Combat Feel + P0 Telegraph Readability | `H-P1`, `H-P2` | Plan duyệt + Visual Approval + Playtest | `DONE` (`ACCEPTED` 2026-12-01) |
 | **H-P4** | 4 Bosses HD-2D Art (Chain Warden, Void Archer, Seal Binder, Abyss Regent) + Signature Boss VFX / arena props / phase transitions cho D1–D9 + Mở rộng khung hình animation cho 4 loại quái thường (`Grunt`/`Archer`/`Volatile`/`Bulwark`) | `H-P2`, `H-P3` | Visual Approval (4 Boss + Pack anim) + Playtest D1–D9 | `DONE` (`ACCEPTED` 2026-12-02; VFX skill Boss để rework sau) |
 | **H-P5** | Fractured Occult Crisp HUD (vitals, skill bar, boss bar, minimap, mobile touch) & Full Expedition UX (menu, cây 9 nấc, reward/build, pause, settings, tutorial) `vi`/`en` | `H-P1`, `H-P2` | Visual Approval (Mobile + Desktop 4 góc) + Playtest | `DONE` (`ACCEPTED` 2026-12-03) |
-| **H-P6** | Gỡ bỏ hoàn toàn `phaser` (11 files + pkg), cập nhật `ART_BIBLE.md`/DDR, Dual-Target Web + PC Packaging (chốt Electron/Tauri v2) | `H-P3..H-P5` | Chốt PC wrapper + Nghiệm thu Web & PC | `IN_PROGRESS` (PLANNING) |
+| **H-P6** | Gỡ bỏ hoàn toàn `phaser` (9 file Phaser-only + strip 2 helper + gỡ pkg `phaser`), chuyển Three.js HD-2D làm renderer mặc định duy nhất cho Web *(PC wrapper bỏ qua theo chốt User `2026-12-03`)* | `H-P3..H-P5` | Verify + Nghiệm thu Web | `IN_PROGRESS` (AWAITING PLAYTEST) |
 | **H-P7** | Random Environment Props (obstacle, vách, cửa, phòng nhỏ, đồ trang trí) sinh theo `mapSeed` — xem [mục 6](#6-milestone-h-p7--random-environment-props-chờ-user-duyệt-khi-đến-lượt) | `H-P6` | Plan duyệt + Visual Approval + Playtest | `TODO` (chờ chốt chi tiết sau `H-P6`) |
 
 ---
