@@ -74,7 +74,8 @@ export class DungeonAuxSkills {
         const origin = { ...point };
         if (id === 'A5') {
           emissions.push({ ...base, origin, kind: 'impact', damage: stats.damage,
-            shape: { kind: 'disk', radius: stats.radius }, echo: stats.echo ? 'snapshot' : undefined });
+            shape: { kind: 'disk', radius: stats.radius },
+            echo: stats.echo ? 'snapshot' : undefined, echoDamage: stats.echo ? stats.echoDamage : undefined });
         } else if (id === 'A6') {
           this.field = { cast, owner, origin, zone, damage: stats.damage, ...sourceSchedule(action.tick, stats),
             radius: stats.radius, slow: stats.slow, bossSlow: stats.bossSlow };

@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { DungeonActions } from '../.test-build/dungeon/actions.js';
 import { DungeonAuxSkills } from '../.test-build/dungeon/auxSkills.js';
-import { editDungeonBuild } from '../.test-build/dungeon/build.js';
+import { editDungeonBuild, supportCopyLevel, supportSalvageShards } from '../.test-build/dungeon/build.js';
 import { DungeonDamageResolver } from '../.test-build/dungeon/damageResolver.js';
-import { resolveDungeonSkill } from '../.test-build/dungeon/skillStats.js';
+import { resolveDungeonSkill, resolveDungeonSlotStats } from '../.test-build/dungeon/skillStats.js';
 
 const prepare = { token: 'session-1', runId: 'run-1', nodeId: null, window: 'prepare' };
 const draft = { ...prepare, nodeId: 'n1', window: 'draft' };
@@ -245,4 +245,59 @@ test('Changing the active of a paused windup cancels before commit without touch
   assert.deepEqual(resumed.emissions, []);
   assert.deepEqual(sim.clock.snapshot().auxReady, [0, 0]);
   trace('Paused windup cancels on changed active', { resumed: resumed.action, cooldowns: sim.clock.snapshot().auxReady });
+});
+
+test('M2: upgradeSupport scales Lv1..5 with [1,2,4,6] costs, anti-exploit salvage refund, and P1..P9 stat/echo scaling', () => {
+  const upgradeSupport = copyId => ({ kind: 'upgradeSupport', copyId });
+  const cMain = copy('c-p5', 'P5', socket('main', 0));
+  const cBag = copy('c-p1', 'P1', 'bag');
+  let b = snapshot({
+    ownedActives: ['A1', 'A2', 'A5', 'A7'],
+    slots: slots('A1', 'A5', 'A7'),
+    copies: [cMain, cBag],
+    shards: 20,
+  });
+
+  // Legacy copies without explicit level default cleanly to Lv1
+  assert.equal(supportCopyLevel(cMain), 1);
+
+  // Upgrade equipped P5 from Lv1 -> Lv5 costs 1 + 2 + 4 + 6 = 13 shards
+  for (const [expectedLv, cost] of [[2, 1], [3, 2], [4, 4], [5, 6]]) {
+    const beforeShards = b.shards;
+    b = next(b, prepare, upgradeSupport('c-p5'));
+    assert.equal(b.shards, beforeShards - cost);
+    assert.equal(b.copies[0].level, expectedLv);
+  }
+  rejected(edit(b, prepare, upgradeSupport('c-p5')), b, 'max-level');
+  rejected(edit(b, prepare, upgradeSupport('missing')), b, 'not-owned');
+
+  // Verify P5 Lv5 scales echoDamage (0.40 -> 0.65) and lowers rate penalty (-0.20 -> -0.08)
+  const lv1Stats = resolveDungeonSkill('A1', 1, [{ supportId: 'P5', level: 1 }]);
+  const lv5Stats = resolveDungeonSlotStats(b, 'main', undefined);
+  assert.equal(lv1Stats.echoDamage, 0.40);
+  assert.equal(lv5Stats.echoDamage, 0.65);
+  assert.ok(lv5Stats.interval < lv1Stats.interval);
+
+  // Verify P1 Lv1..Lv5 upgrades projectiles (+2 -> +3 at Lv4) and lowers damage penalty (-40% -> -22%)
+  const p1Lv1 = resolveDungeonSkill('A2', 1, [{ supportId: 'P1', level: 1 }]);
+  const p1Lv4 = resolveDungeonSkill('A2', 1, [{ supportId: 'P1', level: 4 }]);
+  const p1Lv5 = resolveDungeonSkill('A2', 1, [{ supportId: 'P1', level: 5 }]);
+  assert.equal(p1Lv1.volley.count, 3);
+  assert.equal(p1Lv4.volley.count, 4);
+  assert.ok(p1Lv5.damage > p1Lv4.damage && p1Lv4.damage > p1Lv1.damage);
+
+  // Upgrade bag copy to Lv3 (costs 1 + 2 = 3), then salvage -> refund 4 shards (anti-exploit net <= Lv1 salvage 2)
+  b = next(b, prepare, upgradeSupport('c-p1')); // Lv2 (-1 -> 6)
+  b = next(b, prepare, upgradeSupport('c-p1')); // Lv3 (-2 -> 4)
+  assert.equal(b.shards, 4);
+  const salvaged = next(b, prepare, salvage('c-p1'));
+  assert.equal(salvaged.shards, 4 + 4);
+  assert.equal(salvaged.copies.length, 1);
+
+  // Exhaustive anti-exploit check: salvage(L) - invested(L) <= salvage(1) for all L in 1..5
+  const investedByLevel = [0, 1, 3, 7, 13];
+  for (let lvl = 1; lvl <= 5; lvl++) {
+    const refund = supportSalvageShards(lvl);
+    assert.ok(refund - investedByLevel[lvl - 1] <= supportSalvageShards(1), `exploit at Lv${lvl}`);
+  }
 });

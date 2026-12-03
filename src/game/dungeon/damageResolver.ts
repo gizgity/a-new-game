@@ -33,11 +33,11 @@ type EmissionBase = Readonly<{
   cast: number; emission: number; owner: number; source: string; side: Side; origin: Point; zone: Zone;
 }>;
 type Impact = EmissionBase & Readonly<{
-  kind: 'impact'; shape: ImpactShape; damage: number; echo?: 'snapshot' | 'player';
+  kind: 'impact'; shape: ImpactShape; damage: number; echo?: 'snapshot' | 'player'; echoDamage?: number;
   slow?: Readonly<{ amount: number; ticks: number; lifetime: number }>;
 }>;
 type Volley = EmissionBase & Readonly<{
-  kind: 'volley'; direction: Point; projectile: DungeonVolleyStats; damage: number; echo?: 'snapshot';
+  kind: 'volley'; direction: Point; projectile: DungeonVolleyStats; damage: number; echo?: 'snapshot'; echoDamage?: number;
   radius?: number; halfAngle?: number; contactLOS?: boolean;
 }>;
 type Ward = EmissionBase & Readonly<{ kind: 'ward'; capacity: number; duration: number }>;
@@ -527,7 +527,7 @@ export class DungeonDamageResolver {
         return;
       }
     }
-    const offered = damage * (family.echo ? DUNGEON_HIT.echoDamage : 1);
+    const offered = damage * (family.echo ? (family.attack.echoDamage ?? DUNGEON_HIT.echoDamage) : 1);
     const afterDefense = offered * damageScale(target, contact.point, frame.defenseFor?.(target, tick, { time, echo: family.echo, hop }) ?? target.defense);
     if (playerProtection && afterDefense > 0) this.protectedUntil.set(target.id, time + DUNGEON_POST_HIT_PROTECTION / FIXED_STEP);
     const ward = this.wards.get(target.id);

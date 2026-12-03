@@ -1,6 +1,7 @@
 import {
   BASE_BOSS_POINTS,
   BASE_CLEAR_BONUS,
+  HIGH_STAKES_BOSS_BONUS_SHARDS,
   INITIAL_ACTIVE_IDS,
   INITIAL_SUPPORT_IDS,
   rollBossShardReward,
@@ -16,6 +17,7 @@ import {
   type DungeonBuildReject,
 } from './build.js';
 import {
+  classifyNodeModifiers,
   computeModifierSnapshotId,
   computeModifierTotals,
   previewNodeModifiers,
@@ -631,7 +633,13 @@ export class ExpeditionController {
         return { ok: false, reason: 'invalid-depth' };
       }
       const earned = pointsForAscension(BASE_BOSS_POINTS[envelope.depth - 1], run.ascension);
-      const shardsEarned = rollBossShardReward(run.rewardSeed, envelope.outcomeId, envelope.depth);
+      const clearedNode = run.tree.nodesById[envelope.nodeId];
+      const highStakesBonus =
+        clearedNode && classifyNodeModifiers(clearedNode.depth, clearedNode.modifiers).risk === 'highStakes'
+          ? HIGH_STAKES_BOSS_BONUS_SHARDS
+          : 0;
+      const shardsEarned =
+        rollBossShardReward(run.rewardSeed, envelope.outcomeId, envelope.depth) + highStakesBonus;
       const rewardedBuild = {
         ...envelope.build,
         shards: envelope.build.shards + shardsEarned,

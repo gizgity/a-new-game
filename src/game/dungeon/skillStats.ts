@@ -1,12 +1,15 @@
 import { DUNGEON_AUX, DUNGEON_MAIN } from '../config/dungeonActions.js';
 import {
   DUNGEON_BUILD, DUNGEON_CAPS, DUNGEON_EFFECTS, DUNGEON_HIT, DUNGEON_LEVEL, DUNGEON_NODE_CAPS, DUNGEON_SCALING,
-  DUNGEON_SUPPORT, DUNGEON_SUPPORT_CHANGES, type DungeonSkillBuckets, type SkillId, type SupportId,
+  DUNGEON_SUPPORT, DUNGEON_SUPPORT_ECHO_DAMAGE, DUNGEON_SUPPORT_LEVEL_CHANGES,
+  type DungeonSkillBuckets, type SkillId, type SupportId,
 } from '../config/dungeonResolution.js';
 import type { AuxTiming, MainId, MainTiming } from './actions.js';
 import type { Modifier } from './roster.js';
-import type { DungeonBuild, DungeonSlotId } from './build.js';
+import { supportCopyLevel, type DungeonBuild, type DungeonSlotId } from './build.js';
 import { clamp } from './geometry.js';
+
+export type SupportSpec = SupportId | Readonly<{ supportId: SupportId; level?: number }>;
 
 const isMain = (skill: SkillId): skill is MainId => Object.hasOwn(DUNGEON_MAIN, skill);
 
@@ -78,27 +81,41 @@ export type DungeonSkillStats = Readonly<{
   bossSlow: number;
   volley: DungeonVolleyStats | null;
   echo: boolean;
+  echoDamage: number;
 }>;
 
-export function resolveDungeonSkill(skill: SkillId, level: number, supports: readonly SupportId[] = [],
+export function resolveDungeonSkill(skill: SkillId, level: number, supports: readonly SupportSpec[] = [],
   node: DungeonNodeStats = unmodified, maxHP = node.maxHP): DungeonSkillStats {
   const tier = level - 1;
   if (!Number.isInteger(tier) || tier < 0 || tier >= DUNGEON_LEVEL.damage.length) throw new RangeError('Invalid dungeon slot level');
   const main = isMain(skill);
-  if (supports.length > (main ? DUNGEON_BUILD.mainSockets : DUNGEON_BUILD.auxSockets) || new Set(supports).size !== supports.length ||
-      supports.some(support => !supportsDungeonSkill(skill, support))) throw new RangeError('Invalid dungeon supports');
+  const normalized = supports.map(entry => {
+    const supportId = typeof entry === 'string' ? entry : entry.supportId;
+    const supportLvl = typeof entry === 'string' ? 1 : (entry.level ?? 1);
+    if (!Number.isInteger(supportLvl) || supportLvl < 1 || supportLvl > DUNGEON_BUILD.maxSupportLevel) {
+      throw new RangeError('Invalid dungeon support level');
+    }
+    return { supportId, level: supportLvl };
+  });
+  if (normalized.length > (main ? DUNGEON_BUILD.mainSockets : DUNGEON_BUILD.auxSockets) ||
+      new Set(normalized.map(s => s.supportId)).size !== normalized.length ||
+      normalized.some(s => !supportsDungeonSkill(skill, s.supportId))) throw new RangeError('Invalid dungeon supports');
   const projectile = skill === 'A2' || skill === 'A8';
   const buckets: DungeonSkillBuckets = {
     damage: node.damage, rate: node.rate, size: node.size, cooldown: node.cooldown, duration: node.duration,
     projectiles: projectile ? 1 + node.projectiles : 0, pierce: 0, hops: 0,
     shield: 0, slow: 0,
   };
+  let echoDamage = 0;
   // Apply in catalog order so equip order cannot change floating-point sums.
-  for (const support of [...supports].sort()) {
-    const { all, main: mainChanges, aux, skills } = DUNGEON_SUPPORT_CHANGES[support];
+  for (const entry of [...normalized].sort((a, b) => a.supportId < b.supportId ? -1 : a.supportId > b.supportId ? 1 : 0)) {
+    const { all, main: mainChanges, aux, skills } = DUNGEON_SUPPORT_LEVEL_CHANGES[entry.supportId][entry.level - 1];
     for (const changes of [all, main ? mainChanges : aux, skills?.[skill]]) {
       if (!changes) continue;
       for (const stat of Object.keys(changes) as (keyof DungeonSkillBuckets)[]) buckets[stat] += changes[stat]!;
+    }
+    if (entry.supportId === 'P5') {
+      echoDamage = DUNGEON_SUPPORT_ECHO_DAMAGE[entry.level - 1];
     }
   }
   const capped = capDungeonSkillBuckets(buckets);
@@ -114,7 +131,8 @@ export function resolveDungeonSkill(skill: SkillId, level: number, supports: rea
     damage: effect.damage * (skill === 'A6' ? 1 : DUNGEON_LEVEL.damage[tier]) * capped.damage,
     duration: Math.min((effect.duration ?? 0) * capped.duration, effect.durationLimit ?? 0),
     shield: skill === 'A7' ? maxHP * Math.min(DUNGEON_CAPS.shield, DUNGEON_LEVEL.shield[tier] * capped.shield) : 0,
-    slow, bossSlow: Math.min(DUNGEON_CAPS.bossSlow, slow * DUNGEON_CAPS.bossSlowFactor), echo: supports.includes('P5'),
+    slow, bossSlow: Math.min(DUNGEON_CAPS.bossSlow, slow * DUNGEON_CAPS.bossSlowFactor),
+    echo: echoDamage > 0, echoDamage,
     volley: projectile ? {
       speed: DUNGEON_HIT.projectileSpeed, range: DUNGEON_HIT.projectileRange,
       count: capped.projectiles, pierce: capped.pierce, hops: capped.hops,
@@ -144,6 +162,8 @@ export function rescaleDungeonHP(hp: number, previousMaxHP: number, maxHP: numbe
 export function resolveDungeonSlotStats(build: DungeonBuild, slotId: DungeonSlotId, node: DungeonNodeStats) {
   const slot = build.slots.find(slot => slot.slotId === slotId);
   if (!slot?.activeId) return null;
-  const supports = build.copies.filter(copy => copy.location !== 'bag' && copy.location.slotId === slotId).map(copy => copy.supportId);
+  const supports = build.copies
+    .filter(copy => copy.location !== 'bag' && copy.location.slotId === slotId)
+    .map(copy => ({ supportId: copy.supportId, level: supportCopyLevel(copy) }));
   return resolveDungeonSkill(slot.activeId, slot.level, supports, node);
 }

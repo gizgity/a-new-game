@@ -1,5 +1,5 @@
 import { DUNGEON_AUX, DUNGEON_MAIN } from '../config/dungeonActions.js';
-import { DUNGEON_EFFECTS, DUNGEON_REWARDS, DUNGEON_SUPPORT, type SkillId, type SupportId } from '../config/dungeonResolution.js';
+import { DUNGEON_BUILD, DUNGEON_EFFECTS, DUNGEON_REWARDS, DUNGEON_SUPPORT, type SkillId, type SupportId } from '../config/dungeonResolution.js';
 import type { DungeonBuild, DungeonBuildContext } from './build.js';
 import { WorldRandom, streamSeed } from './random.js';
 import { supportsDungeonSkill } from './skillStats.js';
@@ -77,7 +77,7 @@ export function rollDungeonStarter(run: DungeonRewardRun): StarterResult {
   return { ok: true, build: {
     buildRev: 0,
     ownedActives: [main, sub],
-    copies: [{ copyId: JSON.stringify([starterId, supportId]), supportId, location: { slotId: 'main', socketIndex: 0 } }],
+    copies: [{ copyId: JSON.stringify([starterId, supportId]), supportId, location: { slotId: 'main', socketIndex: 0 }, level: 1 }],
     slots: [
       { slotId: 'main', activeId: main, level: 1 },
       { slotId: 'sub1', activeId: sub, level: 1 },
@@ -153,14 +153,19 @@ export function claimDungeonReward(state: DungeonRewardState, context: DungeonBu
   if (!pending.offers.includes(selectedId)) return reject('not-offered');
 
   const buildRev = build.buildRev + 1;
+  const bonusShards = pending.kind === 'mid' ? DUNGEON_BUILD.midClearShards : 0;
+  const nextShards = build.shards + bonusShards;
   let nextBuild: DungeonBuild;
   if (isSupport(selectedId)) {
     const copyId = JSON.stringify([claimId, selectedId]);
     if (build.copies.some(copy => copy.copyId === copyId)) return reject('already-owned');
-    nextBuild = { ...build, buildRev, copies: [...build.copies, { copyId, supportId: selectedId, location: 'bag' }] };
+    nextBuild = {
+      ...build, buildRev, shards: nextShards,
+      copies: [...build.copies, { copyId, supportId: selectedId, location: 'bag', level: 1 }],
+    };
   } else {
     if (build.ownedActives.includes(selectedId)) return reject('already-owned');
-    nextBuild = { ...build, buildRev, ownedActives: [...build.ownedActives, selectedId] };
+    nextBuild = { ...build, buildRev, shards: nextShards, ownedActives: [...build.ownedActives, selectedId] };
   }
   const receipt = { claimId, selectedId, resultBuildRev: buildRev };
   return { ok: true, changed: true, receipt, state: {

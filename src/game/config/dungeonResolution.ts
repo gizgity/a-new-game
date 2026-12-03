@@ -48,17 +48,84 @@ type SupportChanges = Readonly<{
   skills?: Partial<Record<SkillId, BucketChanges>>;
 }>;
 
+export const DUNGEON_SUPPORT_LEVEL_CHANGES: Record<SupportId, readonly SupportChanges[]> = {
+  P1: [
+    { all: { projectiles: 2, damage: -0.40 } },
+    { all: { projectiles: 2, damage: -0.35 } },
+    { all: { projectiles: 2, damage: -0.30 } },
+    { all: { projectiles: 3, damage: -0.28 } },
+    { all: { projectiles: 3, damage: -0.22 } },
+  ],
+  P2: [
+    { all: { pierce: 2, damage: -0.10 } },
+    { all: { pierce: 2, damage: -0.05 } },
+    { all: { pierce: 3, damage: 0 } },
+    { all: { pierce: 3, damage: 0.05 } },
+    { all: { pierce: 4, damage: 0.10 } },
+  ],
+  P3: [
+    { all: { hops: 2, damage: -0.25 } },
+    { all: { hops: 2, damage: -0.20 } },
+    { all: { hops: 2, damage: -0.15 } },
+    { all: { hops: 3, damage: -0.12 } },
+    { all: { hops: 3, damage: -0.06 } },
+  ],
+  P4: [
+    { all: { size: 0.25, damage: -0.15 }, skills: { A6: { slow: -0.05 } } },
+    { all: { size: 0.30, damage: -0.11 }, skills: { A6: { slow: -0.04 } } },
+    { all: { size: 0.35, damage: -0.07 }, skills: { A6: { slow: -0.03 } } },
+    { all: { size: 0.40, damage: -0.03 }, skills: { A6: { slow: -0.02 } } },
+    { all: { size: 0.45, damage: 0 }, skills: { A6: { slow: 0 } } },
+  ],
+  P5: [
+    { main: { rate: -0.20 }, aux: { cooldown: 0.20 } },
+    { main: { rate: -0.17 }, aux: { cooldown: 0.17 } },
+    { main: { rate: -0.14 }, aux: { cooldown: 0.14 } },
+    { main: { rate: -0.11 }, aux: { cooldown: 0.11 } },
+    { main: { rate: -0.08 }, aux: { cooldown: 0.08 } },
+  ],
+  P6: [
+    { all: { duration: 0.50, cooldown: 0.15 } },
+    { all: { duration: 0.55, cooldown: 0.11 } },
+    { all: { duration: 0.60, cooldown: 0.07 } },
+    { all: { duration: 0.60, cooldown: 0.02 } },
+    { all: { duration: 0.60, cooldown: -0.05 } },
+  ],
+  P7: [
+    { all: { rate: 0.25, damage: -0.10 } },
+    { all: { rate: 0.30, damage: -0.08 } },
+    { all: { rate: 0.35, damage: -0.06 } },
+    { all: { rate: 0.40, damage: -0.03 } },
+    { all: { rate: 0.45, damage: 0 } },
+  ],
+  P8: [
+    { all: { cooldown: -0.25, damage: -0.10 }, skills: { A6: { slow: -0.05 }, A7: { shield: -0.10 } } },
+    { all: { cooldown: -0.28, damage: -0.07 }, skills: { A6: { slow: -0.04 }, A7: { shield: -0.07 } } },
+    { all: { cooldown: -0.32, damage: -0.04 }, skills: { A6: { slow: -0.03 }, A7: { shield: -0.04 } } },
+    { all: { cooldown: -0.36, damage: -0.02 }, skills: { A6: { slow: -0.02 }, A7: { shield: -0.02 } } },
+    { all: { cooldown: -0.40, damage: 0 }, skills: { A6: { slow: 0 }, A7: { shield: 0 } } },
+  ],
+  P9: [
+    { all: { damage: 0.35 }, main: { rate: -0.15 }, aux: { cooldown: 0.20 }, skills: { A6: { slow: 0.15 }, A7: { shield: 0.25 } } },
+    { all: { damage: 0.42 }, main: { rate: -0.13 }, aux: { cooldown: 0.17 }, skills: { A6: { slow: 0.17 }, A7: { shield: 0.30 } } },
+    { all: { damage: 0.50 }, main: { rate: -0.11 }, aux: { cooldown: 0.14 }, skills: { A6: { slow: 0.19 }, A7: { shield: 0.35 } } },
+    { all: { damage: 0.58 }, main: { rate: -0.09 }, aux: { cooldown: 0.11 }, skills: { A6: { slow: 0.21 }, A7: { shield: 0.40 } } },
+    { all: { damage: 0.66 }, main: { rate: -0.07 }, aux: { cooldown: 0.08 }, skills: { A6: { slow: 0.23 }, A7: { shield: 0.45 } } },
+  ],
+};
+
+export const DUNGEON_SUPPORT_ECHO_DAMAGE = [0.40, 0.46, 0.52, 0.58, 0.65] as const;
+
 export const DUNGEON_SUPPORT_CHANGES: Record<SupportId, SupportChanges> = {
-  P1: { all: { projectiles: 2, damage: -0.40 } },
-  P2: { all: { pierce: 2, damage: -0.10 } },
-  P3: { all: { hops: 2, damage: -0.25 } },
-  P4: { all: { size: 0.25, damage: -0.15 }, skills: { A6: { slow: -0.05 } } },
-  P5: { main: { rate: -0.20 }, aux: { cooldown: 0.20 } },
-  P6: { all: { duration: 0.50, cooldown: 0.15 } },
-  P7: { all: { rate: 0.25, damage: -0.10 } },
-  P8: { all: { cooldown: -0.25, damage: -0.10 }, skills: { A6: { slow: -0.05 }, A7: { shield: -0.10 } } },
-  P9: { all: { damage: 0.35 }, main: { rate: -0.15 }, aux: { cooldown: 0.20 },
-    skills: { A6: { slow: 0.15 }, A7: { shield: 0.25 } } },
+  P1: DUNGEON_SUPPORT_LEVEL_CHANGES.P1[0],
+  P2: DUNGEON_SUPPORT_LEVEL_CHANGES.P2[0],
+  P3: DUNGEON_SUPPORT_LEVEL_CHANGES.P3[0],
+  P4: DUNGEON_SUPPORT_LEVEL_CHANGES.P4[0],
+  P5: DUNGEON_SUPPORT_LEVEL_CHANGES.P5[0],
+  P6: DUNGEON_SUPPORT_LEVEL_CHANGES.P6[0],
+  P7: DUNGEON_SUPPORT_LEVEL_CHANGES.P7[0],
+  P8: DUNGEON_SUPPORT_LEVEL_CHANGES.P8[0],
+  P9: DUNGEON_SUPPORT_LEVEL_CHANGES.P9[0],
 };
 
 export const DUNGEON_NODE_CAPS = {
@@ -84,9 +151,10 @@ export const DUNGEON_LEVEL = {
   slow: [0.35, 0.40, 0.45, 0.50, 0.55],
 } as const;
 
-// DR-P3 Rewards rev1. Upgrade costs are indexed by current level minus one.
+// DR-P3 Rewards rev1 + M2 Support Upgrades. Upgrade costs are indexed by current level minus one.
 export const DUNGEON_BUILD = {
-  mainSockets: 3, auxSockets: 2, upgradeCosts: [2, 4, 6, 8], salvageShards: 2,
+  mainSockets: 3, auxSockets: 2, upgradeCosts: [2, 4, 6, 8], supportUpgradeCosts: [1, 2, 4, 6],
+  salvageShards: 2, midClearShards: 1, maxSupportLevel: 5,
 } as const;
 
 export const DUNGEON_REWARDS = {

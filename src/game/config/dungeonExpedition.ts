@@ -34,6 +34,8 @@ export const BOSS_SHARD_REWARD_RANGES: readonly (readonly [number, number])[] = 
   [3, 5],
 ] as const;
 
+export const HIGH_STAKES_BOSS_BONUS_SHARDS = 1;
+
 export function rollBossShardReward(rewardSeed: number, outcomeId: string, depth: number): number {
   const range = BOSS_SHARD_REWARD_RANGES[depth - 1];
   if (!Number.isInteger(depth) || !range) {

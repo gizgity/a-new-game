@@ -28,15 +28,17 @@ export class DungeonMainAttacks {
       const base = { cast, emission: 0, owner, source: id, side: 'player' as const, origin, zone, damage: stats.damage };
       switch (id) {
         case 'A1':
-          emissions.push({ ...base, kind: 'impact', echo: stats.echo ? 'snapshot' : undefined,
+          emissions.push({ ...base, kind: 'impact',
+            echo: stats.echo ? 'snapshot' : undefined, echoDamage: stats.echo ? stats.echoDamage : undefined,
             shape: { kind: 'cone', direction, radius: stats.radius, halfAngle: DUNGEON_HIT.sweepHalfAngle } });
           break;
         case 'A2':
           if (stats.volley) emissions.push({ ...base, kind: 'volley', direction, projectile: stats.volley,
-            echo: stats.echo ? 'snapshot' : undefined });
+            echo: stats.echo ? 'snapshot' : undefined, echoDamage: stats.echo ? stats.echoDamage : undefined });
           break;
         case 'A3':
-          emissions.push({ ...base, kind: 'impact', echo: stats.echo ? 'player' : undefined,
+          emissions.push({ ...base, kind: 'impact',
+            echo: stats.echo ? 'player' : undefined, echoDamage: stats.echo ? stats.echoDamage : undefined,
             shape: { kind: 'disk', radius: stats.radius } });
           break;
         case 'A4':

@@ -556,6 +556,50 @@ test('X-14: QuotaExceededError on normal-clear preserves committed RAM state and
   assert.deepEqual(reloaded.getActiveRun().pendingBossReward, ctrl.getActiveRun().pendingBossReward);
 });
 
+test('M2 persistence: legacy copies without level load cleanly, invalid copy.level fails, and High-Stakes boss awards +1 bonus shard', () => {
+  const storage = createMemoryStorage();
+  const ctrl = new ExpeditionController(storage);
+  assert.equal(ctrl.startRun(0, 808).ok, true);
+
+  // Strip copy.level to simulate a pre-M2 saved run -> must still load validly
+  const saved = JSON.parse(storage.rawSnapshot(DUNGEON_PROFILE_KEY));
+  delete saved.activeRun.build.copies[0].level;
+  storage.seedRaw(DUNGEON_PROFILE_KEY, JSON.stringify(saved));
+  const reloaded = new ExpeditionController(storage);
+  assert.equal(reloaded.getActiveRun().build.copies.length, 1);
+
+  // Invalid copy.level = 6 triggers corrupt backup
+  saved.activeRun.build.copies[0].level = 6;
+  storage.seedRaw(DUNGEON_PROFILE_KEY, JSON.stringify(saved));
+  const bad = loadDungeonProfile(storage);
+  assert.equal(bad.status, 'corrupt');
+
+  // High-Stakes node at Depth 3 awards rollBossShardReward + 1 bonus shard
+  const s2 = createMemoryStorage();
+  const c2 = new ExpeditionController(s2);
+  c2.startRun(0, 808);
+  clearDepth(c2, 1);
+  clearDepth(c2, 2);
+  const run = c2.getActiveRun();
+  const d3Nodes = c2.getSelectableNodes();
+  const hsNode = d3Nodes.find(n => n.modifiers.length === 4) ?? d3Nodes[0];
+  const isHighStakes = hsNode.modifiers.length === 4;
+  c2.confirmNode(hsNode.nodeId);
+  const outcomeId = `m2-hs-${hsNode.nodeId}`;
+  const settled = c2.settleNodeOutcome({
+    kind: 'normal-clear',
+    outcomeId,
+    runId: run.runId,
+    nodeId: hsNode.nodeId,
+    depth: 3,
+    playerAlive: true,
+    build: c2.getActiveRun().build,
+  });
+  assert.equal(settled.ok, true);
+  const expectedBase = rollBossShardReward(run.rewardSeed, outcomeId, 3);
+  assert.equal(settled.shardsEarned, expectedBase + (isHighStakes ? 1 : 0));
+});
+
 test('X-15: Corrupt JSON/schema backs up raw verbatim once, does not wipe main key, and resets only on resetCorruptProfile()', () => {
   const badRaw = '{"schemaVersion":1,corrupt!';
   const storage = createMemoryStorage({

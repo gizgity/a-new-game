@@ -4,6 +4,7 @@ import {
   BASE_CLEAR_BONUS,
   EXPEDITION_MODIFIERS,
   EXPEDITION_MODIFIER_IDS,
+  HIGH_STAKES_BOSS_BONUS_SHARDS,
   UNLOCK_CATALOG,
   UNLOCK_ITEM_IDS,
   type ExpeditionModifierId,
@@ -917,6 +918,9 @@ export class DungeonExpeditionUi {
     el('h3', titleRow, undefined, tf('p5PreviewTitle', { depth: node.depth, nodeId: node.nodeId }));
     el('span', titleRow, `p5-risk-pill ${summary.risk}`, t(NODE_RISK_KEYS[summary.risk]));
     el('p', head, 'p5-sub', tf('p5PreviewBoss', { boss: t(BOSS_NAME_KEYS[node.bossProfile]) }));
+    if (summary.risk === 'highStakes' && node.depth < 9) {
+      el('p', head, 'p5-sub', tf('p5HighStakesShardBonus', { shards: HIGH_STAKES_BOSS_BONUS_SHARDS }));
+    }
 
     if (isSelectable) {
       const preview = this.controller.previewNode(nodeId);

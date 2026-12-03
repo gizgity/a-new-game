@@ -55,7 +55,7 @@ test('Dungeon rewards match both locked seed 42 vectors independently of world R
         { slotId: 'sub2', activeId: null, level: 1 },
       ],
       copies: [{ copyId: JSON.stringify([JSON.stringify([run.runId, 'starter']), supportId]),
-        supportId, location: { slotId: 'main', socketIndex: 0 } }],
+        supportId, location: { slotId: 'main', socketIndex: 0 }, level: 1 }],
     });
     const world = new WorldRandom(streamSeed(run.rewardSeed, 'layout'));
     for (let i = 0; i < 30; i++) world.integer(0, 100);
@@ -174,7 +174,8 @@ test('Dungeon mid claim requires the current panel/identity/revision and retries
   assert.equal(result.changed, true);
   assert.equal(after.pending, null);
   assert.deepEqual(result.receipt, { claimId: command.claimId, selectedId: 'P7', resultBuildRev: 1 });
-  assert.deepEqual(after.build.copies[1], { copyId: JSON.stringify([command.claimId, 'P7']), supportId: 'P7', location: 'bag' });
+  assert.deepEqual(after.build.copies[1], { copyId: JSON.stringify([command.claimId, 'P7']), supportId: 'P7', location: 'bag', level: 1 });
+  assert.equal(after.build.shards, state.build.shards + 1);
   assert.equal(after.build.slots, state.build.slots);
   const updated = { ...after, build: { ...after.build, buildRev: 2 } };
   const retry = success(claimDungeonReward(updated, closed, command));

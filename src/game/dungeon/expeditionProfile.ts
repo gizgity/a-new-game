@@ -317,6 +317,9 @@ function validateDungeonBuild(raw: unknown): raw is DungeonBuild {
     if (typeof copy.copyId !== 'string' || !copy.copyId) return false;
     if (!isSupportId(copy.supportId)) return false;
     if (!validateCopyLocation(copy.location)) return false;
+    if (copy.level !== undefined && (typeof copy.level !== 'number' || !Number.isInteger(copy.level) || copy.level < 1 || copy.level > 5)) {
+      return false;
+    }
   }
   if (!Array.isArray(raw.slots) || raw.slots.length !== 3) return false;
   for (let i = 0; i < 3; i++) {

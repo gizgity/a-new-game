@@ -5,8 +5,26 @@ import { supportsDungeonSkill } from './skillStats.js';
 export type DungeonSlotId = 'main' | 'sub1' | 'sub2';
 export type DungeonSocket = Readonly<{ slotId: DungeonSlotId; socketIndex: number }>;
 export type DungeonCopyLocation = 'bag' | DungeonSocket;
-export type DungeonSupportCopy = Readonly<{ copyId: string; supportId: SupportId; location: DungeonCopyLocation }>;
+export type DungeonSupportCopy = Readonly<{ copyId: string; supportId: SupportId; location: DungeonCopyLocation; level?: number }>;
 export type DungeonBuildSlot = Readonly<{ slotId: DungeonSlotId; activeId: SkillId | null; level: number }>;
+
+export function supportCopyLevel(copy: Pick<DungeonSupportCopy, 'level'>): number {
+  const lvl = copy.level ?? 1;
+  return Number.isInteger(lvl) && lvl >= 1 && lvl <= DUNGEON_BUILD.maxSupportLevel ? lvl : 1;
+}
+
+export function supportUpgradeCost(level: number): number | undefined {
+  return DUNGEON_BUILD.supportUpgradeCosts[level - 1];
+}
+
+/** Anti-exploit refund: salvage(L) - invested(L) <= salvage(1) for all L in 1..5. */
+export function supportSalvageShards(level: number): number {
+  let invested = 0;
+  for (let i = 0; i < Math.max(0, Math.min(level - 1, DUNGEON_BUILD.supportUpgradeCosts.length)); i++) {
+    invested += DUNGEON_BUILD.supportUpgradeCosts[i];
+  }
+  return DUNGEON_BUILD.salvageShards + Math.ceil(invested * 0.5);
+}
 export type DungeonBuild = Readonly<{
   buildRev: number;
   ownedActives: readonly SkillId[];
@@ -27,6 +45,7 @@ export type DungeonBuildCommand = Readonly<{
   | { kind: 'equip'; slotId: DungeonSlotId; activeId: SkillId }
   | { kind: 'move'; copyId: string; from: DungeonCopyLocation; to: DungeonCopyLocation; replaceCopyId?: string }
   | { kind: 'upgrade'; slotId: DungeonSlotId }
+  | { kind: 'upgradeSupport'; copyId: string }
   | { kind: 'salvage'; copyId: string }
 )>;
 
@@ -122,11 +141,22 @@ export function editDungeonBuild(build: DungeonBuild, context: DungeonBuildConte
       const slots = build.slots.map(other => other === slot ? { ...slot, level: slot.level + 1 } : other);
       return change({ slots, shards: build.shards - cost });
     }
+    case 'upgradeSupport': {
+      const copy = build.copies.find(entry => entry.copyId === command.copyId);
+      if (!copy) return reject('not-owned');
+      const level = supportCopyLevel(copy);
+      const cost = supportUpgradeCost(level);
+      if (cost === undefined) return reject('max-level');
+      if (build.shards < cost) return reject('insufficient-shards');
+      const copies = build.copies.map(other => other === copy ? { ...copy, level: level + 1 } : other);
+      return change({ copies, shards: build.shards - cost });
+    }
     case 'salvage': {
       const copy = build.copies.find(copy => copy.copyId === command.copyId);
       if (!copy) return reject('not-owned');
       if (copy.location !== 'bag') return reject('copy-equipped');
-      return change({ copies: build.copies.filter(other => other !== copy), shards: build.shards + DUNGEON_BUILD.salvageShards });
+      const refund = supportSalvageShards(supportCopyLevel(copy));
+      return change({ copies: build.copies.filter(other => other !== copy), shards: build.shards + refund });
     }
   }
 }

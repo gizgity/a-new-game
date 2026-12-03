@@ -46,7 +46,7 @@ export function computeCombatPower(build: DungeonBuild, node: DungeonNodeStats, 
   const mainStats = resolveDungeonSlotStats(build, 'main', node);
   if (mainSlot?.activeId && mainStats) {
     const coverage = computeCoverage(mainSlot.activeId, mainStats);
-    mainScore = ((mainStats.damage / mainStats.interval) * (mainStats.echo ? 1.40 : 1) * coverage) / COMBAT_POWER_BASE_DPS;
+    mainScore = ((mainStats.damage / mainStats.interval) * (mainStats.echo ? 1 + mainStats.echoDamage : 1) * coverage) / COMBAT_POWER_BASE_DPS;
   }
 
   for (const slotId of ['sub1', 'sub2'] as const) {
@@ -59,7 +59,7 @@ export function computeCombatPower(build: DungeonBuild, node: DungeonNodeStats, 
 
     switch (slot.activeId) {
       case 'A5':
-        auxScore += ((stats.damage * (stats.echo ? 1.40 : 1) * coverage) / cooldown) / COMBAT_POWER_BASE_DPS;
+        auxScore += ((stats.damage * (stats.echo ? 1 + stats.echoDamage : 1) * coverage) / cooldown) / COMBAT_POWER_BASE_DPS;
         break;
       case 'A6':
         auxScore +=

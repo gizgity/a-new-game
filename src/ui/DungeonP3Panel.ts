@@ -4,8 +4,18 @@ import { DUNGEON_MAIN } from '../game/config/dungeonActions.js';
 import { DUNGEON_CLEAR } from '../game/config/dungeonEncounters.js';
 import { DUNGEON_BUILD, DUNGEON_REWARDS, type SkillId, type SupportId } from '../game/config/dungeonResolution.js';
 import type { BossProfileId } from '../game/dungeon/bossProfile.js';
-import { editDungeonBuild, type DungeonBuild, type DungeonBuildCommand, type DungeonBuildSlot, type DungeonSlotId,
-  type DungeonSocket, type DungeonSupportCopy } from '../game/dungeon/build.js';
+import {
+  editDungeonBuild,
+  supportCopyLevel,
+  supportSalvageShards,
+  supportUpgradeCost,
+  type DungeonBuild,
+  type DungeonBuildCommand,
+  type DungeonBuildSlot,
+  type DungeonSlotId,
+  type DungeonSocket,
+  type DungeonSupportCopy,
+} from '../game/dungeon/build.js';
 import type { DungeonSettings } from '../game/dungeon/expeditionProfile.js';
 import type { DungeonFixtureRun } from '../game/dungeon/fixtureRun.js';
 import { D } from '../game/dungeon/geometry.js';
@@ -119,13 +129,13 @@ function describe(stats: DungeonSkillStats | null) {
     ['p3Cooldown', 'cooldown' in stats.timing ? stats.timing.cooldown : 0],
     ['p3Radius', stats.radius / D], ['p3Duration', stats.duration], ['p3Shield', stats.shield], ['p3Slow', stats.slow],
     ['p3Projectiles', stats.volley?.count ?? 0], ['p3Pierce', stats.volley?.pierce ?? 0],
-    ['p3Hops', stats.volley?.hops ?? 0], ['p3Echo', Number(stats.echo)],
+    ['p3Hops', stats.volley?.hops ?? 0], ['p3Echo', stats.echoDamage],
   ];
   return values;
 }
 
 function statValue(key: TranslationKey, value: number) {
-  if (key === 'p3Echo') return value ? '✓' : '–';
+  if (key === 'p3Echo') return value ? Math.round(value * 100) + '%' : '–';
   const percent = key === 'p3Slow' || key === 'p3BossSlow';
   const number = new Intl.NumberFormat(document.documentElement.lang, {maximumFractionDigits: 2});
   const formatted = number.format(percent ? value * 100 : value);
@@ -255,7 +265,9 @@ export class DungeonP3Panel {
         const pauseHint = run?.buildWindow === 'prepare' ? 'p2SkillReviewHint' : (this.pauseConfig ? 'p6PauseSub' : 'p3PauseHint');
         const draftHint = pending && run?.bossShardsEarned && run.bossShardsEarned > 0
           ? `${t('p3DraftHint')} · ${tf('p5BossShardsEarned', { shards: run.bossShardsEarned })}`
-          : t(pending ? 'p3DraftHint' : 'dungeonFixtureReceived');
+          : pending?.kind === 'mid' && DUNGEON_BUILD.midClearShards > 0
+            ? `${t('p3DraftHint')} · ${format('p3MidShardsBonus', DUNGEON_BUILD.midClearShards)}`
+            : t(pending ? 'p3DraftHint' : 'dungeonFixtureReceived');
         node('small', header).textContent = this.showBuild && build ? format('p3BuildShards', build.shards) :
           kind === 'pause' ? t(pauseHint) : draftHint;
       }
@@ -463,7 +475,7 @@ export class DungeonP3Panel {
         socket.setAttribute('aria-label', socketLabel(to) + ' · ' + (current ? itemName(current.supportId) : t('p3Empty')));
         if (current) {
           socket.append(this.glyph(current.supportId));
-          node('small', socket).textContent = itemName(current.supportId);
+          node('small', socket).textContent = format('p3SupportNameLv', itemName(current.supportId), supportCopyLevel(current));
         }
       }
       if (!slot.activeId && editor) node('small', row).textContent = t('p3BagEquipFirst');
@@ -473,7 +485,8 @@ export class DungeonP3Panel {
   private equippedSupportCard(parent: HTMLElement, current: DungeonSupportCopy) {
     const equipped = node('div', parent, 'p3-equipped-card');
     equipped.append(this.glyph(current.supportId));
-    caption(equipped, format('p3CurrentSupport', itemName(current.supportId)), itemInfo(current.supportId));
+    const title = format('p3SupportNameLv', itemName(current.supportId), supportCopyLevel(current));
+    caption(equipped, format('p3CurrentSupport', title), itemInfo(current.supportId));
   }
 
   private skillDetailsButton(parent: HTMLElement, build: DungeonBuild, id: SkillId, run: PanelRun,
@@ -515,7 +528,7 @@ export class DungeonP3Panel {
         for (const copy of equipped) {
           const row = node('div', body, 'p3-equipped-card');
           row.append(this.glyph(copy.supportId));
-          caption(row, itemName(copy.supportId), itemInfo(copy.supportId));
+          caption(row, format('p3SupportNameLv', itemName(copy.supportId), supportCopyLevel(copy)), itemInfo(copy.supportId));
         }
       });
     }, key);
@@ -633,6 +646,25 @@ export class DungeonP3Panel {
         picker.body.replaceChildren();
         if (current) {
           this.equippedSupportCard(picker.body, current);
+          const curLevel = supportCopyLevel(current);
+          const upCost = supportUpgradeCost(curLevel);
+          if (upCost !== undefined) {
+            const upPreview = editor.preview({kind: 'upgradeSupport', copyId: current.copyId});
+            const upTitle = format('p3Upgrade', curLevel + 1, upCost);
+            const upBtn = button(picker.body, upTitle, () => {
+              if (!upPreview) return;
+              this.confirmEdit(
+                picker,
+                upTitle,
+                [format('p3SupportNameLv', itemName(current.supportId), curLevel)],
+                upPreview,
+                editor,
+                showChoices,
+              );
+            }, 'upgrade-equipped', 'p3-primary');
+            upBtn.disabled = !upPreview;
+            if (build.shards < upCost) node('small', upBtn).textContent = format('p3ShardsMissing', upCost - build.shards);
+          }
           const preview = editor.preview({kind: 'move', copyId: current.copyId, from: to, to: 'bag'});
           if (preview) button(picker.body, format('p3Remove', itemName(current.supportId)), () => {
             picker.dialog.close();
@@ -641,9 +673,11 @@ export class DungeonP3Panel {
         }
         const groups = groupSupports(build.copies.filter(copy => copy !== current));
         const candidates = [...groups.values()].flatMap(copies => {
-          const stored = copies.filter(copy => copy.location === 'bag');
+          const stored = copies
+            .filter(copy => copy.location === 'bag')
+            .sort((a, b) => supportCopyLevel(b) - supportCopyLevel(a));
           return [...stored.slice(0, 1), ...copies.filter(copy => copy.location !== 'bag')];
-        }).sort((a, b) => Number(b.location === 'bag') - Number(a.location === 'bag'));
+        }).sort((a, b) => Number(b.location === 'bag') - Number(a.location === 'bag') || supportCopyLevel(b) - supportCopyLevel(a));
         let hasOptions = false;
         for (const copy of candidates) {
           const from = copy.location;
@@ -651,21 +685,22 @@ export class DungeonP3Panel {
           if (!preview) continue;
           hasOptions = true;
           const name = itemName(copy.supportId);
+          const nameLv = format('p3SupportNameLv', name, supportCopyLevel(copy));
           const location = from === 'bag' ?
             format('p3BagCopies', groups.get(copy.supportId)!.filter(candidate => candidate.location === 'bag').length) :
             format('p3EquippedAt', socketLabel(from));
           const option = button(picker.body, '', () => {
             const details = [];
-            if (from !== 'bag') details.push(format('p3MoveFrom', name, socketLabel(from), socketLabel(to)));
-            if (current) details.push(format('p3ReturnFrom', itemName(current.supportId), socketLabel(to)));
-            if (details.length) this.confirmEdit(picker, format('p3Equip', name, socketLabel(to)), details, preview, editor, showChoices);
+            if (from !== 'bag') details.push(format('p3MoveFrom', nameLv, socketLabel(from), socketLabel(to)));
+            if (current) details.push(format('p3ReturnFrom', format('p3SupportNameLv', itemName(current.supportId), supportCopyLevel(current)), socketLabel(to)));
+            if (details.length) this.confirmEdit(picker, format('p3Equip', nameLv, socketLabel(to)), details, preview, editor, showChoices);
             else {
               picker.dialog.close();
               editor.commit(preview);
             }
           }, copy.copyId, 'p3-picker-choice');
           option.append(this.glyph(copy.supportId));
-          caption(option, name, location);
+          caption(option, nameLv, location);
           const delta = node('span', option.lastElementChild as HTMLElement, 'p3-choice-preview');
           editor.showDelta(delta, preview, to.slotId);
           if (delta.childElementCount) delta.setAttribute('aria-label', t('p3ChangePreview'));
@@ -700,24 +735,33 @@ export class DungeonP3Panel {
       const stored = build.copies.filter(copy => copy.location === 'bag').length;
       node('strong', list).textContent = format('p3SupportTotals', stored, build.copies.length - stored);
       for (const [id, copies] of groupSupports(build.copies)) {
-        const available = copies.filter(copy => copy.location === 'bag');
-        const sockets = copies.flatMap(copy => copy.location === 'bag' ? [] : [socketLabel(copy.location)]);
-        const detail = [format('p3BagCopies', available.length), ...sockets, itemInfo(id)].join(' · ');
+        const available = copies
+          .filter(copy => copy.location === 'bag')
+          .sort((a, b) => supportCopyLevel(a) - supportCopyLevel(b));
+        const maxLv = Math.max(...copies.map(supportCopyLevel));
+        const sockets = copies.flatMap(copy => copy.location === 'bag' ? [] : [
+          `${socketLabel(copy.location)} (Lv.${supportCopyLevel(copy)})`,
+        ]);
+        const detail = [format('p3BagCopies', available.length), `Lv.${maxLv}`, ...sockets, itemInfo(id)].join(' · ');
         const row = this.bagRow(list, id, detail);
         if (!available.length || !editor) continue;
-        const preview = editor.preview({kind: 'salvage', copyId: available[0].copyId});
+        const targetCopy = available[0];
+        const preview = editor.preview({kind: 'salvage', copyId: targetCopy.copyId});
         if (!preview) continue;
-        const action = format('p3Salvage', DUNGEON_BUILD.salvageShards);
+        const refund = supportSalvageShards(supportCopyLevel(targetCopy));
+        const action = format('p3Salvage', refund);
+        const salvageName = format('p3SupportNameLv', itemName(id), supportCopyLevel(targetCopy));
         const salvage = button(row, action, () => {
-          const title = format('p3SalvageCheck', itemName(id));
+          const title = format('p3SalvageCheck', salvageName);
           this.openPicker(salvage, t('p3BagSupports'), picker =>
             this.confirmEdit(picker, title, [action], preview, editor, () => picker.dialog.close()));
         }, 'salvage-' + id);
-        salvage.setAttribute('aria-label', format('p3SalvageCheck', itemName(id)) + ' · ' + action);
+        salvage.setAttribute('aria-label', format('p3SalvageCheck', salvageName) + ' · ' + action);
         salvage.dataset.salvage = id;
       }
       if (!build.copies.length) node('p', list).textContent = t('p3BagEmpty');
     } else {
+      node('strong', list).textContent = t('p3UpgradesSkills');
       for (const slot of build.slots) {
         if (!slot.activeId) continue;
         const slotLabel = t(slotNames[slot.slotId]);
@@ -738,6 +782,44 @@ export class DungeonP3Panel {
         if (editor && build.shards < cost) node('small', upgrade).textContent = format('p3ShardsMissing', cost - build.shards);
         upgrade.dataset.upgrade = slot.slotId;
       }
+
+      if (build.copies.length) {
+        node('strong', list).textContent = t('p3UpgradesSupports');
+        const slotRank: Record<DungeonSlotId, number> = { main: 0, sub1: 1, sub2: 2 };
+        const sortedCopies = [...build.copies].sort((a, b) => {
+          const aEq = a.location !== 'bag' ? slotRank[a.location.slotId] : 9;
+          const bEq = b.location !== 'bag' ? slotRank[b.location.slotId] : 9;
+          if (aEq !== bEq) return aEq - bEq;
+          return supportCopyLevel(b) - supportCopyLevel(a);
+        });
+        for (const copy of sortedCopies) {
+          const level = supportCopyLevel(copy);
+          const cost = supportUpgradeCost(level);
+          const where = copy.location === 'bag' ? t('p3Bag') : socketLabel(copy.location);
+          const detail = format('p3Level', where, level);
+          const row = this.bagRow(list, copy.supportId, detail);
+          if (cost === undefined) {
+            node('small', row).textContent = t('p3ErrorLevel');
+            continue;
+          }
+          const preview = editor?.preview({kind: 'upgradeSupport', copyId: copy.copyId});
+          const title = format('p3Upgrade', level + 1, cost);
+          const upgrade = button(row, title, () => {
+            if (preview && editor) this.openPicker(upgrade, t('p3UpgradesSupports'), picker =>
+              this.confirmEdit(
+                picker,
+                title,
+                [format('p3SupportNameLv', itemName(copy.supportId), level) + ' · ' + where],
+                preview,
+                editor,
+                () => picker.dialog.close(),
+              ));
+          }, 'upgrade-support-' + copy.copyId);
+          upgrade.disabled = !preview;
+          if (editor && build.shards < cost) node('small', upgrade).textContent = format('p3ShardsMissing', cost - build.shards);
+          upgrade.dataset.upgradeSupport = copy.copyId;
+        }
+      }
     }
   }
 
@@ -751,12 +833,8 @@ export class DungeonP3Panel {
 
   private renderDelta(parent: HTMLElement, slotId: DungeonSlotId, before: DungeonBuild, after: DungeonBuild, run: PanelRun,
     showSlot = true) {
-    function stats(build: DungeonBuild) {
-      const slot = build.slots.find(slot => slot.slotId === slotId)!;
-      const supports = build.copies.filter(copy => copy.location !== 'bag' && copy.location.slotId === slotId);
-      return slot.activeId ? resolveDungeonSkill(slot.activeId, slot.level, supports.map(copy => copy.supportId), run.nodeStats) : null;
-    }
-    const oldStats = new Map(describe(stats(before))), newStats = new Map(describe(stats(after)));
+    const oldStats = new Map(describe(resolveDungeonSlotStats(before, slotId, run.nodeStats)));
+    const newStats = new Map(describe(resolveDungeonSlotStats(after, slotId, run.nodeStats)));
     for (const key of new Set([...oldStats.keys(), ...newStats.keys()])) {
       const old = oldStats.get(key) ?? 0, next = newStats.get(key) ?? 0;
       if (old === next) continue;
