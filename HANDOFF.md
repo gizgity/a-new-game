@@ -17,5 +17,9 @@ Hoàn tất initiative `hd2d-redesign` trên `main`: chuyển toàn bộ CURSEBR
     - Đã cài 3 skill từ `gamedev-skills/awesome-gamedev-agent-skills` vào `.agents/skills/` (`level-design`, `procedural-gen`, `threejs-materials-lighting`).
     - Kiểm tự động: `npm run typecheck`, `npm test` (**263/263 PASS**), `npm run build` PASS.
 
+- **Polish sau H-P7 (`2026-12-03`):**
+  - **Solid Enemy Occlusion (giống Boss):** bỏ occlusion fade trên quái thường (pack actors, Boss adds và static preview) trong `src/render/three/ThreeActorLayer.ts`, giữ alpha `1.0` (`normalBuckets[0]`, `depthWrite: true`, `transparent: false`) để khi nhân vật đứng sau quái thì nhân vật bị che bởi quái theo depth buffer và quái không bị mờ/mất visibility.
+  - Kiểm tự động: `npm run typecheck`, `npm test` (**263/263 PASS**), `npm run build` PASS.
+
 ## NEXT ACTION
-Chờ yêu cầu tiếp theo của User (tối ưu/polish thêm, tính năng gameplay mới, hoặc mở initiative mới).
+User playtest kiểm tra hành vi đứng sau quái thường và Boss adds (nhân vật bị che, quái giữ 100% visibility giống Boss) trên bản deploy GitHub Pages; chờ phản hồi hoặc yêu cầu tiếp theo.

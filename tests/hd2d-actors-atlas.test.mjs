@@ -602,8 +602,8 @@ if (typeof module.registerHooks === 'function') {
       assert.equal(turretAnchor.visible, true);
       assert.equal(turretAnchor.children[0].material, playerAtlas.materials.normalBuckets[0]);
       assert.equal(firstPoolAnchor.visible, true);
-      // After 30ms occluded at 11/s: alpha = 1.0 - 0.33 = 0.67 -> quantized bucket 2 (0.66)
-      assert.equal(firstPoolAnchor.children[0].material, packAtlas.materials.normalBuckets[2]);
+      // Enemy stays 100% solid/opaque (bucket 0) when Player stands behind it, matching Boss occlusion
+      assert.equal(firstPoolAnchor.children[0].material, packAtlas.materials.normalBuckets[0]);
 
       // Verify flat === true disables castShadow and clears customDepthMaterial
       const hookCard = layer.hookCard;

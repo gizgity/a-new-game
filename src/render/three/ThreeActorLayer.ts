@@ -12,11 +12,9 @@ import type { DungeonPackActor } from '../../game/dungeon/encounters';
 import type { Point } from '../../game/dungeon/geometry';
 import type { DungeonP2Run } from '../../game/dungeon/p2Run';
 import {
-  BODY_OCCLUSION,
   NAIL_PROP,
   P4_ART,
   SEAL_DECAL,
-  occludesPlayer,
   p4Aim,
   p4Alpha,
   p4Frame,
@@ -147,7 +145,7 @@ interface EndedActor {
   readonly detonation: boolean;
 }
 
-interface MotionState extends OcclusionFadeState {
+interface MotionState {
   prevX: number;
   prevY: number;
   x: number;
@@ -243,7 +241,6 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
   private readonly packArtById: ReadonlyMap<string, PackArt>;
   private readonly reinforcementArt: PackArt;
   private readonly worldActors: WorldDefinition['packAnchors'][number]['members'];
-  private readonly previewStates: OcclusionFadeState[];
 
   private readonly playerCard: ActorCard;
   private readonly turretCard: ActorCard;
@@ -314,7 +311,6 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
     this.bossProfile = bossProfile;
     this.useCustomDepth = backend === 'webgl2';
     this.worldActors = world.packAnchors.flatMap(anchor => anchor.members);
-    this.previewStates = this.worldActors.map(() => ({ fadeAlpha: 1.0, occludedHoldSec: 0 }));
 
     this.playerAtlasKey = atlases.get('player-hd2d') ? 'player-hd2d' : ACTOR_TEXTURE;
     this.turretAtlasKey = atlases.get('player-hd2d') ? 'player-hd2d' : 'dungeon-p3-skills';
@@ -531,8 +527,6 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
         stride: 0,
         moving: false,
         tick: this.tick,
-        fadeAlpha: 1.0,
-        occludedHoldSec: 0,
       };
       state.prevX = point.x;
       state.prevY = point.y;
@@ -541,8 +535,6 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
       state.stride = 0;
       state.moving = false;
       state.tick = this.tick;
-      state.fadeAlpha = 1.0;
-      state.occludedHoldSec = 0;
       this.motionStates.set(id, state);
       return state;
     }
@@ -720,7 +712,7 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
     if (live) {
       this.renderLiveCombat(frame, live, dtSec, lighting);
     } else {
-      this.renderStaticPreview(frame, dtSec);
+      this.renderStaticPreview(frame);
       if (lighting) {
         lighting.setBossLight(null, this.bossProfile, false);
       }
@@ -935,7 +927,7 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
     }
   }
 
-  private renderStaticPreview(frame: DungeonRenderFrame, dtSec: number): void {
+  private renderStaticPreview(frame: DungeonRenderFrame): void {
     const viewport = frame.camera.visibleRect;
     const useLegacyOccult =
       this.packAtlasKey !== 'pack-actors-hd2d' && this.atlases.get(ACTOR_TEXTURE) !== undefined;
@@ -949,21 +941,6 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
       if (this.activePoolCount >= this.actorPool.length) break;
 
       const card = this.actorPool[this.activePoolCount++];
-      const occluded = occludesPlayer(
-        frame.player,
-        m,
-        0.75,
-        BODY_OCCLUSION.add.halfWidth,
-        BODY_OCCLUSION.add.height,
-      );
-      const previewState = this.previewStates[i];
-      stepOcclusionFade(
-        previewState.fadeAlpha,
-        previewState.occludedHoldSec,
-        occluded,
-        dtSec,
-        previewState,
-      );
 
       let frameName: string;
       let pivot: readonly number[];
@@ -975,6 +952,7 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
         pivot = this.packPivot;
       }
 
+      // Keep enemies 100% solid/visible when Player walks behind them (matching Boss occlusion).
       card.anchor.position.set(m.x * SCALE, 0, m.y * SCALE);
       card.anchor.visible = this.applyCard(
         card,
@@ -985,7 +963,7 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
         1,
         1,
         false,
-        previewState.fadeAlpha,
+        1.0,
         false,
       );
     }
@@ -1023,7 +1001,6 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
             add.windup,
             this.tick < add.recoveryUntil,
             true,
-            dtSec,
           );
         }
       }
@@ -1046,7 +1023,6 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
           cue,
           state.phase === 'recovery',
           false,
-          dtSec,
         );
       }
     }
@@ -1102,7 +1078,6 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
     windup: PackWindup | null,
     recovering: boolean,
     isAdd: boolean,
-    dtSec: number,
   ): void {
     if (this.activePoolCount >= this.actorPool.length) return;
 
@@ -1129,14 +1104,6 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
 
     const frameName = packFrameName(art, finalFacing, pose, cue ?? undefined, false);
     const scale = isAdd ? (this.reinforcementArt.reinforcementScale ?? 1) : 1;
-    const occluded = occludesPlayer(
-      playerPos,
-      point,
-      0.75,
-      BODY_OCCLUSION.add.halfWidth,
-      BODY_OCCLUSION.add.height,
-    );
-    stepOcclusionFade(motion.fadeAlpha, motion.occludedHoldSec, occluded, dtSec, motion);
 
     const card = this.actorPool[this.activePoolCount++];
     const dx = rx - playerPos.x;
@@ -1152,6 +1119,7 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
       card.mesh.customDepthMaterial = nearPlayer ? atlas.materials.depth : undefined;
     }
 
+    // Keep enemies 100% solid/visible when Player walks behind them (matching Boss occlusion).
     card.anchor.position.set(rx * SCALE, 0, ry * SCALE);
     card.anchor.visible = this.applyCard(
       card,
@@ -1162,7 +1130,7 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
       scale,
       scale * idleBreath,
       isHit,
-      motion.fadeAlpha,
+      1.0,
       false,
     );
     if (card.anchor.visible) {
@@ -1583,7 +1551,6 @@ export class ThreeActorLayer implements ThreeAdapterLayer {
     this.contactShadowMat.dispose();
     this.contactShadowTex.dispose();
 
-    this.previewStates.length = 0;
     this.motionStates.clear();
     this.motionPool.length = 0;
     this.seenMotionIds.clear();
