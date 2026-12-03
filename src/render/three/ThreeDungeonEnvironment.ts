@@ -7,6 +7,12 @@ import {
   disposeThreeEnvironmentAssets,
   type ThreeEnvironmentAssets,
 } from './ThreeEnvironmentAssets.js';
+import {
+  ThreeEnvPropsLayer,
+  disposeThreeEnvPropsKit,
+  type ThreeEnvPropTextures,
+  type ThreeEnvPropsKit,
+} from './ThreeEnvPropsLayer.js';
 import type { RoomLightAnchor } from './ThreeLightingAndPost';
 
 const TEX_SIZE = 256;
@@ -679,6 +685,8 @@ export class ThreeDungeonEnvironment {
   private targetGateScaleY = 1.0;
   private targetGateOpacity = 0.72;
   private hideGateWhenSettled = false;
+  private readonly propsKit: ThreeEnvPropsKit | null;
+  private readonly envPropsLayer: ThreeEnvPropsLayer | null = null;
   private disposed = false;
 
   constructor(
@@ -687,8 +695,10 @@ export class ThreeDungeonEnvironment {
     sessionToken: string,
     materialFactory?: ThreeEnvironmentMaterialFactory,
     envAssets: ThreeEnvironmentAssets | null = null,
+    propsKit: ThreeEnvPropsKit | null = null,
   ) {
     this.envAssets = envAssets;
+    this.propsKit = propsKit;
     if (envAssets) {
       this.fallbackMaps = null;
     } else {
@@ -1125,6 +1135,49 @@ export class ThreeDungeonEnvironment {
       dc += 2;
     }
 
+    if (propsKit && world.decorationSeed !== undefined && Array.isArray(world.packAnchors)) {
+      const buildCutawayPropMat = (textures: ThreeEnvPropTextures): THREE.Material => {
+        if (materialFactory && textures.normalMap && textures.roughnessMap) {
+          const handle: CutawayUniformHandle = { value: this.cutawayUniform.value };
+          this.cutawayHandles.push(handle);
+          return materialFactory.createWallMaterial(
+            {
+              map: textures.map,
+              normalMap: textures.normalMap,
+              roughnessMap: textures.roughnessMap,
+              emissiveMap: textures.emissiveMap,
+              emissiveIntensity: 1.2,
+              color: 0xd8e2ff,
+              roughness: 1.0,
+              metalness: 0.14,
+            },
+            this.playerPos.value,
+            handle,
+          );
+        }
+        const mat = new THREE.MeshStandardMaterial({
+          map: textures.map,
+          color: 0xd8e2ff,
+          roughness: 1.0,
+          metalness: 0.14,
+          ...(textures.normalMap
+            ? { normalMap: textures.normalMap, normalScale: new THREE.Vector2(0.85, 0.85) }
+            : {}),
+          ...(textures.roughnessMap ? { roughnessMap: textures.roughnessMap } : {}),
+          ...(textures.emissiveMap
+            ? { emissive: 0xffffff, emissiveMap: textures.emissiveMap, emissiveIntensity: 1.2 }
+            : {}),
+        });
+        applyWebGLCutawayShader(mat, this.playerPos, this.cutawayUniform);
+        return mat;
+      };
+      this.envPropsLayer = new ThreeEnvPropsLayer(this.group, world, propsKit, buildCutawayPropMat);
+      dc += this.envPropsLayer.drawCalls;
+      for (let i = 0; i < this.envPropsLayer.lightAnchors.length; i++) {
+        this.lightAnchors.push(this.envPropsLayer.lightAnchors[i]);
+      }
+    }
+
     this.drawCalls = dc;
     scene.add(this.group);
     this.applyGateTarget('locked', true);
@@ -1262,6 +1315,8 @@ export class ThreeDungeonEnvironment {
     this.brazierFlameMesh?.geometry.dispose();
     this.brazierFlameMesh?.dispose();
     this.brazierFlameMaterial?.dispose();
+    this.envPropsLayer?.dispose();
+    disposeThreeEnvPropsKit(this.propsKit);
 
     if (this.envAssets) {
       disposeThreeEnvironmentAssets(this.envAssets);

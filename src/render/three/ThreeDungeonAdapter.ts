@@ -29,6 +29,10 @@ import {
   disposeThreeEnvironmentAssets,
   loadThreeEnvironmentAssets,
 } from './ThreeEnvironmentAssets';
+import {
+  disposeThreeEnvPropsKit,
+  loadThreeEnvPropsKit,
+} from './ThreeEnvPropsLayer';
 import { ThreeLightingAndPost } from './ThreeLightingAndPost';
 
 const WEBGPU_INIT_TIMEOUT_MS = 5000;
@@ -355,7 +359,7 @@ export class ThreeDungeonAdapter implements DungeonRendererAdapter {
       const maxAnisotropy =
         typeof caps?.getMaxAnisotropy === 'function' ? caps.getMaxAnisotropy() : 4;
 
-      const [lightingRes, atlasesRes, wallFactoryRes, envAssetsRes] = await Promise.allSettled([
+      const [lightingRes, atlasesRes, wallFactoryRes, envAssetsRes, propsKitRes] = await Promise.allSettled([
         ThreeLightingAndPost.create(
           this.scene,
           this.cameraRig.camera,
@@ -373,6 +377,7 @@ export class ThreeDungeonAdapter implements DungeonRendererAdapter {
         })(),
         activeBackend === 'webgpu' ? createWebGPUWallMaterialFactory() : Promise.resolve(undefined),
         loadThreeEnvironmentAssets(context.assetUrl, context.signal, maxAnisotropy),
+        loadThreeEnvPropsKit(context.assetUrl, context.signal),
       ]);
 
       if (this.destroyed || context.signal.aborted) {
@@ -380,6 +385,9 @@ export class ThreeDungeonAdapter implements DungeonRendererAdapter {
         if (atlasesRes.status === 'fulfilled') atlasesRes.value.dispose();
         if (envAssetsRes.status === 'fulfilled') {
           disposeThreeEnvironmentAssets(envAssetsRes.value.assets);
+        }
+        if (propsKitRes.status === 'fulfilled') {
+          disposeThreeEnvPropsKit(propsKitRes.value);
         }
         throw createAbortError(context.signal);
       }
@@ -390,6 +398,9 @@ export class ThreeDungeonAdapter implements DungeonRendererAdapter {
         if (envAssetsRes.status === 'fulfilled') {
           disposeThreeEnvironmentAssets(envAssetsRes.value.assets);
         }
+        if (propsKitRes.status === 'fulfilled') {
+          disposeThreeEnvPropsKit(propsKitRes.value);
+        }
         if (lightingRes.status === 'rejected') throw lightingRes.reason;
         if (atlasesRes.status === 'rejected') throw atlasesRes.reason;
         throw (wallFactoryRes as PromiseRejectedResult).reason;
@@ -398,6 +409,7 @@ export class ThreeDungeonAdapter implements DungeonRendererAdapter {
       this.lighting = lightingRes.value;
       this.atlases = atlasesRes.value;
       const envAssets = envAssetsRes.status === 'fulfilled' ? envAssetsRes.value.assets : null;
+      const propsKit = propsKitRes.status === 'fulfilled' ? propsKitRes.value : null;
 
       this.environment = new ThreeDungeonEnvironment(
         this.scene,
@@ -405,6 +417,7 @@ export class ThreeDungeonAdapter implements DungeonRendererAdapter {
         context.sessionToken,
         wallFactoryRes.value,
         envAssets,
+        propsKit,
       );
 
       const actorLayer = new ThreeActorLayer(

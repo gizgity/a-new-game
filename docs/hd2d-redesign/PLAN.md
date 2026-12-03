@@ -2,7 +2,7 @@
 
 - **Branch:** `spike/hd2d-redesign` *(cách ly khỏi `main`, không đụng `docs/dungeon-redesign/`)*
 - **Baseline Approval:** User `"duyệt"` (`2026-11-29`) · **P0 Roadmap Approval:** User `"duyệt"` (`2026-11-29`)
-- **Active Milestone:** `H-P6` (`AWAITING PLAYTEST` — đã gỡ bỏ hoàn toàn `phaser` & chuyển Three.js HD-2D làm renderer mặc định duy nhất cho Web; PC packaging bỏ qua theo quyết định User `2026-12-03`)
+- **Active Milestone:** Toàn bộ roadmap `H-P1`..`H-P7` + Rework 3D GPU VFX skill 4 Boss đã **`DONE` / `ACCEPTED`** (`2026-12-03`)
 - **Tài liệu tham chiếu sâu (giữ nguyên làm nguồn chi tiết khi cần):**
   - Brainstorm & Audit gốc: [SPIKE.md](../spikes/hd2d-redesign/SPIKE.md) · [BASELINE.md](../spikes/hd2d-redesign/BASELINE.md)
   - Spec kỹ thuật `H-P1` & `H-P2` rev1: [H-P1_RENDER_ADAPTER.md](planning/specs/H-P1_RENDER_ADAPTER.md) · [H-P1_THREE_PIPELINE.md](planning/specs/H-P1_THREE_PIPELINE.md) · [H-P2_ENV_PBR_SPEC.md](planning/specs/H-P2_ENV_PBR_SPEC.md) · [H-P2_ACTORS_ATLAS_SPEC.md](planning/specs/H-P2_ACTORS_ATLAS_SPEC.md)
@@ -60,8 +60,8 @@ Thiết kế lại toàn diện lớp đồ họa, VFX, nhân vật, môi trư�
 | **H-P3** | Mở rộng khung hình animation Player hiện tại (`Idle 4f`, `Walk 4f`, combo `light1..3/heavy/attack`, `shoot/cast/dash` + afterimage + nội suy mượt 60/120/144Hz) + GPU Combat VFX (`A1..A8`, Support/Dash/Flask, đòn quái) + Combat Feel + P0 Telegraph Readability | `H-P1`, `H-P2` | Plan duyệt + Visual Approval + Playtest | `DONE` (`ACCEPTED` 2026-12-01) |
 | **H-P4** | 4 Bosses HD-2D Art (Chain Warden, Void Archer, Seal Binder, Abyss Regent) + Signature Boss VFX / arena props / phase transitions cho D1–D9 + Mở rộng khung hình animation cho 4 loại quái thường (`Grunt`/`Archer`/`Volatile`/`Bulwark`) | `H-P2`, `H-P3` | Visual Approval (4 Boss + Pack anim) + Playtest D1–D9 | `DONE` (`ACCEPTED` 2026-12-02; VFX skill Boss để rework sau) |
 | **H-P5** | Fractured Occult Crisp HUD (vitals, skill bar, boss bar, minimap, mobile touch) & Full Expedition UX (menu, cây 9 nấc, reward/build, pause, settings, tutorial) `vi`/`en` | `H-P1`, `H-P2` | Visual Approval (Mobile + Desktop 4 góc) + Playtest | `DONE` (`ACCEPTED` 2026-12-03) |
-| **H-P6** | Gỡ bỏ hoàn toàn `phaser` (9 file Phaser-only + strip 2 helper + gỡ pkg `phaser`), chuyển Three.js HD-2D làm renderer mặc định duy nhất cho Web *(PC wrapper bỏ qua theo chốt User `2026-12-03`)* | `H-P3..H-P5` | Verify + Nghiệm thu Web | `IN_PROGRESS` (AWAITING PLAYTEST) |
-| **H-P7** | Random Environment Props (obstacle, vách, cửa, phòng nhỏ, đồ trang trí) sinh theo `mapSeed` — xem [mục 6](#6-milestone-h-p7--random-environment-props-chờ-user-duyệt-khi-đến-lượt) | `H-P6` | Plan duyệt + Visual Approval + Playtest | `TODO` (chờ chốt chi tiết sau `H-P6`) |
+| **H-P6** | Gỡ bỏ hoàn toàn `phaser` (9 file Phaser-only + strip 2 helper + gỡ pkg `phaser`), chuyển Three.js HD-2D làm renderer mặc định duy nhất cho Web *(PC wrapper bỏ qua theo chốt User `2026-12-03`)* | `H-P3..H-P5` | Verify + Nghiệm thu Web | `DONE` (`ACCEPTED` 2026-12-03) |
+| **H-P7** | Random Environment Props (14 Blender 5.3 3D Pixel-PBR props `.glb` `InstancedMesh` + 10 Room Blueprints không lặp + 4 Floor Zones + 3 Lighting Moods + dynamic cutaway) — xem [mục 6](#6-milestone-h-p7--random-environment-props-rev4--blender-53-3d-kit--10-room-blueprints) | `H-P6` | Visual Gate + User Playtest | `DONE` (`ACCEPTED` `2026-12-03`) |
 
 ---
 
@@ -268,39 +268,25 @@ Thiết kế lại toàn diện lớp đồ họa, VFX, nhân vật, môi trư�
 - **Nghiệm thu (`2026-12-01`):** `typecheck`, `npm test` (261/261), `npm run build` PASS. User chốt **`ok đạt` (`ACCEPTED` `2026-12-01`)** sau các bản sửa cuối (`A6` dịu sáng, sprite sheet AI 1:1 `116` frame + normal map `896×512`, `TURRET_PIVOT = [0.5, 56/60]`, nội suy mượt `renderP` chống nhòe 120/144Hz, và `heldPose` + xoay vòng combo `light1..3/heavy`).
 ---
 
-## 6. Milestone `H-P7` — Random Environment Props (chờ User duyệt khi đến lượt)
+## 6. Milestone `H-P7` — Random Environment Props (rev4 — Blender 5.3 3D Kit + 10 Room Blueprints)
 
-> Trạng thái: `TODO` *(đổi tên từ `H-P2E` sang `H-P7` theo quyết định User `2026-12-01`, làm sau `H-P6`)* · `User approved: (chưa)` · Chưa code, chưa tạo art.
+> Trạng thái: **`DONE` (`ACCEPTED` `2026-12-03` — User `"ok duyeejt"`)** · `User scope approved: 2026-12-03` · `User Visual Approval: duyệt (2026-12-03)`
 
-### Vấn đề
-Môi trường hiện chỉ có sàn, tường, đèn (+ trụ/cổng/nghi lễ/đài lửa của `H-P2`). Chưa có obstacle, vách, cửa, phòng nhỏ → phòng trống, thiếu chiến thuật vị trí và thiếu chiều sâu thị giác.
+### Quyết định đã chốt (`2026-12-03`)
+1. **A1 (Gameplay & Va chạm):** Kết hợp cả **Blocking Obstacles** (va chạm thật chặn di chuyển/đạn & điều hướng quái qua `WorldQueries.setObstacleCells`, bảo đảm mọi `member.radius` & BFS 3×3 liên thông) và **Decorative Props** (kiến trúc ốp tường, cờ rách, cụm bình/đá vỡ, phân vùng sàn).
+2. **A2 (Đồ họa Blender 5.3 + Pixel-PBR):** Dựng **14 props 3D** có bevel/silhouette/UV sạch trong **Blender 5.3** (`tools/blender/`), dùng chung **1 trim-sheet 512×512 Pixel-PBR (`NearestFilter`)**, xuất [dungeon-props-kit.glb](../../public/assets/hd2d/props/dungeon-props-kit.glb), render bằng `THREE.InstancedMesh` + **Bayer dither cutaway** cho 6 prop cao phía Nam + bóng tiếp sàn mềm.
+3. **A3 (10 Room Blueprints không lặp + Floor Zoning + Lighting Moods):** Áp chuẩn skill `.agents/skills/level-design`, `procedural-gen`, `threejs-materials-lighting`: 10 mẫu phòng riêng biệt rút theo Bag/Deck không lặp (`grand_shrine`, `colonnade_ns`, `crossroads_plaza`, `royal_crypt`, `war_bastion`, `execution_yard`, `collapsed_cloister`, `twin_obelisks_hall`, `reliquary_vault`, `ritual_amphitheater`), **4 kiểu phân vùng sàn** (`carpet`, `mosaic`, `ritual_seal`, `cracked_stone`), **3 tông ánh sáng** (`sanctum_cyan`, `torch_amber`, `crypt_violet`), cổng vòm hành lang nối kín tường 2 bên, và **0 blocking obstacle trong phòng Boss**.
 
-### Hướng đã thảo luận (2026-12-01)
-- **Không dùng Image-to-3D `.glb`** cho môi trường: lệch pixel-art HD-2D, nặng cho mobile (6/4 `PointLight`, 200 quái), camera ¾ gần orthographic không cần chi tiết mọi góc.
-- **B — Khối 3D đơn giản + PBR texture** (tái dùng bộ `wall-*` Bước 4, merged world-space UV) cho vách, khung cửa, phòng nhỏ.
-- **A — Sprite pixel-art billboard + normal map** (qua `$game-art`) cho obstacle/đồ trang trí; `InstancedMesh` + Ground Contact Shadow.
+### Hiện thực đã nghiệm thu
+- **Blender Pipeline & Visual Gate (`duyệt` `2026-12-03`):** [generate_props_atlas.py](../../tools/blender/generate_props_atlas.py), [build_env_props.py](../../tools/blender/build_env_props.py), source [dungeon-props-kit.blend](art/H-P7-PROPS/dungeon-props-kit.blend), runtime [dungeon-props-kit.glb](../../public/assets/hd2d/props/dungeon-props-kit.glb).
+- **Room Blueprint Generator ([src/game/dungeon/envProps.ts](../../src/game/dungeon/envProps.ts)):** deterministic theo `world.decorationSeed`, đối xứng gương + fallback bám trục lưới, kiểm `member.radius + 2` và BFS 3×3 liên thông.
+- **Va chạm & Nav ([src/game/dungeon/queries.ts](../../src/game/dungeon/queries.ts), [src/game/dungeon/expeditionApp.ts](../../src/game/dungeon/expeditionApp.ts)):** `WorldQueries.setObstacleCells()` nạp vào `session.queries` khi chơi thật (giữ nguyên 100% `world.digest` & `V-06` baseline digests).
+- **Render Three.js GLB + `InstancedMesh` ([src/render/three/ThreeEnvPropsLayer.ts](../../src/render/three/ThreeEnvPropsLayer.ts), [ThreeDungeonEnvironment.ts](../../src/render/three/ThreeDungeonEnvironment.ts), [ThreeDungeonAdapter.ts](../../src/render/three/ThreeDungeonAdapter.ts)):** nạp song song `dungeon-props-kit.glb` qua `GLTFLoader` + `NearestFilter`, 4 kiểu floor zoning, bóng tiếp sàn, dynamic cutaway WebGPU/WebGL2 và room light mood anchors.
+- **Core logic tests ([tests/dungeon-env-props.test.mjs](../../tests/dungeon-env-props.test.mjs)):** 263/263 PASS (kiểm 10/10 phòng không lặp, đủ 14 loại prop, 0 blocking Boss/Gate, lối đi cổng vòm, mọi `member.radius` và `queries.path(12)` qua 5 seed D1–D9).
 
-### Phạm vi IN (đề xuất)
-1. **Prop catalog nhỏ** (~6–10 loại: cột gãy, thùng/hòm, bàn tế, tượng, đống đá, giá xương/chuỗi xích, bình vỡ…) theo palette Neon Occult.
-2. **Sinh ngẫu nhiên deterministic** từ `decorationSeed` (`streamSeed(mapSeed, 'decoration')`, đã có ở `world.ts`) → cùng seed ra cùng map; không dùng `Math.random`.
-3. **Luật đặt:** không chặn lối vào/ra, không đè spawn/cổng/trụ/nghi lễ/đài lửa; mọi ô đi được vẫn liên thông (kiểm bằng BFS/`isBlocked`); chừa khoảng trống quanh player spawn và phòng Boss.
-4. **Hai lớp prop:** *decorative* (không va chạm) và *blocking* (obstacle có va chạm).
-5. **Vách/cửa/phòng nhỏ:** bố cục dựng từ khối box tái dùng tường rev2; cửa dùng trạng thái cổng sẵn có.
-
-### Phạm vi OUT
-- Không đổi balance/damage/AI/boss timing; không thêm cơ chế phá/đẩy prop; không Image-to-3D; không đổi `ART_BIBLE.md`/DDR.
-
-### Câu hỏi User cần chốt TRƯỚC khi implement
-1. **Prop blocking có ảnh hưởng gameplay không?** Nếu có, obstacle thành vật cản thật (va chạm + `isBlocked` + nav quái + `PackNavigation`) → đụng core simulation, cần test; nếu chỉ decorative thì chỉ là render.
-2. **Phạm vi vách/phòng nhỏ:** chỉ vẽ trang trí trong phòng hiện có, hay đổi cả layout/room template (`world.ts`)?
-3. **Có áp dụng cho phòng Boss không** (hay giữ arena sạch, chỉ prop arena của `H-P4`)?
-4. **Số lượng/mật độ** prop mỗi phòng và ưu tiên hiệu năng 60 FPS mobile.
-5. **Thứ tự:** làm sau `H-P2` rev2 Bước 6 (nghiệm thu) hay chen trước?
-
-### Checklist (dự kiến, chốt sau khi User duyệt)
-- [ ] Audit nhanh `world.ts` (`decorationSeed`), `queries.ts` (`isBlocked`), `ThreeDungeonEnvironment.ts`; đối chiếu ≥3 game tham khảo (đề xuất: Hades, Enter the Gungeon, Octopath/Triangle Strategy HD-2D).
-- [ ] `$game-art`: concept bộ prop + mockup runtime → **User Visual Approval** → production asset.
-- [ ] Core logic: bộ sinh vị trí deterministic + luật đặt + kiểm liên thông (có test core logic; nếu có blocking thì test thêm va chạm/nav).
-- [ ] Render: `InstancedMesh`/billboard + contact shadow, vách/cửa/phòng nhỏ.
-- [ ] Verify `npm run typecheck`, `npm test`, `npm run build`; đo FPS mobile/desktop.
-- [ ] Bàn giao playtest (scope, thao tác Mobile/Desktop, kết quả mong đợi) → **DỪNG chờ User**.
+### Checklist `H-P7`
+- [x] Chốt phạm vi + hướng Blender 5.3 Pixel-PBR + Room Archetypes (`2026-12-03`).
+- [x] Bước 1 Visual Gate: render `contact_sheet.png` + `room_mockup.png` → **User duyệt (`2026-12-03`)**.
+- [x] Bước 2 Integration + nâng cấp rev3/rev4 (cài 3 skill `level-design`/`procedural-gen`/`threejs-materials-lighting`, 10 Room Blueprints không lặp, 4 Floor Zones, 3 Lighting Moods, cổng vòm dính tường, bóng tiếp sàn).
+- [x] Verify `npm run typecheck`, `npm test` (**263/263 PASS**), `npm run build` PASS.
+- [x] User Playtest & nghiệm thu (`ok duyeejt`, `2026-12-03`) → chốt `DONE`, commit & deploy.

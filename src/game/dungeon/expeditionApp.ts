@@ -19,6 +19,7 @@ import {
 } from './expeditionProfile';
 import { ExpeditionController, type NodeOutcomeEnvelope } from './expeditionRun';
 import { collectPathModifiers } from './expeditionTree';
+import { generateDungeonProps } from './envProps';
 import { clamp, type Point } from './geometry';
 import { DungeonP2Audio } from './p2Audio';
 import type { MapIdentity } from './roster';
@@ -1270,6 +1271,10 @@ export function mountDungeonExpeditionFixture(
       }
       adapter = nextAdapter;
       session = new WorldSession(d);
+      const envProps = generateDungeonProps(d);
+      if (envProps.blockingCells.length > 0) {
+        session.queries.setObstacleCells(envProps.blockingCells);
+      }
       sequence = 0;
       p2Audio.reset(session.token);
       const normal = d.layout.entryHeading;

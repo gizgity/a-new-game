@@ -193,6 +193,26 @@ export class WorldQueries {
     this.profileCaches.clear();
   }
 
+  /** Marks deterministic blocking environment prop cells as solid obstacles in the live query grid. */
+  setObstacleCells(cells: readonly { readonly gx: number; readonly gy: number }[]): void {
+    let changed = false;
+    const w = this.grid.width;
+    const h = this.grid.height;
+    for (let i = 0; i < cells.length; i++) {
+      const { gx, gy } = cells[i];
+      if (gx < 0 || gy < 0 || gx >= w || gy >= h) continue;
+      const idx = gy * w + gx;
+      if (this.openGrid[idx] !== 0) {
+        this.openGrid[idx] = 0;
+        changed = true;
+      }
+    }
+    if (changed) {
+      this.version++;
+      this.profileCaches.clear();
+    }
+  }
+
   private getProfileCache(profile: string): ProfileCache {
     let cache = this.profileCaches.get(profile);
     if (!cache) {
