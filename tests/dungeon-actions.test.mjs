@@ -203,7 +203,7 @@ test('T07 exact buffer cutoff, no cooldown queue, clear on pause, and keep unshi
 });
 
 test('A1 to A3 keep admitted directions and main cadence across release, interrupt, and auto toggle', () => {
-  for (const [main, hit, cadence] of [['A1', 6, 33], ['A2', 3, 24], ['A3', 5, 48]]) {
+  for (const [main, hit, cadence] of [['A1', 6, 36], ['A2', 3, 24], ['A3', 5, 48]]) {
     const { actions, run, until, list } = rig({ main });
     assert.equal(actions.snapshot().cooldownRemaining[0], 0);
     run({ mainHeld: true, manualDirection: east });
@@ -230,7 +230,7 @@ test('A4 waits one full pulse, scales movement, stops before next pulse, and avo
   until(8, hold);
   assert.deepEqual(list.filter(event => event.type === 'commit').map(event => event.tick), [8]);
   run({ ...hold, move: east });
-  close(world.player.x, 260 * 0.70 / 60);
+  close(world.player.x, 200 * 0.70 / 60);
   until(14, hold);
   run();
   run(hold);

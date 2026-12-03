@@ -13,7 +13,7 @@ type EffectBase = {
 };
 
 export const DUNGEON_EFFECTS: Record<SkillId, EffectBase> = {
-  A1: { damage: 80, radius: 3.2 * D },
+  A1: { damage: 58, radius: 2.4 * D },
   A2: { damage: 75 },
   A3: { damage: 60, radius: 3.2 * D },
   A4: { damage: 16, beamWidth: 0.7 * D },
@@ -73,7 +73,7 @@ export const DUNGEON_CAPS = {
 } as const;
 
 export const DUNGEON_HIT = {
-  sweepHalfAngle: 75 * Math.PI / 180,
+  sweepHalfAngle: 52 * Math.PI / 180,
   projectileSpeed: 12 * D, projectileRange: 7 * D, fanHalfAngle: Math.PI / 15,
   chainRange: 4 * D, echoDelay: 0.18, echoDamage: 0.40,
 } as const;

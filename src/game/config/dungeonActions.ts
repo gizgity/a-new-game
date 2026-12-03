@@ -2,7 +2,7 @@ import { D } from '../dungeon/geometry.js';
 
 // DR-P3 Actions rev1, Lv1 before stat resolution. Durations are seconds.
 export const DUNGEON_MAIN = {
-  A1: { range: 3.2 * D, windup: 0.10, recovery: 0.12, interval: 0.55 },
+  A1: { range: 2.4 * D, windup: 0.10, recovery: 0.12, interval: 0.60 },
   A2: { range: 7 * D, windup: 0.05, recovery: 0.08, interval: 0.40 },
   A3: { range: 3.2 * D, windup: 0.08, recovery: 0.10, interval: 0.80 },
   A4: { range: 6.5 * D, windup: 0.12, recovery: 0, interval: 0.10 },

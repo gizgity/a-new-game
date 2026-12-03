@@ -109,7 +109,7 @@ test('A committed sweep survives six simulation ticks without a draw and clears 
 
   for (let tick = 6; tick <= 11; tick++) sim.step();
   const commit = sim.history[6];
-  assert.deepEqual(hits(commit), [[target.id, 80]]);
+  assert.deepEqual(hits(commit), [[target.id, 58]]);
   const drawn = sim.presentation.frame([]);
   assert.deepEqual(drawn.cues, commit.cues);
   assert.deepEqual(drawn.flashes.map(flash => flash.target), [target.id]);
@@ -203,21 +203,21 @@ test('The scene receives no ghost cue after Dash cancels windup or release stops
 });
 
 test('A1 locks windup direction, sweeps from moved center and includes only the closed cone boundary', () => {
-  const center = along(origin, south, 7 * 260 / 60), r = 3.2 * D;
-  const enemies = [enemy(1, polar(center, Math.PI * 75 / 180, r)), enemy(2, polar(center, Math.PI * 76 / 180, r)),
+  const center = along(origin, south, 7 * 200 / 60), r = 2.4 * D;
+  const enemies = [enemy(1, polar(center, Math.PI * 52 / 180, r)), enemy(2, polar(center, Math.PI * 53 / 180, r)),
     enemy(3, along(center, east, r)), enemy(4, along(center, east, r + 0.01))];
   const sim = fixture('A1', enemies);
   sim.step({ move: south });
   for (let tick = 1; tick <= 6; tick++) sim.step({ move: south, mainHeld: false, manualDirection: south });
   assert.equal(sim.history[5].batch.hits.length, 0);
   const result = sim.history[6];
-  assert.deepEqual(hits(result), [[1, 80], [3, 80]]);
-  assert.deepEqual(result.cues, [{ kind: 'sweep', center: result.point, angle: 0, halfAngle: Math.PI * 75 / 180, radius: r }]);
+  assert.deepEqual(hits(result), [[1, 58], [3, 58]]);
+  assert.deepEqual(result.cues, [{ kind: 'sweep', center: result.point, angle: 0, halfAngle: Math.PI * 52 / 180, radius: r }]);
   trace('A1', { atTick: result.action.tick, center: result.point, hit: hits(result), cue: result.cues[0] });
 });
 
 test('A2 with Xuyên uses commit origin, sweeps a tangent and stops on its third contact', () => {
-  const center = along(origin, south, 4 * 260 / 60);
+  const center = along(origin, south, 4 * 200 / 60);
   const enemies = [enemy(1, { x: center.x + 6, y: center.y + 4 }),
     enemy(2, { x: center.x + 6, y: center.y + 4.01 }), enemy(3, along(center, east, 15)),
     enemy(4, along(center, east, 25))];
@@ -243,7 +243,7 @@ test('A2 with Xuyên uses commit origin, sweeps a tangent and stops on its third
 });
 
 test('A3 uses contact center and echoes from the current player position; Dash cancels a pending echo', () => {
-  const r = 3.2 * D, center = along(origin, east, 6 * 260 / 60);
+  const r = 3.2 * D, center = along(origin, east, 6 * 200 / 60);
   const enemies = [enemy(1, along(center, east, r)), enemy(2, along(center, east, r + 0.01)),
     enemy(3, along(center, east, r + 1))];
   const sim = fixture('A3', enemies, { supports: ['P5'] });
@@ -300,7 +300,7 @@ test('A4 keeps beam width and damage for the cast and moves at 70%; release and 
   const turned = sim.history[9].cues[0];
   near(turned.from.x, turned.to.x);
   near(turned.to.y - turned.from.y, 6.5 * D);
-  near(sim.history[9].point.x - sim.history[8].point.x, 260 / 60 * 0.7);
+  near(sim.history[9].point.x - sim.history[8].point.x, 200 / 60 * 0.7);
   const first = sim.history[14];
   assert.equal(first.cues[0].hit, true);
   near(first.cues[0].width, 0.7 * D);

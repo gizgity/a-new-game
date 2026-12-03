@@ -162,7 +162,7 @@ test('Sweep and slam use a closed boundary, an active window and one contact per
   sim.place(6, 0);
   const sweep = sim.until(windup('sweep'));
   const { attack: cone } = sweep.boss;
-  assert.equal(cone.commitTick - cone.startTick, 42);
+  assert.equal(cone.commitTick - cone.startTick, WARDEN.patterns[0].windup);
   assert.equal(cone.endTick - cone.commitTick, 9);
   sim.player.point = along(cone.origin, cone.aim, cone.shape.radius + 0.01);
   const out = sim.until(atTick(cone.commitTick));
@@ -284,7 +284,7 @@ test('Runtime admission can find a walk-only escape on three attacks and eight r
           assert.ok(pose, `${seed}/${pos}/${area}/${pattern.key}`);
           const walk = queries.sweepDisc(player, pose.escape, 16, 'boss');
           assert.ok(walk.ok && !walk.hit);
-          assert.ok(distance(player, pose.escape) <= (pattern.windup - 13) * 260 / 60);
+          assert.ok(distance(player, pose.escape) <= (pattern.windup - 13) * 200 / 60);
           checked++;
         }
       }

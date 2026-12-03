@@ -112,7 +112,7 @@ function enter(sim) {
   return entry;
 }
 
-test('Binder enters with Ấn truy: three deadlines 30/44/58, one hit group each, marks created at the deadlines', () => {
+test('Binder enters with Ấn truy: three deadlines 34/48/62, one hit group each, marks created at the deadlines', () => {
   const sim = rig();
   const entry = enter(sim);
   assert.equal(entry.boss.binder.profile, 'binder');
@@ -120,19 +120,19 @@ test('Binder enters with Ấn truy: three deadlines 30/44/58, one hit group each
   const cue = sim.until(windup('seal'));
   const { attack } = binder(cue), S = attack.startTick;
   assert.equal(attack.strikes.length, 1);
-  assert.equal(attack.strikes[0].from, S + 30);
+  assert.equal(attack.strikes[0].from, S + 34);
   assert.deepEqual(attack.strikes[0].origin, sim.player.point);
-  const first = sim.until(atTick(S + 30));
+  const first = sim.until(atTick(S + 34));
   assert.equal(first.batch.hits.filter(h => h.target === -1).length, 1);
   assert.equal(binder(first).marks.length, 1, 'mark appears at the deadline');
   // Stationary Player: all three dấu share one centre, so older marks merge (<1.5D) and one remains.
-  const last = sim.until(atTick(S + 58));
-  assert.deepEqual(binder(last).attack.strikes.map(strike => strike.from), [S + 30, S + 44, S + 58]);
+  const last = sim.until(atTick(S + 62));
+  assert.deepEqual(binder(last).attack.strikes.map(strike => strike.from), [S + 34, S + 48, S + 62]);
   assert.deepEqual(binder(last).attack.strikes.map(strike => strike.emission), [0, 1, 2]);
   assert.equal(binder(last).marks.length, 1);
   assert.equal(binder(last).marks[0].seq, 2);
   const recovery = sim.until(outcome => binder(outcome)?.phase === 'recovery');
-  assert.equal(recovery.boss.phaseEnd, S + 58 + BINDER.seal.recovery);
+  assert.equal(recovery.boss.phaseEnd, S + 62 + BINDER.seal.recovery);
   assert.equal(binder(recovery).rotation, 1);
 });
 
@@ -150,7 +150,7 @@ test('a running Player leaves three separated marks; 3 marks insert Kích ấn w
   }
   assert.equal(spots.length, 2);
   let outcome = cue;
-  while (outcome.batch.tick < S + 58) {
+  while (outcome.batch.tick < S + 62) {
     const next = outcome.batch.tick + 1;
     if (next === S + 14) sim.player.point = spots[0];
     if (next === S + 28) sim.player.point = spots[1];

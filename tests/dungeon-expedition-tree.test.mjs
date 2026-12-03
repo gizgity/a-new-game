@@ -333,9 +333,9 @@ test('AC4: computeCombatPower, computeAdaptivePowerScale (SPEC-03) and scaleDung
 
   // P-01: Newbie A0 (A1 Lv1 + P4, A5 Lv1), 0/9 unlocks
   const p01 = computeCombatPower(makeBuild({ id: 'A1', level: 1, supports: ['P4'] }, { id: 'A5', level: 1 }), emptyNode, 0);
-  assert.equal(p01, 100);
+  assert.equal(p01, 74);
   assert.deepEqual(computeAdaptivePowerScale(p01, 1, 0), {
-    expectedPower: 130, powerRatio: 0.77, monsterHp: 1, bossHp: 1, damage: 1,
+    expectedPower: 130, powerRatio: 0.57, monsterHp: 1, bossHp: 1, damage: 1,
   });
 
   // P-02: Newbie A0 (A2 Lv1 + P7, A7 Lv1), 0/9 unlocks

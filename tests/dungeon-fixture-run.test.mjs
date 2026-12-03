@@ -55,7 +55,7 @@ test('Fixture injects enough progress while mid pending locks the real world gat
   const initial = run.state.build;
   assert.equal(session.gate, 'locked');
   assert.equal(run.slotStats('main').timing.id, 'A1');
-  assert.ok(Math.abs(run.slotStats('main').damage - 110.8) < 1e-8);
+  assert.ok(Math.abs(run.slotStats('main').damage - 80.33) < 1e-8);
   assert.equal(run.slotStats('sub2'), null);
   assert.ok(Math.abs(run.nodeStats.maxHP - 103.5) < 1e-8);
   receiveMid(run, session);

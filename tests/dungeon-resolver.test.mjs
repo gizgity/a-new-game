@@ -48,16 +48,16 @@ test('S01/S02 volley damage, slot level, main cadence and separate echo coeffici
   near(a2.damage, 18.75);
   near(a2.interval, 0.32);
   const a1 = resolveDungeonSkill('A1', 5, ['P5', 'P9'], mods(['B01', 65], ['B01', 65]));
-  near(a1.damage, 408);
-  near(a1.interval, 0.55 / 0.70);
+  near(a1.damage, 295.8);
+  near(a1.interval, 0.60 / 0.70);
   assert.equal(a1.echo, true);
   const player = actor(0, 0, 0), enemy = actor(1, 30, 0, { hp: 1000 });
   const sim = fixture([player, enemy]);
-  const first = sim.step(0, [impact(1, a1.damage, { shape: { kind: 'cone', direction: east, radius: a1.radius, halfAngle: 75 * Math.PI / 180 }, echo: 'snapshot' })]);
+  const first = sim.step(0, [impact(1, a1.damage, { shape: { kind: 'cone', direction: east, radius: a1.radius, halfAngle: 52 * Math.PI / 180 }, echo: 'snapshot' })]);
   sim.until(1, 10);
   const echo = sim.step(11);
-  near(first.hits[0].offered, 408);
-  near(echo.hits[0].offered, 163.2);
+  near(first.hits[0].offered, 295.8);
+  near(echo.hits[0].offered, 118.32);
   trace('S01-S02', { a2, a1, hit: first.hits[0], echo: echo.hits[0] });
 });
 
