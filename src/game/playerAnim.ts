@@ -107,7 +107,7 @@ export function playerAnim(input: PlayerAnimInput): PlayerAnimOut {
     }
     out.fallback = out.frame;
   } else if (input.moving) {
-    const raw = Math.floor(((input.stride * 0.52) / (Math.PI * 2)) * 4) % 4;
+    const raw = Math.floor(((input.stride * 0.95) / (Math.PI * 2)) * 4) % 4;
     const i = raw < 0 ? raw + 4 : raw;
     out.frame = `walk_${i}`;
     out.fallback = i % 2 === 0 ? 'move' : 'idle';

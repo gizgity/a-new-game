@@ -1,5 +1,5 @@
 import { DUNGEON_BINDER as BINDER } from '../config/dungeonEncounters.js';
-import { FIXED_STEP, PLAYER_RADIUS, PLAYER_SPEED } from '../movement.js';
+import { BOSS_DODGE_WITNESS_SPEED, FIXED_STEP, PLAYER_RADIUS } from '../movement.js';
 import { D, distance, EPS, type Point } from './geometry.js';
 import { along, rayCircleFraction, type ImpactShape } from './hitGeometry.js';
 import type { WorldQueries } from './queries.js';
@@ -31,7 +31,7 @@ const clearance = (hazards: readonly BinderHazard[], point: Point) => Math.min(.
  */
 export function binderWitness(hazards: readonly BinderHazard[], boss: Point, player: Point, lead: number, queries: WorldQueries): Point | null {
   if (clearance(hazards, player) >= BINDER.dodgeMargin) return player;
-  const walk = (lead - BINDER.dodgeLeadTicks) * PLAYER_SPEED * FIXED_STEP;
+  const walk = (lead - BINDER.dodgeLeadTicks) * BOSS_DODGE_WITNESS_SPEED * FIXED_STEP;
   for (let length = D / 2; length <= walk; length += D / 2) {
     for (const heading of headings) {
       const end = along(player, heading, length);

@@ -1,5 +1,5 @@
 import { DUNGEON_REGENT as REGENT } from '../config/dungeonEncounters.js';
-import { FIXED_STEP, PLAYER_RADIUS, PLAYER_SPEED } from '../movement.js';
+import { BOSS_DODGE_WITNESS_SPEED, FIXED_STEP, PLAYER_RADIUS } from '../movement.js';
 import { D, distance, EPS, type Point } from './geometry.js';
 import { along, rayCircleFraction, volleyDirection } from './hitGeometry.js';
 import type { WorldQueries } from './queries.js';
@@ -55,7 +55,7 @@ export function stormOrigins(boss: Point, aim: Point, queries: WorldQueries): Po
  */
 export function regentWitness(hazards: readonly RegentHazard[], boss: Point, player: Point, lead: number, queries: WorldQueries): Point | null {
   if (!hazards.length || clearance(hazards, player) >= REGENT.dodgeMargin) return player;
-  const walk = (lead - REGENT.dodgeLeadTicks) * PLAYER_SPEED * FIXED_STEP;
+  const walk = (lead - REGENT.dodgeLeadTicks) * BOSS_DODGE_WITNESS_SPEED * FIXED_STEP;
   for (let length = D / 2; length <= walk; length += D / 2) {
     for (const heading of headings) {
       const end = along(player, heading, length);

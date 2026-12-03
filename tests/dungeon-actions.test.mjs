@@ -230,7 +230,7 @@ test('A4 waits one full pulse, scales movement, stops before next pulse, and avo
   until(8, hold);
   assert.deepEqual(list.filter(event => event.type === 'commit').map(event => event.tick), [8]);
   run({ ...hold, move: east });
-  close(world.player.x, 200 * 0.70 / 60);
+  close(world.player.x, 120 * 0.70 / 60);
   until(14, hold);
   run();
   run(hold);

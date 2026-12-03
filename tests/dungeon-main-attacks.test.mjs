@@ -203,7 +203,7 @@ test('The scene receives no ghost cue after Dash cancels windup or release stops
 });
 
 test('A1 locks windup direction, sweeps from moved center and includes only the closed cone boundary', () => {
-  const center = along(origin, south, 7 * 200 / 60), r = 2.4 * D;
+  const center = along(origin, south, 7 * 120 / 60), r = 2.4 * D;
   const enemies = [enemy(1, polar(center, Math.PI * 52 / 180, r)), enemy(2, polar(center, Math.PI * 53 / 180, r)),
     enemy(3, along(center, east, r)), enemy(4, along(center, east, r + 0.01))];
   const sim = fixture('A1', enemies);
@@ -217,7 +217,7 @@ test('A1 locks windup direction, sweeps from moved center and includes only the 
 });
 
 test('A2 with Xuyên uses commit origin, sweeps a tangent and stops on its third contact', () => {
-  const center = along(origin, south, 4 * 200 / 60);
+  const center = along(origin, south, 4 * 120 / 60);
   const enemies = [enemy(1, { x: center.x + 6, y: center.y + 4 }),
     enemy(2, { x: center.x + 6, y: center.y + 4.01 }), enemy(3, along(center, east, 15)),
     enemy(4, along(center, east, 25))];
@@ -243,7 +243,7 @@ test('A2 with Xuyên uses commit origin, sweeps a tangent and stops on its third
 });
 
 test('A3 uses contact center and echoes from the current player position; Dash cancels a pending echo', () => {
-  const r = 3.2 * D, center = along(origin, east, 6 * 200 / 60);
+  const r = 3.2 * D, center = along(origin, east, 6 * 120 / 60);
   const enemies = [enemy(1, along(center, east, r)), enemy(2, along(center, east, r + 0.01)),
     enemy(3, along(center, east, r + 1))];
   const sim = fixture('A3', enemies, { supports: ['P5'] });
@@ -300,7 +300,7 @@ test('A4 keeps beam width and damage for the cast and moves at 70%; release and 
   const turned = sim.history[9].cues[0];
   near(turned.from.x, turned.to.x);
   near(turned.to.y - turned.from.y, 6.5 * D);
-  near(sim.history[9].point.x - sim.history[8].point.x, 200 / 60 * 0.7);
+  near(sim.history[9].point.x - sim.history[8].point.x, 120 / 60 * 0.7);
   const first = sim.history[14];
   assert.equal(first.cues[0].hit, true);
   near(first.cues[0].width, 0.7 * D);

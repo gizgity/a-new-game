@@ -370,7 +370,7 @@ async function runBossAndAddsScenario(ticks = 900) {
       continue;
     }
     if (run.status !== 'playing') break;
-    const angle = i * 0.05;
+    const angle = i * 0.025;
     const out = run.step(frame({
       move: { x: Math.cos(angle), y: Math.sin(angle) },
       auto: true,

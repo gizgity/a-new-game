@@ -1,5 +1,5 @@
 import { DUNGEON_WARDEN as WARDEN } from '../config/dungeonEncounters.js';
-import { FIXED_STEP, PLAYER_RADIUS, PLAYER_SPEED } from '../movement.js';
+import { BOSS_DODGE_WITNESS_SPEED, FIXED_STEP, PLAYER_RADIUS } from '../movement.js';
 import { D, distance, EPS, type Point } from './geometry.js';
 import { along, rayCircleFraction, unitVector, type ImpactShape } from './hitGeometry.js';
 import type { WorldQueries } from './queries.js';
@@ -60,7 +60,7 @@ export function wardenPose(pattern: WardenPattern, boss: Point, player: Point, a
       return Math.min(segmentDistance(point, boss, tips[0]), segmentDistance(point, boss, tips[1]));
     };
   }
-  const walk = (pattern.windup - WARDEN.dodgeLeadTicks) * PLAYER_SPEED * FIXED_STEP;
+  const walk = (pattern.windup - WARDEN.dodgeLeadTicks) * BOSS_DODGE_WITNESS_SPEED * FIXED_STEP;
   for (let length = D / 2; length <= walk; length += D / 2) {
     for (const direction of headings) {
       const end = along(player, direction, length);

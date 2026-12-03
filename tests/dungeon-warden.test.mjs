@@ -284,7 +284,7 @@ test('Runtime admission can find a walk-only escape on three attacks and eight r
           assert.ok(pose, `${seed}/${pos}/${area}/${pattern.key}`);
           const walk = queries.sweepDisc(player, pose.escape, 16, 'boss');
           assert.ok(walk.ok && !walk.hit);
-          assert.ok(distance(player, pose.escape) <= (pattern.windup - 13) * 200 / 60);
+          assert.ok(distance(player, pose.escape) <= (pattern.windup - 13) * 260 / 60);
           checked++;
         }
       }

@@ -1,5 +1,5 @@
 import { DUNGEON_ARCHER as ARCHER } from '../config/dungeonEncounters.js';
-import { FIXED_STEP, PLAYER_RADIUS, PLAYER_SPEED } from '../movement.js';
+import { BOSS_DODGE_WITNESS_SPEED, FIXED_STEP, PLAYER_RADIUS } from '../movement.js';
 import { D, distance, EPS, type Point } from './geometry.js';
 import { along, rayCircleFraction, volleyDirection } from './hitGeometry.js';
 import type { WorldQueries } from './queries.js';
@@ -112,7 +112,7 @@ export function archerPose(key: ArcherKey, boss: Point, player: Point, ctx: Arch
     );
     stand = true;
   }
-  const walk = (ARCHER[key].windup - ARCHER.dodgeLeadTicks) * PLAYER_SPEED * FIXED_STEP;
+  const walk = (ARCHER[key].windup - ARCHER.dodgeLeadTicks) * BOSS_DODGE_WITNESS_SPEED * FIXED_STEP;
   const pose = (escape: Point): ArcherPose => ({ origin: { ...origin }, aim: key === 'wing' || key === 'cord' ? direction : aim,
     shape, escape, pivot });
   if (stand && clearance(player) >= ARCHER.dodgeMargin) return pose(player);

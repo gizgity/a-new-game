@@ -21,10 +21,9 @@ Hoàn tất initiative `hd2d-redesign` trên `main`: chuyển toàn bộ CURSEBR
   - **Solid Enemy Occlusion (giống Boss):** bỏ occlusion fade trên quái thường (pack actors, Boss adds và static preview) trong `src/render/three/ThreeActorLayer.ts`, giữ alpha `1.0` (`normalBuckets[0]`, `depthWrite: true`, `transparent: false`) để khi nhân vật đứng sau quái thì nhân vật bị che bởi quái theo depth buffer và quái không bị mờ/mất visibility.
   - **Cài 3 skill cân bằng game vào `.agents/skills/`:** `balance-check` (`Donchitos/Claude-Code-Game-Studios` ★41.8k), `rpg` (`gamedev-skills/awesome-gamedev-agent-skills` ★13k), `game-balance-analysis` (`Yuki001/game-dev-skills`).
   - **Cân bằng tốc độ di chuyển & A1 (Liềm quét) vs A2 (Đạn tinh thạch):**
-    - `PLAYER_SPEED`: `260` → **`200 px/s`** (`-23.1%`, chậm hơn đạn địch `224 px/s` để phải né ngang/dash).
+    - `PLAYER_SPEED`: `260` → **`120 px/s`** (chỉ nhỉnh nhẹ hơn Grunt `100` / Volatile `110`, bằng Warden/Binder `120`, chậm hơn đạn địch `224 px/s` → bắt buộc dùng Dash khi né đòn rộng/bị áp sát); tách `BOSS_DODGE_WITNESS_SPEED = 260` cho chứng minh admission của 4 Boss để giữ nguyên timing gió đòn sắc bén mà Boss không bị kẹt `WAIT`; chỉnh nhịp frame bước chân `playerAnim` (`0.52 → 0.95`) để không bị slow-mo.
     - **A1 (Liềm quét):** `damage: 80 → 58`, `interval: 0.55s → 0.60s` (`145.5 → 96.7` ST DPS, bằng 52% A2), `radius: 3.2D → 2.4D` (ngắn hơn Bulwark `2.8D`), `sweepHalfAngle: 75° → 52°` (góc quét `150° → 104°`, diện tích quét `-61%`), giữ nguyên A2 (`75 dmg / 0.40s = 187.5` ST DPS) để không gây power creep.
-    - Bảo toàn chứng minh walk-only dodge (K-B §4.2) ở `PLAYER_SPEED = 200`: Warden `sweep.windup 42 → 47`, Binder `seal.cue [30,28] → [34,33]` & `descend.drop 28 → 33`, Regent `slam.doubleWindup 44/40 → 47/47`.
   - Kiểm tự động: `npm run typecheck`, `npm test` (**263/263 PASS**), `npm run build` PASS.
 
 ## NEXT ACTION
-User playtest kiểm tra cảm nhận tốc độ chạy mới (`200 px/s`), độ mạnh/tầm quét A1 (Liềm quét) so với A2 (Đạn tinh thạch), và độ né Boss trên bản deploy GitHub Pages; chờ phản hồi hoặc yêu cầu tinh chỉnh tiếp.
+User playtest kiểm tra cảm nhận tốc độ chạy mới (`120 px/s`, cần dùng Dash để né), độ mạnh/tầm quét A1 (Liềm quét) so với A2 (Đạn tinh thạch) trên dev server (`http://localhost:5173/a-new-game/`) hoặc GitHub Pages; chờ phản hồi để tinh chỉnh tiếp nếu cần.
