@@ -7,7 +7,7 @@ export type SkillCue =
   | ({ kind: 'sweep'; angle: number; halfAngle: number } & Area)
   | { kind: 'projectile'; from: Point; to: Point }
   | ({ kind: 'pulse' } & Area)
-  | { kind: 'beam'; from: Point; to: Point; width: number; hit: boolean }
+  | { kind: 'beam'; from: Point; to: Point; width: number; hit: boolean; charge?: number }
   | ({ kind: 'blast'; preview: boolean } & Area)
   | ({ kind: 'field'; phase: 'preview' | 'active' | 'pulse' } & Area)
   | { kind: 'ward'; center: Point }

@@ -10,7 +10,7 @@ type Sources = ReturnType<DungeonAuxSkills['snapshot']>;
 type Beam = Extract<SkillCue, { kind: 'beam' }>;
 type Flight = Batch['paths'][number] & { trail: Point; ended: boolean };
 type Effect =
-  | { kind: 'area'; area: Batch['areas'][number]; cast: number; echo: boolean }
+  | { kind: 'area'; area: Batch['areas'][number]; cast: number; echo: boolean; charge?: number }
   | { kind: 'shot' | 'turretShot'; point: Point; direction: Point; cast: number }
   | { kind: 'contact'; point: Point; source: string; echo: boolean; direction?: Point }
   | { kind: 'chain'; from: Point; to: Point; echo: boolean }
@@ -77,6 +77,7 @@ export class P2SkillVfxPresentation {
     this.totem = sources.totem && { ...sources.totem, start: this.totem?.cast === sources.totem.cast ? this.totem.start : tick };
     this.traps = sources.traps ?? [];
     const families = new Map(batch.families.filter(family => family.owner === player.id).map(family => [family.id, family]));
+    const spinCharge = action.channel?.id === 'A9' ? action.channel.charge : 0;
     for (const area of batch.areas) {
       const family = families.get(area.family);
       if (!family) continue;
@@ -89,7 +90,7 @@ export class P2SkillVfxPresentation {
         : area.source === 'A11' ? 28
         : area.source === 'A12' ? 26
         : 0;
-      if (ticks) add({ kind: 'area', area, cast: family.cast, echo: family.echo }, ticks);
+      if (ticks) add({ kind: 'area', area, cast: family.cast, echo: family.echo, ...(area.source === 'A9' && { charge: spinCharge }) }, ticks);
     }
     for (const { source, cast: shotCast, volley, echo } of families.values()) {
       if (source === 'A8' && volley && !echo) add({ kind: 'turretShot', cast: shotCast, point: volley.origin,

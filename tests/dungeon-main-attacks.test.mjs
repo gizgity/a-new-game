@@ -289,37 +289,39 @@ test('A2 keeps in-flight state through pause and discards it on session reset', 
     reset: { token: after.batch.token, tick: after.action.tick, projectiles: after.batch.projectiles } });
 });
 
-test('A4 keeps beam width and damage for the cast and moves at 70%; release and pause add no pulses', () => {
+test('A4 keeps beam width for the cast, ramps stationary damage up to 1.8x MAX; release, move and pause add no pulses', () => {
   const edge = { x: origin.x + 120, y: origin.y + 0.35 * D };
-  const enemies = [enemy(1, edge), enemy(2, { ...edge, y: edge.y + 0.01 }), enemy(3, along(origin, south, 10))];
+  const enemies = [enemy(1, edge), enemy(2, { ...edge, y: edge.y + 0.01 }), enemy(3, along(origin, south, 20))];
   const sim = fixture('A4', enemies);
   const changed = resolveDungeonSkill('A4', 5, ['P4']);
-  for (let tick = 0; tick <= 14; tick++) sim.step({ move: east, manualDirection: tick === 9 ? south : east }, true,
+  for (let tick = 0; tick <= 14; tick++) sim.step({ manualDirection: tick === 9 ? south : east }, true,
     tick < 9 ? undefined : changed);
   assert.equal(sim.history[7].cues.length, 0);
   assert.equal(sim.history[8].cues[0].hit, false);
   const turned = sim.history[9].cues[0];
   near(turned.from.x, turned.to.x);
   near(turned.to.y - turned.from.y, 6.5 * D);
-  near(sim.history[9].point.x - sim.history[8].point.x, 120 / 60 * 0.7);
+  near(sim.history[9].point.x - sim.history[8].point.x, 0);
   const first = sim.history[14];
   assert.equal(first.cues[0].hit, true);
   near(first.cues[0].width, 0.7 * D);
-  assert.deepEqual(hits(first), [[1, 14]]);
+  const expectedFirst = 14 * (1 + (6 / 144) * 0.8);
+  assert.equal(hits(first).length, 1);
+  assert.equal(hits(first)[0][0], 1);
+  near(hits(first)[0][1], expectedFirst);
   assert.equal(sim.step({ mainHeld: false }, false), null);
   assert.equal(sim.clock.snapshot().tick, 14);
   assert.equal(sim.step({ mainHeld: false }).cues.length, 0);
   for (let tick = 16; tick <= 30; tick++) sim.step();
   assert.deepEqual(sim.history.filter(step => step.batch.hits.length).map(step => step.action.tick), [14, 30]);
   near(sim.history[15].point.x, first.point.x);
-  trace('A4', { channel: [8, 24], pulse: [14, 30], release: 15, turn: turned,
-    movedDuringChannel: sim.history[9].point.x - sim.history[8].point.x, hit: hits(first) });
+  trace('A4', { channel: [8, 24], pulse: [14, 30], release: 15, turn: turned, hit: hits(first) });
 });
 
-test('A4 Auto aims from the post-move center and cancels before an invalid pulse', () => {
+test('A4 Auto tracks stationary target and cancels before an invalid pulse', () => {
   const tracked = enemy(1, along(origin, east, 100));
   const sim = fixture('A4', [tracked]);
-  const auto = { mainHeld: false, auto: true, move: south };
+  const auto = { mainHeld: false, auto: true };
   for (let tick = 0; tick <= 13; tick++) sim.step(auto);
   const result = sim.history[13], beam = result.cues[0];
   const actual = directionFrom(beam.from, beam.to), expected = directionFrom(result.point, tracked.point);

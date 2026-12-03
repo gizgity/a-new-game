@@ -24,5 +24,8 @@ export const DUNGEON_DASH = {
 } as const;
 export const DUNGEON_POST_HIT_PROTECTION = 0.65;
 export const DUNGEON_AUX_BUFFER = 0.12;
-export const DUNGEON_CHANNEL_SPEED = 0.70;
-export const DUNGEON_WHIRLWIND_SPEED = 0.75;
+export const DUNGEON_CHANNEL_SPEED = 0;
+export const DUNGEON_CHANNEL_RAMP = {
+  duration: 2.4,
+  maxMultiplier: 1.8,
+} as const;

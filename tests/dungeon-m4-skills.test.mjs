@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { DUNGEON_WHIRLWIND_SPEED } from '../.test-build/config/dungeonActions.js';
+import { DUNGEON_CHANNEL_RAMP } from '../.test-build/config/dungeonActions.js';
 import { DUNGEON_COMBO, DUNGEON_M4 } from '../.test-build/config/dungeonResolution.js';
 import { FIXED_STEP, PLAYER_SPEED } from '../.test-build/movement.js';
 import { DungeonActions } from '../.test-build/dungeon/actions.js';
@@ -32,7 +32,7 @@ function makeActor(id, x, y, opts = {}) {
   };
 }
 
-test('M4 A9 Whirlwind: channels while moving at 75% speed, pulses 360° around caster, and combos with P13 Fracture', () => {
+test('M4 A9 Whirlwind: channels stationary, ramps damage up to 1.8x MAX, cancels on move, and combos with P13 Fracture', () => {
   const actions = new DungeonActions('m4-a9');
   const main = new DungeonMainAttacks();
   const resolver = new DungeonDamageResolver('m4-a9', true);
@@ -41,37 +41,45 @@ test('M4 A9 Whirlwind: channels while moving at 75% speed, pulses 360° around c
 
   let playerPos = { x: 0, y: 0 };
   const player = makeActor(-1, 0, 0, { side: 'player', role: 'player', hp: 100 });
-  const target = makeActor(1, 1.5 * D, 0, { hp: 800 });
+  const target = makeActor(1, 1.5 * D, 0, { hp: 5000 });
   const actors = new Map([[player.id, player], [target.id, target]]);
 
-  let channelMoveSpeed = 0;
-  let spinHits = 0;
+  const spinDamages = [];
   let fractureBursts = 0;
+  let movedCancel = false;
+  let moveSpeedAfterCancel = 0;
 
-  for (let tick = 0; tick < 45; tick++) {
+  for (let tick = 0; tick < 195; tick++) {
+    const move = tick === 190 ? { x: 0, y: 1 } : { x: 0, y: 0 };
     const world = {
       playing: true, alive: true, player: playerPos, facing: { x: 1, y: 0 }, zone: 'dungeon',
       visible: { x: -500, y: -500, width: 1000, height: 1000 }, targets: [], queries: openQueries,
       move: delta => {
-        if (tick === 15) channelMoveSpeed = Math.hypot(delta.x, delta.y) / FIXED_STEP;
+        if (tick === 190) moveSpeedAfterCancel = Math.hypot(delta.x, delta.y) / FIXED_STEP;
         playerPos = { x: playerPos.x + delta.x, y: playerPos.y + delta.y };
         player.point = playerPos;
         return { point: playerPos, zone: 'dungeon' };
       },
     };
     const action = actions.step({
-      token: 'm4-a9', sequence: tick + 1, move: tick >= 12 ? { x: 0, y: 1 } : { x: 0, y: 0 },
-      mainHeld: tick < 40, manualDirection: null, auto: false, aux: [], dash: false, flask: false,
+      token: 'm4-a9', sequence: tick + 1, move,
+      mainHeld: true, manualDirection: null, auto: false, aux: [], dash: false, flask: false,
     }, world, loadout);
+    if (tick === 190 && action.events.some(e => e.type === 'cancel' && e.reason === 'move')) movedCancel = true;
     const { emissions } = main.step(action, stats, player.id, openQueries);
     const batch = resolver.step({ token: 'm4-a9', tick, playing: true, actors, queries: openQueries, emissions });
-    spinHits += batch.hits.filter(h => h.source === 'A9').length;
+    for (const h of batch.hits) {
+      if (h.source === 'A9') spinDamages.push(h.offered);
+    }
     fractureBursts += batch.combos.filter(c => c.kind === 'fractureBurst').length;
   }
 
-  assert.ok(Math.abs(channelMoveSpeed - PLAYER_SPEED * DUNGEON_WHIRLWIND_SPEED) < 1e-4, 'A9 moves at 75% speed while channeling');
-  assert.ok(spinHits >= 3, 'A9 emits initial commit + periodic channel spin pulses');
-  assert.ok(fractureBursts >= 1, 'A9 + P13 auto-detonates Fracture at 3 spin hits');
+  assert.ok(spinDamages.length >= 10, 'A9 emits initial commit + periodic channel spin pulses');
+  assert.ok(spinDamages[spinDamages.length - 1] > spinDamages[0] * 1.7, 'A9 damage ramps while holding stationary');
+  assert.ok(Math.abs(spinDamages[spinDamages.length - 1] - stats.damage * DUNGEON_CHANNEL_RAMP.maxMultiplier) < 1e-4, 'A9 caps at 1.8x MAX');
+  assert.equal(movedCancel, true, 'moving immediately cancels A9 channel');
+  assert.ok(Math.abs(moveSpeedAfterCancel - PLAYER_SPEED) < 1e-4, 'cancelling channel lets player move at full speed');
+  assert.ok(fractureBursts >= 1, 'A9 + P13 auto-detonates Fracture during channel');
 });
 
 test('M4 A10 Ball Lightning: pierces enemies, zaps AoE every 0.25s, and returns with P11', () => {

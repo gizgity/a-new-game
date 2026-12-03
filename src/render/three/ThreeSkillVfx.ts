@@ -541,14 +541,23 @@ export class ThreeSkillVfx implements ThreeAdapterLayer {
       }
     }
 
-    // A4: Crystal beam with vibrating core + convergence flare
+    // A4: Stationary channeling crystal beam that ramps width/intensity up to MAX overclock
     if (vfx.beam) {
       const { from, to, hit } = vfx.beam;
-      const width = (hit ? 28 : 20) * (1 + 0.08 * Math.sin(this.clock * 70));
-      this.putSegment('beam', from.x, from.y, to.x, to.y, 0.22, width, 0x72d8ff, hit ? 2.4 : 1.6);
-      this.putSegment('beam', from.x, from.y, to.x, to.y, 0.23, width * 0.32, 0xffffff, hit ? 2.6 : 1.8);
-      if (hit) {
-        this.putBill('diamond', to.x * SCALE, 0.42, to.y * SCALE, this.clock * 8, 28 * SCALE, 28 * SCALE, 0xd8f8ff, 2.3);
+      const ch = vfx.beam.charge ?? 0;
+      const isMax = ch >= 0.99;
+      const rampW = 1 + 0.48 * ch;
+      const rampI = 1 + 0.55 * ch;
+      const width = (hit ? 28 : 20) * rampW * (1 + 0.08 * Math.sin(this.clock * (70 + 30 * ch)));
+      const outerColor = isMax ? 0xffe48c : 0x72d8ff;
+      this.putSegment('beam', from.x, from.y, to.x, to.y, 0.22, width, outerColor, (hit ? 2.4 : 1.6) * rampI);
+      this.putSegment('beam', from.x, from.y, to.x, to.y, 0.23, width * (0.32 + 0.12 * ch), 0xffffff, (hit ? 2.6 : 1.8) * rampI);
+      // Ground channeling focus rune under caster
+      const runeS = (36 + 18 * ch) * SCALE;
+      this.put('rune', from.x * SCALE, 0.09, from.y * SCALE, this.clock * (2.5 + 4 * ch), runeS, runeS, outerColor, (0.7 + 1.1 * ch));
+      if (hit || isMax) {
+        const flare = (28 + 18 * ch) * SCALE;
+        this.putBill('diamond', to.x * SCALE, 0.42, to.y * SCALE, this.clock * (8 + 8 * ch), flare, flare, isMax ? 0xfff4c2 : 0xd8f8ff, (2.3 + 0.9 * ch));
       }
     }
 
@@ -635,16 +644,24 @@ export class ThreeSkillVfx implements ThreeAdapterLayer {
           this.put('swirl', ox, 0.35 + 0.6 * age, oz, -this.clock * 4.5, 1.45 * R, 1.45 * R, color, 0.9 * fade * echoK);
           if (fresh) this.burst(origin.x, origin.y, 8, 80, 0x9ceeff, 0.5, 3.5, 1.5, 0, 0, Math.PI * 2, -2.2);
         } else if (source === 'A9') {
-          // A9 Whirlwind: dual counter-rotating razor crescents + jade wind vortex + glint pips
-          const spin = this.clock * 16 + effect.cast * 0.9;
+          // A9 Stationary Channeling Whirlwind: ramps spin velocity & glow up to golden-white MAX
+          const ch = effect.charge ?? 0;
+          const isMax = ch >= 0.99;
+          const spin = this.clock * (14 + 10 * ch) + effect.cast * 0.9;
           const s = (2 * R) / 0.8;
-          this.put('swirl', ox, 0.14, oz, -spin * 0.65, s * 0.96, s * 0.96, COLOR.whirlJade, 1.15 * fade);
-          this.put('crescent', ox, 0.24, oz, spin, s, s, COLOR.whirlJade, 2.5 * fade);
-          this.put('crescent', ox, 0.25, oz, spin + Math.PI, s * 0.98, s * 0.98, COLOR.whirlCore, 2.0 * fade);
-          this.put('crescent', ox, 0.2, oz, -spin * 0.85, s * 0.72, s * 0.72, 0xffffff, 1.4 * fade * fade);
+          const rampI = 1 + 0.6 * ch;
+          const bladeCol = isMax ? 0xffe694 : COLOR.whirlJade;
+          this.put('rune', ox, 0.09, oz, -spin * 0.35, (38 + 20 * ch) * SCALE, (38 + 20 * ch) * SCALE, bladeCol, (0.75 + 1.15 * ch) * fade);
+          this.put('swirl', ox, 0.14, oz, -spin * 0.65, s * 0.96, s * 0.96, bladeCol, 1.15 * rampI * fade);
+          this.put('crescent', ox, 0.24, oz, spin, s, s, bladeCol, 2.4 * rampI * fade);
+          this.put('crescent', ox, 0.25, oz, spin + Math.PI, s * 0.98, s * 0.98, COLOR.whirlCore, 2.0 * rampI * fade);
+          this.put('crescent', ox, 0.2, oz, -spin * 0.85, s * 0.72, s * 0.72, 0xffffff, (1.4 + 0.8 * ch) * fade * fade);
+          if (isMax) {
+            this.put('ring', ox, 0.18, oz, 0, s * 0.92, s * 0.92, 0xfff2b8, 1.9 * fade);
+          }
           if (fresh) {
             const ang = spin % (Math.PI * 2);
-            this.burst(origin.x + Math.cos(ang) * shape.radius * 0.7, origin.y + Math.sin(ang) * shape.radius * 0.7, 5, 130, COLOR.whirlJade, 0.22, 3.5, 2.4, -Math.sin(ang), Math.cos(ang), 0.8);
+            this.burst(origin.x + Math.cos(ang) * shape.radius * 0.7, origin.y + Math.sin(ang) * shape.radius * 0.7, isMax ? 8 : 5, 130 + 35 * ch, bladeCol, 0.24, 3.5 + ch, 2.4 * rampI, -Math.sin(ang), Math.cos(ang), 0.9);
           }
         } else if (source === 'A11') {
           // A11 Contagion Hex: occult violet-crimson seal + rotating curse runes + rising necrotic motes

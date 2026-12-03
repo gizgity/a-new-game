@@ -223,19 +223,33 @@ test('A1 to A3 keep admitted directions and main cadence across release, interru
   }
 });
 
-test('A4 waits one full pulse, scales movement, stops before next pulse, and avoids rounded drift', () => {
+test('A4 waits one full pulse, requires standing still, ramps damage to MAX, cancels on move, and avoids rounded drift', () => {
   const { world, run, until, list } = rig({ main: 'A4' });
   const hold = { mainHeld: true, manualDirection: east };
   run(hold);
   until(8, hold);
   assert.deepEqual(list.filter(event => event.type === 'commit').map(event => event.tick), [8]);
-  run({ ...hold, move: east });
-  close(world.player.x, 120 * 0.70 / 60);
+  // Standing still keeps player at x = 0 and ramps damageScale up to MAX 1.8x
   until(14, hold);
-  run();
+  close(world.player.x, 0);
+  const firstPulse = list.find(event => event.type === 'channelPulse' && event.tick === 14);
+  assert.ok(firstPulse && firstPulse.damageScale > 1 && firstPulse.damageScale < 1.8);
+  // Pressing move immediately cancels channeling and moves at full speed
+  const moved = run({ ...hold, move: east });
+  assert.equal(moved.some(e => e.type === 'cancel' && e.reason === 'move'), true);
+  close(world.player.x, 120 / 60);
+  // Standing still again restarts channel fresh
   run(hold);
   until(30, hold);
   assert.deepEqual(list.filter(event => event.type === 'channelPulse').map(event => event.tick), [14, 30]);
+  // Holding through 2.4s (144 ticks) reaches MAX 1.8x and holds steady
+  until(200, hold);
+  const latePulses = list.filter(event => event.type === 'channelPulse' && event.tick >= 175);
+  assert.ok(latePulses.length >= 2);
+  for (const p of latePulses) {
+    close(p.charge, 1);
+    close(p.damageScale, 1.8);
+  }
   const fractional = rig({ main: 'A4' });
   fractional.loadout.main.interval = 0.075;
   fractional.until(30, hold);

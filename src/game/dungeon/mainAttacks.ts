@@ -65,23 +65,23 @@ export class DungeonMainAttacks {
     const channel = action.channel;
     let beam: BeamCue | null = null;
     if (channel && channel.id === 'A4' && this.beam?.cast === channel.cast) {
-      const { origin, zone, cast } = channel;
+      const { origin, zone, cast, charge, damageScale } = channel;
       const direction = unitVector(channel.direction);
       const { length, width, damage, combo: beamCombo } = this.beam;
       const clipped = clipBeamLength(origin, direction, length, zone, queries);
-      if (clipped > 0) beam = { kind: 'beam', from: origin, to: along(origin, direction, clipped), width, hit: beamPulse };
+      if (clipped > 0) beam = { kind: 'beam', from: origin, to: along(origin, direction, clipped), width, hit: beamPulse, charge };
       if (beamPulse) emissions.push({ kind: 'impact', cast, emission: action.tick, owner, source: 'A4', side: 'player',
-        origin, zone, damage, shape: { kind: 'beam', direction: channel.direction, width, length },
+        origin, zone, damage: damage * damageScale, shape: { kind: 'beam', direction: channel.direction, width, length },
         ...(beamCombo && { combo: beamCombo }) });
     } else {
       this.beam = null;
     }
     if (channel && channel.id === 'A9' && this.spin?.cast === channel.cast) {
       if (spinPulse) {
-        const { origin, zone, cast } = channel;
+        const { origin, zone, cast, damageScale } = channel;
         const { radius, damage, combo: spinCombo } = this.spin;
         emissions.push({ kind: 'impact', cast, emission: action.tick, owner, source: 'A9', side: 'player',
-          origin, zone, damage, shape: { kind: 'disk', radius }, ...(spinCombo && { combo: spinCombo }) });
+          origin, zone, damage: damage * damageScale, shape: { kind: 'disk', radius }, ...(spinCombo && { combo: spinCombo }) });
       }
     } else {
       this.spin = null;

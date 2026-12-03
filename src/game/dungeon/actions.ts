@@ -1,5 +1,5 @@
 import {
-  DUNGEON_AUX, DUNGEON_AUX_BUFFER, DUNGEON_CHANNEL_SPEED, DUNGEON_DASH, DUNGEON_MAIN, DUNGEON_WHIRLWIND_SPEED,
+  DUNGEON_AUX, DUNGEON_AUX_BUFFER, DUNGEON_CHANNEL_RAMP, DUNGEON_CHANNEL_SPEED, DUNGEON_DASH, DUNGEON_MAIN,
 } from '../config/dungeonActions.js';
 import { FIXED_STEP, PLAYER_SPEED } from '../movement.js';
 import type { Rect } from './camera.js';
@@ -43,14 +43,14 @@ type GroundWorld = Pick<ActionWorld, 'player' | 'zone' | 'queries'>;
 type MainCast = { kind: 'main'; spec: MainTiming; cast: number; due: number; direction: Point };
 type AuxCast = { kind: 'aux'; spec: AuxTiming; cast: number; due: number; slot: AuxSlot; point: Point | null };
 type Action = MainCast | AuxCast
-  | { kind: 'channel'; spec: MainTiming; cast: number; due: number }
+  | { kind: 'channel'; spec: MainTiming; cast: number; startedAt: number; due: number }
   | { kind: 'mainRecovery'; due: number }
   | { kind: 'auxRecovery'; due: number };
 export type ActionEvent =
   | { type: 'start'; id: MainId | AuxId; cast: number; point?: Point; direction?: Point }
   | { type: 'commit'; id: MainId | AuxId; cast: number; origin: Point; zone: Zone; point?: Point; direction?: Point; slot?: AuxSlot; cooldownUntil?: number }
-  | { type: 'channelPulse'; id: 'A4' | 'A9'; cast: number; origin: Point; zone: Zone; direction: Point }
-  | { type: 'cancel'; cast: number; reason: 'dash' | 'aux' | 'invalid-point' | 'release' | 'equip' }
+  | { type: 'channelPulse'; id: 'A4' | 'A9'; cast: number; origin: Point; zone: Zone; direction: Point; charge: number; damageScale: number }
+  | { type: 'cancel'; cast: number; reason: 'dash' | 'aux' | 'invalid-point' | 'release' | 'equip' | 'move' }
   | { type: 'reject'; slot: AuxSlot; reason: 'slot' | 'cooldown' | 'point' | 'lock' | 'priority' }
   | { type: 'buffer'; slot: AuxSlot; point: Point }
   | { type: 'dash'; direction: Point; cancelPendingEchoes: true }
@@ -60,6 +60,11 @@ const isChanneledMain = (id: MainId): id is 'A4' | 'A9' => id === 'A4' || id ===
 const tickEpsilon = 1e-9;
 const ticks = (seconds: number) => seconds / FIXED_STEP;
 const reached = (tick: number, deadline: number) => tick + tickEpsilon >= deadline;
+const channelCharge = (tick: number, startedAt: number) => {
+  const span = ticks(DUNGEON_CHANNEL_RAMP.duration);
+  const charge = span > 0 ? Math.min(1, Math.max(0, (tick - startedAt) / span)) : 1;
+  return { charge, damageScale: 1 + charge * (DUNGEON_CHANNEL_RAMP.maxMultiplier - 1) };
+};
 type Cooldown = { start: number; ready: number };
 
 export function containsPoint(rect: Rect, point: Point) {
@@ -208,11 +213,16 @@ export class DungeonActions {
       this.chooseAux(frame.aux, world, boundAux, events);
     }
 
-    if (!aim && (this.active?.kind === 'channel' || (this.active?.kind === 'main' && isChanneledMain(this.active.spec.id)))) {
+    const moving = frame.move.x !== 0 || frame.move.y !== 0;
+    const isChannelAction = this.active?.kind === 'channel' || (this.active?.kind === 'main' && isChanneledMain(this.active.spec.id));
+    if (isChannelAction && moving) {
+      this.cancel('move', events);
+    } else if (!aim && isChannelAction) {
       this.cancel('release', events);
     }
     const mainReady = this.mainCooldown.ready;
-    if ((!this.active || this.active.kind === 'mainRecovery') && !this.dash && aim && reached(tick, mainReady)) {
+    if ((!this.active || this.active.kind === 'mainRecovery') && !this.dash && aim && reached(tick, mainReady) &&
+        !(isChanneledMain(loadout.main.id) && moving)) {
       const spec = { ...loadout.main }, cast = this.nextCast();
       this.active = { kind: 'main', spec, cast, due: tick + ticks(spec.windup), direction: { ...aim } };
       if (!isChanneledMain(spec.id)) {
@@ -223,8 +233,7 @@ export class DungeonActions {
     }
 
     const dashStep = this.dash && Math.min(1, this.dash.due - tick);
-    const channelSpeed = this.active?.kind === 'channel'
-      ? (this.active.spec.id === 'A9' ? DUNGEON_WHIRLWIND_SPEED : DUNGEON_CHANNEL_SPEED) : 1;
+    const channelSpeed = this.active?.kind === 'channel' ? DUNGEON_CHANNEL_SPEED : 1;
     const speed = dashStep ? DUNGEON_DASH.speed * dashStep
       : (world.speed ?? PLAYER_SPEED) * channelSpeed * (1 - (world.walkSlow ?? 0));
     const move = this.dash?.direction ?? frame.move;
@@ -240,7 +249,10 @@ export class DungeonActions {
     }
     this.advance(moved, effectAim, events);
     const channel = this.active?.kind === 'channel' && effectAim
-      ? { id: this.active.spec.id as 'A4' | 'A9', cast: this.active.cast, origin: next.point, zone: next.zone, direction: effectAim }
+      ? {
+          id: this.active.spec.id as 'A4' | 'A9', cast: this.active.cast, origin: next.point, zone: next.zone,
+          direction: effectAim, ...channelCharge(tick, this.active.startedAt),
+        }
       : null;
     const dash = this.dash ?? previousDash;
     const protection = dash ? { until: dash.due, perfectUntil: dash.start + ticks(DUNGEON_DASH.perfectWindow) } : null;
@@ -307,7 +319,7 @@ export class DungeonActions {
         slot: action.slot, cooldownUntil });
     } else if (action.kind === 'main') {
       if (isChanneledMain(action.spec.id)) {
-        this.active = { kind: 'channel', spec: action.spec, cast: action.cast, due: this.tick + ticks(action.spec.interval) };
+        this.active = { kind: 'channel', spec: action.spec, cast: action.cast, startedAt: this.tick, due: this.tick + ticks(action.spec.interval) };
       } else {
         this.active = { kind: 'mainRecovery', due: this.tick + ticks(action.spec.recovery) };
       }
@@ -315,7 +327,8 @@ export class DungeonActions {
         direction: isChanneledMain(action.spec.id) ? aim ?? action.direction : action.direction });
     } else if (action.kind === 'channel' && aim) {
       this.active = { ...action, due: action.due + ticks(action.spec.interval) };
-      events.push({ type: 'channelPulse', id: action.spec.id as 'A4' | 'A9', cast: action.cast, origin, zone, direction: aim });
+      const { charge, damageScale } = channelCharge(this.tick, action.startedAt);
+      events.push({ type: 'channelPulse', id: action.spec.id as 'A4' | 'A9', cast: action.cast, origin, zone, direction: aim, charge, damageScale });
     }
   }
 }
