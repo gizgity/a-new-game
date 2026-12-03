@@ -12,6 +12,10 @@ const poses = {
   A6: { prepare: 'idle', commit: '+deploy' },
   A7: { commit: 'recovery' },
   A8: { prepare: 'idle', commit: '+deploy' },
+  A9: { prepare: 'windup', commit: '+pulse', channel: '+pulse' },
+  A10: { prepare: 'shoot', commit: 'shoot' },
+  A11: { prepare: '+deploy', commit: '+cast' },
+  A12: { prepare: 'idle', commit: '+deploy' },
 };
 type PoseStage = NonNullable<DungeonSkillFrame['pose']>['stage'];
 

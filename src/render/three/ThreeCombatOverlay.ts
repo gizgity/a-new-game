@@ -584,13 +584,13 @@ export class ThreeCombatOverlay implements ThreeAdapterLayer {
           !prev.valid,
           Y_PREVIEW,
         );
-      } else if (prev.id === 'A6') {
+      } else if (prev.id === 'A6' || prev.id === 'A11') {
         this.drawSkillCue(
           { kind: 'field', phase: 'preview', center: prev.point, radius: prev.radius },
           !prev.valid,
           Y_PREVIEW,
         );
-      } else if (prev.id === 'A8') {
+      } else if (prev.id === 'A8' || prev.id === 'A12') {
         this.drawSkillCue({ kind: 'placement', center: prev.point }, !prev.valid, Y_PREVIEW);
       }
     }

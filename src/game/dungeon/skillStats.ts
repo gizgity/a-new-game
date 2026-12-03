@@ -1,6 +1,6 @@
 import { DUNGEON_AUX, DUNGEON_MAIN } from '../config/dungeonActions.js';
 import {
-  DUNGEON_BUILD, DUNGEON_CAPS, DUNGEON_EFFECTS, DUNGEON_HIT, DUNGEON_LEVEL, DUNGEON_NODE_CAPS, DUNGEON_SCALING,
+  DUNGEON_BUILD, DUNGEON_CAPS, DUNGEON_EFFECTS, DUNGEON_HIT, DUNGEON_LEVEL, DUNGEON_M4, DUNGEON_NODE_CAPS, DUNGEON_SCALING,
   DUNGEON_SUPPORT, DUNGEON_SUPPORT_CONDUCT, DUNGEON_SUPPORT_ECHO_DAMAGE, DUNGEON_SUPPORT_FORK_DAMAGE,
   DUNGEON_SUPPORT_FRACTURE_SCALE, DUNGEON_SUPPORT_LEVEL_CHANGES, DUNGEON_SUPPORT_RETURN_DAMAGE, DUNGEON_SUPPORT_SHATTER,
   type DungeonSkillBuckets, type SkillId, type SupportId,
@@ -70,6 +70,7 @@ export function capDungeonSkillBuckets(buckets: DungeonSkillBuckets, nova = fals
 export type DungeonVolleyStats = Readonly<{
   speed: number; range: number; count: number; pierce: number; hops: number;
   forkDamage?: number; returnDamage?: number; nova?: boolean;
+  orbPulseRadius?: number; orbPulseTicks?: number;
 }>;
 export type DungeonComboStats = Readonly<{
   fractureScale: number;
@@ -89,6 +90,8 @@ export type DungeonSkillStats = Readonly<{
   shield: number;
   slow: number;
   bossSlow: number;
+  hexBonus: number;
+  hexDotDamage: number;
   volley: DungeonVolleyStats | null;
   echo: boolean;
   echoDamage: number;
@@ -111,7 +114,7 @@ export function resolveDungeonSkill(skill: SkillId, level: number, supports: rea
   if (normalized.length > (main ? DUNGEON_BUILD.mainSockets : DUNGEON_BUILD.auxSockets) ||
       new Set(normalized.map(s => s.supportId)).size !== normalized.length ||
       normalized.some(s => !supportsDungeonSkill(skill, s.supportId))) throw new RangeError('Invalid dungeon supports');
-  const projectile = skill === 'A2' || skill === 'A8';
+  const projectile = skill === 'A2' || skill === 'A8' || skill === 'A10';
   const buckets: DungeonSkillBuckets = {
     damage: node.damage, rate: node.rate, size: node.size, cooldown: node.cooldown, duration: node.duration,
     projectiles: projectile ? 1 + node.projectiles : 0, pierce: 0, hops: 0,
@@ -152,25 +155,31 @@ export function resolveDungeonSkill(skill: SkillId, level: number, supports: rea
   const capped = capDungeonSkillBuckets(buckets, nova);
   const effect = DUNGEON_EFFECTS[skill];
   const radius = (effect.radius ?? 0) * capped.size;
-  const interval = (main ? DUNGEON_MAIN[skill].interval : effect.interval ?? 0) / (skill === 'A6' ? 1 : capped.rate);
+  const interval = (main ? DUNGEON_MAIN[skill].interval : effect.interval ?? 0) / (skill === 'A6' || skill === 'A11' ? 1 : capped.rate);
   const timing: MainTiming | AuxTiming = main
-    ? { id: skill, ...DUNGEON_MAIN[skill], interval, range: radius || DUNGEON_MAIN[skill].range }
+    ? { id: skill, ...DUNGEON_MAIN[skill], interval, range: skill === 'A10' ? DUNGEON_MAIN.A10.range : (radius || DUNGEON_MAIN[skill].range) }
     : { id: skill, ...DUNGEON_AUX[skill], cooldown: DUNGEON_AUX[skill].cooldown * capped.cooldown };
   const slow = skill === 'A6' ? Math.min(DUNGEON_CAPS.slow, DUNGEON_LEVEL.slow[tier] + capped.slow) : 0;
+  const hexBonus = skill === 'A11' ? DUNGEON_M4.hexBonus[tier] : 0;
+  const hexDotDamage = skill === 'A11' ? DUNGEON_M4.hexDotDamage[tier] * capped.damage : 0;
+  const isOrb = skill === 'A10';
   return {
     timing, interval, radius, beamWidth: (effect.beamWidth ?? 0) * capped.size,
     damage: effect.damage * (skill === 'A6' ? 1 : DUNGEON_LEVEL.damage[tier]) * capped.damage,
     duration: Math.min((effect.duration ?? 0) * capped.duration, effect.durationLimit ?? 0),
     shield: skill === 'A7' ? maxHP * Math.min(DUNGEON_CAPS.shield, DUNGEON_LEVEL.shield[tier] * capped.shield) : 0,
     slow, bossSlow: Math.min(DUNGEON_CAPS.bossSlow, slow * DUNGEON_CAPS.bossSlowFactor),
+    hexBonus, hexDotDamage,
     echo: echoDamage > 0, echoDamage,
     combo: { fractureScale, chillSlow, chilledBonus, shatterPct, shockBonus, conductArcScale },
     volley: projectile ? {
-      speed: DUNGEON_HIT.projectileSpeed, range: DUNGEON_HIT.projectileRange,
+      speed: isOrb ? DUNGEON_M4.orbSpeed : DUNGEON_HIT.projectileSpeed,
+      range: isOrb ? DUNGEON_M4.orbRange : DUNGEON_HIT.projectileRange,
       count: capped.projectiles, pierce: capped.pierce, hops: capped.hops,
       ...(forkDamage > 0 && { forkDamage }),
       ...(returnDamage > 0 && { returnDamage }),
       ...(nova && { nova: true }),
+      ...(isOrb && { orbPulseRadius: radius, orbPulseTicks: DUNGEON_M4.orbPulseTicks }),
     } : null,
   };
 }

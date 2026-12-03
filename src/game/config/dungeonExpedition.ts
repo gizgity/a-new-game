@@ -9,6 +9,10 @@ export const UNLOCK_CATALOG = {
   A4: 60,
   A6: 35,
   A8: 45,
+  A9: 45,
+  A10: 50,
+  A11: 40,
+  A12: 45,
   P1: 45,
   P2: 25,
   P3: 45,
@@ -22,7 +26,7 @@ export const UNLOCK_CATALOG = {
 
 export type UnlockItemId = keyof typeof UNLOCK_CATALOG;
 export const UNLOCK_ITEM_IDS = [
-  'A3', 'A4', 'A6', 'A8',
+  'A3', 'A4', 'A6', 'A8', 'A9', 'A10', 'A11', 'A12',
   'P1', 'P2', 'P3', 'P5', 'P6', 'P11', 'P12', 'P14', 'P15',
 ] as const satisfies readonly UnlockItemId[];
 

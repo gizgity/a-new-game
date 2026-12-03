@@ -24,8 +24,8 @@
 |---|---|---|---|---|
 | **M1** | Expedition Tree Risk–Reward (Buff/Debuff đan xen) | Chặn path thuần Buff từ Depth 2+, cặp đánh đổi An toàn (`1B+1D`) vs Mạo hiểm (`2B+2D`), badge `+B / -D` trên Tree UI, test bất biến 250 seed (`b1caa51`) | — | `DONE` *(User accepted `2026-12-03`)* |
 | **M2** | Nâng cấp Hỗ trợ (`Support Lv1..5`) & Kinh tế Shard | `DungeonSupportCopy.level`, lệnh `upgradeSupport`, scale `P1..P9` Lv1..5 + `P5` echoDamage, hoàn trả salvage chống exploit, `+1` mảnh giữa tầng & `+1` mảnh Boss Mạo hiểm, Build Panel UI (`eef93c3`) | M1 | `DONE` *(User accepted `2026-12-03`)* |
-| **M3** | Hệ thống Combo kiểu PoE & +6 Support mới (`P10..P15`) | 3 trạng thái tương tác (**Ấn Nứt / Fracture**, **Hàn Băng / Shatter**, **Sốc Điện / Shock + Conduct**) + 6 Support biến hình (`P10..P15` có đủ Lv1..5) + 3D VFX + SVG glyphs + unlock catalog | M2 | `IMPLEMENTED` *(chờ User playtest)* |
-| **M4** | Mở rộng Active Skill (+4: `A9..A12`) & Full Balance Pass | +2 Main (*Lưỡi Xoáy*, *Cầu Lôi*), +2 Aux (*Nguyền Lây Lan*, *Lôi Ấn Bẫy*), VFX 3D, unlock catalog, mô phỏng DPS/TTK toàn hệ thống (`balance-check` + `game-balance-analysis`) | M3 | `TODO` |
+| **M3** | Hệ thống Combo kiểu PoE & +6 Support mới (`P10..P15`) | 3 trạng thái tương tác (**Ấn Nứt / Fracture**, **Hàn Băng / Shatter**, **Sốc Điện / Shock + Conduct**) + 6 Support biến hình (`P10..P15` có đủ Lv1..5) + 3D VFX + SVG glyphs + unlock catalog (`b45e4d8`) | M2 | `DONE` *(User accepted `2026-12-03`)* |
+| **M4** | Mở rộng Active Skill (+4: `A9..A12`) & Full Balance Pass | +2 Main (*Lưỡi Xoáy*, *Cầu Lôi*), +2 Aux (*Nguyền Lây Lan*, *Lôi Ấn Bẫy*), 3D VFX, SVG glyphs, unlock catalog, mô phỏng DPS/TTK toàn hệ thống (`balance-check` + `game-balance-analysis`) | M3 | `IMPLEMENTED` *(chờ User playtest)* |
 
 ---
 
@@ -93,3 +93,52 @@ Thiết kế hoàn toàn deterministic, có giới hạn chống vòng lặp vô
 2. **Thử combo `A2 + P10 (Phân Tách)` / `P11 (Hồi Đạn)` / `P12 (Vòng Đạn)`:** xác nhận đạn tách 2 tia chữ V khi trúng mục tiêu, quay ngược về khi chạm tầm/tường, hoặc bắn tỏa 360° mượt mà.
 3. **Thử combo 2-nút `Main + P13 (Ấn Nứt)` → `A5 Chấn nổ`:** đánh tích ấn rồi thả A5 thấy nổ AoE màu hổ phách-đỏ rõ rệt.
 4. **Thử combo `A6 Vùng trì hãm` + `P14 (Hàn Băng)` / `P15 (Khuếch Đại)`:** thấy quái chết nổ băng xanh lan ra xung quanh, và đánh/bắn qua vùng `A6` hoặc gần trụ `A8` phóng tia sét cộng hưởng rõ nét.
+
+
+---
+
+## 4. Active Milestone: `M4` — Mở rộng Active Skill (+4: `A9..A12`), 3D VFX & Full Balance Pass
+
+- **User approved:** `2026-12-03` (`yes`)
+
+### 4.1. Bốn Kỹ năng Chủ động mới (`A9..A12` — nâng tổng Active từ `8 → 12`)
+
+| ID | Tên (`vi` / `en`) | Loại | Cơ chế kiểu PoE & Tương tác Combo | Thông số gốc (`Lv1`) | Hỗ trợ tương thích | Giá Mở khóa |
+|---|---|---|---|---|---|---:|
+| **A9** | **Lưỡi Xoáy** *(Whirlwind)* | **Chính** *(Channel cận chiến)* | Giữ nút để xoay lưỡi liên tục `360°` quanh thân trong lúc di chuyển (`75%` tốc chạy). Kích hoạt chuỗi `P13 Ấn Nứt` / `P14 Hàn Băng` / `P15 Khuếch Đại` cực mượt khi lướt qua bầy quái. | `30` dmg / `0.22s` (`~136` DPS), bán kính `2.5D`, windup `0.08s` | `P4, P7, P9, P13, P14, P15` | `45` MP |
+| **A10** | **Cầu Lôi** *(Ball Lightning)* | **Chính** *(Đạn cầu sét bay chậm)* | Bắn quả cầu sét bay chậm (`4.6D/s`, tầm `7.5D`) **xuyên mọi mục tiêu**, phóng xung sét AoE bán kính `1.8D` mỗi `0.25s` dọc đường bay. Phối cực mạnh với `P11 Hồi đạn` (bay đi & về giật 2 lượt), `P12 Vòng đạn`, `P4 Mở rộng`, `P15 Khuếch đại`. | `34` dmg / xung `0.25s`, chu kỳ bắn `0.72s`, bán kính xung `1.8D`, windup `0.08s` | `P1, P4, P5, P7, P9, P11, P12, P13, P14, P15` | `50` MP |
+| **A11** | **Nguyền Lây Lan** *(Contagion Hex)* | **Phụ** *(Vùng nguyền & lây lan)* | Đặt vòng nguyền tầm `6D`, bán kính `3.2D`, gây sát thương đầu + **kích nổ Ấn Nứt** + gắn **Lời Nguyền (Hex)** `5.0s`: tăng **`+20%..+32%` sát thương nhận vào** (`Lv1..5`) & gây DoT mỗi `0.5s`. Khi quái bị nguyền chết, **lây lan Lời Nguyền** sang quái trong `3.0D` (làm mới `3.5s`, chống loop `maxSpreadDepth = 2`). | Nổ đầu `55`, DoT `18/0.5s` (`Lv1..5`), CD `9s`, thời lượng `5s` (cap `8s`), windup `0.18s` | `P4, P5, P6, P8, P9, P13, P14, P15` | `40` MP |
+| **A12** | **Lôi Ấn Bẫy** *(Storm Trap)* | **Phụ** *(Bẫy sét đặt đất)* | Đặt bẫy sét tầm `6D` (tối đa `2` bẫy sống đồng thời, chờ tối đa `8s`, kích hoạt sau `0.25s` khi có quái vào bán kính `2.2D`). Khi nổ giáng cột sét AoE `3.2D`, **gây Sốc Điện `+15%` (`3s`)**, **kích nổ Ấn Nứt**, và là nguồn dẫn điện `Conduct` cho `P15`. | Nổ `165` dmg, bán kính kích `2.2D` / nổ `3.2D`, CD `8s`, thời lượng `8s` (cap `12s`), windup `0.15s` | `P4, P5, P6, P8, P9, P13, P14, P15` | `45` MP |
+
+### 4.2. Hiệu ứng 3D VFX, Audio, Glyphs & UI
+- **3D VFX (`ThreeSkillVfx.ts`, `p2SkillVfx.ts`, `ThreeCombatOverlay.ts`):**
+  - `A9 Lưỡi Xoáy`: 2 vòng lưỡi cong ngọc-trắng quay ngược chiều tốc độ cao quanh nhân vật + tia lửa tiếp tuyến khi chém.
+  - `A10 Cầu Lôi`: quả cầu năng lượng lõi trắng-tím churn tại chỗ + vòng điện `1.8D` + tia sét gấp khúc mini giật tới từng kẻ địch trúng xung.
+  - `A11 Nguyền Lây Lan`: vòng ấn vuông/lục giác tím-đỏ thẫm trên sàn + dấu nguyền trên quái + tia lây lan tím khi quái bị nguyền gục.
+  - `A12 Lôi Ấn Bẫy`: vòng bẫy chờ nhấp nháy rõ ràng dưới sàn → khi kích hoạt: cột sét dọc `pillar` giáng xuống + 4 tia sét gấp khúc đánh tỏa ra viền `3.2D` + hitstop/shake gọn.
+- **Audio & Presentation (`p2AudioCues.ts`, `skillPresentation.ts`, `skillView.ts`):** map đủ tiếng cast/hit cho `A9..A12`, vùng preview đặt đất cho `A11/A12`.
+- **SVG Glyphs & UI (`public/assets/dungeon/p3/glyphs-v1.svg`, `DungeonExpeditionUi.ts`, `DungeonP3Panel.ts`, `DungeonDevPanel.ts`, `src/i18n.ts`):** thêm `#a9..#a12`, tên/mô tả `vi` + `en`, unlock catalog (`17` mục / `700` MP) và cập nhật `computeCombatPower` (`expeditionPower.ts`).
+
+### 4.3. Full Balance Pass (Toàn hệ thống `12 Active × 15 Support × Depth 1..9`)
+- Chạy script phân tích số học tạm trong `.tmp/` (xóa sau khi xong) theo quy trình `balance-check` + `game-balance-analysis` + `rpg`:
+  - So sánh **Baseline DPS, Effective AoE DPS, TTK Boss/Pack, Peak Combo Multiplier** của cả `6` Main Skill (`A1, A2, A3, A4, A9, A10`) và `6` Aux Skill (`A5, A6, A7, A8, A11, A12`).
+  - Xử lý rõ các outlier tồn đọng (đặc biệt độ chênh DPS giữa `A2` `187.5` vs `A1` `96.7` & `A3` `75.0`, và trần cộng dồn debuff `Shock + Hex` để không phá vỡ TTK Boss Depth 5–9).
+  - Đưa báo cáo bảng số liệu ngắn gọn + tinh chỉnh đã áp dụng vào phần bàn giao playtest.
+
+### 4.4. Checklist thực hiện `M4`
+- [x] Thêm config `A9..A12`, tương thích `P1..P15`, hằng số Hex/Trap/Orb & `UNLOCK_CATALOG` (`17` mục / `700` MP) vào `dungeonActions.ts`, `dungeonResolution.ts`, `dungeonExpedition.ts`.
+- [x] Mở rộng `actions.ts`, `skillStats.ts`, `mainAttacks.ts`, `auxSkills.ts`, `damageResolver.ts`, `expeditionPower.ts` hỗ trợ channel spin `A9`, pulsing orb `A10`, spreading Hex `A11`, và armed Storm Trap `A12` (đủ anti-loop & deterministic).
+- [x] Thêm 3D VFX (`ThreeSkillVfx.ts`, `p2SkillVfx.ts`, `ThreeCombatOverlay.ts`), audio (`p2AudioCues.ts`), ground preview (`skillPresentation.ts`, `skillView.ts`), SVG glyphs `#a9..#a12`, UI & i18n (`vi` + `en`).
+- [x] Chạy **Full Balance Pass** toàn hệ thống (`12 Active × 15 Support`), tinh chỉnh outlier (`A2: 75→64`, `A3: 60→84`, `A4: 16→14`, `A9: 30→26`, `A11 DoT: 18..36→14..29`, `A12: 165→180`) & cap `Shock + Hex <= +55%`, dọn `.tmp/`.
+- [x] Viết core unit tests (`tests/dungeon-m4-skills.test.mjs`) cho `A9..A12` & cập nhật test unlock count (`17` / `700`) và reference vectors sau balance pass.
+- [x] Chạy `npm run typecheck`, `npm test` (277/277 PASS), `npm run build` PASS; deploy & bàn giao playtest cuối cho User.
+
+### 4.5. Checklist Playtest `M4` (dành cho User sau khi hoàn tất code)
+1. **Cửa hàng Mở khóa:** kiểm tra có đủ `17` mục (gồm `Lưỡi Xoáy`, `Cầu Lôi`, `Nguyền Lây Lan`, `Lôi Ấn Bẫy`), save cũ không bị lỗi.
+2. **Thử 2 Main mới (`A9` & `A10`):**
+   - `A9 Lưỡi Xoáy`: giữ nút đánh vừa di chuyển vừa chém xoay 360° mượt trên cả chuột lẫn cảm ứng; phối `P13 Ấn Nứt` / `P14 Hàn Băng`.
+   - `A10 Cầu Lôi`: cầu sét bay chậm xuyên quái giật sét liên tục trong vùng; phối `P11 Hồi đạn` thấy cầu bay ngược về giật lượt 2 cực rõ.
+3. **Thử 2 Aux mới (`A11` & `A12`):**
+   - `A11 Nguyền Lây Lan`: đặt vòng nguyền lên bầy quái, giết 1 con thấy tia nguyền lan sang con bên cạnh & kích nổ `Ấn Nứt`.
+   - `A12 Lôi Ấn Bẫy`: đặt bẫy đón đầu quái (đặt được 2 bẫy nếu hồi kịp), quái chạm vào thấy cột sét giáng xuống kèm tia sét tỏa ra + Sốc Điện.
+4. **Cảm nhận cân bằng chung:** so độ mạnh giữa 6 chiêu Chính (`A1/A2/A3/A4/A9/A10`) xem không còn chiêu nào quá yếu hay quá bá.

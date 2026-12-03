@@ -128,7 +128,7 @@ test('Warden admission validates the engaged mask, isolates both directions, and
   assert.equal(entry.boss.hp, WARDEN.hp);
   assert.equal(entry.snapshot.hp, 70);
   assert.equal(combat.resolver.wardFor(heroId).capacity, 14);
-  assert.deepEqual(sim.auxiliary.snapshot(), { field: null, totem: null });
+  assert.deepEqual(sim.auxiliary.snapshot(), { field: null, totem: null, traps: [] });
   const next = sim.step({ emissions: [sim.impact(5000, [entry.boss.bossSpawnId], 'dungeon')],
     protection: forever, slowFor: () => 0.9 });
   near(distance(entry.boss.point, next.boss.point), 1.6);
@@ -475,7 +475,7 @@ test('Clear and live reset remove an in-flight hook, adds, queued waves, and aux
     assert.deepEqual(terminal.queue, []);
     assert.deepEqual(terminal.adds, []);
     assert.equal(terminal.terminal.removedAdds.length, 5);
-    assert.deepEqual(sim.auxiliary.snapshot(), { field: null, totem: null });
+    assert.deepEqual(sim.auxiliary.snapshot(), { field: null, totem: null, traps: [] });
     results.push({ mode, preCleanupQueue: launched.boss.queue, projectiles: launched.batch.projectiles, terminal: terminal.terminal });
   }
   diagnostic(t, 'cleanup', { results });

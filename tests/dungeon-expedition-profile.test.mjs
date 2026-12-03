@@ -103,7 +103,7 @@ function clearDepth(ctrl, depth, { outcomeId, selectIndex = 0, pickOfferIndex = 
   return { node, settled, claimed: null };
 }
 
-test('SPEC-02 table: A0-A4 exact integer points (108/128/144/161/175) and 13 unlocks sum to 520', () => {
+test('SPEC-02 table: A0-A4 exact integer points (108/128/144/161/175) and 17 unlocks sum to 700', () => {
   const expectedTotals = [108, 128, 144, 161, 175];
   for (let asc = 0; asc <= 4; asc++) {
     assert.equal(ASCENSION_POINT_PERCENT[asc], 100 + asc * 15);
@@ -112,8 +112,8 @@ test('SPEC-02 table: A0-A4 exact integer points (108/128/144/161/175) and 13 unl
     assert.equal(bossSum + clearBonus, expectedTotals[asc], `total mismatch at A${asc}`);
   }
   const unlockSum = UNLOCK_ITEM_IDS.reduce((sum, id) => sum + UNLOCK_CATALOG[id], 0);
-  assert.equal(UNLOCK_ITEM_IDS.length, 13);
-  assert.equal(unlockSum, 520);
+  assert.equal(UNLOCK_ITEM_IDS.length, 17);
+  assert.equal(unlockSum, 700);
 });
 
 test('X-01: Empty storage creates default DungeonProfileV1 with R10 settings', () => {
@@ -495,8 +495,8 @@ test('X-13: Meta unlock P2/insufficient-points/run-active/catalogSnapshot isolat
   assert.equal(ctrlExact.getActiveRun().catalogSnapshot.supports.length, INITIAL_SUPPORT_IDS.length + 1);
   assert.equal(ctrlExact.getActiveRun().catalogSnapshot.actives.length, INITIAL_ACTIVE_IDS.length);
 
-  // Complete 13/13 unlocks and continue banking surplus meta points
-  storage.seedRaw(DUNGEON_PROFILE_KEY, JSON.stringify({ ...base, metaPoints: 525 }));
+  // Complete 17/17 unlocks and continue banking surplus meta points
+  storage.seedRaw(DUNGEON_PROFILE_KEY, JSON.stringify({ ...base, metaPoints: 705 }));
   const ctrlAll = new ExpeditionController(storage);
   for (const id of UNLOCK_ITEM_IDS) {
     assert.equal(ctrlAll.buyUnlock(id).ok, true, `failed unlocking ${id}`);
@@ -504,7 +504,7 @@ test('X-13: Meta unlock P2/insufficient-points/run-active/catalogSnapshot isolat
   assert.equal(ctrlAll.getProfile().metaPoints, 5);
   assert.deepEqual(ctrlAll.getProfile().unlocks, [...UNLOCK_ITEM_IDS]);
   assert.deepEqual(buildCatalogFromUnlocks(ctrlAll.getProfile().unlocks), {
-    actives: ['A1', 'A2', 'A5', 'A7', 'A3', 'A4', 'A6', 'A8'],
+    actives: ['A1', 'A2', 'A5', 'A7', 'A3', 'A4', 'A6', 'A8', 'A9', 'A10', 'A11', 'A12'],
     supports: ['P4', 'P7', 'P8', 'P9', 'P10', 'P13', 'P1', 'P2', 'P3', 'P5', 'P6', 'P11', 'P12', 'P14', 'P15'],
   });
   assert.equal(ctrlAll.startRun(0, 810).ok, true);

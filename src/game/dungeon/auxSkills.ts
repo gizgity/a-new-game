@@ -1,7 +1,8 @@
+import { DUNGEON_M4 } from '../config/dungeonResolution.js';
 import { FIXED_STEP } from '../movement.js';
 import { directionFrom, selectDungeonTarget, type ActionWorld, type DungeonActions } from './actions.js';
 import type { DungeonDamageActor, DungeonDamageResolver, DungeonEmission, WardState } from './damageResolver.js';
-import type { Point } from './geometry.js';
+import { distance, type Point } from './geometry.js';
 import { impactContains, type HitQueries } from './hitGeometry.js';
 import type { Zone } from './queries.js';
 import type { SkillCue } from './skillCueArt.js';
@@ -15,6 +16,11 @@ type Source = {
 };
 type Field = Source & { radius: number; slow: number; bossSlow: number };
 type Totem = Source & { projectile: DungeonVolleyStats; direction: Point | null };
+type Trap = {
+  cast: number; owner: number; origin: Point; zone: Zone; damage: number;
+  radius: number; triggerRadius: number; armAt: number; expiresAt: number;
+  echo: boolean; echoDamage: number; combo?: DungeonComboStats;
+};
 type AuxWorld = Pick<ActionWorld, 'queries' | 'visible' | 'targets'>;
 type SlotStats = readonly [DungeonSkillStats | null, DungeonSkillStats | null];
 
@@ -38,21 +44,25 @@ function due(source: Source, tick: number) {
 export class DungeonAuxSkills {
   private field: Field | null = null;
   private totem: Totem | null = null;
+  private traps: Trap[] = [];
 
-  cleanup() { this.field = this.totem = null; }
+  cleanup() { this.field = this.totem = null; this.traps.length = 0; }
 
   discardZone(zone: Zone) {
     if (this.field?.zone === zone) this.field = null;
     if (this.totem?.zone === zone) this.totem = null;
+    this.traps = this.traps.filter(trap => trap.zone !== zone);
   }
 
   snapshot() {
-    const { field, totem } = this;
+    const { field, totem, traps } = this;
     return {
       field: field && { cast: field.cast, center: field.origin, zone: field.zone, radius: field.radius,
         expiresAt: field.expiresAt, next: field.next, shatterPct: field.combo?.shatterPct ?? 0 },
       totem: totem && { cast: totem.cast, center: totem.origin, zone: totem.zone, direction: totem.direction,
         expiresAt: totem.expiresAt, next: totem.next },
+      traps: traps.map(trap => ({ cast: trap.cast, center: trap.origin, zone: trap.zone, radius: trap.radius,
+        triggerRadius: trap.triggerRadius, armAt: trap.armAt, expiresAt: trap.expiresAt })),
     };
   }
 
@@ -89,6 +99,21 @@ export class DungeonAuxSkills {
         } else if (id === 'A8' && stats.volley) {
           this.totem = { cast, owner, origin, zone, damage: stats.damage, ...sourceSchedule(action.tick, stats),
             projectile: { ...stats.volley }, direction: null, combo };
+        } else if (id === 'A11') {
+          emissions.push({ ...base, origin, kind: 'impact', damage: stats.damage,
+            shape: { kind: 'disk', radius: stats.radius },
+            echo: stats.echo ? 'snapshot' : undefined, echoDamage: stats.echo ? stats.echoDamage : undefined,
+            hex: { bonus: stats.hexBonus, dotDamage: stats.hexDotDamage, durationTicks: Math.round(stats.duration / FIXED_STEP) },
+            ...(combo && { combo }) });
+        } else if (id === 'A12') {
+          this.traps.push({
+            cast, owner, origin, zone, damage: stats.damage, radius: stats.radius,
+            triggerRadius: DUNGEON_M4.trapTriggerRadius,
+            armAt: action.tick + DUNGEON_M4.trapArmTicks,
+            expiresAt: action.tick + stats.duration / FIXED_STEP,
+            echo: stats.echo, echoDamage: stats.echoDamage, combo,
+          });
+          if (this.traps.length > DUNGEON_M4.trapMaxActive) this.traps.shift();
         }
       }
     }
@@ -117,6 +142,45 @@ export class DungeonAuxSkills {
         emissions.push({ kind: 'volley', cast, emission, owner, source: 'A8', side: 'player', origin, zone, damage,
           direction, projectile, ...(combo && { combo }) });
       }
+    }
+    if (this.traps.length) {
+      const remaining: Trap[] = [];
+      for (const trap of this.traps) {
+        if (tick + tickEpsilon >= trap.expiresAt) continue;
+        let triggered = false;
+        if (tick >= trap.armAt && world.queries.canOccupy(trap.origin, 0, trap.zone)) {
+          for (const target of world.targets) {
+            if (!target.alive || !target.active || target.zone !== trap.zone) continue;
+            if (distance(trap.origin, target.point) <= trap.triggerRadius + tickEpsilon &&
+                world.queries.lineOfSight(trap.origin, target.point, trap.zone)) {
+              triggered = true;
+              break;
+            }
+          }
+        }
+        if (triggered) {
+          const baseCombo = trap.combo;
+          const trapCombo: DungeonComboStats = {
+            fractureScale: baseCombo?.fractureScale ?? 0,
+            chillSlow: baseCombo?.chillSlow ?? 0,
+            chilledBonus: baseCombo?.chilledBonus ?? 0,
+            shatterPct: baseCombo?.shatterPct ?? 0,
+            shockBonus: Math.max(DUNGEON_M4.trapShockBonus, baseCombo?.shockBonus ?? 0),
+            conductArcScale: baseCombo?.conductArcScale ?? 0,
+          };
+          emissions.push({
+            kind: 'impact', cast: trap.cast, emission: 1, owner: trap.owner, source: 'A12', side: 'player',
+            origin: trap.origin, zone: trap.zone, damage: trap.damage,
+            shape: { kind: 'disk', radius: trap.radius },
+            echo: trap.echo ? 'snapshot' : undefined,
+            echoDamage: trap.echo ? trap.echoDamage : undefined,
+            combo: trapCombo,
+          });
+        } else {
+          remaining.push(trap);
+        }
+      }
+      this.traps = remaining;
     }
     if (field && tick + tickEpsilon >= field.expiresAt) this.field = null;
     if (totem && tick + tickEpsilon >= totem.expiresAt) this.totem = null;

@@ -27,6 +27,8 @@ const MAIN_SKILLS: readonly { id: SkillId; label: string }[] = [
   { id: 'A2', label: 'A2 Tia' },
   { id: 'A3', label: 'A3 Búa' },
   { id: 'A4', label: 'A4 Chùm' },
+  { id: 'A9', label: 'A9 Xoáy' },
+  { id: 'A10', label: 'A10 Cầu' },
 ];
 
 const AUX_SKILLS: readonly { id: SkillId | null; label: string }[] = [
@@ -35,6 +37,8 @@ const AUX_SKILLS: readonly { id: SkillId | null; label: string }[] = [
   { id: 'A6', label: 'A6 Ấn' },
   { id: 'A7', label: 'A7 Khiên' },
   { id: 'A8', label: 'A8 Tháp' },
+  { id: 'A11', label: 'A11 Nguyền' },
+  { id: 'A12', label: 'A12 Bẫy' },
 ];
 
 const ALL_SUPPORTS: readonly SupportId[] = ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9', 'P10', 'P11', 'P12', 'P13', 'P14', 'P15'];

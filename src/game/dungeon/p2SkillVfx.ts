@@ -22,7 +22,9 @@ type Effect =
   | { kind: 'shatterBurst'; point: Point; radius: number; depth: number }
   | { kind: 'conductArc'; from: Point; to: Point; seed: number }
   | { kind: 'forkSplit'; point: Point; direction: Point }
-  | { kind: 'returnTurn'; point: Point };
+  | { kind: 'returnTurn'; point: Point }
+  | { kind: 'orbZap'; from: Point; to: Point; seed: number }
+  | { kind: 'hexSpread'; from: Point; to: Point };
 
 type TimedEffect = { effect: Effect; start: number; until: number; shownAt: number | null };
 const maxEffects = 96;
@@ -39,6 +41,7 @@ export class P2SkillVfxPresentation {
   private pulse: { cast: number; tick: number; shownAt: number | null } | null = null;
   private field: (NonNullable<Sources['field']> & { start: number }) | null = null;
   private totem: (NonNullable<Sources['totem']> & { start: number }) | null = null;
+  private traps: Sources['traps'] = [];
   private ward: { cast: number; start: number; absorbedAt: number } | null = null;
 
   advance(action: Action, batch: Batch, beam: Beam | null, sources: Sources, ward: Readonly<WardState> | null,
@@ -72,11 +75,20 @@ export class P2SkillVfxPresentation {
     this.field = sources.field && { ...sources.field, start: this.field?.cast === sources.field.cast ? this.field.start : tick };
     if (sources.totem && this.totem?.cast !== sources.totem.cast) add({ kind: 'turretLand', point: sources.totem.center }, 19);
     this.totem = sources.totem && { ...sources.totem, start: this.totem?.cast === sources.totem.cast ? this.totem.start : tick };
+    this.traps = sources.traps ?? [];
     const families = new Map(batch.families.filter(family => family.owner === player.id).map(family => [family.id, family]));
     for (const area of batch.areas) {
       const family = families.get(area.family);
       if (!family) continue;
-      const ticks = area.source === 'A1' ? 18 : area.source === 'A3' ? 22 : area.source === 'A5' ? 38 : area.source === 'A6' ? 7 : 0;
+      const ticks =
+        area.source === 'A1' ? 18
+        : area.source === 'A3' ? 22
+        : area.source === 'A5' ? 38
+        : area.source === 'A6' ? 7
+        : area.source === 'A9' ? 14
+        : area.source === 'A11' ? 28
+        : area.source === 'A12' ? 26
+        : 0;
       if (ticks) add({ kind: 'area', area, cast: family.cast, echo: family.echo }, ticks);
     }
     for (const { source, cast: shotCast, volley, echo } of families.values()) {
@@ -86,7 +98,7 @@ export class P2SkillVfxPresentation {
     const ended = new Set(batch.endings.map(item => `${item.family}:${item.projectile}`));
     const flights = new Map<string, Flight>();
     for (const path of batch.paths) {
-      if (path.source !== 'A2' && path.source !== 'A8') continue;
+      if (path.source !== 'A2' && path.source !== 'A8' && path.source !== 'A10') continue;
       const key = `${path.family}:${path.projectile}`;
       const last = this.flights.get(key);
       const from = last && (last.segment ?? 0) === (path.segment ?? 0) ? last.trail : path.from;
@@ -125,6 +137,10 @@ export class P2SkillVfxPresentation {
         add({ kind: 'forkSplit', point: combo.point, direction: combo.direction }, 10);
       } else if (combo.kind === 'returnTurn') {
         add({ kind: 'returnTurn', point: combo.point }, 10);
+      } else if (combo.kind === 'orbZap') {
+        add({ kind: 'orbZap', from: combo.from, to: combo.to, seed: tick * 13 + i * 29 + combo.target }, 9);
+      } else if (combo.kind === 'hexSpread') {
+        add({ kind: 'hexSpread', from: combo.from, to: combo.to }, 16);
       }
     }
   }
@@ -139,7 +155,7 @@ export class P2SkillVfxPresentation {
       this.pendingFlights.clear();
     }
     return {
-      tick, beam: beam && { ...beam.cue, hit: !!pulseVisible }, field: this.field, totem: this.totem, ward: this.ward,
+      tick, beam: beam && { ...beam.cue, hit: !!pulseVisible }, field: this.field, totem: this.totem, traps: this.traps, ward: this.ward,
       flights: this.drawnFlights,
       effects: this.effects.map(item => {
         item.shownAt ??= tick;

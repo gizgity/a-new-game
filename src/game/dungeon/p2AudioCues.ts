@@ -17,9 +17,11 @@ type CombatFrame = NonNullable<ReturnType<DungeonP2Run['step']>>;
 type Commit = Extract<ActionEvent, { type: 'commit' }>['id'];
 const commits: Partial<Record<Commit, P2AudioCue>> = {
   A1: 'blade', A2: 'bolt', A3: 'pulse', A4: 'ray', A6: 'field', A7: 'ward', A8: 'plant',
+  A9: 'blade', A10: 'ray', A11: 'field', A12: 'plant',
 };
 const contacts = new Map<string, P2AudioCue>([
   ['A1', 'cut'], ['A2', 'stick'], ['A3', 'stone'], ['A4', 'spark'], ['A6', 'fieldHit'], ['A8', 'turretHit'],
+  ['A9', 'cut'], ['A10', 'spark'], ['A11', 'fieldHit'], ['A12', 'blast'],
 ]);
 // Keep delayed contacts in range while retiring old cast IDs permanently.
 const castWindow = 256;

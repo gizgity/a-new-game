@@ -59,12 +59,12 @@ function makeBuild(main, sub1 = null, sub2 = null, shards = 0) {
   };
 }
 
-test('Config constants match R04/R05/K-X rev4 + M3 contracts', () => {
+test('Config constants match R04/R05/K-X rev4 + M4 contracts', () => {
   assert.deepEqual(INITIAL_ACTIVE_IDS, ['A1', 'A2', 'A5', 'A7']);
   assert.deepEqual(INITIAL_SUPPORT_IDS, ['P4', 'P7', 'P8', 'P9', 'P10', 'P13']);
-  assert.equal(UNLOCK_ITEM_IDS.length, 13);
+  assert.equal(UNLOCK_ITEM_IDS.length, 17);
   const totalCost = UNLOCK_ITEM_IDS.reduce((sum, id) => sum + UNLOCK_CATALOG[id], 0);
-  assert.equal(totalCost, 520);
+  assert.equal(totalCost, 700);
   assert.deepEqual(BASE_BOSS_POINTS, [3, 4, 5, 6, 8, 10, 12, 15, 20]);
   assert.equal(BASE_CLEAR_BONUS, 25);
   assert.deepEqual(ASCENSION_POINT_PERCENT, [100, 115, 130, 145, 160]);
@@ -399,11 +399,11 @@ test('AC4: computeCombatPower, computeAdaptivePowerScale (SPEC-03) and scaleDung
     expectedPower: 130, powerRatio: 0.57, monsterHp: 1, bossHp: 1, damage: 1,
   });
 
-  // P-02: Newbie A0 (A2 Lv1 + P7, A7 Lv1), 0/9 unlocks
+  // P-02: Newbie A0 (A2 Lv1 + P7, A7 Lv1), 0 unlocks
   const p02 = computeCombatPower(makeBuild({ id: 'A2', level: 1, supports: ['P7'] }, { id: 'A7', level: 1 }), emptyNode, 0);
-  assert.equal(p02, 156);
+  assert.equal(p02, 135);
   assert.deepEqual(computeAdaptivePowerScale(p02, 1, 0), {
-    expectedPower: 130, powerRatio: 1.2, monsterHp: 1, bossHp: 1, damage: 1,
+    expectedPower: 130, powerRatio: 1.04, monsterHp: 1, bossHp: 1, damage: 1,
   });
 
   // P-05: Mid A1 5/9
@@ -429,7 +429,7 @@ test('AC4: computeCombatPower, computeAdaptivePowerScale (SPEC-03) and scaleDung
     beamNode,
     9,
   );
-  assert.equal(beamPower, 832);
+  assert.equal(beamPower, 751);
   assert.deepEqual(computeAdaptivePowerScale(1075, 9, 4), {
     expectedPower: 632, powerRatio: 1.7, monsterHp: 1.23, bossHp: 1.27, damage: 1.1,
   });
@@ -439,11 +439,11 @@ test('AC4: computeCombatPower, computeAdaptivePowerScale (SPEC-03) and scaleDung
     expectedPower: 632, powerRatio: 3.79, monsterHp: 1.65, bossHp: 1.85, damage: 1.3,
   });
 
-  // P-13: Early D1 A4 9/9 starter (A2 Lv1 + P5, A8 Lv1) -> 1.00
+  // P-13: Early D1 A4 9 unlocks starter (A2 Lv1 + P5, A8 Lv1) -> 1.00
   const p13 = computeCombatPower(makeBuild({ id: 'A2', level: 1, supports: ['P5'] }, { id: 'A8', level: 1 }), emptyNode, 9);
-  assert.equal(p13, 171);
+  assert.equal(p13, 149);
   assert.deepEqual(computeAdaptivePowerScale(p13, 1, 4), {
-    expectedPower: 161, powerRatio: 1.06, monsterHp: 1, bossHp: 1, damage: 1,
+    expectedPower: 161, powerRatio: 0.93, monsterHp: 1, bossHp: 1, damage: 1,
   });
 
   // Monotonicity: upgrading main Lv4 -> Lv5 improves player net TTK even when adaptive scale responds

@@ -62,11 +62,11 @@ function sim(prepare, trigger, review = false) {
   return { run, step, frame, contact, openBoss, settle, command, session, binding, header };
 }
 
-test('P2 VFX review owns all eight skills and equips only while a review run is paused', () => {
+test('P2 VFX review owns all twelve skills and equips only while a review run is paused', () => {
   const regular = sim().run;
   const review = sim(undefined, undefined, true).run;
   assert.deepEqual(regular.state.build.ownedActives, ['A1', 'A5']);
-  assert.deepEqual(review.state.build.ownedActives, ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8']);
+  assert.deepEqual(review.state.build.ownedActives, ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9', 'A10', 'A11', 'A12']);
   const equip = (run, slotId, activeId, expectedBuildRev = run.state.build.buildRev) => run.edit({
     token: run.progressSnapshot().token, runId: run.state.runId, nodeId: run.state.nodeId,
     window: 'prepare', expectedBuildRev, kind: 'equip', slotId, activeId,

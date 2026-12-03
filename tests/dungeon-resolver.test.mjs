@@ -45,7 +45,7 @@ test('S3 compatibility checks all 72 cells, 35 allowed and 37 rejected', () => {
 test('S01/S02 volley damage, slot level, main cadence and separate echo coefficient', () => {
   const a2 = resolveDungeonSkill('A2', 1, ['P1', 'P3', 'P7'], mods(['B09', 1, 4], ['B09', 1, 5], ['B09', 1, 6]));
   assert.deepEqual(a2.volley, { speed: 384, range: 224, count: 5, pierce: 0, hops: 2 });
-  near(a2.damage, 18.75);
+  near(a2.damage, 16);
   near(a2.interval, 0.32);
   const a1 = resolveDungeonSkill('A1', 5, ['P5', 'P9'], mods(['B01', 65], ['B01', 65]));
   near(a1.damage, 295.8);
@@ -65,7 +65,7 @@ test('S03 resolved A4 interval drives the real action clock without moving the b
   const a4 = resolveDungeonSkill('A4', 1, ['P4', 'P7'], mods(['B02', 40], ['B03', 30]));
   near(a4.beamWidth / D, 1.085);
   near(a4.timing.range / D, 6.5);
-  near(a4.damage, 12);
+  near(a4.damage, 10.5);
   near(a4.interval, 0.10 / 1.65);
   const actions = new DungeonActions('clock');
   const loadout = { main: a4.timing, aux: [null, null] };
@@ -196,7 +196,7 @@ test('Crystal Bolt stops by default, redirects with Chain, and spends Xuyên aft
   assert.ok(both[0].tick < both[1].tick && both[1].tick < both[2].tick);
 });
 
-test('five-projectile volley offers 18.75 once per Boss and keeps defense applied once', () => {
+test('five-projectile volley offers 16 once per Boss and keeps defense applied once', () => {
   const boss = actor(1, 24, 0, { role: 'boss', radius: 11, defense: { scale: 0.5 } });
   const stats = resolveDungeonSkill('A2', 1, ['P1', 'P3', 'P7'], mods(['B09', 2]));
   const sim = fixture([boss, actor(0, 0, 0)]);
@@ -205,7 +205,7 @@ test('five-projectile volley offers 18.75 once per Boss and keeps defense applie
   assert.equal(spawned.projectiles, 5);
   const hits = sim.until(1, 35).flatMap(frame => frame.hits);
   assert.equal(hits.length, 1);
-  near(hits[0].offered, 18.75); near(hits[0].damage, 9.375);
+  near(hits[0].offered, 16); near(hits[0].damage, 8);
   trace('volley-dedup', { projectiles: spawned.projectiles, hits });
 });
 

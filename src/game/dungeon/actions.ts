@@ -1,5 +1,5 @@
 import {
-  DUNGEON_AUX, DUNGEON_AUX_BUFFER, DUNGEON_CHANNEL_SPEED, DUNGEON_DASH, DUNGEON_MAIN,
+  DUNGEON_AUX, DUNGEON_AUX_BUFFER, DUNGEON_CHANNEL_SPEED, DUNGEON_DASH, DUNGEON_MAIN, DUNGEON_WHIRLWIND_SPEED,
 } from '../config/dungeonActions.js';
 import { FIXED_STEP, PLAYER_SPEED } from '../movement.js';
 import type { Rect } from './camera.js';
@@ -49,13 +49,14 @@ type Action = MainCast | AuxCast
 export type ActionEvent =
   | { type: 'start'; id: MainId | AuxId; cast: number; point?: Point; direction?: Point }
   | { type: 'commit'; id: MainId | AuxId; cast: number; origin: Point; zone: Zone; point?: Point; direction?: Point; slot?: AuxSlot; cooldownUntil?: number }
-  | { type: 'channelPulse'; id: 'A4'; cast: number; origin: Point; zone: Zone; direction: Point }
+  | { type: 'channelPulse'; id: 'A4' | 'A9'; cast: number; origin: Point; zone: Zone; direction: Point }
   | { type: 'cancel'; cast: number; reason: 'dash' | 'aux' | 'invalid-point' | 'release' | 'equip' }
   | { type: 'reject'; slot: AuxSlot; reason: 'slot' | 'cooldown' | 'point' | 'lock' | 'priority' }
   | { type: 'buffer'; slot: AuxSlot; point: Point }
   | { type: 'dash'; direction: Point; cancelPendingEchoes: true }
   | { type: 'flask'; sequence: number };
 
+const isChanneledMain = (id: MainId): id is 'A4' | 'A9' => id === 'A4' || id === 'A9';
 const tickEpsilon = 1e-9;
 const ticks = (seconds: number) => seconds / FIXED_STEP;
 const reached = (tick: number, deadline: number) => tick + tickEpsilon >= deadline;
@@ -188,7 +189,9 @@ export class DungeonActions {
 
     const target = frame.auto && !frame.mainHeld ? selectDungeonTarget(world, loadout.main.range, this.sticky) : null;
     if (frame.auto && !frame.mainHeld) this.sticky = target?.id ?? null;
-    const aim = frame.mainHeld ? frame.manualDirection : target && (directionFrom(world.player, target.point) ?? world.facing);
+    const aim = frame.mainHeld
+      ? (frame.manualDirection ?? (loadout.main.id === 'A9' ? world.facing : null))
+      : target && (directionFrom(world.player, target.point) ?? world.facing);
     if (frame.flask) events.push({ type: 'flask', sequence: frame.sequence });
     if (frame.dash && !this.dash && this.charges > 0) {
       this.cancel('dash', events);
@@ -205,14 +208,14 @@ export class DungeonActions {
       this.chooseAux(frame.aux, world, boundAux, events);
     }
 
-    if (!aim && (this.active?.kind === 'channel' || (this.active?.kind === 'main' && this.active.spec.id === 'A4'))) {
+    if (!aim && (this.active?.kind === 'channel' || (this.active?.kind === 'main' && isChanneledMain(this.active.spec.id)))) {
       this.cancel('release', events);
     }
     const mainReady = this.mainCooldown.ready;
     if ((!this.active || this.active.kind === 'mainRecovery') && !this.dash && aim && reached(tick, mainReady)) {
       const spec = { ...loadout.main }, cast = this.nextCast();
       this.active = { kind: 'main', spec, cast, due: tick + ticks(spec.windup), direction: { ...aim } };
-      if (spec.id !== 'A4') {
+      if (!isChanneledMain(spec.id)) {
         const cadenceBase = mainReady > 0 && !reached(tick - 1, mainReady) ? mainReady : tick;
         this.mainCooldown = { start: cadenceBase, ready: cadenceBase + ticks(spec.interval) };
       }
@@ -220,14 +223,16 @@ export class DungeonActions {
     }
 
     const dashStep = this.dash && Math.min(1, this.dash.due - tick);
+    const channelSpeed = this.active?.kind === 'channel'
+      ? (this.active.spec.id === 'A9' ? DUNGEON_WHIRLWIND_SPEED : DUNGEON_CHANNEL_SPEED) : 1;
     const speed = dashStep ? DUNGEON_DASH.speed * dashStep
-      : (world.speed ?? PLAYER_SPEED) * (this.active?.kind === 'channel' ? DUNGEON_CHANNEL_SPEED : 1) * (1 - (world.walkSlow ?? 0));
+      : (world.speed ?? PLAYER_SPEED) * channelSpeed * (1 - (world.walkSlow ?? 0));
     const move = this.dash?.direction ?? frame.move;
     const next = world.move({ x: move.x * speed * FIXED_STEP, y: move.y * speed * FIXED_STEP }, !!dashStep);
     const moved = { ...world, player: next.point, zone: next.zone };
     let effectAim = aim;
     if (frame.auto && !frame.mainHeld &&
-        (this.active?.kind === 'channel' || (this.active?.kind === 'main' && this.active.spec.id === 'A4'))) {
+        (this.active?.kind === 'channel' || (this.active?.kind === 'main' && isChanneledMain(this.active.spec.id)))) {
       const tracked = selectDungeonTarget(moved, this.active.spec.range, this.sticky);
       this.sticky = tracked?.id ?? null;
       effectAim = tracked && (directionFrom(next.point, tracked.point) ?? world.facing);
@@ -235,7 +240,7 @@ export class DungeonActions {
     }
     this.advance(moved, effectAim, events);
     const channel = this.active?.kind === 'channel' && effectAim
-      ? { cast: this.active.cast, origin: next.point, zone: next.zone, direction: effectAim }
+      ? { id: this.active.spec.id as 'A4' | 'A9', cast: this.active.cast, origin: next.point, zone: next.zone, direction: effectAim }
       : null;
     const dash = this.dash ?? previousDash;
     const protection = dash ? { until: dash.due, perfectUntil: dash.start + ticks(DUNGEON_DASH.perfectWindow) } : null;
@@ -301,16 +306,16 @@ export class DungeonActions {
       events.push({ type: 'commit', id: action.spec.id, cast: action.cast, origin, zone, point: action.point ?? undefined,
         slot: action.slot, cooldownUntil });
     } else if (action.kind === 'main') {
-      if (action.spec.id === 'A4') {
+      if (isChanneledMain(action.spec.id)) {
         this.active = { kind: 'channel', spec: action.spec, cast: action.cast, due: this.tick + ticks(action.spec.interval) };
       } else {
         this.active = { kind: 'mainRecovery', due: this.tick + ticks(action.spec.recovery) };
       }
       events.push({ type: 'commit', id: action.spec.id, cast: action.cast, origin, zone,
-        direction: action.spec.id === 'A4' ? aim ?? action.direction : action.direction });
+        direction: isChanneledMain(action.spec.id) ? aim ?? action.direction : action.direction });
     } else if (action.kind === 'channel' && aim) {
       this.active = { ...action, due: action.due + ticks(action.spec.interval) };
-      events.push({ type: 'channelPulse', id: 'A4', cast: action.cast, origin, zone, direction: aim });
+      events.push({ type: 'channelPulse', id: action.spec.id as 'A4' | 'A9', cast: action.cast, origin, zone, direction: aim });
     }
   }
 }

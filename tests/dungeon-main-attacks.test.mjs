@@ -229,13 +229,13 @@ test('A2 with Xuyên uses commit origin, sweeps a tangent and stops on its third
   assert.equal(spawn.batch.projectiles, 1);
   assert.deepEqual(spawn.cues, []);
   const first = sim.step({ mainHeld: false }), second = sim.step({ mainHeld: false });
-  assert.deepEqual(hits(first), [[1, 67.5]]);
-  assert.deepEqual(hits(second), [[3, 67.5]]);
+  assert.equal(hits(first).length, 1); near(hits(first)[0][1], 57.6); assert.equal(hits(first)[0][0], 1);
+  assert.equal(hits(second).length, 1); near(hits(second)[0][1], 57.6); assert.equal(hits(second)[0][0], 3);
   assert.deepEqual(second.batch.endings, []);
   near(first.cues[0].from.y, center.y);
   sim.step({ mainHeld: false });
   const third = sim.step({ mainHeld: false });
-  assert.deepEqual(hits(third), [[4, 67.5]]);
+  assert.equal(hits(third).length, 1); near(hits(third)[0][1], 57.6); assert.equal(hits(third)[0][0], 4);
   assert.equal(third.batch.endings[0].reason, 'hit');
   near(third.cues[0].to.x, center.x + 21);
   assert.equal(sim.step({ mainHeld: false }).cues.length, 0);
@@ -249,8 +249,9 @@ test('A3 uses contact center and echoes from the current player position; Dash c
   const sim = fixture('A3', enemies, { supports: ['P5'] });
   for (let tick = 0; tick <= 16; tick++) sim.step({ move: east, manualDirection: south });
   const commit = sim.history[5], echo = sim.history[16];
-  assert.deepEqual(hits(commit), [[1, 60]]);
-  assert.deepEqual(hits(echo), [[1, 24], [2, 24], [3, 24]]);
+  assert.deepEqual(hits(commit), [[1, 84]]);
+  assert.equal(hits(echo).length, 3);
+  for (let i = 0; i < 3; i++) { assert.equal(hits(echo)[i][0], i + 1); near(hits(echo)[i][1], 33.6); }
   assert.deepEqual(commit.cues, [{ kind: 'pulse', center: commit.point, radius: r }]);
   assert.deepEqual(echo.cues, [{ kind: 'pulse', center: echo.point, radius: r }]);
   assert.ok(echo.batch.hits.every(hit => hit.echo));
@@ -304,7 +305,7 @@ test('A4 keeps beam width and damage for the cast and moves at 70%; release and 
   const first = sim.history[14];
   assert.equal(first.cues[0].hit, true);
   near(first.cues[0].width, 0.7 * D);
-  assert.deepEqual(hits(first), [[1, 16]]);
+  assert.deepEqual(hits(first), [[1, 14]]);
   assert.equal(sim.step({ mainHeld: false }, false), null);
   assert.equal(sim.clock.snapshot().tick, 14);
   assert.equal(sim.step({ mainHeld: false }).cues.length, 0);

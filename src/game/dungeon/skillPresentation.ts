@@ -10,7 +10,7 @@ type ActionStep = NonNullable<ReturnType<DungeonActions['step']>>;
 type Active = ReturnType<DungeonActions['snapshot']>['active'];
 type Batch = NonNullable<ReturnType<DungeonDamageResolver['step']>>;
 type Sources = ReturnType<DungeonAuxSkills['snapshot']>;
-type GroundId = 'A5' | 'A6' | 'A8';
+type GroundId = 'A5' | 'A6' | 'A8' | 'A11' | 'A12';
 type GroundPreview = { id: GroundId; point: Point; radius: number; valid: boolean };
 type Pose = { id: SkillId; cast: number; stage: 'prepare' | 'commit' | 'recover' | 'channel'; angle: number };
 type HitFlash = { family: string; target: number; point: Point; radius: number; until: number; presented: boolean; player: boolean };
@@ -21,7 +21,7 @@ const accentTicks = 3;
 const motionTicks = { sweep: 18, pulse: 22, blast: 38 } as const;
 
 export function groundSkillPreview(id: SkillId, result: Placement, radius: number): GroundPreview | null {
-  return id === 'A5' || id === 'A6' || id === 'A8' ? { id, radius, ...result } : null;
+  return id === 'A5' || id === 'A6' || id === 'A8' || id === 'A11' || id === 'A12' ? { id, radius, ...result } : null;
 }
 
 /** Session-local projection of action events. Effects never advance in render time. */
@@ -33,7 +33,7 @@ export class DungeonSkillPresentation {
   private bursts: { cue: BurstCue; start: number; until: number; presented: boolean }[] = [];
   private flashes: HitFlash[] = [];
   private liveCues: SkillCue[] = [];
-  private sources: Sources = { field: null, totem: null };
+  private sources: Sources = { field: null, totem: null, traps: [] };
   private paths: Batch['paths'] = [];
   private readonly undrawnPaths = new Map<string, Batch['paths'][number]>();
   private beamPulse: { cast: number; until: number } | null = null;

@@ -14,31 +14,35 @@ type EffectBase = {
 
 export const DUNGEON_EFFECTS: Record<SkillId, EffectBase> = {
   A1: { damage: 58, radius: 2.4 * D },
-  A2: { damage: 75 },
-  A3: { damage: 60, radius: 3.2 * D },
-  A4: { damage: 16, beamWidth: 0.7 * D },
+  A2: { damage: 64 },
+  A3: { damage: 84, radius: 3.2 * D },
+  A4: { damage: 14, beamWidth: 0.7 * D },
   A5: { damage: 240, radius: 3 * D },
   A6: { damage: 8, radius: 3.5 * D, interval: 0.5, duration: 4, durationLimit: 8 },
   A7: { damage: 0, duration: 3, durationLimit: 6 },
   A8: { damage: 35, interval: 0.5, duration: 5, durationLimit: 8 },
+  A9: { damage: 26, radius: 2.5 * D },
+  A10: { damage: 34, radius: 1.8 * D, interval: 0.25 },
+  A11: { damage: 55, radius: 3.2 * D, interval: 0.5, duration: 5, durationLimit: 8 },
+  A12: { damage: 180, radius: 3.2 * D, duration: 8, durationLimit: 12 },
 };
 
 export const DUNGEON_SUPPORT = {
-  P1: ['A2', 'A8'],
+  P1: ['A2', 'A8', 'A10'],
   P2: ['A2', 'A8'],
   P3: ['A2', 'A8'],
-  P4: ['A1', 'A3', 'A4', 'A5', 'A6'],
-  P5: ['A1', 'A2', 'A3', 'A5'],
-  P6: ['A6', 'A7', 'A8'],
-  P7: ['A1', 'A2', 'A3', 'A4', 'A8'],
-  P8: ['A5', 'A6', 'A7', 'A8'],
-  P9: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8'],
+  P4: ['A1', 'A3', 'A4', 'A5', 'A6', 'A9', 'A10', 'A11', 'A12'],
+  P5: ['A1', 'A2', 'A3', 'A5', 'A10', 'A11', 'A12'],
+  P6: ['A6', 'A7', 'A8', 'A11', 'A12'],
+  P7: ['A1', 'A2', 'A3', 'A4', 'A8', 'A9', 'A10'],
+  P8: ['A5', 'A6', 'A7', 'A8', 'A11', 'A12'],
+  P9: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9', 'A10', 'A11', 'A12'],
   P10: ['A2', 'A8'],
-  P11: ['A2', 'A8'],
-  P12: ['A2', 'A8'],
-  P13: ['A1', 'A2', 'A3', 'A4', 'A5'],
-  P14: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6'],
-  P15: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A8'],
+  P11: ['A2', 'A8', 'A10'],
+  P12: ['A2', 'A8', 'A10'],
+  P13: ['A1', 'A2', 'A3', 'A4', 'A5', 'A9', 'A10', 'A11', 'A12'],
+  P14: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A9', 'A10', 'A11', 'A12'],
+  P15: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A8', 'A9', 'A10', 'A11', 'A12'],
 } as const satisfies Record<string, readonly SkillId[]>;
 export type SupportId = keyof typeof DUNGEON_SUPPORT;
 
@@ -193,6 +197,23 @@ export const DUNGEON_COMBO = {
   conductRange: 4.5 * D,
   conductTotemRange: 3.5 * D,
   conductIcdTicks: 30,
+  totalDebuffCap: 0.55,
+} as const;
+
+export const DUNGEON_M4 = {
+  orbSpeed: 4.6 * D,
+  orbRange: 7.5 * D,
+  orbPulseTicks: 15,
+  hexBonus: [0.20, 0.23, 0.26, 0.29, 0.32],
+  hexDotDamage: [14, 17, 21, 25, 29],
+  hexDotTicks: 30,
+  hexSpreadRadius: 3.0 * D,
+  hexSpreadTicks: 210,
+  hexSpreadMaxDepth: 2,
+  trapTriggerRadius: 2.2 * D,
+  trapArmTicks: 15,
+  trapMaxActive: 2,
+  trapShockBonus: 0.15,
 } as const;
 
 export const DUNGEON_SUPPORT_CHANGES: Record<SupportId, SupportChanges> = {

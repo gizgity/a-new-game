@@ -299,7 +299,7 @@ test('A8 replacement and Dash keep old projectile identity; fractional cadence k
   assert.equal(shot2.emissions[0].cast, switched.totem.cast);
   sim.aux.cleanup();
   sim.resolver.cleanup();
-  assert.deepEqual(sim.aux.snapshot(), { field: null, totem: null });
+  assert.deepEqual(sim.aux.snapshot(), { field: null, totem: null, traps: [] });
   assert.equal(sim.resolver.step({ tick: 71, token: 'aux', playing: true }), null);
 
   const node = resolveDungeonNodeStats([{ id: 'B02', depth: 1, numerator: 10, denominator: 1 }]);

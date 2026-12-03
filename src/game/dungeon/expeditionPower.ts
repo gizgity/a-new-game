@@ -58,7 +58,9 @@ export function computeCombatPower(build: DungeonBuild, node: DungeonNodeStats, 
   const mainStats = resolveDungeonSlotStats(build, 'main', node);
   if (mainSlot?.activeId && mainStats) {
     const coverage = computeCoverage(mainSlot.activeId, mainStats);
-    mainScore = ((mainStats.damage / mainStats.interval) * (mainStats.echo ? 1 + mainStats.echoDamage : 1) * coverage) / COMBAT_POWER_BASE_DPS;
+    // A10 pulsing orb hits ~3 pulses per cast in typical pack/boss flight
+    const orbFactor = mainSlot.activeId === 'A10' ? 2.6 : 1;
+    mainScore = (((mainStats.damage * orbFactor) / mainStats.interval) * (mainStats.echo ? 1 + mainStats.echoDamage : 1) * coverage) / COMBAT_POWER_BASE_DPS;
   }
 
   for (const slotId of ['sub1', 'sub2'] as const) {
@@ -84,6 +86,14 @@ export function computeCombatPower(build: DungeonBuild, node: DungeonNodeStats, 
         break;
       case 'A8':
         auxScore += ((stats.damage * (stats.duration / stats.interval) * coverage) / cooldown) / COMBAT_POWER_BASE_DPS;
+        break;
+      case 'A11':
+        auxScore +=
+          (((stats.damage + stats.hexDotDamage * (stats.duration / 0.5)) * (stats.echo ? 1 + stats.echoDamage : 1) * coverage) / cooldown) / COMBAT_POWER_BASE_DPS +
+          0.22 * (stats.hexBonus / 0.20) * (stats.duration / 5) * (9 / cooldown);
+        break;
+      case 'A12':
+        auxScore += ((stats.damage * (stats.echo ? 1 + stats.echoDamage : 1) * coverage) / cooldown) / COMBAT_POWER_BASE_DPS + 0.14;
         break;
     }
   }

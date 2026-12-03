@@ -62,7 +62,7 @@ test('DR-P5 i18n: covers all 22 modifiers, 4 bosses, 9 unlocks, summary, storage
       assert.ok(Object.hasOwn(en, key), `Missing en.${key}`);
     }
   }
-  assert.equal(UNLOCK_ITEM_IDS.length, 13);
+  assert.equal(UNLOCK_ITEM_IDS.length, 17);
 
   const requiredKeys = [
     'p5MenuTitle',

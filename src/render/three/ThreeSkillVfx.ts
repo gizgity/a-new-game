@@ -45,6 +45,13 @@ const COLOR = {
   shockCore: 0xf4f2ff,
   shockViolet: 0x9c7cff,
   shockBlue: 0x5a7dff,
+  // M4 Active palettes (A9 Whirlwind, A10 Ball Lightning, A11 Contagion Hex, A12 Storm Trap)
+  whirlJade: 0x6fffe0,
+  whirlCore: 0xeafff8,
+  hexViolet: 0xc94bff,
+  hexCrimson: 0xe62972,
+  hexCore: 0xffc8f2,
+  trapGold: 0x9eb8ff,
   // Boss palettes (matching p4BossVfxView.ts)
   wardenOrange: 0xff7b47,
   wardenEmber: 0xc94318,
@@ -188,12 +195,19 @@ export class ThreeSkillVfx implements ThreeAdapterLayer {
       case 'A2':
       case 'A4':
         return COLOR.bolt;
+      case 'A9':
+        return COLOR.whirlJade;
+      case 'A10':
+      case 'A12':
+      case 'conduct':
+        return COLOR.shockViolet;
+      case 'A11':
+      case 'hexDot':
+        return COLOR.hexViolet;
       case 'fracture':
         return COLOR.fractureAmber;
       case 'shatter':
         return COLOR.frostCyan;
-      case 'conduct':
-        return COLOR.shockViolet;
       default:
         return COLOR.slash;
     }
@@ -495,6 +509,24 @@ export class ThreeSkillVfx implements ThreeAdapterLayer {
       this.put('glow', vfx.totem.center.x * SCALE, 0.05, vfx.totem.center.y * SCALE, 0, s * 1.4, s * 1.4, COLOR.turret, 0.25);
     }
 
+    // A12: Armed Storm Traps (pulsing electric rune + trigger boundary + crackling core)
+    if (vfx.traps && vfx.traps.length > 0) {
+      for (let i = 0; i < vfx.traps.length; i++) {
+        const trap = vfx.traps[i];
+        const armed = vfx.tick >= trap.armAt;
+        const tx = trap.center.x * SCALE;
+        const tz = trap.center.y * SCALE;
+        const trigS = 2 * trap.triggerRadius * SCALE;
+        const pulse = armed ? 0.85 + 0.25 * Math.sin(this.clock * 12 + i * 2) : 0.45;
+        this.put('ring', tx, 0.06, tz, 0, trigS, trigS, COLOR.shockBlue, (armed ? 0.42 : 0.22) * pulse);
+        this.put('rune', tx, 0.08, tz, this.clock * (armed ? 2.4 : 0.8), 44 * SCALE, 44 * SCALE, armed ? COLOR.shockViolet : COLOR.trapGold, 1.35 * pulse);
+        this.put('octa', tx, 0.11, tz, -this.clock * 1.8, 30 * SCALE, 30 * SCALE, COLOR.shockCore, 1.2 * pulse);
+        if (armed) {
+          this.putBill('spark', tx, 0.42, tz, this.clock * 9 + i, 22 * SCALE, 22 * SCALE, COLOR.shockCore, 2.2 * pulse);
+        }
+      }
+    }
+
     // A7: Rotating octagonal ward barrier (distinct from floor runes!)
     if (vfx.ward) {
       const pulse = 1 + 0.04 * Math.sin(this.clock * 6);
@@ -520,9 +552,23 @@ export class ThreeSkillVfx implements ThreeAdapterLayer {
       }
     }
 
-    // A2 / A8 flights
+    // A2 / A8 / A10 flights
     for (let i = 0; i < vfx.flights.length; i++) {
       const flight = vfx.flights[i];
+      if (flight.source === 'A10') {
+        // A10 Ball Lightning: churning storm-cloud plasma orb + violet corona + white-hot core
+        const ox = flight.to.x * SCALE;
+        const oz = flight.to.y * SCALE;
+        const k = flight.echo ? 0.65 : 1;
+        const breathe = 1 + 0.08 * Math.sin(this.clock * 22 + flight.projectile * 1.7);
+        const orbS = 54 * SCALE * breathe;
+        this.putSegment('bolt', flight.trail.x, flight.trail.y, flight.to.x, flight.to.y, 0.34, 14, COLOR.shockBlue, 1.1 * k);
+        this.put('glow', ox, 0.34, oz, 0, orbS * 1.75, orbS * 1.75, COLOR.shockBlue, 0.95 * k);
+        this.put('swirl', ox, 0.38, oz, this.clock * 9 + flight.projectile, orbS, orbS, COLOR.shockViolet, 2.1 * k);
+        this.put('ring', ox, 0.16, oz, 0, 2 * 1.8 * 32 * SCALE, 2 * 1.8 * 32 * SCALE, COLOR.shockViolet, 0.32 * k);
+        this.putBill('spark', ox, 0.44, oz, this.clock * 14, 30 * SCALE * breathe, 30 * SCALE * breathe, COLOR.shockCore, 2.9 * k);
+        continue;
+      }
       const turret = flight.source === 'A8';
       const col = flight.echo ? COLOR.echo : turret ? COLOR.turret : COLOR.bolt;
       const k = flight.echo ? 0.6 : 1;
@@ -588,6 +634,52 @@ export class ThreeSkillVfx implements ThreeAdapterLayer {
           const color = effect.echo ? COLOR.echo : COLOR.gale;
           this.put('swirl', ox, 0.35 + 0.6 * age, oz, -this.clock * 4.5, 1.45 * R, 1.45 * R, color, 0.9 * fade * echoK);
           if (fresh) this.burst(origin.x, origin.y, 8, 80, 0x9ceeff, 0.5, 3.5, 1.5, 0, 0, Math.PI * 2, -2.2);
+        } else if (source === 'A9') {
+          // A9 Whirlwind: dual counter-rotating razor crescents + jade wind vortex + glint pips
+          const spin = this.clock * 16 + effect.cast * 0.9;
+          const s = (2 * R) / 0.8;
+          this.put('swirl', ox, 0.14, oz, -spin * 0.65, s * 0.96, s * 0.96, COLOR.whirlJade, 1.15 * fade);
+          this.put('crescent', ox, 0.24, oz, spin, s, s, COLOR.whirlJade, 2.5 * fade);
+          this.put('crescent', ox, 0.25, oz, spin + Math.PI, s * 0.98, s * 0.98, COLOR.whirlCore, 2.0 * fade);
+          this.put('crescent', ox, 0.2, oz, -spin * 0.85, s * 0.72, s * 0.72, 0xffffff, 1.4 * fade * fade);
+          if (fresh) {
+            const ang = spin % (Math.PI * 2);
+            this.burst(origin.x + Math.cos(ang) * shape.radius * 0.7, origin.y + Math.sin(ang) * shape.radius * 0.7, 5, 130, COLOR.whirlJade, 0.22, 3.5, 2.4, -Math.sin(ang), Math.cos(ang), 0.8);
+          }
+        } else if (source === 'A11') {
+          // A11 Contagion Hex: occult violet-crimson seal + rotating curse runes + rising necrotic motes
+          const ease = 1 - (1 - Math.min(1, age * 2.6)) ** 3;
+          const s = 2.05 * R * (0.4 + 0.62 * ease);
+          this.put('square', ox, 0.11, oz, age * 0.9, s, s, COLOR.hexCrimson, 2.2 * fade * echoK);
+          this.put('rune', ox, 0.14, oz, -age * 1.4, s * 0.92, s * 0.92, COLOR.hexViolet, 2.4 * fade * echoK);
+          this.put('glow', ox, 0.09, oz, 0, s * 1.1, s * 1.1, COLOR.hexViolet, 1.3 * fade * fade * echoK);
+          for (let k = 0; k < 4; k++) {
+            const ang = (k / 4) * Math.PI * 2 + age * 1.8;
+            const d = R * 0.75 * ease;
+            this.putBill('diamond', ox + Math.cos(ang) * d, 0.25 + 0.8 * age, oz + Math.sin(ang) * d, ang, 10 * SCALE, 18 * SCALE, COLOR.hexCore, 2.1 * fade * echoK);
+          }
+          if (fresh) {
+            this.burst(origin.x, origin.y, 16, 110, COLOR.hexViolet, 0.55, 4.5, 2.6, 0, 0, Math.PI * 2, -2.8);
+            this.feel?.hit(0.24);
+          }
+        } else if (source === 'A12') {
+          // A12 Storm Trap detonation: sky-piercing thunder pillar + 4 radial ground lightning bolts + scorch crack
+          const ease = 1 - (1 - Math.min(1, age * 2.8)) ** 3;
+          const colFade = age < 0.14 ? 1 : Math.max(0, 1 - (age - 0.14) / 0.86);
+          this.put('crack', ox, 0.09, oz, effect.cast * 0.7, 2.0 * R * ease, 2.0 * R * ease, COLOR.shockBlue, 2.2 * fade * echoK);
+          this.put('ring', ox, 0.16, oz, 0, 2.05 * R * (0.3 + 0.78 * ease), 2.05 * R * (0.3 + 0.78 * ease), COLOR.shockViolet, 2.6 * fade * echoK);
+          this.putBill('pillar', ox, 2.4, oz, 0, R * (0.52 + 0.25 * (1 - age)), 5.4, COLOR.shockViolet, 2.7 * colFade * echoK);
+          this.putBill('pillar', ox, 2.2, oz, 0, R * 0.22, 5.2, COLOR.shockCore, 3.3 * colFade * colFade * echoK);
+          for (let b = 0; b < 4; b++) {
+            const ang = (b / 4) * Math.PI * 2 + effect.cast * 0.6;
+            const reach = shape.radius * (0.5 + 0.5 * ease);
+            this.drawLightningBolt(origin.x, origin.y, origin.x + Math.cos(ang) * reach, origin.y + Math.sin(ang) * reach, effect.cast * 17 + b * 23, fade * echoK);
+          }
+          if (fresh) {
+            this.burst(origin.x, origin.y, 20, 175, COLOR.shockViolet, 0.45, 5, 3.0);
+            this.burst(origin.x, origin.y, 12, 130, COLOR.shockCore, 0.32, 4, 2.9);
+            this.feel?.hit(0.38);
+          }
         }
       } else if (effect.kind === 'shot' || effect.kind === 'turretShot') {
         const turret = effect.kind === 'turretShot';
@@ -688,6 +780,15 @@ export class ThreeSkillVfx implements ThreeAdapterLayer {
         const s = (22 + 30 * age) * SCALE;
         this.put('hex', effect.point.x * SCALE, 0.24, effect.point.y * SCALE, age * 3, s, s, COLOR.bolt, 2.1 * fade);
         if (fresh) this.burst(effect.point.x, effect.point.y, 6, 110, COLOR.bolt, 0.22, 3, 2.3);
+      } else if (effect.kind === 'orbZap') {
+        this.drawLightningBolt(effect.from.x, effect.from.y, effect.to.x, effect.to.y, effect.seed, fade);
+        if (fresh) this.burst(effect.to.x, effect.to.y, 5, 115, COLOR.shockViolet, 0.22, 3, 2.5);
+      } else if (effect.kind === 'hexSpread') {
+        this.putSegment('beam', effect.from.x, effect.from.y, effect.to.x, effect.to.y, 0.3, 12 * (1 - 0.4 * age), COLOR.hexCrimson, 2.1 * fade);
+        this.putSegment('beam', effect.from.x, effect.from.y, effect.to.x, effect.to.y, 0.31, 4.5, COLOR.hexCore, 2.4 * fade);
+        const s = (22 + 26 * age) * SCALE;
+        this.put('square', effect.to.x * SCALE, 0.14, effect.to.y * SCALE, age * 2, s, s, COLOR.hexViolet, 2.2 * fade);
+        if (fresh) this.burst(effect.to.x, effect.to.y, 8, 105, COLOR.hexViolet, 0.34, 3.5, 2.4, 0, 0, Math.PI * 2, -2.2);
       }
     }
   }
@@ -1385,7 +1486,7 @@ export class ThreeSkillVfx implements ThreeAdapterLayer {
     if (batch) {
       for (let i = 0; i < batch.paths.length; i++) {
         const path = batch.paths[i];
-        if (path.source === 'A2' || path.source === 'A8') continue;
+        if (path.source === 'A2' || path.source === 'A8' || path.source === 'A10') continue;
         const isHook = path.source === 'hook';
         const col = isHook
           ? COLOR.wardenOrange

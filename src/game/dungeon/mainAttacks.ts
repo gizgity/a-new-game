@@ -17,16 +17,19 @@ function activeCombo(combo: DungeonComboStats): DungeonComboStats | undefined {
 /** Translate one action tick into main attacks for the shared damage batch. */
 export class DungeonMainAttacks {
   private beam: { cast: number; damage: number; width: number; length: number; combo?: DungeonComboStats } | null = null;
+  private spin: { cast: number; damage: number; radius: number; combo?: DungeonComboStats } | null = null;
 
   step(action: ActionStep, stats: DungeonSkillStats, owner: number, queries: HitQueries) {
     const emissions: DungeonEmission[] = [];
-    let pulse = false;
+    let beamPulse = false;
+    let spinPulse = false;
     let cancelPendingEchoes = false;
     const combo = activeCombo(stats.combo);
     for (const event of action.events) {
       if (event.type === 'dash') cancelPendingEchoes = event.cancelPendingEchoes;
       if (event.type === 'channelPulse') {
-        pulse = true;
+        if (event.id === 'A4') beamPulse = true;
+        else if (event.id === 'A9') spinPulse = true;
         continue;
       }
       if (event.type !== 'commit' || !event.direction || event.id !== stats.timing.id || !('interval' in stats.timing)) continue;
@@ -40,6 +43,7 @@ export class DungeonMainAttacks {
             shape: { kind: 'cone', direction, radius: stats.radius, halfAngle: DUNGEON_HIT.sweepHalfAngle } });
           break;
         case 'A2':
+        case 'A10':
           if (stats.volley) emissions.push({ ...base, kind: 'volley', direction, projectile: stats.volley,
             echo: stats.echo ? 'snapshot' : undefined, echoDamage: stats.echo ? stats.echoDamage : undefined });
           break;
@@ -51,22 +55,36 @@ export class DungeonMainAttacks {
         case 'A4':
           this.beam = { cast, damage: stats.damage, width: stats.beamWidth, length: stats.timing.range, combo };
           break;
+        case 'A9':
+          this.spin = { cast, damage: stats.damage, radius: stats.radius, combo };
+          emissions.push({ ...base, kind: 'impact', shape: { kind: 'disk', radius: stats.radius } });
+          break;
       }
     }
 
     const channel = action.channel;
     let beam: BeamCue | null = null;
-    if (channel && this.beam?.cast === channel.cast) {
+    if (channel && channel.id === 'A4' && this.beam?.cast === channel.cast) {
       const { origin, zone, cast } = channel;
       const direction = unitVector(channel.direction);
       const { length, width, damage, combo: beamCombo } = this.beam;
       const clipped = clipBeamLength(origin, direction, length, zone, queries);
-      if (clipped > 0) beam = { kind: 'beam', from: origin, to: along(origin, direction, clipped), width, hit: pulse };
-      if (pulse) emissions.push({ kind: 'impact', cast, emission: action.tick, owner, source: 'A4', side: 'player',
+      if (clipped > 0) beam = { kind: 'beam', from: origin, to: along(origin, direction, clipped), width, hit: beamPulse };
+      if (beamPulse) emissions.push({ kind: 'impact', cast, emission: action.tick, owner, source: 'A4', side: 'player',
         origin, zone, damage, shape: { kind: 'beam', direction: channel.direction, width, length },
         ...(beamCombo && { combo: beamCombo }) });
     } else {
       this.beam = null;
+    }
+    if (channel && channel.id === 'A9' && this.spin?.cast === channel.cast) {
+      if (spinPulse) {
+        const { origin, zone, cast } = channel;
+        const { radius, damage, combo: spinCombo } = this.spin;
+        emissions.push({ kind: 'impact', cast, emission: action.tick, owner, source: 'A9', side: 'player',
+          origin, zone, damage, shape: { kind: 'disk', radius }, ...(spinCombo && { combo: spinCombo }) });
+      }
+    } else {
+      this.spin = null;
     }
     return { emissions, beam, cancelPendingEchoes };
   }
