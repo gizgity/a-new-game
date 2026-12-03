@@ -15,6 +15,7 @@ import {
 } from '../.test-build/config/dungeonExpedition.js';
 import { checkBossEntry } from '../.test-build/dungeon/bossEntry.js';
 import {
+  classifyNodeModifiers,
   computeModifierSnapshotId,
   computeModifierTotals,
   formatModifierValue,
@@ -162,19 +163,49 @@ test('AC2: 100% modifiers pass validModifiers, respect caps/DP +0 filtering/forb
     const seed = i * 137 + 808;
     const tree = generateExpeditionTree(seed);
 
-    // Depth 1 has >= 1 buff node
-    const d1HasBuff = tree.layers[0].some(n =>
-      n.modifiers.some(m => EXPEDITION_MODIFIERS[m.id].kind === 'buff'),
-    );
-    assert.equal(d1HasBuff, true, `depth 1 missing buff on seed ${seed}`);
+    // Depth 1: 3 distinct Buff openers (1B + 0D)
+    const d1BuffIds = new Set();
+    for (const n of tree.layers[0]) {
+      const s = classifyNodeModifiers(n.depth, n.modifiers);
+      assert.equal(s.risk, 'opener', `depth 1 expected opener on ${n.nodeId} seed=${seed}`);
+      assert.equal(s.buffs, 1, `depth 1 expected 1 buff on ${n.nodeId} seed=${seed}`);
+      assert.equal(s.debuffs, 0, `depth 1 expected 0 debuffs on ${n.nodeId} seed=${seed}`);
+      d1BuffIds.add(n.modifiers[0].id);
+    }
+    assert.equal(d1BuffIds.size, 3, `depth 1 should roll 3 distinct buffs on seed=${seed}`);
 
-    // Track DP minIncoming to verify filtering
+    // Track DP minIncoming AND exhaustive path min/max Buff & Debuff counts from Depth 1 -> Depth 9
     const minIncoming = new Map();
+    const pathBounds = new Map();
     for (const layer of tree.layers) {
+      const depth = layer[0].depth;
+      let layerBalanced = 0;
+      let layerHighStakes = 0;
+
       for (const node of layer) {
         assert.ok(validModifiers(node.depth, node.modifiers), `invalid mods on ${node.nodeId} seed=${seed}`);
         const tier = getExpeditionTier(node.depth);
         assert.ok(node.modifiers.length >= tier.minMods && node.modifiers.length <= tier.maxMods);
+
+        const summary = classifyNodeModifiers(node.depth, node.modifiers);
+        if (depth === 2) {
+          assert.equal(summary.risk, 'balanced', `depth 2 expected balanced on ${node.nodeId} seed=${seed}`);
+          assert.equal(summary.buffs, 1);
+          assert.equal(summary.debuffs, 1);
+        } else if (depth >= 3 && depth <= 8) {
+          assert.ok(summary.debuffs >= 1, `depth ${depth} node ${node.nodeId} has 0 debuffs on seed=${seed}`);
+          assert.ok(
+            (summary.risk === 'balanced' && summary.buffs === 1 && summary.debuffs === 1) ||
+            (summary.risk === 'highStakes' && summary.buffs === 2 && summary.debuffs === 2),
+            `unexpected risk profile ${JSON.stringify(summary)} on ${node.nodeId} seed=${seed}`,
+          );
+          if (summary.risk === 'balanced') layerBalanced++;
+          if (summary.risk === 'highStakes') layerHighStakes++;
+        } else if (depth === 9) {
+          assert.equal(summary.risk, 'climax', `depth 9 expected climax on ${node.nodeId} seed=${seed}`);
+          assert.equal(summary.buffs, 1);
+          assert.equal(summary.debuffs, 2);
+        }
 
         const ids = new Set(node.modifiers.map(m => m.id));
         assert.equal(ids.size, node.modifiers.length);
@@ -194,13 +225,43 @@ test('AC2: 100% modifiers pass validModifiers, respect caps/DP +0 filtering/forb
         }
         minIncoming.set(node.nodeId, incoming);
 
+        if (node.depth === 1) {
+          pathBounds.set(node.nodeId, {
+            minB: summary.buffs, maxB: summary.buffs, minD: summary.debuffs, maxD: summary.debuffs,
+          });
+        } else {
+          let minB = Infinity, maxB = -Infinity, minD = Infinity, maxD = -Infinity;
+          for (const pid of node.parents) {
+            const pb = pathBounds.get(pid);
+            if (pb.minB < minB) minB = pb.minB;
+            if (pb.maxB > maxB) maxB = pb.maxB;
+            if (pb.minD < minD) minD = pb.minD;
+            if (pb.maxD > maxD) maxD = pb.maxD;
+          }
+          pathBounds.set(node.nodeId, {
+            minB: minB + summary.buffs,
+            maxB: maxB + summary.buffs,
+            minD: minD + summary.debuffs,
+            maxD: maxD + summary.debuffs,
+          });
+        }
+
         for (const mod of node.modifiers) {
           assert.ok(node.depth >= EXPEDITION_MODIFIERS[mod.id].minDepth);
           assert.ok((incoming[mod.id] ?? 0) < EXPEDITION_MODIFIERS[mod.id].cap - 1e-9,
             `sure +0 mod ${mod.id} leaked into ${node.nodeId}`);
         }
       }
+
+      if (depth >= 3 && depth <= 8 && layer.length >= 2) {
+        assert.ok(layerBalanced >= 1, `depth ${depth} missing balanced node on seed=${seed}`);
+        assert.ok(layerHighStakes >= 1, `depth ${depth} missing highStakes node on seed=${seed}`);
+      }
     }
+
+    const summit = pathBounds.get('d9-0');
+    assert.ok(summit.minD >= 9 && summit.maxD <= 15, `path debuff bounds out of range on seed=${seed}: ${JSON.stringify(summit)}`);
+    assert.ok(summit.minB >= 9 && summit.maxB <= 15, `path buff bounds out of range on seed=${seed}: ${JSON.stringify(summit)}`);
   }
 
   // Preview +0 and partial cap checks

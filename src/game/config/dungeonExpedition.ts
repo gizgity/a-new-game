@@ -83,20 +83,34 @@ export const EXPEDITION_MODIFIERS = {
 export type ExpeditionModifierId = keyof typeof EXPEDITION_MODIFIERS;
 export const EXPEDITION_MODIFIER_IDS = Object.keys(EXPEDITION_MODIFIERS) as readonly ExpeditionModifierId[];
 
+export type ExpeditionNodeRisk = 'opener' | 'balanced' | 'highStakes' | 'climax';
+
+export type ExpeditionNodeQuota = Readonly<{
+  risk: ExpeditionNodeRisk;
+  buffs: number;
+  debuffs: number;
+}>;
+
+export const EXPEDITION_NODE_QUOTAS: Readonly<Record<ExpeditionNodeRisk, ExpeditionNodeQuota>> = {
+  opener: { risk: 'opener', buffs: 1, debuffs: 0 },
+  balanced: { risk: 'balanced', buffs: 1, debuffs: 1 },
+  highStakes: { risk: 'highStakes', buffs: 2, debuffs: 2 },
+  climax: { risk: 'climax', buffs: 1, debuffs: 2 },
+};
+
 export type ExpeditionTier = Readonly<{
   minDepth: number;
   maxDepth: number;
   minMods: number;
   maxMods: number;
   scale: number;
-  buffProb: number;
 }>;
 
 export const EXPEDITION_TIERS: readonly ExpeditionTier[] = [
-  { minDepth: 1, maxDepth: 2, minMods: 1, maxMods: 1, scale: 35, buffProb: 75 },
-  { minDepth: 3, maxDepth: 4, minMods: 1, maxMods: 2, scale: 55, buffProb: 65 },
-  { minDepth: 5, maxDepth: 6, minMods: 1, maxMods: 3, scale: 80, buffProb: 55 },
-  { minDepth: 7, maxDepth: 9, minMods: 1, maxMods: 4, scale: 100, buffProb: 50 },
+  { minDepth: 1, maxDepth: 2, minMods: 1, maxMods: 2, scale: 35 },
+  { minDepth: 3, maxDepth: 4, minMods: 2, maxMods: 4, scale: 55 },
+  { minDepth: 5, maxDepth: 6, minMods: 2, maxMods: 4, scale: 80 },
+  { minDepth: 7, maxDepth: 9, minMods: 2, maxMods: 4, scale: 100 },
 ] as const;
 
 export const FORBIDDEN_NODE_TRIPLE = ['D04', 'D05', 'D12'] as const satisfies readonly ExpeditionModifierId[];

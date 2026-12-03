@@ -1,10 +1,13 @@
 import {
   EXPEDITION_MODIFIERS,
   EXPEDITION_MODIFIER_IDS,
+  EXPEDITION_NODE_QUOTAS,
   FORBIDDEN_NODE_TRIPLE,
   getExpeditionTier,
   type ExpeditionModifierId,
   type ExpeditionModifierKind,
+  type ExpeditionNodeQuota,
+  type ExpeditionNodeRisk,
 } from '../config/dungeonExpedition.js';
 import { WorldRandom, hashSeed } from './random.js';
 import { normalizedModifiers, type Modifier } from './roster.js';
@@ -62,40 +65,72 @@ function wouldCompleteForbiddenTriple(chosen: ReadonlySet<ExpeditionModifierId>,
   return present >= 2;
 }
 
+export type NodeModifierSummary = Readonly<{
+  risk: ExpeditionNodeRisk;
+  buffs: number;
+  debuffs: number;
+}>;
+
+export function classifyNodeModifiers(depth: number, modifiers: readonly Modifier[]): NodeModifierSummary {
+  let buffs = 0;
+  let debuffs = 0;
+  for (const mod of modifiers) {
+    if (!isExpeditionModifierId(mod.id)) continue;
+    if (EXPEDITION_MODIFIERS[mod.id].kind === 'buff') buffs++;
+    else debuffs++;
+  }
+  let risk: ExpeditionNodeRisk;
+  if (depth === 9 || debuffs > buffs) risk = 'climax';
+  else if (debuffs === 0) risk = 'opener';
+  else if (buffs >= 2 && debuffs >= 2) risk = 'highStakes';
+  else risk = 'balanced';
+  return { risk, buffs, debuffs };
+}
+
 /**
- * Roll 1..maxMods non-duplicate modifiers for one node, filtering out modifiers
- * guaranteed to yield +0 on every path (`minIncoming >= cap`) and blocking the
- * D04+D05+D12 triple on the same node.
+ * Roll non-duplicate modifiers for one node matching its Risk-Reward quota
+ * (Buffs first, then Debuffs), filtering out modifiers guaranteed to yield +0
+ * on every path (`minIncoming >= cap`) and blocking the D04+D05+D12 triple.
  */
 export function rollNodeModifiers(
   depth: number,
   minIncoming: ModifierTotals,
   rng: WorldRandom,
+  quota: ExpeditionNodeQuota = depth === 1
+    ? EXPEDITION_NODE_QUOTAS.opener
+    : depth === 9
+      ? EXPEDITION_NODE_QUOTAS.climax
+      : EXPEDITION_NODE_QUOTAS.balanced,
+  preferredExclude?: ReadonlySet<ExpeditionModifierId>,
 ): Modifier[] {
-  const tier = getExpeditionTier(depth);
-  const count = rng.integer(tier.minMods, tier.maxMods);
   const mods: Modifier[] = [];
   const chosen = new Set<ExpeditionModifierId>();
 
-  const candidates = (kind: ExpeditionModifierKind) =>
+  const candidates = (kind: ExpeditionModifierKind, applyExclude: boolean) =>
     EXPEDITION_MODIFIER_IDS.filter(id => {
       const spec = EXPEDITION_MODIFIERS[id];
       if (spec.kind !== kind || depth < spec.minDepth || chosen.has(id)) return false;
+      if (applyExclude && preferredExclude?.has(id)) return false;
       if ((minIncoming[id] ?? 0) >= spec.cap - EPS) return false;
       if (wouldCompleteForbiddenTriple(chosen, id)) return false;
       return true;
     });
 
-  for (let slot = 0; slot < count; slot++) {
-    const wantBuff = rng.integer(1, 100) <= tier.buffProb;
-    const primary = candidates(wantBuff ? 'buff' : 'debuff');
-    const pool = primary.length > 0 ? primary : candidates(wantBuff ? 'debuff' : 'buff');
-    if (pool.length === 0) break;
-    const picked = pool[rng.integer(0, pool.length - 1)];
-    chosen.add(picked);
-    mods.push(rollSingleModifier(picked, depth, rng));
-  }
+  const pickKind = (kind: ExpeditionModifierKind, targetCount: number) => {
+    for (let slot = 0; slot < targetCount; slot++) {
+      let pool = candidates(kind, true);
+      if (pool.length === 0 && preferredExclude && preferredExclude.size > 0) {
+        pool = candidates(kind, false);
+      }
+      if (pool.length === 0) break;
+      const picked = pool[rng.integer(0, pool.length - 1)];
+      chosen.add(picked);
+      mods.push(rollSingleModifier(picked, depth, rng));
+    }
+  };
 
+  pickKind('buff', quota.buffs);
+  pickKind('debuff', quota.debuffs);
   return mods;
 }
 
@@ -106,8 +141,11 @@ export type TreeModifierNodeInput = Readonly<{
 }>;
 
 /**
- * Roll modifiers for all layers 1..9 of an expedition DAG using DP `minIncoming`
- * and guaranteeing at least one buff node on depth 1.
+ * Roll Risk-Reward modifiers for all layers 1..9 of an expedition DAG:
+ * - Depth 1: 3 distinct Buff openers (1B+0D).
+ * - Depth 2: Balanced tradeoff on every node (1B+1D).
+ * - Depth 3..8: Shuffled mix guaranteed to include >=1 Balanced (1B+1D) and >=1 High-Stakes (2B+2D) per layer.
+ * - Depth 9: Climax final boss node (1B+2D).
  */
 export function rollTreeModifiers(
   layers: readonly (readonly TreeModifierNodeInput[])[],
@@ -127,7 +165,32 @@ export function rollTreeModifiers(
     const layer = layers[layerIdx];
     const depth = layerIdx + 1;
 
-    for (const node of layer) {
+    let layerQuotas: ExpeditionNodeQuota[];
+    if (depth === 1) {
+      layerQuotas = layer.map(() => EXPEDITION_NODE_QUOTAS.opener);
+    } else if (depth === 2) {
+      layerQuotas = layer.map(() => EXPEDITION_NODE_QUOTAS.balanced);
+    } else if (depth === 9) {
+      layerQuotas = layer.map(() => EXPEDITION_NODE_QUOTAS.climax);
+    } else if (layer.length === 1) {
+      layerQuotas = [EXPEDITION_NODE_QUOTAS.balanced];
+    } else {
+      const quotas: ExpeditionNodeQuota[] = [
+        EXPEDITION_NODE_QUOTAS.balanced,
+        EXPEDITION_NODE_QUOTAS.highStakes,
+      ];
+      for (let extra = 2; extra < layer.length; extra++) {
+        quotas.push(
+          rng.integer(0, 1) === 0 ? EXPEDITION_NODE_QUOTAS.balanced : EXPEDITION_NODE_QUOTAS.highStakes,
+        );
+      }
+      layerQuotas = rng.shuffle(quotas);
+    }
+
+    const usedDepth1Buffs = depth === 1 ? new Set<ExpeditionModifierId>() : undefined;
+
+    for (let i = 0; i < layer.length; i++) {
+      const node = layer[i];
       const minIncoming: ModifierTotals = {};
       if (depth > 1 && node.parents.length > 0) {
         for (const id of EXPEDITION_MODIFIER_IDS) {
@@ -143,22 +206,13 @@ export function rollTreeModifiers(
         }
       }
       minIncomingByNode.set(node.nodeId, minIncoming);
-      result.set(node.nodeId, rollNodeModifiers(depth, minIncoming, rng));
-    }
-
-    if (depth === 1 && layer.length > 0) {
-      const hasBuff = layer.some(node =>
-        (result.get(node.nodeId) ?? []).some(m => isExpeditionModifierId(m.id) && EXPEDITION_MODIFIERS[m.id].kind === 'buff'),
-      );
-      if (!hasBuff) {
-        const target = layer[rng.integer(0, layer.length - 1)];
-        const buffPool = EXPEDITION_MODIFIER_IDS.filter(id => {
-          const spec = EXPEDITION_MODIFIERS[id];
-          return spec.kind === 'buff' && spec.minDepth <= 1;
-        });
-        const buffId = buffPool[rng.integer(0, buffPool.length - 1)];
-        result.set(target.nodeId, [rollSingleModifier(buffId, 1, rng)]);
+      const rolled = rollNodeModifiers(depth, minIncoming, rng, layerQuotas[i], usedDepth1Buffs);
+      if (usedDepth1Buffs) {
+        for (const mod of rolled) {
+          if (isExpeditionModifierId(mod.id)) usedDepth1Buffs.add(mod.id);
+        }
       }
+      result.set(node.nodeId, rolled);
     }
   }
 

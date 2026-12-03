@@ -540,6 +540,60 @@
   font-size: 10px;
   color: var(--p5-muted);
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.p5-n-pill {
+  display: inline-block;
+  padding: 1px 5px;
+  font: 800 9.5px/1.15 var(--hd-mono, monospace);
+  border: 1px solid currentColor;
+  background: rgba(7, 11, 20, 0.82);
+}
+.p5-n-pill.buff {
+  color: var(--p5-mint);
+}
+.p5-n-pill.debuff {
+  color: var(--p5-coral);
+}
+.p5-n-pill.capped {
+  color: var(--p5-amber);
+}
+
+.p5-tree-node[data-risk="highStakes"]:not(.locked):not(.cleared) {
+  border-color: rgba(255, 114, 133, 0.58);
+}
+
+.p5-preview-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.p5-risk-pill {
+  display: inline-block;
+  padding: 2px 7px;
+  font: 800 10px/1.2 var(--hd-mono, monospace);
+  letter-spacing: 0.05em;
+  border: 1px solid currentColor;
+  background: rgba(7, 11, 20, 0.85);
+}
+.p5-risk-pill.opener {
+  color: var(--p5-mint);
+}
+.p5-risk-pill.balanced {
+  color: var(--hd-cyan, #63d9f5);
+}
+.p5-risk-pill.highStakes {
+  color: var(--p5-amber);
+}
+.p5-risk-pill.climax {
+  color: var(--p5-coral);
 }
 
 .p5-tree-node .p5-n-state {

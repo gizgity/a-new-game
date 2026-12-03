@@ -7,11 +7,13 @@ import {
   UNLOCK_CATALOG,
   UNLOCK_ITEM_IDS,
   type ExpeditionModifierId,
+  type ExpeditionNodeRisk,
   type UnlockItemId,
 } from '../game/config/dungeonExpedition.js';
 import { DUNGEON_EFFECTS, DUNGEON_SCALING } from '../game/config/dungeonResolution.js';
 import type { BossProfileId } from '../game/dungeon/bossProfile.js';
 import {
+  classifyNodeModifiers,
   computeModifierTotals,
   formatModifierValue,
   isExpeditionModifierId,
@@ -52,6 +54,13 @@ export interface DungeonExpeditionUiOptions {
   onResumePendingBossReward?: () => void;
   onStartRun?: () => void;
 }
+
+const NODE_RISK_KEYS: Record<ExpeditionNodeRisk, TranslationKey> = {
+  opener: 'p5NodeRiskOpener',
+  balanced: 'p5NodeRiskBalanced',
+  highStakes: 'p5NodeRiskHighStakes',
+  climax: 'p5NodeRiskClimax',
+};
 
 const BOSS_NAME_KEYS: Record<BossProfileId, TranslationKey> = {
   warden: 'p5BossWarden',
@@ -849,19 +858,21 @@ export class DungeonExpeditionUi {
         sigilWrap.innerHTML = bossSigilSvg(node.bossProfile, st === 'cleared');
         el('span', nodeBtn, 'p5-n-boss', t(BOSS_NAME_KEYS[node.bossProfile]));
 
-        let metaText: string;
-        if (node.depth === 1 && node.modifiers.length === 1 && isExpeditionModifierId(node.modifiers[0].id) && EXPEDITION_MODIFIERS[node.modifiers[0].id].kind === 'buff') {
-          metaText = t('p5NodeBuffOne');
-        } else if (isSelectable) {
-          const preview = this.controller.previewNode(node.nodeId);
-          const hasCapZero = preview.ok && preview.modifierPreviews.some(m => m.cappedOut);
-          metaText = hasCapZero
-            ? tf('p5NodeCapHint', { count: node.modifiers.length })
-            : tf('p5NodeModCount', { count: node.modifiers.length });
-        } else {
-          metaText = tf('p5NodeModCount', { count: node.modifiers.length });
+        const summary = classifyNodeModifiers(node.depth, node.modifiers);
+        nodeBtn.dataset.risk = summary.risk;
+        const metaWrap = el('span', nodeBtn, 'p5-n-meta');
+        if (summary.buffs > 0) {
+          el('span', metaWrap, 'p5-n-pill buff', tf('p5NodeBuffShort', { count: summary.buffs }));
         }
-        el('span', nodeBtn, 'p5-n-meta', metaText);
+        if (summary.debuffs > 0) {
+          el('span', metaWrap, 'p5-n-pill debuff', tf('p5NodeDebuffShort', { count: summary.debuffs }));
+        }
+        if (isSelectable) {
+          const preview = this.controller.previewNode(node.nodeId);
+          if (preview.ok && preview.modifierPreviews.some(m => m.cappedOut)) {
+            el('span', metaWrap, 'p5-n-pill capped', t('p5NodeCapShort'));
+          }
+        }
 
         if (interactive) {
           nodeBtn.addEventListener('click', () => {
@@ -900,8 +911,11 @@ export class DungeonExpeditionUi {
     const aside = el('aside', workspace, 'p5-preview-card');
     aside.setAttribute('aria-label', tf('p5PreviewTitle', { depth: node.depth, nodeId: node.nodeId }));
 
+    const summary = classifyNodeModifiers(node.depth, node.modifiers);
     const head = el('div', aside);
-    el('h3', head, undefined, tf('p5PreviewTitle', { depth: node.depth, nodeId: node.nodeId }));
+    const titleRow = el('div', head, 'p5-preview-head-row');
+    el('h3', titleRow, undefined, tf('p5PreviewTitle', { depth: node.depth, nodeId: node.nodeId }));
+    el('span', titleRow, `p5-risk-pill ${summary.risk}`, t(NODE_RISK_KEYS[summary.risk]));
     el('p', head, 'p5-sub', tf('p5PreviewBoss', { boss: t(BOSS_NAME_KEYS[node.bossProfile]) }));
 
     if (isSelectable) {
